@@ -1,0 +1,16 @@
+{
+  "name": "ai-visual-coding-mentor",
+  "private": true,
+  "packageManager": "pnpm@9.15.0",
+  "scripts": {
+    "dev": "pnpm --filter desktop-tutor dev",
+    "bridge": "pnpm --filter desktop-tutor bridge",
+    "build": "pnpm -r --filter \"./apps/*\" --filter \"./packages/*\" build",
+    "typecheck": "pnpm -r --filter \"./apps/*\" --filter \"./packages/*\" typecheck",
+    "test": "pnpm -r --filter \"./apps/*\" --filter \"./packages/*\" test"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.2"
+  }
+}

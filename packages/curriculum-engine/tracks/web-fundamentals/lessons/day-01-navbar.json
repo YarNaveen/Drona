@@ -1,0 +1,215 @@
+{
+  "$schema": "../../../schema/lesson.schema.json",
+  "id": "web-fundamentals-day-01",
+  "track": "web-fundamentals",
+  "day": 1,
+  "title": "Build your first navigation bar",
+  "summary": "Create a web page from scratch and turn a stack of links into a real, side-by-side navigation bar with Flexbox.",
+  "durationMinutes": 45,
+  "lecture": [
+    {
+      "id": "welcome",
+      "gesture": "wave",
+      "say": "Good evening, and welcome to your very first class! I'm Drona, your coding teacher. Today we'll build a real navigation bar, the row of links you see at the top of almost every website. First, a few ideas on the board. Then you'll build it yourself in VS Code, and I'll be right next to you.",
+      "board": { "kind": "title", "heading": "Day 1 · Build your first navigation bar", "sub": "HTML structure · CSS Flexbox · VS Code basics" }
+    },
+    {
+      "id": "what-is-a-website",
+      "gesture": "point",
+      "say": "So what is a website, really? When you type an address, your browser sends a request across the internet to a server. The server sends back plain text files. The browser reads those files and paints the page you see. That's it! A website is just a folder of files, and today you'll make that folder.",
+      "board": { "kind": "diagram", "heading": "What is a website, really?", "diagram": "web-request", "caption": "A website is a folder of text files that a browser turns into a page." }
+    },
+    {
+      "id": "three-languages",
+      "gesture": "point",
+      "say": "Every website uses three languages, and each has one job. Think of a house. HTML is the structure: the walls and rooms. CSS is the design: paint, furniture and where everything goes. JavaScript is the electricity: things that move and react when you click. Today we use the first two.",
+      "board": { "kind": "diagram", "heading": "Three languages, three jobs", "diagram": "html-css-js" }
+    },
+    {
+      "id": "tag-anatomy",
+      "gesture": "point",
+      "say": "HTML is made of tags. Look at this link. It starts with an opening tag, the part in angle brackets. Inside it is an attribute, href, which says where the link goes. Then comes the text people click. And it ends with a closing tag, which has a slash. Almost every element follows this same pattern.",
+      "board": { "kind": "diagram", "heading": "Anatomy of an HTML tag", "diagram": "tag-anatomy" }
+    },
+    {
+      "id": "div-vs-nav",
+      "gesture": "point",
+      "say": "Here's a question professionals care about. On screen, these two look exactly the same. But the one on the right uses the nav tag, which tells browsers, search engines and screen readers: these are the main links of the site. Choosing the tag that describes your content is called semantic HTML, and it's a habit that separates beginners from pros.",
+      "board": {
+        "kind": "compare",
+        "heading": "Same look, different meaning",
+        "left": { "label": "Generic", "code": "<div>\n  <a href=\"#\">Home</a>\n  <a href=\"#about\">About</a>\n</div>", "caption": "Just a box. Nobody knows what's inside." },
+        "right": { "label": "Semantic", "code": "<nav>\n  <a href=\"#\">Home</a>\n  <a href=\"#about\">About</a>\n</nav>", "caption": "Screen readers can jump straight to it." }
+      }
+    },
+    {
+      "id": "flexbox",
+      "gesture": "point",
+      "say": "Now the magic trick. By default, our links stack on top of each other, like a list. One line of CSS, display flex, turns the nav into a flex container, and its children line up in a row. Watch the board switch between the two.",
+      "board": { "kind": "diagram", "heading": "display: flex turns a stack into a row", "diagram": "flex-row" }
+    },
+    {
+      "id": "justify-content",
+      "gesture": "point",
+      "say": "Once items are in a row, justify-content decides what happens with the leftover space. Flex start packs them to the left. Center puts them in the middle. And space between pushes the first link to the left edge and the last to the right. That's the classic navbar look we want.",
+      "board": { "kind": "diagram", "heading": "justify-content shares the leftover space", "diagram": "justify-content" }
+    },
+    {
+      "id": "the-css",
+      "gesture": "point",
+      "say": "Here is all the CSS we'll write today. Just three lines inside one rule. Read each note: every line has a reason. By the end of class you'll be able to explain each of them yourself.",
+      "board": {
+        "kind": "code",
+        "heading": "Today's CSS, line by line",
+        "language": "css",
+        "code": "nav {\n  display: flex;\n  justify-content: space-between;\n  padding: 16px 24px;\n}",
+        "notes": [
+          { "line": 1, "text": "Selector: style every <nav> on the page" },
+          { "line": 2, "text": "Make the links sit in a row" },
+          { "line": 3, "text": "Push them to the edges, space evenly" },
+          { "line": 4, "text": "Breathing room: 16px top/bottom, 24px sides" }
+        ]
+      }
+    },
+    {
+      "id": "mission",
+      "gesture": "celebrate",
+      "say": "That's the theory! Now it's your turn to be the developer. We'll open VS Code, create two files, and build this navbar step by step. I'll check your code as you type and explain anything you click on. Ready? Let's go to the lab.",
+      "board": {
+        "kind": "bullets",
+        "heading": "Your mission today",
+        "items": ["Create index.html with a real page skeleton", "Add a <nav> with three links", "Create styles.css and connect it", "Turn the links into a spaced-out row with Flexbox", "See your navbar live in the browser"]
+      }
+    }
+  ],
+  "steps": [
+    {
+      "stepId": "open-explorer",
+      "title": "Open the Explorer",
+      "instruction": "In VS Code, click the Explorer icon (two stacked pages) at the very top of the left sidebar.",
+      "targetApp": "vscode",
+      "uiTarget": "workbench.view.explorer",
+      "whyTitle": "Why start in the Explorer?",
+      "whyExplanation": "A website is just a folder of files. The Explorer shows every file in your project, and it's where you'll create, open and rename them all course long.",
+      "check": { "kind": "manual" }
+    },
+    {
+      "stepId": "create-index-html",
+      "title": "Create index.html",
+      "instruction": "Click the New File icon next to your project's name in the Explorer and name the file index.html.",
+      "targetApp": "vscode",
+      "uiTarget": "explorer.newFile",
+      "file": "index.html",
+      "whyTitle": "Why is it called index.html?",
+      "whyExplanation": "When a browser or web host opens a folder, it looks for index.html first. Naming your home page that way means it loads automatically, with no extra setup.",
+      "check": { "kind": "fileExists", "file": "index.html" }
+    },
+    {
+      "stepId": "html-skeleton",
+      "title": "Add the HTML skeleton",
+      "instruction": "In index.html, type ! and press Tab. VS Code expands it into a complete page skeleton.",
+      "targetApp": "vscode",
+      "file": "index.html",
+      "line": 1,
+      "expectedCode": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>…</head>\n<body>\n\n</body>\n</html>",
+      "whyTitle": "Why does every page need this skeleton?",
+      "whyExplanation": "<!DOCTYPE html> tells the browser to use modern rules. <head> holds information about the page (title, styles), and <body> holds everything people actually see.",
+      "check": {
+        "kind": "all",
+        "checks": [
+          { "kind": "contains", "file": "index.html", "pattern": "<!doctype html>", "flags": "i", "hint": "The file should start with <!DOCTYPE html>." },
+          { "kind": "htmlElement", "file": "index.html", "tag": "body" }
+        ]
+      }
+    },
+    {
+      "stepId": "add-nav",
+      "title": "Add a <nav> element",
+      "instruction": "Inside <body>, add an empty <nav></nav> element. This will become your navigation bar.",
+      "targetApp": "vscode",
+      "file": "index.html",
+      "expectedCode": "<nav>\n\n</nav>",
+      "whyTitle": "Why <nav> instead of a plain <div>?",
+      "whyExplanation": "Both look identical, but <nav> tells browsers, search engines and screen readers \"these are the main links of the site\". Blind users can jump straight to it with one key.",
+      "check": { "kind": "htmlElement", "file": "index.html", "tag": "nav" }
+    },
+    {
+      "stepId": "add-links",
+      "title": "Add three links",
+      "instruction": "Inside <nav>, add three links: Home, About and Contact.",
+      "targetApp": "vscode",
+      "file": "index.html",
+      "expectedCode": "<a href=\"#\">Home</a>\n<a href=\"#about\">About</a>\n<a href=\"#contact\">Contact</a>",
+      "whyTitle": "What does <a href> do?",
+      "whyExplanation": "<a> stands for anchor: it makes clickable text. href is the destination. \"#about\" jumps to the part of the page with id=\"about\", which we'll build later.",
+      "check": { "kind": "htmlElement", "file": "index.html", "tag": "a", "within": "nav", "minCount": 3 }
+    },
+    {
+      "stepId": "link-stylesheet",
+      "title": "Connect a stylesheet",
+      "instruction": "Inside <head>, add a <link> tag that points to styles.css.",
+      "targetApp": "vscode",
+      "file": "index.html",
+      "expectedCode": "<link rel=\"stylesheet\" href=\"styles.css\">",
+      "whyTitle": "Why keep CSS in a separate file?",
+      "whyExplanation": "HTML describes what is on the page; CSS describes how it looks. Keeping them apart means one styles.css can restyle every page of your site at once.",
+      "check": { "kind": "htmlElement", "file": "index.html", "tag": "link", "attrs": { "rel": "stylesheet", "href": "styles.css" } }
+    },
+    {
+      "stepId": "create-styles-css",
+      "title": "Create styles.css",
+      "instruction": "Create a new file next to index.html and name it styles.css.",
+      "targetApp": "vscode",
+      "uiTarget": "explorer.newFile",
+      "file": "styles.css",
+      "whyTitle": "Why does the name have to match exactly?",
+      "whyExplanation": "The browser looks for the exact name you wrote in href. \"Styles.css\" or \"style.css\" would be a different file, and your page would silently stay unstyled.",
+      "check": { "kind": "fileExists", "file": "styles.css" }
+    },
+    {
+      "stepId": "add-flex-navbar",
+      "title": "Turn the nav into a row",
+      "instruction": "In styles.css, write a rule for nav and give it display: flex;",
+      "targetApp": "vscode",
+      "file": "styles.css",
+      "line": 1,
+      "expectedCode": "nav {\n  display: flex;\n}",
+      "whyTitle": "Why do we add display: flex?",
+      "whyExplanation": "By default, HTML stacks links vertically like a list. Flexbox turns the navbar into a horizontal row so your links sit side by side.",
+      "check": { "kind": "cssDeclaration", "file": "styles.css", "selector": "nav", "property": "display", "value": "flex" }
+    },
+    {
+      "stepId": "space-between",
+      "title": "Spread the links out",
+      "instruction": "Inside the same nav rule, add justify-content: space-between;",
+      "targetApp": "vscode",
+      "file": "styles.css",
+      "expectedCode": "  justify-content: space-between;",
+      "whyTitle": "What does justify-content control?",
+      "whyExplanation": "Flexbox has a main direction (here: left to right). justify-content decides how leftover space is shared along it. space-between pushes the first link to the left edge, the last to the right, and spaces the rest evenly.",
+      "check": { "kind": "cssDeclaration", "file": "styles.css", "selector": "nav", "property": "justify-content", "value": "space-between" }
+    },
+    {
+      "stepId": "nav-padding",
+      "title": "Give it breathing room",
+      "instruction": "Add padding: 16px 24px; to the nav rule.",
+      "targetApp": "vscode",
+      "file": "styles.css",
+      "expectedCode": "  padding: 16px 24px;",
+      "whyTitle": "Why two numbers?",
+      "whyExplanation": "padding is space inside the element's border. With two values, the first is top and bottom (16px) and the second is left and right (24px), so the links no longer touch the edges of the window.",
+      "check": { "kind": "cssDeclaration", "file": "styles.css", "selector": "nav", "property": "padding", "value": "16px 24px" }
+    },
+    {
+      "stepId": "preview-in-browser",
+      "title": "See it in the browser",
+      "instruction": "Open your page in the browser. In the Code Lab, click \"Live Preview\". In your own VS Code, right-click index.html, choose \"Reveal in File Explorer\", and double-click the file.",
+      "targetApp": "browser",
+      "uiTarget": "livePreview",
+      "file": "index.html",
+      "whyTitle": "Why check in a real browser?",
+      "whyExplanation": "The browser is the only judge that matters: it's what your visitors use. Get in the habit of checking there after every change.",
+      "check": { "kind": "manual" }
+    }
+  ]
+}

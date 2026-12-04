@@ -1,0 +1,145 @@
+[
+  {
+    "id": "web-fundamentals",
+    "title": "Zero to Web Developer",
+    "tagline": "HTML, CSS and JavaScript from an empty folder to a live website.",
+    "category": "Web",
+    "level": "Beginner",
+    "durationDays": 30,
+    "minutesPerDay": 45,
+    "project": "Personal portfolio with a working task list",
+    "tools": ["HTML", "CSS", "JS", "Git"],
+    "accent": "#e34f26",
+    "lessonIds": ["web-fundamentals-day-01"],
+    "modules": [
+      { "title": "How the web works", "days": 5, "topics": ["Files and folders", "HTML structure", "Links and images", "Semantic tags"] },
+      { "title": "CSS layout and Flexbox", "days": 5, "topics": ["Selectors", "Box model", "Flexbox", "Colors and fonts"] },
+      { "title": "Responsive design", "days": 4, "topics": ["Media queries", "Mobile-first", "CSS Grid"] },
+      { "title": "JavaScript basics", "days": 7, "topics": ["Variables", "Functions", "Arrays", "Objects", "Conditions and loops"] },
+      { "title": "DOM and events", "days": 5, "topics": ["Selecting elements", "Click events", "Forms", "Local storage"] },
+      { "title": "Ship it", "days": 4, "topics": ["Git commits", "GitHub", "GitHub Pages deploy"] }
+    ]
+  },
+  {
+    "id": "react-fullstack",
+    "title": "React Full-Stack: Task & Expense App",
+    "tagline": "Build and deploy a real full-stack app with React, Node and a database.",
+    "category": "Web",
+    "level": "Intermediate",
+    "durationDays": 30,
+    "minutesPerDay": 60,
+    "project": "Task & expense tracker with login and charts",
+    "tools": ["React", "TS", "Node", "SQL"],
+    "accent": "#61dafb",
+    "lessonIds": [],
+    "modules": [
+      { "title": "React fundamentals", "days": 6, "topics": ["Components", "Props", "JSX", "Lists"] },
+      { "title": "State and hooks", "days": 6, "topics": ["useState", "useEffect", "Custom hooks"] },
+      { "title": "Routing and forms", "days": 5, "topics": ["React Router", "Controlled forms", "Validation"] },
+      { "title": "Node and Express API", "days": 6, "topics": ["REST", "Routes", "Middleware", "Auth"] },
+      { "title": "Database", "days": 4, "topics": ["SQL schema", "Queries", "ORM"] },
+      { "title": "Deploy to Vercel", "days": 3, "topics": ["Environment variables", "CI", "Go live"] }
+    ]
+  },
+  {
+    "id": "python-backend",
+    "title": "Python for Backend",
+    "tagline": "Python from scratch to a deployed FastAPI service.",
+    "category": "Backend",
+    "level": "Beginner",
+    "durationDays": 30,
+    "minutesPerDay": 45,
+    "project": "Notes API with a database and docs",
+    "tools": ["Python", "FastAPI", "SQL"],
+    "accent": "#3776ab",
+    "lessonIds": [],
+    "modules": [
+      { "title": "Python basics", "days": 7, "topics": ["Variables", "Strings", "Lists", "Dictionaries", "Loops"] },
+      { "title": "Functions and modules", "days": 5, "topics": ["Functions", "Imports", "Virtual environments"] },
+      { "title": "Files and errors", "days": 4, "topics": ["Reading files", "Exceptions", "Debugging"] },
+      { "title": "FastAPI", "days": 7, "topics": ["Routes", "Models", "Validation", "Docs"] },
+      { "title": "SQL with Python", "days": 4, "topics": ["SQLite", "SQLModel"] },
+      { "title": "Deploy to Render", "days": 3, "topics": ["Requirements", "Deploy", "Logs"] }
+    ]
+  },
+  {
+    "id": "java-spring",
+    "title": "Java Spring Boot APIs",
+    "tagline": "Object-oriented Java and production-style REST APIs with Spring Boot.",
+    "category": "Backend",
+    "level": "Intermediate",
+    "durationDays": 30,
+    "minutesPerDay": 60,
+    "project": "Library management REST API",
+    "tools": ["Java", "Spring", "SQL"],
+    "accent": "#f89820",
+    "lessonIds": [],
+    "modules": [
+      { "title": "Java basics", "days": 8, "topics": ["Types", "Control flow", "Methods", "Collections"] },
+      { "title": "Object-oriented design", "days": 6, "topics": ["Classes", "Interfaces", "Inheritance"] },
+      { "title": "Spring Boot", "days": 8, "topics": ["Controllers", "Services", "Dependency injection"] },
+      { "title": "Data with JPA", "days": 5, "topics": ["Entities", "Repositories", "Relations"] },
+      { "title": "Test and deploy", "days": 3, "topics": ["JUnit", "Docker", "Deploy"] }
+    ]
+  },
+  {
+    "id": "flutter-mobile",
+    "title": "Flutter Mobile Apps",
+    "tagline": "Build a polished Android and iOS app from one codebase.",
+    "category": "Mobile",
+    "level": "Beginner",
+    "durationDays": 30,
+    "minutesPerDay": 45,
+    "project": "Habit tracker app",
+    "tools": ["Dart", "Flutter"],
+    "accent": "#02569b",
+    "lessonIds": [],
+    "modules": [
+      { "title": "Dart essentials", "days": 6, "topics": ["Variables", "Functions", "Classes", "Null safety"] },
+      { "title": "Widgets and layout", "days": 7, "topics": ["Rows and columns", "Lists", "Navigation"] },
+      { "title": "State management", "days": 6, "topics": ["setState", "Provider"] },
+      { "title": "Networking", "days": 5, "topics": ["HTTP", "JSON", "Loading states"] },
+      { "title": "Local storage", "days": 3, "topics": ["Shared preferences", "SQLite"] },
+      { "title": "Release", "days": 3, "topics": ["Icons", "Builds", "Store listing"] }
+    ]
+  },
+  {
+    "id": "node-api",
+    "title": "Node.js REST APIs",
+    "tagline": "Design, secure and test APIs with Node and Express.",
+    "category": "Backend",
+    "level": "Intermediate",
+    "durationDays": 21,
+    "minutesPerDay": 45,
+    "project": "Bookmarks API with authentication",
+    "tools": ["Node", "Express", "JS"],
+    "accent": "#539e43",
+    "lessonIds": [],
+    "modules": [
+      { "title": "JavaScript for Node", "days": 4, "topics": ["Modules", "Async/await", "Promises"] },
+      { "title": "npm and project setup", "days": 3, "topics": ["package.json", "Scripts", "Dependencies"] },
+      { "title": "Express", "days": 6, "topics": ["Routes", "Middleware", "Errors"] },
+      { "title": "Authentication", "days": 4, "topics": ["Hashing", "Sessions", "JWT"] },
+      { "title": "Test and deploy", "days": 4, "topics": ["Testing", "Logging", "Deploy"] }
+    ]
+  },
+  {
+    "id": "sql-data",
+    "title": "SQL & Databases",
+    "tagline": "Ask real questions of real data with SQL.",
+    "category": "Data",
+    "level": "Beginner",
+    "durationDays": 14,
+    "minutesPerDay": 30,
+    "project": "Analyze a movie database",
+    "tools": ["SQL", "SQLite"],
+    "accent": "#7c3aed",
+    "lessonIds": [],
+    "modules": [
+      { "title": "SELECT and filtering", "days": 4, "topics": ["SELECT", "WHERE", "ORDER BY"] },
+      { "title": "Joins", "days": 4, "topics": ["INNER JOIN", "LEFT JOIN"] },
+      { "title": "Aggregation", "days": 3, "topics": ["GROUP BY", "HAVING"] },
+      { "title": "Database design", "days": 3, "topics": ["Tables", "Keys", "Normalization"] }
+    ]
+  }
+]

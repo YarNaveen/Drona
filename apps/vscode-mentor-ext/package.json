@@ -1,0 +1,49 @@
+{
+  "name": "vscode-mentor-ext",
+  "displayName": "AI Visual Coding Mentor",
+  "description": "Companion extension for the AI Visual Coding Mentor desktop tutor: line highlights, live step verification and plain-English terminal errors.",
+  "publisher": "ai-mentor",
+  "version": "0.1.0",
+  "private": true,
+  "license": "UNLICENSED",
+  "engines": {
+    "vscode": "^1.93.0"
+  },
+  "categories": ["Education"],
+  "main": "./dist/extension.js",
+  "activationEvents": ["onStartupFinished"],
+  "contributes": {
+    "commands": [
+      { "command": "aiMentor.showMentor", "title": "AI Mentor: Show Mentor Bot" },
+      { "command": "aiMentor.tour", "title": "AI Mentor: Take the VS Code Tour" },
+      { "command": "aiMentor.reconnect", "title": "AI Mentor: Reconnect to Desktop Tutor" },
+      { "command": "aiMentor.showLog", "title": "AI Mentor: Show Log" }
+    ],
+    "configuration": {
+      "title": "AI Mentor",
+      "properties": {
+        "aiMentor.bridgePort": {
+          "type": "number",
+          "default": 47821,
+          "description": "Local port of the desktop tutor's bridge."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "build": "node esbuild.mjs",
+    "watch": "node esbuild.mjs --watch",
+    "typecheck": "tsc -p ."
+  },
+  "dependencies": {
+    "@mentor/curriculum-engine": "workspace:*",
+    "@mentor/mentor-bot": "workspace:*",
+    "@mentor/shared-protocol": "workspace:*",
+    "ws": "^8.18.0"
+  },
+  "devDependencies": {
+    "@types/vscode": "~1.93.0",
+    "@types/ws": "^8.5.13",
+    "esbuild": "^0.24.0"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Run Mentor Extension (playground)",
+      "type": "extensionHost",
+      "request": "launch",
+      "args": [
+        "--extensionDevelopmentPath=${workspaceFolder}/apps/vscode-mentor-ext",
+        "${workspaceFolder}/playground"
+      ],
+      "outFiles": ["${workspaceFolder}/apps/vscode-mentor-ext/dist/**/*.js"],
+      "preLaunchTask": "build-extension"
+    }
+  ]
+}

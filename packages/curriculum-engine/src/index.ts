@@ -1,0 +1,11 @@
+export type { Board, Course, CourseModule, DiagramName, LectureSlide, Lesson, LessonStep, TargetApp } from './types.ts';
+export { planSessions, parseLocalDate, parseLocalDateTime, toLocalDateString, toLocalDateTimeString, toICS } from './schedule.ts';
+export { explainLine, explainTerm } from './glossary.ts';
+export type { GlossaryEntry } from './glossary.ts';
+export type { ScheduleConfig, Session } from './schedule.ts';
+export { verify, locate, filesForCheck, normalizePath } from './verify.ts';
+export type { VerifyInput, VerifyResult } from './verify.ts';
+export { translateError, stripAnsi } from './errors.ts';
+export type { ErrorTranslation } from './errors.ts';
+export { describeLine, lint, lintCss, lintHtml } from './teacher/index.ts';
+export type { LineExplanation, Mistake, Piece, Severity } from './teacher/index.ts';

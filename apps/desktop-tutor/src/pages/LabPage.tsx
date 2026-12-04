@@ -1,0 +1,1141 @@
+import { useCallback, useEffect, useMemo, useReducer, useRef, useState, type FormEvent, type ReactNode } from 'react';
+import {
+  AlertTriangle,
+  ArrowLeft,
+  Blocks,
+  Check,
+  ChevronDown,
+  ChevronRight,
+  CircleX,
+  Eye,
+  FileCode2,
+  FilePlus2,
+  Files,
+  GitBranch,
+  Hand,
+  Info,
+  Lightbulb,
+  MessageSquareText,
+  MonitorCog,
+  MonitorPlay,
+  Play,
+  Presentation,
+  RotateCcw,
+  Search,
+  Sparkles,
+  Trash2,
+  Volume2,
+  VolumeX,
+  X,
+} from 'lucide-react';
+import type { Lesson, LessonStep } from '@mentor/curriculum-engine/types';
+import { locate, verify } from '@mentor/curriculum-engine/verify';
+import { describeLine, lint, type Mistake } from '@mentor/curriculum-engine/teacher';
+import { courseForLesson } from '../lib/courses';
+import { playChime } from '../lib/chime';
+import { navigate, trackPath } from '../lib/router';
+import { speak, type SpeakHandle } from '../lib/speech';
+import { readStored, writeStored } from '../lib/storage';
+import { initLessonState, lessonReducer, saveLessonState } from '../store/lessonMachine';
+import '../styles/lab.css';
+import { languageFor, setupMonaco, type monaco } from '../components/lab/monacoSetup';
+import { buildPreview } from '../components/lab/preview';
+import { WORKBENCH_TOUR } from '../components/lab/tour';
+import { DronaGuide, type GuideMessage, type GuideTarget, type Rect } from '../components/lab/DronaGuide';
+
+const ADVANCE_DELAY_MS = 1400;
+const filesKey = (lessonId: string) => `mentor.lab.${lessonId}.files`;
+const TOUR_SEEN_KEY = 'mentor.lab.tourSeen';
+const VOICE_KEY = 'mentor.lab.voice';
+const EXPLAIN_KEY = 'mentor.lab.explainAsType';
+
+type Files = Record<string, string>;
+type PanelTab = 'line' | 'file' | 'problems';
+/** What Drona is doing right now, from most to least important. */
+type GuideKind = 'tour' | 'show' | 'mistake' | 'praise' | 'step' | 'explain' | 'fixed';
+interface Guide {
+  kind: GuideKind;
+  msg: GuideMessage;
+  mistakeId?: string;
+}
+interface FileMistake extends Mistake {
+  file: string;
+  id: string;
+}
+
+const PRIORITY: Record<GuideKind, number> = { tour: 6, show: 5, mistake: 4, praise: 3, fixed: 2, step: 2, explain: 1 };
+const FILE_ICON_COLOR: Record<string, string> = { html: '#e34f26', css: '#2965f1', javascript: '#f7df1e', json: '#cbcb41' };
+const PRAISE = ['Nice! That’s exactly right.', 'Perfect, well done!', 'Yes! You got it.', 'Great work, that’s how a pro does it.', 'Spot on!'];
+const mistakeId = (file: string, m: Mistake) => `${file}|${m.title}`;
+
+const SeverityIcon = ({ s, size = 14 }: { s: Mistake['severity']; size?: number }) =>
+  s === 'error' ? <CircleX size={size} className="sev-error" /> : s === 'warning' ? <AlertTriangle size={size} className="sev-warning" /> : <Info size={size} className="sev-info" />;
+
+export default function LabPage({ lesson }: { lesson: Lesson }) {
+  const course = courseForLesson(lesson.id);
+  const [state, dispatch] = useReducer(lessonReducer, lesson, initLessonState);
+  const step = lesson.steps[state.index]!;
+
+  // ---- project files (Monaco models are the source of truth; this is a snapshot) ----
+  const [files, setFiles] = useState<Files>(() => readStored<Files>(filesKey(lesson.id), {}));
+  const [tabs, setTabs] = useState<string[]>(() => Object.keys(files).slice(0, 3));
+  const [active, setActive] = useState<string | null>(() => Object.keys(files)[0] ?? null);
+  const [explorerOpen, setExplorerOpen] = useState(() => step.uiTarget !== 'workbench.view.explorer');
+  const [previewOpen, setPreviewOpen] = useState(false);
+  const [panelTab, setPanelTab] = useState<PanelTab>('line');
+  const [cursor, setCursor] = useState({ line: 1, col: 1 });
+  const [creating, setCreating] = useState(false);
+  const [newName, setNewName] = useState('');
+  const [newError, setNewError] = useState('');
+  const [tour, setTour] = useState<number | null>(() => (readStored(TOUR_SEEN_KEY, false) ? null : 0));
+  const [revealCode, setRevealCode] = useState(false);
+  const [savedFlash, setSavedFlash] = useState(false);
+  const [voice, setVoiceState] = useState(() => readStored(VOICE_KEY, true));
+  const [explainAsType, setExplainState] = useState(() => readStored(EXPLAIN_KEY, true));
+  const [guide, setGuide] = useState<Guide | null>(null);
+  const [talking, setTalking] = useState(false);
+  const [celebrate, setCelebrate] = useState(0);
+
+  const hostRef = useRef<HTMLDivElement>(null);
+  const editorRef = useRef<monaco.editor.IStandaloneCodeEditor | null>(null);
+  const monacoRef = useRef<typeof monaco | null>(null);
+  const modelsRef = useRef(new Map<string, monaco.editor.ITextModel>());
+  const viewStates = useRef(new Map<string, monaco.editor.ICodeEditorViewState | null>());
+  const decoRef = useRef<monaco.editor.IEditorDecorationsCollection | null>(null);
+  const syncTimer = useRef(0);
+  const speechRef = useRef<SpeakHandle | null>(null);
+  const guideRef = useRef<Guide | null>(null);
+  guideRef.current = guide;
+  const lastTypedAt = useRef(0);
+  const editedLines = useRef(new Set<number>());
+  const explained = useRef(new Map<string, string>());
+  const announced = useRef(new Set<string>());
+
+  // ---------------------------------------------------------------- Drona
+  const setVoice = (v: boolean) => {
+    setVoiceState(v);
+    writeStored(VOICE_KEY, v);
+    if (!v) speechSynthesis?.cancel?.();
+  };
+  const setExplainAsType = (v: boolean) => {
+    setExplainState(v);
+    writeStored(EXPLAIN_KEY, v);
+  };
+
+  /** Drona flies to the target and explains. A lower-priority message never interrupts a higher one. */
+  const say = useCallback(
+    (kind: GuideKind, msg: GuideMessage, speech: string, opts: { force?: boolean; mistakeId?: string } = {}) => {
+      const current = guideRef.current;
+      if (!opts.force && current && PRIORITY[current.kind] > PRIORITY[kind]) return false;
+      const next: Guide = { kind, msg, mistakeId: opts.mistakeId };
+      guideRef.current = next;
+      setGuide(next);
+      speechRef.current?.cancel();
+      setTalking(true);
+      speechRef.current = speak(speech, { muted: !readStored(VOICE_KEY, true), rate: 1.02, onEnd: () => setTalking(false) });
+      return true;
+    },
+    [],
+  );
+
+  const hush = useCallback(() => {
+    speechRef.current?.cancel();
+    setTalking(false);
+    guideRef.current = null;
+    setGuide(null);
+  }, []);
+
+  useEffect(() => () => speechRef.current?.cancel(), []);
+
+  /** Measures a line of code on screen, so Drona can stand right next to it. */
+  const lineTarget = useCallback((line: number): GuideTarget => {
+    return (): Rect | null => {
+      const ed = editorRef.current;
+      const model = ed?.getModel();
+      const dom = ed?.getDomNode();
+      if (!ed || !model || !dom) return null;
+      const l = Math.min(Math.max(1, line), model.getLineCount());
+      const start = ed.getScrolledVisiblePosition({ lineNumber: l, column: model.getLineFirstNonWhitespaceColumn(l) || 1 });
+      const end = ed.getScrolledVisiblePosition({ lineNumber: l, column: model.getLineMaxColumn(l) });
+      if (!start) return null;
+      const box = dom.getBoundingClientRect();
+      if (start.top < -4 || start.top > box.height - 8) return null;
+      const width = Math.min(Math.max(48, (end?.left ?? start.left) - start.left + 8), 360);
+      return { left: box.left + start.left - 4, top: box.top + start.top, width, height: start.height };
+    };
+  }, []);
+
+  const revealLine = (line: number) => {
+    const ed = editorRef.current;
+    if (!ed) return;
+    ed.revealLineInCenterIfOutsideViewport(line, 1);
+  };
+
+  // ---------------------------------------------------------------- files & editor
+  const snapshot = useCallback(() => {
+    const out: Files = {};
+    for (const [name, model] of modelsRef.current) out[name] = model.getValue();
+    return out;
+  }, []);
+
+  const scheduleSync = useCallback(() => {
+    clearTimeout(syncTimer.current);
+    syncTimer.current = window.setTimeout(() => {
+      const snap = snapshot();
+      setFiles(snap);
+      writeStored(filesKey(lesson.id), snap);
+    }, 180);
+  }, [snapshot, lesson.id]);
+
+  const ensureModel = useCallback(
+    (name: string, value = '') => {
+      const m = monacoRef.current!;
+      let model = modelsRef.current.get(name);
+      if (model) return model;
+      const uri = m.Uri.parse(`file:///project/${name}`);
+      m.editor.getModel(uri)?.dispose();
+      model = m.editor.createModel(value, languageFor(name), uri);
+      model.updateOptions({ tabSize: 2, insertSpaces: true });
+      model.onDidChangeContent(scheduleSync);
+      modelsRef.current.set(name, model);
+      return model;
+    },
+    [scheduleSync],
+  );
+
+  // Explain a line the student just finished (cursor left it, or they paused).
+  const explainLineRef = useRef<(line: number) => void>(() => {});
+
+  useEffect(() => {
+    const m = setupMonaco();
+    monacoRef.current = m;
+    // Drona's own checks replace Monaco's built-in ones, which are written for experts.
+    m.languages.css.cssDefaults.setOptions({ ...m.languages.css.cssDefaults.options, validate: false });
+    for (const [name, text] of Object.entries(readStored<Files>(filesKey(lesson.id), {}))) ensureModel(name, text);
+    const editor = m.editor.create(hostRef.current!, {
+      model: null,
+      theme: 'mentor-dark',
+      automaticLayout: true,
+      fontSize: 15,
+      lineHeight: 23,
+      fontFamily: "'Cascadia Code', 'Fira Code', Consolas, 'Courier New', monospace",
+      fontLigatures: true,
+      minimap: { enabled: false },
+      glyphMargin: true,
+      scrollBeyondLastLine: false,
+      smoothScrolling: true,
+      cursorBlinking: 'smooth',
+      cursorSmoothCaretAnimation: 'on',
+      bracketPairColorization: { enabled: true },
+      guides: { bracketPairs: true, indentation: true },
+      padding: { top: 12 },
+      fixedOverflowWidgets: true,
+      renderLineHighlight: 'all',
+      tabSize: 2,
+      wordWrap: 'on',
+    });
+    editorRef.current = editor;
+    decoRef.current = editor.createDecorationsCollection();
+
+    let idleTimer = 0;
+    const updateCursor = () => {
+      const pos = editor.getPosition();
+      if (pos) setCursor({ line: pos.lineNumber, col: pos.column });
+    };
+    editor.onDidChangeCursorPosition((e) => setCursor({ line: e.position.lineNumber, col: e.position.column }));
+    let lastLine = 1;
+    editor.onDidChangeCursorSelection((e) => {
+      const line = e.selection.positionLineNumber;
+      if (line !== lastLine) {
+        const left = lastLine;
+        lastLine = line;
+        if (editedLines.current.has(left)) {
+          editedLines.current.delete(left);
+          window.setTimeout(() => explainLineRef.current(left), 350);
+        }
+      }
+    });
+    editor.onDidChangeModel(() => {
+      editedLines.current.clear();
+      lastLine = editor.getPosition()?.lineNumber ?? 1;
+      updateCursor();
+    });
+    editor.onDidChangeModelContent((e) => {
+      lastTypedAt.current = Date.now();
+      for (const c of e.changes) {
+        const added = c.text.split('\n').length - 1;
+        for (let l = c.range.startLineNumber; l <= c.range.startLineNumber + added; l++) editedLines.current.add(l);
+      }
+      updateCursor();
+      clearTimeout(idleTimer);
+      idleTimer = window.setTimeout(() => {
+        const line = editor.getPosition()?.lineNumber;
+        if (line && editedLines.current.has(line)) explainLineRef.current(line);
+      }, 2600);
+    });
+    editor.addCommand(m.KeyMod.CtrlCmd | m.KeyCode.KeyS, () => {
+      scheduleSync();
+      setSavedFlash(true);
+      setTimeout(() => setSavedFlash(false), 1200);
+    });
+    const models = modelsRef.current;
+    return () => {
+      clearTimeout(syncTimer.current);
+      clearTimeout(idleTimer);
+      editor.dispose();
+      for (const model of models.values()) model.dispose();
+      models.clear();
+      editorRef.current = null;
+    };
+  }, [lesson.id, ensureModel, scheduleSync]);
+
+  // ---- switch the editor to the active tab ----
+  useEffect(() => {
+    const editor = editorRef.current;
+    if (!editor) return;
+    const current = editor.getModel();
+    const currentName = [...modelsRef.current.entries()].find(([, mm]) => mm === current)?.[0];
+    if (currentName) viewStates.current.set(currentName, editor.saveViewState());
+    if (!active) {
+      editor.setModel(null);
+      return;
+    }
+    const model = ensureModel(active, files[active] ?? '');
+    if (model !== current) {
+      editor.setModel(model);
+      const vs = viewStates.current.get(active);
+      if (vs) editor.restoreViewState(vs);
+    }
+    editor.focus();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [active, ensureModel]);
+
+  // ---------------------------------------------------------------- mistakes
+  const mistakes = useMemo<FileMistake[]>(() => {
+    const out: FileMistake[] = [];
+    for (const [file, text] of Object.entries(files)) {
+      if (!text.trim()) continue;
+      for (const m of lint(text, languageFor(file))) out.push({ ...m, file, id: mistakeId(file, m) });
+    }
+    return out;
+  }, [files]);
+  const activeMistakes = useMemo(() => mistakes.filter((m) => m.file === active), [mistakes, active]);
+
+  // Squiggly underlines in the editor, with Drona's plain-English hover.
+  useEffect(() => {
+    const m = monacoRef.current;
+    if (!m) return;
+    const sev = { error: m.MarkerSeverity.Error, warning: m.MarkerSeverity.Warning, info: m.MarkerSeverity.Info };
+    for (const [name, model] of modelsRef.current) {
+      const max = model.getLineCount();
+      m.editor.setModelMarkers(
+        model,
+        'drona',
+        mistakes
+          .filter((x) => x.file === name)
+          .map((x) => {
+            const line = Math.min(Math.max(1, x.line), max);
+            const endCol = Math.max(x.endColumn, x.column + 1);
+            return {
+              startLineNumber: line,
+              endLineNumber: line,
+              startColumn: x.column,
+              endColumn: Math.min(endCol, model.getLineMaxColumn(line) + 1),
+              severity: sev[x.severity],
+              message: `${x.title}\n\n${x.explain}\n\nHow to fix it: ${x.fix}`,
+              source: 'Drona',
+            };
+          }),
+      );
+    }
+  }, [mistakes]);
+
+  const showMistake = useCallback(
+    (x: FileMistake, force = false) => {
+      announced.current.add(x.id);
+      if (x.file === active) revealLine(x.line);
+      const label = x.severity === 'error' ? 'Mistake' : x.severity === 'warning' ? 'Careful' : 'Tip';
+      say(
+        'mistake',
+        {
+          key: `m-${x.id}-${x.line}`,
+          target: x.file === active ? lineTarget(x.line) : `file:${x.file}`,
+          tone: x.severity === 'error' ? 'error' : x.severity === 'warning' ? 'warning' : 'info',
+          ring: true,
+          title: `${label} on line ${x.line}: ${x.title}`,
+          body: <p>{x.explain}</p>,
+          fix: x.fix,
+        },
+        `${label} on line ${x.line}. ${x.title} ${x.explain} How to fix it: ${x.fix}`,
+        { force, mistakeId: x.id },
+      );
+    },
+    [active, lineTarget, say],
+  );
+
+  // After the student pauses, fly to the newest mistake and explain it.
+  // Mistakes on the line being typed wait longer: half-typed code is not a mistake yet.
+  useEffect(() => {
+    if (tour !== null || !active) return;
+    const pick = (includeCursorLine: boolean) => {
+      if (Date.now() - lastTypedAt.current < 1200) return;
+      const cur = editorRef.current?.getPosition()?.lineNumber;
+      const next = activeMistakes.find(
+        (x) => x.severity !== 'info' && !announced.current.has(x.id) && (includeCursorLine || x.line !== cur),
+      );
+      if (next) showMistake(next);
+    };
+    const a = setTimeout(() => pick(false), 1500);
+    const b = setTimeout(() => pick(true), 4000);
+    return () => {
+      clearTimeout(a);
+      clearTimeout(b);
+    };
+  }, [activeMistakes, active, tour, showMistake]);
+
+  // When the mistake Drona is explaining gets fixed, say so.
+  useEffect(() => {
+    const g = guideRef.current;
+    if (!g?.mistakeId || g.kind !== 'mistake') return;
+    if (mistakes.some((x) => x.id === g.mistakeId)) return;
+    announced.current.delete(g.mistakeId);
+    say('fixed', { key: `fixed-${g.mistakeId}`, target: g.msg.target, tone: 'success', title: 'Fixed! 🎉', body: <p>That’s exactly how to correct it. Keep going.</p> }, 'Fixed! That is exactly how to correct it.', { force: true });
+    const t = setTimeout(() => guideRef.current?.kind === 'fixed' && hush(), 2600);
+    return () => clearTimeout(t);
+  }, [mistakes, say, hush]);
+
+  // Forget mistakes that are gone, so the same mistake made again is explained again.
+  useEffect(() => {
+    const live = new Set(mistakes.map((m) => m.id));
+    for (const id of announced.current) if (!live.has(id)) announced.current.delete(id);
+  }, [mistakes]);
+
+  // ---------------------------------------------------------------- explain as you type
+  explainLineRef.current = (line: number) => {
+    if (!explainAsType || tour !== null) return;
+    const ed = editorRef.current;
+    const model = ed?.getModel();
+    if (!ed || !model || line > model.getLineCount()) return;
+    const name = [...modelsRef.current.entries()].find(([, mm]) => mm === model)?.[0];
+    if (!name) return;
+    const lines = model.getLinesContent();
+    const text = lines[line - 1] ?? '';
+    if (!text.trim()) return;
+    const key = `${name}:${line}`;
+    if (explained.current.get(key) === text) return;
+    // A mistake on this line is more useful than a description of it.
+    const mistake = mistakes.find((x) => x.file === name && x.line === line && x.severity !== 'info');
+    if (mistake) return;
+    const d = describeLine(lines, line - 1, languageFor(name));
+    if (!d.summary) return;
+    explained.current.set(key, text);
+    say(
+      'explain',
+      {
+        key: `ex-${key}-${text}`,
+        target: lineTarget(line),
+        tone: 'info',
+        title: `Line ${line}`,
+        body: (
+          <>
+            <p className="pg-summary">{d.summary}</p>
+            {d.pieces.slice(0, 2).map((p) => (
+              <p key={p.kind + p.term} className="pg-piece">
+                <code>{p.term}</code> {p.what}
+              </p>
+            ))}
+          </>
+        ),
+      },
+      d.summary,
+    );
+  };
+
+  // ---------------------------------------------------------------- steps
+  useEffect(() => {
+    if (state.completed || step.check.kind === 'manual') {
+      decoRef.current?.clear();
+      return;
+    }
+    const input = { files, activeFile: active };
+    const result = verify(step.check, input);
+    dispatch({ type: 'progress', stepId: step.stepId, passed: result.passed, failures: result.failures });
+
+    const m = monacoRef.current;
+    const editor = editorRef.current;
+    if (!m || !editor) return;
+    if (step.file && step.file === active && !result.passed) {
+      const line = locate(step.check, input) ?? step.line ?? 1;
+      const max = editor.getModel()?.getLineCount() ?? 1;
+      const l = Math.min(Math.max(1, line), max);
+      decoRef.current?.set([
+        {
+          range: new m.Range(l, 1, l, 1),
+          options: {
+            isWholeLine: true,
+            className: 'mentor-line',
+            glyphMarginClassName: 'mentor-glyph',
+            glyphMarginHoverMessage: { value: `**Step ${state.index + 1}: ${step.title}**\n\n${step.instruction}` },
+          },
+        },
+      ]);
+    } else {
+      decoRef.current?.clear();
+    }
+  }, [files, active, step, state.completed, state.index]);
+
+  /** Where a step happens on screen, and what to tell the student there. */
+  const stepGuide = useCallback(
+    (s: LessonStep, fromShowMe: boolean): GuideMessage => {
+      const base = { key: `step-${s.stepId}-${fromShowMe}`, tone: 'step' as const, ring: fromShowMe };
+      if (s.uiTarget === 'workbench.view.explorer')
+        return { ...base, target: 'act-explorer', title: s.title, body: <p>{s.instruction} This icon opens the Explorer: the list of files in your project.</p> };
+      if (s.uiTarget === 'explorer.newFile') {
+        if (!explorerOpen) return { ...base, target: 'act-explorer', title: 'First, open the Explorer', body: <p>Click this icon to show your files. Then I’ll show you the New File button.</p> };
+        return { ...base, target: 'new-file', title: s.title, body: <p>{s.instruction} Click this button, type <code>{s.file ?? 'the file name'}</code> and press Enter.</p> };
+      }
+      if (s.uiTarget === 'livePreview') return { ...base, target: 'preview', title: s.title, body: <p>{s.instruction}</p> };
+      if (s.file && files[s.file] === undefined)
+        return { ...base, target: explorerOpen ? 'new-file' : 'act-explorer', title: `Create ${s.file} first`, body: <p>This step happens in <code>{s.file}</code>, which doesn’t exist yet. {explorerOpen ? 'Click New File and name it.' : 'Open the Explorer first.'}</p> };
+      if (s.file && s.file !== active)
+        return { ...base, target: `file:${s.file}`, title: `Open ${s.file}`, body: <p>This step happens in <code>{s.file}</code>. Click it to open it in the editor.</p> };
+      const line = s.file ? (locate(s.check, { files, activeFile: active }) ?? s.line ?? 1) : 1;
+      const body: ReactNode = (
+        <>
+          <p>{s.instruction}</p>
+          {s.expectedCode && <pre className="pg-code">{s.expectedCode}</pre>}
+          <p className="pg-why">
+            <b>Why?</b> {s.whyExplanation}
+          </p>
+        </>
+      );
+      const fileText = s.file ? (files[s.file] ?? '') : '';
+      return { ...base, target: fileText.trim() ? lineTarget(line) : 'editor', title: s.title, body };
+    },
+    [explorerOpen, files, active, lineTarget],
+  );
+
+  const stepSpeech = (s: LessonStep) => `${s.title}. ${s.instruction} ${s.whyTitle}. ${s.whyExplanation}`;
+
+  // Introduce each new step: fly to where it happens and explain it.
+  useEffect(() => {
+    if (state.completed || tour !== null) return;
+    const t = setTimeout(() => {
+      if (guideRef.current && PRIORITY[guideRef.current.kind] > PRIORITY.step) return;
+      revealLine(1);
+      say('step', stepGuide(step, false), stepSpeech(step), { force: true });
+    }, 450);
+    return () => clearTimeout(t);
+    // Only when the step itself changes, or the tour closes.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [step.stepId, state.completed, tour === null]);
+
+  // If the step is waiting on a file or button that moves, keep Drona pointing at the right place.
+  useEffect(() => {
+    const g = guideRef.current;
+    if (g?.kind !== 'step' || state.justPassed) return;
+    const next = stepGuide(step, Boolean(g.msg.ring));
+    if (typeof next.target === 'string' && next.target !== g.msg.target) say('step', next, next.title, { force: true });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [explorerOpen, active, Object.keys(files).join('|')]);
+
+  // pass → chime → praise → next step
+  useEffect(() => {
+    if (!state.justPassed) return;
+    playChime();
+    setCelebrate((c) => c + 1);
+    const words = PRAISE[state.index % PRAISE.length]!;
+    say('praise', { key: `praise-${step.stepId}`, target: null, tone: 'success', title: words, body: <p>{step.whyTitle}. Remember why: {step.whyExplanation}</p> }, words, { force: true });
+    const t = setTimeout(() => {
+      if (guideRef.current?.kind === 'praise') guideRef.current = null;
+      dispatch({ type: 'advance' });
+    }, ADVANCE_DELAY_MS);
+    return () => clearTimeout(t);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [state.justPassed]);
+
+  useEffect(() => saveLessonState(state), [state]);
+  useEffect(() => setRevealCode(false), [step.stepId]);
+  useEffect(() => {
+    if (!state.completed) return;
+    setPreviewOpen(true);
+    setCelebrate((c) => c + 1);
+    say(
+      'praise',
+      { key: 'done', target: null, tone: 'success', title: `Day ${lesson.day} complete!`, body: <p>You built this from an empty folder, and you know why every line is there. Look at it live in the preview.</p> },
+      `Day ${lesson.day} complete! You built this from an empty folder, and you know why every line is there.`,
+      { force: true },
+    );
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [state.completed]);
+
+  // ---------------------------------------------------------------- tour
+  useEffect(() => {
+    if (tour === null) return;
+    const stop = WORKBENCH_TOUR[tour]!;
+    say(
+      'tour',
+      {
+        key: `tour-${tour}`,
+        target: stop.target,
+        tone: 'tour',
+        dim: true,
+        title: stop.title,
+        body: <p>{stop.body}</p>,
+        nav: {
+          index: tour,
+          total: WORKBENCH_TOUR.length,
+          onPrev: () => setTour((t) => Math.max(0, (t ?? 0) - 1)),
+          onNext: () => setTour((t) => Math.min(WORKBENCH_TOUR.length - 1, (t ?? 0) + 1)),
+        },
+      },
+      `${stop.title}. ${stop.body}`,
+      { force: true },
+    );
+  }, [tour, say]);
+
+  const closeGuide = () => {
+    if (guideRef.current?.kind === 'tour') {
+      setTour(null);
+      writeStored(TOUR_SEEN_KEY, true);
+    }
+    hush();
+  };
+
+  // ---------------------------------------------------------------- actions
+  const openFile = (name: string) => {
+    setTabs((t) => (t.includes(name) ? t : [...t, name]));
+    setActive(name);
+  };
+
+  const closeTab = (name: string) => {
+    setTabs((t) => {
+      const next = t.filter((x) => x !== name);
+      if (active === name) setActive(next.at(-1) ?? null);
+      return next;
+    });
+  };
+
+  const toggleExplorer = () => {
+    setExplorerOpen((o) => !o);
+    if (!explorerOpen && step.uiTarget === 'workbench.view.explorer') dispatch({ type: 'confirmManual' });
+  };
+
+  const togglePreview = () => {
+    setPreviewOpen((o) => !o);
+    if (!previewOpen && step.uiTarget === 'livePreview') dispatch({ type: 'confirmManual' });
+  };
+
+  const createFile = (e: FormEvent) => {
+    e.preventDefault();
+    const name = newName.trim();
+    if (!/^[\w-]+(\.[\w-]+)*\.[a-z0-9]+$/i.test(name)) {
+      setNewError('Use a name with an ending, like index.html or styles.css');
+      return;
+    }
+    if (files[name] !== undefined) {
+      setNewError(`${name} already exists`);
+      return;
+    }
+    ensureModel(name, '');
+    const snap = snapshot();
+    setFiles(snap);
+    writeStored(filesKey(lesson.id), snap);
+    setCreating(false);
+    setNewName('');
+    setNewError('');
+    openFile(name);
+  };
+
+  const deleteFile = (name: string) => {
+    if (!window.confirm(`Delete ${name}? Its code will be gone.`)) return;
+    modelsRef.current.get(name)?.dispose();
+    modelsRef.current.delete(name);
+    closeTab(name);
+    const snap = snapshot();
+    setFiles(snap);
+    writeStored(filesKey(lesson.id), snap);
+  };
+
+  const resetProject = () => {
+    if (!window.confirm('Start this lab over? Your files for this class are deleted and the steps restart.')) return;
+    for (const model of modelsRef.current.values()) model.dispose();
+    modelsRef.current.clear();
+    explained.current.clear();
+    announced.current.clear();
+    setTabs([]);
+    setActive(null);
+    setFiles({});
+    writeStored(filesKey(lesson.id), {});
+    dispatch({ type: 'restart' });
+    setExplorerOpen(lesson.steps[0]?.uiTarget !== 'workbench.view.explorer');
+  };
+
+  const goToMistake = (x: FileMistake) => {
+    if (x.file !== active) openFile(x.file);
+    setTimeout(() => {
+      const ed = editorRef.current;
+      ed?.setPosition({ lineNumber: x.line, column: x.column });
+      ed?.focus();
+      revealLine(x.line);
+      setTimeout(() => showMistake(x, true), 120);
+    }, 60);
+  };
+
+  const showMe = () => {
+    revealLine(1);
+    say('show', stepGuide(step, true), stepSpeech(step), { force: true });
+  };
+
+  // ---------------------------------------------------------------- derived
+  const fileNames = Object.keys(files).sort();
+  const preview = useMemo(() => (previewOpen ? buildPreview(files) : null), [previewOpen, files]);
+  const lang = active ? languageFor(active) : 'plaintext';
+  const activeLines = useMemo(() => (active ? (files[active] ?? '').split('\n') : []), [files, active]);
+  const lineInfo = useMemo(() => {
+    const text = activeLines[cursor.line - 1] ?? '';
+    return { text, d: text.trim() ? describeLine(activeLines, cursor.line - 1, lang) : null };
+  }, [activeLines, cursor.line, lang]);
+  const lineMistakes = activeMistakes.filter((x) => x.line === cursor.line);
+  const stepIsManual = step.check.kind === 'manual';
+  const autoManual = step.uiTarget === 'workbench.view.explorer' || step.uiTarget === 'livePreview';
+  const errorCount = mistakes.filter((x) => x.severity === 'error').length;
+  const warnCount = mistakes.filter((x) => x.severity === 'warning').length;
+  const problemCount = mistakes.length + state.failures.length;
+
+  return (
+    <div className="codelab">
+      {/* ---------- title bar ---------- */}
+      <header className="lab-title">
+        <button className="lab-tbtn" onClick={() => navigate(`/class/${lesson.id}`)} title="Back to the classroom">
+          <ArrowLeft size={16} />
+        </button>
+        <span className="lab-brand">
+          <FileCode2 size={16} /> Code Lab
+        </span>
+        <span className="lab-name">
+          {course?.title} · Day {lesson.day}: {lesson.title}
+        </span>
+        <span className="spacer" />
+        <button className={`lab-toggle ${explainAsType ? 'on' : ''}`} onClick={() => setExplainAsType(!explainAsType)} aria-pressed={explainAsType} title="Drona explains each line after you write it">
+          <MessageSquareText size={15} /> Explain as I type
+        </button>
+        <button className={`lab-toggle ${voice ? 'on' : ''}`} onClick={() => setVoice(!voice)} aria-pressed={voice} title={voice ? 'Drona speaks out loud' : 'Drona only shows text'}>
+          {voice ? <Volume2 size={15} /> : <VolumeX size={15} />} Voice
+        </button>
+        <button className="lab-tbtn text" onClick={() => setTour(0)}>
+          <Sparkles size={15} /> Tour
+        </button>
+        <button className="lab-tbtn text" onClick={() => navigate(`/class/${lesson.id}`)}>
+          <Presentation size={15} /> Classroom
+        </button>
+        <button className="lab-tbtn text" onClick={() => navigate(`/learn/${lesson.id}`)} title="Do the same steps in the VS Code installed on your computer">
+          <MonitorCog size={15} /> My VS Code
+        </button>
+      </header>
+
+      <div className="lab-body">
+        {/* ---------- activity bar ---------- */}
+        <nav className="lab-activity" data-tour="activity" aria-label="Activity bar">
+          <button className={`act ${explorerOpen ? 'on' : ''}`} onClick={toggleExplorer} data-tour="act-explorer" title="Explorer (Ctrl+Shift+E)" aria-pressed={explorerOpen}>
+            <Files size={22} />
+          </button>
+          <button className="act" title="Search: available in your installed VS Code" disabled>
+            <Search size={22} />
+          </button>
+          <button className="act" title="Source Control: comes in the Git module" disabled>
+            <GitBranch size={22} />
+          </button>
+          <button className={`act ${previewOpen ? 'on' : ''}`} onClick={togglePreview} title="Run: Live Preview" aria-pressed={previewOpen}>
+            <Play size={22} />
+          </button>
+          <button className="act" title="Extensions: available in your installed VS Code" disabled>
+            <Blocks size={22} />
+          </button>
+        </nav>
+
+        {/* ---------- explorer ---------- */}
+        {explorerOpen && (
+          <aside className="lab-explorer" data-tour="explorer" aria-label="Explorer">
+            <div className="ex-head">
+              <span>Explorer</span>
+              <button className="ex-icon" onClick={resetProject} title="Start the lab over">
+                <RotateCcw size={14} />
+              </button>
+            </div>
+            <div className="ex-folder">
+              <ChevronDown size={15} />
+              <strong>MY-FIRST-SITE</strong>
+              <button className="ex-icon" data-tour="new-file" onClick={() => setCreating(true)} title="New File…">
+                <FilePlus2 size={15} />
+              </button>
+            </div>
+            <ul className="ex-files">
+              {fileNames.map((name) => {
+                const n = mistakes.filter((x) => x.file === name && x.severity !== 'info');
+                return (
+                  <li key={name}>
+                    <button className={`ex-file ${name === active ? 'on' : ''}`} onClick={() => openFile(name)} data-tour={`file:${name}`}>
+                      <span className="ex-dot" style={{ color: FILE_ICON_COLOR[languageFor(name)] ?? '#9aa0a6' }}>
+                        {name.split('.').pop()}
+                      </span>
+                      <span className={n.some((x) => x.severity === 'error') ? 'has-error' : n.length ? 'has-warning' : ''}>{name}</span>
+                      {n.length > 0 && <span className="ex-count">{n.length}</span>}
+                    </button>
+                    <button className="ex-del" onClick={() => deleteFile(name)} aria-label={`Delete ${name}`}>
+                      <Trash2 size={13} />
+                    </button>
+                  </li>
+                );
+              })}
+              {creating && (
+                <li>
+                  <form onSubmit={createFile} className="ex-new">
+                    <input
+                      autoFocus
+                      value={newName}
+                      placeholder="file name, e.g. index.html"
+                      onChange={(e) => {
+                        setNewName(e.target.value);
+                        setNewError('');
+                      }}
+                      onBlur={() => !newName && setCreating(false)}
+                      onKeyDown={(e) => e.key === 'Escape' && setCreating(false)}
+                      aria-label="New file name"
+                    />
+                    {newError && <span className="ex-err">{newError}</span>}
+                  </form>
+                </li>
+              )}
+              {fileNames.length === 0 && !creating && <li className="ex-empty">Empty folder. Click the New File icon above to make your first file.</li>}
+            </ul>
+          </aside>
+        )}
+
+        {/* ---------- editor + panel ---------- */}
+        <section className="lab-center">
+          <div className="lab-split">
+            <div className="lab-editor-col">
+              <div className="lab-tabs" data-tour="tabs" role="tablist">
+                {tabs.map((t) => (
+                  <div key={t} className={`lab-tab ${t === active ? 'on' : ''}`} role="tab" aria-selected={t === active}>
+                    <button onClick={() => setActive(t)}>
+                      <span className="ex-dot" style={{ color: FILE_ICON_COLOR[languageFor(t)] ?? '#9aa0a6' }}>
+                        {t.split('.').pop()}
+                      </span>
+                      {t}
+                    </button>
+                    <button className="tab-x" onClick={() => closeTab(t)} aria-label={`Close ${t}`}>
+                      <X size={13} />
+                    </button>
+                  </div>
+                ))}
+                <span className="spacer" />
+                <button className={`lab-golive ${previewOpen ? 'on' : ''}`} data-tour="preview" onClick={togglePreview}>
+                  <Eye size={14} /> {previewOpen ? 'Hide preview' : 'Live Preview'}
+                </button>
+              </div>
+              {active && (
+                <div className="lab-crumbs">
+                  my-first-site <ChevronRight size={12} /> {active}
+                  <span className="muted"> · line {cursor.line}</span>
+                </div>
+              )}
+              <div className="lab-editor" data-tour="editor">
+                <div ref={hostRef} className="monaco-host" style={{ visibility: active ? 'visible' : 'hidden' }} />
+                {!active && (
+                  <div className="lab-welcome">
+                    <FileCode2 size={64} strokeWidth={1} />
+                    <p>Open a file from the Explorer, or create one with the New File icon.</p>
+                    <dl>
+                      <dt>Ctrl + S</dt>
+                      <dd>Save (the lab also saves automatically)</dd>
+                      <dt>! then Tab</dt>
+                      <dd>Emmet: a full HTML page skeleton</dd>
+                      <dt>Ctrl + Space</dt>
+                      <dd>Show suggestions</dd>
+                      <dt>Alt + ↑ / ↓</dt>
+                      <dd>Move a line up or down</dd>
+                    </dl>
+                  </div>
+                )}
+              </div>
+            </div>
+
+            {previewOpen && (
+              <div className="lab-preview">
+                <div className="pv-bar">
+                  <span className="pv-url">my-first-site/index.html</span>
+                  <span className="pv-live">
+                    <span className="dot" /> Live
+                  </span>
+                </div>
+                {preview !== null ? (
+                  <iframe title="Live preview of index.html" sandbox="allow-scripts" srcDoc={preview} />
+                ) : (
+                  <div className="pv-empty">Create index.html and your page appears here.</div>
+                )}
+              </div>
+            )}
+          </div>
+
+          {/* ---------- bottom panel ---------- */}
+          <div className="lab-panel" data-tour="panel">
+            <div className="panel-tabs" role="tablist">
+              {(
+                [
+                  ['line', 'This line'],
+                  ['file', 'Whole file'],
+                  ['problems', 'Problems'],
+                ] as const
+              ).map(([id, label]) => (
+                <button key={id} role="tab" aria-selected={panelTab === id} className={panelTab === id ? 'on' : ''} onClick={() => setPanelTab(id)}>
+                  {label}
+                  {id === 'problems' && problemCount > 0 && <span className={`pt-badge ${errorCount ? 'err' : ''}`}>{problemCount}</span>}
+                </button>
+              ))}
+            </div>
+            <div className="panel-body">
+              {panelTab === 'line' &&
+                (active ? (
+                  <LineExplain line={cursor.line} text={lineInfo.text} d={lineInfo.d} mistakes={lineMistakes} />
+                ) : (
+                  <p className="panel-empty">Open a file and put your cursor on any line. I’ll explain what it does and why.</p>
+                ))}
+              {panelTab === 'file' && (
+                <WholeFile
+                  name={active}
+                  lines={activeLines}
+                  lang={lang}
+                  mistakes={activeMistakes}
+                  onPick={(line) => {
+                    editorRef.current?.setPosition({ lineNumber: line, column: 1 });
+                    revealLine(line);
+                    editorRef.current?.focus();
+                  }}
+                />
+              )}
+              {panelTab === 'problems' &&
+                (problemCount ? (
+                  <ul className="problems">
+                    {mistakes.map((x) => (
+                      <li key={x.id + x.line}>
+                        <button onClick={() => goToMistake(x)}>
+                          <SeverityIcon s={x.severity} />
+                          <span className="pb-main">
+                            <strong>{x.title}</strong>
+                            <span className="pb-fix">Fix: {x.fix}</span>
+                          </span>
+                          <span className="pb-where">
+                            {x.file}:{x.line}
+                          </span>
+                        </button>
+                      </li>
+                    ))}
+                    {state.failures.map((f) => (
+                      <li key={f}>
+                        <button onClick={showMe}>
+                          <Lightbulb size={14} className="sev-step" />
+                          <span className="pb-main">
+                            <strong>Step {state.index + 1}: not done yet</strong>
+                            <span className="pb-fix">{f}</span>
+                          </span>
+                          <span className="pb-where">{step.file ?? ''}</span>
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
+                ) : (
+                  <p className="panel-empty ok">
+                    <Check size={16} /> No problems. Your code is clean.
+                  </p>
+                ))}
+            </div>
+          </div>
+        </section>
+
+        {/* ---------- mentor ---------- */}
+        <aside className="lab-mentor" data-tour="mentor" aria-label="Your mentor">
+          <div className="lm-home" data-tour="mentor-home">
+            {guide && <span className="lm-away">Drona is explaining something on your screen…</span>}
+          </div>
+          {state.completed ? (
+            <div className="lm-card done">
+              <span className="done-mark" aria-hidden>
+                ✓
+              </span>
+              <h3>Day {lesson.day} complete!</h3>
+              <p>You built it from an empty folder, and you know why every line is there. Look at it live in the preview.</p>
+              <button className="btn" onClick={() => navigate(course ? trackPath(course.category, course.id) : '/')}>
+                See your course timeline
+              </button>
+              <button className="btn btn-quiet" onClick={() => dispatch({ type: 'restart' })}>
+                Practice again
+              </button>
+            </div>
+          ) : (
+            <div className={`lm-card ${state.justPassed ? 'passed' : ''}`}>
+              <div className="lm-progress">
+                <span>
+                  Step {state.index + 1} of {lesson.steps.length}
+                </span>
+                <span className="lm-bar">
+                  <span style={{ width: `${(state.passed.length / lesson.steps.length) * 100}%` }} />
+                </span>
+              </div>
+              <h3>
+                {state.justPassed ? (
+                  <>
+                    <Check size={18} /> Done!
+                  </>
+                ) : (
+                  step.title
+                )}
+              </h3>
+              <p className="lm-instr">{step.instruction}</p>
+              {step.expectedCode &&
+                (revealCode ? (
+                  <pre className="lm-code">{step.expectedCode}</pre>
+                ) : (
+                  <button className="link-btn" onClick={() => setRevealCode(true)}>
+                    Show me the code to type
+                  </button>
+                ))}
+              <div className="lm-why">
+                <Lightbulb size={15} /> <strong>{step.whyTitle}</strong>
+              </div>
+              <p className="lm-why-body">{step.whyExplanation}</p>
+              {!state.justPassed && state.failures.length > 0 && (
+                <ul className="lm-fail">
+                  {state.failures.slice(0, 2).map((f) => (
+                    <li key={f}>{f}</li>
+                  ))}
+                </ul>
+              )}
+              <div className="lm-actions">
+                <button className="btn btn-quiet" onClick={() => dispatch({ type: 'goto', index: state.index - 1 })} disabled={state.index === 0}>
+                  Back
+                </button>
+                <button className="btn btn-quiet" onClick={showMe}>
+                  <Hand size={15} /> Show me
+                </button>
+                {stepIsManual && !autoManual ? (
+                  <button className="btn" onClick={() => dispatch({ type: 'confirmManual' })}>
+                    I did it
+                  </button>
+                ) : (
+                  <button className="btn btn-quiet" onClick={() => dispatch({ type: 'advance' })} title="Skip this step">
+                    Skip
+                  </button>
+                )}
+              </div>
+              <p className="lm-live">
+                {stepIsManual ? (autoManual ? 'I notice when you do it.' : 'Tell me when you have done it.') : 'I check your code live as you type.'}
+              </p>
+            </div>
+          )}
+        </aside>
+      </div>
+
+      {/* ---------- status bar ---------- */}
+      <footer className="lab-status" data-tour="status">
+        <span className="st-accent">
+          <MonitorPlay size={13} /> AI Mentor
+        </span>
+        <button className="st-problems" onClick={() => setPanelTab('problems')} title="Show problems">
+          <CircleX size={13} /> {errorCount} <AlertTriangle size={13} /> {warnCount}
+        </button>
+        <span>
+          Step {Math.min(state.index + 1, lesson.steps.length)}/{lesson.steps.length}
+        </span>
+        <span className="spacer" />
+        {savedFlash && <span>Saved</span>}
+        {active && (
+          <>
+            <span>
+              Ln {cursor.line}, Col {cursor.col}
+            </span>
+            <span>Spaces: 2</span>
+            <span>UTF-8</span>
+            <span>{lang === 'plaintext' ? 'Plain Text' : lang.toUpperCase()}</span>
+          </>
+        )}
+        <span>Auto-saved</span>
+      </footer>
+
+      <DronaGuide message={guide?.msg ?? null} homeId="mentor-home" talking={talking} celebrateKey={celebrate || undefined} onClose={closeGuide} />
+    </div>
+  );
+}
+
+function LineExplain({ line, text, d, mistakes }: { line: number; text: string; d: ReturnType<typeof describeLine> | null; mistakes: FileMistake[] }) {
+  if (!text.trim()) return <p className="panel-empty">Line {line} is empty. Move your cursor onto a line of code and I’ll explain it.</p>;
+  return (
+    <div className="explain">
+      <div className="explain-line">
+        <span>Line {line}</span>
+        <code>{text.trim()}</code>
+      </div>
+      {d?.summary && <p className="explain-summary">{d.summary}</p>}
+      {mistakes.map((x) => (
+        <div key={x.id} className={`explain-mistake sev-${x.severity}`}>
+          <SeverityIcon s={x.severity} size={16} />
+          <div>
+            <strong>{x.title}</strong>
+            <p>{x.explain}</p>
+            <p className="em-fix">
+              <b>How to fix it:</b> {x.fix}
+            </p>
+          </div>
+        </div>
+      ))}
+      {d && d.pieces.length > 0 && (
+        <ul>
+          {d.pieces.map((p) => (
+            <li key={p.term + p.kind}>
+              <strong>{p.term}</strong> <span className="kind">{p.kind}</span>
+              <p>{p.what}</p>
+              <p className="ex-why">
+                <b>Why:</b> {p.why}
+              </p>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  );
+}
+
+function WholeFile({ name, lines, lang, mistakes, onPick }: { name: string | null; lines: string[]; lang: string; mistakes: FileMistake[]; onPick: (line: number) => void }) {
+  const rows = useMemo(
+    () =>
+      lines
+        .map((code, i) => ({ code, line: i + 1 }))
+        .filter((r) => r.code.trim())
+        .map((r) => ({ ...r, summary: describeLine(lines, r.line - 1, lang).summary })),
+    [lines, lang],
+  );
+  if (!name) return <p className="panel-empty">Open a file to get a line-by-line explanation of all of it.</p>;
+  if (!rows.length) return <p className="panel-empty">{name} is empty. Start typing and I’ll explain every line.</p>;
+  return (
+    <ol className="whole-file">
+      {rows.map((r) => {
+        const bad = mistakes.find((x) => x.line === r.line && x.severity !== 'info');
+        return (
+          <li key={r.line} className={bad ? `bad sev-${bad.severity}` : ''} onClick={() => onPick(r.line)}>
+            <span className="wf-ln">{r.line}</span>
+            <code>{r.code.trim()}</code>
+            <span className="wf-why">
+              {bad && (
+                <b className="wf-bad">
+                  <SeverityIcon s={bad.severity} size={13} /> {bad.title}{' '}
+                </b>
+              )}
+              {r.summary}
+            </span>
+          </li>
+        );
+      })}
+    </ol>
+  );
+}
