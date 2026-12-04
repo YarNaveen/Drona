@@ -22,7 +22,7 @@ export function CoursesPage({ search }: { search: string }) {
     <div className="page">
       <Breadcrumb items={[{ label: 'Dashboard', path: '/' }, { label: 'Courses' }]} count={list.length} />
       <h2 className="section-title">Learning tracks</h2>
-      <p className="muted lead">Hover a folder to peek inside. Every course is a real project, taught one class at a time.</p>
+      <p className="muted lead">Open a folder to see its courses. Every course is a real project, taught one class at a time.</p>
 
       <div className="tracks-row">
         {CATEGORIES.map((cat, i) => (

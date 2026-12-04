@@ -12,10 +12,12 @@ import {
   LayoutGrid,
   Library,
   LogOut,
+  Menu as MenuIcon,
   PencilLine,
   Plus,
   Search,
   Sparkles,
+  X,
 } from 'lucide-react';
 import type { Course } from '@mentor/curriculum-engine/types';
 import { signOut, type User } from '../lib/auth';
@@ -45,6 +47,16 @@ export const CATEGORY_LABEL: Record<Course['category'], string> = {
 export function AppShell({ user, route, search, onSearch, children }: Props) {
   useStoreVersion();
   const [collapsed, setCollapsed] = useState(false);
+  // Phones and small tablets: the sidebar becomes a slide-in drawer.
+  const [navOpen, setNavOpen] = useState(false);
+  const routeKey = JSON.stringify(route);
+  useEffect(() => setNavOpen(false), [routeKey]);
+  useEffect(() => {
+    if (!navOpen) return;
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setNavOpen(false);
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [navOpen]);
   const now = new Date();
   const states = courses.map((c) => ({ course: c, state: courseState(c, now) }));
   const upcoming = states
@@ -58,11 +70,15 @@ export function AppShell({ user, route, search, onSearch, children }: Props) {
     route.name === 'course' ? route.id : route.name === 'track' ? route.courseId : undefined;
 
   return (
-    <div className={`shell ${collapsed ? 'is-collapsed' : ''}`}>
+    <div className={`shell ${collapsed ? 'is-collapsed' : ''} ${navOpen ? 'nav-open' : ''}`}>
+      {navOpen && <div className="nav-backdrop" onClick={() => setNavOpen(false)} aria-hidden />}
       <aside className="sidebar" aria-label="Navigation">
         <div className="sb-head">
-          <button className="circle-btn" onClick={() => setCollapsed(!collapsed)} aria-label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}>
+          <button className="circle-btn sb-collapse" onClick={() => setCollapsed(!collapsed)} aria-label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}>
             {collapsed ? <ChevronsRight size={16} /> : <ChevronsLeft size={16} />}
+          </button>
+          <button className="circle-btn sb-close" onClick={() => setNavOpen(false)} aria-label="Close menu">
+            <X size={18} />
           </button>
           {!collapsed && (
             <span className="sb-brand">
@@ -139,6 +155,9 @@ export function AppShell({ user, route, search, onSearch, children }: Props) {
 
       <section className="main">
         <header className="topbar">
+          <button className="menu-btn" onClick={() => setNavOpen(true)} aria-label="Open menu" aria-expanded={navOpen}>
+            <MenuIcon size={22} />
+          </button>
           <div className="progress-chip">
             <span className="chip-orb" aria-hidden>
               <Sparkles size={18} />
@@ -161,6 +180,24 @@ export function AppShell({ user, route, search, onSearch, children }: Props) {
           </div>
         </header>
         <div className="main-scroll">{children}</div>
+        <nav className="mobile-tabs" aria-label="Main">
+          <button className={route.name === 'dashboard' ? 'on' : ''} onClick={() => navigate('/')}>
+            <LayoutGrid size={21} />
+            <span>Home</span>
+          </button>
+          <button className={route.name === 'courses' || route.name === 'track' || route.name === 'course' ? 'on' : ''} onClick={() => navigate('/courses')}>
+            <Library size={21} />
+            <span>Courses</span>
+          </button>
+          <button className={route.name === 'schedule' ? 'on' : ''} onClick={() => navigate('/schedule')}>
+            <CalendarDays size={21} />
+            <span>Schedule</span>
+          </button>
+          <button className={navOpen ? 'on' : ''} onClick={() => setNavOpen(true)}>
+            <MenuIcon size={21} />
+            <span>Menu</span>
+          </button>
+        </nav>
       </section>
     </div>
   );

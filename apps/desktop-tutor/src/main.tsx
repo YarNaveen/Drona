@@ -5,6 +5,7 @@ import { App } from './App';
 import './styles.css';
 import './styles/tracks.css';
 import './styles/classroom.css';
+import './styles/responsive.css';
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

@@ -42,8 +42,11 @@ interface Props {
   onClose: () => void;
 }
 
-const BOT = 112;
+const BOT_FULL = 112;
+const BOT_COMPACT = 72;
 const BUBBLE_W = 330;
+/** Below this width Drona switches to its phone layout. */
+const COMPACT_W = 700;
 
 function measure(target: GuideTarget | null): Rect | null {
   if (!target) return null;
@@ -82,9 +85,23 @@ export function DronaGuide({ message, homeId, talking, celebrateKey, onClose }: 
   const target = useTrackedRect(message?.target ?? null);
   const [flying, setFlying] = useState(false);
   const lastPos = useRef<{ x: number; y: number } | null>(null);
+  const bubbleRef = useRef<HTMLDivElement>(null);
+  const [bubbleH, setBubbleH] = useState(220);
+  const [, setViewport] = useState(0);
+  useEffect(() => {
+    const onResize = () => setViewport((n) => n + 1);
+    window.addEventListener('resize', onResize);
+    return () => window.removeEventListener('resize', onResize);
+  }, []);
+  useLayoutEffect(() => {
+    const h = bubbleRef.current?.offsetHeight;
+    if (h && Math.abs(h - bubbleH) > 2) setBubbleH(h);
+  });
 
   const vw = window.innerWidth;
   const vh = window.innerHeight;
+  const compact = vw < COMPACT_W;
+  const BOT = compact ? BOT_COMPACT : BOT_FULL;
   const clampX = (x: number) => Math.min(Math.max(8, x), vw - BOT - 8);
   const clampY = (y: number) => Math.min(Math.max(44, y), vh - BOT - 28);
 
@@ -112,6 +129,30 @@ export function DronaGuide({ message, homeId, talking, celebrateKey, onClose }: 
   x = clampX(x);
   y = clampY(y);
 
+  // ---- phone layout: a full-width bubble next to the target, Drona perched on its corner ----
+  let compactBubbleTop = 0;
+  if (compact) {
+    const bh = Math.min(bubbleH, vh * 0.55);
+    if (message) {
+      // The bubble goes on the side of the target with more room; Drona perches on the
+      // bubble's far edge, so neither covers the code being explained.
+      let below = true;
+      if (target) {
+        below = target.top + target.height / 2 < vh * 0.5;
+        compactBubbleTop = below ? Math.min(target.top + target.height + 14, vh - bh - BOT - 40) : Math.max(52 + BOT - 16, target.top - bh - 14);
+      } else {
+        compactBubbleTop = vh - bh - 96;
+        below = false;
+      }
+      compactBubbleTop = Math.max(52, compactBubbleTop);
+      x = vw - BOT - 10;
+      y = below ? compactBubbleTop + bh - 18 : compactBubbleTop - BOT + 16;
+    } else {
+      x = vw - BOT - 8;
+      y = vh - BOT - 92;
+    }
+  }
+
   useEffect(() => {
     const prev = lastPos.current;
     lastPos.current = { x, y };
@@ -138,7 +179,10 @@ export function DronaGuide({ message, homeId, talking, celebrateKey, onClose }: 
   // ---- where the bubble goes: beside Drona, away from the target ----
   let bx = 0;
   let by = 0;
-  if (message) {
+  if (message && compact) {
+    bx = 8;
+    by = compactBubbleTop;
+  } else if (message) {
     const targetCenter = target ? target.left + target.width / 2 : vw / 2;
     const away = target && target.width <= 380 ? (targetCenter < x ? 'right' : 'left') : 'left';
     bx = away === 'right' ? x + BOT + 6 : x - BUBBLE_W - 6;
@@ -160,13 +204,24 @@ export function DronaGuide({ message, homeId, talking, celebrateKey, onClose }: 
         />
       )}
 
-      <div className={`pg-bot ${flying ? 'flying' : ''} ${message ? 'speaking' : ''}`} style={{ transform: `translate(${x}px, ${y}px)` }} aria-hidden>
+      <div
+        className={`pg-bot ${flying ? 'flying' : ''} ${message ? 'speaking' : ''}`}
+        style={{ transform: `translate(${x}px, ${y}px)`, width: BOT, height: BOT }}
+        aria-hidden
+      >
         <MentorBot className="pg-canvas" look={look} talking={talking} celebrateKey={celebrateKey} label="Drona" />
         <span className="pg-shadow" />
       </div>
 
       {message && (
-        <div key={message.key} className={`pg-bubble tone-${message.tone}`} style={{ left: bx, top: by, width: BUBBLE_W }} role="status" aria-live="polite">
+        <div
+          key={message.key}
+          ref={bubbleRef}
+          className={`pg-bubble tone-${message.tone} ${compact ? 'compact' : ''}`}
+          style={{ left: bx, top: by, width: compact ? vw - 16 : BUBBLE_W }}
+          role="status"
+          aria-live="polite"
+        >
           <div className="pg-head">
             <strong>{message.title}</strong>
             {message.nav && (

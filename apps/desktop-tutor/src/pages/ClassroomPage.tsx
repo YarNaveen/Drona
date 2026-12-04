@@ -16,6 +16,8 @@ import {
   Volume2,
   VolumeX,
   X,
+  Maximize2,
+  Minimize2,
 } from 'lucide-react';
 import type { Board, LectureSlide, Lesson } from '@mentor/curriculum-engine/types';
 import { courseForLesson } from '../lib/courses';
@@ -77,6 +79,14 @@ export function ClassroomPage({ lesson }: { lesson: Lesson }) {
   const [wordAt, setWordAt] = useState(-1);
   const [muted, setMuted] = useStoredState('mentor.class.muted', false);
   const [captions, setCaptions] = useStoredState('mentor.class.captions', true);
+  // Phones: the board can be opened full screen (turned sideways when the phone is upright).
+  const [bigBoard, setBigBoard] = useState(false);
+  const [viewport, setViewport] = useState(() => ({ w: window.innerWidth, h: window.innerHeight }));
+  useEffect(() => {
+    const onResize = () => setViewport({ w: window.innerWidth, h: window.innerHeight });
+    window.addEventListener('resize', onResize);
+    return () => window.removeEventListener('resize', onResize);
+  }, []);
 
   const slide = slides[slideIndex]!;
   const sentence = sentences[slideIndex]?.[sentenceIndex] ?? '';
@@ -173,6 +183,23 @@ export function ClassroomPage({ lesson }: { lesson: Lesson }) {
   }, [phase, slideIndex, goTo]);
 
   const scale = rect ? rect.width / BOARD_W : 0;
+  // The board reads poorly below ~0.55 scale: offer the full-screen board there.
+  const smallBoard = scale > 0 && scale < 0.55;
+  const portrait = viewport.h > viewport.w;
+  const bigScale = portrait
+    ? Math.min((viewport.w - 24) / BOARD_H, (viewport.h - 150) / BOARD_W)
+    : Math.min((viewport.w - 24) / BOARD_W, (viewport.h - 130) / BOARD_H);
+
+  const boardContent =
+    phase === 'arriving' || phase === 'ready' ? (
+      <div className="board-surface b-waiting">
+        <span className="b-kicker">{course?.title ?? 'Class'}</span>
+        <h2 className="b-title">Day {lesson.day}</h2>
+        <p className="b-sub">{lesson.title}</p>
+      </div>
+    ) : (
+      <BoardView key={slide.id} board={slide.board} sentence={sentenceIndex} />
+    );
 
   return (
     <div className="classroom">
@@ -180,19 +207,27 @@ export function ClassroomPage({ lesson }: { lesson: Lesson }) {
 
       {rect && (
         <div
-          className="board-overlay"
+          className={`board-overlay ${smallBoard ? 'tappable' : ''}`}
           style={{ left: rect.left, top: rect.top, width: BOARD_W, height: BOARD_H, transform: `scale(${scale})` }}
           aria-live="polite"
+          onClick={smallBoard ? () => setBigBoard(true) : undefined}
         >
-          {phase === 'arriving' || phase === 'ready' ? (
-            <div className="board-surface b-waiting">
-              <span className="b-kicker">{course?.title ?? 'Class'}</span>
-              <h2 className="b-title">Day {lesson.day}</h2>
-              <p className="b-sub">{lesson.title}</p>
-            </div>
-          ) : (
-            <BoardView key={slide.id} board={slide.board} sentence={sentenceIndex} />
-          )}
+          {!bigBoard && boardContent}
+        </div>
+      )}
+
+      {bigBoard && (
+        <div className="board-big" role="dialog" aria-label="Board, full screen">
+          <div
+            className={`board-big-stage ${portrait ? 'turned' : ''}`}
+            style={{ width: BOARD_W, height: BOARD_H, transform: `translate(-50%, -50%) ${portrait ? 'rotate(90deg)' : ''} scale(${bigScale})` }}
+          >
+            {boardContent}
+          </div>
+          {portrait && <p className="board-big-hint">Turn your phone sideways to read the board</p>}
+          <button className="class-btn board-big-close" onClick={() => setBigBoard(false)} aria-label="Close full-screen board">
+            <Minimize2 size={18} />
+          </button>
         </div>
       )}
 
@@ -277,9 +312,14 @@ export function ClassroomPage({ lesson }: { lesson: Lesson }) {
               />
             ))}
           </div>
-          <button className="class-btn" onClick={() => goTo(slideIndex)} title="Explain this board again" aria-label="Explain this board again">
+          <button className="class-btn replay-btn" onClick={() => goTo(slideIndex)} title="Explain this board again" aria-label="Explain this board again">
             <RotateCcw size={17} />
           </button>
+          {smallBoard && (
+            <button className="class-btn" onClick={() => setBigBoard(!bigBoard)} aria-pressed={bigBoard} title="Full-screen board" aria-label="Full-screen board">
+              {bigBoard ? <Minimize2 size={17} /> : <Maximize2 size={17} />}
+            </button>
+          )}
           <button
             className="hand-btn"
             onClick={() => {

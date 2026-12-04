@@ -76,7 +76,7 @@ export function CourseTable({ courses }: { courses: Course[] }) {
               <span role="cell" className="muted">
                 {course.durationDays} days · {course.minutesPerDay}m
               </span>
-              <span role="cell" className="muted">
+              <span role="cell" className={`muted td-next ${state.next ? '' : 'none'}`}>
                 {state.next ? `${dayLabel(state.next.start)}, ${formatTime(state.next.start)}` : '—'}
               </span>
               <span role="cell">

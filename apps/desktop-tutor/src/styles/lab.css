@@ -64,7 +64,7 @@
 
 .lab-preview { width: 42%; min-width: 300px; display: flex; flex-direction: column; border-left: 1px solid #2b2b2b; background: #fff; animation: slide-in-right 0.25s ease-out; }
 .pv-bar { display: flex; align-items: center; gap: 8px; height: 35px; flex: none; padding: 0 10px; background: #1f1f1f; border-bottom: 1px solid #2b2b2b; }
-.pv-url { flex: 1; padding: 3px 10px; border-radius: 6px; background: #2b2b2b; color: #ccc; font-size: 12px; }
+.pv-url { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: 3px 10px; border-radius: 6px; background: #2b2b2b; color: #ccc; font-size: 12px; }
 .pv-live { display: inline-flex; align-items: center; gap: 6px; color: #86efac; font-size: 12px; font-weight: 600; }
 .pv-live .dot { width: 7px; height: 7px; border-radius: 50%; background: #22c55e; animation: blink 1.6s infinite; }
 .lab-preview iframe { flex: 1; width: 100%; border: 0; background: #fff; }
@@ -182,7 +182,7 @@
 @keyframes pg-pulse { 50% { opacity: 0.65; } }
 
 .pg-bot { position: fixed; left: 0; top: 0; z-index: 82; width: 112px; height: 112px; pointer-events: none; transition: transform 0.7s cubic-bezier(0.34, 1.2, 0.4, 1); will-change: transform; }
-.pg-canvas { display: block; width: 112px; height: 112px; filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.45)); }
+.pg-canvas { display: block; width: 100%; height: 100%; filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.45)); }
 .pg-bot.flying .pg-canvas { animation: pg-fly 0.7s ease-in-out; }
 .pg-bot.speaking .pg-canvas { animation: pg-hover 2.6s ease-in-out infinite; }
 .pg-shadow { position: absolute; left: 30px; right: 30px; bottom: -2px; height: 8px; border-radius: 50%; background: radial-gradient(rgba(124, 92, 240, 0.5), transparent 70%); }
@@ -215,8 +215,98 @@
 .pg-btn.primary { border-color: #6d3df5; background: #6d3df5; color: #fff; }
 .pg-btn.primary:hover { background: #5b2ee0; }
 
+/* ---------- shared bits that only show on small screens ---------- */
+.codelab { height: 100dvh; bottom: auto; }
+.lm-handle, .pv-close { display: none; }
+.lab-panel.collapsed { height: 34px; }
+.lab-panel.collapsed .panel-body { display: none; }
+
+/* ---------- tablets: the Explorer slides over the editor ---------- */
 @media (max-width: 1180px) {
-  .lab-mentor { width: 290px; }
-  .lab-explorer { width: 200px; }
   .lab-name { display: none; }
+  .lab-mentor { width: 300px; }
+  .lab-body { position: relative; }
+  .lab-explorer {
+    position: absolute;
+    z-index: 30;
+    top: 0;
+    bottom: 0;
+    left: 48px;
+    width: min(270px, 78vw);
+    box-shadow: 18px 0 40px rgba(0, 0, 0, 0.45);
+  }
+  .ex-file { height: 34px; font-size: 14px; }
+  .ex-icon { width: 30px; height: 30px; }
+  .lab-tab > button:first-child { padding: 0 6px 0 14px; }
+  .tab-x { width: 28px; height: 28px; }
+}
+
+/* ---------- phones and portrait tablets ---------- */
+@media (max-width: 900px) {
+  .lab-title { gap: 4px; padding: 0 6px; height: 44px; }
+  .lab-title .lbl { display: none; }
+  .lab-toggle { width: 34px; height: 34px; padding: 0; justify-content: center; border-radius: 10px; }
+  .lab-tbtn { height: 34px; }
+  .lab-tbtn.text { padding: 0 8px; }
+
+  /* Live Preview opens over the code, full size. */
+  .lab-split { position: relative; }
+  .lab-preview { position: absolute; z-index: 25; inset: 0; width: auto; min-width: 0; border-left: 0; }
+  .pv-close { display: inline-flex; align-items: center; gap: 4px; height: 26px; padding: 0 10px; border: 1px solid #3c3c3c; border-radius: 6px; background: #2b2b2b; color: #fff; font-size: 12.5px; }
+
+  .lab-panel { height: min(34dvh, 220px); }
+  .panel-tabs button { height: 30px; }
+  .panel-body { padding: 4px 14px 12px; }
+  .explain-summary { font-size: 14.5px; }
+  .whole-file li { grid-template-columns: 26px minmax(0, 1fr); }
+  .whole-file li .wf-why { grid-column: 2; }
+
+  /* The mentor panel becomes a bottom sheet: a handle you tap to pull it up. */
+  .lab-mentor {
+    position: fixed;
+    z-index: 40;
+    left: 0;
+    right: 0;
+    bottom: 24px;
+    width: auto;
+    max-height: min(72dvh, 620px);
+    border-left: 0;
+    border-radius: 18px 18px 0 0;
+    box-shadow: 0 -16px 40px rgba(0, 0, 0, 0.45);
+    transform: translateY(calc(100% - 56px));
+    transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+    overflow: hidden;
+  }
+  .lab-mentor.open { transform: none; overflow-y: auto; }
+  .lm-handle {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    min-height: 56px;
+    padding: 10px 16px 8px;
+    border: 0;
+    background: #241c3a;
+    color: #fff;
+    text-align: left;
+  }
+  .lm-grip { position: absolute; top: 5px; left: 50%; width: 38px; height: 4px; margin-left: -19px; border-radius: 2px; background: rgba(255, 255, 255, 0.3); }
+  .lm-handle-text { flex: 1; display: flex; flex-direction: column; min-width: 0; line-height: 1.25; }
+  .lm-handle-text small { color: #c4b5fd; font-size: 11.5px; font-weight: 600; }
+  .lm-handle-text strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14.5px; }
+  .lm-handle svg { transition: transform 0.2s; }
+  .lm-handle svg.flip { transform: rotate(180deg); }
+  .lab-mentor .lm-home { display: none; }
+  .lab-mentor .lm-card { margin: 12px; }
+  /* Leave room under the editor for the sheet's handle. */
+  .lab-center { padding-bottom: 56px; }
+
+  .lab-status { position: relative; z-index: 45; gap: 10px; }
+  .lab-status .st-wide { display: none; }
+
+  .pg-bubble.compact { padding: 12px 14px 10px; border-radius: 14px; font-size: 13.5px; max-height: 55dvh; }
+  .pg-bubble.compact .pg-head strong { font-size: 14.5px; }
 }

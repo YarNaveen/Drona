@@ -326,9 +326,22 @@ export function createClassroomScene(canvas: HTMLCanvasElement): ClassroomScene 
     if (!w || !h) return;
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
-    // Keep the whole board in view on narrow screens by widening the lens.
-    const need = (BOARD.w + 2.2) / (2 * (CAMERA.z - BOARD.z) * camera.aspect);
+    // Narrow screens (phones, portrait tablets): aim at the middle of "board + Drona"
+    // and widen the lens just enough that both fit, so nothing is cut off.
+    // Drona stands nearer the camera than the board, so measure each at its own depth.
+    const left = BOARD.x - BOARD.w / 2 - 0.3;
+    const right = BOT_SPOT.x + 0.75;
+    const dBoard = CAMERA.z - BOARD.z;
+    const dBot = CAMERA.z - BOT_SPOT.z;
+    const halfTan = (cx: number) => Math.max((cx - left) / dBoard, (right - cx) / dBot);
+    const tanDefault = Math.tan(THREE.MathUtils.degToRad(CAMERA.fov) / 2) * camera.aspect;
+    const fitsDefault = tanDefault >= halfTan(CAMERA.x);
+    // Centre that balances both edges: (cx - left)/dBoard = (right - cx)/dBot.
+    const cx = fitsDefault ? CAMERA.x : (left * dBot + right * dBoard) / (dBot + dBoard);
+    const need = fitsDefault ? 0 : halfTan(cx) / camera.aspect;
     camera.fov = Math.max(CAMERA.fov, THREE.MathUtils.radToDeg(2 * Math.atan(need)));
+    camera.position.set(cx, CAMERA.y, CAMERA.z);
+    camera.lookAt(cx, CAMERA.y, 0);
     camera.updateProjectionMatrix();
     resizeListeners.forEach((l) => l());
   };

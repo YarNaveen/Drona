@@ -65,6 +65,9 @@ interface FileMistake extends Mistake {
   id: string;
 }
 
+/** Tablets and phones, where side panels slide over the editor. */
+const isNarrow = () => window.matchMedia('(max-width: 1180px)').matches;
+
 const PRIORITY: Record<GuideKind, number> = { tour: 6, show: 5, mistake: 4, praise: 3, fixed: 2, step: 2, explain: 1 };
 const FILE_ICON_COLOR: Record<string, string> = { html: '#e34f26', css: '#2965f1', javascript: '#f7df1e', json: '#cbcb41' };
 const PRAISE = ['Nice! That’s exactly right.', 'Perfect, well done!', 'Yes! You got it.', 'Great work, that’s how a pro does it.', 'Spot on!'];
@@ -82,7 +85,13 @@ export default function LabPage({ lesson }: { lesson: Lesson }) {
   const [files, setFiles] = useState<Files>(() => readStored<Files>(filesKey(lesson.id), {}));
   const [tabs, setTabs] = useState<string[]>(() => Object.keys(files).slice(0, 3));
   const [active, setActive] = useState<string | null>(() => Object.keys(files)[0] ?? null);
-  const [explorerOpen, setExplorerOpen] = useState(() => step.uiTarget !== 'workbench.view.explorer');
+  // Tablets and phones: the Explorer slides over the editor instead of taking its width.
+  const [explorerOpen, setExplorerOpen] = useState(
+    () => step.uiTarget !== 'workbench.view.explorer' && !(isNarrow() && Object.keys(files).length > 0),
+  );
+  // Phones: the mentor panel is a bottom sheet, and the explain panel can fold away.
+  const [mentorOpen, setMentorOpen] = useState(false);
+  const [panelCollapsed, setPanelCollapsed] = useState(() => window.innerWidth < 600);
   const [previewOpen, setPreviewOpen] = useState(false);
   const [panelTab, setPanelTab] = useState<PanelTab>('line');
   const [cursor, setCursor] = useState({ line: 1, col: 1 });
@@ -148,6 +157,12 @@ export default function LabPage({ lesson }: { lesson: Lesson }) {
   }, []);
 
   useEffect(() => () => speechRef.current?.cancel(), []);
+
+  // Phones: when Drona has something to show, the step sheet gets out of the way.
+  useEffect(() => {
+    if (guide && window.innerWidth <= 900) setMentorOpen(false);
+  }, [guide]);
+  const previewOpenRef = useRef(false);
 
   /** Measures a line of code on screen, so Drona can stand right next to it. */
   const lineTarget = useCallback((line: number): GuideTarget => {
@@ -244,6 +259,13 @@ export default function LabPage({ lesson }: { lesson: Lesson }) {
     });
     editorRef.current = editor;
     decoRef.current = editor.createDecorationsCollection();
+    // Smaller screens: slightly smaller text, narrower gutter, no folding arrows.
+    const fit = () => {
+      const small = window.innerWidth < 600;
+      editor.updateOptions({ fontSize: small ? 14 : 15, lineHeight: small ? 21 : 23, lineNumbersMinChars: small ? 2 : 4, folding: !small, lineDecorationsWidth: small ? 4 : 10 });
+    };
+    fit();
+    window.addEventListener('resize', fit);
 
     let idleTimer = 0;
     const updateCursor = () => {
@@ -288,6 +310,7 @@ export default function LabPage({ lesson }: { lesson: Lesson }) {
     });
     const models = modelsRef.current;
     return () => {
+      window.removeEventListener('resize', fit);
       clearTimeout(syncTimer.current);
       clearTimeout(idleTimer);
       editor.dispose();
@@ -387,6 +410,8 @@ export default function LabPage({ lesson }: { lesson: Lesson }) {
     if (tour !== null || !active) return;
     const pick = (includeCursorLine: boolean) => {
       if (Date.now() - lastTypedAt.current < 1200) return;
+      // Phones: the preview covers the code, so wait until the student is back in it.
+      if (previewOpenRef.current && window.innerWidth <= 900) return;
       const cur = editorRef.current?.getPosition()?.lineNumber;
       const next = activeMistakes.find(
         (x) => x.severity !== 'info' && !announced.current.has(x.id) && (includeCursorLine || x.line !== cur),
@@ -620,6 +645,7 @@ export default function LabPage({ lesson }: { lesson: Lesson }) {
   const openFile = (name: string) => {
     setTabs((t) => (t.includes(name) ? t : [...t, name]));
     setActive(name);
+    if (isNarrow()) setExplorerOpen(false);
   };
 
   const closeTab = (name: string) => {
@@ -636,6 +662,7 @@ export default function LabPage({ lesson }: { lesson: Lesson }) {
   };
 
   const togglePreview = () => {
+    if (!previewOpen && window.innerWidth <= 900 && guideRef.current?.kind !== 'tour') hush();
     setPreviewOpen((o) => !o);
     if (!previewOpen && step.uiTarget === 'livePreview') dispatch({ type: 'confirmManual' });
   };
@@ -697,12 +724,14 @@ export default function LabPage({ lesson }: { lesson: Lesson }) {
   };
 
   const showMe = () => {
+    setMentorOpen(false);
     revealLine(1);
     say('show', stepGuide(step, true), stepSpeech(step), { force: true });
   };
 
   // ---------------------------------------------------------------- derived
   const fileNames = Object.keys(files).sort();
+  previewOpenRef.current = previewOpen;
   const preview = useMemo(() => (previewOpen ? buildPreview(files) : null), [previewOpen, files]);
   const lang = active ? languageFor(active) : 'plaintext';
   const activeLines = useMemo(() => (active ? (files[active] ?? '').split('\n') : []), [files, active]);
@@ -732,19 +761,19 @@ export default function LabPage({ lesson }: { lesson: Lesson }) {
         </span>
         <span className="spacer" />
         <button className={`lab-toggle ${explainAsType ? 'on' : ''}`} onClick={() => setExplainAsType(!explainAsType)} aria-pressed={explainAsType} title="Drona explains each line after you write it">
-          <MessageSquareText size={15} /> Explain as I type
+          <MessageSquareText size={15} /> <span className="lbl">Explain as I type</span>
         </button>
         <button className={`lab-toggle ${voice ? 'on' : ''}`} onClick={() => setVoice(!voice)} aria-pressed={voice} title={voice ? 'Drona speaks out loud' : 'Drona only shows text'}>
-          {voice ? <Volume2 size={15} /> : <VolumeX size={15} />} Voice
+          {voice ? <Volume2 size={15} /> : <VolumeX size={15} />} <span className="lbl">Voice</span>
         </button>
         <button className="lab-tbtn text" onClick={() => setTour(0)}>
-          <Sparkles size={15} /> Tour
+          <Sparkles size={15} /> <span className="lbl">Tour</span>
         </button>
         <button className="lab-tbtn text" onClick={() => navigate(`/class/${lesson.id}`)}>
-          <Presentation size={15} /> Classroom
+          <Presentation size={15} /> <span className="lbl">Classroom</span>
         </button>
         <button className="lab-tbtn text" onClick={() => navigate(`/learn/${lesson.id}`)} title="Do the same steps in the VS Code installed on your computer">
-          <MonitorCog size={15} /> My VS Code
+          <MonitorCog size={15} /> <span className="lbl">My VS Code</span>
         </button>
       </header>
 
@@ -883,6 +912,9 @@ export default function LabPage({ lesson }: { lesson: Lesson }) {
                   <span className="pv-live">
                     <span className="dot" /> Live
                   </span>
+                  <button className="pv-close" onClick={() => setPreviewOpen(false)} aria-label="Close preview">
+                    <X size={15} /> <span className="lbl">Back to code</span>
+                  </button>
                 </div>
                 {preview !== null ? (
                   <iframe title="Live preview of index.html" sandbox="allow-scripts" srcDoc={preview} />
@@ -894,7 +926,7 @@ export default function LabPage({ lesson }: { lesson: Lesson }) {
           </div>
 
           {/* ---------- bottom panel ---------- */}
-          <div className="lab-panel" data-tour="panel">
+          <div className={`lab-panel ${panelCollapsed ? 'collapsed' : ''}`} data-tour="panel">
             <div className="panel-tabs" role="tablist">
               {(
                 [
@@ -903,7 +935,19 @@ export default function LabPage({ lesson }: { lesson: Lesson }) {
                   ['problems', 'Problems'],
                 ] as const
               ).map(([id, label]) => (
-                <button key={id} role="tab" aria-selected={panelTab === id} className={panelTab === id ? 'on' : ''} onClick={() => setPanelTab(id)}>
+                <button
+                  key={id}
+                  role="tab"
+                  aria-selected={panelTab === id}
+                  className={panelTab === id ? 'on' : ''}
+                  onClick={() => {
+                    if (panelTab === id) setPanelCollapsed((c) => !c);
+                    else {
+                      setPanelTab(id);
+                      setPanelCollapsed(false);
+                    }
+                  }}
+                >
                   {label}
                   {id === 'problems' && problemCount > 0 && <span className={`pt-badge ${errorCount ? 'err' : ''}`}>{problemCount}</span>}
                 </button>
@@ -969,7 +1013,31 @@ export default function LabPage({ lesson }: { lesson: Lesson }) {
         </section>
 
         {/* ---------- mentor ---------- */}
-        <aside className="lab-mentor" data-tour="mentor" aria-label="Your mentor">
+        <aside className={`lab-mentor ${mentorOpen ? 'open' : ''}`} data-tour="mentor" aria-label="Your mentor">
+          <button
+            className="lm-handle"
+            onClick={() => {
+              // The sheet now shows the step, so Drona's bubble steps aside.
+              if (!mentorOpen && guideRef.current?.kind !== 'tour') hush();
+              setMentorOpen(!mentorOpen);
+            }}
+            aria-expanded={mentorOpen}
+          >
+            <span className="lm-grip" aria-hidden />
+            <span className="lm-handle-text">
+              {state.completed ? (
+                <strong>Day {lesson.day} complete!</strong>
+              ) : (
+                <>
+                  <small>
+                    Step {state.index + 1} of {lesson.steps.length}
+                  </small>
+                  <strong>{step.title}</strong>
+                </>
+              )}
+            </span>
+            <ChevronDown size={18} className={mentorOpen ? '' : 'flip'} />
+          </button>
           <div className="lm-home" data-tour="mentor-home">
             {guide && <span className="lm-away">Drona is explaining something on your screen…</span>}
           </div>
@@ -1056,7 +1124,12 @@ export default function LabPage({ lesson }: { lesson: Lesson }) {
         <span className="st-accent">
           <MonitorPlay size={13} /> AI Mentor
         </span>
-        <button className="st-problems" onClick={() => setPanelTab('problems')} title="Show problems">
+        <button className="st-problems" onClick={() => {
+            setPanelTab('problems');
+            setPanelCollapsed(false);
+          }}
+          title="Show problems"
+        >
           <CircleX size={13} /> {errorCount} <AlertTriangle size={13} /> {warnCount}
         </button>
         <span>
@@ -1069,12 +1142,12 @@ export default function LabPage({ lesson }: { lesson: Lesson }) {
             <span>
               Ln {cursor.line}, Col {cursor.col}
             </span>
-            <span>Spaces: 2</span>
-            <span>UTF-8</span>
+            <span className="st-wide">Spaces: 2</span>
+            <span className="st-wide">UTF-8</span>
             <span>{lang === 'plaintext' ? 'Plain Text' : lang.toUpperCase()}</span>
           </>
         )}
-        <span>Auto-saved</span>
+        <span className="st-wide">Auto-saved</span>
       </footer>
 
       <DronaGuide message={guide?.msg ?? null} homeId="mentor-home" talking={talking} celebrateKey={celebrate || undefined} onClose={closeGuide} />

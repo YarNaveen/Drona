@@ -86,8 +86,14 @@ export function LessonPage({ lesson }: { lesson: Lesson }) {
         count={lesson.steps.length}
       />
 
+      <div className="banner small-screen-only">
+        This mode follows along in VS Code on a computer. On a phone or tablet, build it in the Code Lab instead: same steps, same live checks.{' '}
+        <button className="link-btn inline" onClick={() => navigate(`/lab/${lesson.id}`)}>
+          Open the Code Lab →
+        </button>
+      </div>
       {!vscode && (
-        <div className={`banner ${socket === 'open' ? '' : 'banner-warn'}`}>
+        <div className={`banner big-screen-only ${socket === 'open' ? '' : 'banner-warn'}`}>
           {socket === 'open'
             ? 'Waiting for VS Code. Open your project folder in VS Code with the AI Mentor extension and it connects automatically.'
             : "Can't reach the local bridge on port 47821. In development run pnpm dev; in the app, restart it."}
