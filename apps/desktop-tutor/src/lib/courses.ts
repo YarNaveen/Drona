@@ -24,6 +24,30 @@ export function moduleForDay(course: Course, day: number): CourseModule | undefi
   return undefined;
 }
 
+/** A short name for what a day covers: its lesson title, else that day's module topic. */
+export function dayTopic(course: Course, day: number): string {
+  const lesson = lessonForDay(course, day);
+  if (lesson) return lesson.title;
+  let start = 1;
+  for (const m of course.modules) {
+    if (day < start + m.days) {
+      const i = Math.floor(((day - start) * m.topics.length) / m.days);
+      return m.topics[i] ?? m.title;
+    }
+    start += m.days;
+  }
+  return `Day ${day}`;
+}
+
+/** The latest lesson that exists on or before this day. */
+export function latestLesson(course: Course, day: number): Lesson | undefined {
+  for (let d = Math.min(day, course.lessonIds.length); d >= 1; d--) {
+    const l = lessonForDay(course, d);
+    if (l) return l;
+  }
+  return undefined;
+}
+
 // ---------- progress ----------
 
 export interface LessonProgress {

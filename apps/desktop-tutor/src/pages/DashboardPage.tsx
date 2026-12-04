@@ -1,12 +1,10 @@
 import { useState } from 'react';
-import { CheckCircle2, MoreHorizontal } from 'lucide-react';
+import { CheckCircle2 } from 'lucide-react';
 import type { User } from '../lib/auth';
 import { courseState, courses } from '../lib/courses';
-import { dayLabel, formatTime } from '../lib/format';
-import { navigate, trackPath } from '../lib/router';
 import { useStoreVersion } from '../lib/storage';
 import { Breadcrumb } from '../components/Breadcrumb';
-import { CourseIcon } from '../components/CourseIcon';
+import { ContinueLearning } from '../components/ContinueLearning';
 import { CourseTable } from '../components/CourseTable';
 import { TrackFolder } from '../components/TrackFolder';
 import { CATEGORIES } from '../components/AppShell';
@@ -35,42 +33,7 @@ export function DashboardPage({ user }: { user: User }) {
       <Breadcrumb items={[{ label: 'Dashboard', path: '/' }, { label: 'Overview', path: '/', menu: true }, { label: 'All Courses' }]} count={courses.length} />
 
       <h2 className="section-title">Hi {user.name.split(' ')[0]}, continue learning</h2>
-      <div className="recent-grid">
-        {continueRows.map(({ course, state }) => {
-          const lessonId = course.lessonIds[Math.min(state.completedDays, course.lessonIds.length - 1)];
-          return (
-            <article key={course.id} className="recent">
-              <div className="recent-thumb">
-                <div className="thumb-doc">
-                  <CourseIcon course={course} size={40} />
-                  <span className="skel w70" />
-                  <span className="skel w90" />
-                  <span className="skel w50" />
-                </div>
-                <button
-                  className="dark-btn see-details"
-                  onClick={() => navigate(lessonId ? `/class/${lessonId}` : trackPath(course.category, course.id))}
-                >
-                  {lessonId ? `Enter class · Day ${state.currentDay}` : 'See details'}
-                </button>
-              </div>
-              <div className="recent-meta">
-                <div>
-                  <strong>{course.title}</strong>
-                  <span>
-                    {state.next
-                      ? `Next class ${dayLabel(state.next.start)}, ${formatTime(state.next.start)}`
-                      : `Day ${state.currentDay} of ${course.durationDays}`}
-                  </span>
-                </div>
-                <button className="icon-btn" onClick={() => navigate(trackPath(course.category, course.id))} aria-label={`More about ${course.title}`}>
-                  <MoreHorizontal size={18} />
-                </button>
-              </div>
-            </article>
-          );
-        })}
-      </div>
+      <ContinueLearning rows={continueRows} />
 
       <h2 className="section-title">Learning tracks</h2>
       <div className="tracks-row">

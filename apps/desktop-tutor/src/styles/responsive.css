@@ -27,6 +27,12 @@
   .track-item { min-width: 260px; }
 }
 
+/* Dashboard "continue learning": panel drops under the class card. */
+@media (max-width: 1180px) {
+  .continue { grid-template-columns: 1fr; }
+  .cl-stats strong { font-size: 21px; }
+}
+
 /* ---------------------------------------------------------------- tablet portrait: drawer navigation */
 @media (max-width: 860px) {
   .shell, .shell.is-collapsed { grid-template-columns: 1fr; }
@@ -153,6 +159,18 @@
   .hero-actions .btn, .detail-hero .actions .btn, .detail-hero .btn { flex: 1 1 100%; justify-content: center; }
 
   .recent-grid { grid-template-columns: 1fr; }
+  /* Class card: day ring becomes a slim strip on top. */
+  .cl-hero { grid-template-columns: 1fr; border-radius: 22px; }
+  .cl-visual { grid-template-columns: auto 1fr; justify-items: start; gap: 4px 16px; padding: 16px 18px; }
+  .cl-ring { width: 84px; height: 84px; grid-area: 1 / 1 / span 2; }
+  .cl-day { grid-area: 1 / 1 / span 2; justify-self: center; align-self: center; }
+  .cl-day span { font-size: 9.5px; }
+  .cl-day strong { font-size: 26px; }
+  .cl-pct { grid-area: 1 / 2 / span 2; align-self: center; }
+  .cl-body { padding: 18px; }
+  .cl-body h3 { font-size: 19px; }
+  .cl-actions .btn { flex: 1 1 100%; }
+  .cl-side { padding: 16px; border-radius: 22px; }
   .tracks-row { grid-template-columns: 1fr 1fr; gap: 12px; padding-top: 44px; }
   .tfolder { min-height: 0; }
 
