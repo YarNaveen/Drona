@@ -57,6 +57,8 @@ interface Guide {
   kind: GuideKind;
   msg: GuideMessage;
   mistakeId?: string;
+  /** The line a mistake was on, so Drona can explain it once it's fixed. */
+  line?: number;
 }
 interface FileMistake extends Mistake {
   file: string;
@@ -124,10 +126,10 @@ export default function LabPage({ lesson }: { lesson: Lesson }) {
 
   /** Drona flies to the target and explains. A lower-priority message never interrupts a higher one. */
   const say = useCallback(
-    (kind: GuideKind, msg: GuideMessage, speech: string, opts: { force?: boolean; mistakeId?: string } = {}) => {
+    (kind: GuideKind, msg: GuideMessage, speech: string, opts: { force?: boolean; mistakeId?: string; line?: number } = {}) => {
       const current = guideRef.current;
       if (!opts.force && current && PRIORITY[current.kind] > PRIORITY[kind]) return false;
-      const next: Guide = { kind, msg, mistakeId: opts.mistakeId };
+      const next: Guide = { kind, msg, mistakeId: opts.mistakeId, line: opts.line };
       guideRef.current = next;
       setGuide(next);
       speechRef.current?.cancel();
@@ -161,7 +163,13 @@ export default function LabPage({ lesson }: { lesson: Lesson }) {
       const box = dom.getBoundingClientRect();
       if (start.top < -4 || start.top > box.height - 8) return null;
       const width = Math.min(Math.max(48, (end?.left ?? start.left) - start.left + 8), 360);
-      return { left: box.left + start.left - 4, top: box.top + start.top, width, height: start.height };
+      // Drona stands clear of the code on the lines around this one too.
+      let reach = 0;
+      for (let n = Math.max(1, l - 3); n <= Math.min(model.getLineCount(), l + 3); n++) {
+        const e = ed.getScrolledVisiblePosition({ lineNumber: n, column: model.getLineMaxColumn(n) });
+        if (e) reach = Math.max(reach, box.left + e.left);
+      }
+      return { left: box.left + start.left - 4, top: box.top + start.top, width, height: start.height, reach: Math.min(reach, box.right - 130) };
     };
   }, []);
 
@@ -204,7 +212,7 @@ export default function LabPage({ lesson }: { lesson: Lesson }) {
   );
 
   // Explain a line the student just finished (cursor left it, or they paused).
-  const explainLineRef = useRef<(line: number) => void>(() => {});
+  const explainLineRef = useRef<(line: number, afterFix?: boolean) => void>(() => {});
 
   useEffect(() => {
     const m = setupMonaco();
@@ -367,7 +375,7 @@ export default function LabPage({ lesson }: { lesson: Lesson }) {
           fix: x.fix,
         },
         `${label} on line ${x.line}. ${x.title} ${x.explain} How to fix it: ${x.fix}`,
-        { force, mistakeId: x.id },
+        { force, mistakeId: x.id, line: x.file === active ? x.line : undefined },
       );
     },
     [active, lineTarget, say],
@@ -400,7 +408,12 @@ export default function LabPage({ lesson }: { lesson: Lesson }) {
     if (mistakes.some((x) => x.id === g.mistakeId)) return;
     announced.current.delete(g.mistakeId);
     say('fixed', { key: `fixed-${g.mistakeId}`, target: g.msg.target, tone: 'success', title: 'Fixed! 🎉', body: <p>That’s exactly how to correct it. Keep going.</p> }, 'Fixed! That is exactly how to correct it.', { force: true });
-    const t = setTimeout(() => guideRef.current?.kind === 'fixed' && hush(), 2600);
+    const t = setTimeout(() => {
+      if (guideRef.current?.kind !== 'fixed') return;
+      hush();
+      // Now that it's right, explain what the corrected line does.
+      if (g.line) window.setTimeout(() => explainLineRef.current(g.line!, true), 200);
+    }, 2400);
     return () => clearTimeout(t);
   }, [mistakes, say, hush]);
 
@@ -411,8 +424,8 @@ export default function LabPage({ lesson }: { lesson: Lesson }) {
   }, [mistakes]);
 
   // ---------------------------------------------------------------- explain as you type
-  explainLineRef.current = (line: number) => {
-    if (!explainAsType || tour !== null) return;
+  explainLineRef.current = (line: number, afterFix = false) => {
+    if ((!explainAsType && !afterFix) || tour !== null) return;
     const ed = editorRef.current;
     const model = ed?.getModel();
     if (!ed || !model || line > model.getLineCount()) return;
@@ -422,14 +435,13 @@ export default function LabPage({ lesson }: { lesson: Lesson }) {
     const text = lines[line - 1] ?? '';
     if (!text.trim()) return;
     const key = `${name}:${line}`;
-    if (explained.current.get(key) === text) return;
+    if (!afterFix && explained.current.get(key) === text) return;
     // A mistake on this line is more useful than a description of it.
     const mistake = mistakes.find((x) => x.file === name && x.line === line && x.severity !== 'info');
     if (mistake) return;
     const d = describeLine(lines, line - 1, languageFor(name));
     if (!d.summary) return;
-    explained.current.set(key, text);
-    say(
+    const shown = say(
       'explain',
       {
         key: `ex-${key}-${text}`,
@@ -449,6 +461,8 @@ export default function LabPage({ lesson }: { lesson: Lesson }) {
       },
       d.summary,
     );
+    // Only count it as explained if Drona actually got to say it.
+    if (shown) explained.current.set(key, text);
   };
 
   // ---------------------------------------------------------------- steps

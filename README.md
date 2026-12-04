@@ -30,6 +30,9 @@ VS Code bridge**, plus the first lesson of the flagship web track.
 - **Class schedule**: the next 14 days; **reschedule a single class** (stored as an override) or export to your calendar. Desktop notifications 10 minutes before and at start; clicking one opens the classroom.
 - **Classroom** (`#/class/<lesson>`): a three.js classroom. Drona glides in, teaches at the board with animated diagrams (`components/classroom/diagrams.tsx`), points at it, and speaks with the OS voice plus live captions. **Raise hand** asks a local model through Ollama (`127.0.0.1:11434`), with an honest glossary fallback when it isn't running.
 - **Code Lab** (`#/lab/<lesson>`): a VS Code-style workbench built on Monaco (VS Code's editor engine) with Emmet, an Explorer, tabs, Live Preview, a guided tour of every part, hover explanations, "explain this line / the whole file", and live step checks. It is not full VS Code; **Use my VS Code** switches to the real editor through the extension (`#/learn/<lesson>`).
+  - **Drona roams the Code Lab** (`components/lab/DronaGuide.tsx`): it flies to whatever it is explaining (a button, a file, a line of code) and talks in a speech bubble, with optional voice.
+  - **Explain as I type**: when you finish a line, Drona explains it in plain English (`describeLine` in `packages/curriculum-engine/src/teacher/describe.ts`).
+  - **Mistakes**: `lint` (`teacher/lint.ts`) checks HTML and CSS as you type: typos in tags, attributes, properties and values; unclosed or mismatched tags; missing units, semicolons and `<head>`. Each mistake is underlined, listed in Problems, and explained by Drona: what is wrong, why it matters, and exactly how to fix it. Once you fix it, Drona confirms and explains the corrected line.
 
 ### Drona, the 3D mentor bot
 

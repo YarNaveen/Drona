@@ -24,6 +24,11 @@ export function setupMonaco(): typeof monaco {
   if (ready) return monaco;
   ready = true;
 
+  // Monaco cancels its pending work when an editor closes; that's expected, not an error.
+  window.addEventListener('unhandledrejection', (e) => {
+    if ((e.reason as Error | undefined)?.name === 'Canceled') e.preventDefault();
+  });
+
   window.MonacoEnvironment = {
     getWorker(_id, label) {
       if (label === 'css' || label === 'scss' || label === 'less') return new CssWorker();

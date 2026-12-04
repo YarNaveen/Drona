@@ -8,6 +8,8 @@ export interface Rect {
   top: number;
   width: number;
   height: number;
+  /** Keep Drona to the right of this x, so it never covers nearby code. */
+  reach?: number;
 }
 
 /** A data-tour id, or a function that measures a rect each frame (e.g. a line of code). */
@@ -53,7 +55,7 @@ function measure(target: GuideTarget | null): Rect | null {
 }
 
 const same = (a: Rect | null, b: Rect | null) =>
-  a === b || (!!a && !!b && Math.abs(a.left - b.left) < 0.5 && Math.abs(a.top - b.top) < 0.5 && Math.abs(a.width - b.width) < 0.5 && Math.abs(a.height - b.height) < 0.5);
+  a === b || (!!a && !!b && a.reach === b.reach && Math.abs(a.left - b.left) < 0.5 && Math.abs(a.top - b.top) < 0.5 && Math.abs(a.width - b.width) < 0.5 && Math.abs(a.height - b.height) < 0.5);
 
 /** Follow an element (or a measured rect) every frame, re-rendering only when it moves. */
 function useTrackedRect(target: GuideTarget | null): Rect | null {
@@ -90,12 +92,13 @@ export function DronaGuide({ message, homeId, talking, celebrateKey, onClose }: 
   let x: number;
   let y: number;
   if (message && target) {
-    const big = target.width > 380 || target.height > 260;
+    // Wide areas (editor, panel): stand inside the top-right corner. Anything narrower: stand beside it.
+    const big = target.width > 380;
     if (big) {
       x = target.left + target.width - BOT - 18;
       y = target.top + 14;
     } else {
-      x = target.left + target.width + 16;
+      x = Math.max(target.left + target.width, target.reach ?? 0) + 16;
       if (x + BOT > vw - 8) x = target.left - BOT - 16;
       y = target.top + target.height / 2 - BOT / 2;
     }
