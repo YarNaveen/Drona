@@ -6,6 +6,8 @@ import { fileURLToPath } from 'node:url';
 import Ajv from 'ajv';
 import { isUiCommand } from '@mentor/shared-protocol';
 import type { Lesson } from '../src/types.ts';
+import type { Check } from '@mentor/shared-protocol';
+import { verify } from '../src/verify.ts';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const schema = JSON.parse(readFileSync(join(root, 'schema/lesson.schema.json'), 'utf8'));
@@ -34,5 +36,41 @@ for (const file of files) {
         assert.ok(isUiCommand(step.uiTarget), `${step.stepId}: uiTarget ${step.uiTarget} is not in ALLOWED_UI_COMMANDS`);
       }
     }
+
+    for (const slide of lesson.lecture ?? []) {
+      const b = slide.board;
+      if (b.kind === 'quiz') assert.ok(b.answer < b.options.length, `${slide.id}: quiz answer out of range`);
+      if (b.kind === 'code' || b.kind === 'live') {
+        const n = b.code.split(/\r?\n/).length;
+        for (const note of b.notes ?? []) assert.ok(note.line <= n, `${slide.id}: note on line ${note.line}, code has ${n} lines`);
+      }
+    }
+
+    const hw = lesson.homework?.tasks ?? [];
+    assert.equal(new Set(hw.map((t) => t.id)).size, hw.length, 'homework ids must be unique');
+    if (lesson.day > 1 || hw.length) assert.ok(lesson.solution, 'lessons need a solution so their checks can be tested');
+  });
+
+  test(`every check passes on the solution: ${file.slice(root.length)}`, () => {
+    const lesson = JSON.parse(readFileSync(file, 'utf8')) as Lesson;
+    if (!lesson.solution) return;
+    const checks: [string, Check][] = [
+      ...lesson.steps.map((s) => [`step ${s.stepId}`, s.check] as [string, Check]),
+      ...(lesson.homework?.tasks ?? []).map((t) => [`homework ${t.id}`, t.check] as [string, Check]),
+    ];
+    for (const [name, check] of checks) {
+      if (check.kind === 'manual') continue;
+      const activeFile = check.kind === 'fileOpen' ? check.file : null;
+      const result = verify(check, { files: lesson.solution, activeFile });
+      assert.ok(result.passed, `${name} fails on the solution: ${result.failures.join(' | ')}`);
+    }
+  });
+
+  test(`the starter doesn't already finish the lesson: ${file.slice(root.length)}`, () => {
+    const lesson = JSON.parse(readFileSync(file, 'utf8')) as Lesson;
+    if (!lesson.starter) return;
+    const coded = lesson.steps.filter((s) => s.check.kind !== 'manual');
+    const open = coded.filter((s) => !verify(s.check, { files: lesson.starter!, activeFile: null }).passed);
+    assert.ok(open.length >= Math.ceil(coded.length / 2), `only ${open.length}/${coded.length} steps are left to do on the starter`);
   });
 }

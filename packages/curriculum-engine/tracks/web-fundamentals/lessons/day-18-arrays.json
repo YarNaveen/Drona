@@ -1,0 +1,491 @@
+{
+  "$schema": "../../../schema/lesson.schema.json",
+  "id": "web-fundamentals-day-18",
+  "track": "web-fundamentals",
+  "day": 18,
+  "title": "Arrays",
+  "summary": "Keep many things in one box: build a skills array, count from index 0, grow it with push, ask questions with includes, and join it into a sentence on your portfolio.",
+  "durationMinutes": 45,
+  "lecture": [
+    {
+      "id": "welcome",
+      "gesture": "wave",
+      "say": "Welcome back! So far each box holds one thing. But your portfolio is full of lists: skills, projects, hobbies. Today you'll learn arrays, the JavaScript way to keep many things in one labelled box, in order.",
+      "board": {
+        "kind": "title",
+        "heading": "Day 18 · Arrays",
+        "sub": "lists · index from 0 · length · push · includes · join"
+      }
+    },
+    {
+      "id": "egg-carton",
+      "gesture": "point",
+      "say": "An array is like an egg carton: one container with a row of slots. Each slot has a number, and programmers start counting at zero. Or picture a train: you can hook more carriages onto the end whenever you like.",
+      "board": {
+        "kind": "analogy",
+        "heading": "An array is an egg carton",
+        "items": [
+          {
+            "icon": "🥚",
+            "title": "One carton",
+            "text": "One box with many slots, each holding one value."
+          },
+          {
+            "icon": "🔢",
+            "title": "Numbered slots",
+            "text": "Slots are counted from 0, so the first egg is number 0."
+          },
+          {
+            "icon": "🚃",
+            "title": "Like a train",
+            "text": "Need more room? Hook a new carriage onto the end."
+          }
+        ],
+        "punchline": "One label, many values, always in order."
+      }
+    },
+    {
+      "id": "make-array",
+      "gesture": "point",
+      "say": "To make an array, use square brackets and separate the items with commas. Here's a const box called skills, holding three strings. If we show it directly, the browser squeezes the items together with bare commas. We'll make that prettier in a moment.",
+      "board": {
+        "kind": "live",
+        "heading": "Make an array",
+        "language": "js",
+        "code": "const skills = ['HTML', 'CSS', 'JavaScript'];\n\ndocument.getElementById('out')\n  .textContent = skills;",
+        "preview": "<style>body{font:18px/1.5 system-ui;margin:0;padding:20px;background:#f6f3ff;color:#1f2937}p{margin:6px 0}.out{color:#6d28d9;font-weight:700;font-size:22px}.con{background:#111827;color:#a7f3d0;font:15px ui-monospace,monospace;padding:12px;border-radius:8px;white-space:pre-wrap;min-height:60px}.con:before{content:\"DevTools Console\";display:block;color:#9ca3af;font-size:12px;margin-bottom:6px}</style><p>My skills:</p><p class=\"out\" id=\"out\"></p><script>const skills = ['HTML', 'CSS', 'JavaScript'];\n\ndocument.getElementById('out')\n  .textContent = skills;</script>",
+        "notes": [
+          {
+            "line": 1,
+            "text": "Square brackets, items split by commas"
+          },
+          {
+            "line": 4,
+            "text": "Shown as-is: squashed together"
+          }
+        ]
+      }
+    },
+    {
+      "id": "index",
+      "gesture": "point",
+      "say": "Each item has a position number called an index, written in square brackets after the array's name. Programmers count from zero, so skills zero is HTML, the first item. Skills two is JavaScript, the third. Ask for a slot that doesn't exist, like skills three, and you get undefined. Pro tip: counting from zero causes the famous off-by-one error, so always double-check your first and last slots.",
+      "board": {
+        "kind": "live",
+        "heading": "Index: slots start at 0",
+        "language": "js",
+        "code": "const skills = ['HTML', 'CSS', 'JavaScript'];\n\ndocument.getElementById('a')\n  .textContent = skills[0];\ndocument.getElementById('b')\n  .textContent = skills[1];\ndocument.getElementById('c')\n  .textContent = skills[2];",
+        "preview": "<style>body{font:18px/1.5 system-ui;margin:0;padding:20px;background:#f6f3ff;color:#1f2937}p{margin:6px 0}.out{color:#6d28d9;font-weight:700;font-size:22px}.con{background:#111827;color:#a7f3d0;font:15px ui-monospace,monospace;padding:12px;border-radius:8px;white-space:pre-wrap;min-height:60px}.con:before{content:\"DevTools Console\";display:block;color:#9ca3af;font-size:12px;margin-bottom:6px}</style><p>skills[0] → <b class=\"out\" id=\"a\"></b></p><p>skills[1] → <b class=\"out\" id=\"b\"></b></p><p>skills[2] → <b class=\"out\" id=\"c\"></b></p><script>const skills = ['HTML', 'CSS', 'JavaScript'];\n\ndocument.getElementById('a')\n  .textContent = skills[0];\ndocument.getElementById('b')\n  .textContent = skills[1];\ndocument.getElementById('c')\n  .textContent = skills[2];</script>",
+        "notes": [
+          {
+            "line": 4,
+            "text": "Slot 0 is the FIRST item"
+          },
+          {
+            "line": 6,
+            "text": "Slot 1 is the second"
+          },
+          {
+            "line": 8,
+            "text": "Slot 2 is the third (and last)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "push-length",
+      "gesture": "point",
+      "say": "Push adds a new item to the end of the array, like hooking a carriage onto the train. Length tells you how many items there are. We started with two and pushed two more, so length is four. But wait, how can we push into a const box? Const seals the label, but you can still add eggs to the carton.",
+      "board": {
+        "kind": "live",
+        "heading": "push adds, length counts",
+        "language": "js",
+        "code": "const skills = ['HTML', 'CSS'];\nskills.push('JavaScript');\nskills.push('Git');\n\ndocument.getElementById('out')\n  .textContent = `I know ${skills.length} skills`;\ndocument.getElementById('list')\n  .textContent = skills;",
+        "preview": "<style>body{font:18px/1.5 system-ui;margin:0;padding:20px;background:#f6f3ff;color:#1f2937}p{margin:6px 0}.out{color:#6d28d9;font-weight:700;font-size:22px}.con{background:#111827;color:#a7f3d0;font:15px ui-monospace,monospace;padding:12px;border-radius:8px;white-space:pre-wrap;min-height:60px}.con:before{content:\"DevTools Console\";display:block;color:#9ca3af;font-size:12px;margin-bottom:6px}</style><p class=\"out\" id=\"out\"></p><p id=\"list\"></p><script>const skills = ['HTML', 'CSS'];\nskills.push('JavaScript');\nskills.push('Git');\n\ndocument.getElementById('out')\n  .textContent = `I know ${skills.length} skills`;\ndocument.getElementById('list')\n  .textContent = skills;</script>",
+        "notes": [
+          {
+            "line": 2,
+            "text": "push hooks a new carriage onto the end"
+          },
+          {
+            "line": 6,
+            "text": "length: how many items right now"
+          }
+        ]
+      }
+    },
+    {
+      "id": "includes",
+      "gesture": "point",
+      "say": "Includes asks a yes or no question: is this item in the array? It answers with a boolean, true or false. CSS is in our list, so we get true. Python isn't, so we get false. Capital letters count, so lowercase css would be false too.",
+      "board": {
+        "kind": "live",
+        "heading": "includes: is it in there?",
+        "language": "js",
+        "code": "const skills = ['HTML', 'CSS', 'JavaScript'];\n\ndocument.getElementById('a')\n  .textContent = skills.includes('CSS');\ndocument.getElementById('b')\n  .textContent = skills.includes('Python');",
+        "preview": "<style>body{font:18px/1.5 system-ui;margin:0;padding:20px;background:#f6f3ff;color:#1f2937}p{margin:6px 0}.out{color:#6d28d9;font-weight:700;font-size:22px}.con{background:#111827;color:#a7f3d0;font:15px ui-monospace,monospace;padding:12px;border-radius:8px;white-space:pre-wrap;min-height:60px}.con:before{content:\"DevTools Console\";display:block;color:#9ca3af;font-size:12px;margin-bottom:6px}</style><p>Knows CSS? <b class=\"out\" id=\"a\"></b></p><p>Knows Python? <b class=\"out\" id=\"b\"></b></p><script>const skills = ['HTML', 'CSS', 'JavaScript'];\n\ndocument.getElementById('a')\n  .textContent = skills.includes('CSS');\ndocument.getElementById('b')\n  .textContent = skills.includes('Python');</script>",
+        "notes": [
+          {
+            "line": 4,
+            "text": "It's in the list: true"
+          },
+          {
+            "line": 6,
+            "text": "Not in the list: false"
+          }
+        ]
+      }
+    },
+    {
+      "id": "join",
+      "gesture": "point",
+      "say": "Join glues all the items into one string, with whatever separator you choose between them. A comma and a space reads nicely in a sentence. A middle dot looks stylish in a footer. The array itself doesn't change; join just hands you back a new piece of text.",
+      "board": {
+        "kind": "live",
+        "heading": "join: glue the items into text",
+        "language": "js",
+        "code": "const skills = ['HTML', 'CSS', 'JavaScript'];\n\ndocument.getElementById('a')\n  .textContent = skills.join(', ');\ndocument.getElementById('b')\n  .textContent = skills.join(' · ');\ndocument.getElementById('c')\n  .textContent = skills.join(' + ');",
+        "preview": "<style>body{font:18px/1.5 system-ui;margin:0;padding:20px;background:#f6f3ff;color:#1f2937}p{margin:6px 0}.out{color:#6d28d9;font-weight:700;font-size:22px}.con{background:#111827;color:#a7f3d0;font:15px ui-monospace,monospace;padding:12px;border-radius:8px;white-space:pre-wrap;min-height:60px}.con:before{content:\"DevTools Console\";display:block;color:#9ca3af;font-size:12px;margin-bottom:6px}</style><p class=\"out\" id=\"a\"></p><p class=\"out\" id=\"b\"></p><p class=\"out\" id=\"c\"></p><script>const skills = ['HTML', 'CSS', 'JavaScript'];\n\ndocument.getElementById('a')\n  .textContent = skills.join(', ');\ndocument.getElementById('b')\n  .textContent = skills.join(' · ');\ndocument.getElementById('c')\n  .textContent = skills.join(' + ');</script>",
+        "notes": [
+          {
+            "line": 4,
+            "text": "Comma and space: reads like a sentence"
+          },
+          {
+            "line": 6,
+            "text": "Any glue you like"
+          }
+        ]
+      }
+    },
+    {
+      "id": "for-of-teaser",
+      "gesture": "point",
+      "say": "Here's a sneak peek at something we'll learn properly on Day 20. A for of loop walks through the array one item at a time, like a conductor checking every carriage. Inside, skill holds the current item. Don't type this one yet; just enjoy how little code it takes.",
+      "board": {
+        "kind": "live",
+        "heading": "Sneak peek: for...of (Day 20)",
+        "language": "js",
+        "code": "const skills = ['HTML', 'CSS', 'JavaScript'];\nconst out = document.getElementById('out');\n\nfor (const skill of skills) {\n  out.textContent += `✔ ${skill}   `;\n}",
+        "preview": "<style>body{font:18px/1.5 system-ui;margin:0;padding:20px;background:#f6f3ff;color:#1f2937}p{margin:6px 0}.out{color:#6d28d9;font-weight:700;font-size:22px}.con{background:#111827;color:#a7f3d0;font:15px ui-monospace,monospace;padding:12px;border-radius:8px;white-space:pre-wrap;min-height:60px}.con:before{content:\"DevTools Console\";display:block;color:#9ca3af;font-size:12px;margin-bottom:6px}</style><p class=\"out\" id=\"out\"></p><script>const skills = ['HTML', 'CSS', 'JavaScript'];\nconst out = document.getElementById('out');\n\nfor (const skill of skills) {\n  out.textContent += `✔ ${skill}   `;\n}</script>",
+        "notes": [
+          {
+            "line": 4,
+            "text": "For each skill in skills..."
+          },
+          {
+            "line": 5,
+            "text": "...add it to the page"
+          }
+        ]
+      }
+    },
+    {
+      "id": "quiz",
+      "say": "Quick check! In the array cat, dog, fish, what is pets one? It's dog! Counting starts at zero, so cat is slot zero and dog is slot one.",
+      "board": {
+        "kind": "quiz",
+        "heading": "Quick check!",
+        "question": "const pets = ['cat', 'dog', 'fish']; What is pets[1]?",
+        "options": [
+          "'cat'",
+          "'dog'",
+          "'fish'"
+        ],
+        "answer": 1,
+        "explain": "Indexes start at 0: pets[0] is 'cat', so pets[1] is 'dog'."
+      }
+    },
+    {
+      "id": "todays-code",
+      "gesture": "point",
+      "say": "Here's what we'll write today: one array, one push, and two speaker lines that turn the list into sentences on your page. Small code, big idea. Arrays are behind every list you'll ever build, including your task list later in this course.",
+      "board": {
+        "kind": "code",
+        "heading": "Today's code, line by line",
+        "language": "js",
+        "code": "const skills = ['HTML', 'CSS', 'JavaScript'];\nskills.push('Responsive design');\n\ndocument.getElementById('skills').textContent =\n  `My skills: ${skills.join(', ')}`;\n\ndocument.getElementById('skill-facts').textContent =\n  `I know ${skills.length} skills.`;",
+        "notes": [
+          {
+            "line": 1,
+            "text": "An array of strings"
+          },
+          {
+            "line": 2,
+            "text": "Add one more to the end"
+          },
+          {
+            "line": 5,
+            "text": "Glue them into a sentence"
+          },
+          {
+            "line": 8,
+            "text": "Count them"
+          }
+        ]
+      }
+    },
+    {
+      "id": "mission",
+      "gesture": "celebrate",
+      "say": "Your mission: put your skills in an array and let JavaScript write about them. Pro tip: name arrays in the plural, like skills or projects, so anyone reading knows it's a list. And add items with push rather than counting slots by hand. Let's build!",
+      "board": {
+        "kind": "bullets",
+        "heading": "Your mission today",
+        "items": [
+          "Add skills and skill-facts paragraphs",
+          "Make a skills array and push one more",
+          "Show the skills joined with commas",
+          "Show the count, the first skill and an includes answer"
+        ]
+      }
+    }
+  ],
+  "steps": [
+    {
+      "stepId": "skills-paragraph",
+      "title": "Add a skills paragraph",
+      "instruction": "In index.html, inside the playground section, add <p id=\"skills\"></p>.",
+      "targetApp": "vscode",
+      "file": "index.html",
+      "expectedCode": "<p id=\"skills\"></p>",
+      "whyTitle": "A stage for your list",
+      "whyExplanation": "JavaScript needs a named place on the page to write your skills into. A fresh id keeps it separate from every other result.",
+      "check": {
+        "kind": "htmlElement",
+        "file": "index.html",
+        "tag": "p",
+        "attrs": {
+          "id": "skills"
+        }
+      }
+    },
+    {
+      "stepId": "skills-array",
+      "title": "Make a skills array",
+      "instruction": "In script.js, under minutesStudied, write const skills = ['HTML', 'CSS', 'JavaScript'];",
+      "targetApp": "vscode",
+      "file": "script.js",
+      "expectedCode": "const skills = ['HTML', 'CSS', 'JavaScript'];",
+      "whyTitle": "Why one array, not three variables?",
+      "whyExplanation": "skill1, skill2, skill3 gets messy fast. An array keeps the whole list in one box, in order, and it can grow.",
+      "check": {
+        "kind": "contains",
+        "file": "script.js",
+        "pattern": "const\\s+skills\\s*=\\s*\\[\\s*['\"`]",
+        "hint": "Write const skills = then square brackets with your skills in quotes, separated by commas."
+      }
+    },
+    {
+      "stepId": "show-skills",
+      "title": "Show the list on the page",
+      "instruction": "With the other speaker lines, add document.getElementById('skills').textContent = `My skills: ${skills.join(', ')}`;",
+      "targetApp": "vscode",
+      "file": "script.js",
+      "expectedCode": "document.getElementById('skills').textContent = `My skills: ${skills.join(', ')}`;",
+      "whyTitle": "Why join?",
+      "whyExplanation": "Without join, the browser squashes items together with bare commas. join(', ') lets you choose the glue, so it reads like a real sentence.",
+      "check": {
+        "kind": "contains",
+        "file": "script.js",
+        "pattern": "getElementById\\(\\s*['\"`]skills['\"`]\\s*\\)\\.textContent\\s*=[^;\\n]*skills\\.join\\(",
+        "hint": "Write a speaker line for the skills paragraph that uses skills.join( )."
+      }
+    },
+    {
+      "stepId": "push-skill",
+      "title": "Push one more skill",
+      "instruction": "Right under the skills array (above the speaker lines), add skills.push('Responsive design');",
+      "targetApp": "vscode",
+      "file": "script.js",
+      "expectedCode": "skills.push('Responsive design');",
+      "whyTitle": "Why does the position matter?",
+      "whyExplanation": "Code runs top to bottom. Push before the speaker line and the new skill appears on the page. Push after it, and the page has already been written.",
+      "check": {
+        "kind": "contains",
+        "file": "script.js",
+        "pattern": "skills\\.push\\(\\s*['\"`]",
+        "hint": "Write skills.push( with a new skill in quotes inside the brackets."
+      }
+    },
+    {
+      "stepId": "facts-paragraph",
+      "title": "Add a skill-facts paragraph",
+      "instruction": "In index.html, inside the playground section, add <p id=\"skill-facts\"></p>.",
+      "targetApp": "vscode",
+      "file": "index.html",
+      "expectedCode": "<p id=\"skill-facts\"></p>",
+      "whyTitle": "Why a hyphen in the id?",
+      "whyExplanation": "ids cannot contain spaces. Real teams join words with hyphens in HTML (skill-facts) and use camelCase in JavaScript (skillFacts).",
+      "check": {
+        "kind": "htmlElement",
+        "file": "index.html",
+        "tag": "p",
+        "attrs": {
+          "id": "skill-facts"
+        }
+      }
+    },
+    {
+      "stepId": "show-length",
+      "title": "Count your skills",
+      "instruction": "In script.js, add document.getElementById('skill-facts').textContent = `I know ${skills.length} skills.`;",
+      "targetApp": "vscode",
+      "file": "script.js",
+      "expectedCode": "document.getElementById('skill-facts').textContent = `I know ${skills.length} skills.`;",
+      "whyTitle": "length is always up to date",
+      "whyExplanation": "You never count by hand. Push a new skill and length grows by itself: that's why pros never type a count in themselves.",
+      "check": {
+        "kind": "contains",
+        "file": "script.js",
+        "pattern": "getElementById\\(\\s*['\"`]skill-facts['\"`]\\s*\\)\\.textContent\\s*=[^;\\n]*skills\\.length",
+        "hint": "Write a speaker line for skill-facts that uses skills.length."
+      }
+    },
+    {
+      "stepId": "first-skill",
+      "title": "Show your first skill",
+      "instruction": "Extend that sentence: `I know ${skills.length} skills. My first was ${skills[0]}.`",
+      "targetApp": "vscode",
+      "file": "script.js",
+      "expectedCode": "document.getElementById('skill-facts').textContent = `I know ${skills.length} skills. My first was ${skills[0]}.`;",
+      "whyTitle": "Why 0 and not 1?",
+      "whyExplanation": "The index means \"how far from the start\". The first item is zero steps from the start, so it is skills[0]. Interviewers love this one.",
+      "check": {
+        "kind": "contains",
+        "file": "script.js",
+        "pattern": "skills\\[\\s*0\\s*\\]",
+        "hint": "Use skills[0] inside the sentence."
+      }
+    },
+    {
+      "stepId": "includes-js",
+      "title": "Ask a yes/no question",
+      "instruction": "Add to the same sentence: Knows JavaScript? ${skills.includes('JavaScript')}",
+      "targetApp": "vscode",
+      "file": "script.js",
+      "expectedCode": "Knows JavaScript? ${skills.includes('JavaScript')}",
+      "whyTitle": "What comes back?",
+      "whyExplanation": "includes returns a boolean: true if the item is in the array, false if not. Spelling and capitals must match exactly.",
+      "check": {
+        "kind": "contains",
+        "file": "script.js",
+        "pattern": "skills\\.includes\\(\\s*['\"`]",
+        "hint": "Use skills.includes( ) with a skill in quotes."
+      }
+    },
+    {
+      "stepId": "see-it-live",
+      "title": "See it live",
+      "instruction": "Click \"Live Preview\" and scroll down to the JavaScript playground. In your own browser, press F12 and open the Console tab to read your console.log notes too.",
+      "targetApp": "browser",
+      "uiTarget": "livePreview",
+      "file": "index.html",
+      "whyTitle": "Watch the list grow",
+      "whyExplanation": "Push one more skill and look: the joined list and the count both update on their own. That is the whole point of keeping lists in arrays.",
+      "check": {
+        "kind": "manual"
+      }
+    }
+  ],
+  "homework": {
+    "title": "Lists of your own",
+    "brief": "Arrays everywhere! Practise with no code given. Drona checks each task as you type.",
+    "tasks": [
+      {
+        "id": "hobbies",
+        "text": "Make a second array called hobbies with at least three hobbies, add a paragraph with the id hobbies, and show them on the page joined with a separator of your choice.",
+        "hint": "It's the same three moves as skills: an array in a const box, an empty p with an id, and a speaker line that uses join.",
+        "file": "script.js",
+        "check": {
+          "kind": "all",
+          "checks": [
+            {
+              "kind": "htmlElement",
+              "file": "index.html",
+              "tag": "p",
+              "attrs": {
+                "id": "hobbies"
+              }
+            },
+            {
+              "kind": "contains",
+              "file": "script.js",
+              "pattern": "const\\s+hobbies\\s*=\\s*\\[[^\\]]*,[^\\]]*,[^\\]]*\\]",
+              "hint": "Create const hobbies = [ ... ] with at least three items."
+            },
+            {
+              "kind": "contains",
+              "file": "script.js",
+              "pattern": "getElementById\\(\\s*['\"`]hobbies['\"`]\\s*\\)\\.textContent\\s*=[^;\\n]*hobbies\\.join\\(",
+              "hint": "Show hobbies.join( ) in the hobbies paragraph."
+            }
+          ]
+        }
+      },
+      {
+        "id": "last-skill",
+        "text": "In your skill-facts sentence, also show your NEWEST skill: the last item in the array, without typing its slot number by hand.",
+        "hint": "The last slot's number is always one less than the length.",
+        "file": "script.js",
+        "check": {
+          "kind": "contains",
+          "file": "script.js",
+          "pattern": "skills\\[\\s*skills\\.length\\s*-\\s*1\\s*\\]",
+          "hint": "Use the length, minus 1, as the index."
+        }
+      },
+      {
+        "id": "add-skill-fn",
+        "text": "Write a function called addSkill that takes one skill and pushes it into the skills array. Call it once with a new skill, before the speaker lines.",
+        "hint": "Combine Day 17 and Day 18: a function with one parameter, whose body pushes that parameter into skills.",
+        "file": "script.js",
+        "check": {
+          "kind": "all",
+          "checks": [
+            {
+              "kind": "contains",
+              "file": "script.js",
+              "pattern": "function\\s+addSkill\\s*\\(\\s*\\w+\\s*\\)|addSkill\\s*=\\s*\\(?\\s*\\w+\\s*\\)?\\s*=>",
+              "hint": "Write a function called addSkill with one parameter."
+            },
+            {
+              "kind": "contains",
+              "file": "script.js",
+              "pattern": "skills\\.push\\(\\s*[A-Za-z_]\\w*\\s*\\)",
+              "hint": "Inside addSkill, push the parameter (no quotes) into skills."
+            },
+            {
+              "kind": "contains",
+              "file": "script.js",
+              "pattern": "addSkill\\(\\s*['\"`]",
+              "hint": "Call addSkill with a new skill in quotes, like addSkill('Git')."
+            }
+          ]
+        }
+      },
+      {
+        "id": "missing-skill",
+        "text": "Use includes to check a skill you DON'T have yet (like React) and show the answer in your skill-facts sentence.",
+        "hint": "Same includes as before, with a different word in quotes. It should say false, for now!",
+        "file": "script.js",
+        "check": {
+          "kind": "contains",
+          "file": "script.js",
+          "pattern": "includes\\(\\s*['\"`](?!JavaScript['\"`])[^'\"`\\n]+['\"`]\\s*\\)",
+          "hint": "Use includes( ) with a skill other than JavaScript."
+        }
+      }
+    ]
+  },
+  "starter": {
+    "index.html": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <title>Asha | Portfolio</title>\n  <link rel=\"stylesheet\" href=\"styles.css\">\n  <script src=\"script.js\" defer></script>\n</head>\n<body>\n  <header>\n    <nav>\n      <a href=\"#\">Home</a>\n      <a href=\"#about\">About</a>\n      <a href=\"#projects\">Projects</a>\n      <a href=\"#contact\">Contact</a>\n    </nav>\n  </header>\n  <main>\n    <section id=\"about\">\n      <h1>Hi, I'm Asha</h1>\n      <p>I'm learning to build websites from scratch, one small step at a time.</p>\n      <h2>Skills I'm learning</h2>\n      <ul>\n        <li>HTML</li>\n        <li>CSS</li>\n        <li>Responsive design</li>\n        <li>JavaScript</li>\n      </ul>\n      <img src=\"https://picsum.photos/seed/portrait/400/400\" alt=\"Portrait of Asha\">\n    </section>\n    <section id=\"projects\">\n      <h2>Projects</h2>\n      <div class=\"projects\">\n        <article class=\"card\">\n          <img src=\"https://picsum.photos/seed/recipes/600/400\" alt=\"Screenshot of Recipe cards\">\n          <h3>Recipe cards</h3>\n          <p>A colourful page of my favourite recipes.</p>\n          <a href=\"#\">View project</a>\n        </article>\n        <article class=\"card\">\n          <img src=\"https://picsum.photos/seed/travel/600/400\" alt=\"Screenshot of Travel blog\">\n          <h3>Travel blog</h3>\n          <p>Photos and notes from my trip to the hills.</p>\n          <a href=\"#\">View project</a>\n        </article>\n        <article class=\"card\">\n          <img src=\"https://picsum.photos/seed/tasks/600/400\" alt=\"Screenshot of Task list\">\n          <h3>Task list</h3>\n          <p>A to-do app I am building with JavaScript.</p>\n          <a href=\"#\">View project</a>\n        </article>\n      </div>\n    </section>\n    <section id=\"contact\">\n      <h2>Contact</h2>\n      <p>Want to build something together? Say hello!</p>\n      <a class=\"btn\" href=\"mailto:asha@example.com\">Email me</a>\n    </section>\n    <section id=\"playground\">\n      <h2>JavaScript playground</h2>\n      <p id=\"output\"></p>\n      <p id=\"fun-fact\"></p>\n      <p id=\"types\"></p>\n      <p id=\"status\"></p>\n      <p id=\"countdown\"></p>\n      <p id=\"intro\"></p>\n    </section>\n  </main>\n  <footer>\n    <p>&copy; 2025 Asha</p>\n  </footer>\n</body>\n</html>\n",
+    "styles.css": "* { box-sizing: border-box; }\n:root {\n  --brand: #6d28d9;\n  --text: #1f2937;\n  --bg: #faf7ff;\n  --card: #ffffff;\n}\nbody {\n  margin: 0;\n  font-family: system-ui, sans-serif;\n  line-height: 1.6;\n  color: var(--text);\n  background: var(--bg);\n}\nnav { display: flex; justify-content: space-between; padding: 16px 24px; background: var(--card); }\na { color: var(--brand); }\nmain { max-width: 960px; margin: 0 auto; padding: 16px; }\nimg { max-width: 100%; }\n.projects {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));\n  gap: 24px;\n}\n.card { background: var(--card); padding: 16px; border-radius: 12px; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08); }\n.btn { display: inline-block; padding: 12px 24px; background: var(--brand); color: #fff; border-radius: 8px; text-decoration: none; }\nfooter { text-align: center; padding: 24px; }\n@media (min-width: 768px) {\n  main { padding: 32px; }\n  h1 { font-size: 3rem; }\n}\n\n#output {\n  color: var(--brand);\n  font-weight: bold;\n}\n",
+    "script.js": "/*\n  script.js: the electricity of my portfolio.\n  Everything that moves or reacts lives here.\n*/\n\n// Say hello in the developer's notebook (DevTools Console)\nconsole.log('Hello from script.js!');\n\n// Facts about me, each in a labelled box\nconst name = 'Asha';\nconst role = 'web developer in training';\nconst city = 'Pune';\nlet yearsLearning = 1;\nconst isOpenToWork = true;\n\n// A year has passed! A let box can be refilled\nyearsLearning = yearsLearning + 1;\n\n// Fill in the blanks with a template literal\nconst greeting = `Hi, I'm ${name} from ${city}, a ${role}. Years learning: ${yearsLearning}.`;\nconsole.log(greeting);\n\n// Recipes: write them once, use them again and again\nfunction greet(person) {\n  return `Welcome, ${person}!`;\n}\n\nfunction daysLeft(today) {\n  return 30 - today;\n}\n\nfunction percentDone(day) {\n  return Math.round((day / 30) * 100);\n}\n\nfunction introduce(person, job) {\n  return `${person} is a ${job}.`;\n}\n\n// An arrow function: a short recipe on one line\nconst minutesStudied = (days) => days * 45;\n\n// The magic speaker line: write text onto the page\ndocument.getElementById('output').textContent = `${greet('visitor')} ${greeting}`;\ndocument.getElementById('fun-fact').textContent = `Fun fact: I have studied for ${minutesStudied(17)} minutes so far!`;\ndocument.getElementById('types').textContent = `yearsLearning is a ${typeof yearsLearning}. name is a ${typeof name}.`;\ndocument.getElementById('status').textContent = `Open to work: ${isOpenToWork}`;\ndocument.getElementById('countdown').textContent = `Only ${daysLeft(17)} days left in my course. ${percentDone(17)}% done!`;\ndocument.getElementById('intro').textContent = introduce(name, role);\n\n// Change the text on the browser tab\ndocument.title = `${greet(name)} | Portfolio`;\n"
+  },
+  "solution": {
+    "index.html": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <title>Asha | Portfolio</title>\n  <link rel=\"stylesheet\" href=\"styles.css\">\n  <script src=\"script.js\" defer></script>\n</head>\n<body>\n  <header>\n    <nav>\n      <a href=\"#\">Home</a>\n      <a href=\"#about\">About</a>\n      <a href=\"#projects\">Projects</a>\n      <a href=\"#contact\">Contact</a>\n    </nav>\n  </header>\n  <main>\n    <section id=\"about\">\n      <h1>Hi, I'm Asha</h1>\n      <p>I'm learning to build websites from scratch, one small step at a time.</p>\n      <h2>Skills I'm learning</h2>\n      <ul>\n        <li>HTML</li>\n        <li>CSS</li>\n        <li>Responsive design</li>\n        <li>JavaScript</li>\n      </ul>\n      <img src=\"https://picsum.photos/seed/portrait/400/400\" alt=\"Portrait of Asha\">\n    </section>\n    <section id=\"projects\">\n      <h2>Projects</h2>\n      <div class=\"projects\">\n        <article class=\"card\">\n          <img src=\"https://picsum.photos/seed/recipes/600/400\" alt=\"Screenshot of Recipe cards\">\n          <h3>Recipe cards</h3>\n          <p>A colourful page of my favourite recipes.</p>\n          <a href=\"#\">View project</a>\n        </article>\n        <article class=\"card\">\n          <img src=\"https://picsum.photos/seed/travel/600/400\" alt=\"Screenshot of Travel blog\">\n          <h3>Travel blog</h3>\n          <p>Photos and notes from my trip to the hills.</p>\n          <a href=\"#\">View project</a>\n        </article>\n        <article class=\"card\">\n          <img src=\"https://picsum.photos/seed/tasks/600/400\" alt=\"Screenshot of Task list\">\n          <h3>Task list</h3>\n          <p>A to-do app I am building with JavaScript.</p>\n          <a href=\"#\">View project</a>\n        </article>\n      </div>\n    </section>\n    <section id=\"contact\">\n      <h2>Contact</h2>\n      <p>Want to build something together? Say hello!</p>\n      <a class=\"btn\" href=\"mailto:asha@example.com\">Email me</a>\n    </section>\n    <section id=\"playground\">\n      <h2>JavaScript playground</h2>\n      <p id=\"output\"></p>\n      <p id=\"fun-fact\"></p>\n      <p id=\"types\"></p>\n      <p id=\"status\"></p>\n      <p id=\"countdown\"></p>\n      <p id=\"intro\"></p>\n      <p id=\"skills\"></p>\n      <p id=\"skill-facts\"></p>\n      <p id=\"hobbies\"></p>\n    </section>\n  </main>\n  <footer>\n    <p>&copy; 2025 Asha</p>\n  </footer>\n</body>\n</html>\n",
+    "styles.css": "* { box-sizing: border-box; }\n:root {\n  --brand: #6d28d9;\n  --text: #1f2937;\n  --bg: #faf7ff;\n  --card: #ffffff;\n}\nbody {\n  margin: 0;\n  font-family: system-ui, sans-serif;\n  line-height: 1.6;\n  color: var(--text);\n  background: var(--bg);\n}\nnav { display: flex; justify-content: space-between; padding: 16px 24px; background: var(--card); }\na { color: var(--brand); }\nmain { max-width: 960px; margin: 0 auto; padding: 16px; }\nimg { max-width: 100%; }\n.projects {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));\n  gap: 24px;\n}\n.card { background: var(--card); padding: 16px; border-radius: 12px; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08); }\n.btn { display: inline-block; padding: 12px 24px; background: var(--brand); color: #fff; border-radius: 8px; text-decoration: none; }\nfooter { text-align: center; padding: 24px; }\n@media (min-width: 768px) {\n  main { padding: 32px; }\n  h1 { font-size: 3rem; }\n}\n\n#output {\n  color: var(--brand);\n  font-weight: bold;\n}\n",
+    "script.js": "/*\n  script.js: the electricity of my portfolio.\n  Everything that moves or reacts lives here.\n*/\n\n// Say hello in the developer's notebook (DevTools Console)\nconsole.log('Hello from script.js!');\n\n// Facts about me, each in a labelled box\nconst name = 'Asha';\nconst role = 'web developer in training';\nconst city = 'Pune';\nlet yearsLearning = 1;\nconst isOpenToWork = true;\n\n// A year has passed! A let box can be refilled\nyearsLearning = yearsLearning + 1;\n\n// Fill in the blanks with a template literal\nconst greeting = `Hi, I'm ${name} from ${city}, a ${role}. Years learning: ${yearsLearning}.`;\nconsole.log(greeting);\n\n// Recipes: write them once, use them again and again\nfunction greet(person) {\n  return `Welcome, ${person}!`;\n}\n\nfunction daysLeft(today) {\n  return 30 - today;\n}\n\nfunction percentDone(day) {\n  return Math.round((day / 30) * 100);\n}\n\nfunction introduce(person, job) {\n  return `${person} is a ${job}.`;\n}\n\n// An arrow function: a short recipe on one line\nconst minutesStudied = (days) => days * 45;\n\n// Lists: one box with numbered slots, starting at 0\nconst skills = ['HTML', 'CSS', 'JavaScript'];\nskills.push('Responsive design');\n\nfunction addSkill(skill) {\n  skills.push(skill);\n}\naddSkill('Git');\n\nconst hobbies = ['Sketching', 'Cricket', 'Chai experiments'];\n\n// The magic speaker line: write text onto the page\ndocument.getElementById('output').textContent = `${greet('visitor')} ${greeting}`;\ndocument.getElementById('fun-fact').textContent = `Fun fact: I have studied for ${minutesStudied(17)} minutes so far!`;\ndocument.getElementById('types').textContent = `yearsLearning is a ${typeof yearsLearning}. name is a ${typeof name}.`;\ndocument.getElementById('status').textContent = `Open to work: ${isOpenToWork}`;\ndocument.getElementById('countdown').textContent = `Only ${daysLeft(17)} days left in my course. ${percentDone(17)}% done!`;\ndocument.getElementById('intro').textContent = introduce(name, role);\ndocument.getElementById('skills').textContent = `My skills: ${skills.join(', ')}`;\ndocument.getElementById('skill-facts').textContent = `I know ${skills.length} skills. My first was ${skills[0]}, my newest is ${skills[skills.length - 1]}. Knows JavaScript? ${skills.includes('JavaScript')}. Knows React yet? ${skills.includes('React')}.`;\ndocument.getElementById('hobbies').textContent = `Hobbies: ${hobbies.join(' · ')}`;\n\n// Change the text on the browser tab\ndocument.title = `${greet(name)} | Portfolio`;\n"
+  }
+}

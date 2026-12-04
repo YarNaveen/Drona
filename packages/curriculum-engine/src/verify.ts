@@ -3,7 +3,7 @@
  * HTML), no AI tokens. Pure functions so the same code runs in the VS Code
  * extension, in tests, and later in the desktop app.
  */
-import postcss, { type Declaration, type Root, type Rule } from 'postcss';
+import postcss, { type AtRule, type Declaration, type Root, type Rule } from 'postcss';
 import { parse as parseHtml } from 'parse5';
 import type { Check } from '@mentor/shared-protocol';
 
@@ -74,7 +74,7 @@ export function locate(check: Check, input: VerifyInput): number | null {
     case 'cssDeclaration': {
       const root = tryParseCss(src);
       if (!root) return null;
-      const rules = matchingRules(root, check.selector);
+      const rules = matchingRules(root, check.selector, check.media);
       const decl = lastDeclaration(rules, check.property);
       const line = decl?.source?.start?.line ?? rules.at(-1)?.source?.start?.line;
       // No rule yet: point at the end of the file, where it should be added.
@@ -192,13 +192,24 @@ const normSelector = (s: string) =>
   s.trim().replace(/\s+/g, ' ').replace(/\s*([>+~,])\s*/g, '$1').toLowerCase();
 const normValue = (v: string) => v.trim().toLowerCase().replace(/\s+/g, ' ').replace(/\s*,\s*/g, ',');
 
-/** Top-level rules only: a rule inside @media isn't the base style the lesson asks for. */
-function matchingRules(root: Root, selector: string): Rule[] {
+const normMedia = (m: string) => m.toLowerCase().replace(/\s+/g, '').replace(/[()]/g, '');
+
+/**
+ * Top-level rules only: a rule inside @media isn't the base style the lesson asks for.
+ * With `media`, only rules inside an @media whose condition contains that text.
+ */
+function matchingRules(root: Root, selector: string, media?: string): Rule[] {
   const wanted = normSelector(selector);
   const rules: Rule[] = [];
-  root.each((node) => {
-    if (node.type === 'rule' && node.selectors.some((s) => normSelector(s) === wanted)) rules.push(node);
-  });
+  const scan = (container: Root | AtRule) =>
+    container.each((node) => {
+      if (node.type === 'rule' && node.selectors.some((s) => normSelector(s) === wanted)) rules.push(node);
+    });
+  if (!media) scan(root);
+  else
+    root.walkAtRules('media', (at) => {
+      if (normMedia(at.params).includes(normMedia(media))) scan(at);
+    });
   return rules;
 }
 
@@ -219,8 +230,9 @@ function checkCss(check: Extract<Check, { kind: 'cssDeclaration' }>, file: strin
     const at = e.line ? ` on line ${e.line}` : '';
     return [`${file} has a CSS syntax error${at}: ${e.reason ?? e.message}. Look for a missing } or ;.`];
   }
-  const rules = matchingRules(root, check.selector);
-  if (rules.length === 0) return [`Couldn't find a "${check.selector} { }" rule in ${file} yet.`];
+  const rules = matchingRules(root, check.selector, check.media);
+  const where = check.media ? ` inside @media (${check.media})` : '';
+  if (rules.length === 0) return [`Couldn't find a "${check.selector} { }" rule${where} in ${file} yet.`];
   const decl = lastDeclaration(rules, check.property);
   if (!decl) return [`The "${check.selector}" rule doesn't set ${check.property} yet.`];
   if (check.value !== undefined && normValue(decl.value) !== normValue(check.value)) {

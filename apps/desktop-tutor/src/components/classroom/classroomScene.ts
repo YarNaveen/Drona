@@ -8,7 +8,7 @@
  */
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
-import { createBotRig, type BotRig, type LookDirection } from '@mentor/mentor-bot';
+import { createBotEnvironment, createBotRig, type BotRig, type LookDirection } from '@mentor/mentor-bot';
 
 export interface ScreenRect {
   left: number;
@@ -30,9 +30,9 @@ export interface ClassroomScene {
   dispose(): void;
 }
 
-const BOARD = { x: -1.05, y: 2.75, z: -2.88, w: 6.3, h: 3.5 };
-const CAMERA = { x: 0.45, y: 2.7, z: 7.9, fov: 42 };
-const BOT_SPOT = new THREE.Vector3(3.25, 0, -0.4);
+const BOARD = { x: -0.75, y: 3.0, z: -2.88, w: 8.6, h: 4.77 };
+const CAMERA = { x: 0.55, y: 2.85, z: 7.6, fov: 42 };
+const BOT_SPOT = new THREE.Vector3(4.15, 0, -0.4);
 const DOOR_SPOT = new THREE.Vector3(6.6, 0, -2.2);
 
 function canvasTexture(w: number, h: number, draw: (ctx: CanvasRenderingContext2D) => void): THREE.CanvasTexture {
@@ -177,7 +177,7 @@ function buildRoom(scene: THREE.Scene): void {
   const now = new Date();
   hourHand.rotation.z = -((now.getHours() % 12) + now.getMinutes() / 60) * (Math.PI / 6);
   minHand.rotation.z = -now.getMinutes() * (Math.PI / 30);
-  clock.position.set(3.9, 4.75, -2.95);
+  clock.position.set(4.75, 4.85, -2.95);
   scene.add(clock);
 
   // Window on the right wall with a soft sky.
@@ -306,7 +306,8 @@ export function createClassroomScene(canvas: HTMLCanvasElement): ClassroomScene 
 
   buildRoom(scene);
 
-  const bot: BotRig = createBotRig({ reducedMotion });
+  const botEnv = createBotEnvironment(renderer);
+  const bot: BotRig = createBotRig({ reducedMotion, envMap: botEnv.texture });
   bot.root.scale.setScalar(0.72);
   bot.root.position.copy(reducedMotion ? BOT_SPOT : DOOR_SPOT);
   bot.root.rotation.y = reducedMotion ? -0.35 : -Math.PI / 2;
@@ -411,6 +412,7 @@ export function createClassroomScene(canvas: HTMLCanvasElement): ClassroomScene 
       ro.disconnect();
       resizeListeners.clear();
       bot.dispose();
+      botEnv.dispose();
       scene.traverse((o) => {
         if (o instanceof THREE.Mesh) {
           o.geometry.dispose();

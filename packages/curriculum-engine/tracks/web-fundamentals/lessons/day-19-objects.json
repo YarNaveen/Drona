@@ -1,0 +1,547 @@
+{
+  "$schema": "../../../schema/lesson.schema.json",
+  "id": "web-fundamentals-day-19",
+  "track": "web-fundamentals",
+  "day": 19,
+  "title": "Objects: keep related data together",
+  "summary": "Group facts that belong together into objects with key: value pairs, read and update them with dot notation, build an array of objects, and show a project card's details on your page.",
+  "durationMinutes": 45,
+  "lecture": [
+    {
+      "id": "welcome",
+      "gesture": "wave",
+      "say": "Welcome back, developer! Your skills already live in an array: a list of things. Today we learn objects, the way JavaScript keeps related facts together. By the end of class, your page will describe your own project, all from one neat object. Let's go!",
+      "board": {
+        "kind": "title",
+        "heading": "Day 19 · Objects",
+        "sub": "key: value · dot notation · arrays of objects"
+      }
+    },
+    {
+      "id": "id-card",
+      "gesture": "point",
+      "say": "Think of an ID card. One card holds many facts about one person: a name, a city, a birthday. Every fact has a label and an answer. And your phone's contact list is just a stack of those cards, all with the same labels. That is exactly what an object is.",
+      "board": {
+        "kind": "analogy",
+        "heading": "Objects are like ID cards",
+        "items": [
+          {
+            "icon": "🪪",
+            "title": "One card, many facts",
+            "text": "An ID card keeps a name, a city and an age together, all about ONE person."
+          },
+          {
+            "icon": "🏷️",
+            "title": "Label and answer",
+            "text": "Every fact has a label (the key) and an answer (the value): name is Asha."
+          },
+          {
+            "icon": "📇",
+            "title": "A stack of cards",
+            "text": "Your contacts app is a list of cards with the same labels. An array of objects!"
+          }
+        ],
+        "punchline": "An object is a labelled box of facts about one thing."
+      }
+    },
+    {
+      "id": "first-object",
+      "gesture": "point",
+      "say": "Here is your first object. Curly braces open the box. Inside, each line is a key, a colon, then a value, with a comma after it. To read a value, write the object name, a dot, and the key. Look on the right: the page shows the name and the city.",
+      "board": {
+        "kind": "live",
+        "heading": "Your first object",
+        "language": "js",
+        "code": "const person = {\n  name: 'Asha',\n  city: 'Pune',\n  age: 24,\n};\n\ndocument.getElementById('output').textContent =\n  person.name + ' lives in ' + person.city;",
+        "preview": "<style>body{font:16px/1.5 system-ui,sans-serif;margin:0;padding:16px;background:#f6f3ff;color:#1f2937}p,li{background:#fff;border-left:4px solid #6d28d9;padding:10px 14px;border-radius:8px;margin:0 0 10px;list-style:none}ul{padding:0;margin:0}.card{background:#fff;border-radius:10px;padding:10px 14px;margin:0 0 10px;box-shadow:0 2px 6px rgba(0,0,0,.08)}b.new{background:#6d28d9;color:#fff;font-size:12px;padding:2px 8px;border-radius:999px;margin-left:6px}small{color:#6b7280}</style><p id=\"output\"></p><script>\nconst person = {\n  name: 'Asha',\n  city: 'Pune',\n  age: 24,\n};\n\ndocument.getElementById('output').textContent =\n  person.name + ' lives in ' + person.city;\n</script>",
+        "notes": [
+          {
+            "line": 1,
+            "text": "Curly braces open the box"
+          },
+          {
+            "line": 2,
+            "text": "key: value, then a comma"
+          },
+          {
+            "line": 7,
+            "text": "Find the paragraph on the page"
+          },
+          {
+            "line": 8,
+            "text": "object dot key reads a value"
+          }
+        ]
+      }
+    },
+    {
+      "id": "many-vs-one",
+      "gesture": "point",
+      "say": "Why bother with objects? On the left, three loose variables. Nothing tells you they belong together, a bit like sticky notes all over your desk. On the right, one object holds all three. You can pass the whole box around in one go.",
+      "board": {
+        "kind": "compare",
+        "heading": "Loose variables vs one object",
+        "left": {
+          "label": "Loose notes",
+          "code": "const title = 'Portfolio';\nconst tech = 'HTML, CSS';\nconst days = 18;",
+          "caption": "Three notes. Easy to lose one."
+        },
+        "right": {
+          "label": "One object",
+          "code": "const project = {\n  title: 'Portfolio',\n  tech: 'HTML, CSS',\n  days: 18,\n};",
+          "caption": "One labelled box. Grab it all at once."
+        }
+      }
+    },
+    {
+      "id": "read-steps",
+      "gesture": "point",
+      "say": "So what happens when JavaScript reads person dot name? First, it finds the box called person. The dot means, look inside. Then it finds the label called name. Finally it hands you the value, Asha.",
+      "board": {
+        "kind": "steps",
+        "heading": "How person.name is read",
+        "items": [
+          {
+            "icon": "📦",
+            "label": "Find the box",
+            "detail": "person"
+          },
+          {
+            "icon": "🔍",
+            "label": "The dot",
+            "detail": "means: look inside"
+          },
+          {
+            "icon": "🏷️",
+            "label": "Find the label",
+            "detail": "name"
+          },
+          {
+            "icon": "🎁",
+            "label": "Hand back the value",
+            "detail": "'Asha'"
+          }
+        ]
+      }
+    },
+    {
+      "id": "update-values",
+      "gesture": "point",
+      "say": "Dot notation also changes things. Write the object, a dot, the key, then an equals sign and the new value. If the key does not exist yet, JavaScript simply adds it. Watch the page: day 19, and a brand new fact called is finished.",
+      "board": {
+        "kind": "live",
+        "heading": "Dot notation can update, too",
+        "language": "js",
+        "code": "const project = { title: 'Portfolio', days: 18 };\n\nproject.days = 19;        // update a value\nproject.isFinished = false; // add a new one\n\ndocument.getElementById('a').textContent =\n  project.title + ': day ' + project.days;\ndocument.getElementById('b').textContent =\n  'Finished? ' + project.isFinished;",
+        "preview": "<style>body{font:16px/1.5 system-ui,sans-serif;margin:0;padding:16px;background:#f6f3ff;color:#1f2937}p,li{background:#fff;border-left:4px solid #6d28d9;padding:10px 14px;border-radius:8px;margin:0 0 10px;list-style:none}ul{padding:0;margin:0}.card{background:#fff;border-radius:10px;padding:10px 14px;margin:0 0 10px;box-shadow:0 2px 6px rgba(0,0,0,.08)}b.new{background:#6d28d9;color:#fff;font-size:12px;padding:2px 8px;border-radius:999px;margin-left:6px}small{color:#6b7280}</style><p id=\"a\"></p><p id=\"b\"></p><script>\nconst project = { title: 'Portfolio', days: 18 };\n\nproject.days = 19;        // update a value\nproject.isFinished = false; // add a new one\n\ndocument.getElementById('a').textContent =\n  project.title + ': day ' + project.days;\ndocument.getElementById('b').textContent =\n  'Finished? ' + project.isFinished;\n</script>",
+        "notes": [
+          {
+            "line": 1,
+            "text": "A small object on one line"
+          },
+          {
+            "line": 3,
+            "text": "Change an existing value"
+          },
+          {
+            "line": 4,
+            "text": "Add a brand new key"
+          },
+          {
+            "line": 7,
+            "text": "Read the updated value"
+          }
+        ]
+      }
+    },
+    {
+      "id": "any-value",
+      "gesture": "point",
+      "say": "Values can be any type you know: text, numbers, true or false, even a whole array. Here the skills key holds an array. So card dot skills dot length counts them. Chaining dots is like opening a box inside a box.",
+      "board": {
+        "kind": "live",
+        "heading": "Values can be anything",
+        "language": "js",
+        "code": "const card = {\n  name: 'Asha',\n  level: 3,\n  isLearning: true,\n  skills: ['HTML', 'CSS', 'JS'],\n};\n\ndocument.getElementById('output').textContent =\n  card.name + ' knows ' + card.skills.length +\n  ' skills. Favourite: ' + card.skills[2];",
+        "preview": "<style>body{font:16px/1.5 system-ui,sans-serif;margin:0;padding:16px;background:#f6f3ff;color:#1f2937}p,li{background:#fff;border-left:4px solid #6d28d9;padding:10px 14px;border-radius:8px;margin:0 0 10px;list-style:none}ul{padding:0;margin:0}.card{background:#fff;border-radius:10px;padding:10px 14px;margin:0 0 10px;box-shadow:0 2px 6px rgba(0,0,0,.08)}b.new{background:#6d28d9;color:#fff;font-size:12px;padding:2px 8px;border-radius:999px;margin-left:6px}small{color:#6b7280}</style><p id=\"output\"></p><script>\nconst card = {\n  name: 'Asha',\n  level: 3,\n  isLearning: true,\n  skills: ['HTML', 'CSS', 'JS'],\n};\n\ndocument.getElementById('output').textContent =\n  card.name + ' knows ' + card.skills.length +\n  ' skills. Favourite: ' + card.skills[2];\n</script>",
+        "notes": [
+          {
+            "line": 2,
+            "text": "A string"
+          },
+          {
+            "line": 3,
+            "text": "A number"
+          },
+          {
+            "line": 4,
+            "text": "A boolean: true or false"
+          },
+          {
+            "line": 5,
+            "text": "An array inside an object"
+          },
+          {
+            "line": 9,
+            "text": "Dots and brackets chain together"
+          }
+        ]
+      }
+    },
+    {
+      "id": "array-of-objects",
+      "gesture": "point",
+      "say": "Now the big one: an array of objects. It is your contacts app, a list of cards. Square brackets pick a card by its position, starting at zero. Then a dot reads a fact from that card. So friends one is Meera, the second card. This pattern is everywhere: products, songs, posts, and on Day 21, your projects.",
+      "board": {
+        "kind": "live",
+        "heading": "Arrays of objects: a contact list",
+        "language": "js",
+        "code": "const friends = [\n  { name: 'Ravi', city: 'Delhi' },\n  { name: 'Meera', city: 'Goa' },\n  { name: 'Sam', city: 'Chennai' },\n];\n\ndocument.getElementById('a').textContent =\n  friends[1].name + ' lives in ' + friends[1].city;\ndocument.getElementById('b').textContent =\n  'Contacts saved: ' + friends.length;",
+        "preview": "<style>body{font:16px/1.5 system-ui,sans-serif;margin:0;padding:16px;background:#f6f3ff;color:#1f2937}p,li{background:#fff;border-left:4px solid #6d28d9;padding:10px 14px;border-radius:8px;margin:0 0 10px;list-style:none}ul{padding:0;margin:0}.card{background:#fff;border-radius:10px;padding:10px 14px;margin:0 0 10px;box-shadow:0 2px 6px rgba(0,0,0,.08)}b.new{background:#6d28d9;color:#fff;font-size:12px;padding:2px 8px;border-radius:999px;margin-left:6px}small{color:#6b7280}</style><p id=\"a\"></p><p id=\"b\"></p><script>\nconst friends = [\n  { name: 'Ravi', city: 'Delhi' },\n  { name: 'Meera', city: 'Goa' },\n  { name: 'Sam', city: 'Chennai' },\n];\n\ndocument.getElementById('a').textContent =\n  friends[1].name + ' lives in ' + friends[1].city;\ndocument.getElementById('b').textContent =\n  'Contacts saved: ' + friends.length;\n</script>",
+        "notes": [
+          {
+            "line": 1,
+            "text": "Square brackets: a list"
+          },
+          {
+            "line": 2,
+            "text": "Each item is an object"
+          },
+          {
+            "line": 8,
+            "text": "Pick card 1, then read .name"
+          },
+          {
+            "line": 10,
+            "text": "length counts the cards"
+          }
+        ]
+      }
+    },
+    {
+      "id": "quiz-const",
+      "gesture": "point",
+      "say": "Quick check, and it is a favourite interview question. The project is made with const. Can we still change project dot days? Yes, we can! Const means the name always points to the same box. You cannot swap the box, but you can change what is inside it.",
+      "board": {
+        "kind": "quiz",
+        "heading": "Quick check!",
+        "question": "const project = { days: 18 }; then project.days = 19; What happens?",
+        "options": [
+          "Error: it is const",
+          "It works: the box stays, its contents change",
+          "It only works with let"
+        ],
+        "answer": 1,
+        "explain": "const locks which box the name points to, not what is inside the box."
+      }
+    },
+    {
+      "id": "todays-code",
+      "gesture": "point",
+      "say": "Here is the heart of today's lab. One object describes your portfolio project. One line updates it. And one line shows it on the page, using the template literals you already know. Pro tip: when real apps fetch data from a server, it arrives as JSON, which looks almost exactly like this object.",
+      "board": {
+        "kind": "code",
+        "heading": "Today's code, line by line",
+        "language": "js",
+        "code": "const project = {\n  title: 'Portfolio site',\n  tech: 'HTML, CSS and JavaScript',\n  days: 18,\n  isFinished: false,\n};\n\nproject.days = 19;\n\ndocument.getElementById('project-info').textContent =\n  `${project.title}, day ${project.days}. ` +\n  `Built with ${project.tech}.`;",
+        "notes": [
+          {
+            "line": 1,
+            "text": "One object for your project"
+          },
+          {
+            "line": 3,
+            "text": "Keys in camelCase, values of any type"
+          },
+          {
+            "line": 8,
+            "text": "Update with dot notation"
+          },
+          {
+            "line": 10,
+            "text": "The speaker line you know"
+          },
+          {
+            "line": 11,
+            "text": "Template literals read the fields"
+          }
+        ]
+      }
+    },
+    {
+      "id": "mission",
+      "gesture": "celebrate",
+      "say": "Your mission today. Build a project object, update it, and show it on the page. Then make a small array of tool objects and show your favourite. Pro tip: senior developers name keys in camelCase, like is finished written as one word with a capital F, and they keep the same keys on every object in a list. Off to the lab!",
+      "board": {
+        "kind": "bullets",
+        "heading": "Your mission today",
+        "items": [
+          "Describe your portfolio as a project object",
+          "Update a value with dot notation",
+          "Show the project on the page",
+          "Make an array of tool objects",
+          "Show your favourite tool"
+        ]
+      }
+    }
+  ],
+  "steps": [
+    {
+      "stepId": "create-project-object",
+      "title": "Create a project object",
+      "instruction": "At the bottom of script.js, create an object called project with one key: title: 'Portfolio site'. Don't forget the comma after the value and the semicolon after the closing brace.",
+      "targetApp": "vscode",
+      "file": "script.js",
+      "expectedCode": "const project = {\n  title: 'Portfolio site',\n};",
+      "whyTitle": "Why curly braces?",
+      "whyExplanation": "Square brackets make a list; curly braces make an object, a labelled box. title is the key (the label) and the text is its value. We use const because this name will always point to this same box.",
+      "check": {
+        "kind": "contains",
+        "file": "script.js",
+        "pattern": "const\\s+project\\s*=\\s*\\{[^}]*\\btitle\\s*:\\s*['\"`]",
+        "hint": "Write const project = { title: 'Portfolio site', }; with a colon between the key and the value."
+      }
+    },
+    {
+      "stepId": "add-tech-and-days",
+      "title": "Add two more facts",
+      "instruction": "Inside the project object, below title, add tech: 'HTML, CSS and JavaScript', and days: 18, (each on its own line, each ending with a comma).",
+      "targetApp": "vscode",
+      "file": "script.js",
+      "expectedCode": "  tech: 'HTML, CSS and JavaScript',\n  days: 18,",
+      "whyTitle": "Why no quotes around 18?",
+      "whyExplanation": "18 is a number, so JavaScript can do maths with it. '18' in quotes would be text, like a word that happens to look like a number. Pro habit: always put a comma after every key-value pair, even the last one. It makes adding new lines painless.",
+      "check": {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "contains",
+            "file": "script.js",
+            "pattern": "const\\s+project\\s*=\\s*\\{[^}]*\\btech\\s*:",
+            "hint": "Add tech: 'HTML, CSS and JavaScript', inside the project object's curly braces."
+          },
+          {
+            "kind": "contains",
+            "file": "script.js",
+            "pattern": "const\\s+project\\s*=\\s*\\{[^}]*\\bdays\\s*:\\s*\\d+",
+            "hint": "Add days: 18, inside the project object, with no quotes around the number."
+          }
+        ]
+      }
+    },
+    {
+      "stepId": "add-is-finished",
+      "title": "Add a true-or-false fact",
+      "instruction": "Add one more line inside the object: isFinished: false,",
+      "targetApp": "vscode",
+      "file": "script.js",
+      "expectedCode": "  isFinished: false,",
+      "whyTitle": "What is a boolean?",
+      "whyExplanation": "A boolean is a value that can only be true or false, like a light switch. Names that start with \"is\" or \"has\" tell everyone at a glance that the answer is yes or no. Tomorrow, booleans become the fuel for if statements.",
+      "check": {
+        "kind": "contains",
+        "file": "script.js",
+        "pattern": "const\\s+project\\s*=\\s*\\{[^}]*\\bisFinished\\s*:\\s*(true|false)",
+        "hint": "Inside the project object, add isFinished: false, (capital F, no quotes around false)."
+      }
+    },
+    {
+      "stepId": "update-days",
+      "title": "Update a value with dot notation",
+      "instruction": "Below the object (after the closing };), write project.days = 19; to update the number of days.",
+      "targetApp": "vscode",
+      "file": "script.js",
+      "expectedCode": "project.days = 19;",
+      "whyTitle": "Wait, the object is const. Why can we change it?",
+      "whyExplanation": "const locks the name to this one box, but the contents can still change. That is a classic interview question, and now you know the answer. Dot notation reads like English: project, look inside, days, becomes 19.",
+      "check": {
+        "kind": "contains",
+        "file": "script.js",
+        "pattern": "project\\.days\\s*=(?!=)",
+        "hint": "Write project.days = 19; on its own line, below the object."
+      }
+    },
+    {
+      "stepId": "add-project-paragraph",
+      "title": "Make a spot on the page",
+      "instruction": "In index.html, inside the playground section, below <p id=\"output\"></p>, add <p id=\"project-info\"></p>.",
+      "targetApp": "vscode",
+      "file": "index.html",
+      "expectedCode": "<p id=\"project-info\"></p>",
+      "whyTitle": "Why an empty paragraph?",
+      "whyExplanation": "There is no visible console in the Code Lab, so JavaScript needs a place on the page to \"speak\". An empty paragraph with a unique id is a perfect speaker. Ids must be unique: one id, one element.",
+      "check": {
+        "kind": "htmlElement",
+        "file": "index.html",
+        "tag": "p",
+        "within": "section",
+        "attrs": {
+          "id": "project-info"
+        }
+      }
+    },
+    {
+      "stepId": "show-project",
+      "title": "Show the project on the page",
+      "instruction": "Back in script.js, below project.days = 19;, use the speaker line: document.getElementById('project-info').textContent = and a template literal that uses project.title, project.days and project.tech.",
+      "targetApp": "vscode",
+      "file": "script.js",
+      "expectedCode": "document.getElementById('project-info').textContent =\n  `${project.title}, day ${project.days}. ` +\n  `Built with ${project.tech}.`;",
+      "whyTitle": "Why does it say day 19 and not 18?",
+      "whyExplanation": "JavaScript runs from top to bottom. By the time this line runs, project.days has already been updated to 19. Order matters: a recipe only works if you crack the eggs before you whisk them.",
+      "check": {
+        "kind": "contains",
+        "file": "script.js",
+        "pattern": "getElementById\\(\\s*['\"`]project-info['\"`]\\s*\\)\\.textContent\\s*=[\\s\\S]{0,200}?project\\.title",
+        "hint": "Start with document.getElementById('project-info').textContent = and use ${project.title} inside a template literal."
+      }
+    },
+    {
+      "stepId": "tools-array",
+      "title": "Make an array of objects",
+      "instruction": "Below that, create const tools = [ ... ]; holding two objects: { name: 'VS Code', use: 'writing code' } and { name: 'Chrome', use: 'testing my pages' }, separated by a comma.",
+      "targetApp": "vscode",
+      "file": "script.js",
+      "expectedCode": "const tools = [\n  { name: 'VS Code', use: 'writing code' },\n  { name: 'Chrome', use: 'testing my pages' },\n];",
+      "whyTitle": "Why do both objects have the same keys?",
+      "whyExplanation": "A list works best when every item has the same shape, like contact cards that all have a name and a number. Then one piece of code can handle any item. Real teams call this a consistent data shape.",
+      "check": {
+        "kind": "contains",
+        "file": "script.js",
+        "pattern": "const\\s+tools\\s*=\\s*\\[(?:[^\\]]*?\\bname\\s*:){2}",
+        "hint": "Write const tools = [ ]; with two objects inside the square brackets, each with a name and a use."
+      }
+    },
+    {
+      "stepId": "show-favorite-tool",
+      "title": "Show your favourite tool",
+      "instruction": "In index.html, add <p id=\"tool-info\"></p> below the project-info paragraph. Then in script.js, at the bottom, set its textContent to a template literal that uses tools[0].name and tools[0].use.",
+      "targetApp": "vscode",
+      "file": "script.js",
+      "expectedCode": "document.getElementById('tool-info').textContent =\n  `My favourite tool is ${tools[0].name}, for ${tools[0].use}.`;",
+      "whyTitle": "Brackets first, then a dot?",
+      "whyExplanation": "tools[0] picks the first card from the list (counting starts at zero). Then .name reads a fact from that card. Brackets pick the item, dots read inside it.",
+      "check": {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "htmlElement",
+            "file": "index.html",
+            "tag": "p",
+            "within": "section",
+            "attrs": {
+              "id": "tool-info"
+            }
+          },
+          {
+            "kind": "contains",
+            "file": "script.js",
+            "pattern": "getElementById\\(\\s*['\"`]tool-info['\"`]\\s*\\)\\.textContent\\s*=[\\s\\S]{0,200}?tools\\[\\s*0\\s*\\]\\.\\w+",
+            "hint": "Use document.getElementById('tool-info').textContent = with ${tools[0].name} inside a template literal."
+          }
+        ]
+      }
+    },
+    {
+      "stepId": "preview-objects",
+      "title": "See your objects on the page",
+      "instruction": "Open the Live Preview and scroll to the JavaScript playground. You should see your project line and your favourite tool.",
+      "targetApp": "browser",
+      "uiTarget": "livePreview",
+      "file": "index.html",
+      "whyTitle": "Why check the page every time?",
+      "whyExplanation": "If a line has a typo, JavaScript stops at that line and nothing below it runs. Checking after every change means you always know which line broke things.",
+      "check": {
+        "kind": "manual"
+      }
+    }
+  ],
+  "homework": {
+    "title": "Objects of your own",
+    "brief": "Your project now lives in an object. Practise the idea on your own: no code given, Drona checks every task as you type.",
+    "tasks": [
+      {
+        "id": "add-link",
+        "text": "Give your project object a fourth fact: a link key whose value is a web address (any address, like https://example.com/portfolio).",
+        "hint": "Add a new key-value line inside the project curly braces. Text values need quotes, and the line ends with a comma.",
+        "file": "script.js",
+        "check": {
+          "kind": "contains",
+          "file": "script.js",
+          "pattern": "const\\s+project\\s*=\\s*\\{[^}]*\\blink\\s*:\\s*['\"`]",
+          "hint": "Add a link key with a text value inside the project object."
+        }
+      },
+      {
+        "id": "me-object",
+        "text": "Create an object called me that describes you with at least three keys, for example your name, your city and your favourite food.",
+        "hint": "Start just like the project object: const, a name, an equals sign and curly braces. Each key gets a colon, a value and a comma.",
+        "file": "script.js",
+        "check": {
+          "kind": "contains",
+          "file": "script.js",
+          "pattern": "const\\s+me\\s*=\\s*\\{(?:[^}]*?\\w+\\s*:){3}",
+          "hint": "Make const me = { } with at least three key: value pairs inside."
+        }
+      },
+      {
+        "id": "show-me",
+        "text": "Show a sentence about you on the page, in a new paragraph with the id about-me, using at least one value from your me object.",
+        "hint": "Add an empty paragraph with that id to the playground, then use the speaker line with getElementById and read a value with me dot something.",
+        "file": "script.js",
+        "check": {
+          "kind": "all",
+          "checks": [
+            {
+              "kind": "htmlElement",
+              "file": "index.html",
+              "tag": "p",
+              "attrs": {
+                "id": "about-me"
+              }
+            },
+            {
+              "kind": "contains",
+              "file": "script.js",
+              "pattern": "getElementById\\(\\s*['\"`]about-me['\"`]\\s*\\)\\.textContent\\s*=[\\s\\S]{0,200}?\\bme\\.\\w+",
+              "hint": "Set the about-me paragraph's textContent to something that uses me.city (or another key)."
+            }
+          ]
+        }
+      },
+      {
+        "id": "third-tool",
+        "text": "Add a third tool to your tools array, then make the tool-info sentence also say how many tools you use.",
+        "hint": "A new object goes inside the square brackets, after a comma. Arrays have a property that counts their items: you have used it before.",
+        "file": "script.js",
+        "check": {
+          "kind": "all",
+          "checks": [
+            {
+              "kind": "contains",
+              "file": "script.js",
+              "pattern": "const\\s+tools\\s*=\\s*\\[(?:[^\\]]*?\\bname\\s*:){3}",
+              "hint": "The tools array needs three objects, each with a name."
+            },
+            {
+              "kind": "contains",
+              "file": "script.js",
+              "pattern": "tools\\.length",
+              "hint": "Use tools.length to count the tools."
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "starter": {
+    "index.html": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <title>Asha | Portfolio</title>\n  <link rel=\"stylesheet\" href=\"styles.css\">\n  <script src=\"script.js\" defer></script>\n</head>\n<body>\n  <header>\n    <nav>\n      <a href=\"#\">Home</a>\n      <a href=\"#about\">About</a>\n      <a href=\"#projects\">Projects</a>\n      <a href=\"#contact\">Contact</a>\n    </nav>\n  </header>\n  <main>\n    <section id=\"about\">\n      <h1>Hi, I'm Asha</h1>\n      <p>I'm learning web development one day at a time, and this site is my proof.</p>\n      <h2>My skills</h2>\n      <ul>\n        <li>HTML</li>\n        <li>CSS</li>\n        <li>Flexbox</li>\n        <li>JavaScript</li>\n      </ul>\n      <img src=\"https://picsum.photos/seed/asha/600/400\" alt=\"Asha smiling at her laptop\">\n    </section>\n    <section id=\"projects\">\n      <h2>Projects</h2>\n      <div class=\"projects\">\n        <article class=\"card\">\n          <h3>Navbar</h3>\n          <p>My first navigation bar, built with Flexbox.</p>\n        </article>\n        <article class=\"card\">\n          <h3>Flexbox gallery</h3>\n          <p>A photo gallery that wraps nicely on any screen.</p>\n        </article>\n        <article class=\"card\">\n          <h3>Portfolio site</h3>\n          <p>This very page: HTML, CSS and a dash of JavaScript.</p>\n        </article>\n      </div>\n    </section>\n    <section id=\"playground\">\n      <h2>JavaScript playground</h2>\n      <p id=\"greeting\"></p>\n      <p id=\"output\"></p>\n    </section>\n    <section id=\"contact\">\n      <h2>Contact</h2>\n      <p>Want to build something together? Say hello!</p>\n      <a class=\"btn\" href=\"mailto:asha@example.com\">Email me</a>\n    </section>\n  </main>\n  <footer>\n    <p>&copy; 2026 Asha. Built from scratch, one day at a time.</p>\n  </footer>\n</body>\n</html>\n",
+    "styles.css": "* { box-sizing: border-box; }\n\n:root {\n  --brand: #6d28d9;\n  --text: #1f2937;\n  --bg: #faf7ff;\n  --card: #ffffff;\n}\n\nbody {\n  margin: 0;\n  font-family: system-ui, sans-serif;\n  line-height: 1.6;\n  color: var(--text);\n  background: var(--bg);\n}\n\nnav { display: flex; justify-content: space-between; padding: 16px 24px; background: var(--card); }\nnav a { color: var(--brand); font-weight: 600; text-decoration: none; }\nmain { max-width: 960px; margin: 0 auto; padding: 24px 16px; }\n\n.projects {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));\n  gap: 16px;\n}\n\n.card { background: var(--card); padding: 20px; border-radius: 12px; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08); }\n.btn { display: inline-block; padding: 10px 20px; background: var(--brand); color: #fff; border-radius: 8px; text-decoration: none; }\nimg { max-width: 100%; border-radius: 12px; }\n\n@media (min-width: 768px) {\n  main { padding: 48px 24px; }\n  h1 { font-size: 3rem; }\n}\n",
+    "script.js": "const name = 'Asha';\nlet daysLearning = 18;\n\nfunction greet(person) {\n  return `Hello, I'm ${person} and I've been coding for ${daysLearning} days!`;\n}\n\ndocument.getElementById('greeting').textContent = greet(name);\n\nconst skills = ['HTML', 'CSS', 'Flexbox', 'JavaScript'];\n\ndocument.getElementById('output').textContent = 'Skills: ' + skills.join(', ');\n"
+  },
+  "solution": {
+    "index.html": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <title>Asha | Portfolio</title>\n  <link rel=\"stylesheet\" href=\"styles.css\">\n  <script src=\"script.js\" defer></script>\n</head>\n<body>\n  <header>\n    <nav>\n      <a href=\"#\">Home</a>\n      <a href=\"#about\">About</a>\n      <a href=\"#projects\">Projects</a>\n      <a href=\"#contact\">Contact</a>\n    </nav>\n  </header>\n  <main>\n    <section id=\"about\">\n      <h1>Hi, I'm Asha</h1>\n      <p>I'm learning web development one day at a time, and this site is my proof.</p>\n      <h2>My skills</h2>\n      <ul>\n        <li>HTML</li>\n        <li>CSS</li>\n        <li>Flexbox</li>\n        <li>JavaScript</li>\n      </ul>\n      <img src=\"https://picsum.photos/seed/asha/600/400\" alt=\"Asha smiling at her laptop\">\n    </section>\n    <section id=\"projects\">\n      <h2>Projects</h2>\n      <div class=\"projects\">\n        <article class=\"card\">\n          <h3>Navbar</h3>\n          <p>My first navigation bar, built with Flexbox.</p>\n        </article>\n        <article class=\"card\">\n          <h3>Flexbox gallery</h3>\n          <p>A photo gallery that wraps nicely on any screen.</p>\n        </article>\n        <article class=\"card\">\n          <h3>Portfolio site</h3>\n          <p>This very page: HTML, CSS and a dash of JavaScript.</p>\n        </article>\n      </div>\n    </section>\n    <section id=\"playground\">\n      <h2>JavaScript playground</h2>\n      <p id=\"greeting\"></p>\n      <p id=\"output\"></p>\n      <p id=\"project-info\"></p>\n      <p id=\"tool-info\"></p>\n      <p id=\"about-me\"></p>\n    </section>\n    <section id=\"contact\">\n      <h2>Contact</h2>\n      <p>Want to build something together? Say hello!</p>\n      <a class=\"btn\" href=\"mailto:asha@example.com\">Email me</a>\n    </section>\n  </main>\n  <footer>\n    <p>&copy; 2026 Asha. Built from scratch, one day at a time.</p>\n  </footer>\n</body>\n</html>\n",
+    "styles.css": "* { box-sizing: border-box; }\n\n:root {\n  --brand: #6d28d9;\n  --text: #1f2937;\n  --bg: #faf7ff;\n  --card: #ffffff;\n}\n\nbody {\n  margin: 0;\n  font-family: system-ui, sans-serif;\n  line-height: 1.6;\n  color: var(--text);\n  background: var(--bg);\n}\n\nnav { display: flex; justify-content: space-between; padding: 16px 24px; background: var(--card); }\nnav a { color: var(--brand); font-weight: 600; text-decoration: none; }\nmain { max-width: 960px; margin: 0 auto; padding: 24px 16px; }\n\n.projects {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));\n  gap: 16px;\n}\n\n.card { background: var(--card); padding: 20px; border-radius: 12px; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08); }\n.btn { display: inline-block; padding: 10px 20px; background: var(--brand); color: #fff; border-radius: 8px; text-decoration: none; }\nimg { max-width: 100%; border-radius: 12px; }\n\n@media (min-width: 768px) {\n  main { padding: 48px 24px; }\n  h1 { font-size: 3rem; }\n}\n",
+    "script.js": "const name = 'Asha';\nlet daysLearning = 18;\n\nfunction greet(person) {\n  return `Hello, I'm ${person} and I've been coding for ${daysLearning} days!`;\n}\n\ndocument.getElementById('greeting').textContent = greet(name);\n\nconst skills = ['HTML', 'CSS', 'Flexbox', 'JavaScript'];\n\ndocument.getElementById('output').textContent = 'Skills: ' + skills.join(', ');\n\n// Day 19: objects\nconst project = {\n  title: 'Portfolio site',\n  tech: 'HTML, CSS and JavaScript',\n  days: 18,\n  isFinished: false,\n  link: 'https://example.com/portfolio',\n};\n\nproject.days = 19;\n\ndocument.getElementById('project-info').textContent =\n  `${project.title}, day ${project.days}. ` +\n  `Built with ${project.tech}.`;\n\nconst tools = [\n  { name: 'VS Code', use: 'writing code' },\n  { name: 'Chrome', use: 'testing my pages' },\n  { name: 'Drona', use: 'learning something new every day' },\n];\n\ndocument.getElementById('tool-info').textContent =\n  `My favourite tool is ${tools[0].name}, for ${tools[0].use}. ` +\n  `I use ${tools.length} tools in total.`;\n\nconst me = {\n  name: 'Asha',\n  city: 'Pune',\n  favoriteFood: 'masala dosa',\n};\n\ndocument.getElementById('about-me').textContent =\n  `I live in ${me.city} and I run on ${me.favoriteFood}.`;\n"
+  }
+}

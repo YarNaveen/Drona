@@ -1,0 +1,578 @@
+{
+  "$schema": "../../../schema/lesson.schema.json",
+  "id": "web-fundamentals-day-10",
+  "track": "web-fundamentals",
+  "day": 10,
+  "title": "Polish: buttons and hover effects",
+  "summary": "Finish Module 2 with polish: build a reusable .btn class, give it :hover and :focus-visible states, smooth everything with transition, and make project cards lift with transform and box-shadow.",
+  "durationMinutes": 45,
+  "lecture": [
+    {
+      "id": "welcome",
+      "gesture": "wave",
+      "say": "Welcome to the Module 2 finale! Your page has structure, layout and a theme. Today is polish day: the little details that make people say, wow, this feels professional. Buttons that invite a click, cards that lift when you hover, and smooth animations.",
+      "board": {
+        "kind": "title",
+        "heading": "Day 10 · Polish: buttons and hover effects",
+        "sub": "states · transitions · shadows · Module 2 finale"
+      }
+    },
+    {
+      "id": "button-promise",
+      "gesture": "point",
+      "say": "A good button makes three promises. It looks clickable, with padding, colour and rounded corners. It reacts when you hover, like a shop assistant who smiles when you walk in. And it is keyboard friendly: people who navigate with the Tab key can always see where they are.",
+      "board": {
+        "kind": "analogy",
+        "heading": "A good button makes three promises",
+        "items": [
+          {
+            "icon": "👀",
+            "title": "Looks clickable",
+            "text": "Padding, a solid colour and rounded corners."
+          },
+          {
+            "icon": "🖱️",
+            "title": "Reacts to you",
+            "text": "Changes on hover: \"yes, click me!\""
+          },
+          {
+            "icon": "⌨️",
+            "title": "Keyboard friendly",
+            "text": "A clear focus ring for people using Tab."
+          }
+        ],
+        "punchline": "Looks, reacts, includes everyone."
+      }
+    },
+    {
+      "id": "btn-class",
+      "gesture": "point",
+      "say": "Here's a link dressed up as a button. Display inline block lets padding push properly. The background uses our brand variable, and white text keeps the contrast high. Pro tip: because it's a class, any link or button on the site can wear it. Write once, reuse everywhere.",
+      "board": {
+        "kind": "live",
+        "heading": ".btn: a link dressed as a button",
+        "language": "css",
+        "code": ".btn {\n  display: inline-block;\n  padding: 12px 24px;\n  background: var(--brand);\n  color: #ffffff;\n  border-radius: 8px;\n  text-decoration: none;\n  font-weight: 600;\n}",
+        "preview": "<style>body{font:16px system-ui,sans-serif;margin:0;padding:16px;background:#faf7ff;color:#1f2937}:root{--brand:#6d28d9;--brand-dark:#5b21b6;--text:#1f2937;--card:#fff}.btn{display:inline-block;padding:12px 24px;background:var(--brand);color:#fff;border-radius:8px;text-decoration:none;font-weight:600;transition:background .2s ease}.btn:hover{background:var(--brand-dark)}.btn:focus-visible{outline:3px solid var(--text);outline-offset:2px}a{color:#6d28d9}</style><p>A normal <a href=\"#\">link</a> in a sentence.</p><p><a href=\"#\" class=\"btn\">Email me</a></p>",
+        "notes": [
+          {
+            "line": 2,
+            "text": "Lets padding work on a link"
+          },
+          {
+            "line": 3,
+            "text": "Fat, comfy click area"
+          },
+          {
+            "line": 4,
+            "text": "Brand colour from our theme"
+          },
+          {
+            "line": 7,
+            "text": "Buttons do not need underlines"
+          }
+        ]
+      }
+    },
+    {
+      "id": "states",
+      "gesture": "point",
+      "say": "States are pseudo-classes, like hover from Day 6. Hover darkens the button when a mouse is over it. Focus visible draws a ring when someone reaches the button with the keyboard. Try both on the preview: hover with your mouse, then click the preview and press Tab.",
+      "board": {
+        "kind": "live",
+        "heading": "States: :hover and :focus-visible",
+        "language": "css",
+        "code": ".btn:hover {\n  background: var(--brand-dark);\n}\n\n.btn:focus-visible {\n  outline: 3px solid var(--text);\n  outline-offset: 2px;\n}",
+        "preview": "<style>body{font:16px system-ui,sans-serif;margin:0;padding:16px;background:#faf7ff;color:#1f2937}:root{--brand:#6d28d9;--brand-dark:#5b21b6;--text:#1f2937;--card:#fff}.btn{display:inline-block;padding:12px 24px;background:var(--brand);color:#fff;border-radius:8px;text-decoration:none;font-weight:600;transition:background .2s ease}.btn:hover{background:var(--brand-dark)}.btn:focus-visible{outline:3px solid var(--text);outline-offset:2px}</style><p>Hover me, or click here and press Tab:</p><p style=\"display:flex;gap:12px\"><a href=\"#\" class=\"btn\">Email me</a><a href=\"#\" class=\"btn\">View project</a></p>",
+        "notes": [
+          {
+            "line": 1,
+            "text": "While the mouse is over it"
+          },
+          {
+            "line": 2,
+            "text": "A darker shade of the brand"
+          },
+          {
+            "line": 5,
+            "text": "Only when reached by keyboard"
+          },
+          {
+            "line": 7,
+            "text": "A little gap between ring and button"
+          }
+        ]
+      }
+    },
+    {
+      "id": "focus-do-dont",
+      "gesture": "point",
+      "say": "A warning about a very common mistake. Some people delete the focus outline because they think it looks ugly. Then keyboard users have no idea where they are on the page. Pro tip: never remove focus styles. Use focus visible instead: the ring appears for keyboard users, not after mouse clicks.",
+      "board": {
+        "kind": "compare",
+        "heading": "Never hide focus. Style it.",
+        "left": {
+          "label": "Don't",
+          "code": ".btn:focus {\n  outline: none;\n}",
+          "caption": "Keyboard users get lost."
+        },
+        "right": {
+          "label": "Do",
+          "code": ".btn:focus-visible {\n  outline: 3px solid var(--text);\n  outline-offset: 2px;\n}",
+          "caption": "A clear ring, only for keyboard users."
+        }
+      }
+    },
+    {
+      "id": "transition",
+      "gesture": "point",
+      "say": "Without a transition, hover changes snap instantly, like a light switch. A transition turns it into a dimmer. You say which property to animate, how long it takes, and the easing, which is the feel of the motion. Two tenths of a second is quick but smooth.",
+      "board": {
+        "kind": "live",
+        "heading": "transition: smooth instead of snap",
+        "language": "css",
+        "code": ".snap:hover { background: #5b21b6; }\n\n.smooth {\n  transition: background 0.2s ease;\n}\n.smooth:hover { background: #5b21b6; }",
+        "preview": "<style>body{font:16px system-ui,sans-serif;margin:0;padding:16px;background:#faf7ff;color:#1f2937}.b{display:inline-block;padding:12px 24px;background:#6d28d9;color:#fff;border-radius:8px;margin:8px 8px 8px 0;font-weight:600}.snap:hover{background:#1e1b4b}.smooth{transition:background .6s ease}.smooth:hover{background:#1e1b4b}small{color:#6b7280}</style><p>Hover each one:</p><span class=\"b snap\">Snap</span><span class=\"b smooth\">Smooth</span><p><small>(Slowed down and darker here so you can see it.)</small></p>",
+        "notes": [
+          {
+            "line": 1,
+            "text": "No transition: instant change"
+          },
+          {
+            "line": 4,
+            "text": "Property, duration, easing"
+          },
+          {
+            "line": 6,
+            "text": "Same hover, now it fades"
+          }
+        ]
+      }
+    },
+    {
+      "id": "card-lift",
+      "gesture": "point",
+      "say": "Now the cards. On hover, transform translate Y minus two pixels nudges the card up a tiny bit. A box shadow appears underneath, so it looks like it's floating. And the transition on the card makes both changes glide. Hover the card on the board and feel it.",
+      "board": {
+        "kind": "live",
+        "heading": "Make cards lift on hover",
+        "language": "css",
+        "code": ".card {\n  transition: transform 0.2s ease,\n    box-shadow 0.2s ease;\n}\n.card:hover {\n  transform: translateY(-2px);\n  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);\n}",
+        "preview": "<style>body{font:16px system-ui,sans-serif;margin:0;padding:16px;background:#faf7ff;color:#1f2937}.card{padding:24px;background:#fff;border:1px solid #ddd6fe;border-radius:12px;max-width:260px;margin:24px auto;transition:transform .2s ease,box-shadow .2s ease}.card:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.12)}h3{margin:0 0 6px;color:#4c1d95}p{margin:0;color:#6b7280}</style><div class=\"card\"><h3>Task list</h3><p>Hover me: I float up a little.</p></div>",
+        "notes": [
+          {
+            "line": 2,
+            "text": "Animate the movement and the shadow"
+          },
+          {
+            "line": 6,
+            "text": "Move up 2px (negative = up)"
+          },
+          {
+            "line": 7,
+            "text": "A soft shadow underneath"
+          }
+        ]
+      }
+    },
+    {
+      "id": "shadow-anatomy",
+      "gesture": "point",
+      "say": "Box shadow looks scary but reads left to right. Zero is the sideways offset. Eight pixels moves the shadow down, like light from above. Twenty-four pixels is the blur: bigger means softer. And the colour is black at only twelve percent, so it whispers instead of shouts.",
+      "board": {
+        "kind": "steps",
+        "heading": "Reading a box-shadow",
+        "items": [
+          {
+            "icon": "↔️",
+            "label": "0",
+            "detail": "x offset: no sideways shift"
+          },
+          {
+            "icon": "⬇️",
+            "label": "8px",
+            "detail": "y offset: shadow falls downward"
+          },
+          {
+            "icon": "🌫️",
+            "label": "24px",
+            "detail": "blur: bigger is softer"
+          },
+          {
+            "icon": "🎨",
+            "label": "rgba(0, 0, 0, 0.12)",
+            "detail": "black at 12% opacity"
+          }
+        ]
+      }
+    },
+    {
+      "id": "quiz",
+      "say": "Quick check! Which selector styles a button only while the mouse is over it? Dot btn colon hover! Focus visible is for keyboard focus, and active is the brief moment while it is being pressed.",
+      "board": {
+        "kind": "quiz",
+        "heading": "Quick check!",
+        "question": "Which selector styles a button only while the mouse is over it?",
+        "options": [
+          ".btn:focus-visible",
+          ".btn:hover",
+          ".btn:active"
+        ],
+        "answer": 1,
+        "explain": ":hover = mouse over it. :focus-visible = keyboard focus. :active = being pressed."
+      }
+    },
+    {
+      "id": "todays-css",
+      "gesture": "point",
+      "say": "Here's today's plan. A brand-dark variable, a reusable button class with its hover and focus states, and a card that lifts. Small details, big difference.",
+      "board": {
+        "kind": "code",
+        "heading": "Today's CSS: the polish layer",
+        "language": "css",
+        "code": ":root { --brand-dark: #5b21b6; }\n.btn {\n  display: inline-block;\n  padding: 12px 24px;\n  background: var(--brand);\n  color: #ffffff;\n  border-radius: 8px;\n}\n.btn:hover { background: var(--brand-dark); }\n.btn:focus-visible { outline: 3px solid var(--text); }\n.card { transition: transform 0.2s ease; }\n.card:hover { transform: translateY(-2px); }",
+        "notes": [
+          {
+            "line": 1,
+            "text": "One more paint tin"
+          },
+          {
+            "line": 2,
+            "text": "The reusable button"
+          },
+          {
+            "line": 9,
+            "text": "Hover state"
+          },
+          {
+            "line": 10,
+            "text": "Keyboard focus ring"
+          },
+          {
+            "line": 12,
+            "text": "Cards lift (plus a shadow)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "mission",
+      "gesture": "celebrate",
+      "say": "Last lab of Module 2! When you finish, your portfolio will look like a real, polished website on a laptop. Pro tip: keep hover effects subtle and fast, under three tenths of a second. Great interfaces feel snappy, not slow. Let's go make it shine!",
+      "board": {
+        "kind": "bullets",
+        "heading": "Your mission today",
+        "items": [
+          "Turn the contact link into a .btn",
+          "Build .btn: padding, brand colour, rounded corners",
+          "Add :hover and :focus-visible states",
+          "Make cards lift with transform and box-shadow",
+          "Celebrate: Module 2 complete!"
+        ]
+      }
+    }
+  ],
+  "steps": [
+    {
+      "targetApp": "vscode",
+      "stepId": "add-btn-class",
+      "title": "Mark the contact link as a button",
+      "instruction": "In index.html, add class=\"btn\" to the Email me link in the contact section.",
+      "file": "index.html",
+      "expectedCode": "<a href=\"mailto:asha@example.com\" class=\"btn\">Email me</a>",
+      "whyTitle": "Why a link and not a <button>?",
+      "whyExplanation": "It takes you somewhere (your email app), so it is a link. A <button> is for actions on the page, like submitting a form. The .btn class only changes how it looks, not what it is.",
+      "check": {
+        "kind": "htmlElement",
+        "file": "index.html",
+        "tag": "a",
+        "within": "main",
+        "attrs": {
+          "class": "btn"
+        }
+      }
+    },
+    {
+      "targetApp": "vscode",
+      "stepId": "btn-shape",
+      "title": "Give the button its size",
+      "instruction": "At the end of styles.css, add a rule for .btn with display: inline-block; and padding: 12px 24px;",
+      "file": "styles.css",
+      "expectedCode": ".btn {\n  display: inline-block;\n  padding: 12px 24px;\n}",
+      "whyTitle": "Why inline-block?",
+      "whyExplanation": "Links are inline, like words in a sentence, and vertical padding does not push other things away properly. inline-block makes it a solid little box that still sits in a line of text. The padding makes a big, easy target for fingers and mice.",
+      "check": {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "cssDeclaration",
+            "file": "styles.css",
+            "selector": ".btn",
+            "property": "display",
+            "value": "inline-block"
+          },
+          {
+            "kind": "cssDeclaration",
+            "file": "styles.css",
+            "selector": ".btn",
+            "property": "padding",
+            "value": "12px 24px"
+          }
+        ]
+      }
+    },
+    {
+      "targetApp": "vscode",
+      "stepId": "btn-colors",
+      "title": "Paint it in your brand colour",
+      "instruction": "In the .btn rule, add background: var(--brand); and color: #ffffff;",
+      "file": "styles.css",
+      "expectedCode": "  background: var(--brand);\n  color: #ffffff;",
+      "whyTitle": "Why does the class beat the a rule?",
+      "whyExplanation": "The a rule says links are purple, the .btn rule says white. A class is worth 10 points, a tag only 1, so .btn wins. That is specificity from Day 6 doing its job.",
+      "check": {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "cssDeclaration",
+            "file": "styles.css",
+            "selector": ".btn",
+            "property": "background",
+            "value": "var(--brand)"
+          },
+          {
+            "kind": "cssDeclaration",
+            "file": "styles.css",
+            "selector": ".btn",
+            "property": "color",
+            "value": "#ffffff"
+          }
+        ]
+      }
+    },
+    {
+      "targetApp": "vscode",
+      "stepId": "btn-finish",
+      "title": "Round it and drop the underline",
+      "instruction": "In the .btn rule, add border-radius: 8px; text-decoration: none; and font-weight: 600;",
+      "file": "styles.css",
+      "expectedCode": "  border-radius: 8px;\n  text-decoration: none;\n  font-weight: 600;",
+      "whyTitle": "Why remove the underline here?",
+      "whyExplanation": "Underlines say \"link inside text\". A button already looks clickable from its shape and colour, so the underline would just be noise. Slightly bold text makes the label easy to read.",
+      "check": {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "cssDeclaration",
+            "file": "styles.css",
+            "selector": ".btn",
+            "property": "border-radius",
+            "value": "8px"
+          },
+          {
+            "kind": "cssDeclaration",
+            "file": "styles.css",
+            "selector": ".btn",
+            "property": "text-decoration",
+            "value": "none"
+          },
+          {
+            "kind": "cssDeclaration",
+            "file": "styles.css",
+            "selector": ".btn",
+            "property": "font-weight",
+            "value": "600"
+          }
+        ]
+      }
+    },
+    {
+      "targetApp": "vscode",
+      "stepId": "btn-hover",
+      "title": "Darken it on hover",
+      "instruction": "In :root, add --brand-dark: #5b21b6; then add a new rule .btn:hover with background: var(--brand-dark);",
+      "file": "styles.css",
+      "expectedCode": ".btn:hover {\n  background: var(--brand-dark);\n}",
+      "whyTitle": "Why a variable for the hover colour?",
+      "whyExplanation": "The darker shade belongs to the theme, just like --brand. If the brand ever changes, both colours sit together at the top of the file, easy to update as a pair.",
+      "check": {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "cssDeclaration",
+            "file": "styles.css",
+            "selector": ":root",
+            "property": "--brand-dark",
+            "value": "#5b21b6"
+          },
+          {
+            "kind": "cssDeclaration",
+            "file": "styles.css",
+            "selector": ".btn:hover",
+            "property": "background",
+            "value": "var(--brand-dark)"
+          }
+        ]
+      }
+    },
+    {
+      "targetApp": "vscode",
+      "stepId": "btn-focus",
+      "title": "Add a keyboard focus ring",
+      "instruction": "Add a rule .btn:focus-visible with outline: 3px solid var(--text); and outline-offset: 2px;",
+      "file": "styles.css",
+      "expectedCode": ".btn:focus-visible {\n  outline: 3px solid var(--text);\n  outline-offset: 2px;\n}",
+      "whyTitle": "Who needs a focus ring?",
+      "whyExplanation": "Many people browse with the Tab key: power users, people with motor disabilities, screen reader users. The ring shows where they are. :focus-visible shows it for keyboards without bothering mouse users.",
+      "check": {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "cssDeclaration",
+            "file": "styles.css",
+            "selector": ".btn:focus-visible",
+            "property": "outline",
+            "value": "3px solid var(--text)"
+          },
+          {
+            "kind": "cssDeclaration",
+            "file": "styles.css",
+            "selector": ".btn:focus-visible",
+            "property": "outline-offset",
+            "value": "2px"
+          }
+        ]
+      }
+    },
+    {
+      "targetApp": "vscode",
+      "stepId": "card-transition",
+      "title": "Prepare the cards to animate",
+      "instruction": "In the .card rule, add transition: transform 0.2s ease, box-shadow 0.2s ease;",
+      "file": "styles.css",
+      "expectedCode": "  transition: transform 0.2s ease, box-shadow 0.2s ease;",
+      "whyTitle": "Why put the transition on .card and not .card:hover?",
+      "whyExplanation": "On .card, it works in both directions: the card glides up when you hover AND glides back down when you leave. On :hover only, it would snap back.",
+      "check": {
+        "kind": "cssDeclaration",
+        "file": "styles.css",
+        "selector": ".card",
+        "property": "transition",
+        "value": "transform 0.2s ease, box-shadow 0.2s ease"
+      }
+    },
+    {
+      "targetApp": "vscode",
+      "stepId": "card-lift",
+      "title": "Lift the card on hover",
+      "instruction": "Add a rule .card:hover with transform: translateY(-2px);",
+      "file": "styles.css",
+      "expectedCode": ".card:hover {\n  transform: translateY(-2px);\n}",
+      "whyTitle": "Why only 2 pixels?",
+      "whyExplanation": "Tiny movements feel classy; big jumps feel jumpy. Negative Y means up. transform moves the card visually without pushing its neighbours around.",
+      "check": {
+        "kind": "cssDeclaration",
+        "file": "styles.css",
+        "selector": ".card:hover",
+        "property": "transform",
+        "value": "translateY(-2px)"
+      }
+    },
+    {
+      "targetApp": "vscode",
+      "stepId": "card-shadow",
+      "title": "Add a floating shadow",
+      "instruction": "In the .card:hover rule, add box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);",
+      "file": "styles.css",
+      "expectedCode": "  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);",
+      "whyTitle": "Why such a faint shadow?",
+      "whyExplanation": "Real shadows are soft and light. 12% black with a big blur looks natural, like the card is hovering just above the page.",
+      "check": {
+        "kind": "cssDeclaration",
+        "file": "styles.css",
+        "selector": ".card:hover",
+        "property": "box-shadow",
+        "value": "0 8px 24px rgba(0, 0, 0, 0.12)"
+      }
+    },
+    {
+      "stepId": "preview-in-browser",
+      "title": "See it in the browser",
+      "instruction": "Click \"Live Preview\" in the Code Lab (or refresh the page in your own browser) and look at what you built today.",
+      "targetApp": "browser",
+      "uiTarget": "livePreview",
+      "file": "index.html",
+      "whyTitle": "What should I look for?",
+      "whyExplanation": "Hover each project card: it lifts and casts a shadow. Hover the Email me button: it darkens. Then click the page and press Tab until the button gets its focus ring. That is a polished, professional page!",
+      "check": {
+        "kind": "manual"
+      }
+    }
+  ],
+  "homework": {
+    "title": "Polish like a pro",
+    "brief": "Reuse your new button and add a few more finishing touches. No code is given: Drona checks each task as you type.",
+    "tasks": [
+      {
+        "id": "reuse-btn",
+        "text": "Turn the \"View project\" link in each of your three project cards into a button, reusing the class you made today.",
+        "hint": "No new CSS needed! Add the same class attribute you gave the contact link to each link inside the articles.",
+        "file": "index.html",
+        "check": {
+          "kind": "htmlElement",
+          "file": "index.html",
+          "tag": "a",
+          "within": "article",
+          "attrs": {
+            "class": "btn"
+          },
+          "minCount": 3
+        }
+      },
+      {
+        "id": "btn-transition",
+        "text": "Make the button's colour change fade smoothly on hover instead of snapping.",
+        "hint": "Add a transition to the .btn rule (not the :hover rule), naming the background property, a short duration and an easing.",
+        "file": "styles.css",
+        "check": {
+          "kind": "cssDeclaration",
+          "file": "styles.css",
+          "selector": ".btn",
+          "property": "transition"
+        }
+      },
+      {
+        "id": "btn-pressed",
+        "text": "Make the button look pressed down for the moment it is being clicked.",
+        "hint": "There is a pseudo-class for \"being pressed right now\". Use it on .btn with a transform that moves it down by 1px.",
+        "file": "styles.css",
+        "check": {
+          "kind": "cssDeclaration",
+          "file": "styles.css",
+          "selector": ".btn:active",
+          "property": "transform"
+        }
+      },
+      {
+        "id": "header-shadow",
+        "text": "Give the header a very soft shadow so it separates from the page.",
+        "hint": "Same property as the card hover, but subtler: a small y offset, a small blur and a very transparent black.",
+        "file": "styles.css",
+        "check": {
+          "kind": "cssDeclaration",
+          "file": "styles.css",
+          "selector": "header",
+          "property": "box-shadow"
+        }
+      }
+    ]
+  },
+  "starter": {
+    "index.html": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <title>Asha | Portfolio</title>\n  <link rel=\"stylesheet\" href=\"styles.css\">\n</head>\n<body>\n  <header>\n    <a href=\"#\" class=\"logo\">Asha</a>\n    <nav>\n      <a href=\"#\">Home</a>\n      <a href=\"#about\">About</a>\n      <a href=\"#projects\">Projects</a>\n      <a href=\"#contact\">Contact</a>\n    </nav>\n  </header>\n  <main>\n    <section id=\"about\">\n      <h1>Asha Rao</h1>\n      <p>Hi! I'm learning to build websites, one day at a time. This page is my first real project.</p>\n      <h2>Skills I'm learning</h2>\n      <ul>\n        <li>HTML</li>\n        <li>CSS</li>\n        <li>JavaScript</li>\n        <li>Git</li>\n      </ul>\n      <img src=\"https://picsum.photos/seed/portrait/400/400\" alt=\"Portrait of Asha smiling\">\n    </section>\n    <section id=\"projects\">\n      <h2>Projects</h2>\n      <div class=\"projects\">\n        <article class=\"card\">\n          <h3>Navigation bar</h3>\n          <p>My first navbar, built with HTML and Flexbox.</p>\n          <a href=\"#\">View project</a>\n        </article>\n        <article class=\"card\">\n          <h3>Recipe page</h3>\n          <p>A tidy recipe page with lists, images and headings.</p>\n          <a href=\"#\">View project</a>\n        </article>\n        <article class=\"card\">\n          <h3>Task list</h3>\n          <p>A to-do app I am building with JavaScript.</p>\n          <a href=\"#\">View project</a>\n        </article>\n      </div>\n    </section>\n    <section id=\"contact\">\n      <h2>Contact</h2>\n      <p>Want to say hello or work together? Send me an email.</p>\n      <a href=\"mailto:asha@example.com\">Email me</a>\n    </section>\n  </main>\n  <footer>\n    <p>© 2026 Asha Rao</p>\n  </footer>\n</body>\n</html>\n",
+    "styles.css": "*,\n*::before,\n*::after {\n  box-sizing: border-box;\n}\n\n:root {\n  --brand: #6d28d9;\n  --text: #1f2937;\n  --muted: #6b7280;\n  --bg: #faf7ff;\n  --card: #ffffff;\n}\n\nheader {\n  display: flex;\n  justify-content: space-between;\n  align-items: center;\n  padding: 0 24px;\n  background: var(--card);\n}\n\nnav {\n  display: flex;\n  justify-content: space-between;\n  gap: 24px;\n  padding: 16px 24px;\n  background: var(--card);\n}\n\na {\n  color: var(--brand);\n}\n\n.logo {\n  font-size: 1.5rem;\n  font-weight: 800;\n  text-decoration: none;\n}\n\nbody {\n  margin: 0;\n  font-family: system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif;\n  line-height: 1.6;\n  color: var(--text);\n  background: var(--bg);\n}\n\nh1,\nh2 {\n  color: var(--brand);\n}\n\nmain {\n  max-width: 960px;\n  margin: 0 auto;\n  padding: 24px;\n}\n\n.projects {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 24px;\n}\n\n.card {\n  flex: 1 1 240px;\n  background: var(--card);\n  padding: 24px;\n  border: 1px solid #ddd6fe;\n  border-radius: 12px;\n  margin: 0;\n}\n\n.card p {\n  color: var(--muted);\n}\n\n#contact {\n  display: flex;\n  flex-direction: column;\n  align-items: center;\n  text-align: center;\n}\n\nnav a {\n  text-decoration: none;\n}\n\nnav a:hover {\n  text-decoration: underline;\n}\n\nul {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 12px;\n  padding: 0;\n  list-style: none;\n}\n\nfooter {\n  display: flex;\n  justify-content: center;\n  text-align: center;\n  padding: 24px;\n}\n\n#about li {\n  font-weight: 600;\n}\n\n.card h3 {\n  color: #4c1d95;\n}\n\nfooter p {\n  color: #6b7280;\n}\n\nimg {\n  width: 200px;\n  border-radius: 50%;\n}\n\nsection {\n  margin-bottom: 48px;\n}\n"
+  },
+  "solution": {
+    "index.html": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <title>Asha | Portfolio</title>\n  <link rel=\"stylesheet\" href=\"styles.css\">\n</head>\n<body>\n  <header>\n    <a href=\"#\" class=\"logo\">Asha</a>\n    <nav>\n      <a href=\"#\">Home</a>\n      <a href=\"#about\">About</a>\n      <a href=\"#projects\">Projects</a>\n      <a href=\"#contact\">Contact</a>\n    </nav>\n  </header>\n  <main>\n    <section id=\"about\">\n      <h1>Asha Rao</h1>\n      <p>Hi! I'm learning to build websites, one day at a time. This page is my first real project.</p>\n      <h2>Skills I'm learning</h2>\n      <ul>\n        <li>HTML</li>\n        <li>CSS</li>\n        <li>JavaScript</li>\n        <li>Git</li>\n      </ul>\n      <img src=\"https://picsum.photos/seed/portrait/400/400\" alt=\"Portrait of Asha smiling\">\n    </section>\n    <section id=\"projects\">\n      <h2>Projects</h2>\n      <div class=\"projects\">\n        <article class=\"card\">\n          <h3>Navigation bar</h3>\n          <p>My first navbar, built with HTML and Flexbox.</p>\n          <a href=\"#\" class=\"btn\">View project</a>\n        </article>\n        <article class=\"card\">\n          <h3>Recipe page</h3>\n          <p>A tidy recipe page with lists, images and headings.</p>\n          <a href=\"#\" class=\"btn\">View project</a>\n        </article>\n        <article class=\"card\">\n          <h3>Task list</h3>\n          <p>A to-do app I am building with JavaScript.</p>\n          <a href=\"#\" class=\"btn\">View project</a>\n        </article>\n      </div>\n    </section>\n    <section id=\"contact\">\n      <h2>Contact</h2>\n      <p>Want to say hello or work together? Send me an email.</p>\n      <a href=\"mailto:asha@example.com\" class=\"btn\">Email me</a>\n    </section>\n  </main>\n  <footer>\n    <p>© 2026 Asha Rao</p>\n  </footer>\n</body>\n</html>\n",
+    "styles.css": "*,\n*::before,\n*::after {\n  box-sizing: border-box;\n}\n\n:root {\n  --brand: #6d28d9;\n  --text: #1f2937;\n  --muted: #6b7280;\n  --bg: #faf7ff;\n  --card: #ffffff;\n  --brand-dark: #5b21b6;\n}\n\nheader {\n  display: flex;\n  justify-content: space-between;\n  align-items: center;\n  padding: 0 24px;\n  background: var(--card);\n  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);\n}\n\nnav {\n  display: flex;\n  justify-content: space-between;\n  gap: 24px;\n  padding: 16px 24px;\n  background: var(--card);\n}\n\na {\n  color: var(--brand);\n}\n\n.logo {\n  font-size: 1.5rem;\n  font-weight: 800;\n  text-decoration: none;\n}\n\nbody {\n  margin: 0;\n  font-family: system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif;\n  line-height: 1.6;\n  color: var(--text);\n  background: var(--bg);\n}\n\nh1,\nh2 {\n  color: var(--brand);\n}\n\nmain {\n  max-width: 960px;\n  margin: 0 auto;\n  padding: 24px;\n}\n\n.projects {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 24px;\n}\n\n.card {\n  flex: 1 1 240px;\n  background: var(--card);\n  padding: 24px;\n  border: 1px solid #ddd6fe;\n  border-radius: 12px;\n  margin: 0;\n  transition: transform 0.2s ease, box-shadow 0.2s ease;\n}\n\n.card:hover {\n  transform: translateY(-2px);\n  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);\n}\n\n.card p {\n  color: var(--muted);\n}\n\n#contact {\n  display: flex;\n  flex-direction: column;\n  align-items: center;\n  text-align: center;\n}\n\nnav a {\n  text-decoration: none;\n}\n\nnav a:hover {\n  text-decoration: underline;\n}\n\nul {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 12px;\n  padding: 0;\n  list-style: none;\n}\n\nfooter {\n  display: flex;\n  justify-content: center;\n  text-align: center;\n  padding: 24px;\n}\n\n#about li {\n  font-weight: 600;\n}\n\n.card h3 {\n  color: #4c1d95;\n}\n\nfooter p {\n  color: #6b7280;\n}\n\nimg {\n  width: 200px;\n  border-radius: 50%;\n}\n\nsection {\n  margin-bottom: 48px;\n}\n\n.btn {\n  display: inline-block;\n  padding: 12px 24px;\n  background: var(--brand);\n  color: #ffffff;\n  border-radius: 8px;\n  text-decoration: none;\n  font-weight: 600;\n  transition: background 0.2s ease, transform 0.2s ease;\n}\n\n.btn:hover {\n  background: var(--brand-dark);\n}\n\n.btn:focus-visible {\n  outline: 3px solid var(--text);\n  outline-offset: 2px;\n}\n\n.btn:active {\n  transform: translateY(1px);\n}\n"
+  }
+}

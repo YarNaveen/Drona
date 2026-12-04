@@ -1,0 +1,544 @@
+{
+  "$schema": "../../../schema/lesson.schema.json",
+  "id": "web-fundamentals-day-30",
+  "track": "web-fundamentals",
+  "day": 30,
+  "title": "Launch day: polish like a pro",
+  "summary": "Run the professional launch checklist on your live portfolio (accessibility, performance, SEO), add a Built in 30 days with Drona badge, share your link, and learn how to talk about your project in an interview.",
+  "durationMinutes": 45,
+  "lecture": [
+    {
+      "id": "welcome",
+      "gesture": "wave",
+      "say": "Day thirty. Launch day! Thirty days ago you didn't know what a tag was. Today you have a live website with your own projects, a dark mode and a task list that remembers. Let's give it the final polish that real teams do before every launch.",
+      "board": {
+        "kind": "title",
+        "heading": "Day 30 · Launch day: polish like a pro",
+        "sub": "accessibility · performance · SEO · ship it 🚀"
+      }
+    },
+    {
+      "id": "journey",
+      "gesture": "point",
+      "say": "Look how far you've come. On day one you built a navigation bar. Then you learned CSS and layout, so it looks good on every screen. Then JavaScript brought projects, dark mode and the task list to life. Then Git and GitHub saved and shared every step. And yesterday, your site went live on the internet.",
+      "board": {
+        "kind": "steps",
+        "heading": "Your 30-day journey",
+        "items": [
+          {
+            "icon": "🧭",
+            "label": "Day 1: a navbar",
+            "detail": "your first tags and Flexbox"
+          },
+          {
+            "icon": "🎨",
+            "label": "CSS and layout",
+            "detail": "mobile-first, grid, dark mode colours"
+          },
+          {
+            "icon": "⚡",
+            "label": "JavaScript",
+            "detail": "projects, events, a task list that remembers"
+          },
+          {
+            "icon": "🗂️",
+            "label": "Git and GitHub",
+            "detail": "save points, README, license"
+          },
+          {
+            "icon": "🚀",
+            "label": "Live on the web",
+            "detail": "username.github.io/portfolio"
+          }
+        ]
+      }
+    },
+    {
+      "id": "checklist",
+      "gesture": "point",
+      "say": "Before every flight, pilots run a checklist, even after ten thousand flights. Pros do the same before a launch. Accessibility means everyone can use it, including people with screen readers or only a keyboard. Performance means it loads fast. And SEO, search engine optimisation, means people can find it.",
+      "board": {
+        "kind": "analogy",
+        "heading": "The pre-flight checklist",
+        "items": [
+          {
+            "icon": "♿",
+            "title": "Accessibility",
+            "text": "Alt texts, labels, lang, keyboard focus, contrast: everyone can use it."
+          },
+          {
+            "icon": "⚡",
+            "title": "Performance",
+            "text": "Lazy images with width and height: fast, and nothing jumps."
+          },
+          {
+            "icon": "🔎",
+            "title": "SEO",
+            "text": "Title, description, headings in order: people can find it."
+          }
+        ],
+        "punchline": "You already did half of this. Today we finish it."
+      }
+    },
+    {
+      "id": "focus-visible",
+      "gesture": "point",
+      "say": "Many people use the keyboard instead of a mouse, pressing Tab to jump from link to link. They need to see where they are. The focus visible selector styles exactly that moment, only for keyboard users. A bright outline is like a torch showing where you're standing.",
+      "board": {
+        "kind": "live",
+        "heading": ":focus-visible: a torch for keyboard users",
+        "language": "css",
+        "code": ":focus-visible {\n  outline: 3px solid #f59e0b;\n  outline-offset: 2px;\n}",
+        "preview": "<style>body{margin:0;padding:28px;font:15px system-ui,sans-serif;background:#f6f3ff}nav{display:flex;gap:14px;align-items:center;background:#fff;padding:14px 18px;border-radius:10px}a{color:#6d28d9}.f{outline:3px solid #f59e0b;outline-offset:2px;border-radius:2px}.k{margin-top:22px;color:#555}kbd{background:#fff;border:1px solid #ccc;border-bottom-width:3px;border-radius:5px;padding:2px 8px}</style><nav><a href=\"#\">Home</a><a href=\"#\">About</a><a class=\"f\" href=\"#\">Projects</a><a href=\"#\">Tasks</a></nav><p class=\"k\">Press <kbd>Tab</kbd>: the glow follows you from link to link.</p>",
+        "notes": [
+          {
+            "line": 1,
+            "text": "Matches whatever the keyboard is on right now"
+          },
+          {
+            "line": 2,
+            "text": "A thick, bright outline: easy to spot"
+          },
+          {
+            "line": 3,
+            "text": "A small gap so it does not hug the text"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contrast",
+      "gesture": "point",
+      "say": "Here's a bug hiding in our dark mode. Dark purple links on a nearly black background are very hard to read. The rule of thumb is a contrast ratio of at least four and a half to one for normal text. A lighter purple in dark mode fixes it, with one variable.",
+      "board": {
+        "kind": "compare",
+        "heading": "Colour contrast in dark mode",
+        "left": {
+          "label": "Too dark",
+          "code": "body.dark {\n  --bg: #111827;\n  /* accent stays #6d28d9 */\n}",
+          "caption": "Dark purple on near-black: about 2.5 to 1. Fails."
+        },
+        "right": {
+          "label": "Readable",
+          "code": "body.dark {\n  --bg: #111827;\n  --accent: #c4b5fd;\n}",
+          "caption": "Light purple on near-black: over 10 to 1. Passes."
+        }
+      }
+    },
+    {
+      "id": "lazy-images",
+      "gesture": "point",
+      "say": "Two attributes make images behave. Width and height tell the browser how much space to save, so the page doesn't jump when the picture arrives. Loading lazy says: only download this image when the visitor scrolls near it. Less waiting, less data, happier phones.",
+      "board": {
+        "kind": "live",
+        "heading": "Images that load fast and never jump",
+        "language": "html",
+        "code": "<img src=\"portrait.jpg\"\n  alt=\"Portrait of Asha\"\n  width=\"400\" height=\"400\"\n  loading=\"lazy\">",
+        "preview": "<style>body{margin:0;padding:18px;font:14px/1.4 system-ui,sans-serif;background:#f6f3ff;display:flex;gap:18px}.col{flex:1}.box{background:repeating-linear-gradient(45deg,#e9e3ff,#e9e3ff 10px,#f6f3ff 10px,#f6f3ff 20px);border:2px dashed #8b5cf6;border-radius:10px;aspect-ratio:1;display:grid;place-items:center;color:#6d28d9}img{width:100%;height:auto;border-radius:10px;display:block}h4{margin:0 0 8px}</style><div class=\"col\"><h4>Loading…</h4><div class=\"box\">space saved</div></div><div class=\"col\"><h4>Loaded</h4><img src=\"https://picsum.photos/seed/portrait/300/300\" alt=\"Portrait\" width=\"300\" height=\"300\"></div>",
+        "notes": [
+          {
+            "line": 2,
+            "text": "alt: what a screen reader says instead"
+          },
+          {
+            "line": 3,
+            "text": "Reserve the space: no layout jump"
+          },
+          {
+            "line": 4,
+            "text": "Download only when it is about to be seen"
+          }
+        ]
+      }
+    },
+    {
+      "id": "badge",
+      "gesture": "point",
+      "say": "Now the fun part: your launch badge. We add a small line to the footer saying built in thirty days with Drona. Styled as a pill, it's a little trophy every visitor sees.",
+      "board": {
+        "kind": "live",
+        "heading": "Your launch badge",
+        "language": "html",
+        "code": "<footer>\n  <p>© 2026 Asha</p>\n  <p class=\"badge\">\n    Built in 30 days with Drona 🚀\n  </p>\n</footer>",
+        "preview": "<style>body{margin:0;font:15px/1.6 system-ui,sans-serif;background:#fff;color:#1f2937;display:grid;align-content:end;height:100vh}footer{padding:24px;text-align:center;background:#f6f3ff}p{margin:4px 0}.badge{display:inline-block;padding:4px 12px;border-radius:999px;background:#6d28d9;color:#fff;font-size:.875rem}</style><footer><p>© 2026 Asha</p><p class=\"badge\">Built in 30 days with Drona 🚀</p></footer>",
+        "notes": [
+          {
+            "line": 3,
+            "text": "A class so CSS can turn it into a pill"
+          }
+        ]
+      }
+    },
+    {
+      "id": "quiz",
+      "say": "Quick check! Why do we give an image a width and a height? So the page does not jump around while the image loads. The browser saves the right amount of space before the picture even arrives.",
+      "board": {
+        "kind": "quiz",
+        "heading": "Quick check!",
+        "question": "Why give an <img> a width and a height?",
+        "options": [
+          "It downloads the file faster",
+          "The page does not jump while it loads",
+          "Browsers refuse images without them"
+        ],
+        "answer": 1,
+        "explain": "The browser reserves the space early, so nothing shifts when the image arrives."
+      }
+    },
+    {
+      "id": "interview",
+      "gesture": "point",
+      "say": "Pro tip: interviewers will ask you to tell them about a project. Here's a simple recipe. First, say what you built and who it's for, in one sentence. Then share one real problem you solved, like saving tasks safely with local storage. Finally, say what you'd add next. That shows you think like an engineer.",
+      "board": {
+        "kind": "analogy",
+        "heading": "Talking about your project in an interview",
+        "items": [
+          {
+            "icon": "🎯",
+            "title": "What and why",
+            "text": "\"A portfolio with a task list, built from scratch in HTML, CSS and JS.\""
+          },
+          {
+            "icon": "🧠",
+            "title": "A real problem",
+            "text": "\"Tasks survive a refresh: localStorage, wrapped in try/catch.\""
+          },
+          {
+            "icon": "📈",
+            "title": "What next",
+            "text": "\"I would add tests, then rebuild the task list in React to compare.\""
+          }
+        ],
+        "punchline": "Short, specific, honest. Then show them the live link."
+      }
+    },
+    {
+      "id": "learn-next",
+      "gesture": "point",
+      "say": "Where do you go from here? Learn Git branches and pull requests, so you can work on a team. Then fetch, to pull live data from APIs into your pages. After that, a framework like React, and TypeScript for safer code. You have the foundations now, and everything else builds on them.",
+      "board": {
+        "kind": "bullets",
+        "heading": "What to learn next",
+        "items": [
+          "Git branches and pull requests",
+          "fetch and APIs: live data in your pages",
+          "Deeper accessibility (WCAG) and testing",
+          "A framework: React, Vue or Svelte",
+          "TypeScript for safer JavaScript"
+        ]
+      }
+    },
+    {
+      "id": "mission",
+      "gesture": "celebrate",
+      "say": "Your final mission: run the checklist, add your badge, push it live and share your link with the world. You started as a total beginner and you're finishing as someone who ships real websites. I'm so proud of you. Let's launch!",
+      "board": {
+        "kind": "bullets",
+        "heading": "Launch mission",
+        "items": [
+          "Focus styles and dark mode contrast",
+          "Lazy images with width and height",
+          "A skip link for keyboard users",
+          "Your \"Built in 30 days\" badge",
+          "Audit with Lighthouse, push, share your link"
+        ]
+      }
+    }
+  ],
+  "steps": [
+    {
+      "stepId": "focus-visible",
+      "title": "Show keyboard focus",
+      "instruction": "In styles.css, above the @media rules, add a :focus-visible rule with outline: 3px solid #f59e0b; and outline-offset: 2px;",
+      "targetApp": "vscode",
+      "file": "styles.css",
+      "expectedCode": ":focus-visible {\n  outline: 3px solid #f59e0b;\n  outline-offset: 2px;\n}",
+      "whyTitle": "Why :focus-visible and not :focus?",
+      "whyExplanation": ":focus also fires when you click with a mouse, which many designers find ugly, so they delete it and break the site for keyboard users. :focus-visible only shows for the keyboard: everyone wins.",
+      "check": {
+        "kind": "cssDeclaration",
+        "file": "styles.css",
+        "selector": ":focus-visible",
+        "property": "outline"
+      }
+    },
+    {
+      "stepId": "dark-contrast",
+      "title": "Fix dark mode contrast",
+      "instruction": "Inside the body.dark rule, add --accent: #c4b5fd; so links and buttons are readable on the dark background.",
+      "targetApp": "vscode",
+      "file": "styles.css",
+      "expectedCode": "  --accent: #c4b5fd;",
+      "whyTitle": "Why change only one variable?",
+      "whyExplanation": "Every link, button and badge uses var(--accent). Overriding it in body.dark fixes them all at once. That is the power of the CSS custom properties you set up weeks ago.",
+      "check": {
+        "kind": "cssDeclaration",
+        "file": "styles.css",
+        "selector": "body.dark",
+        "property": "--accent",
+        "value": "#c4b5fd"
+      }
+    },
+    {
+      "stepId": "portrait-lazy",
+      "title": "Speed up the portrait",
+      "instruction": "In index.html, add width=\"400\" height=\"400\" loading=\"lazy\" to your portrait img tag.",
+      "targetApp": "vscode",
+      "file": "index.html",
+      "expectedCode": "<img src=\"https://picsum.photos/seed/portrait/400/400\" alt=\"Portrait of Asha\" width=\"400\" height=\"400\" loading=\"lazy\">",
+      "whyTitle": "Will width=\"400\" make it huge on a phone?",
+      "whyExplanation": "No. Your CSS already says max-width: 100% and height: auto, so it still shrinks. The attributes only tell the browser the shape early, so it can save the right space.",
+      "check": {
+        "kind": "htmlElement",
+        "file": "index.html",
+        "tag": "img",
+        "attrs": {
+          "width": "400",
+          "height": "400",
+          "loading": "lazy"
+        }
+      }
+    },
+    {
+      "stepId": "projects-lazy",
+      "title": "Speed up the project images",
+      "instruction": "In script.js, inside renderProjects, add width=\"600\" height=\"400\" loading=\"lazy\" to the img in the template.",
+      "targetApp": "vscode",
+      "file": "script.js",
+      "expectedCode": "<img src=\"${p.img}\" alt=\"Screenshot of ${p.title}\" width=\"600\" height=\"400\" loading=\"lazy\">",
+      "whyTitle": "Why here and not in index.html?",
+      "whyExplanation": "Those cards are built by JavaScript, so their HTML lives in your template string. Fix it once in the template and every card, now and in the future, gets it.",
+      "check": {
+        "kind": "contains",
+        "file": "script.js",
+        "pattern": "loading\\s*=\\s*[\"']lazy[\"']",
+        "hint": "Add loading=\"lazy\" to the img in your project template."
+      }
+    },
+    {
+      "stepId": "skip-link",
+      "title": "Add a skip link",
+      "instruction": "In index.html, add id=\"main\" to your main tag. Then, as the very first thing inside body, add a link with class=\"skip-link\" and href=\"#main\" that says Skip to content.",
+      "targetApp": "vscode",
+      "file": "index.html",
+      "expectedCode": "<a class=\"skip-link\" href=\"#main\">Skip to content</a>\n…\n<main id=\"main\">",
+      "whyTitle": "Who needs a skip link?",
+      "whyExplanation": "Keyboard and screen reader users would otherwise Tab through every nav link on every visit. One press of Enter jumps straight to the content. It is a classic accessibility interview question.",
+      "check": {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "htmlElement",
+            "file": "index.html",
+            "tag": "a",
+            "attrs": {
+              "class": "skip-link",
+              "href": "#main"
+            }
+          },
+          {
+            "kind": "htmlElement",
+            "file": "index.html",
+            "tag": "main",
+            "attrs": {
+              "id": "main"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "stepId": "skip-link-css",
+      "title": "Hide it until it is needed",
+      "instruction": "In styles.css, add .skip-link { position: absolute; left: -999px; } and .skip-link:focus { left: 16px; top: 16px; padding: 8px 12px; background: var(--bg); }",
+      "targetApp": "vscode",
+      "file": "styles.css",
+      "expectedCode": ".skip-link { position: absolute; left: -999px; }\n.skip-link:focus { left: 16px; top: 16px; padding: 8px 12px; background: var(--bg); }",
+      "whyTitle": "Why move it off screen instead of display: none?",
+      "whyExplanation": "display: none would hide it from the keyboard too. Parking it off screen keeps it reachable: the first Tab press brings it back into view. Try it in the preview!",
+      "check": {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "cssDeclaration",
+            "file": "styles.css",
+            "selector": ".skip-link",
+            "property": "left",
+            "value": "-999px"
+          },
+          {
+            "kind": "cssDeclaration",
+            "file": "styles.css",
+            "selector": ".skip-link:focus",
+            "property": "left"
+          }
+        ]
+      }
+    },
+    {
+      "stepId": "badge",
+      "title": "Add your launch badge",
+      "instruction": "In the footer of index.html, under the copyright line, add a p with class=\"badge\" that says Built in 30 days with Drona 🚀",
+      "targetApp": "vscode",
+      "file": "index.html",
+      "expectedCode": "<p class=\"badge\">Built in 30 days with Drona 🚀</p>",
+      "whyTitle": "Why put it in the footer?",
+      "whyExplanation": "The footer is where sites keep credits and small print. It is visible without shouting, and every visitor who scrolls to the end sees your achievement.",
+      "check": {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "htmlElement",
+            "file": "index.html",
+            "tag": "p",
+            "within": "footer",
+            "attrs": {
+              "class": "badge"
+            }
+          },
+          {
+            "kind": "contains",
+            "file": "index.html",
+            "pattern": "Built in 30 days with Drona",
+            "flags": "i",
+            "hint": "Write \"Built in 30 days with Drona\" inside the badge."
+          }
+        ]
+      }
+    },
+    {
+      "stepId": "ship-it",
+      "title": "Ship it",
+      "instruction": "In your terminal, stage, commit and push. In a minute or two, your live site updates by itself.",
+      "targetApp": "terminal",
+      "expectedCode": "git add .\ngit commit -m \"Polish accessibility and performance for launch\"\ngit push",
+      "whyTitle": "Why one more commit?",
+      "whyExplanation": "This is your launch save point. If anything ever breaks, you can always come back to this exact, polished version.",
+      "check": {
+        "kind": "manual"
+      }
+    },
+    {
+      "stepId": "lighthouse",
+      "title": "Audit with Lighthouse",
+      "instruction": "Open your live site in Chrome. Right-click the page, choose Inspect, open the Lighthouse tab, tick Accessibility, Performance, Best practices and SEO, and click Analyze page load.",
+      "targetApp": "browser",
+      "whyTitle": "What is Lighthouse?",
+      "whyExplanation": "A free robot inspector built into Chrome that scores your site from 0 to 100 and lists exactly what to fix. Teams run it before every launch. A green 90+ is worth a screenshot in your README.",
+      "check": {
+        "kind": "manual"
+      }
+    },
+    {
+      "stepId": "share-link",
+      "title": "Share your link",
+      "instruction": "Open https://YOUR-USERNAME.github.io/portfolio/ on your phone, then send the link to a friend or post it with one line about what you built. Watch your link preview card appear!",
+      "targetApp": "browser",
+      "whyTitle": "Why share it today?",
+      "whyExplanation": "Shipped and shared beats perfect and hidden. Real feedback from real people is how developers grow. You did it: you are a web developer now!",
+      "check": {
+        "kind": "manual"
+      }
+    }
+  ],
+  "homework": {
+    "title": "Above and beyond",
+    "brief": "You launched! These finishing touches are what senior developers add without being asked. No code given: Drona checks each task as you type.",
+    "tasks": [
+      {
+        "id": "nav-label",
+        "text": "Give your nav an accessible name so screen readers announce it as the main navigation.",
+        "hint": "An aria attribute whose name ends in \"label\", with a short word like Main as its value.",
+        "file": "index.html",
+        "check": {
+          "kind": "contains",
+          "file": "index.html",
+          "pattern": "<nav\\s[^>]*aria-label\\s*=\\s*[\"'][^\"']+[\"']",
+          "flags": "i",
+          "hint": "Add an aria-label to your nav tag."
+        }
+      },
+      {
+        "id": "canonical",
+        "text": "Tell search engines the one official address of your home page.",
+        "hint": "A link tag in head whose rel is canonical, with your full live URL as href.",
+        "file": "index.html",
+        "check": {
+          "kind": "htmlElement",
+          "file": "index.html",
+          "tag": "link",
+          "attrs": {
+            "rel": "canonical"
+          }
+        }
+      },
+      {
+        "id": "badge-pill",
+        "text": "Style the badge as a rounded pill with your accent colour as its background.",
+        "hint": "A .badge rule: display inline-block, some padding, a very large border-radius, and a background using your accent variable.",
+        "file": "styles.css",
+        "check": {
+          "kind": "all",
+          "checks": [
+            {
+              "kind": "cssDeclaration",
+              "file": "styles.css",
+              "selector": ".badge",
+              "property": "border-radius"
+            },
+            {
+              "kind": "cssDeclaration",
+              "file": "styles.css",
+              "selector": ".badge",
+              "property": "background"
+            }
+          ]
+        }
+      },
+      {
+        "id": "smooth-scroll",
+        "text": "Make nav links scroll smoothly to their section, but turn it off for people whose system asks for reduced motion.",
+        "hint": "scroll-behavior on the html element, plus an @media rule for prefers-reduced-motion: reduce that sets it back to auto.",
+        "file": "styles.css",
+        "check": {
+          "kind": "all",
+          "checks": [
+            {
+              "kind": "cssDeclaration",
+              "file": "styles.css",
+              "selector": "html",
+              "property": "scroll-behavior",
+              "value": "smooth"
+            },
+            {
+              "kind": "contains",
+              "file": "styles.css",
+              "pattern": "@media\\s*\\(\\s*prefers-reduced-motion\\s*:\\s*reduce\\s*\\)",
+              "hint": "Add an @media (prefers-reduced-motion: reduce) rule."
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "starter": {
+    "index.html": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <title>Asha | Portfolio</title>\n  <meta name=\"description\" content=\"Asha's portfolio: web projects, a dark mode switch and a task list, built with HTML, CSS and JavaScript.\">\n  <meta name=\"theme-color\" content=\"#6d28d9\">\n  <meta property=\"og:title\" content=\"Asha | Portfolio\">\n  <meta property=\"og:description\" content=\"Projects and a working task list, built in 30 days.\">\n  <meta property=\"og:image\" content=\"https://picsum.photos/seed/asha/1200/630\">\n  <meta property=\"og:url\" content=\"https://asha.github.io/portfolio/\">\n  <meta name=\"twitter:card\" content=\"summary_large_image\">\n  <link rel=\"icon\" href=\"data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🚀</text></svg>\">\n  <link rel=\"stylesheet\" href=\"styles.css\">\n  <script src=\"script.js\" defer></script>\n</head>\n<body>\n  <header>\n    <nav>\n      <a href=\"#\">Home</a>\n      <a href=\"#about\">About</a>\n      <a href=\"#projects\">Projects</a>\n      <a href=\"#tasks\">Tasks</a>\n      <a href=\"#contact\">Contact</a>\n      <button id=\"theme-toggle\" aria-pressed=\"false\">🌙</button>\n    </nav>\n  </header>\n  <main>\n    <section id=\"about\">\n      <h1>Hi, I'm Asha</h1>\n      <p>I'm learning web development and I love building small, useful things.</p>\n      <ul class=\"skills\">\n        <li>HTML</li>\n        <li>CSS</li>\n        <li>JavaScript</li>\n      </ul>\n      <img src=\"https://picsum.photos/seed/portrait/400/400\" alt=\"Portrait of Asha\">\n    </section>\n    <section id=\"projects\">\n      <h2>Projects</h2>\n      <div id=\"project-list\" class=\"projects\"></div>\n    </section>\n    <section id=\"tasks\">\n      <h2>My tasks</h2>\n      <form id=\"task-form\">\n        <label for=\"task-input\">New task</label>\n        <input id=\"task-input\" type=\"text\" placeholder=\"e.g. Learn Git\" required>\n        <button type=\"submit\">Add</button>\n      </form>\n      <p id=\"task-count\">0 tasks left</p>\n      <ul id=\"task-list\"></ul>\n    </section>\n    <section id=\"contact\">\n      <h2>Contact</h2>\n      <p>Want to build something together? Say hello!</p>\n      <a class=\"btn\" href=\"mailto:asha@example.com\">Email me</a>\n    </section>\n  </main>\n  <footer>\n    <p>© 2026 Asha</p>\n  </footer>\n</body>\n</html>\n",
+    "styles.css": ":root {\n  --bg: #ffffff;\n  --text: #1f2937;\n  --accent: #6d28d9;\n  --card: #f6f3ff;\n}\nbody.dark {\n  --bg: #111827;\n  --text: #f3f4f6;\n  --card: #1f2937;\n}\n* { box-sizing: border-box; }\nbody {\n  margin: 0;\n  font-family: system-ui, sans-serif;\n  line-height: 1.6;\n  background: var(--bg);\n  color: var(--text);\n}\nnav {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: center;\n  gap: 16px;\n  padding: 16px 24px;\n  background: var(--card);\n}\na { color: var(--accent); }\nsection { padding: 32px 24px; }\nimg { max-width: 100%; height: auto; border-radius: 12px; }\n.projects { display: grid; gap: 16px; }\n.card { background: var(--card); padding: 16px; border-radius: 12px; }\n.btn { display: inline-block; padding: 12px 20px; border-radius: 8px; background: var(--accent); color: var(--bg); text-decoration: none; }\n.done { text-decoration: line-through; opacity: .6; }\nfooter { padding: 24px; text-align: center; }\n@media (min-width: 768px) {\n  section { max-width: 960px; margin: 0 auto; }\n  .projects { grid-template-columns: repeat(3, 1fr); }\n}\n",
+    "script.js": "const projects = [\n  { title: 'Weather app', text: 'Checks the sky for you.', img: 'https://picsum.photos/seed/weather/600/400' },\n  { title: 'Recipe book', text: 'My favourite dishes.', img: 'https://picsum.photos/seed/recipe/600/400' },\n  { title: 'Travel blog', text: 'Places I have been.', img: 'https://picsum.photos/seed/travel/600/400' },\n];\n\nfunction renderProjects() {\n  document.querySelector('#project-list').innerHTML = projects.map((p) => `\n    <article class=\"card\">\n      <img src=\"${p.img}\" alt=\"Screenshot of ${p.title}\">\n      <h3>${p.title}</h3>\n      <p>${p.text}</p>\n    </article>`).join('');\n}\nrenderProjects();\n\nconst toggle = document.querySelector('#theme-toggle');\ntoggle.addEventListener('click', () => {\n  const dark = document.body.classList.toggle('dark');\n  toggle.setAttribute('aria-pressed', String(dark));\n  toggle.textContent = dark ? '☀️' : '🌙';\n});\n\nconst form = document.querySelector('#task-form');\nconst input = document.querySelector('#task-input');\nconst taskList = document.querySelector('#task-list');\nconst count = document.querySelector('#task-count');\nlet tasks = load();\n\nfunction load() {\n  try {\n    return JSON.parse(localStorage.getItem('tasks')) || [];\n  } catch {\n    return [];\n  }\n}\n\nfunction save() {\n  try {\n    localStorage.setItem('tasks', JSON.stringify(tasks));\n  } catch {\n    // Private mode or full storage: the list still works, it just won't be remembered.\n  }\n}\n\nfunction render() {\n  taskList.innerHTML = '';\n  tasks.forEach((task, i) => {\n    const li = document.createElement('li');\n    li.textContent = task.text + ' ';\n    li.classList.toggle('done', task.done);\n    li.addEventListener('click', () => { task.done = !task.done; update(); });\n    const del = document.createElement('button');\n    del.textContent = '✕';\n    del.setAttribute('aria-label', 'Delete ' + task.text);\n    del.addEventListener('click', (e) => { e.stopPropagation(); tasks.splice(i, 1); update(); });\n    li.append(del);\n    taskList.append(li);\n  });\n  const left = tasks.filter((t) => !t.done).length;\n  count.textContent = left + (left === 1 ? ' task left' : ' tasks left');\n}\n\nfunction update() { save(); render(); }\n\nform.addEventListener('submit', (e) => {\n  e.preventDefault();\n  tasks.push({ text: input.value.trim(), done: false });\n  input.value = '';\n  update();\n});\nrender();\n",
+    ".gitignore": "# Dependencies: downloaded code anyone can reinstall\nnode_modules/\n\n# Mac system files\n.DS_Store\n\n# Secrets: passwords and API keys never go online\n.env\n\n# Log files\n*.log\n\n# Editor settings\n.vscode/\n",
+    "CHANGELOG.md": "# Changelog\n\n## 2026-12-04\n- Add portfolio with projects, dark mode and a task list\n- Update footer year\n- Add .gitignore\n",
+    "README.md": "# Asha's Portfolio\n\nA personal portfolio website with my projects, a dark mode switch and a task list that remembers your to-dos. Built from scratch in 30 days.\n\n![Screenshot of my portfolio](https://picsum.photos/seed/portfolio/600/400)\n\n## Features\n\n- Responsive layout that works on phones and laptops\n- Project cards built with JavaScript\n- Dark mode toggle\n- Task list that saves to localStorage\n\n## Built with\n\n- HTML5\n- CSS3 (Flexbox, Grid, custom properties)\n- JavaScript (no frameworks)\n\n## Live demo\n\n[See it live](https://asha.github.io/portfolio/)\n\n## How to run it\n\nDownload the code and open **index.html** in any browser. No install needed.\n\n## What I learned\n\n- Semantic, accessible HTML\n- Mobile-first CSS\n- DOM events and localStorage\n- Git and GitHub\n\n## License\n\n[MIT](LICENSE)\n",
+    "LICENSE": "MIT License\n\nCopyright (c) 2026 Asha\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
+    "404.html": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <title>404 · Page not found | Asha</title>\n  <link rel=\"stylesheet\" href=\"styles.css\">\n  <link rel=\"icon\" href=\"data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🚀</text></svg>\">\n</head>\n<body>\n  <main>\n    <section>\n      <h1>404: page not found</h1>\n      <p>Oops! This page wandered off. Even the GPS gave up.</p>\n      <a class=\"btn\" href=\"index.html\">Take me home</a>\n    </section>\n  </main>\n</body>\n</html>\n"
+  },
+  "solution": {
+    "index.html": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <title>Asha | Portfolio</title>\n  <meta name=\"description\" content=\"Asha's portfolio: web projects, a dark mode switch and a task list, built with HTML, CSS and JavaScript.\">\n  <meta name=\"theme-color\" content=\"#6d28d9\">\n  <meta property=\"og:title\" content=\"Asha | Portfolio\">\n  <meta property=\"og:description\" content=\"Projects and a working task list, built in 30 days.\">\n  <meta property=\"og:image\" content=\"https://picsum.photos/seed/asha/1200/630\">\n  <meta property=\"og:url\" content=\"https://asha.github.io/portfolio/\">\n  <meta name=\"twitter:card\" content=\"summary_large_image\">\n  <link rel=\"canonical\" href=\"https://asha.github.io/portfolio/\">\n  <link rel=\"icon\" href=\"data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🚀</text></svg>\">\n  <link rel=\"stylesheet\" href=\"styles.css\">\n  <script src=\"script.js\" defer></script>\n</head>\n<body>\n  <a class=\"skip-link\" href=\"#main\">Skip to content</a>\n  <header>\n    <nav aria-label=\"Main\">\n      <a href=\"#\">Home</a>\n      <a href=\"#about\">About</a>\n      <a href=\"#projects\">Projects</a>\n      <a href=\"#tasks\">Tasks</a>\n      <a href=\"#contact\">Contact</a>\n      <button id=\"theme-toggle\" aria-pressed=\"false\">🌙</button>\n    </nav>\n  </header>\n  <main id=\"main\">\n    <section id=\"about\">\n      <h1>Hi, I'm Asha</h1>\n      <p>I'm learning web development and I love building small, useful things.</p>\n      <ul class=\"skills\">\n        <li>HTML</li>\n        <li>CSS</li>\n        <li>JavaScript</li>\n      </ul>\n      <img src=\"https://picsum.photos/seed/portrait/400/400\" alt=\"Portrait of Asha\" width=\"400\" height=\"400\" loading=\"lazy\">\n    </section>\n    <section id=\"projects\">\n      <h2>Projects</h2>\n      <div id=\"project-list\" class=\"projects\"></div>\n    </section>\n    <section id=\"tasks\">\n      <h2>My tasks</h2>\n      <form id=\"task-form\">\n        <label for=\"task-input\">New task</label>\n        <input id=\"task-input\" type=\"text\" placeholder=\"e.g. Learn Git\" required>\n        <button type=\"submit\">Add</button>\n      </form>\n      <p id=\"task-count\">0 tasks left</p>\n      <ul id=\"task-list\"></ul>\n    </section>\n    <section id=\"contact\">\n      <h2>Contact</h2>\n      <p>Want to build something together? Say hello!</p>\n      <a class=\"btn\" href=\"mailto:asha@example.com\">Email me</a>\n    </section>\n  </main>\n  <footer>\n    <p>© 2026 Asha</p>\n    <p class=\"badge\">Built in 30 days with Drona 🚀</p>\n  </footer>\n</body>\n</html>\n",
+    "styles.css": ":root {\n  --bg: #ffffff;\n  --text: #1f2937;\n  --accent: #6d28d9;\n  --card: #f6f3ff;\n}\nbody.dark {\n  --bg: #111827;\n  --text: #f3f4f6;\n  --card: #1f2937;\n  --accent: #c4b5fd;\n}\n* { box-sizing: border-box; }\nhtml { scroll-behavior: smooth; }\nbody {\n  margin: 0;\n  font-family: system-ui, sans-serif;\n  line-height: 1.6;\n  background: var(--bg);\n  color: var(--text);\n}\nnav {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: center;\n  gap: 16px;\n  padding: 16px 24px;\n  background: var(--card);\n}\na { color: var(--accent); }\nsection { padding: 32px 24px; }\nimg { max-width: 100%; height: auto; border-radius: 12px; }\n.projects { display: grid; gap: 16px; }\n.card { background: var(--card); padding: 16px; border-radius: 12px; }\n.btn { display: inline-block; padding: 12px 20px; border-radius: 8px; background: var(--accent); color: var(--bg); text-decoration: none; }\n.done { text-decoration: line-through; opacity: .6; }\nfooter { padding: 24px; text-align: center; }\n:focus-visible {\n  outline: 3px solid #f59e0b;\n  outline-offset: 2px;\n}\n.skip-link { position: absolute; left: -999px; }\n.skip-link:focus { left: 16px; top: 16px; padding: 8px 12px; background: var(--bg); }\n.badge { display: inline-block; padding: 4px 12px; border-radius: 999px; background: var(--accent); color: var(--bg); font-size: .875rem; }\n@media (prefers-reduced-motion: reduce) {\n  html { scroll-behavior: auto; }\n}\n@media (min-width: 768px) {\n  section { max-width: 960px; margin: 0 auto; }\n  .projects { grid-template-columns: repeat(3, 1fr); }\n}\n",
+    "script.js": "const projects = [\n  { title: 'Weather app', text: 'Checks the sky for you.', img: 'https://picsum.photos/seed/weather/600/400' },\n  { title: 'Recipe book', text: 'My favourite dishes.', img: 'https://picsum.photos/seed/recipe/600/400' },\n  { title: 'Travel blog', text: 'Places I have been.', img: 'https://picsum.photos/seed/travel/600/400' },\n];\n\nfunction renderProjects() {\n  document.querySelector('#project-list').innerHTML = projects.map((p) => `\n    <article class=\"card\">\n      <img src=\"${p.img}\" alt=\"Screenshot of ${p.title}\" width=\"600\" height=\"400\" loading=\"lazy\">\n      <h3>${p.title}</h3>\n      <p>${p.text}</p>\n    </article>`).join('');\n}\nrenderProjects();\n\nconst toggle = document.querySelector('#theme-toggle');\ntoggle.addEventListener('click', () => {\n  const dark = document.body.classList.toggle('dark');\n  toggle.setAttribute('aria-pressed', String(dark));\n  toggle.textContent = dark ? '☀️' : '🌙';\n});\n\nconst form = document.querySelector('#task-form');\nconst input = document.querySelector('#task-input');\nconst taskList = document.querySelector('#task-list');\nconst count = document.querySelector('#task-count');\nlet tasks = load();\n\nfunction load() {\n  try {\n    return JSON.parse(localStorage.getItem('tasks')) || [];\n  } catch {\n    return [];\n  }\n}\n\nfunction save() {\n  try {\n    localStorage.setItem('tasks', JSON.stringify(tasks));\n  } catch {\n    // Private mode or full storage: the list still works, it just won't be remembered.\n  }\n}\n\nfunction render() {\n  taskList.innerHTML = '';\n  tasks.forEach((task, i) => {\n    const li = document.createElement('li');\n    li.textContent = task.text + ' ';\n    li.classList.toggle('done', task.done);\n    li.addEventListener('click', () => { task.done = !task.done; update(); });\n    const del = document.createElement('button');\n    del.textContent = '✕';\n    del.setAttribute('aria-label', 'Delete ' + task.text);\n    del.addEventListener('click', (e) => { e.stopPropagation(); tasks.splice(i, 1); update(); });\n    li.append(del);\n    taskList.append(li);\n  });\n  const left = tasks.filter((t) => !t.done).length;\n  count.textContent = left + (left === 1 ? ' task left' : ' tasks left');\n}\n\nfunction update() { save(); render(); }\n\nform.addEventListener('submit', (e) => {\n  e.preventDefault();\n  tasks.push({ text: input.value.trim(), done: false });\n  input.value = '';\n  update();\n});\nrender();\n",
+    ".gitignore": "# Dependencies: downloaded code anyone can reinstall\nnode_modules/\n\n# Mac system files\n.DS_Store\n\n# Secrets: passwords and API keys never go online\n.env\n\n# Log files\n*.log\n\n# Editor settings\n.vscode/\n",
+    "CHANGELOG.md": "# Changelog\n\n## 2026-12-04\n- Add portfolio with projects, dark mode and a task list\n- Update footer year\n- Add .gitignore\n",
+    "README.md": "# Asha's Portfolio\n\nA personal portfolio website with my projects, a dark mode switch and a task list that remembers your to-dos. Built from scratch in 30 days.\n\n![Screenshot of my portfolio](https://picsum.photos/seed/portfolio/600/400)\n\n## Features\n\n- Responsive layout that works on phones and laptops\n- Project cards built with JavaScript\n- Dark mode toggle\n- Task list that saves to localStorage\n\n## Built with\n\n- HTML5\n- CSS3 (Flexbox, Grid, custom properties)\n- JavaScript (no frameworks)\n\n## Live demo\n\n[See it live](https://asha.github.io/portfolio/)\n\n## How to run it\n\nDownload the code and open **index.html** in any browser. No install needed.\n\n## What I learned\n\n- Semantic, accessible HTML\n- Mobile-first CSS\n- DOM events and localStorage\n- Git and GitHub\n\n## License\n\n[MIT](LICENSE)\n",
+    "LICENSE": "MIT License\n\nCopyright (c) 2026 Asha\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
+    "404.html": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <title>404 · Page not found | Asha</title>\n  <link rel=\"stylesheet\" href=\"styles.css\">\n  <link rel=\"icon\" href=\"data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🚀</text></svg>\">\n</head>\n<body>\n  <main>\n    <section>\n      <h1>404: page not found</h1>\n      <p>Oops! This page wandered off. Even the GPS gave up.</p>\n      <a class=\"btn\" href=\"index.html\">Take me home</a>\n    </section>\n  </main>\n</body>\n</html>\n"
+  }
+}

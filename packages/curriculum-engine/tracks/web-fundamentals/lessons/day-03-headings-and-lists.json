@@ -1,0 +1,441 @@
+{
+  "$schema": "../../../schema/lesson.schema.json",
+  "id": "web-fundamentals-day-03",
+  "track": "web-fundamentals",
+  "day": 3,
+  "title": "Headings, paragraphs and lists",
+  "summary": "Write the About section of your portfolio: one big h1 with your name, an intro paragraph with strong and em, and a list of the skills you are learning.",
+  "durationMinutes": 45,
+  "lecture": [
+    {
+      "id": "welcome",
+      "gesture": "wave",
+      "say": "Hello again! Your site has two pages, but the home page is still a bit empty. Today we fill it with real words: a big heading with your name, a short intro, and a list of skills. These are the tags you'll use on every website you ever build.",
+      "board": {
+        "kind": "title",
+        "heading": "Day 3 · Headings, paragraphs and lists",
+        "sub": "h1 to h6 · p · strong and em · ul, ol and li"
+      }
+    },
+    {
+      "id": "book-analogy",
+      "gesture": "point",
+      "say": "Headings work like a book. The h1 is the title on the cover, and a book has only one. The h2 tags are the chapters. The h3 tags are sections inside a chapter. Down to h6, which you'll rarely need.",
+      "board": {
+        "kind": "analogy",
+        "heading": "Headings are like a book",
+        "items": [
+          {
+            "icon": "📕",
+            "title": "h1",
+            "text": "The book title. Exactly one per page."
+          },
+          {
+            "icon": "📑",
+            "title": "h2",
+            "text": "The chapters: big topics on the page."
+          },
+          {
+            "icon": "🔖",
+            "title": "h3 to h6",
+            "text": "Sections inside a chapter, smaller and smaller."
+          }
+        ],
+        "punchline": "Pick headings by meaning, not by size."
+      }
+    },
+    {
+      "id": "headings-live",
+      "gesture": "point",
+      "say": "Here's the hierarchy in action. One h1 for the page. An h2 for a big topic. An h3 for a smaller piece inside it. The browser makes them smaller by default, and tomorrow's CSS can change any size you like.",
+      "board": {
+        "kind": "live",
+        "heading": "One h1, then h2, then h3",
+        "language": "html",
+        "code": "<h1>Hi, I'm Asha</h1>\n<h2>Skills I'm learning</h2>\n<h3>My learning plan</h3>",
+        "preview": "<style>body{font:16px system-ui;margin:0;padding:14px;background:#f6f3ff;color:#1f1640}a{color:#6d28d9}h1,h2,h3{margin:6px 0}</style><h1>Hi, I'm Asha</h1><h2>Skills I'm learning</h2><h3>My learning plan</h3>",
+        "notes": [
+          {
+            "line": 1,
+            "text": "The one and only h1: who this page is about"
+          },
+          {
+            "line": 2,
+            "text": "A big topic"
+          },
+          {
+            "line": 3,
+            "text": "A smaller topic inside it"
+          }
+        ]
+      }
+    },
+    {
+      "id": "size-vs-meaning",
+      "gesture": "point",
+      "say": "Here's a classic beginner mistake. On the left, someone picked h4 because they liked how small it looked. Screen readers now think it's a tiny sub-section. On the right, the levels follow the meaning, and size is a job for CSS.",
+      "board": {
+        "kind": "compare",
+        "heading": "Headings by meaning, not looks",
+        "left": {
+          "label": "Picked by size",
+          "code": "<h4>Hi, I'm Asha</h4>\n<h1>Skills</h1>",
+          "caption": "Skips levels. Confuses screen readers."
+        },
+        "right": {
+          "label": "Picked by meaning",
+          "code": "<h1>Hi, I'm Asha</h1>\n<h2>Skills</h2>",
+          "caption": "Clear outline. Size comes from CSS."
+        }
+      }
+    },
+    {
+      "id": "paragraphs",
+      "gesture": "point",
+      "say": "Normal text goes in a p tag, short for paragraph. Inside it, strong marks words that are important, and the browser shows them bold. The em tag adds emphasis, the way your voice leans on a word, and shows as italics.",
+      "board": {
+        "kind": "live",
+        "heading": "p, strong and em",
+        "language": "html",
+        "code": "<p>\n  I'm a <strong>beginner web developer</strong>.\n  I learn <em>one small step at a time</em>.\n</p>",
+        "preview": "<style>body{font:16px system-ui;margin:0;padding:14px;background:#f6f3ff;color:#1f1640}a{color:#6d28d9}p{line-height:1.6;background:#fff;padding:12px;border-radius:8px}</style><p>I'm a <strong>beginner web developer</strong>. I learn <em>one small step at a time</em>.</p>",
+        "notes": [
+          {
+            "line": 1,
+            "text": "A paragraph of text"
+          },
+          {
+            "line": 2,
+            "text": "strong: this matters, shown bold"
+          },
+          {
+            "line": 3,
+            "text": "em: stress this word, shown italic"
+          }
+        ]
+      }
+    },
+    {
+      "id": "lists-analogy",
+      "gesture": "point",
+      "say": "Lists come in two flavours. A shopping list doesn't care about order, so it's an unordered list, ul, with bullets. A recipe must be followed in order, so it's an ordered list, ol, with numbers. Either way, each item is an li, a list item.",
+      "board": {
+        "kind": "analogy",
+        "heading": "Two kinds of lists",
+        "items": [
+          {
+            "icon": "🛒",
+            "title": "ul: unordered",
+            "text": "A shopping list. Order doesn't matter, so you get bullets."
+          },
+          {
+            "icon": "🍳",
+            "title": "ol: ordered",
+            "text": "A recipe. Step 1 before step 2, so you get numbers."
+          },
+          {
+            "icon": "🔹",
+            "title": "li: list item",
+            "text": "Each thing on the list, in either kind."
+          }
+        ],
+        "punchline": "Does the order matter? Yes: ol. No: ul."
+      }
+    },
+    {
+      "id": "lists-live",
+      "gesture": "point",
+      "say": "And here's the code. The ul wraps the whole list. Each li is one skill. The browser adds the bullets for you, no typing dots required.",
+      "board": {
+        "kind": "live",
+        "heading": "A list of skills",
+        "language": "html",
+        "code": "<h2>Skills I'm learning</h2>\n<ul>\n  <li>HTML</li>\n  <li>CSS</li>\n  <li>Git and GitHub</li>\n</ul>",
+        "preview": "<style>body{font:16px system-ui;margin:0;padding:14px;background:#f6f3ff;color:#1f1640}a{color:#6d28d9}h2{margin:4px 0}</style><h2>Skills I'm learning</h2><ul><li>HTML</li><li>CSS</li><li>Git and GitHub</li></ul>",
+        "notes": [
+          {
+            "line": 2,
+            "text": "ul: the list itself"
+          },
+          {
+            "line": 3,
+            "text": "li: one item per skill"
+          }
+        ]
+      }
+    },
+    {
+      "id": "quiz",
+      "gesture": "point",
+      "say": "Quick check! How many h1 headings should a page have? Just one. It's the title of the page, like the title on a book cover.",
+      "board": {
+        "kind": "quiz",
+        "heading": "Quick check!",
+        "question": "How many h1 headings should one page have?",
+        "options": [
+          "One",
+          "One per section",
+          "As many as you like"
+        ],
+        "answer": 0,
+        "explain": "One h1 per page: the main title. Use h2 for sections."
+      }
+    },
+    {
+      "id": "todays-code",
+      "gesture": "point",
+      "say": "Here's everything we'll add to index.html today, right under the nav. A heading, an intro, a sub-heading and a list. Simple tags, but together they make a real About section.",
+      "board": {
+        "kind": "code",
+        "heading": "Today's About section",
+        "language": "html",
+        "code": "<h1>Hi, I'm Asha</h1>\n<p>I'm a <strong>beginner web developer</strong>\n  who learns <em>one step at a time</em>.</p>\n<h2>Skills I'm learning</h2>\n<ul>\n  <li>HTML</li>\n  <li>CSS</li>\n  <li>Git and GitHub</li>\n</ul>",
+        "notes": [
+          {
+            "line": 1,
+            "text": "Your name, the page's one h1"
+          },
+          {
+            "line": 2,
+            "text": "An intro with one important phrase"
+          },
+          {
+            "line": 4,
+            "text": "A chapter heading"
+          },
+          {
+            "line": 5,
+            "text": "Your skills, as a bullet list"
+          }
+        ]
+      }
+    },
+    {
+      "id": "mission",
+      "gesture": "celebrate",
+      "say": "Your mission: write the About section of your portfolio, in your own words. Pro tip: screen reader users often jump from heading to heading to skim a page, so a clean heading outline is real accessibility work. Another pro tip: interviewers love asking the difference between strong and b. Now you know: strong means important. Let's build!",
+      "board": {
+        "kind": "bullets",
+        "heading": "Your mission today",
+        "items": [
+          "Add an h1 with your name",
+          "Write a short intro paragraph",
+          "Make key words strong and em",
+          "Add an h2: Skills I'm learning",
+          "List three skills in a ul"
+        ]
+      }
+    }
+  ],
+  "steps": [
+    {
+      "stepId": "add-h1",
+      "title": "Add your name as the h1",
+      "instruction": "In index.html, right after the closing nav tag, add an h1 that says Hi, I'm followed by your name.",
+      "targetApp": "vscode",
+      "expectedCode": "<h1>Hi, I'm Asha</h1>",
+      "file": "index.html",
+      "whyTitle": "Why only one h1?",
+      "whyExplanation": "The h1 is the title of the page. Search engines and screen readers use it to understand what the page is about, so one clear h1 beats three competing ones.",
+      "check": {
+        "kind": "htmlElement",
+        "file": "index.html",
+        "tag": "h1"
+      }
+    },
+    {
+      "stepId": "add-intro",
+      "title": "Write an intro paragraph",
+      "instruction": "Under the h1, add a p with one or two sentences about you.",
+      "targetApp": "vscode",
+      "expectedCode": "<p>I'm a beginner web developer who loves turning ideas into pages.</p>",
+      "file": "index.html",
+      "whyTitle": "Why wrap text in p?",
+      "whyExplanation": "A p tells the browser \"this is a paragraph\", so it gets proper spacing, and assistive tech reads it as one chunk. Loose text floating in the body is like a page with no paragraphs: tiring to read.",
+      "check": {
+        "kind": "htmlElement",
+        "file": "index.html",
+        "tag": "p"
+      }
+    },
+    {
+      "stepId": "add-strong",
+      "title": "Make the key phrase strong",
+      "instruction": "Inside your paragraph, wrap the most important words, like beginner web developer, in a strong tag.",
+      "targetApp": "vscode",
+      "expectedCode": "<strong>beginner web developer</strong>",
+      "file": "index.html",
+      "whyTitle": "Why strong and not just bold?",
+      "whyExplanation": "strong means \"this is important\", and the bold look is just the browser's default. Screen readers can stress it. Meaning first, looks second: that's the pro rule.",
+      "check": {
+        "kind": "htmlElement",
+        "file": "index.html",
+        "tag": "strong",
+        "within": "p"
+      }
+    },
+    {
+      "stepId": "add-em",
+      "title": "Add some emphasis",
+      "instruction": "In the same paragraph, add a phrase like one small step at a time and wrap it in an em tag.",
+      "targetApp": "vscode",
+      "expectedCode": "I learn <em>one small step at a time</em>.",
+      "file": "index.html",
+      "whyTitle": "What is em for?",
+      "whyExplanation": "em is emphasis: the way your voice leans on a word. \"I learn ONE step at a time.\" Browsers show it in italics.",
+      "check": {
+        "kind": "htmlElement",
+        "file": "index.html",
+        "tag": "em",
+        "within": "p"
+      }
+    },
+    {
+      "stepId": "add-h2",
+      "title": "Start a new chapter",
+      "instruction": "Below the paragraph and the More about me link, add an h2 that says Skills I'm learning.",
+      "targetApp": "vscode",
+      "expectedCode": "<h2>Skills I'm learning</h2>",
+      "file": "index.html",
+      "whyTitle": "Why h2 and not another h1?",
+      "whyExplanation": "This is a chapter inside your page, not a new page title. h2 keeps the outline tidy: one h1 on top, chapters underneath.",
+      "check": {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "htmlElement",
+            "file": "index.html",
+            "tag": "h2"
+          },
+          {
+            "kind": "contains",
+            "file": "index.html",
+            "pattern": "<h2[^>]*>\\s*skills",
+            "flags": "i",
+            "hint": "Start the h2 text with the word Skills."
+          }
+        ]
+      }
+    },
+    {
+      "stepId": "add-ul",
+      "title": "Start a bullet list",
+      "instruction": "Under the h2, add an empty ul element.",
+      "targetApp": "vscode",
+      "expectedCode": "<ul>\n\n</ul>",
+      "file": "index.html",
+      "whyTitle": "Why ul and not ol?",
+      "whyExplanation": "Your skills have no particular order, like a shopping list. ul gives bullets; ol would give numbers, which would suggest an order that doesn't exist.",
+      "check": {
+        "kind": "htmlElement",
+        "file": "index.html",
+        "tag": "ul"
+      }
+    },
+    {
+      "stepId": "add-skills",
+      "title": "List three skills",
+      "instruction": "Inside the ul, add three li items: HTML, CSS and Git and GitHub.",
+      "targetApp": "vscode",
+      "expectedCode": "<li>HTML</li>\n<li>CSS</li>\n<li>Git and GitHub</li>",
+      "file": "index.html",
+      "whyTitle": "Why must li live inside ul?",
+      "whyExplanation": "An li only makes sense as part of a list, the way a chapter only makes sense inside a book. The ul is the container; each li is one item.",
+      "check": {
+        "kind": "htmlElement",
+        "file": "index.html",
+        "tag": "li",
+        "within": "ul",
+        "minCount": 3
+      }
+    },
+    {
+      "stepId": "preview-about",
+      "title": "Admire your About section",
+      "instruction": "Open Live Preview and look at your page: big name, intro, bold and italic words, and a bullet list.",
+      "targetApp": "browser",
+      "uiTarget": "livePreview",
+      "file": "index.html",
+      "whyTitle": "Why look at it now?",
+      "whyExplanation": "Your page finally reads like a real portfolio. Checking the outline by eye helps you spot a heading that looks too big or a list that isn't a list.",
+      "check": {
+        "kind": "manual"
+      }
+    }
+  ],
+  "homework": {
+    "title": "Grow your About section",
+    "brief": "Use headings and lists on your own to tell visitors more about you. No code given, Drona checks each task.",
+    "tasks": [
+      {
+        "id": "fourth-skill",
+        "text": "Add a fourth skill to your skills list: JavaScript.",
+        "hint": "One more list item inside the same list.",
+        "file": "index.html",
+        "check": {
+          "kind": "htmlElement",
+          "file": "index.html",
+          "tag": "li",
+          "within": "ul",
+          "minCount": 4
+        }
+      },
+      {
+        "id": "learning-plan",
+        "text": "Under your skills list, add a smaller heading called My learning plan, then a NUMBERED list with at least three steps of your plan.",
+        "hint": "A heading one level below h2, and the list type for things that happen in order.",
+        "file": "index.html",
+        "check": {
+          "kind": "all",
+          "checks": [
+            {
+              "kind": "htmlElement",
+              "file": "index.html",
+              "tag": "h3"
+            },
+            {
+              "kind": "htmlElement",
+              "file": "index.html",
+              "tag": "li",
+              "within": "ol",
+              "minCount": 3
+            }
+          ]
+        }
+      },
+      {
+        "id": "fun-facts",
+        "text": "In about.html, add a chapter heading called Fun facts and a bullet list with at least two fun facts about you.",
+        "hint": "about.html already has its h1, so this is a chapter. Order doesn't matter for fun facts.",
+        "file": "about.html",
+        "check": {
+          "kind": "all",
+          "checks": [
+            {
+              "kind": "htmlElement",
+              "file": "about.html",
+              "tag": "h2"
+            },
+            {
+              "kind": "htmlElement",
+              "file": "about.html",
+              "tag": "li",
+              "within": "ul",
+              "minCount": 2
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "starter": {
+    "index.html": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <meta name=\"description\" content=\"Asha's portfolio: projects, skills and how to say hello.\">\n  <meta name=\"author\" content=\"Asha\">\n  <title>Asha | Portfolio</title>\n  <link rel=\"stylesheet\" href=\"styles.css\">\n</head>\n<body>\n  <nav>\n    <a href=\"#\">Home</a>\n    <a href=\"#about\">About</a>\n    <a href=\"#projects\">Projects</a>\n    <a href=\"#contact\">Contact</a>\n  </nav>\n  <a href=\"about.html\">More about me</a>\n</body>\n</html>\n",
+    "styles.css": "nav {\n  display: flex;\n  justify-content: space-between;\n  padding: 16px 24px;\n  background: #f6f3ff;\n}\n\na {\n  color: #6d28d9;\n}\n",
+    "about.html": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <meta name=\"description\" content=\"A little about Asha, a new web developer.\">\n  <title>About | Asha</title>\n  <link rel=\"stylesheet\" href=\"styles.css\">\n</head>\n<body>\n  <nav>\n    <a href=\"index.html\">Home</a>\n    <a href=\"index.html#projects\">Projects</a>\n    <a href=\"index.html#contact\">Contact</a>\n  </nav>\n  <h1>About me</h1>\n  <p>Hi! I'm learning to build websites, one day at a time.</p>\n</body>\n</html>\n"
+  },
+  "solution": {
+    "index.html": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <meta name=\"description\" content=\"Asha's portfolio: projects, skills and how to say hello.\">\n  <meta name=\"author\" content=\"Asha\">\n  <title>Asha | Portfolio</title>\n  <link rel=\"stylesheet\" href=\"styles.css\">\n</head>\n<body>\n  <nav>\n    <a href=\"#\">Home</a>\n    <a href=\"#about\">About</a>\n    <a href=\"#projects\">Projects</a>\n    <a href=\"#contact\">Contact</a>\n  </nav>\n  <h1>Hi, I'm Asha</h1>\n  <p>I'm a <strong>beginner web developer</strong> who loves turning ideas into pages. I learn <em>one small step at a time</em>.</p>\n  <a href=\"about.html\">More about me</a>\n  <h2>Skills I'm learning</h2>\n  <ul>\n    <li>HTML</li>\n    <li>CSS</li>\n    <li>Git and GitHub</li>\n    <li>JavaScript</li>\n  </ul>\n  <h3>My learning plan</h3>\n  <ol>\n    <li>Build pages with HTML</li>\n    <li>Style them with CSS</li>\n    <li>Make them interactive with JavaScript</li>\n  </ol>\n</body>\n</html>\n",
+    "styles.css": "nav {\n  display: flex;\n  justify-content: space-between;\n  padding: 16px 24px;\n  background: #f6f3ff;\n}\n\na {\n  color: #6d28d9;\n}\n",
+    "about.html": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <meta name=\"description\" content=\"A little about Asha, a new web developer.\">\n  <title>About | Asha</title>\n  <link rel=\"stylesheet\" href=\"styles.css\">\n</head>\n<body>\n  <nav>\n    <a href=\"index.html\">Home</a>\n    <a href=\"index.html#projects\">Projects</a>\n    <a href=\"index.html#contact\">Contact</a>\n  </nav>\n  <h1>About me</h1>\n  <p>Hi! I'm learning to build websites, one day at a time.</p>\n  <h2>Fun facts</h2>\n  <ul>\n    <li>I drink too much chai</li>\n    <li>I name my plants</li>\n  </ul>\n</body>\n</html>\n"
+  }
+}

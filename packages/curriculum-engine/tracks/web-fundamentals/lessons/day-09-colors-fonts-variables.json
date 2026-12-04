@@ -1,0 +1,557 @@
+{
+  "$schema": "../../../schema/lesson.schema.json",
+  "id": "web-fundamentals-day-09",
+  "track": "web-fundamentals",
+  "day": 9,
+  "title": "Colors, fonts and CSS variables",
+  "summary": "Speak colour in hex, rgb and hsl, check contrast so everyone can read your page, build a professional font stack, and theme your whole portfolio with CSS custom properties and var().",
+  "durationMinutes": 45,
+  "lecture": [
+    {
+      "id": "welcome",
+      "gesture": "wave",
+      "say": "Welcome back, designer! Your layout is solid. Today we give your site a personality: its colours and its fonts. And you'll learn a trick professionals use on every project, CSS variables, so you can repaint your whole site by changing one line.",
+      "board": {
+        "kind": "title",
+        "heading": "Day 9 · Colors, fonts and CSS variables",
+        "sub": "hex · rgb · hsl · contrast · font stacks · var()"
+      }
+    },
+    {
+      "id": "three-colour-formats",
+      "gesture": "point",
+      "say": "CSS understands colour in several accents, and these three all mean the same purple. Hex is a hash and six characters: pairs for red, green and blue. RGB is three sliders from 0 to 255. HSL is the most human one: hue, saturation and lightness. Use whichever you like, they're all welcome.",
+      "board": {
+        "kind": "analogy",
+        "heading": "One purple, three accents",
+        "items": [
+          {
+            "icon": "#️⃣",
+            "title": "Hex: #6d28d9",
+            "text": "Red, green, blue as pairs of 00 to ff. The most common."
+          },
+          {
+            "icon": "🎚️",
+            "title": "rgb(109, 40, 217)",
+            "text": "Three sliders from 0 to 255: red, green, blue."
+          },
+          {
+            "icon": "🌈",
+            "title": "hsl(263, 70%, 50%)",
+            "text": "Hue (colour wheel angle), saturation, lightness."
+          }
+        ],
+        "punchline": "Same colour, different ways of writing it."
+      }
+    },
+    {
+      "id": "hsl-live",
+      "gesture": "point",
+      "say": "HSL shines when you need shades. Keep the hue at 263, that is our purple on the colour wheel. Then change only the lightness: 30 percent is dark, 50 is our brand, 92 is a pale tint. Instant matching palette, no guessing.",
+      "board": {
+        "kind": "live",
+        "heading": "hsl: same hue, different lightness",
+        "language": "css",
+        "code": ".dark  { background: hsl(263, 70%, 30%); }\n.brand { background: hsl(263, 70%, 50%); }\n.pale  { background: hsl(263, 70%, 92%); }",
+        "preview": "<style>body{font:16px system-ui,sans-serif;margin:0;padding:16px;background:#faf7ff;color:#1f2937}.row{display:flex;gap:10px}.row div{flex:1;height:120px;border-radius:12px;display:flex;align-items:flex-end;padding:10px;font-weight:600}.dark{background:hsl(263,70%,30%);color:#fff}.brand{background:hsl(263,70%,50%);color:#fff}.pale{background:hsl(263,70%,92%);color:#1f2937}</style><div class=\"row\"><div class=\"dark\">30%</div><div class=\"brand\">50%</div><div class=\"pale\">92%</div></div><p>Only the last number changed.</p>",
+        "notes": [
+          {
+            "line": 1,
+            "text": "Lightness 30%: a deep shade"
+          },
+          {
+            "line": 2,
+            "text": "Lightness 50%: the brand colour"
+          },
+          {
+            "line": 3,
+            "text": "Lightness 92%: a soft tint"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contrast",
+      "gesture": "point",
+      "say": "Pretty is not enough: people must be able to read it. Contrast is how different the text colour is from its background. Pale lilac on white looks dreamy, but many people simply cannot read it. Pro tip: the accessibility guideline asks for a ratio of at least 4.5 to 1 for normal text, and browser DevTools will measure it for you.",
+      "board": {
+        "kind": "compare",
+        "heading": "Contrast: can everyone read it?",
+        "left": {
+          "label": "Low contrast",
+          "code": "p {\n  color: #c4b5fd;\n  background: #ffffff;\n}",
+          "caption": "Ratio below 2:1. Hard to read."
+        },
+        "right": {
+          "label": "High contrast",
+          "code": "p {\n  color: #1f2937;\n  background: #ffffff;\n}",
+          "caption": "Ratio about 15:1. Easy for everyone."
+        }
+      }
+    },
+    {
+      "id": "font-stack-live",
+      "gesture": "point",
+      "say": "Fonts next. Font family takes a list, called a font stack. The browser uses the first font it has, and falls back to the next if it doesn't. Line height sets the space between lines. 1.6 means one and a half times the text size, plus a bit, which makes paragraphs much easier to read.",
+      "board": {
+        "kind": "live",
+        "heading": "Font stacks and line-height",
+        "language": "css",
+        "code": "body {\n  font-family: system-ui, -apple-system,\n    \"Segoe UI\", Roboto, sans-serif;\n  font-size: 16px;\n  line-height: 1.6;\n}",
+        "preview": "<style>body{font:16px system-ui,sans-serif;margin:0;padding:16px;background:#faf7ff;color:#1f2937}p{margin:0 0 12px;padding:10px;background:#fff;border-radius:8px}.tight{font-family:Georgia,serif;line-height:1.1}.good{font-family:system-ui,-apple-system,\"Segoe UI\",Roboto,sans-serif;line-height:1.6}</style><p class=\"tight\">Line-height 1.1 with a serif font. Lines huddle together and long paragraphs start to feel like a wall of text.</p><p class=\"good\">Line-height 1.6 with system-ui. The same words get room to breathe, and your eyes glide from line to line.</p>",
+        "notes": [
+          {
+            "line": 2,
+            "text": "First choice: the device's own font"
+          },
+          {
+            "line": 3,
+            "text": "Fallbacks, ending with a generic family"
+          },
+          {
+            "line": 4,
+            "text": "16px: the comfy default size"
+          },
+          {
+            "line": 5,
+            "text": "Space between lines"
+          }
+        ]
+      }
+    },
+    {
+      "id": "font-stack-steps",
+      "gesture": "point",
+      "say": "Here is how the browser reads our stack, left to right. First, system-ui: the font the device already uses. Next, minus apple system, for older Apple browsers. Then Segoe UI for Windows and Roboto for Android. Finally sans-serif, the safety net that always exists.",
+      "board": {
+        "kind": "steps",
+        "heading": "How a font stack falls back",
+        "items": [
+          {
+            "icon": "💻",
+            "label": "system-ui",
+            "detail": "the device's own interface font"
+          },
+          {
+            "icon": "🍎",
+            "label": "-apple-system",
+            "detail": "older Safari on Mac and iPhone"
+          },
+          {
+            "icon": "🪟",
+            "label": "Segoe UI, Roboto",
+            "detail": "Windows, then Android"
+          },
+          {
+            "icon": "🛟",
+            "label": "sans-serif",
+            "detail": "the safety net that always exists"
+          }
+        ]
+      }
+    },
+    {
+      "id": "variables-analogy",
+      "gesture": "point",
+      "say": "Now the star of the day. A CSS variable is like a labelled paint tin. You fill it once, at the top, in a special rule called root. Then everywhere else you say var, and the name of the tin. Want a new colour? Repaint the tin, and every wall that used it changes.",
+      "board": {
+        "kind": "analogy",
+        "heading": "CSS variables are labelled paint tins",
+        "items": [
+          {
+            "icon": "🥫",
+            "title": "Define once",
+            "text": "--brand: #6d28d9; inside :root, at the top."
+          },
+          {
+            "icon": "🖌️",
+            "title": "Use anywhere",
+            "text": "color: var(--brand); in as many rules as you like."
+          },
+          {
+            "icon": "🔁",
+            "title": "Change in one place",
+            "text": "Edit one line and the whole site repaints."
+          }
+        ],
+        "punchline": "Name your colours once, use them everywhere."
+      }
+    },
+    {
+      "id": "variables-live",
+      "gesture": "point",
+      "say": "Here it is for real. Root means the very top of the page, so variables there work everywhere. Each name starts with two dashes. Then var with the name reads it back. Pro tip: big companies call this a design system, and it starts exactly like this.",
+      "board": {
+        "kind": "live",
+        "heading": "Variables in action",
+        "language": "css",
+        "code": ":root {\n  --brand: #6d28d9;\n  --bg: #faf7ff;\n}\nbody {\n  background: var(--bg);\n}\nh1 {\n  color: var(--brand);\n}",
+        "preview": "<style>body{font:16px system-ui,sans-serif;margin:0;padding:16px;background:#faf7ff;color:#1f2937}:root{--brand:#6d28d9;--bg:#faf7ff}body{background:var(--bg)}h1{color:var(--brand);margin:0 0 8px}.chip{display:inline-block;background:var(--brand);color:#fff;padding:6px 12px;border-radius:999px}</style><h1>Asha Rao</h1><p>Headings and chips share one brand colour.</p><span class=\"chip\">var(--brand)</span>",
+        "notes": [
+          {
+            "line": 1,
+            "text": ":root = the top of the page"
+          },
+          {
+            "line": 2,
+            "text": "Names start with two dashes"
+          },
+          {
+            "line": 6,
+            "text": "var() reads the value back"
+          },
+          {
+            "line": 9,
+            "text": "Same tin, different rule"
+          }
+        ]
+      }
+    },
+    {
+      "id": "quiz",
+      "say": "Quick check! You use var brand in twelve places, and your client says: make it teal. How many lines do you edit? Just one! You change the value inside root, and all twelve places update by themselves.",
+      "board": {
+        "kind": "quiz",
+        "heading": "Quick check!",
+        "question": "var(--brand) is used in 12 rules. You switch the brand to teal. How many lines do you edit?",
+        "options": [
+          "12",
+          "1",
+          "None, it changes by itself"
+        ],
+        "answer": 1,
+        "explain": "Change --brand once in :root and every var(--brand) follows."
+      }
+    },
+    {
+      "id": "todays-css",
+      "gesture": "point",
+      "say": "Here's today's CSS. Four variables at the top, and the body uses them, along with a pro font stack and comfy line height. Then we swap the hard-coded purples in headings, links and cards for variables too.",
+      "board": {
+        "kind": "code",
+        "heading": "Today's CSS: one theme for the whole site",
+        "language": "css",
+        "code": ":root {\n  --brand: #6d28d9;\n  --text: #1f2937;\n  --bg: #faf7ff;\n  --card: #ffffff;\n}\nbody {\n  font-family: system-ui, -apple-system,\n    \"Segoe UI\", Roboto, sans-serif;\n  line-height: 1.6;\n  color: var(--text);\n  background: var(--bg);\n}",
+        "notes": [
+          {
+            "line": 1,
+            "text": "The paint tins: your theme"
+          },
+          {
+            "line": 8,
+            "text": "A professional font stack"
+          },
+          {
+            "line": 10,
+            "text": "Easy-to-read lines"
+          },
+          {
+            "line": 11,
+            "text": "Colours come from the variables"
+          }
+        ]
+      }
+    },
+    {
+      "id": "mission",
+      "gesture": "celebrate",
+      "say": "Let's theme your portfolio! Pro tip: name variables by their job, like brand or text, not by their colour, like purple. If the brand turns teal next year, a variable called purple would be a lie. Off to the lab!",
+      "board": {
+        "kind": "bullets",
+        "heading": "Your mission today",
+        "items": [
+          "Create :root with --brand, --text, --bg and --card",
+          "Theme the body with var()",
+          "Upgrade to a pro font stack and line-height",
+          "Swap hard-coded purples for var(--brand)",
+          "Change --brand once and watch the site repaint"
+        ]
+      }
+    }
+  ],
+  "steps": [
+    {
+      "targetApp": "vscode",
+      "stepId": "root-brand",
+      "title": "Create your first variable",
+      "instruction": "Right after the box-sizing reset in styles.css, add a :root rule containing --brand: #6d28d9;",
+      "file": "styles.css",
+      "expectedCode": ":root {\n  --brand: #6d28d9;\n}",
+      "whyTitle": "What is :root?",
+      "whyExplanation": ":root selects the very top element of the page, the html tag. Variables defined there are available to every element below it, which is everything.",
+      "check": {
+        "kind": "cssDeclaration",
+        "file": "styles.css",
+        "selector": ":root",
+        "property": "--brand",
+        "value": "#6d28d9"
+      }
+    },
+    {
+      "targetApp": "vscode",
+      "stepId": "more-variables",
+      "title": "Fill the rest of the paint tins",
+      "instruction": "Inside :root, add three more variables: --text: #1f2937; --bg: #faf7ff; and --card: #ffffff;",
+      "file": "styles.css",
+      "expectedCode": "  --text: #1f2937;\n  --bg: #faf7ff;\n  --card: #ffffff;",
+      "whyTitle": "Why these four?",
+      "whyExplanation": "Brand colour, text colour, page background and card background: almost every site's palette starts with these. Now your whole theme lives in five lines at the top of the file.",
+      "check": {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "cssDeclaration",
+            "file": "styles.css",
+            "selector": ":root",
+            "property": "--text",
+            "value": "#1f2937"
+          },
+          {
+            "kind": "cssDeclaration",
+            "file": "styles.css",
+            "selector": ":root",
+            "property": "--bg",
+            "value": "#faf7ff"
+          },
+          {
+            "kind": "cssDeclaration",
+            "file": "styles.css",
+            "selector": ":root",
+            "property": "--card",
+            "value": "#ffffff"
+          }
+        ]
+      }
+    },
+    {
+      "targetApp": "vscode",
+      "stepId": "body-text-var",
+      "title": "Use a variable for the text colour",
+      "instruction": "In the body rule, change the color line to color: var(--text);",
+      "file": "styles.css",
+      "expectedCode": "  color: var(--text);",
+      "whyTitle": "Why swap a colour for var()?",
+      "whyExplanation": "The page looks the same, but now the colour has a name. Later, a dark mode could change --text in one place instead of hunting through the whole file.",
+      "check": {
+        "kind": "cssDeclaration",
+        "file": "styles.css",
+        "selector": "body",
+        "property": "color",
+        "value": "var(--text)"
+      }
+    },
+    {
+      "targetApp": "vscode",
+      "stepId": "body-bg-var",
+      "title": "Give the page a background",
+      "instruction": "In the body rule, add background: var(--bg);",
+      "file": "styles.css",
+      "expectedCode": "  background: var(--bg);",
+      "whyTitle": "Why an off-white background?",
+      "whyExplanation": "A barely-tinted background like #faf7ff makes white cards pop forward, so the page feels layered instead of flat.",
+      "check": {
+        "kind": "cssDeclaration",
+        "file": "styles.css",
+        "selector": "body",
+        "property": "background",
+        "value": "var(--bg)"
+      }
+    },
+    {
+      "targetApp": "vscode",
+      "stepId": "font-stack",
+      "title": "Upgrade to a pro font stack",
+      "instruction": "In the body rule, change the font-family line to font-family: system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif;",
+      "file": "styles.css",
+      "expectedCode": "  font-family: system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif;",
+      "whyTitle": "Why so many fonts?",
+      "whyExplanation": "Each device has different fonts. The browser walks the list left to right and uses the first one it has. Font names with spaces, like \"Segoe UI\", need quotes.",
+      "check": {
+        "kind": "cssDeclaration",
+        "file": "styles.css",
+        "selector": "body",
+        "property": "font-family",
+        "value": "system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif"
+      }
+    },
+    {
+      "targetApp": "vscode",
+      "stepId": "line-height",
+      "title": "Make paragraphs easy to read",
+      "instruction": "In the body rule, add line-height: 1.6;",
+      "file": "styles.css",
+      "expectedCode": "  line-height: 1.6;",
+      "whyTitle": "Why no unit?",
+      "whyExplanation": "A plain number means \"1.6 times the font size\", so it scales with any text size. Between 1.4 and 1.7 is the comfy range for reading.",
+      "check": {
+        "kind": "cssDeclaration",
+        "file": "styles.css",
+        "selector": "body",
+        "property": "line-height",
+        "value": "1.6"
+      }
+    },
+    {
+      "targetApp": "vscode",
+      "stepId": "headings-var",
+      "title": "Headings use the brand colour",
+      "instruction": "In the h1, h2 rule, change the color to var(--brand);",
+      "file": "styles.css",
+      "expectedCode": "  color: var(--brand);",
+      "whyTitle": "Same colour, so why change it?",
+      "whyExplanation": "Right now #6d28d9 is copied in several places. Every copy is a place you could forget to update. var(--brand) links them all to one source.",
+      "check": {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "cssDeclaration",
+            "file": "styles.css",
+            "selector": "h1",
+            "property": "color",
+            "value": "var(--brand)"
+          },
+          {
+            "kind": "cssDeclaration",
+            "file": "styles.css",
+            "selector": "h2",
+            "property": "color",
+            "value": "var(--brand)"
+          }
+        ]
+      }
+    },
+    {
+      "targetApp": "vscode",
+      "stepId": "links-var",
+      "title": "Links use the brand colour",
+      "instruction": "In the a rule, change the color to var(--brand);",
+      "file": "styles.css",
+      "expectedCode": "  color: var(--brand);",
+      "whyTitle": "Why match links to the brand?",
+      "whyExplanation": "Consistent link colours teach visitors \"purple means clickable\". Using the variable keeps that promise even if the brand colour changes.",
+      "check": {
+        "kind": "cssDeclaration",
+        "file": "styles.css",
+        "selector": "a",
+        "property": "color",
+        "value": "var(--brand)"
+      }
+    },
+    {
+      "targetApp": "vscode",
+      "stepId": "card-var",
+      "title": "Cards use the card colour",
+      "instruction": "In the .card rule, change the background to var(--card);",
+      "file": "styles.css",
+      "expectedCode": "  background: var(--card);",
+      "whyTitle": "Why white cards now?",
+      "whyExplanation": "White cards on the soft --bg page stand out like paper on a desk. That layering is what makes a design feel polished.",
+      "check": {
+        "kind": "cssDeclaration",
+        "file": "styles.css",
+        "selector": ".card",
+        "property": "background",
+        "value": "var(--card)"
+      }
+    },
+    {
+      "stepId": "preview-in-browser",
+      "title": "See it in the browser",
+      "instruction": "Click \"Live Preview\" in the Code Lab (or refresh the page in your own browser) and look at what you built today.",
+      "targetApp": "browser",
+      "uiTarget": "livePreview",
+      "file": "index.html",
+      "whyTitle": "Try the magic trick",
+      "whyExplanation": "Everything looks themed. Now change --brand in :root to another colour, like #0d9488, and watch headings and links change at once. Then change it back.",
+      "check": {
+        "kind": "manual"
+      }
+    }
+  ],
+  "homework": {
+    "title": "Your own theme",
+    "brief": "Grow your theme with a new variable, style your logo like a brand, and finish swapping colours for variables. No code is given: Drona checks as you type.",
+    "tasks": [
+      {
+        "id": "muted-variable",
+        "text": "Create a new variable called --muted for soft grey text (like #6b7280), and use it for the paragraphs inside your project cards.",
+        "hint": "Add the new paint tin in :root. Then write a descendant rule for paragraphs inside .card and set color with var().",
+        "file": "styles.css",
+        "check": {
+          "kind": "all",
+          "checks": [
+            {
+              "kind": "cssDeclaration",
+              "file": "styles.css",
+              "selector": ":root",
+              "property": "--muted"
+            },
+            {
+              "kind": "cssDeclaration",
+              "file": "styles.css",
+              "selector": ".card p",
+              "property": "color",
+              "value": "var(--muted)"
+            }
+          ]
+        }
+      },
+      {
+        "id": "logo-style",
+        "text": "Make your logo look like a brand: bigger and extra bold.",
+        "hint": "The logo has class=\"logo\". Use font-size (try 1.5rem) and font-weight (try 800). Removing its underline helps too.",
+        "file": "styles.css",
+        "check": {
+          "kind": "all",
+          "checks": [
+            {
+              "kind": "cssDeclaration",
+              "file": "styles.css",
+              "selector": ".logo",
+              "property": "font-size"
+            },
+            {
+              "kind": "cssDeclaration",
+              "file": "styles.css",
+              "selector": ".logo",
+              "property": "font-weight"
+            }
+          ]
+        }
+      },
+      {
+        "id": "header-var",
+        "text": "Replace the hard-coded #f6f3ff background in both the header and the nav rules with your card variable.",
+        "hint": "Find every background: #f6f3ff in the header and nav rules and swap the value for var() with the right name.",
+        "file": "styles.css",
+        "check": {
+          "kind": "all",
+          "checks": [
+            {
+              "kind": "cssDeclaration",
+              "file": "styles.css",
+              "selector": "header",
+              "property": "background",
+              "value": "var(--card)"
+            },
+            {
+              "kind": "cssDeclaration",
+              "file": "styles.css",
+              "selector": "nav",
+              "property": "background",
+              "value": "var(--card)"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "starter": {
+    "index.html": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <title>Asha | Portfolio</title>\n  <link rel=\"stylesheet\" href=\"styles.css\">\n</head>\n<body>\n  <header>\n    <a href=\"#\" class=\"logo\">Asha</a>\n    <nav>\n      <a href=\"#\">Home</a>\n      <a href=\"#about\">About</a>\n      <a href=\"#projects\">Projects</a>\n      <a href=\"#contact\">Contact</a>\n    </nav>\n  </header>\n  <main>\n    <section id=\"about\">\n      <h1>Asha Rao</h1>\n      <p>Hi! I'm learning to build websites, one day at a time. This page is my first real project.</p>\n      <h2>Skills I'm learning</h2>\n      <ul>\n        <li>HTML</li>\n        <li>CSS</li>\n        <li>JavaScript</li>\n        <li>Git</li>\n      </ul>\n      <img src=\"https://picsum.photos/seed/portrait/400/400\" alt=\"Portrait of Asha smiling\">\n    </section>\n    <section id=\"projects\">\n      <h2>Projects</h2>\n      <div class=\"projects\">\n        <article class=\"card\">\n          <h3>Navigation bar</h3>\n          <p>My first navbar, built with HTML and Flexbox.</p>\n          <a href=\"#\">View project</a>\n        </article>\n        <article class=\"card\">\n          <h3>Recipe page</h3>\n          <p>A tidy recipe page with lists, images and headings.</p>\n          <a href=\"#\">View project</a>\n        </article>\n        <article class=\"card\">\n          <h3>Task list</h3>\n          <p>A to-do app I am building with JavaScript.</p>\n          <a href=\"#\">View project</a>\n        </article>\n      </div>\n    </section>\n    <section id=\"contact\">\n      <h2>Contact</h2>\n      <p>Want to say hello or work together? Send me an email.</p>\n      <a href=\"mailto:asha@example.com\">Email me</a>\n    </section>\n  </main>\n  <footer>\n    <p>© 2026 Asha Rao</p>\n  </footer>\n</body>\n</html>\n",
+    "styles.css": "*,\n*::before,\n*::after {\n  box-sizing: border-box;\n}\n\nheader {\n  display: flex;\n  justify-content: space-between;\n  align-items: center;\n  padding: 0 24px;\n  background: #f6f3ff;\n}\n\nnav {\n  display: flex;\n  justify-content: space-between;\n  gap: 24px;\n  padding: 16px 24px;\n  background: #f6f3ff;\n}\n\na {\n  color: #6d28d9;\n}\n\nbody {\n  margin: 0;\n  font-family: system-ui, sans-serif;\n  color: #1f2937;\n}\n\nh1,\nh2 {\n  color: #6d28d9;\n}\n\nmain {\n  max-width: 960px;\n  margin: 0 auto;\n  padding: 24px;\n}\n\n.projects {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 24px;\n}\n\n.card {\n  flex: 1 1 240px;\n  background: #f6f3ff;\n  padding: 24px;\n  border: 1px solid #ddd6fe;\n  border-radius: 12px;\n  margin: 0;\n}\n\n#contact {\n  display: flex;\n  flex-direction: column;\n  align-items: center;\n  text-align: center;\n}\n\nnav a {\n  text-decoration: none;\n}\n\nnav a:hover {\n  text-decoration: underline;\n}\n\nul {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 12px;\n  padding: 0;\n  list-style: none;\n}\n\nfooter {\n  display: flex;\n  justify-content: center;\n  text-align: center;\n  padding: 24px;\n}\n\n#about li {\n  font-weight: 600;\n}\n\n.card h3 {\n  color: #4c1d95;\n}\n\nfooter p {\n  color: #6b7280;\n}\n\nimg {\n  width: 200px;\n  border-radius: 50%;\n}\n\nsection {\n  margin-bottom: 48px;\n}\n"
+  },
+  "solution": {
+    "index.html": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <title>Asha | Portfolio</title>\n  <link rel=\"stylesheet\" href=\"styles.css\">\n</head>\n<body>\n  <header>\n    <a href=\"#\" class=\"logo\">Asha</a>\n    <nav>\n      <a href=\"#\">Home</a>\n      <a href=\"#about\">About</a>\n      <a href=\"#projects\">Projects</a>\n      <a href=\"#contact\">Contact</a>\n    </nav>\n  </header>\n  <main>\n    <section id=\"about\">\n      <h1>Asha Rao</h1>\n      <p>Hi! I'm learning to build websites, one day at a time. This page is my first real project.</p>\n      <h2>Skills I'm learning</h2>\n      <ul>\n        <li>HTML</li>\n        <li>CSS</li>\n        <li>JavaScript</li>\n        <li>Git</li>\n      </ul>\n      <img src=\"https://picsum.photos/seed/portrait/400/400\" alt=\"Portrait of Asha smiling\">\n    </section>\n    <section id=\"projects\">\n      <h2>Projects</h2>\n      <div class=\"projects\">\n        <article class=\"card\">\n          <h3>Navigation bar</h3>\n          <p>My first navbar, built with HTML and Flexbox.</p>\n          <a href=\"#\">View project</a>\n        </article>\n        <article class=\"card\">\n          <h3>Recipe page</h3>\n          <p>A tidy recipe page with lists, images and headings.</p>\n          <a href=\"#\">View project</a>\n        </article>\n        <article class=\"card\">\n          <h3>Task list</h3>\n          <p>A to-do app I am building with JavaScript.</p>\n          <a href=\"#\">View project</a>\n        </article>\n      </div>\n    </section>\n    <section id=\"contact\">\n      <h2>Contact</h2>\n      <p>Want to say hello or work together? Send me an email.</p>\n      <a href=\"mailto:asha@example.com\">Email me</a>\n    </section>\n  </main>\n  <footer>\n    <p>© 2026 Asha Rao</p>\n  </footer>\n</body>\n</html>\n",
+    "styles.css": "*,\n*::before,\n*::after {\n  box-sizing: border-box;\n}\n\n:root {\n  --brand: #6d28d9;\n  --text: #1f2937;\n  --muted: #6b7280;\n  --bg: #faf7ff;\n  --card: #ffffff;\n}\n\nheader {\n  display: flex;\n  justify-content: space-between;\n  align-items: center;\n  padding: 0 24px;\n  background: var(--card);\n}\n\nnav {\n  display: flex;\n  justify-content: space-between;\n  gap: 24px;\n  padding: 16px 24px;\n  background: var(--card);\n}\n\na {\n  color: var(--brand);\n}\n\n.logo {\n  font-size: 1.5rem;\n  font-weight: 800;\n  text-decoration: none;\n}\n\nbody {\n  margin: 0;\n  font-family: system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif;\n  line-height: 1.6;\n  color: var(--text);\n  background: var(--bg);\n}\n\nh1,\nh2 {\n  color: var(--brand);\n}\n\nmain {\n  max-width: 960px;\n  margin: 0 auto;\n  padding: 24px;\n}\n\n.projects {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 24px;\n}\n\n.card {\n  flex: 1 1 240px;\n  background: var(--card);\n  padding: 24px;\n  border: 1px solid #ddd6fe;\n  border-radius: 12px;\n  margin: 0;\n}\n\n.card p {\n  color: var(--muted);\n}\n\n#contact {\n  display: flex;\n  flex-direction: column;\n  align-items: center;\n  text-align: center;\n}\n\nnav a {\n  text-decoration: none;\n}\n\nnav a:hover {\n  text-decoration: underline;\n}\n\nul {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 12px;\n  padding: 0;\n  list-style: none;\n}\n\nfooter {\n  display: flex;\n  justify-content: center;\n  text-align: center;\n  padding: 24px;\n}\n\n#about li {\n  font-weight: 600;\n}\n\n.card h3 {\n  color: #4c1d95;\n}\n\nfooter p {\n  color: #6b7280;\n}\n\nimg {\n  width: 200px;\n  border-radius: 50%;\n}\n\nsection {\n  margin-bottom: 48px;\n}\n"
+  }
+}

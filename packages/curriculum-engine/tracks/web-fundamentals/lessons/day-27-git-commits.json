@@ -1,0 +1,420 @@
+{
+  "$schema": "../../../schema/lesson.schema.json",
+  "id": "web-fundamentals-day-27",
+  "track": "web-fundamentals",
+  "day": 27,
+  "title": "Git: save points for your code",
+  "summary": "Learn version control with Git: make a repository, stage and commit with clear messages, and keep junk and secrets out with a .gitignore.",
+  "durationMinutes": 45,
+  "lecture": [
+    {
+      "id": "welcome",
+      "gesture": "wave",
+      "say": "Welcome to the final module: Ship it! For twenty six days you built a real portfolio. Now we learn how professionals protect their work, so you never lose a line of code again. Today's tool is called Git, and every software team on the planet uses it.",
+      "board": {
+        "kind": "title",
+        "heading": "Day 27 · Git: save points for your code",
+        "sub": "repository · git add · git commit · .gitignore"
+      }
+    },
+    {
+      "id": "save-points",
+      "gesture": "point",
+      "say": "Have you ever played a video game with save points? You save before the boss fight, and if it goes badly, you load the save and try again. Git gives your code exactly that. It's also a time machine: you can travel back to any save. And it's a photo album that labels every snapshot with what changed.",
+      "board": {
+        "kind": "analogy",
+        "heading": "Git is a save button for your whole project",
+        "items": [
+          {
+            "icon": "🎮",
+            "title": "Save point",
+            "text": "Save before the risky change. Broke everything? Load the save and retry."
+          },
+          {
+            "icon": "⏳",
+            "title": "Time machine",
+            "text": "Jump back to how your site looked last Tuesday, then come back to today."
+          },
+          {
+            "icon": "📸",
+            "title": "Photo album",
+            "text": "Every save is a labelled snapshot: who changed what, when, and why."
+          }
+        ],
+        "punchline": "Version control = never being afraid to try something."
+      }
+    },
+    {
+      "id": "without-git",
+      "gesture": "point",
+      "say": "Here's how people work without Git. Copies everywhere, named final, final two, and final real this time. Nobody knows which one is the real one. With Git, there's one folder and a clean list of save points. Much calmer.",
+      "board": {
+        "kind": "compare",
+        "heading": "Life without Git vs with Git",
+        "left": {
+          "label": "Without Git",
+          "code": "portfolio/\nportfolio-final/\nportfolio-final-2/\nportfolio-REAL-final/\nportfolio-old-dont-delete/",
+          "caption": "Which one is the latest? Nobody knows."
+        },
+        "right": {
+          "label": "With Git",
+          "code": "portfolio/\n\n$ git log --oneline\n3f2a1c9 Update footer year\na1b2c3d Add portfolio with task list",
+          "caption": "One folder. Every version saved inside it."
+        }
+      }
+    },
+    {
+      "id": "repository",
+      "gesture": "point",
+      "say": "Git works on a folder called a repository, or repo for short. Start with your normal project folder. Type git init once, and Git switches on. It creates a hidden folder called dot git, which is Git's memory, where every save point is stored. Never edit that folder by hand.",
+      "board": {
+        "kind": "steps",
+        "heading": "git init: give your folder a memory",
+        "items": [
+          {
+            "icon": "📁",
+            "label": "Your project folder",
+            "detail": "index.html, styles.css, script.js"
+          },
+          {
+            "icon": "✨",
+            "label": "git init",
+            "detail": "run it once, inside the folder"
+          },
+          {
+            "icon": "🧠",
+            "label": ".git appears",
+            "detail": "hidden folder: Git's memory of every save"
+          }
+        ]
+      }
+    },
+    {
+      "id": "three-areas",
+      "gesture": "point",
+      "say": "Saving in Git happens in three places. First, the working folder, where you edit files as usual. Second, the staging area: git add puts the changes you choose into a box, like packing a parcel. Third, the history: git commit seals the box, sticks a label on it, and stores it forever. Git status tells you what is in each place at any time.",
+      "board": {
+        "kind": "steps",
+        "heading": "Three areas: edit, pack, seal",
+        "items": [
+          {
+            "icon": "🛠️",
+            "label": "Working folder",
+            "detail": "you edit files here, like always"
+          },
+          {
+            "icon": "📦",
+            "label": "Staging area",
+            "detail": "git add: pack the changes you choose"
+          },
+          {
+            "icon": "📚",
+            "label": "History",
+            "detail": "git commit -m \"...\": seal and label it"
+          }
+        ]
+      }
+    },
+    {
+      "id": "one-change",
+      "gesture": "point",
+      "say": "Let's watch one save point being made. We change one line: the footer year. Git status says index dot html was modified. Git add packs it, and git commit seals it with a message. And git log shows our new save on top of the old one.",
+      "board": {
+        "kind": "live",
+        "heading": "One small change, one save point",
+        "language": "html",
+        "code": "<footer>\n  <p>© 2026 Asha</p>\n</footer>",
+        "preview": "<style>body{margin:0;background:#0f172a;color:#e2e8f0;font:13px/1.55 ui-monospace,Consolas,monospace;padding:14px 16px}.p{color:#22c55e}.y{color:#f59e0b}.d{color:#94a3b8}.r{color:#f87171}</style><div><span class=\"p\">$</span> git status</div><div class=\"r\">&nbsp;&nbsp;modified: index.html</div><div><span class=\"p\">$</span> git add index.html</div><div><span class=\"p\">$</span> git commit -m \"Update footer year\"</div><div class=\"d\">[main 3f2a1c9] Update footer year<br>&nbsp;1 file changed, 1 insertion(+), 1 deletion(-)</div><div><span class=\"p\">$</span> git log --oneline</div><div><span class=\"y\">3f2a1c9</span> Update footer year</div><div><span class=\"y\">a1b2c3d</span> Add portfolio with task list</div>",
+        "notes": [
+          {
+            "line": 2,
+            "text": "The only line we changed: 2025 becomes 2026"
+          }
+        ]
+      }
+    },
+    {
+      "id": "good-messages",
+      "gesture": "point",
+      "say": "Pro tip: your commit message is a note to your future self and your teammates. Bad messages like stuff or fix tell nobody anything. Good messages are short and written like a command: Add task counter, Fix dark mode toggle. That style is called the imperative mood, and real teams expect it. Also make small commits, one idea each, so going back is easy.",
+      "board": {
+        "kind": "compare",
+        "heading": "Commit messages: bad vs pro",
+        "left": {
+          "label": "Bad",
+          "code": "git commit -m \"stuff\"\ngit commit -m \"fix\"\ngit commit -m \"asdfgh\"\ngit commit -m \"changed things lol\"",
+          "caption": "Future you will have no idea what happened."
+        },
+        "right": {
+          "label": "Pro",
+          "code": "git commit -m \"Add task counter\"\ngit commit -m \"Fix dark mode toggle\"\ngit commit -m \"Update footer year\"\ngit commit -m \"Add .gitignore\"",
+          "caption": "Imperative mood, one idea per commit."
+        }
+      }
+    },
+    {
+      "id": "gitignore",
+      "gesture": "point",
+      "say": "Some files should never be saved in Git. Downloaded libraries in node modules are huge and can be reinstalled. Macs create a junk file called DS Store. And a dot env file holds secrets like passwords. A file named dot gitignore is a bouncer at the door: anything on its list is not allowed in.",
+      "board": {
+        "kind": "compare",
+        "heading": ".gitignore: the bouncer at the door",
+        "left": {
+          "label": "No .gitignore",
+          "code": "index.html\nstyles.css\nnode_modules/   (40,000 files!)\n.DS_Store       (Mac junk)\n.env            (your passwords!)",
+          "caption": "Junk and secrets get saved and shared."
+        },
+        "right": {
+          "label": ".gitignore",
+          "code": "node_modules/\n.DS_Store\n.env",
+          "caption": "One name per line. Git pretends they do not exist."
+        }
+      }
+    },
+    {
+      "id": "quiz",
+      "say": "Quick check! Which command moves your changes into the staging area, ready to be saved? The answer is git add. It packs the box. Git commit is the one that seals it into history.",
+      "board": {
+        "kind": "quiz",
+        "heading": "Quick check!",
+        "question": "Which command puts changes into the staging area?",
+        "options": [
+          "git init",
+          "git add",
+          "git commit"
+        ],
+        "answer": 1,
+        "explain": "git add packs the box; git commit seals it into history."
+      }
+    },
+    {
+      "id": "mission",
+      "gesture": "celebrate",
+      "say": "Here's your mission. In the Code Lab you'll write a real dot gitignore file and make a small change. Then you'll run the Git commands in your own terminal, and I'll tell you exactly what to type. Pro tip: interviewers love asking what git add does compared with git commit. After today, you'll know. Let's go!",
+      "board": {
+        "kind": "bullets",
+        "heading": "Your mission today",
+        "items": [
+          "Create a .gitignore for junk and secrets",
+          "Turn your folder into a repo with git init",
+          "Check, stage and commit with clear messages",
+          "Make one small change and commit it again",
+          "Read your history with git log"
+        ]
+      }
+    }
+  ],
+  "steps": [
+    {
+      "stepId": "create-gitignore",
+      "title": "Create .gitignore",
+      "instruction": "Create a new file next to index.html and name it exactly .gitignore (it starts with a dot and has no extension).",
+      "targetApp": "vscode",
+      "uiTarget": "explorer.newFile",
+      "file": ".gitignore",
+      "whyTitle": "Why does the name start with a dot?",
+      "whyExplanation": "Files that start with a dot are settings files, and many systems hide them by default. Git looks for this exact name, so gitignore.txt would be ignored by Git itself. Ironic!",
+      "check": {
+        "kind": "fileExists",
+        "file": ".gitignore"
+      }
+    },
+    {
+      "stepId": "ignore-node-modules",
+      "title": "Ignore node_modules",
+      "instruction": "On the first line of .gitignore, type node_modules/ and press Enter.",
+      "targetApp": "vscode",
+      "file": ".gitignore",
+      "expectedCode": "node_modules/",
+      "whyTitle": "Why ignore something we do not have yet?",
+      "whyExplanation": "When you use tools later, they download thousands of files into node_modules. Anyone can reinstall them with one command, so saving them would make your repo huge for nothing. Pros add this line on day one.",
+      "check": {
+        "kind": "contains",
+        "file": ".gitignore",
+        "pattern": "^node_modules/?\\s*$",
+        "flags": "m",
+        "hint": "Put node_modules/ on a line of its own in .gitignore."
+      }
+    },
+    {
+      "stepId": "ignore-ds-store",
+      "title": "Ignore Mac junk",
+      "instruction": "On the next line, type .DS_Store (capital D, capital S, underscore, capital S).",
+      "targetApp": "vscode",
+      "file": ".gitignore",
+      "expectedCode": ".DS_Store",
+      "whyTitle": "What is .DS_Store?",
+      "whyExplanation": "macOS quietly creates this file in every folder you open, to remember icon positions. It has nothing to do with your website. Even if you use Windows, a teammate on a Mac will thank you.",
+      "check": {
+        "kind": "contains",
+        "file": ".gitignore",
+        "pattern": "^\\.DS_Store\\s*$",
+        "flags": "m",
+        "hint": "Put .DS_Store on its own line, with the same capital letters."
+      }
+    },
+    {
+      "stepId": "ignore-env",
+      "title": "Never commit secrets",
+      "instruction": "On the next line, type .env",
+      "targetApp": "vscode",
+      "file": ".gitignore",
+      "expectedCode": ".env",
+      "whyTitle": "Why is .env so important?",
+      "whyExplanation": "A .env file holds secrets like API keys and passwords. Bots scan public code for leaked keys within minutes. Ignoring .env is one of the first security habits every professional learns.",
+      "check": {
+        "kind": "contains",
+        "file": ".gitignore",
+        "pattern": "^\\.env\\s*$",
+        "flags": "m",
+        "hint": "Put .env on its own line in .gitignore."
+      }
+    },
+    {
+      "stepId": "git-init",
+      "title": "Start the repository",
+      "instruction": "On your own computer, open a terminal inside your portfolio folder (in VS Code: Terminal, then New Terminal), type git init and press Enter.",
+      "targetApp": "terminal",
+      "expectedCode": "git init",
+      "whyTitle": "What did git init just do?",
+      "whyExplanation": "It created the hidden .git folder: Git's memory. Your files did not change at all. You only ever run git init once per project.",
+      "check": {
+        "kind": "manual"
+      }
+    },
+    {
+      "stepId": "git-status",
+      "title": "Ask Git what changed",
+      "instruction": "Type git status and press Enter. Your files show up in red as \"untracked\", and anything listed in .gitignore does not appear at all.",
+      "targetApp": "terminal",
+      "expectedCode": "git status",
+      "whyTitle": "Why run git status so often?",
+      "whyExplanation": "git status is your dashboard: it shows what changed, what is staged and what is not. Pros run it before every add and every commit. It never changes anything, so it is always safe.",
+      "check": {
+        "kind": "manual"
+      }
+    },
+    {
+      "stepId": "first-commit",
+      "title": "Stage and commit",
+      "instruction": "Type git add . (with the dot) to stage everything, then git commit -m \"Add portfolio with task list\" to make your first save point.",
+      "targetApp": "terminal",
+      "expectedCode": "git add .\ngit commit -m \"Add portfolio with task list\"",
+      "whyTitle": "What does the dot after git add mean?",
+      "whyExplanation": "The dot means \"this whole folder\". If Git asks who you are, run git config --global user.name \"Your Name\" and git config --global user.email \"you@example.com\" once, then commit again.",
+      "check": {
+        "kind": "manual"
+      }
+    },
+    {
+      "stepId": "update-footer",
+      "title": "Make one small change",
+      "instruction": "In index.html, change the footer text from © 2025 Asha to © 2026 Asha (with your own name).",
+      "targetApp": "vscode",
+      "file": "index.html",
+      "expectedCode": "<p>© 2026 Asha</p>",
+      "whyTitle": "Why such a tiny change?",
+      "whyExplanation": "Small changes make small, clear commits. If something breaks later, you can find and undo exactly that one change instead of a whole day of work.",
+      "check": {
+        "kind": "contains",
+        "file": "index.html",
+        "pattern": "(©|&copy;)\\s*2026",
+        "hint": "Change the year in your footer to 2026."
+      }
+    },
+    {
+      "stepId": "second-commit",
+      "title": "Save it and read the history",
+      "instruction": "Run git status (index.html is \"modified\"), then git add index.html, then git commit -m \"Update footer year\", and finally git log --oneline to see both save points.",
+      "targetApp": "terminal",
+      "expectedCode": "git add index.html\ngit commit -m \"Update footer year\"\ngit log --oneline",
+      "whyTitle": "Why write the message like a command?",
+      "whyExplanation": "Read it as \"this commit will... update footer year\". That is the imperative mood real teams use, and it makes git log read like a neat list of everything that happened.",
+      "check": {
+        "kind": "manual"
+      }
+    }
+  ],
+  "homework": {
+    "title": "Become the bouncer",
+    "brief": "Your repo has its first save points. Now tidy up like a pro team would. No code given: Drona checks each task as you type.",
+    "tasks": [
+      {
+        "id": "ignore-logs",
+        "text": "Make Git ignore every file that ends in .log, whatever its name.",
+        "hint": "A star means \"anything\". So star, dot, log matches error.log and debug.log alike.",
+        "file": ".gitignore",
+        "check": {
+          "kind": "contains",
+          "file": ".gitignore",
+          "pattern": "^\\*\\.log\\s*$",
+          "flags": "m",
+          "hint": "Add a line that ignores every file ending in .log."
+        }
+      },
+      {
+        "id": "ignore-editor",
+        "text": "Ignore the .vscode folder, where your editor keeps its personal settings.",
+        "hint": "Folders work like node_modules: the name followed by a slash.",
+        "file": ".gitignore",
+        "check": {
+          "kind": "contains",
+          "file": ".gitignore",
+          "pattern": "^\\.vscode/?\\s*$",
+          "flags": "m",
+          "hint": "Add a line for the .vscode folder."
+        }
+      },
+      {
+        "id": "explain-ignores",
+        "text": "Add at least one comment line to .gitignore that explains why something is ignored.",
+        "hint": "In .gitignore, a line that starts with a hash sign is a comment that Git skips.",
+        "file": ".gitignore",
+        "check": {
+          "kind": "contains",
+          "file": ".gitignore",
+          "pattern": "^#\\s*\\S",
+          "flags": "m",
+          "hint": "Start a line with # followed by your explanation."
+        }
+      },
+      {
+        "id": "changelog",
+        "text": "Create CHANGELOG.md with a heading and a bullet list of what you saved today, written in the same style as good commit messages.",
+        "hint": "A line starting with a hash and a space is a heading. Lines starting with a dash and a space are bullets.",
+        "file": "CHANGELOG.md",
+        "check": {
+          "kind": "all",
+          "checks": [
+            {
+              "kind": "contains",
+              "file": "CHANGELOG.md",
+              "pattern": "^#\\s+\\S",
+              "flags": "m",
+              "hint": "Start CHANGELOG.md with a heading, like # Changelog."
+            },
+            {
+              "kind": "contains",
+              "file": "CHANGELOG.md",
+              "pattern": "^[-*]\\s+\\S",
+              "flags": "m",
+              "hint": "Add at least one bullet line starting with \"- \"."
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "starter": {
+    "index.html": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <title>Asha | Portfolio</title>\n  <link rel=\"stylesheet\" href=\"styles.css\">\n  <script src=\"script.js\" defer></script>\n</head>\n<body>\n  <header>\n    <nav>\n      <a href=\"#\">Home</a>\n      <a href=\"#about\">About</a>\n      <a href=\"#projects\">Projects</a>\n      <a href=\"#tasks\">Tasks</a>\n      <a href=\"#contact\">Contact</a>\n      <button id=\"theme-toggle\" aria-pressed=\"false\">🌙</button>\n    </nav>\n  </header>\n  <main>\n    <section id=\"about\">\n      <h1>Hi, I'm Asha</h1>\n      <p>I'm learning web development and I love building small, useful things.</p>\n      <ul class=\"skills\">\n        <li>HTML</li>\n        <li>CSS</li>\n        <li>JavaScript</li>\n      </ul>\n      <img src=\"https://picsum.photos/seed/portrait/400/400\" alt=\"Portrait of Asha\">\n    </section>\n    <section id=\"projects\">\n      <h2>Projects</h2>\n      <div id=\"project-list\" class=\"projects\"></div>\n    </section>\n    <section id=\"tasks\">\n      <h2>My tasks</h2>\n      <form id=\"task-form\">\n        <label for=\"task-input\">New task</label>\n        <input id=\"task-input\" type=\"text\" placeholder=\"e.g. Learn Git\" required>\n        <button type=\"submit\">Add</button>\n      </form>\n      <p id=\"task-count\">0 tasks left</p>\n      <ul id=\"task-list\"></ul>\n    </section>\n    <section id=\"contact\">\n      <h2>Contact</h2>\n      <p>Want to build something together? Say hello!</p>\n      <a class=\"btn\" href=\"mailto:asha@example.com\">Email me</a>\n    </section>\n  </main>\n  <footer>\n    <p>© 2025 Asha</p>\n  </footer>\n</body>\n</html>\n",
+    "styles.css": ":root {\n  --bg: #ffffff;\n  --text: #1f2937;\n  --accent: #6d28d9;\n  --card: #f6f3ff;\n}\nbody.dark {\n  --bg: #111827;\n  --text: #f3f4f6;\n  --card: #1f2937;\n}\n* { box-sizing: border-box; }\nbody {\n  margin: 0;\n  font-family: system-ui, sans-serif;\n  line-height: 1.6;\n  background: var(--bg);\n  color: var(--text);\n}\nnav {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: center;\n  gap: 16px;\n  padding: 16px 24px;\n  background: var(--card);\n}\na { color: var(--accent); }\nsection { padding: 32px 24px; }\nimg { max-width: 100%; height: auto; border-radius: 12px; }\n.projects { display: grid; gap: 16px; }\n.card { background: var(--card); padding: 16px; border-radius: 12px; }\n.btn { display: inline-block; padding: 12px 20px; border-radius: 8px; background: var(--accent); color: var(--bg); text-decoration: none; }\n.done { text-decoration: line-through; opacity: .6; }\nfooter { padding: 24px; text-align: center; }\n@media (min-width: 768px) {\n  section { max-width: 960px; margin: 0 auto; }\n  .projects { grid-template-columns: repeat(3, 1fr); }\n}\n",
+    "script.js": "const projects = [\n  { title: 'Weather app', text: 'Checks the sky for you.', img: 'https://picsum.photos/seed/weather/600/400' },\n  { title: 'Recipe book', text: 'My favourite dishes.', img: 'https://picsum.photos/seed/recipe/600/400' },\n  { title: 'Travel blog', text: 'Places I have been.', img: 'https://picsum.photos/seed/travel/600/400' },\n];\n\nfunction renderProjects() {\n  document.querySelector('#project-list').innerHTML = projects.map((p) => `\n    <article class=\"card\">\n      <img src=\"${p.img}\" alt=\"Screenshot of ${p.title}\">\n      <h3>${p.title}</h3>\n      <p>${p.text}</p>\n    </article>`).join('');\n}\nrenderProjects();\n\nconst toggle = document.querySelector('#theme-toggle');\ntoggle.addEventListener('click', () => {\n  const dark = document.body.classList.toggle('dark');\n  toggle.setAttribute('aria-pressed', String(dark));\n  toggle.textContent = dark ? '☀️' : '🌙';\n});\n\nconst form = document.querySelector('#task-form');\nconst input = document.querySelector('#task-input');\nconst taskList = document.querySelector('#task-list');\nconst count = document.querySelector('#task-count');\nlet tasks = load();\n\nfunction load() {\n  try {\n    return JSON.parse(localStorage.getItem('tasks')) || [];\n  } catch {\n    return [];\n  }\n}\n\nfunction save() {\n  try {\n    localStorage.setItem('tasks', JSON.stringify(tasks));\n  } catch {\n    // Private mode or full storage: the list still works, it just won't be remembered.\n  }\n}\n\nfunction render() {\n  taskList.innerHTML = '';\n  tasks.forEach((task, i) => {\n    const li = document.createElement('li');\n    li.textContent = task.text + ' ';\n    li.classList.toggle('done', task.done);\n    li.addEventListener('click', () => { task.done = !task.done; update(); });\n    const del = document.createElement('button');\n    del.textContent = '✕';\n    del.setAttribute('aria-label', 'Delete ' + task.text);\n    del.addEventListener('click', (e) => { e.stopPropagation(); tasks.splice(i, 1); update(); });\n    li.append(del);\n    taskList.append(li);\n  });\n  const left = tasks.filter((t) => !t.done).length;\n  count.textContent = left + (left === 1 ? ' task left' : ' tasks left');\n}\n\nfunction update() { save(); render(); }\n\nform.addEventListener('submit', (e) => {\n  e.preventDefault();\n  tasks.push({ text: input.value.trim(), done: false });\n  input.value = '';\n  update();\n});\nrender();\n"
+  },
+  "solution": {
+    "index.html": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <title>Asha | Portfolio</title>\n  <link rel=\"stylesheet\" href=\"styles.css\">\n  <script src=\"script.js\" defer></script>\n</head>\n<body>\n  <header>\n    <nav>\n      <a href=\"#\">Home</a>\n      <a href=\"#about\">About</a>\n      <a href=\"#projects\">Projects</a>\n      <a href=\"#tasks\">Tasks</a>\n      <a href=\"#contact\">Contact</a>\n      <button id=\"theme-toggle\" aria-pressed=\"false\">🌙</button>\n    </nav>\n  </header>\n  <main>\n    <section id=\"about\">\n      <h1>Hi, I'm Asha</h1>\n      <p>I'm learning web development and I love building small, useful things.</p>\n      <ul class=\"skills\">\n        <li>HTML</li>\n        <li>CSS</li>\n        <li>JavaScript</li>\n      </ul>\n      <img src=\"https://picsum.photos/seed/portrait/400/400\" alt=\"Portrait of Asha\">\n    </section>\n    <section id=\"projects\">\n      <h2>Projects</h2>\n      <div id=\"project-list\" class=\"projects\"></div>\n    </section>\n    <section id=\"tasks\">\n      <h2>My tasks</h2>\n      <form id=\"task-form\">\n        <label for=\"task-input\">New task</label>\n        <input id=\"task-input\" type=\"text\" placeholder=\"e.g. Learn Git\" required>\n        <button type=\"submit\">Add</button>\n      </form>\n      <p id=\"task-count\">0 tasks left</p>\n      <ul id=\"task-list\"></ul>\n    </section>\n    <section id=\"contact\">\n      <h2>Contact</h2>\n      <p>Want to build something together? Say hello!</p>\n      <a class=\"btn\" href=\"mailto:asha@example.com\">Email me</a>\n    </section>\n  </main>\n  <footer>\n    <p>© 2026 Asha</p>\n  </footer>\n</body>\n</html>\n",
+    "styles.css": ":root {\n  --bg: #ffffff;\n  --text: #1f2937;\n  --accent: #6d28d9;\n  --card: #f6f3ff;\n}\nbody.dark {\n  --bg: #111827;\n  --text: #f3f4f6;\n  --card: #1f2937;\n}\n* { box-sizing: border-box; }\nbody {\n  margin: 0;\n  font-family: system-ui, sans-serif;\n  line-height: 1.6;\n  background: var(--bg);\n  color: var(--text);\n}\nnav {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: center;\n  gap: 16px;\n  padding: 16px 24px;\n  background: var(--card);\n}\na { color: var(--accent); }\nsection { padding: 32px 24px; }\nimg { max-width: 100%; height: auto; border-radius: 12px; }\n.projects { display: grid; gap: 16px; }\n.card { background: var(--card); padding: 16px; border-radius: 12px; }\n.btn { display: inline-block; padding: 12px 20px; border-radius: 8px; background: var(--accent); color: var(--bg); text-decoration: none; }\n.done { text-decoration: line-through; opacity: .6; }\nfooter { padding: 24px; text-align: center; }\n@media (min-width: 768px) {\n  section { max-width: 960px; margin: 0 auto; }\n  .projects { grid-template-columns: repeat(3, 1fr); }\n}\n",
+    "script.js": "const projects = [\n  { title: 'Weather app', text: 'Checks the sky for you.', img: 'https://picsum.photos/seed/weather/600/400' },\n  { title: 'Recipe book', text: 'My favourite dishes.', img: 'https://picsum.photos/seed/recipe/600/400' },\n  { title: 'Travel blog', text: 'Places I have been.', img: 'https://picsum.photos/seed/travel/600/400' },\n];\n\nfunction renderProjects() {\n  document.querySelector('#project-list').innerHTML = projects.map((p) => `\n    <article class=\"card\">\n      <img src=\"${p.img}\" alt=\"Screenshot of ${p.title}\">\n      <h3>${p.title}</h3>\n      <p>${p.text}</p>\n    </article>`).join('');\n}\nrenderProjects();\n\nconst toggle = document.querySelector('#theme-toggle');\ntoggle.addEventListener('click', () => {\n  const dark = document.body.classList.toggle('dark');\n  toggle.setAttribute('aria-pressed', String(dark));\n  toggle.textContent = dark ? '☀️' : '🌙';\n});\n\nconst form = document.querySelector('#task-form');\nconst input = document.querySelector('#task-input');\nconst taskList = document.querySelector('#task-list');\nconst count = document.querySelector('#task-count');\nlet tasks = load();\n\nfunction load() {\n  try {\n    return JSON.parse(localStorage.getItem('tasks')) || [];\n  } catch {\n    return [];\n  }\n}\n\nfunction save() {\n  try {\n    localStorage.setItem('tasks', JSON.stringify(tasks));\n  } catch {\n    // Private mode or full storage: the list still works, it just won't be remembered.\n  }\n}\n\nfunction render() {\n  taskList.innerHTML = '';\n  tasks.forEach((task, i) => {\n    const li = document.createElement('li');\n    li.textContent = task.text + ' ';\n    li.classList.toggle('done', task.done);\n    li.addEventListener('click', () => { task.done = !task.done; update(); });\n    const del = document.createElement('button');\n    del.textContent = '✕';\n    del.setAttribute('aria-label', 'Delete ' + task.text);\n    del.addEventListener('click', (e) => { e.stopPropagation(); tasks.splice(i, 1); update(); });\n    li.append(del);\n    taskList.append(li);\n  });\n  const left = tasks.filter((t) => !t.done).length;\n  count.textContent = left + (left === 1 ? ' task left' : ' tasks left');\n}\n\nfunction update() { save(); render(); }\n\nform.addEventListener('submit', (e) => {\n  e.preventDefault();\n  tasks.push({ text: input.value.trim(), done: false });\n  input.value = '';\n  update();\n});\nrender();\n",
+    ".gitignore": "# Dependencies: downloaded code anyone can reinstall\nnode_modules/\n\n# Mac system files\n.DS_Store\n\n# Secrets: passwords and API keys never go online\n.env\n\n# Log files\n*.log\n\n# Editor settings\n.vscode/\n",
+    "CHANGELOG.md": "# Changelog\n\n## 2026-12-04\n- Add portfolio with projects, dark mode and a task list\n- Update footer year\n- Add .gitignore\n"
+  }
+}

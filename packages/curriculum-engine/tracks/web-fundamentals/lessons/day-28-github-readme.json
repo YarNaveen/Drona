@@ -1,0 +1,466 @@
+{
+  "$schema": "../../../schema/lesson.schema.json",
+  "id": "web-fundamentals-day-28",
+  "track": "web-fundamentals",
+  "day": 28,
+  "title": "GitHub and a README that sells",
+  "summary": "Push your repository to GitHub, then write a README in Markdown and add an MIT license so your project looks professional to anyone who visits.",
+  "durationMinutes": 45,
+  "lecture": [
+    {
+      "id": "welcome",
+      "gesture": "wave",
+      "say": "Welcome back! Yesterday your code got save points on your own computer. Today it moves to the cloud, onto GitHub, where the whole world can see it. And we'll write a README, the shop sign that makes people want to look inside.",
+      "board": {
+        "kind": "title",
+        "heading": "Day 28 · GitHub and a README that sells",
+        "sub": "remote · git push · Markdown · LICENSE"
+      }
+    },
+    {
+      "id": "git-vs-github",
+      "gesture": "point",
+      "say": "People mix up Git and GitHub all the time, so let's settle it. Git is the save system on your computer, like a diary you keep at home. GitHub is a website that stores a copy of your repo in the cloud, like a library anyone can visit. And for developers it's also a public CV: recruiters really do look at it.",
+      "board": {
+        "kind": "analogy",
+        "heading": "Git vs GitHub",
+        "items": [
+          {
+            "icon": "📓",
+            "title": "Git",
+            "text": "The save system on YOUR computer. Works offline, like a diary at home."
+          },
+          {
+            "icon": "☁️",
+            "title": "GitHub",
+            "text": "A website that keeps a copy of your repo in the cloud, safe if your laptop dies."
+          },
+          {
+            "icon": "💼",
+            "title": "Your public CV",
+            "text": "Recruiters open your GitHub profile to see what you have really built."
+          }
+        ],
+        "punchline": "Git is the tool. GitHub is the place you share it."
+      }
+    },
+    {
+      "id": "push-flow",
+      "gesture": "point",
+      "say": "Here's how your code gets to GitHub. First, you create an empty repository on github dot com. Second, git remote add origin tells your local repo the address of the cloud copy. A remote is just a saved address, and origin is its nickname. Third, git branch dash M main names your main line of work main. Fourth, git push uploads every save point.",
+      "board": {
+        "kind": "steps",
+        "heading": "From your laptop to GitHub",
+        "items": [
+          {
+            "icon": "🌐",
+            "label": "Create repo on GitHub",
+            "detail": "github.com, New, name it portfolio"
+          },
+          {
+            "icon": "🔗",
+            "label": "git remote add origin",
+            "detail": "save the cloud copy's address"
+          },
+          {
+            "icon": "🌿",
+            "label": "git branch -M main",
+            "detail": "name your main branch \"main\""
+          },
+          {
+            "icon": "🚀",
+            "label": "git push -u origin main",
+            "detail": "upload all your save points"
+          }
+        ]
+      }
+    },
+    {
+      "id": "readme-matters",
+      "gesture": "point",
+      "say": "When someone opens your repo, GitHub shows the README file right under your code. Without one, visitors see a list of files and leave. With one, they see what you built, how it looks, and a link to try it. It's the difference between a locked shop and a shop window.",
+      "board": {
+        "kind": "compare",
+        "heading": "Same repo, with and without a README",
+        "left": {
+          "label": "No README",
+          "code": "index.html\nscript.js\nstyles.css\n\n(no description)",
+          "caption": "Visitors shrug and close the tab."
+        },
+        "right": {
+          "label": "With README",
+          "code": "# Asha's Portfolio\nA portfolio with a task list.\n[screenshot]\n## Features\n- Dark mode\n## Live demo",
+          "caption": "Visitors understand it in five seconds."
+        }
+      }
+    },
+    {
+      "id": "markdown-basics",
+      "gesture": "point",
+      "say": "READMEs are written in Markdown, a simple way to format text with ordinary symbols. One hash sign and a space makes a big heading. Two hash signs make a smaller heading. And a dash with a space starts a bullet point. On the right, see what GitHub turns it into.",
+      "board": {
+        "kind": "live",
+        "heading": "Markdown: plain symbols, pretty page",
+        "language": "html",
+        "code": "# Asha's Portfolio\n\nA portfolio with a task list\nthat remembers your to-dos.\n\n## Features\n\n- Dark mode toggle\n- Task list with localStorage",
+        "preview": "<style>body{margin:0;padding:14px 18px;font:14px/1.5 system-ui,sans-serif;color:#1f2328;background:#fff}h1{font-size:24px;border-bottom:1px solid #d0d7de;padding-bottom:4px;margin:0 0 8px}h2{font-size:18px;border-bottom:1px solid #d0d7de;padding-bottom:3px;margin:12px 0 6px}p{margin:6px 0}ul{margin:4px 0;padding-left:22px}a{color:#0969da}img{display:block;border-radius:6px;margin:6px 0}</style><h1>Asha's Portfolio</h1><p>A portfolio with a task list that remembers your to-dos.</p><h2>Features</h2><ul><li>Dark mode toggle</li><li>Task list with localStorage</li></ul>",
+        "notes": [
+          {
+            "line": 1,
+            "text": "One # = the biggest heading"
+          },
+          {
+            "line": 6,
+            "text": "Two ## = a section heading"
+          },
+          {
+            "line": 8,
+            "text": "Dash and space = a bullet point"
+          }
+        ]
+      }
+    },
+    {
+      "id": "markdown-links",
+      "gesture": "point",
+      "say": "Links in Markdown are text in square brackets, followed by the address in round brackets. An image is the same thing with an exclamation mark in front. And two stars on each side make words bold. That's nearly all the Markdown you'll ever need.",
+      "board": {
+        "kind": "live",
+        "heading": "Links, images and bold",
+        "language": "html",
+        "code": "## Live demo\n\n[See it live](https://asha.github.io/portfolio/)\n\n![Screenshot](https://picsum.photos/seed/folio/600/300)\n\nBuilt with **HTML**, **CSS** and **JS**.",
+        "preview": "<style>body{margin:0;padding:14px 18px;font:14px/1.5 system-ui,sans-serif;color:#1f2328;background:#fff}h1{font-size:24px;border-bottom:1px solid #d0d7de;padding-bottom:4px;margin:0 0 8px}h2{font-size:18px;border-bottom:1px solid #d0d7de;padding-bottom:3px;margin:12px 0 6px}p{margin:6px 0}ul{margin:4px 0;padding-left:22px}a{color:#0969da}img{display:block;border-radius:6px;margin:6px 0}</style><h2>Live demo</h2><p><a href=\"#\">See it live</a></p><img src=\"https://picsum.photos/seed/folio/600/300\" alt=\"Screenshot\" width=\"240\" height=\"120\"><p>Built with <b>HTML</b>, <b>CSS</b> and <b>JS</b>.</p>",
+        "notes": [
+          {
+            "line": 3,
+            "text": "[text](address) = a link"
+          },
+          {
+            "line": 5,
+            "text": "![alt text](address) = an image"
+          },
+          {
+            "line": 7,
+            "text": "**two stars** = bold"
+          }
+        ]
+      }
+    },
+    {
+      "id": "license",
+      "gesture": "point",
+      "say": "Pro tip: public code without a license is legally all rights reserved, so nobody may reuse it. A LICENSE file is a permission slip. The MIT license is the most popular one: anyone may use your code, as long as they keep your name on it. Adding one is a small touch that shows you know how open source works.",
+      "board": {
+        "kind": "analogy",
+        "heading": "A LICENSE is a permission slip",
+        "items": [
+          {
+            "icon": "🔒",
+            "title": "No license",
+            "text": "Visible but not reusable: legally, nobody may copy it."
+          },
+          {
+            "icon": "📝",
+            "title": "MIT license",
+            "text": "Use it, change it, sell it. Just keep my name and this notice."
+          },
+          {
+            "icon": "🤝",
+            "title": "Why pros add one",
+            "text": "It shows you understand open source, and it takes ten seconds."
+          }
+        ],
+        "punchline": "One file, and your code is officially shareable."
+      }
+    },
+    {
+      "id": "quiz",
+      "say": "Quick check! Which line of Markdown makes the biggest heading? It's the one with a single hash sign. More hash signs mean smaller headings, and two stars only make text bold.",
+      "board": {
+        "kind": "quiz",
+        "heading": "Quick check!",
+        "question": "Which Markdown line makes the biggest heading?",
+        "options": [
+          "# My Portfolio",
+          "## My Portfolio",
+          "**My Portfolio**"
+        ],
+        "answer": 0,
+        "explain": "One # is level 1, like h1 in HTML. ** only makes text bold."
+      }
+    },
+    {
+      "id": "mission",
+      "gesture": "celebrate",
+      "say": "Your mission: put your repo on GitHub, write a README that sells your project, and add an MIT license. Pro tip: interviewers often open your README before your code, so a screenshot and a live link matter. Let's make yours shine!",
+      "board": {
+        "kind": "bullets",
+        "heading": "Your mission today",
+        "items": [
+          "Create a GitHub repo and push your code",
+          "Write README.md with a title and a pitch",
+          "Add a screenshot, Features and Built with",
+          "Link the live demo and add an MIT LICENSE",
+          "Commit and push again"
+        ]
+      }
+    }
+  ],
+  "steps": [
+    {
+      "stepId": "create-github-repo",
+      "title": "Create a repo on GitHub",
+      "instruction": "Go to github.com and sign in (or sign up, it is free). Click the plus sign at the top right, choose New repository, name it portfolio, keep it Public, leave \"Add a README\" unticked, and click Create repository.",
+      "targetApp": "browser",
+      "whyTitle": "Why leave \"Add a README\" unticked?",
+      "whyExplanation": "Your repo already has history on your computer. An empty GitHub repo accepts it cleanly. If GitHub made its own first commit, the two histories would disagree and your first push would be refused.",
+      "check": {
+        "kind": "manual"
+      }
+    },
+    {
+      "stepId": "push-to-github",
+      "title": "Push your code",
+      "instruction": "In your terminal, type the three commands below one by one, replacing YOUR-USERNAME with your GitHub username. Then refresh the GitHub page: your files are there!",
+      "targetApp": "terminal",
+      "expectedCode": "git remote add origin https://github.com/YOUR-USERNAME/portfolio.git\ngit branch -M main\ngit push -u origin main",
+      "whyTitle": "What does -u do?",
+      "whyExplanation": "It links your local main branch to the one on GitHub. From now on, a plain git push is enough. If Git asks you to sign in, follow the browser window it opens.",
+      "check": {
+        "kind": "manual"
+      }
+    },
+    {
+      "stepId": "create-readme",
+      "title": "Create README.md",
+      "instruction": "Create a new file next to index.html and name it README.md (capital letters, then .md).",
+      "targetApp": "vscode",
+      "uiTarget": "explorer.newFile",
+      "file": "README.md",
+      "whyTitle": "Why capital letters and .md?",
+      "whyExplanation": "README in capitals is a decades-old tradition that makes it stand out in a file list. The .md extension tells GitHub it is Markdown, so it renders it as a pretty page.",
+      "check": {
+        "kind": "fileExists",
+        "file": "README.md"
+      }
+    },
+    {
+      "stepId": "readme-title",
+      "title": "Title and pitch",
+      "instruction": "On the first line, write a heading with your project's name, then a blank line, then one or two sentences saying what it is.",
+      "targetApp": "vscode",
+      "file": "README.md",
+      "expectedCode": "# Asha's Portfolio\n\nA personal portfolio website with my projects, a dark mode switch and a task list that remembers your to-dos. Built from scratch in 30 days.",
+      "whyTitle": "Why start with a one-line pitch?",
+      "whyExplanation": "Visitors decide in seconds whether to keep reading. Say what it is and why it is cool, like the back cover of a book.",
+      "check": {
+        "kind": "contains",
+        "file": "README.md",
+        "pattern": "^#\\s+\\S",
+        "flags": "m",
+        "hint": "Start README.md with a heading: a # then a space, then the name."
+      }
+    },
+    {
+      "stepId": "readme-screenshot",
+      "title": "Add a screenshot",
+      "instruction": "Under the description, add an image line: an exclamation mark, the alt text in square brackets, and the image address in round brackets.",
+      "targetApp": "vscode",
+      "file": "README.md",
+      "expectedCode": "![Screenshot of my portfolio](https://picsum.photos/seed/portfolio/600/400)",
+      "whyTitle": "Why a picture?",
+      "whyExplanation": "People see the result before reading anything. Later, swap this placeholder for a real screenshot of your site. The alt text in square brackets helps screen reader users, just like in HTML.",
+      "check": {
+        "kind": "contains",
+        "file": "README.md",
+        "pattern": "!\\[[^\\]]*\\]\\([^)\\s]+\\)",
+        "hint": "Add an image line like ![alt text](address)."
+      }
+    },
+    {
+      "stepId": "readme-features",
+      "title": "List the features",
+      "instruction": "Add a section heading ## Features and, under it, a bullet list of what your site can do: one dash and a space per line.",
+      "targetApp": "vscode",
+      "file": "README.md",
+      "expectedCode": "## Features\n\n- Responsive layout that works on phones and laptops\n- Project cards built with JavaScript\n- Dark mode toggle\n- Task list that saves to localStorage",
+      "whyTitle": "Why bullets?",
+      "whyExplanation": "Bullets are easy to scan. A recruiter reading \"Task list that saves to localStorage\" instantly knows you can work with browser storage.",
+      "check": {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "contains",
+            "file": "README.md",
+            "pattern": "^##\\s+Features",
+            "flags": "mi",
+            "hint": "Add a line that says ## Features."
+          },
+          {
+            "kind": "contains",
+            "file": "README.md",
+            "pattern": "^[-*]\\s+\\S",
+            "flags": "m",
+            "hint": "Add bullet lines that start with \"- \"."
+          }
+        ]
+      }
+    },
+    {
+      "stepId": "readme-built-with",
+      "title": "Say what you used",
+      "instruction": "Add a ## Built with section listing HTML5, CSS3 and JavaScript as bullets.",
+      "targetApp": "vscode",
+      "file": "README.md",
+      "expectedCode": "## Built with\n\n- HTML5\n- CSS3 (Flexbox, Grid, custom properties)\n- JavaScript (no frameworks)",
+      "whyTitle": "Why list the tools?",
+      "whyExplanation": "Recruiters and their search tools look for keywords. \"No frameworks\" is a quiet flex: it says you understand the basics underneath.",
+      "check": {
+        "kind": "contains",
+        "file": "README.md",
+        "pattern": "^##\\s+Built with",
+        "flags": "mi",
+        "hint": "Add a line that says ## Built with."
+      }
+    },
+    {
+      "stepId": "readme-live-demo",
+      "title": "Link the live demo",
+      "instruction": "Add a ## Live demo section with a Markdown link to https://YOUR-USERNAME.github.io/portfolio/ (it goes live tomorrow!).",
+      "targetApp": "vscode",
+      "file": "README.md",
+      "expectedCode": "## Live demo\n\n[See it live](https://asha.github.io/portfolio/)",
+      "whyTitle": "Why link a page that is not live yet?",
+      "whyExplanation": "Tomorrow GitHub Pages will publish your site at exactly that address. A live link is the most clicked thing in any portfolio README: people want to play with it.",
+      "check": {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "contains",
+            "file": "README.md",
+            "pattern": "^##\\s+Live demo",
+            "flags": "mi",
+            "hint": "Add a line that says ## Live demo."
+          },
+          {
+            "kind": "contains",
+            "file": "README.md",
+            "pattern": "\\[[^\\]]+\\]\\(https?://[^)\\s]+\\)",
+            "hint": "Add a link like [See it live](https://...)."
+          }
+        ]
+      }
+    },
+    {
+      "stepId": "add-license",
+      "title": "Add an MIT license",
+      "instruction": "Create a file named LICENSE (capitals, no extension). Paste the MIT license text, starting with MIT License, and put the year and your name in the Copyright line.",
+      "targetApp": "vscode",
+      "uiTarget": "explorer.newFile",
+      "file": "LICENSE",
+      "expectedCode": "MIT License\n\nCopyright (c) 2026 Asha\n\nPermission is hereby granted, free of charge, …",
+      "whyTitle": "Where do I get the full text?",
+      "whyExplanation": "Copy it from choosealicense.com (search \"MIT License\"). Never invent your own wording: the point of a standard license is that lawyers already understand it.",
+      "check": {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "fileExists",
+            "file": "LICENSE"
+          },
+          {
+            "kind": "contains",
+            "file": "LICENSE",
+            "pattern": "MIT License",
+            "flags": "i",
+            "hint": "Start the LICENSE file with the words MIT License."
+          }
+        ]
+      }
+    },
+    {
+      "stepId": "push-readme",
+      "title": "Commit and push",
+      "instruction": "In your terminal, run the three commands below, then refresh your GitHub repo page to see the README rendered under your files.",
+      "targetApp": "terminal",
+      "expectedCode": "git add README.md LICENSE\ngit commit -m \"Add README and MIT license\"\ngit push",
+      "whyTitle": "Why just git push this time?",
+      "whyExplanation": "Yesterday's -u remembered where to push. Now every new save point goes up with two words. Add, commit, push: that rhythm is a working developer's day.",
+      "check": {
+        "kind": "manual"
+      }
+    }
+  ],
+  "homework": {
+    "title": "Make your README irresistible",
+    "brief": "Your README already beats most beginner repos. Add the sections pros include. No code given: Drona checks each task as you type.",
+    "tasks": [
+      {
+        "id": "how-to-run",
+        "text": "Add a \"How to run it\" section that tells a stranger how to open your project on their own computer.",
+        "hint": "Same pattern as Features: a level-two heading, then a sentence or two underneath.",
+        "file": "README.md",
+        "check": {
+          "kind": "contains",
+          "file": "README.md",
+          "pattern": "^##\\s+(How to run|Getting started|Run it)",
+          "flags": "mi",
+          "hint": "Add a ## How to run it section."
+        }
+      },
+      {
+        "id": "bold-word",
+        "text": "Make one important word in your README bold.",
+        "hint": "Wrap the word in two stars on each side.",
+        "file": "README.md",
+        "check": {
+          "kind": "contains",
+          "file": "README.md",
+          "pattern": "\\*\\*[^*\\s][^*]*\\*\\*",
+          "hint": "Wrap a word in two stars on each side to make it bold."
+        }
+      },
+      {
+        "id": "what-i-learned",
+        "text": "Add a \"What I learned\" section with a bullet list of skills this project taught you.",
+        "hint": "A level-two heading and dash bullets. Think back: semantic HTML, mobile-first CSS, localStorage, Git…",
+        "file": "README.md",
+        "check": {
+          "kind": "contains",
+          "file": "README.md",
+          "pattern": "^##\\s+What I learned",
+          "flags": "mi",
+          "hint": "Add a ## What I learned section."
+        }
+      },
+      {
+        "id": "license-section",
+        "text": "Add a License section at the end with a link to your LICENSE file.",
+        "hint": "A Markdown link can point to a file in the same repo: put the file name in the round brackets.",
+        "file": "README.md",
+        "check": {
+          "kind": "contains",
+          "file": "README.md",
+          "pattern": "\\[[^\\]]+\\]\\(\\.?/?LICENSE\\)",
+          "hint": "Add a link whose address is LICENSE, like [MIT](LICENSE)."
+        }
+      }
+    ]
+  },
+  "starter": {
+    "index.html": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <title>Asha | Portfolio</title>\n  <link rel=\"stylesheet\" href=\"styles.css\">\n  <script src=\"script.js\" defer></script>\n</head>\n<body>\n  <header>\n    <nav>\n      <a href=\"#\">Home</a>\n      <a href=\"#about\">About</a>\n      <a href=\"#projects\">Projects</a>\n      <a href=\"#tasks\">Tasks</a>\n      <a href=\"#contact\">Contact</a>\n      <button id=\"theme-toggle\" aria-pressed=\"false\">🌙</button>\n    </nav>\n  </header>\n  <main>\n    <section id=\"about\">\n      <h1>Hi, I'm Asha</h1>\n      <p>I'm learning web development and I love building small, useful things.</p>\n      <ul class=\"skills\">\n        <li>HTML</li>\n        <li>CSS</li>\n        <li>JavaScript</li>\n      </ul>\n      <img src=\"https://picsum.photos/seed/portrait/400/400\" alt=\"Portrait of Asha\">\n    </section>\n    <section id=\"projects\">\n      <h2>Projects</h2>\n      <div id=\"project-list\" class=\"projects\"></div>\n    </section>\n    <section id=\"tasks\">\n      <h2>My tasks</h2>\n      <form id=\"task-form\">\n        <label for=\"task-input\">New task</label>\n        <input id=\"task-input\" type=\"text\" placeholder=\"e.g. Learn Git\" required>\n        <button type=\"submit\">Add</button>\n      </form>\n      <p id=\"task-count\">0 tasks left</p>\n      <ul id=\"task-list\"></ul>\n    </section>\n    <section id=\"contact\">\n      <h2>Contact</h2>\n      <p>Want to build something together? Say hello!</p>\n      <a class=\"btn\" href=\"mailto:asha@example.com\">Email me</a>\n    </section>\n  </main>\n  <footer>\n    <p>© 2026 Asha</p>\n  </footer>\n</body>\n</html>\n",
+    "styles.css": ":root {\n  --bg: #ffffff;\n  --text: #1f2937;\n  --accent: #6d28d9;\n  --card: #f6f3ff;\n}\nbody.dark {\n  --bg: #111827;\n  --text: #f3f4f6;\n  --card: #1f2937;\n}\n* { box-sizing: border-box; }\nbody {\n  margin: 0;\n  font-family: system-ui, sans-serif;\n  line-height: 1.6;\n  background: var(--bg);\n  color: var(--text);\n}\nnav {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: center;\n  gap: 16px;\n  padding: 16px 24px;\n  background: var(--card);\n}\na { color: var(--accent); }\nsection { padding: 32px 24px; }\nimg { max-width: 100%; height: auto; border-radius: 12px; }\n.projects { display: grid; gap: 16px; }\n.card { background: var(--card); padding: 16px; border-radius: 12px; }\n.btn { display: inline-block; padding: 12px 20px; border-radius: 8px; background: var(--accent); color: var(--bg); text-decoration: none; }\n.done { text-decoration: line-through; opacity: .6; }\nfooter { padding: 24px; text-align: center; }\n@media (min-width: 768px) {\n  section { max-width: 960px; margin: 0 auto; }\n  .projects { grid-template-columns: repeat(3, 1fr); }\n}\n",
+    "script.js": "const projects = [\n  { title: 'Weather app', text: 'Checks the sky for you.', img: 'https://picsum.photos/seed/weather/600/400' },\n  { title: 'Recipe book', text: 'My favourite dishes.', img: 'https://picsum.photos/seed/recipe/600/400' },\n  { title: 'Travel blog', text: 'Places I have been.', img: 'https://picsum.photos/seed/travel/600/400' },\n];\n\nfunction renderProjects() {\n  document.querySelector('#project-list').innerHTML = projects.map((p) => `\n    <article class=\"card\">\n      <img src=\"${p.img}\" alt=\"Screenshot of ${p.title}\">\n      <h3>${p.title}</h3>\n      <p>${p.text}</p>\n    </article>`).join('');\n}\nrenderProjects();\n\nconst toggle = document.querySelector('#theme-toggle');\ntoggle.addEventListener('click', () => {\n  const dark = document.body.classList.toggle('dark');\n  toggle.setAttribute('aria-pressed', String(dark));\n  toggle.textContent = dark ? '☀️' : '🌙';\n});\n\nconst form = document.querySelector('#task-form');\nconst input = document.querySelector('#task-input');\nconst taskList = document.querySelector('#task-list');\nconst count = document.querySelector('#task-count');\nlet tasks = load();\n\nfunction load() {\n  try {\n    return JSON.parse(localStorage.getItem('tasks')) || [];\n  } catch {\n    return [];\n  }\n}\n\nfunction save() {\n  try {\n    localStorage.setItem('tasks', JSON.stringify(tasks));\n  } catch {\n    // Private mode or full storage: the list still works, it just won't be remembered.\n  }\n}\n\nfunction render() {\n  taskList.innerHTML = '';\n  tasks.forEach((task, i) => {\n    const li = document.createElement('li');\n    li.textContent = task.text + ' ';\n    li.classList.toggle('done', task.done);\n    li.addEventListener('click', () => { task.done = !task.done; update(); });\n    const del = document.createElement('button');\n    del.textContent = '✕';\n    del.setAttribute('aria-label', 'Delete ' + task.text);\n    del.addEventListener('click', (e) => { e.stopPropagation(); tasks.splice(i, 1); update(); });\n    li.append(del);\n    taskList.append(li);\n  });\n  const left = tasks.filter((t) => !t.done).length;\n  count.textContent = left + (left === 1 ? ' task left' : ' tasks left');\n}\n\nfunction update() { save(); render(); }\n\nform.addEventListener('submit', (e) => {\n  e.preventDefault();\n  tasks.push({ text: input.value.trim(), done: false });\n  input.value = '';\n  update();\n});\nrender();\n",
+    ".gitignore": "# Dependencies: downloaded code anyone can reinstall\nnode_modules/\n\n# Mac system files\n.DS_Store\n\n# Secrets: passwords and API keys never go online\n.env\n\n# Log files\n*.log\n\n# Editor settings\n.vscode/\n",
+    "CHANGELOG.md": "# Changelog\n\n## 2026-12-04\n- Add portfolio with projects, dark mode and a task list\n- Update footer year\n- Add .gitignore\n"
+  },
+  "solution": {
+    "index.html": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <title>Asha | Portfolio</title>\n  <link rel=\"stylesheet\" href=\"styles.css\">\n  <script src=\"script.js\" defer></script>\n</head>\n<body>\n  <header>\n    <nav>\n      <a href=\"#\">Home</a>\n      <a href=\"#about\">About</a>\n      <a href=\"#projects\">Projects</a>\n      <a href=\"#tasks\">Tasks</a>\n      <a href=\"#contact\">Contact</a>\n      <button id=\"theme-toggle\" aria-pressed=\"false\">🌙</button>\n    </nav>\n  </header>\n  <main>\n    <section id=\"about\">\n      <h1>Hi, I'm Asha</h1>\n      <p>I'm learning web development and I love building small, useful things.</p>\n      <ul class=\"skills\">\n        <li>HTML</li>\n        <li>CSS</li>\n        <li>JavaScript</li>\n      </ul>\n      <img src=\"https://picsum.photos/seed/portrait/400/400\" alt=\"Portrait of Asha\">\n    </section>\n    <section id=\"projects\">\n      <h2>Projects</h2>\n      <div id=\"project-list\" class=\"projects\"></div>\n    </section>\n    <section id=\"tasks\">\n      <h2>My tasks</h2>\n      <form id=\"task-form\">\n        <label for=\"task-input\">New task</label>\n        <input id=\"task-input\" type=\"text\" placeholder=\"e.g. Learn Git\" required>\n        <button type=\"submit\">Add</button>\n      </form>\n      <p id=\"task-count\">0 tasks left</p>\n      <ul id=\"task-list\"></ul>\n    </section>\n    <section id=\"contact\">\n      <h2>Contact</h2>\n      <p>Want to build something together? Say hello!</p>\n      <a class=\"btn\" href=\"mailto:asha@example.com\">Email me</a>\n    </section>\n  </main>\n  <footer>\n    <p>© 2026 Asha</p>\n  </footer>\n</body>\n</html>\n",
+    "styles.css": ":root {\n  --bg: #ffffff;\n  --text: #1f2937;\n  --accent: #6d28d9;\n  --card: #f6f3ff;\n}\nbody.dark {\n  --bg: #111827;\n  --text: #f3f4f6;\n  --card: #1f2937;\n}\n* { box-sizing: border-box; }\nbody {\n  margin: 0;\n  font-family: system-ui, sans-serif;\n  line-height: 1.6;\n  background: var(--bg);\n  color: var(--text);\n}\nnav {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: center;\n  gap: 16px;\n  padding: 16px 24px;\n  background: var(--card);\n}\na { color: var(--accent); }\nsection { padding: 32px 24px; }\nimg { max-width: 100%; height: auto; border-radius: 12px; }\n.projects { display: grid; gap: 16px; }\n.card { background: var(--card); padding: 16px; border-radius: 12px; }\n.btn { display: inline-block; padding: 12px 20px; border-radius: 8px; background: var(--accent); color: var(--bg); text-decoration: none; }\n.done { text-decoration: line-through; opacity: .6; }\nfooter { padding: 24px; text-align: center; }\n@media (min-width: 768px) {\n  section { max-width: 960px; margin: 0 auto; }\n  .projects { grid-template-columns: repeat(3, 1fr); }\n}\n",
+    "script.js": "const projects = [\n  { title: 'Weather app', text: 'Checks the sky for you.', img: 'https://picsum.photos/seed/weather/600/400' },\n  { title: 'Recipe book', text: 'My favourite dishes.', img: 'https://picsum.photos/seed/recipe/600/400' },\n  { title: 'Travel blog', text: 'Places I have been.', img: 'https://picsum.photos/seed/travel/600/400' },\n];\n\nfunction renderProjects() {\n  document.querySelector('#project-list').innerHTML = projects.map((p) => `\n    <article class=\"card\">\n      <img src=\"${p.img}\" alt=\"Screenshot of ${p.title}\">\n      <h3>${p.title}</h3>\n      <p>${p.text}</p>\n    </article>`).join('');\n}\nrenderProjects();\n\nconst toggle = document.querySelector('#theme-toggle');\ntoggle.addEventListener('click', () => {\n  const dark = document.body.classList.toggle('dark');\n  toggle.setAttribute('aria-pressed', String(dark));\n  toggle.textContent = dark ? '☀️' : '🌙';\n});\n\nconst form = document.querySelector('#task-form');\nconst input = document.querySelector('#task-input');\nconst taskList = document.querySelector('#task-list');\nconst count = document.querySelector('#task-count');\nlet tasks = load();\n\nfunction load() {\n  try {\n    return JSON.parse(localStorage.getItem('tasks')) || [];\n  } catch {\n    return [];\n  }\n}\n\nfunction save() {\n  try {\n    localStorage.setItem('tasks', JSON.stringify(tasks));\n  } catch {\n    // Private mode or full storage: the list still works, it just won't be remembered.\n  }\n}\n\nfunction render() {\n  taskList.innerHTML = '';\n  tasks.forEach((task, i) => {\n    const li = document.createElement('li');\n    li.textContent = task.text + ' ';\n    li.classList.toggle('done', task.done);\n    li.addEventListener('click', () => { task.done = !task.done; update(); });\n    const del = document.createElement('button');\n    del.textContent = '✕';\n    del.setAttribute('aria-label', 'Delete ' + task.text);\n    del.addEventListener('click', (e) => { e.stopPropagation(); tasks.splice(i, 1); update(); });\n    li.append(del);\n    taskList.append(li);\n  });\n  const left = tasks.filter((t) => !t.done).length;\n  count.textContent = left + (left === 1 ? ' task left' : ' tasks left');\n}\n\nfunction update() { save(); render(); }\n\nform.addEventListener('submit', (e) => {\n  e.preventDefault();\n  tasks.push({ text: input.value.trim(), done: false });\n  input.value = '';\n  update();\n});\nrender();\n",
+    ".gitignore": "# Dependencies: downloaded code anyone can reinstall\nnode_modules/\n\n# Mac system files\n.DS_Store\n\n# Secrets: passwords and API keys never go online\n.env\n\n# Log files\n*.log\n\n# Editor settings\n.vscode/\n",
+    "CHANGELOG.md": "# Changelog\n\n## 2026-12-04\n- Add portfolio with projects, dark mode and a task list\n- Update footer year\n- Add .gitignore\n",
+    "README.md": "# Asha's Portfolio\n\nA personal portfolio website with my projects, a dark mode switch and a task list that remembers your to-dos. Built from scratch in 30 days.\n\n![Screenshot of my portfolio](https://picsum.photos/seed/portfolio/600/400)\n\n## Features\n\n- Responsive layout that works on phones and laptops\n- Project cards built with JavaScript\n- Dark mode toggle\n- Task list that saves to localStorage\n\n## Built with\n\n- HTML5\n- CSS3 (Flexbox, Grid, custom properties)\n- JavaScript (no frameworks)\n\n## Live demo\n\n[See it live](https://asha.github.io/portfolio/)\n\n## How to run it\n\nDownload the code and open **index.html** in any browser. No install needed.\n\n## What I learned\n\n- Semantic, accessible HTML\n- Mobile-first CSS\n- DOM events and localStorage\n- Git and GitHub\n\n## License\n\n[MIT](LICENSE)\n",
+    "LICENSE": "MIT License\n\nCopyright (c) 2026 Asha\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n"
+  }
+}

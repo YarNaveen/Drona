@@ -1,0 +1,507 @@
+{
+  "$schema": "../../../schema/lesson.schema.json",
+  "id": "web-fundamentals-day-05",
+  "track": "web-fundamentals",
+  "day": 5,
+  "title": "Semantic page structure",
+  "summary": "Give your page a real skeleton with header, main, section, article and footer, and build a Projects section with three project cards.",
+  "durationMinutes": 45,
+  "lecture": [
+    {
+      "id": "welcome",
+      "gesture": "wave",
+      "say": "Welcome to day five, the last HTML day before we start styling! Your page has lots of content now, but it's one long pile. Today we organise it into proper parts, and add a Projects section with three cards. Tomorrow, CSS gets to make it beautiful.",
+      "board": {
+        "kind": "title",
+        "heading": "Day 5 · Semantic page structure",
+        "sub": "header · main · section · article · footer"
+      }
+    },
+    {
+      "id": "house-parts",
+      "gesture": "point",
+      "say": "Think of a newspaper. The masthead at the top with the name and sections. The main stories in the middle. Separate articles you could cut out and pin on a wall. And the small print at the bottom. HTML has a tag for each of those parts.",
+      "board": {
+        "kind": "analogy",
+        "heading": "A page is laid out like a newspaper",
+        "items": [
+          {
+            "icon": "📰",
+            "title": "header",
+            "text": "The masthead: site name and the nav."
+          },
+          {
+            "icon": "🗞️",
+            "title": "main",
+            "text": "The stories: the content this page is really about."
+          },
+          {
+            "icon": "✂️",
+            "title": "article",
+            "text": "A piece you could cut out and it still makes sense."
+          },
+          {
+            "icon": "🔻",
+            "title": "footer",
+            "text": "The small print: copyright, contact, links."
+          }
+        ],
+        "punchline": "Each part of the page gets a tag that says what it is."
+      }
+    },
+    {
+      "id": "layout-live",
+      "gesture": "point",
+      "say": "Here's the shape of almost every website on earth. A header on top holding the nav. A main area with sections inside it. And a footer at the bottom. I've coloured each part so you can see the boxes.",
+      "board": {
+        "kind": "live",
+        "heading": "The shape of almost every website",
+        "language": "html",
+        "code": "<header>\n  <nav>…</nav>\n</header>\n<main>\n  <section id=\"about\">…</section>\n  <section id=\"projects\">…</section>\n  <section id=\"contact\">…</section>\n</main>\n<footer>© 2026 Asha</footer>",
+        "preview": "<style>body{font:13px system-ui;margin:0;padding:10px;background:#f6f3ff;color:#1f1640}div{border-radius:8px;padding:8px;margin:5px 0}.h{background:#c4b5fd}.m{background:#ede9fe;border:2px dashed #8b5cf6}.s{background:#fff}.f{background:#ddd6fe}</style><div class=\"h\"><b>header</b> · nav: Home About Projects Contact</div><div class=\"m\"><b>main</b><div class=\"s\">section#about</div><div class=\"s\">section#projects</div><div class=\"s\">section#contact</div></div><div class=\"f\"><b>footer</b> · © 2026 Asha</div>",
+        "notes": [
+          {
+            "line": 1,
+            "text": "header: the top of the page, with the nav"
+          },
+          {
+            "line": 4,
+            "text": "main: the page's real content, once per page"
+          },
+          {
+            "line": 5,
+            "text": "section: one themed chapter, with an id"
+          },
+          {
+            "line": 9,
+            "text": "footer: the small print"
+          }
+        ]
+      }
+    },
+    {
+      "id": "div-soup",
+      "gesture": "point",
+      "say": "On the left is what pros call div soup. Everything is a div, so nobody can tell what anything is. On the right, the same page with semantic tags. It looks identical in the browser, but now every part explains itself.",
+      "board": {
+        "kind": "compare",
+        "heading": "Div soup vs semantic HTML",
+        "left": {
+          "label": "Div soup",
+          "code": "<div class=\"top\">\n  <div class=\"links\">…</div>\n</div>\n<div class=\"content\">…</div>\n<div class=\"bottom\">…</div>",
+          "caption": "Boxes with no meaning."
+        },
+        "right": {
+          "label": "Semantic",
+          "code": "<header>\n  <nav>…</nav>\n</header>\n<main>…</main>\n<footer>…</footer>",
+          "caption": "Every box says what it is."
+        }
+      }
+    },
+    {
+      "id": "who-benefits",
+      "gesture": "point",
+      "say": "Who actually benefits? Screen reader users can press one key to jump straight to main, skipping the nav. Search engines know which part is your real content. Your teammates read the code and instantly see the layout. And future you, in six months, will thank present you.",
+      "board": {
+        "kind": "steps",
+        "heading": "Who semantic tags help",
+        "items": [
+          {
+            "icon": "🔊",
+            "label": "Screen reader users",
+            "detail": "jump straight to main or nav"
+          },
+          {
+            "icon": "🔍",
+            "label": "Search engines",
+            "detail": "find your real content"
+          },
+          {
+            "icon": "👩‍💻",
+            "label": "Teammates",
+            "detail": "read the layout at a glance"
+          },
+          {
+            "icon": "🕰️",
+            "label": "Future you",
+            "detail": "understands your own code"
+          }
+        ]
+      }
+    },
+    {
+      "id": "section-vs-article",
+      "gesture": "point",
+      "say": "What's the difference between section and article? A section is a chapter of this page, like Projects. An article is a self-contained piece that would still make sense on its own, like one project card. So our Projects section will hold three articles.",
+      "board": {
+        "kind": "analogy",
+        "heading": "section vs article",
+        "items": [
+          {
+            "icon": "📚",
+            "title": "section",
+            "text": "A chapter of this page, with its own heading. Projects is a section."
+          },
+          {
+            "icon": "🃏",
+            "title": "article",
+            "text": "Stands on its own, like one project card or one blog post."
+          }
+        ],
+        "punchline": "Would it make sense if you shared it alone? Then it's an article."
+      }
+    },
+    {
+      "id": "card-live",
+      "gesture": "point",
+      "say": "Here's one project card. An article wraps it. An h3 for the project name, since it sits under the Projects h2. A short paragraph. And a link to see more. We'll make three of these today.",
+      "board": {
+        "kind": "live",
+        "heading": "One project card = one article",
+        "language": "html",
+        "code": "<article>\n  <h3>Task list app</h3>\n  <p>A to-do list that remembers your tasks.</p>\n  <a href=\"#\">View project</a>\n</article>",
+        "preview": "<style>body{font:16px system-ui;margin:0;padding:14px;background:#f6f3ff;color:#1f1640}a{color:#6d28d9}article{background:#fff;border:2px solid #ddd6fe;border-radius:12px;padding:14px;max-width:300px}h3{margin:0 0 6px}</style><article><h3>Task list app</h3><p>A to-do list that remembers your tasks.</p><a href=\"#\">View project</a></article>",
+        "notes": [
+          {
+            "line": 1,
+            "text": "article: a self-contained card"
+          },
+          {
+            "line": 2,
+            "text": "h3: below the section's h2"
+          },
+          {
+            "line": 3,
+            "text": "What the project is, in one line"
+          },
+          {
+            "line": 4,
+            "text": "Where to see it"
+          }
+        ]
+      }
+    },
+    {
+      "id": "quiz",
+      "gesture": "point",
+      "say": "Quick check! Which tag fits one blog post card that makes sense on its own? It's article. A section is a chapter of the page, and a div means nothing at all.",
+      "board": {
+        "kind": "quiz",
+        "heading": "Quick check!",
+        "question": "Which tag fits one self-contained blog post card?",
+        "options": [
+          "<section>",
+          "<div>",
+          "<article>"
+        ],
+        "answer": 2,
+        "explain": "article: it would still make sense shared on its own."
+      }
+    },
+    {
+      "id": "todays-code",
+      "gesture": "point",
+      "say": "Here's the full skeleton we'll build today. Most of your content already exists. We're mainly wrapping it in the right boxes, adding the Projects section and a footer.",
+      "board": {
+        "kind": "code",
+        "heading": "Today's page skeleton",
+        "language": "html",
+        "code": "<header>\n  <nav>…</nav>\n</header>\n<main>\n  <section id=\"about\">h1, photo, intro, skills</section>\n  <section id=\"projects\">\n    <article>…</article> × 3\n  </section>\n  <section id=\"contact\">…</section>\n</main>\n<footer>\n  <p>© 2026 Asha</p>\n</footer>",
+        "notes": [
+          {
+            "line": 1,
+            "text": "Wrap the nav you already have"
+          },
+          {
+            "line": 5,
+            "text": "Wrap yesterday's About content"
+          },
+          {
+            "line": 7,
+            "text": "Three new project cards"
+          },
+          {
+            "line": 12,
+            "text": "A copyright line"
+          }
+        ]
+      }
+    },
+    {
+      "id": "mission",
+      "gesture": "celebrate",
+      "say": "Your mission: give your page its real structure, and add three project cards. Pro tip: use only one main per page, and keep the nav inside the header. Another pro tip: semantic HTML is a favourite interview question, so practise explaining why you'd pick article over div. Let's go!",
+      "board": {
+        "kind": "bullets",
+        "heading": "Your mission today",
+        "items": [
+          "Wrap the nav in a header",
+          "Put all content inside one main",
+          "Wrap the About content in section#about",
+          "Add section#projects with three article cards",
+          "Finish with a footer and a © line"
+        ]
+      }
+    }
+  ],
+  "steps": [
+    {
+      "stepId": "add-header",
+      "title": "Wrap the nav in a header",
+      "instruction": "In index.html, put a header tag around your whole nav: header opens just before nav, and closes just after it.",
+      "targetApp": "vscode",
+      "expectedCode": "<header>\n  <nav>…</nav>\n</header>",
+      "file": "index.html",
+      "whyTitle": "Why put the nav inside a header?",
+      "whyExplanation": "The header is the top area of the page: logo, site name, main navigation. Putting the nav in it tells everyone \"this is the site's top bar\".",
+      "check": {
+        "kind": "htmlElement",
+        "file": "index.html",
+        "tag": "nav",
+        "within": "header"
+      }
+    },
+    {
+      "stepId": "add-main",
+      "title": "Add the main area",
+      "instruction": "Right after the closing header tag, add a main element. Move everything else in the body inside it.",
+      "targetApp": "vscode",
+      "expectedCode": "<main>\n  …everything below the header…\n</main>",
+      "file": "index.html",
+      "whyTitle": "Why only one main?",
+      "whyExplanation": "main holds the content that makes THIS page unique. Screen readers offer a \"skip to main content\" jump, and it only works if there's exactly one.",
+      "check": {
+        "kind": "htmlElement",
+        "file": "index.html",
+        "tag": "main"
+      }
+    },
+    {
+      "stepId": "wrap-about",
+      "title": "Wrap your About content",
+      "instruction": "Inside main, put a section with id=\"about\" around your h1, photo, intro, More about me link and skills.",
+      "targetApp": "vscode",
+      "expectedCode": "<section id=\"about\">\n  <h1>Hi, I'm Asha</h1>\n  …\n</section>",
+      "file": "index.html",
+      "whyTitle": "Why id=\"about\"?",
+      "whyExplanation": "Your nav has had a link to #about since day one. Now that link finally has somewhere to land. Click About and the page jumps right here.",
+      "check": {
+        "kind": "htmlElement",
+        "file": "index.html",
+        "tag": "section",
+        "within": "main",
+        "attrs": {
+          "id": "about"
+        }
+      }
+    },
+    {
+      "stepId": "contact-in-main",
+      "title": "Move Contact inside main",
+      "instruction": "Make sure your section with id=\"contact\" sits inside main too, just before the closing main tag.",
+      "targetApp": "vscode",
+      "file": "index.html",
+      "whyTitle": "Isn't contact info extra?",
+      "whyExplanation": "On a portfolio, contact is one of the main reasons people visit. It belongs in main. The footer is for small print.",
+      "check": {
+        "kind": "htmlElement",
+        "file": "index.html",
+        "tag": "section",
+        "within": "main",
+        "attrs": {
+          "id": "contact"
+        }
+      }
+    },
+    {
+      "stepId": "add-projects",
+      "title": "Add the Projects section",
+      "instruction": "Between the about and contact sections, add a section with id=\"projects\" containing an h2 that says Projects.",
+      "targetApp": "vscode",
+      "expectedCode": "<section id=\"projects\">\n  <h2>Projects</h2>\n</section>",
+      "file": "index.html",
+      "whyTitle": "Why between About and Contact?",
+      "whyExplanation": "Order in HTML is reading order. Visitors meet you, see your work, then get in touch. That's the story a good portfolio tells.",
+      "check": {
+        "kind": "htmlElement",
+        "file": "index.html",
+        "tag": "section",
+        "within": "main",
+        "attrs": {
+          "id": "projects"
+        }
+      }
+    },
+    {
+      "stepId": "add-articles",
+      "title": "Add three project cards",
+      "instruction": "Inside the projects section, under its h2, add three article elements, one per project.",
+      "targetApp": "vscode",
+      "expectedCode": "<article></article>\n<article></article>\n<article></article>",
+      "file": "index.html",
+      "whyTitle": "Why article and not section?",
+      "whyExplanation": "Each card is self-contained: you could share it alone and it would still make sense. That's exactly what article means.",
+      "check": {
+        "kind": "htmlElement",
+        "file": "index.html",
+        "tag": "article",
+        "within": "section",
+        "minCount": 3
+      }
+    },
+    {
+      "stepId": "fill-articles",
+      "title": "Name and describe each project",
+      "instruction": "Inside each article, add an h3 with the project name and a p describing it in one sentence.",
+      "targetApp": "vscode",
+      "expectedCode": "<h3>Task list app</h3>\n<p>A to-do list that remembers your tasks.</p>",
+      "file": "index.html",
+      "whyTitle": "Why h3 inside the cards?",
+      "whyExplanation": "The cards live under the Projects h2, so their titles are one level lower: h3. Your heading outline stays perfect, and screen reader users can skim card by card.",
+      "check": {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "htmlElement",
+            "file": "index.html",
+            "tag": "h3",
+            "within": "article",
+            "minCount": 3
+          },
+          {
+            "kind": "htmlElement",
+            "file": "index.html",
+            "tag": "p",
+            "within": "article",
+            "minCount": 3
+          }
+        ]
+      }
+    },
+    {
+      "stepId": "article-links",
+      "title": "Link each project",
+      "instruction": "At the end of each article, add a link with the text View project. Use href=\"#\" for now.",
+      "targetApp": "vscode",
+      "expectedCode": "<a href=\"#\">View project</a>",
+      "file": "index.html",
+      "whyTitle": "Why href=\"#\" for now?",
+      "whyExplanation": "It's a placeholder that keeps the link clickable until the real project exists. Pros use it while building, then swap in real addresses before launch.",
+      "check": {
+        "kind": "htmlElement",
+        "file": "index.html",
+        "tag": "a",
+        "within": "article",
+        "minCount": 3
+      }
+    },
+    {
+      "stepId": "add-footer",
+      "title": "Finish with a footer",
+      "instruction": "After the closing main tag, add a footer with a p that says © 2026 and your name.",
+      "targetApp": "vscode",
+      "expectedCode": "<footer>\n  <p>© 2026 Asha</p>\n</footer>",
+      "file": "index.html",
+      "whyTitle": "What goes in a footer?",
+      "whyExplanation": "Small print: copyright, a link back to top, maybe social links. Visitors scroll to the bottom expecting it, so give them one.",
+      "check": {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "htmlElement",
+            "file": "index.html",
+            "tag": "footer"
+          },
+          {
+            "kind": "contains",
+            "file": "index.html",
+            "pattern": "<footer[\\s\\S]*(©|&copy;)[\\s\\S]*</footer>",
+            "flags": "i",
+            "hint": "Put a © sign inside the footer. You can type it, or write &copy;."
+          }
+        ]
+      }
+    },
+    {
+      "stepId": "preview-structure",
+      "title": "Test the nav one more time",
+      "instruction": "Open Live Preview and click each nav link: About, Projects and Contact should all jump to their sections now.",
+      "targetApp": "browser",
+      "uiTarget": "livePreview",
+      "file": "index.html",
+      "whyTitle": "Why does everything work now?",
+      "whyExplanation": "Since day one, your nav pointed at #about, #projects and #contact. Today every one of those ids exists. That's what planning ahead looks like.",
+      "check": {
+        "kind": "manual"
+      }
+    }
+  ],
+  "homework": {
+    "title": "Structure everything",
+    "brief": "Apply what you learned on your own, to both pages. No code given, Drona checks each task.",
+    "tasks": [
+      {
+        "id": "back-to-top",
+        "text": "Add a Back to top link inside your footer.",
+        "hint": "Remember the link from day one that goes to the very top of the page. Its href is the shortest one possible.",
+        "file": "index.html",
+        "check": {
+          "kind": "htmlElement",
+          "file": "index.html",
+          "tag": "a",
+          "within": "footer"
+        }
+      },
+      {
+        "id": "nav-label",
+        "text": "Give your nav a label for screen readers that names it Main.",
+        "hint": "There is an attribute that starts with aria- and gives an element an invisible name.",
+        "file": "index.html",
+        "check": {
+          "kind": "contains",
+          "file": "index.html",
+          "pattern": "<nav[^>]*aria-label\\s*=\\s*[\"'][^\"']+[\"']",
+          "flags": "i",
+          "hint": "Add aria-label=\"Main\" to the nav tag."
+        }
+      },
+      {
+        "id": "about-structure",
+        "text": "Give about.html the same structure: its nav inside a header, its content inside a main, and a footer with a © line.",
+        "hint": "Same three boxes as index.html. Only the content inside main is different.",
+        "file": "about.html",
+        "check": {
+          "kind": "all",
+          "checks": [
+            {
+              "kind": "htmlElement",
+              "file": "about.html",
+              "tag": "nav",
+              "within": "header"
+            },
+            {
+              "kind": "htmlElement",
+              "file": "about.html",
+              "tag": "main"
+            },
+            {
+              "kind": "htmlElement",
+              "file": "about.html",
+              "tag": "footer"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "starter": {
+    "index.html": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <meta name=\"description\" content=\"Asha's portfolio: projects, skills and how to say hello.\">\n  <meta name=\"author\" content=\"Asha\">\n  <title>Asha | Portfolio</title>\n  <link rel=\"stylesheet\" href=\"styles.css\">\n</head>\n<body>\n  <nav>\n    <a href=\"#\">Home</a>\n    <a href=\"#about\">About</a>\n    <a href=\"#projects\">Projects</a>\n    <a href=\"#contact\">Contact</a>\n  </nav>\n  <h1>Hi, I'm Asha</h1>\n  <img src=\"https://picsum.photos/seed/portrait/400/400\" alt=\"Asha smiling at the camera\" width=\"200\">\n  <p>I'm a <strong>beginner web developer</strong> who loves turning ideas into pages. I learn <em>one small step at a time</em>. Peek at my <a href=\"#skills\">skills</a> or <a href=\"#contact\">say hello</a>.</p>\n  <a href=\"about.html\">More about me</a>\n  <h2 id=\"skills\">Skills I'm learning</h2>\n  <ul>\n    <li><a href=\"https://developer.mozilla.org/en-US/docs/Web/HTML\" target=\"_blank\" rel=\"noopener\">HTML</a></li>\n    <li>CSS</li>\n    <li>Git and GitHub</li>\n    <li>JavaScript</li>\n  </ul>\n  <h3>My learning plan</h3>\n  <ol>\n    <li>Build pages with HTML</li>\n    <li>Style them with CSS</li>\n    <li>Make them interactive with JavaScript</li>\n  </ol>\n  <section id=\"contact\">\n    <h2>Say hello</h2>\n    <p>Email me at <a href=\"mailto:asha@example.com\">asha@example.com</a></p>\n    <p>Or call me: <a href=\"tel:+15551234567\">+1 555 123 4567</a></p>\n    <p><a href=\"https://github.com\" target=\"_blank\" rel=\"noopener\">Find me on GitHub</a></p>\n  </section>\n</body>\n</html>\n",
+    "styles.css": "nav {\n  display: flex;\n  justify-content: space-between;\n  padding: 16px 24px;\n  background: #f6f3ff;\n}\n\na {\n  color: #6d28d9;\n}\n",
+    "about.html": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <meta name=\"description\" content=\"A little about Asha, a new web developer.\">\n  <title>About | Asha</title>\n  <link rel=\"stylesheet\" href=\"styles.css\">\n</head>\n<body>\n  <nav>\n    <a href=\"index.html\">Home</a>\n    <a href=\"index.html#projects\">Projects</a>\n    <a href=\"index.html#contact\">Contact</a>\n  </nav>\n  <h1>About me</h1>\n  <img src=\"https://picsum.photos/seed/desk/600/400\" alt=\"My desk with a laptop and a cup of chai\" width=\"300\">\n  <p>Hi! I'm learning to build websites, one day at a time.</p>\n  <h2>Fun facts</h2>\n  <ul>\n    <li>I drink too much chai</li>\n    <li>I name my plants</li>\n  </ul>\n</body>\n</html>\n"
+  },
+  "solution": {
+    "index.html": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <meta name=\"description\" content=\"Asha's portfolio: projects, skills and how to say hello.\">\n  <meta name=\"author\" content=\"Asha\">\n  <title>Asha | Portfolio</title>\n  <link rel=\"stylesheet\" href=\"styles.css\">\n</head>\n<body>\n  <header>\n    <nav aria-label=\"Main\">\n      <a href=\"#\">Home</a>\n      <a href=\"#about\">About</a>\n      <a href=\"#projects\">Projects</a>\n      <a href=\"#contact\">Contact</a>\n    </nav>\n  </header>\n  <main>\n    <section id=\"about\">\n      <h1>Hi, I'm Asha</h1>\n      <img src=\"https://picsum.photos/seed/portrait/400/400\" alt=\"Asha smiling at the camera\" width=\"200\">\n      <p>I'm a <strong>beginner web developer</strong> who loves turning ideas into pages. I learn <em>one small step at a time</em>. Peek at my <a href=\"#skills\">skills</a> or <a href=\"#contact\">say hello</a>.</p>\n      <a href=\"about.html\">More about me</a>\n      <h2 id=\"skills\">Skills I'm learning</h2>\n      <ul>\n        <li><a href=\"https://developer.mozilla.org/en-US/docs/Web/HTML\" target=\"_blank\" rel=\"noopener\">HTML</a></li>\n        <li>CSS</li>\n        <li>Git and GitHub</li>\n        <li>JavaScript</li>\n      </ul>\n      <h3>My learning plan</h3>\n      <ol>\n        <li>Build pages with HTML</li>\n        <li>Style them with CSS</li>\n        <li>Make them interactive with JavaScript</li>\n      </ol>\n    </section>\n    <section id=\"projects\">\n      <h2>Projects</h2>\n      <article>\n        <h3>Task list app</h3>\n        <p>A to-do list that remembers your tasks. Coming later in this course!</p>\n        <a href=\"#\">View project</a>\n      </article>\n      <article>\n        <h3>This portfolio</h3>\n        <p>The site you are looking at, built line by line from scratch.</p>\n        <a href=\"#\">View project</a>\n      </article>\n      <article>\n        <h3>Recipe page</h3>\n        <p>My favourite chai recipe as a tidy, printable web page.</p>\n        <a href=\"#\">View project</a>\n      </article>\n    </section>\n    <section id=\"contact\">\n      <h2>Say hello</h2>\n      <p>Email me at <a href=\"mailto:asha@example.com\">asha@example.com</a></p>\n      <p>Or call me: <a href=\"tel:+15551234567\">+1 555 123 4567</a></p>\n      <p><a href=\"https://github.com\" target=\"_blank\" rel=\"noopener\">Find me on GitHub</a></p>\n    </section>\n  </main>\n  <footer>\n    <p>© 2026 Asha. Built from scratch. <a href=\"#\">Back to top</a></p>\n  </footer>\n</body>\n</html>\n",
+    "styles.css": "nav {\n  display: flex;\n  justify-content: space-between;\n  padding: 16px 24px;\n  background: #f6f3ff;\n}\n\na {\n  color: #6d28d9;\n}\n",
+    "about.html": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <meta name=\"description\" content=\"A little about Asha, a new web developer.\">\n  <title>About | Asha</title>\n  <link rel=\"stylesheet\" href=\"styles.css\">\n</head>\n<body>\n  <header>\n    <nav>\n      <a href=\"index.html\">Home</a>\n      <a href=\"index.html#projects\">Projects</a>\n      <a href=\"index.html#contact\">Contact</a>\n    </nav>\n  </header>\n  <main>\n    <h1>About me</h1>\n    <img src=\"https://picsum.photos/seed/desk/600/400\" alt=\"My desk with a laptop and a cup of chai\" width=\"300\">\n    <p>Hi! I'm learning to build websites, one day at a time.</p>\n    <h2>Fun facts</h2>\n    <ul>\n      <li>I drink too much chai</li>\n      <li>I name my plants</li>\n    </ul>\n  </main>\n  <footer>\n    <p>© 2026 Asha</p>\n  </footer>\n</body>\n</html>\n"
+  }
+}

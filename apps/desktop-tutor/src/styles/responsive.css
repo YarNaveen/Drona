@@ -129,7 +129,7 @@
   .tl-days li { flex-wrap: wrap; row-gap: 6px; }
   .tl-days .day-title { flex: 1 1 calc(100% - 70px); min-width: 0; }
   .tl-days .day-date { order: 3; flex: 1 1 auto; padding-left: 64px; }
-  .tl-days li > .pill-btn, .tl-days li > .soon { order: 4; margin-left: auto; }
+  .tl-days li > .pill-btn, .tl-days li > .soon, .tl-days li > .day-actions { order: 4; margin-left: auto; }
   .track-list { scroll-snap-type: x mandatory; scrollbar-width: none; }
   .track-list::-webkit-scrollbar { display: none; }
   .track-item { scroll-snap-align: start; }

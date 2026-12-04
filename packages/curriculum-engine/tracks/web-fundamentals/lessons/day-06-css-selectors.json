@@ -1,0 +1,499 @@
+{
+  "$schema": "../../../schema/lesson.schema.json",
+  "id": "web-fundamentals-day-06",
+  "track": "web-fundamentals",
+  "day": 6,
+  "title": "CSS selectors",
+  "summary": "Learn how CSS picks WHO gets styled: element, class and id selectors, descendant selectors, grouping and :hover. Then give your project cards a class and start styling the whole portfolio.",
+  "durationMinutes": 45,
+  "lecture": [
+    {
+      "id": "welcome",
+      "gesture": "wave",
+      "say": "Welcome to Module 2, where your page stops looking like a 1995 homework file! For five days your HTML has been a solid house with bare walls. Now we bring the paint. Today's big idea is selectors: how CSS decides which elements get which style.",
+      "board": {
+        "kind": "title",
+        "heading": "Day 6 · CSS selectors",
+        "sub": "element · .class · #id · descendants · :hover · who wins"
+      }
+    },
+    {
+      "id": "dressing-up",
+      "gesture": "point",
+      "say": "Think of CSS as dressing people up for a party. First you decide who gets dressed, everyone or just one team: that is the selector. Then you pick what changes, like the shirt colour: that is the property. And finally the value says how much, or which colour exactly.",
+      "board": {
+        "kind": "analogy",
+        "heading": "CSS is like dressing up for a party",
+        "items": [
+          {
+            "icon": "👕",
+            "title": "Selector",
+            "text": "WHO gets dressed: every <p>, or just the .card team?"
+          },
+          {
+            "icon": "🎨",
+            "title": "Property",
+            "text": "WHAT changes: colour, size, spacing, font."
+          },
+          {
+            "icon": "📏",
+            "title": "Value",
+            "text": "HOW MUCH or WHICH ONE: purple, 24px, bold."
+          }
+        ],
+        "punchline": "Selector picks WHO, property says WHAT, value says HOW MUCH."
+      }
+    },
+    {
+      "id": "rule-anatomy",
+      "gesture": "point",
+      "say": "Here is one complete CSS rule, called a rule set. The selector comes first, then curly braces, like a pair of arms holding everything. Inside, each line is a declaration: a property, a colon, a value, and a semicolon. Forget the semicolon and the browser gets confused, a bit like a sentence with no full stop.",
+      "board": {
+        "kind": "live",
+        "heading": "Anatomy of a CSS rule",
+        "language": "css",
+        "code": "h1 {\n  color: #6d28d9;\n  font-size: 40px;\n}",
+        "preview": "<style>body{font:16px system-ui,sans-serif;margin:0;padding:16px;background:#faf7ff;color:#1f2937}h1{color:#6d28d9;font-size:40px;margin:8px 0}</style><h1>Asha Rao</h1><p>The selector h1 picked this heading.</p>",
+        "notes": [
+          {
+            "line": 1,
+            "text": "Selector + opening brace: who gets styled"
+          },
+          {
+            "line": 2,
+            "text": "Declaration: property, colon, value, semicolon"
+          },
+          {
+            "line": 3,
+            "text": "Add as many declarations as you like"
+          },
+          {
+            "line": 4,
+            "text": "Closing brace ends the rule"
+          }
+        ]
+      }
+    },
+    {
+      "id": "three-selectors",
+      "gesture": "point",
+      "say": "There are three basic ways to pick elements. A plain tag name, like p, picks every paragraph on the page. A dot followed by a name picks every element with that class. A hash followed by a name picks the one element with that id. Look at the preview: three rules, three different targets.",
+      "board": {
+        "kind": "live",
+        "heading": "Element, .class and #id",
+        "language": "css",
+        "code": "p {\n  color: #475569;\n}\n.card {\n  background: #ede9fe;\n}\n#contact {\n  text-align: center;\n}",
+        "preview": "<style>body{font:16px system-ui,sans-serif;margin:0;padding:16px;background:#faf7ff;color:#1f2937}p{color:#475569}.card{background:#ede9fe;padding:8px 12px;border-radius:8px;margin:8px 0}#contact{text-align:center;border:2px dashed #8b5cf6;padding:8px}</style><p>I am a plain paragraph.</p><div class=\"card\">class=\"card\" (one of many)</div><div class=\"card\">class=\"card\" again</div><div id=\"contact\">id=\"contact\" (only one!)</div>",
+        "notes": [
+          {
+            "line": 1,
+            "text": "Element: every <p> on the page"
+          },
+          {
+            "line": 4,
+            "text": "Class: a dot, then the class name"
+          },
+          {
+            "line": 7,
+            "text": "Id: a hash, then the id"
+          }
+        ]
+      }
+    },
+    {
+      "id": "class-vs-id",
+      "gesture": "point",
+      "say": "Here's an easy way to remember the difference. An element selector is like saying every student in the school. A class is like a team jersey: lots of students can wear the same one. An id is like a roll number: exactly one person has it. Pro tip: real teams style almost everything with classes and keep ids for one-of-a-kind things, like page sections.",
+      "board": {
+        "kind": "analogy",
+        "heading": "Element, class, id: a school day",
+        "items": [
+          {
+            "icon": "🏫",
+            "title": "Element: p",
+            "text": "Every student in the school. Broad and simple."
+          },
+          {
+            "icon": "🎽",
+            "title": "Class: .card",
+            "text": "A team jersey. Many elements can wear it."
+          },
+          {
+            "icon": "🪪",
+            "title": "Id: #contact",
+            "text": "A roll number. Exactly one element on the page."
+          }
+        ],
+        "punchline": "Classes for styling, ids for one unique thing."
+      }
+    },
+    {
+      "id": "descendant-and-group",
+      "gesture": "point",
+      "say": "Two handy combos now. Writing nav, a space, then a, means: only the links that live inside the nav. The space means inside. And a comma means and: h1 comma h2 styles both headings with one rule, so you never repeat yourself.",
+      "board": {
+        "kind": "live",
+        "heading": "Descendants (space) and groups (comma)",
+        "language": "css",
+        "code": "/* only links INSIDE nav */\nnav a {\n  text-decoration: none;\n}\n\n/* one rule, two selectors */\nh1, h2 {\n  color: #6d28d9;\n}",
+        "preview": "<style>body{font:16px system-ui,sans-serif;margin:0;padding:16px;background:#faf7ff;color:#1f2937}nav{display:flex;gap:16px;background:#ede9fe;padding:8px 12px;border-radius:8px}a{color:#6d28d9}nav a{text-decoration:none}h1,h2{color:#6d28d9;margin:10px 0 4px}h1{font-size:26px}h2{font-size:19px}</style><nav><a href=\"#\">Home</a><a href=\"#\">About</a></nav><h1>I am an h1</h1><h2>I am an h2</h2><p>This <a href=\"#\">outside link</a> keeps its underline.</p>",
+        "notes": [
+          {
+            "line": 2,
+            "text": "The space means \"inside\": links in nav only"
+          },
+          {
+            "line": 7,
+            "text": "The comma means \"and\": both headings"
+          }
+        ]
+      }
+    },
+    {
+      "id": "hover",
+      "gesture": "point",
+      "say": "CSS can also react to people. Hover is a pseudo-class: a colon plus a word that describes a state, not an element. This rule only applies while your mouse is over a nav link. Try it on the preview: move your mouse over the links!",
+      "board": {
+        "kind": "live",
+        "heading": ":hover reacts to the mouse",
+        "language": "css",
+        "code": "nav a {\n  text-decoration: none;\n}\n\nnav a:hover {\n  text-decoration: underline;\n}",
+        "preview": "<style>body{font:16px system-ui,sans-serif;margin:0;padding:16px;background:#faf7ff;color:#1f2937}nav{display:flex;justify-content:space-between;background:#f6f3ff;padding:16px 24px;border-radius:8px}a{color:#6d28d9}nav a{text-decoration:none}nav a:hover{text-decoration:underline}</style><nav><a href=\"#\">Home</a><a href=\"#\">About</a><a href=\"#\">Projects</a><a href=\"#\">Contact</a></nav><p>Hover over a link above.</p>",
+        "notes": [
+          {
+            "line": 2,
+            "text": "Normal state: no underline"
+          },
+          {
+            "line": 5,
+            "text": ":hover = only while the mouse is over it"
+          }
+        ]
+      }
+    },
+    {
+      "id": "specificity",
+      "gesture": "point",
+      "say": "If two rules disagree, the more specific one wins, like a points game: an element selector like p is worth 1 point. A class, or a pseudo-class like hover, is worth 10. An id is worth 100. If the points are equal, the rule written last in the file wins. Interview tip: this is called specificity, and it's a very common question.",
+      "board": {
+        "kind": "steps",
+        "heading": "Who wins? Specificity points",
+        "items": [
+          {
+            "icon": "🏷️",
+            "label": "Element: 1 point",
+            "detail": "p, h1, a, nav"
+          },
+          {
+            "icon": "🎽",
+            "label": "Class: 10 points",
+            "detail": ".card, :hover"
+          },
+          {
+            "icon": "🪪",
+            "label": "Id: 100 points",
+            "detail": "#contact"
+          },
+          {
+            "icon": "🏁",
+            "label": "Tie? Last one wins",
+            "detail": "the rule lower in the file"
+          }
+        ]
+      }
+    },
+    {
+      "id": "quiz",
+      "say": "Quick check! A paragraph has class note. The rule for p says red, and the rule for dot note says green. What colour is the text? Green! A class is worth 10 points and an element only 1, so the class wins, no matter which rule comes first.",
+      "board": {
+        "kind": "quiz",
+        "heading": "Quick check!",
+        "question": "<p class=\"note\"> gets p { color: red } and .note { color: green }. What colour is it?",
+        "options": [
+          "Red",
+          "Green",
+          "Whichever rule is first in the file"
+        ],
+        "answer": 1,
+        "explain": ".note is a class (10 points) and beats p (1 point)."
+      }
+    },
+    {
+      "id": "todays-css",
+      "gesture": "point",
+      "say": "Here's everything we'll add to styles.css today. One rule for the body, one grouped rule for headings, a class, an id, a descendant and a hover. Every kind of selector you just learned, working on your real portfolio.",
+      "board": {
+        "kind": "code",
+        "heading": "Today's CSS, selector by selector",
+        "language": "css",
+        "code": "body {\n  font-family: system-ui, sans-serif;\n  color: #1f2937;\n}\nh1, h2 { color: #6d28d9; }\n.card { background: #f6f3ff; }\n#contact { text-align: center; }\nnav a { text-decoration: none; }\nnav a:hover { text-decoration: underline; }",
+        "notes": [
+          {
+            "line": 1,
+            "text": "Element selector: the whole page"
+          },
+          {
+            "line": 5,
+            "text": "Group: both headings at once"
+          },
+          {
+            "line": 6,
+            "text": "Class: every project card"
+          },
+          {
+            "line": 7,
+            "text": "Id: the one contact section"
+          },
+          {
+            "line": 9,
+            "text": "Hover state for nav links"
+          }
+        ]
+      }
+    },
+    {
+      "id": "mission",
+      "gesture": "celebrate",
+      "say": "Your turn! First you'll give each project a class, then style your page one selector at a time. Pro tip: name classes after what a thing is, like card, not how it looks, like purple box. When the design changes next month, the name still makes sense. Let's go to the lab!",
+      "board": {
+        "kind": "bullets",
+        "heading": "Your mission today",
+        "items": [
+          "Give each project article class=\"card\"",
+          "Style body, h1 and h2",
+          "Style .card and #contact",
+          "Use nav a and nav a:hover for the links",
+          "Explain who wins when rules disagree"
+        ]
+      }
+    }
+  ],
+  "steps": [
+    {
+      "targetApp": "vscode",
+      "stepId": "add-card-class",
+      "title": "Give each project a class",
+      "instruction": "In index.html, add class=\"card\" to the opening tag of each of the three <article> elements in the projects section.",
+      "file": "index.html",
+      "expectedCode": "<article class=\"card\">",
+      "whyTitle": "Why add a class?",
+      "whyExplanation": "A class is a label you invent. Now CSS can say \"style every card\" without touching any other article or section. One label, three cards styled at once.",
+      "check": {
+        "kind": "htmlElement",
+        "file": "index.html",
+        "tag": "article",
+        "attrs": {
+          "class": "card"
+        },
+        "minCount": 3
+      }
+    },
+    {
+      "targetApp": "vscode",
+      "stepId": "body-font",
+      "title": "Pick a font for the whole page",
+      "instruction": "In styles.css, at the end of the file, add a rule for body with font-family: system-ui, sans-serif;",
+      "file": "styles.css",
+      "expectedCode": "body {\n  font-family: system-ui, sans-serif;\n}",
+      "whyTitle": "Why style the body?",
+      "whyExplanation": "Text styles like fonts are inherited: children copy them from their parents. Set the font once on body and every heading, paragraph and link uses it. system-ui means \"the font this device already uses\", which looks clean and loads instantly.",
+      "check": {
+        "kind": "cssDeclaration",
+        "file": "styles.css",
+        "selector": "body",
+        "property": "font-family",
+        "value": "system-ui, sans-serif"
+      }
+    },
+    {
+      "targetApp": "vscode",
+      "stepId": "body-color",
+      "title": "Set the text colour",
+      "instruction": "Inside the same body rule, add color: #1f2937;",
+      "file": "styles.css",
+      "expectedCode": "  color: #1f2937;",
+      "whyTitle": "Why not plain black?",
+      "whyExplanation": "Pure black on white is harsh on the eyes. A very dark grey-blue like #1f2937 still reads perfectly but feels softer. Most professional sites do exactly this.",
+      "check": {
+        "kind": "cssDeclaration",
+        "file": "styles.css",
+        "selector": "body",
+        "property": "color",
+        "value": "#1f2937"
+      }
+    },
+    {
+      "targetApp": "vscode",
+      "stepId": "group-headings",
+      "title": "Colour both headings with one rule",
+      "instruction": "Add a new rule with the grouped selector h1, h2 and give it color: #6d28d9;",
+      "file": "styles.css",
+      "expectedCode": "h1,\nh2 {\n  color: #6d28d9;\n}",
+      "whyTitle": "Why group with a comma?",
+      "whyExplanation": "The comma means \"and\". Instead of two identical rules, you write one. Less code, and if you change the colour later, you change it in only one place.",
+      "check": {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "cssDeclaration",
+            "file": "styles.css",
+            "selector": "h1",
+            "property": "color",
+            "value": "#6d28d9"
+          },
+          {
+            "kind": "cssDeclaration",
+            "file": "styles.css",
+            "selector": "h2",
+            "property": "color",
+            "value": "#6d28d9"
+          }
+        ]
+      }
+    },
+    {
+      "targetApp": "vscode",
+      "stepId": "style-card",
+      "title": "Style the .card class",
+      "instruction": "Add a rule for .card (with the dot!) and give it background: #f6f3ff;",
+      "file": "styles.css",
+      "expectedCode": ".card {\n  background: #f6f3ff;\n}",
+      "whyTitle": "Why the dot?",
+      "whyExplanation": "The dot tells CSS \"this is a class name, not a tag\". Without it, CSS would look for a <card> tag, find none, and quietly do nothing. Tiny dot, big difference.",
+      "check": {
+        "kind": "cssDeclaration",
+        "file": "styles.css",
+        "selector": ".card",
+        "property": "background",
+        "value": "#f6f3ff"
+      }
+    },
+    {
+      "targetApp": "vscode",
+      "stepId": "style-contact",
+      "title": "Center the contact section by id",
+      "instruction": "Add a rule for #contact and give it text-align: center;",
+      "file": "styles.css",
+      "expectedCode": "#contact {\n  text-align: center;\n}",
+      "whyTitle": "Why use the id here?",
+      "whyExplanation": "There is only one contact section, and it already has id=\"contact\" from your HTML. The hash selects it. It is fine for a one-off, but ids are very strong (100 points), so pros use them sparingly.",
+      "check": {
+        "kind": "cssDeclaration",
+        "file": "styles.css",
+        "selector": "#contact",
+        "property": "text-align",
+        "value": "center"
+      }
+    },
+    {
+      "targetApp": "vscode",
+      "stepId": "nav-links",
+      "title": "Remove underlines from nav links only",
+      "instruction": "Add a rule for nav a (nav, a space, then a) with text-decoration: none;",
+      "file": "styles.css",
+      "expectedCode": "nav a {\n  text-decoration: none;\n}",
+      "whyTitle": "Why \"nav a\" and not just \"a\"?",
+      "whyExplanation": "The space means \"inside\". This rule only touches links inside the nav. Links in your paragraphs keep their underline, so readers can still spot them.",
+      "check": {
+        "kind": "cssDeclaration",
+        "file": "styles.css",
+        "selector": "nav a",
+        "property": "text-decoration",
+        "value": "none"
+      }
+    },
+    {
+      "targetApp": "vscode",
+      "stepId": "nav-hover",
+      "title": "React when the mouse hovers",
+      "instruction": "Add a rule for nav a:hover with text-decoration: underline;",
+      "file": "styles.css",
+      "expectedCode": "nav a:hover {\n  text-decoration: underline;\n}",
+      "whyTitle": "Why give hover feedback?",
+      "whyExplanation": "When something changes under the mouse, people know it is clickable. It is a small \"yes, you can click me\" signal that every good interface gives.",
+      "check": {
+        "kind": "cssDeclaration",
+        "file": "styles.css",
+        "selector": "nav a:hover",
+        "property": "text-decoration",
+        "value": "underline"
+      }
+    },
+    {
+      "stepId": "preview-in-browser",
+      "title": "See it in the browser",
+      "instruction": "Click \"Live Preview\" in the Code Lab (or refresh the page in your own browser) and look at what you built today.",
+      "targetApp": "browser",
+      "uiTarget": "livePreview",
+      "file": "index.html",
+      "whyTitle": "What should I look for?",
+      "whyExplanation": "The font changed everywhere, headings are purple, the project cards have a soft background, the contact section is centred, and nav links underline only when you hover. Six selectors, one page.",
+      "check": {
+        "kind": "manual"
+      }
+    }
+  ],
+  "homework": {
+    "title": "Selector detective",
+    "brief": "Practise picking exactly the right elements. No code is given: read each goal, choose the selector, and Drona checks it as you type.",
+    "tasks": [
+      {
+        "id": "center-footer",
+        "text": "Center the text in the footer using an element selector.",
+        "hint": "The footer has its own tag, so the selector is just its name. The property is the same one you used for #contact.",
+        "file": "styles.css",
+        "check": {
+          "kind": "cssDeclaration",
+          "file": "styles.css",
+          "selector": "footer",
+          "property": "text-align",
+          "value": "center"
+        }
+      },
+      {
+        "id": "bold-skills",
+        "text": "Make only the list items inside the about section bold. Use a descendant selector that starts with the about section's id.",
+        "hint": "Combine the id selector for the about section, a space, and the li tag. The property for boldness is font-weight (try 600).",
+        "file": "styles.css",
+        "check": {
+          "kind": "cssDeclaration",
+          "file": "styles.css",
+          "selector": "#about li",
+          "property": "font-weight"
+        }
+      },
+      {
+        "id": "card-titles",
+        "text": "Give the h3 headings inside your project cards a deep purple colour, like #4c1d95, without changing any other h3.",
+        "hint": "Start with the class selector for the cards, add a space, then the tag of the project titles.",
+        "file": "styles.css",
+        "check": {
+          "kind": "cssDeclaration",
+          "file": "styles.css",
+          "selector": ".card h3",
+          "property": "color"
+        }
+      },
+      {
+        "id": "footer-text",
+        "text": "Make the paragraph inside the footer a soft grey colour, like #6b7280.",
+        "hint": "A descendant selector again: the footer tag, a space, then the paragraph tag. Then set color.",
+        "file": "styles.css",
+        "check": {
+          "kind": "cssDeclaration",
+          "file": "styles.css",
+          "selector": "footer p",
+          "property": "color"
+        }
+      }
+    ]
+  },
+  "starter": {
+    "index.html": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <title>Asha | Portfolio</title>\n  <link rel=\"stylesheet\" href=\"styles.css\">\n</head>\n<body>\n  <header>\n    <nav>\n      <a href=\"#\">Home</a>\n      <a href=\"#about\">About</a>\n      <a href=\"#projects\">Projects</a>\n      <a href=\"#contact\">Contact</a>\n    </nav>\n  </header>\n  <main>\n    <section id=\"about\">\n      <h1>Asha Rao</h1>\n      <p>Hi! I'm learning to build websites, one day at a time. This page is my first real project.</p>\n      <h2>Skills I'm learning</h2>\n      <ul>\n        <li>HTML</li>\n        <li>CSS</li>\n        <li>JavaScript</li>\n        <li>Git</li>\n      </ul>\n      <img src=\"https://picsum.photos/seed/portrait/400/400\" alt=\"Portrait of Asha smiling\">\n    </section>\n    <section id=\"projects\">\n      <h2>Projects</h2>\n      <article>\n        <h3>Navigation bar</h3>\n        <p>My first navbar, built with HTML and Flexbox.</p>\n        <a href=\"#\">View project</a>\n      </article>\n      <article>\n        <h3>Recipe page</h3>\n        <p>A tidy recipe page with lists, images and headings.</p>\n        <a href=\"#\">View project</a>\n      </article>\n      <article>\n        <h3>Task list</h3>\n        <p>A to-do app I am building with JavaScript.</p>\n        <a href=\"#\">View project</a>\n      </article>\n    </section>\n    <section id=\"contact\">\n      <h2>Contact</h2>\n      <p>Want to say hello or work together? Send me an email.</p>\n      <a href=\"mailto:asha@example.com\">Email me</a>\n    </section>\n  </main>\n  <footer>\n    <p>© 2026 Asha Rao</p>\n  </footer>\n</body>\n</html>\n",
+    "styles.css": "nav {\n  display: flex;\n  justify-content: space-between;\n  padding: 16px 24px;\n  background: #f6f3ff;\n}\n\na {\n  color: #6d28d9;\n}\n"
+  },
+  "solution": {
+    "index.html": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <title>Asha | Portfolio</title>\n  <link rel=\"stylesheet\" href=\"styles.css\">\n</head>\n<body>\n  <header>\n    <nav>\n      <a href=\"#\">Home</a>\n      <a href=\"#about\">About</a>\n      <a href=\"#projects\">Projects</a>\n      <a href=\"#contact\">Contact</a>\n    </nav>\n  </header>\n  <main>\n    <section id=\"about\">\n      <h1>Asha Rao</h1>\n      <p>Hi! I'm learning to build websites, one day at a time. This page is my first real project.</p>\n      <h2>Skills I'm learning</h2>\n      <ul>\n        <li>HTML</li>\n        <li>CSS</li>\n        <li>JavaScript</li>\n        <li>Git</li>\n      </ul>\n      <img src=\"https://picsum.photos/seed/portrait/400/400\" alt=\"Portrait of Asha smiling\">\n    </section>\n    <section id=\"projects\">\n      <h2>Projects</h2>\n      <article class=\"card\">\n        <h3>Navigation bar</h3>\n        <p>My first navbar, built with HTML and Flexbox.</p>\n        <a href=\"#\">View project</a>\n      </article>\n      <article class=\"card\">\n        <h3>Recipe page</h3>\n        <p>A tidy recipe page with lists, images and headings.</p>\n        <a href=\"#\">View project</a>\n      </article>\n      <article class=\"card\">\n        <h3>Task list</h3>\n        <p>A to-do app I am building with JavaScript.</p>\n        <a href=\"#\">View project</a>\n      </article>\n    </section>\n    <section id=\"contact\">\n      <h2>Contact</h2>\n      <p>Want to say hello or work together? Send me an email.</p>\n      <a href=\"mailto:asha@example.com\">Email me</a>\n    </section>\n  </main>\n  <footer>\n    <p>© 2026 Asha Rao</p>\n  </footer>\n</body>\n</html>\n",
+    "styles.css": "nav {\n  display: flex;\n  justify-content: space-between;\n  padding: 16px 24px;\n  background: #f6f3ff;\n}\n\na {\n  color: #6d28d9;\n}\n\nbody {\n  font-family: system-ui, sans-serif;\n  color: #1f2937;\n}\n\nh1,\nh2 {\n  color: #6d28d9;\n}\n\n.card {\n  background: #f6f3ff;\n}\n\n#contact {\n  text-align: center;\n}\n\nnav a {\n  text-decoration: none;\n}\n\nnav a:hover {\n  text-decoration: underline;\n}\n\nfooter {\n  text-align: center;\n}\n\n#about li {\n  font-weight: 600;\n}\n\n.card h3 {\n  color: #4c1d95;\n}\n\nfooter p {\n  color: #6b7280;\n}\n"
+  }
+}

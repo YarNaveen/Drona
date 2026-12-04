@@ -58,6 +58,15 @@ function boardText(b: Board): string {
       return `${b.heading}. ${b.caption ?? ''}`;
     case 'compare':
       return `${b.heading}. ${b.left.label}: ${b.left.code} / ${b.right.label}: ${b.right.code}`;
+    case 'live':
+      return `${b.heading}:
+${b.code}`;
+    case 'analogy':
+      return `${b.heading}: ${b.items.map((i) => `${i.title}: ${i.text}`).join('; ')}. ${b.punchline ?? ''}`;
+    case 'steps':
+      return `${b.heading}: ${b.items.map((i) => i.label).join(' → ')}`;
+    case 'quiz':
+      return `${b.heading}: ${b.question} (${b.options.join(' / ')}) Answer: ${b.options[b.answer]}. ${b.explain}`;
   }
 }
 

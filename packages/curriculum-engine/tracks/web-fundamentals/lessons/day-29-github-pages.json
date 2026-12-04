@@ -1,0 +1,500 @@
+{
+  "$schema": "../../../schema/lesson.schema.json",
+  "id": "web-fundamentals-day-29",
+  "track": "web-fundamentals",
+  "day": 29,
+  "title": "Go live with GitHub Pages",
+  "summary": "Publish your portfolio to the internet for free with GitHub Pages, and prepare it like a pro: meta description, Open Graph link previews, a favicon and a friendly 404 page.",
+  "durationMinutes": 45,
+  "lecture": [
+    {
+      "id": "welcome",
+      "gesture": "wave",
+      "say": "Big day! Until now your website only lived on your computer. Today it goes live on the real internet, with an address you can send to anyone. And we'll dress it up so it looks great in search results and chat apps.",
+      "board": {
+        "kind": "title",
+        "heading": "Day 29 · Go live with GitHub Pages",
+        "sub": "hosting · meta tags · Open Graph · favicon · 404"
+      }
+    },
+    {
+      "id": "hosting",
+      "gesture": "point",
+      "say": "What is hosting? Imagine your website is a shop. You made the products at home, but nobody can visit your kitchen. Hosting is renting a shop window on a busy street: a computer that is always on and hands your files to every visitor. GitHub Pages gives you that shop window for free.",
+      "board": {
+        "kind": "analogy",
+        "heading": "Hosting = renting a shop window",
+        "items": [
+          {
+            "icon": "🏠",
+            "title": "Your laptop",
+            "text": "Where you build. When it sleeps, nobody can see your site."
+          },
+          {
+            "icon": "🏪",
+            "title": "A host",
+            "text": "A computer that never sleeps and hands your files to every visitor."
+          },
+          {
+            "icon": "🎁",
+            "title": "GitHub Pages",
+            "text": "A free shop window for repos on GitHub. Perfect for portfolios."
+          }
+        ],
+        "punchline": "Your files on a server that never sleeps = a live website."
+      }
+    },
+    {
+      "id": "pages-settings",
+      "gesture": "point",
+      "say": "Turning it on takes five moves. Open your repo on GitHub and click Settings. In the left menu, click Pages. Under Source, choose Deploy from a branch. Pick the main branch and the root folder, then press Save. Wait about a minute, refresh, and your address appears at the top.",
+      "board": {
+        "kind": "steps",
+        "heading": "Five moves to go live",
+        "items": [
+          {
+            "icon": "⚙️",
+            "label": "Settings",
+            "detail": "the gear tab on your repo page"
+          },
+          {
+            "icon": "📄",
+            "label": "Pages",
+            "detail": "in the left menu"
+          },
+          {
+            "icon": "🌿",
+            "label": "Deploy from a branch",
+            "detail": "in the Source dropdown"
+          },
+          {
+            "icon": "📁",
+            "label": "main / (root)",
+            "detail": "then press Save"
+          },
+          {
+            "icon": "⏱️",
+            "label": "Wait a minute",
+            "detail": "refresh: your link appears at the top"
+          }
+        ]
+      }
+    },
+    {
+      "id": "url-pattern",
+      "gesture": "point",
+      "say": "Your address follows a simple pattern. First your GitHub username, then dot github dot io. Then a slash and the name of your repo. The host serves index dot html automatically, which is why we named our home page that way on day one!",
+      "board": {
+        "kind": "analogy",
+        "heading": "Your address on the internet",
+        "items": [
+          {
+            "icon": "👤",
+            "title": "asha.github.io",
+            "text": "Your username + .github.io: your own street on the internet."
+          },
+          {
+            "icon": "📁",
+            "title": "/portfolio/",
+            "text": "The repo name: which shop on that street."
+          },
+          {
+            "icon": "🏠",
+            "title": "index.html",
+            "text": "Served automatically when someone walks in the door."
+          }
+        ],
+        "punchline": "https://username.github.io/repo-name/"
+      }
+    },
+    {
+      "id": "meta-description",
+      "gesture": "point",
+      "say": "Before we go live, let's prepare the shop window. The meta description tag is a short summary of your page. Search engines often show it right under your title in the results. Without it, they grab random text from your page, which rarely looks good.",
+      "board": {
+        "kind": "live",
+        "heading": "meta description: your search result blurb",
+        "language": "html",
+        "code": "<head>\n  <title>Asha | Portfolio</title>\n  <meta name=\"description\"\n    content=\"Projects and a task list,\n    built with HTML, CSS and JS.\">\n</head>",
+        "preview": "<style>body{margin:0;padding:22px;font:14px/1.45 arial,sans-serif;background:#fff}.box{border:1px solid #e5e7eb;border-radius:10px;padding:14px}.q{border:1px solid #dadce0;border-radius:20px;padding:6px 14px;color:#555;margin-bottom:14px}.u{color:#202124;font-size:12px}.t{color:#1a0dab;font-size:19px;margin:3px 0}.d{color:#4d5156}</style><div class=\"q\">🔍 asha portfolio</div><div class=\"box\"><div class=\"u\">asha.github.io › portfolio</div><div class=\"t\">Asha | Portfolio</div><div class=\"d\">Projects and a task list, built with HTML, CSS and JS.</div></div>",
+        "notes": [
+          {
+            "line": 2,
+            "text": "The title becomes the blue link"
+          },
+          {
+            "line": 3,
+            "text": "name=\"description\" says what this meta is"
+          },
+          {
+            "line": 4,
+            "text": "content is the blurb: aim for under 160 characters"
+          }
+        ]
+      }
+    },
+    {
+      "id": "open-graph",
+      "gesture": "point",
+      "say": "Ever pasted a link into a chat and seen a card with a picture appear? That card comes from Open Graph tags. Og title is the bold headline, og description is the small text, and og image is the picture. Pro tip: a good link preview gets far more clicks when you share your portfolio.",
+      "board": {
+        "kind": "live",
+        "heading": "Open Graph: the link preview card",
+        "language": "html",
+        "code": "<meta property=\"og:title\"\n  content=\"Asha | Portfolio\">\n<meta property=\"og:description\"\n  content=\"Projects and a task list.\">\n<meta property=\"og:image\"\n  content=\"https://picsum.photos/seed/asha/1200/630\">",
+        "preview": "<style>body{margin:0;padding:18px;font:14px/1.4 system-ui,sans-serif;background:#e5ddd5}.msg{background:#dcf8c6;border-radius:10px;padding:8px;max-width:300px;margin-left:auto}.card{background:#fff;border-radius:8px;overflow:hidden;margin-bottom:6px}.card img{display:block;width:100%;height:120px;object-fit:cover}.c{padding:8px 10px}.t{font-weight:700}.d{color:#555;font-size:13px}.l{color:#0969da;font-size:13px}</style><div class=\"msg\"><div class=\"card\"><img src=\"https://picsum.photos/seed/asha/600/315\" alt=\"\"><div class=\"c\"><div class=\"t\">Asha | Portfolio</div><div class=\"d\">Projects and a task list.</div></div></div><div class=\"l\">https://asha.github.io/portfolio/</div></div>",
+        "notes": [
+          {
+            "line": 1,
+            "text": "og:title: the bold headline"
+          },
+          {
+            "line": 3,
+            "text": "og:description: the small text"
+          },
+          {
+            "line": 5,
+            "text": "og:image: the picture (1200 × 630 is the standard size)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "favicon",
+      "gesture": "point",
+      "say": "A favicon is the tiny icon on the browser tab. Without one, your tab shows a boring blank page. Here's a trick: this link tag draws an emoji as the icon, so you don't even need an image file. In your code, type it all on one line.",
+      "board": {
+        "kind": "live",
+        "heading": "A favicon for your browser tab",
+        "language": "html",
+        "code": "<link rel=\"icon\" href=\"data:image/svg+xml,\n  <svg xmlns=%22http://www.w3.org/2000/svg%22\n  viewBox=%220 0 100 100%22>\n  <text y=%22.9em%22 font-size=%2290%22>🚀</text>\n  </svg>\">",
+        "preview": "<style>body{margin:0;padding:24px 16px;font:13px system-ui,sans-serif;background:#dfe3e8}.tabs{display:flex;gap:4px}.tab{display:flex;gap:8px;align-items:center;padding:8px 14px;border-radius:10px 10px 0 0;background:#c9ced6;color:#555}.on{background:#fff;color:#111}.bar{background:#fff;padding:10px 14px;border-radius:0 8px 8px 8px;color:#555}.page{background:#fff;margin-top:10px;border-radius:8px;height:150px;display:grid;place-items:center;font-size:18px;color:#6d28d9}</style><div class=\"tabs\"><div class=\"tab on\">🚀 Asha | Portfolio ✕</div><div class=\"tab\">📄 Untitled ✕</div></div><div class=\"bar\">asha.github.io/portfolio/</div><div class=\"page\">Your tab now has a face!</div>",
+        "notes": [
+          {
+            "line": 1,
+            "text": "rel=\"icon\": this link is the tab icon"
+          },
+          {
+            "line": 4,
+            "text": "Swap the rocket for any emoji you like"
+          }
+        ]
+      }
+    },
+    {
+      "id": "not-found",
+      "gesture": "point",
+      "say": "What happens when someone types a wrong address? GitHub Pages shows a file called 404 dot html, if you have one. Four oh four is the web's code for page not found. A friendly 404 page with a joke and a link home keeps visitors from leaving.",
+      "board": {
+        "kind": "live",
+        "heading": "A friendly 404 page",
+        "language": "html",
+        "code": "<main>\n  <h1>404: page not found</h1>\n  <p>Oops! This page wandered off.</p>\n  <a class=\"btn\" href=\"index.html\">\n    Take me home\n  </a>\n</main>",
+        "preview": "<style>body{margin:0;font:16px/1.6 system-ui,sans-serif;background:#f6f3ff;color:#1f2937;display:grid;place-items:center;height:100vh;text-align:center}h1{color:#6d28d9;margin:0 0 6px}.btn{display:inline-block;margin-top:10px;padding:10px 18px;border-radius:8px;background:#6d28d9;color:#fff;text-decoration:none}</style><main><div style=\"font-size:44px\">🧭</div><h1>404: page not found</h1><p>Oops! This page wandered off.</p><a class=\"btn\" href=\"#\">Take me home</a></main>",
+        "notes": [
+          {
+            "line": 2,
+            "text": "404 is the code for \"not found\""
+          },
+          {
+            "line": 4,
+            "text": "Always give lost visitors a way home"
+          }
+        ]
+      }
+    },
+    {
+      "id": "quiz",
+      "say": "Quick check! Which tag decides the picture in a link preview card? It is the meta tag with the property og image. The description tag is for search results, and the icon link is for the browser tab.",
+      "board": {
+        "kind": "quiz",
+        "heading": "Quick check!",
+        "question": "Which tag picks the picture in a shared link preview?",
+        "options": [
+          "<meta name=\"description\">",
+          "<meta property=\"og:image\">",
+          "<link rel=\"icon\">"
+        ],
+        "answer": 1,
+        "explain": "og:image is the preview picture. rel=\"icon\" is the tiny tab icon."
+      }
+    },
+    {
+      "id": "mission",
+      "gesture": "celebrate",
+      "say": "Your mission: add the meta tags, a favicon and a 404 page, push them, and switch on GitHub Pages. Pro tip: always check your live site on your phone too, because that's where most people will open your link. By the end of this class, you'll have a real website on the real internet!",
+      "board": {
+        "kind": "bullets",
+        "heading": "Your mission today",
+        "items": [
+          "Add a meta description and Open Graph tags",
+          "Give your tab a favicon",
+          "Create a friendly 404.html",
+          "Commit, push, and turn on GitHub Pages",
+          "Open your live site and test it"
+        ]
+      }
+    }
+  ],
+  "steps": [
+    {
+      "stepId": "meta-description",
+      "title": "Write a meta description",
+      "instruction": "In index.html, inside head and right under the title, add a meta tag with name=\"description\" and a one-sentence summary of your site as its content.",
+      "targetApp": "vscode",
+      "file": "index.html",
+      "expectedCode": "<meta name=\"description\" content=\"Asha's portfolio: web projects, a dark mode switch and a task list, built with HTML, CSS and JavaScript.\">",
+      "whyTitle": "How long should it be?",
+      "whyExplanation": "Aim for one or two sentences, under about 160 characters, or search engines cut it off with dots. Write it for humans: it is your ad in the search results.",
+      "check": {
+        "kind": "htmlElement",
+        "file": "index.html",
+        "tag": "meta",
+        "attrs": {
+          "name": "description"
+        }
+      }
+    },
+    {
+      "stepId": "og-title-description",
+      "title": "Open Graph title and description",
+      "instruction": "Below it, add two meta tags: one with property=\"og:title\" and one with property=\"og:description\", each with a content attribute.",
+      "targetApp": "vscode",
+      "file": "index.html",
+      "expectedCode": "<meta property=\"og:title\" content=\"Asha | Portfolio\">\n<meta property=\"og:description\" content=\"Projects and a working task list, built in 30 days.\">",
+      "whyTitle": "Why property and not name?",
+      "whyExplanation": "Open Graph was invented by Facebook and uses property instead of name. Today nearly every chat app and social network reads these tags to build link previews.",
+      "check": {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "htmlElement",
+            "file": "index.html",
+            "tag": "meta",
+            "attrs": {
+              "property": "og:title"
+            }
+          },
+          {
+            "kind": "htmlElement",
+            "file": "index.html",
+            "tag": "meta",
+            "attrs": {
+              "property": "og:description"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "stepId": "og-image",
+      "title": "Choose a preview picture",
+      "instruction": "Add one more meta tag with property=\"og:image\" whose content is a full image address.",
+      "targetApp": "vscode",
+      "file": "index.html",
+      "expectedCode": "<meta property=\"og:image\" content=\"https://picsum.photos/seed/asha/1200/630\">",
+      "whyTitle": "Why a full https address?",
+      "whyExplanation": "Chat apps fetch the picture from their own servers, not from your page, so a short path like images/me.jpg means nothing to them. 1200 by 630 pixels is the size most apps expect.",
+      "check": {
+        "kind": "htmlElement",
+        "file": "index.html",
+        "tag": "meta",
+        "attrs": {
+          "property": "og:image"
+        }
+      }
+    },
+    {
+      "stepId": "favicon",
+      "title": "Add a favicon",
+      "instruction": "Inside head, add a link tag with rel=\"icon\" and the emoji favicon below as its href. Type it all on one line.",
+      "targetApp": "vscode",
+      "file": "index.html",
+      "expectedCode": "<link rel=\"icon\" href=\"data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🚀</text></svg>\">",
+      "whyTitle": "What are all those %22 bits?",
+      "whyExplanation": "%22 is a coded double quote. We cannot use real quotes inside href=\"…\" because the browser would think the attribute ended early. Pros do the same thing in URLs every day.",
+      "check": {
+        "kind": "htmlElement",
+        "file": "index.html",
+        "tag": "link",
+        "attrs": {
+          "rel": "icon"
+        }
+      }
+    },
+    {
+      "stepId": "create-404",
+      "title": "Create 404.html",
+      "instruction": "Create a new file next to index.html and name it exactly 404.html.",
+      "targetApp": "vscode",
+      "uiTarget": "explorer.newFile",
+      "file": "404.html",
+      "whyTitle": "Why that exact name?",
+      "whyExplanation": "GitHub Pages looks for a file called 404.html and shows it whenever a visitor asks for a page that does not exist. Any other name and you get GitHub's plain default page instead.",
+      "check": {
+        "kind": "fileExists",
+        "file": "404.html"
+      }
+    },
+    {
+      "stepId": "build-404",
+      "title": "Build the 404 page",
+      "instruction": "In 404.html, type ! and press Tab for a skeleton. Set the title, link styles.css in head, and inside body add a main containing an h1 that says 404: page not found and a friendly sentence in a p.",
+      "targetApp": "vscode",
+      "file": "404.html",
+      "expectedCode": "<link rel=\"stylesheet\" href=\"styles.css\">\n…\n<main>\n  <h1>404: page not found</h1>\n  <p>Oops! This page wandered off. Even the GPS gave up.</p>\n</main>",
+      "whyTitle": "Why reuse styles.css?",
+      "whyExplanation": "The 404 page should look like part of your site, not a broken corner of the internet. Same stylesheet, same colours, same buttons: that is consistency, and users notice it.",
+      "check": {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "htmlElement",
+            "file": "404.html",
+            "tag": "link",
+            "attrs": {
+              "rel": "stylesheet",
+              "href": "styles.css"
+            }
+          },
+          {
+            "kind": "htmlElement",
+            "file": "404.html",
+            "tag": "h1"
+          }
+        ]
+      }
+    },
+    {
+      "stepId": "link-home",
+      "title": "Show the way home",
+      "instruction": "Under the paragraph in 404.html, add a link with class=\"btn\" to index.html that says Take me home.",
+      "targetApp": "vscode",
+      "file": "404.html",
+      "expectedCode": "<a class=\"btn\" href=\"index.html\">Take me home</a>",
+      "whyTitle": "Why is this link so important?",
+      "whyExplanation": "A lost visitor with no way out simply closes the tab. One button turns a dead end into a second chance. Reusing the btn class makes it match your contact button.",
+      "check": {
+        "kind": "contains",
+        "file": "404.html",
+        "pattern": "<a\\s[^>]*href\\s*=\\s*[\"'](index\\.html|\\./|/[^\"']*)[\"']",
+        "flags": "i",
+        "hint": "Add a link whose href is index.html."
+      }
+    },
+    {
+      "stepId": "push-site",
+      "title": "Commit and push",
+      "instruction": "In your terminal, stage everything, commit with a clear message, and push.",
+      "targetApp": "terminal",
+      "expectedCode": "git add .\ngit commit -m \"Add meta tags, favicon and 404 page\"\ngit push",
+      "whyTitle": "Why push before turning on Pages?",
+      "whyExplanation": "GitHub Pages publishes whatever is on GitHub, not what is on your laptop. Unpushed changes do not exist for the internet yet.",
+      "check": {
+        "kind": "manual"
+      }
+    },
+    {
+      "stepId": "enable-pages",
+      "title": "Turn on GitHub Pages",
+      "instruction": "On your repo page on github.com, click Settings, then Pages in the left menu. Under Source choose Deploy from a branch, pick main and / (root), and click Save.",
+      "targetApp": "browser",
+      "whyTitle": "Why main and root?",
+      "whyExplanation": "Your index.html sits at the top (the root) of the main branch. Pages simply serves those files to the world. Every future git push to main updates the live site automatically.",
+      "check": {
+        "kind": "manual"
+      }
+    },
+    {
+      "stepId": "visit-live",
+      "title": "Visit your live site",
+      "instruction": "After about a minute, refresh the Pages settings and click your link (https://YOUR-USERNAME.github.io/portfolio/). Then add oops to the end of the address to see your 404 page, and open the link on your phone.",
+      "targetApp": "browser",
+      "whyTitle": "Why test a broken address on purpose?",
+      "whyExplanation": "Professionals test the unhappy paths too, not just the happy one. Now you know your 404 page works before a real visitor ever needs it. Congratulations, you are on the internet!",
+      "check": {
+        "kind": "manual"
+      }
+    }
+  ],
+  "homework": {
+    "title": "Be the best-dressed link in the chat",
+    "brief": "Your site is live. Polish how it appears everywhere it is shared. No code given: Drona checks each task as you type.",
+    "tasks": [
+      {
+        "id": "og-url",
+        "text": "Add an Open Graph tag that tells apps the official address of your live site.",
+        "hint": "It works like og:title and og:image. The last part of the property name is the short word for a web address.",
+        "file": "index.html",
+        "check": {
+          "kind": "htmlElement",
+          "file": "index.html",
+          "tag": "meta",
+          "attrs": {
+            "property": "og:url"
+          }
+        }
+      },
+      {
+        "id": "twitter-card",
+        "text": "Ask X (formerly Twitter) to show a large picture card for your link.",
+        "hint": "This one uses name, not property. The name is twitter:card and the value that means \"big picture\" is summary_large_image.",
+        "file": "index.html",
+        "check": {
+          "kind": "htmlElement",
+          "file": "index.html",
+          "tag": "meta",
+          "attrs": {
+            "name": "twitter:card"
+          }
+        }
+      },
+      {
+        "id": "theme-color",
+        "text": "Give mobile browsers a theme colour that matches your accent, so the address bar is tinted on phones.",
+        "hint": "A meta tag whose name is theme-color, with your accent colour as the content.",
+        "file": "index.html",
+        "check": {
+          "kind": "htmlElement",
+          "file": "index.html",
+          "tag": "meta",
+          "attrs": {
+            "name": "theme-color"
+          }
+        }
+      },
+      {
+        "id": "not-found-title",
+        "text": "Give your 404 page its own browser tab title that mentions 404 or \"not found\".",
+        "hint": "The title tag in the head of 404.html is the tab text.",
+        "file": "404.html",
+        "check": {
+          "kind": "contains",
+          "file": "404.html",
+          "pattern": "<title>[^<]*(404|not found)[^<]*</title>",
+          "flags": "i",
+          "hint": "Put 404 or \"not found\" in the title of 404.html."
+        }
+      }
+    ]
+  },
+  "starter": {
+    "index.html": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <title>Asha | Portfolio</title>\n  <link rel=\"stylesheet\" href=\"styles.css\">\n  <script src=\"script.js\" defer></script>\n</head>\n<body>\n  <header>\n    <nav>\n      <a href=\"#\">Home</a>\n      <a href=\"#about\">About</a>\n      <a href=\"#projects\">Projects</a>\n      <a href=\"#tasks\">Tasks</a>\n      <a href=\"#contact\">Contact</a>\n      <button id=\"theme-toggle\" aria-pressed=\"false\">🌙</button>\n    </nav>\n  </header>\n  <main>\n    <section id=\"about\">\n      <h1>Hi, I'm Asha</h1>\n      <p>I'm learning web development and I love building small, useful things.</p>\n      <ul class=\"skills\">\n        <li>HTML</li>\n        <li>CSS</li>\n        <li>JavaScript</li>\n      </ul>\n      <img src=\"https://picsum.photos/seed/portrait/400/400\" alt=\"Portrait of Asha\">\n    </section>\n    <section id=\"projects\">\n      <h2>Projects</h2>\n      <div id=\"project-list\" class=\"projects\"></div>\n    </section>\n    <section id=\"tasks\">\n      <h2>My tasks</h2>\n      <form id=\"task-form\">\n        <label for=\"task-input\">New task</label>\n        <input id=\"task-input\" type=\"text\" placeholder=\"e.g. Learn Git\" required>\n        <button type=\"submit\">Add</button>\n      </form>\n      <p id=\"task-count\">0 tasks left</p>\n      <ul id=\"task-list\"></ul>\n    </section>\n    <section id=\"contact\">\n      <h2>Contact</h2>\n      <p>Want to build something together? Say hello!</p>\n      <a class=\"btn\" href=\"mailto:asha@example.com\">Email me</a>\n    </section>\n  </main>\n  <footer>\n    <p>© 2026 Asha</p>\n  </footer>\n</body>\n</html>\n",
+    "styles.css": ":root {\n  --bg: #ffffff;\n  --text: #1f2937;\n  --accent: #6d28d9;\n  --card: #f6f3ff;\n}\nbody.dark {\n  --bg: #111827;\n  --text: #f3f4f6;\n  --card: #1f2937;\n}\n* { box-sizing: border-box; }\nbody {\n  margin: 0;\n  font-family: system-ui, sans-serif;\n  line-height: 1.6;\n  background: var(--bg);\n  color: var(--text);\n}\nnav {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: center;\n  gap: 16px;\n  padding: 16px 24px;\n  background: var(--card);\n}\na { color: var(--accent); }\nsection { padding: 32px 24px; }\nimg { max-width: 100%; height: auto; border-radius: 12px; }\n.projects { display: grid; gap: 16px; }\n.card { background: var(--card); padding: 16px; border-radius: 12px; }\n.btn { display: inline-block; padding: 12px 20px; border-radius: 8px; background: var(--accent); color: var(--bg); text-decoration: none; }\n.done { text-decoration: line-through; opacity: .6; }\nfooter { padding: 24px; text-align: center; }\n@media (min-width: 768px) {\n  section { max-width: 960px; margin: 0 auto; }\n  .projects { grid-template-columns: repeat(3, 1fr); }\n}\n",
+    "script.js": "const projects = [\n  { title: 'Weather app', text: 'Checks the sky for you.', img: 'https://picsum.photos/seed/weather/600/400' },\n  { title: 'Recipe book', text: 'My favourite dishes.', img: 'https://picsum.photos/seed/recipe/600/400' },\n  { title: 'Travel blog', text: 'Places I have been.', img: 'https://picsum.photos/seed/travel/600/400' },\n];\n\nfunction renderProjects() {\n  document.querySelector('#project-list').innerHTML = projects.map((p) => `\n    <article class=\"card\">\n      <img src=\"${p.img}\" alt=\"Screenshot of ${p.title}\">\n      <h3>${p.title}</h3>\n      <p>${p.text}</p>\n    </article>`).join('');\n}\nrenderProjects();\n\nconst toggle = document.querySelector('#theme-toggle');\ntoggle.addEventListener('click', () => {\n  const dark = document.body.classList.toggle('dark');\n  toggle.setAttribute('aria-pressed', String(dark));\n  toggle.textContent = dark ? '☀️' : '🌙';\n});\n\nconst form = document.querySelector('#task-form');\nconst input = document.querySelector('#task-input');\nconst taskList = document.querySelector('#task-list');\nconst count = document.querySelector('#task-count');\nlet tasks = load();\n\nfunction load() {\n  try {\n    return JSON.parse(localStorage.getItem('tasks')) || [];\n  } catch {\n    return [];\n  }\n}\n\nfunction save() {\n  try {\n    localStorage.setItem('tasks', JSON.stringify(tasks));\n  } catch {\n    // Private mode or full storage: the list still works, it just won't be remembered.\n  }\n}\n\nfunction render() {\n  taskList.innerHTML = '';\n  tasks.forEach((task, i) => {\n    const li = document.createElement('li');\n    li.textContent = task.text + ' ';\n    li.classList.toggle('done', task.done);\n    li.addEventListener('click', () => { task.done = !task.done; update(); });\n    const del = document.createElement('button');\n    del.textContent = '✕';\n    del.setAttribute('aria-label', 'Delete ' + task.text);\n    del.addEventListener('click', (e) => { e.stopPropagation(); tasks.splice(i, 1); update(); });\n    li.append(del);\n    taskList.append(li);\n  });\n  const left = tasks.filter((t) => !t.done).length;\n  count.textContent = left + (left === 1 ? ' task left' : ' tasks left');\n}\n\nfunction update() { save(); render(); }\n\nform.addEventListener('submit', (e) => {\n  e.preventDefault();\n  tasks.push({ text: input.value.trim(), done: false });\n  input.value = '';\n  update();\n});\nrender();\n",
+    ".gitignore": "# Dependencies: downloaded code anyone can reinstall\nnode_modules/\n\n# Mac system files\n.DS_Store\n\n# Secrets: passwords and API keys never go online\n.env\n\n# Log files\n*.log\n\n# Editor settings\n.vscode/\n",
+    "CHANGELOG.md": "# Changelog\n\n## 2026-12-04\n- Add portfolio with projects, dark mode and a task list\n- Update footer year\n- Add .gitignore\n",
+    "README.md": "# Asha's Portfolio\n\nA personal portfolio website with my projects, a dark mode switch and a task list that remembers your to-dos. Built from scratch in 30 days.\n\n![Screenshot of my portfolio](https://picsum.photos/seed/portfolio/600/400)\n\n## Features\n\n- Responsive layout that works on phones and laptops\n- Project cards built with JavaScript\n- Dark mode toggle\n- Task list that saves to localStorage\n\n## Built with\n\n- HTML5\n- CSS3 (Flexbox, Grid, custom properties)\n- JavaScript (no frameworks)\n\n## Live demo\n\n[See it live](https://asha.github.io/portfolio/)\n\n## How to run it\n\nDownload the code and open **index.html** in any browser. No install needed.\n\n## What I learned\n\n- Semantic, accessible HTML\n- Mobile-first CSS\n- DOM events and localStorage\n- Git and GitHub\n\n## License\n\n[MIT](LICENSE)\n",
+    "LICENSE": "MIT License\n\nCopyright (c) 2026 Asha\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n"
+  },
+  "solution": {
+    "index.html": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <title>Asha | Portfolio</title>\n  <meta name=\"description\" content=\"Asha's portfolio: web projects, a dark mode switch and a task list, built with HTML, CSS and JavaScript.\">\n  <meta name=\"theme-color\" content=\"#6d28d9\">\n  <meta property=\"og:title\" content=\"Asha | Portfolio\">\n  <meta property=\"og:description\" content=\"Projects and a working task list, built in 30 days.\">\n  <meta property=\"og:image\" content=\"https://picsum.photos/seed/asha/1200/630\">\n  <meta property=\"og:url\" content=\"https://asha.github.io/portfolio/\">\n  <meta name=\"twitter:card\" content=\"summary_large_image\">\n  <link rel=\"icon\" href=\"data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🚀</text></svg>\">\n  <link rel=\"stylesheet\" href=\"styles.css\">\n  <script src=\"script.js\" defer></script>\n</head>\n<body>\n  <header>\n    <nav>\n      <a href=\"#\">Home</a>\n      <a href=\"#about\">About</a>\n      <a href=\"#projects\">Projects</a>\n      <a href=\"#tasks\">Tasks</a>\n      <a href=\"#contact\">Contact</a>\n      <button id=\"theme-toggle\" aria-pressed=\"false\">🌙</button>\n    </nav>\n  </header>\n  <main>\n    <section id=\"about\">\n      <h1>Hi, I'm Asha</h1>\n      <p>I'm learning web development and I love building small, useful things.</p>\n      <ul class=\"skills\">\n        <li>HTML</li>\n        <li>CSS</li>\n        <li>JavaScript</li>\n      </ul>\n      <img src=\"https://picsum.photos/seed/portrait/400/400\" alt=\"Portrait of Asha\">\n    </section>\n    <section id=\"projects\">\n      <h2>Projects</h2>\n      <div id=\"project-list\" class=\"projects\"></div>\n    </section>\n    <section id=\"tasks\">\n      <h2>My tasks</h2>\n      <form id=\"task-form\">\n        <label for=\"task-input\">New task</label>\n        <input id=\"task-input\" type=\"text\" placeholder=\"e.g. Learn Git\" required>\n        <button type=\"submit\">Add</button>\n      </form>\n      <p id=\"task-count\">0 tasks left</p>\n      <ul id=\"task-list\"></ul>\n    </section>\n    <section id=\"contact\">\n      <h2>Contact</h2>\n      <p>Want to build something together? Say hello!</p>\n      <a class=\"btn\" href=\"mailto:asha@example.com\">Email me</a>\n    </section>\n  </main>\n  <footer>\n    <p>© 2026 Asha</p>\n  </footer>\n</body>\n</html>\n",
+    "styles.css": ":root {\n  --bg: #ffffff;\n  --text: #1f2937;\n  --accent: #6d28d9;\n  --card: #f6f3ff;\n}\nbody.dark {\n  --bg: #111827;\n  --text: #f3f4f6;\n  --card: #1f2937;\n}\n* { box-sizing: border-box; }\nbody {\n  margin: 0;\n  font-family: system-ui, sans-serif;\n  line-height: 1.6;\n  background: var(--bg);\n  color: var(--text);\n}\nnav {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: center;\n  gap: 16px;\n  padding: 16px 24px;\n  background: var(--card);\n}\na { color: var(--accent); }\nsection { padding: 32px 24px; }\nimg { max-width: 100%; height: auto; border-radius: 12px; }\n.projects { display: grid; gap: 16px; }\n.card { background: var(--card); padding: 16px; border-radius: 12px; }\n.btn { display: inline-block; padding: 12px 20px; border-radius: 8px; background: var(--accent); color: var(--bg); text-decoration: none; }\n.done { text-decoration: line-through; opacity: .6; }\nfooter { padding: 24px; text-align: center; }\n@media (min-width: 768px) {\n  section { max-width: 960px; margin: 0 auto; }\n  .projects { grid-template-columns: repeat(3, 1fr); }\n}\n",
+    "script.js": "const projects = [\n  { title: 'Weather app', text: 'Checks the sky for you.', img: 'https://picsum.photos/seed/weather/600/400' },\n  { title: 'Recipe book', text: 'My favourite dishes.', img: 'https://picsum.photos/seed/recipe/600/400' },\n  { title: 'Travel blog', text: 'Places I have been.', img: 'https://picsum.photos/seed/travel/600/400' },\n];\n\nfunction renderProjects() {\n  document.querySelector('#project-list').innerHTML = projects.map((p) => `\n    <article class=\"card\">\n      <img src=\"${p.img}\" alt=\"Screenshot of ${p.title}\">\n      <h3>${p.title}</h3>\n      <p>${p.text}</p>\n    </article>`).join('');\n}\nrenderProjects();\n\nconst toggle = document.querySelector('#theme-toggle');\ntoggle.addEventListener('click', () => {\n  const dark = document.body.classList.toggle('dark');\n  toggle.setAttribute('aria-pressed', String(dark));\n  toggle.textContent = dark ? '☀️' : '🌙';\n});\n\nconst form = document.querySelector('#task-form');\nconst input = document.querySelector('#task-input');\nconst taskList = document.querySelector('#task-list');\nconst count = document.querySelector('#task-count');\nlet tasks = load();\n\nfunction load() {\n  try {\n    return JSON.parse(localStorage.getItem('tasks')) || [];\n  } catch {\n    return [];\n  }\n}\n\nfunction save() {\n  try {\n    localStorage.setItem('tasks', JSON.stringify(tasks));\n  } catch {\n    // Private mode or full storage: the list still works, it just won't be remembered.\n  }\n}\n\nfunction render() {\n  taskList.innerHTML = '';\n  tasks.forEach((task, i) => {\n    const li = document.createElement('li');\n    li.textContent = task.text + ' ';\n    li.classList.toggle('done', task.done);\n    li.addEventListener('click', () => { task.done = !task.done; update(); });\n    const del = document.createElement('button');\n    del.textContent = '✕';\n    del.setAttribute('aria-label', 'Delete ' + task.text);\n    del.addEventListener('click', (e) => { e.stopPropagation(); tasks.splice(i, 1); update(); });\n    li.append(del);\n    taskList.append(li);\n  });\n  const left = tasks.filter((t) => !t.done).length;\n  count.textContent = left + (left === 1 ? ' task left' : ' tasks left');\n}\n\nfunction update() { save(); render(); }\n\nform.addEventListener('submit', (e) => {\n  e.preventDefault();\n  tasks.push({ text: input.value.trim(), done: false });\n  input.value = '';\n  update();\n});\nrender();\n",
+    ".gitignore": "# Dependencies: downloaded code anyone can reinstall\nnode_modules/\n\n# Mac system files\n.DS_Store\n\n# Secrets: passwords and API keys never go online\n.env\n\n# Log files\n*.log\n\n# Editor settings\n.vscode/\n",
+    "CHANGELOG.md": "# Changelog\n\n## 2026-12-04\n- Add portfolio with projects, dark mode and a task list\n- Update footer year\n- Add .gitignore\n",
+    "README.md": "# Asha's Portfolio\n\nA personal portfolio website with my projects, a dark mode switch and a task list that remembers your to-dos. Built from scratch in 30 days.\n\n![Screenshot of my portfolio](https://picsum.photos/seed/portfolio/600/400)\n\n## Features\n\n- Responsive layout that works on phones and laptops\n- Project cards built with JavaScript\n- Dark mode toggle\n- Task list that saves to localStorage\n\n## Built with\n\n- HTML5\n- CSS3 (Flexbox, Grid, custom properties)\n- JavaScript (no frameworks)\n\n## Live demo\n\n[See it live](https://asha.github.io/portfolio/)\n\n## How to run it\n\nDownload the code and open **index.html** in any browser. No install needed.\n\n## What I learned\n\n- Semantic, accessible HTML\n- Mobile-first CSS\n- DOM events and localStorage\n- Git and GitHub\n\n## License\n\n[MIT](LICENSE)\n",
+    "LICENSE": "MIT License\n\nCopyright (c) 2026 Asha\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
+    "404.html": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <title>404 · Page not found | Asha</title>\n  <link rel=\"stylesheet\" href=\"styles.css\">\n  <link rel=\"icon\" href=\"data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🚀</text></svg>\">\n</head>\n<body>\n  <main>\n    <section>\n      <h1>404: page not found</h1>\n      <p>Oops! This page wandered off. Even the GPS gave up.</p>\n      <a class=\"btn\" href=\"index.html\">Take me home</a>\n    </section>\n  </main>\n</body>\n</html>\n"
+  }
+}

@@ -1,0 +1,494 @@
+{
+  "$schema": "../../../schema/lesson.schema.json",
+  "id": "web-fundamentals-day-25",
+  "track": "web-fundamentals",
+  "day": 25,
+  "title": "Local storage",
+  "summary": "Give your task list a memory. Keep tasks in an array, save it to the browser's notebook with localStorage and JSON.stringify, load it back with JSON.parse, and wrap it all in try/catch like a pro.",
+  "durationMinutes": 45,
+  "lecture": [
+    {
+      "id": "welcome",
+      "gesture": "wave",
+      "say": "Welcome back! Try this: add a task to your list, then refresh the page. Gone! Your app has the memory of a goldfish. Today we give it a notebook, so your tasks are still there tomorrow.",
+      "board": {
+        "kind": "title",
+        "heading": "Day 25 · Local storage",
+        "sub": "setItem · getItem · JSON · try/catch"
+      }
+    },
+    {
+      "id": "notebook",
+      "gesture": "point",
+      "say": "Every browser keeps a little notebook for each website, called localStorage. Your page can write a note in it, and read it back later, even after a refresh or a restart. Each note has a name, called a key, and some text, called a value. It lives on the visitor's computer, not on a server.",
+      "board": {
+        "kind": "analogy",
+        "heading": "localStorage is the browser's notebook",
+        "items": [
+          {
+            "icon": "📓",
+            "title": "The notebook",
+            "text": "One per website, kept by the browser on the visitor's computer."
+          },
+          {
+            "icon": "🏷️",
+            "title": "Key",
+            "text": "The name of the page you write on, like \"tasks\" or \"theme\"."
+          },
+          {
+            "icon": "✏️",
+            "title": "Value",
+            "text": "What you write on it. Always plain text."
+          }
+        ],
+        "punchline": "Write with setItem, read with getItem. It survives a refresh."
+      }
+    },
+    {
+      "id": "set-get",
+      "gesture": "point",
+      "say": "Two methods do almost everything. setItem writes a value under a key. getItem reads it back, or gives you null if that page of the notebook is empty. Type your name on the board, press Save, then press Read. In a locked down preview the browser may hide the real notebook, so this demo keeps a pretend one.",
+      "board": {
+        "kind": "live",
+        "heading": "setItem writes, getItem reads",
+        "language": "js",
+        "code": "// write a note\nlocalStorage.setItem(\"name\", \"Asha\");\n\n// read it back, even after a refresh\nconst name = localStorage.getItem(\"name\");\nconsole.log(name); // \"Asha\"",
+        "preview": "<style>body{font:15px system-ui,sans-serif;margin:0;padding:16px;background:#faf9ff;color:#1c1830}button{font:inherit;padding:8px 14px;border:0;border-radius:8px;background:#6d28d9;color:#fff;cursor:pointer}h1,h2,h3{margin:0 0 8px;color:#6d28d9}input{font:inherit;padding:8px;border:2px solid #c4b5fd;border-radius:8px}.row{display:flex;gap:8px;margin:10px 0}#out{padding:12px;background:#fff;border-radius:10px;border:2px dashed #c4b5fd}</style><h3>📓 The notebook</h3><div class=\"row\"><input id=\"n\" value=\"Asha\"><button id=\"save\">Save</button><button id=\"read\">Read</button></div><p id=\"out\">Notebook page \"name\": (not read yet)</p><script>let memory={};const store={get(k){try{return localStorage.getItem(k);}catch(e){return k in memory?memory[k]:null;}},set(k,v){try{localStorage.setItem(k,v);}catch(e){memory[k]=String(v);}}};const out=document.querySelector(\"#out\");document.querySelector(\"#save\").addEventListener(\"click\",function(){store.set(\"name\",document.querySelector(\"#n\").value);out.textContent=\"✏️ Saved under the key \\\"name\\\".\";});document.querySelector(\"#read\").addEventListener(\"click\",function(){out.textContent=\"📖 getItem(\\\"name\\\") gives: \"+store.get(\"name\");});</script>",
+        "notes": [
+          {
+            "line": 2,
+            "text": "Key \"name\", value \"Asha\""
+          },
+          {
+            "line": 5,
+            "text": "Read the page called \"name\""
+          },
+          {
+            "line": 6,
+            "text": "null if nothing was ever saved"
+          }
+        ]
+      }
+    },
+    {
+      "id": "only-text",
+      "gesture": "point",
+      "say": "There's one catch. The notebook only stores text. Hand it an array and it scribbles the useless words object Object. So we translate first. JSON dot stringify turns an array into text, and JSON dot parse turns that text back into a real array.",
+      "board": {
+        "kind": "steps",
+        "heading": "The notebook only stores text",
+        "items": [
+          {
+            "icon": "📦",
+            "label": "Your array",
+            "detail": "[{ text: \"Learn JS\", done: false }]"
+          },
+          {
+            "icon": "📝",
+            "label": "JSON.stringify()",
+            "detail": "turns it into one long string of text"
+          },
+          {
+            "icon": "📓",
+            "label": "localStorage",
+            "detail": "happily stores the text"
+          },
+          {
+            "icon": "📦",
+            "label": "JSON.parse()",
+            "detail": "turns the text back into an array"
+          }
+        ]
+      }
+    },
+    {
+      "id": "json-live",
+      "gesture": "point",
+      "say": "Let's watch the translation happen. Press the button. The array becomes a string, you can see the quotes and brackets, and parse turns it back into an array we can loop over. JSON stands for JavaScript Object Notation, and almost every web API in the world speaks it.",
+      "board": {
+        "kind": "live",
+        "heading": "JSON: array → text → array",
+        "language": "js",
+        "code": "const tasks = [{ text: \"Learn JS\", done: false }];\n\nconst text = JSON.stringify(tasks);\nconsole.log(typeof text); // \"string\"\n\nconst back = JSON.parse(text);\nconsole.log(back[0].text); // \"Learn JS\"",
+        "preview": "<style>body{font:15px system-ui,sans-serif;margin:0;padding:16px;background:#faf9ff;color:#1c1830}button{font:inherit;padding:8px 14px;border:0;border-radius:8px;background:#6d28d9;color:#fff;cursor:pointer}h1,h2,h3{margin:0 0 8px;color:#6d28d9}pre{background:#1c1830;color:#ede9fe;padding:12px;border-radius:10px;white-space:pre-wrap;font-size:13px;margin:8px 0}</style><button id=\"go\">Translate</button><pre id=\"a\">tasks is an array…</pre><pre id=\"b\"></pre><script>document.querySelector(\"#go\").addEventListener(\"click\",function(){const tasks=[{text:\"Learn JS\",done:false}];const text=JSON.stringify(tasks);const back=JSON.parse(text);document.querySelector(\"#a\").textContent=\"stringify → \"+typeof text+\":\\n\"+text;document.querySelector(\"#b\").textContent=\"parse → back[0].text is \\\"\"+back[0].text+\"\\\"\";});</script>",
+        "notes": [
+          {
+            "line": 1,
+            "text": "A real array of task objects"
+          },
+          {
+            "line": 3,
+            "text": "Array → text the notebook can keep"
+          },
+          {
+            "line": 6,
+            "text": "Text → a real array again"
+          }
+        ]
+      }
+    },
+    {
+      "id": "try-catch",
+      "gesture": "point",
+      "say": "Sometimes the notebook is locked. Private browsing, a full disk, or a sandboxed preview like our Code Lab can make localStorage throw an error. An uncaught error stops your whole script. So pros wrap it in try and catch: try this, and if it fails, catch the error and carry on.",
+      "board": {
+        "kind": "compare",
+        "heading": "try/catch: a safety net",
+        "left": {
+          "label": "Risky",
+          "code": "localStorage.setItem(\"tasks\", data);\nrenderTasks();",
+          "caption": "If storage is locked, the script crashes here."
+        },
+        "right": {
+          "label": "Pro",
+          "code": "try {\n  localStorage.setItem(\"tasks\", data);\n} catch (error) {\n  console.warn(\"Could not save\", error);\n}\nrenderTasks();",
+          "caption": "The app keeps working, with or without storage."
+        }
+      }
+    },
+    {
+      "id": "array-first",
+      "gesture": "point",
+      "say": "Here is the big idea of today. Instead of the page being the truth, an array called tasks is the truth. To add a task, we push it into the array, save the array, then render: wipe the list and redraw it from the array. Add a few tasks on the board and peek at the array underneath.",
+      "board": {
+        "kind": "live",
+        "heading": "The array is the truth, the page is a drawing",
+        "language": "js",
+        "code": "let tasks = [];\n\nfunction renderTasks() {\n  taskList.innerHTML = \"\";\n  for (const task of tasks) {\n    const li = document.createElement(\"li\");\n    li.textContent = task.text;\n    taskList.append(li);\n  }\n}",
+        "preview": "<style>body{font:15px system-ui,sans-serif;margin:0;padding:16px;background:#faf9ff;color:#1c1830}button{font:inherit;padding:8px 14px;border:0;border-radius:8px;background:#6d28d9;color:#fff;cursor:pointer}h1,h2,h3{margin:0 0 8px;color:#6d28d9}input{font:inherit;padding:8px;border:2px solid #c4b5fd;border-radius:8px;flex:1}form{display:flex;gap:8px}pre{background:#1c1830;color:#ede9fe;padding:10px;border-radius:10px;font-size:12px;white-space:pre-wrap}</style><form><input placeholder=\"New task\"><button>Add</button></form><ul id=\"list\"></ul><pre id=\"raw\">tasks = []</pre><script>let tasks=[];const input=document.querySelector(\"input\");const taskList=document.querySelector(\"#list\");function renderTasks(){taskList.innerHTML=\"\";for(const task of tasks){const li=document.createElement(\"li\");li.textContent=task.text;taskList.append(li);}document.querySelector(\"#raw\").textContent=\"tasks = \"+JSON.stringify(tasks);}document.querySelector(\"button\").addEventListener(\"click\",function(e){e.preventDefault();const text=input.value.trim();if(!text)return;tasks.push({text:text,done:false});renderTasks();input.value=\"\";input.focus();});</script>",
+        "notes": [
+          {
+            "line": 1,
+            "text": "The single source of truth"
+          },
+          {
+            "line": 4,
+            "text": "Wipe the old drawing"
+          },
+          {
+            "line": 5,
+            "text": "Redraw every task from the array"
+          }
+        ]
+      }
+    },
+    {
+      "id": "quiz",
+      "say": "Quick check! What does localStorage dot getItem return when nothing was ever saved under that key? It returns null, which means nothing here. That's why we check before we parse.",
+      "board": {
+        "kind": "quiz",
+        "heading": "Quick check!",
+        "question": "localStorage.getItem(\"tasks\") when nothing was ever saved returns…",
+        "options": [
+          "An empty array []",
+          "null",
+          "An error"
+        ],
+        "answer": 1,
+        "explain": "null means \"this page of the notebook is blank\". Check for it before JSON.parse."
+      }
+    },
+    {
+      "id": "todays-code",
+      "gesture": "point",
+      "say": "Here is today's save function. It turns the array into text and writes it under the key tasks, inside a safety net. We will call it every time the array changes. Loading is the mirror image: getItem, then JSON dot parse.",
+      "board": {
+        "kind": "code",
+        "heading": "Saving, the professional way",
+        "language": "js",
+        "code": "function saveTasks() {\n  try {\n    const data = JSON.stringify(tasks);\n    localStorage.setItem(\"tasks\", data);\n  } catch (error) {\n    console.warn(\"Could not save tasks:\", error);\n  }\n}",
+        "notes": [
+          {
+            "line": 1,
+            "text": "One job, one clear name"
+          },
+          {
+            "line": 3,
+            "text": "Array → text the notebook can keep"
+          },
+          {
+            "line": 4,
+            "text": "Write it under the key \"tasks\""
+          },
+          {
+            "line": 5,
+            "text": "If storage is locked, don't crash"
+          }
+        ]
+      }
+    },
+    {
+      "id": "mission",
+      "gesture": "celebrate",
+      "say": "Your mission: keep the tasks in an array, save it after every change, and load it when the page opens. Pro tip: in the browser's developer tools, the Application tab shows the notebook, so you can see your saved tasks with your own eyes. Let's go!",
+      "board": {
+        "kind": "bullets",
+        "heading": "Your mission today",
+        "items": [
+          "Keep tasks in a tasks array",
+          "saveTasks(): JSON.stringify + setItem",
+          "renderTasks(): draw the list from the array",
+          "On load: getItem + JSON.parse, then render",
+          "Wrap storage in try/catch"
+        ]
+      }
+    }
+  ],
+  "steps": [
+    {
+      "stepId": "tasks-array",
+      "title": "Create the tasks array",
+      "instruction": "In script.js, change the comment above the task code to // Days 24-25: the task list, saved in localStorage. Then, below the three task consts, add: let tasks = [];",
+      "targetApp": "vscode",
+      "file": "script.js",
+      "expectedCode": "let tasks = [];",
+      "whyTitle": "Why let and not const?",
+      "whyExplanation": "Later we will replace the whole array with the one loaded from the notebook. let allows that. The array is now the single source of truth: the page is just a drawing of it.",
+      "check": {
+        "kind": "contains",
+        "file": "script.js",
+        "pattern": "let\\s+tasks\\s*=\\s*\\[\\s*\\]",
+        "hint": "Write let tasks = []; below the three task consts."
+      }
+    },
+    {
+      "stepId": "save-function",
+      "title": "Write saveTasks()",
+      "instruction": "Below the array, write a function saveTasks that, inside try, turns tasks into text with const data = JSON.stringify(tasks); and saves it with localStorage.setItem(\"tasks\", data); and in catch logs a warning.",
+      "targetApp": "vscode",
+      "file": "script.js",
+      "expectedCode": "function saveTasks() {\n  try {\n    const data = JSON.stringify(tasks);\n    localStorage.setItem(\"tasks\", data);\n  } catch (error) {\n    console.warn(\"Could not save tasks:\", error);\n  }\n}",
+      "whyTitle": "Why the try/catch?",
+      "whyExplanation": "Private browsing, a full disk or a sandboxed preview can lock the notebook and make setItem throw. Without a safety net, one error stops your whole script. With it, the app keeps working.",
+      "check": {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "contains",
+            "file": "script.js",
+            "pattern": "JSON\\.stringify\\(\\s*tasks\\s*\\)",
+            "hint": "Turn the array into text with const data = JSON.stringify(tasks);"
+          },
+          {
+            "kind": "contains",
+            "file": "script.js",
+            "pattern": "localStorage\\.setItem\\(\\s*['\"`]tasks['\"`]\\s*,",
+            "hint": "Save it with localStorage.setItem(\"tasks\", data);"
+          },
+          {
+            "kind": "contains",
+            "file": "script.js",
+            "pattern": "catch\\s*\\(",
+            "hint": "Add a catch (error) { ... } block after the try."
+          }
+        ]
+      }
+    },
+    {
+      "stepId": "render-function",
+      "title": "Write renderTasks()",
+      "instruction": "Below saveTasks, write a function renderTasks that empties taskList with taskList.innerHTML = \"\"; and then loops over tasks, creating an li for each one with task.text.",
+      "targetApp": "vscode",
+      "file": "script.js",
+      "expectedCode": "function renderTasks() {\n  taskList.innerHTML = \"\";\n  for (const task of tasks) {\n    const li = document.createElement(\"li\");\n    li.textContent = task.text;\n    taskList.append(li);\n  }\n}",
+      "whyTitle": "Why wipe the list first?",
+      "whyExplanation": "If we did not, every render would add the whole list again under the old one. Wipe, then redraw from the array: simple and always correct. Big frameworks like React work on this very idea.",
+      "check": {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "contains",
+            "file": "script.js",
+            "pattern": "function\\s+renderTasks\\s*\\(",
+            "hint": "Start with function renderTasks() {"
+          },
+          {
+            "kind": "contains",
+            "file": "script.js",
+            "pattern": "taskList\\.innerHTML\\s*=\\s*(\"\"|''|``)",
+            "hint": "Begin the function with taskList.innerHTML = \"\"; to wipe the old list."
+          },
+          {
+            "kind": "contains",
+            "file": "script.js",
+            "pattern": "task\\.text",
+            "hint": "Inside the loop, use task.text for the li's textContent."
+          }
+        ]
+      }
+    },
+    {
+      "stepId": "push-task",
+      "title": "Push new tasks into the array",
+      "instruction": "In the submit handler, delete the three lines that create and append the li. In their place, add: tasks.push({ text: text, done: false });",
+      "targetApp": "vscode",
+      "file": "script.js",
+      "expectedCode": "  tasks.push({ text: text, done: false });",
+      "whyTitle": "Why an object with done?",
+      "whyExplanation": "Each task is more than words: soon it will be finished or not. An object lets one task carry several facts. We plan done now so Day 26 is easy.",
+      "check": {
+        "kind": "contains",
+        "file": "script.js",
+        "pattern": "tasks\\.push\\(\\s*\\{\\s*text",
+        "hint": "Write tasks.push({ text: text, done: false }); inside the submit handler."
+      }
+    },
+    {
+      "stepId": "save-and-render",
+      "title": "Save, then redraw",
+      "instruction": "Right after the push, call saveTasks(); and then renderTasks();",
+      "targetApp": "vscode",
+      "file": "script.js",
+      "expectedCode": "  saveTasks();\n  renderTasks();",
+      "whyTitle": "Why always in this order?",
+      "whyExplanation": "Change the array, save the array, draw the array. Following the same three beats every time is what keeps the page, the notebook and the data in sync.",
+      "check": {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "contains",
+            "file": "script.js",
+            "pattern": "^\\s+saveTasks\\(\\s*\\)",
+            "flags": "m",
+            "hint": "Inside the submit handler, call saveTasks(); after the push."
+          },
+          {
+            "kind": "contains",
+            "file": "script.js",
+            "pattern": "^\\s+renderTasks\\(\\s*\\)",
+            "flags": "m",
+            "hint": "Then call renderTasks(); inside the handler."
+          }
+        ]
+      }
+    },
+    {
+      "stepId": "load-tasks",
+      "title": "Read the notebook on load",
+      "instruction": "At the bottom of script.js, inside try, read localStorage.getItem(\"tasks\"); and if something was saved, set tasks = JSON.parse(saved);. In catch, log a warning.",
+      "targetApp": "vscode",
+      "file": "script.js",
+      "expectedCode": "try {\n  const saved = localStorage.getItem(\"tasks\");\n  if (saved) {\n    tasks = JSON.parse(saved);\n  }\n} catch (error) {\n  console.warn(\"Could not load tasks:\", error);\n}",
+      "whyTitle": "Why check if (saved)?",
+      "whyExplanation": "On a first visit the notebook page is blank and getItem returns null. Checking first means we only parse real text, and a new visitor simply starts with an empty list.",
+      "check": {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "contains",
+            "file": "script.js",
+            "pattern": "localStorage\\.getItem\\(\\s*['\"`]tasks['\"`]\\s*\\)",
+            "hint": "Read the notebook with localStorage.getItem(\"tasks\")."
+          },
+          {
+            "kind": "contains",
+            "file": "script.js",
+            "pattern": "tasks\\s*=\\s*JSON\\.parse\\(",
+            "hint": "Turn the text back into an array with tasks = JSON.parse(saved);"
+          },
+          {
+            "kind": "contains",
+            "file": "script.js",
+            "pattern": "try\\s*\\{\\s*const\\s+\\w+\\s*=\\s*localStorage\\.getItem",
+            "hint": "Wrap the getItem line in try { ... }."
+          }
+        ]
+      }
+    },
+    {
+      "stepId": "render-on-load",
+      "title": "Draw the saved tasks",
+      "instruction": "On the very last line of script.js, not indented, call renderTasks();",
+      "targetApp": "vscode",
+      "file": "script.js",
+      "expectedCode": "renderTasks();",
+      "whyTitle": "Why call it here too?",
+      "whyExplanation": "Loading fills the array, but nobody has drawn it yet. One call at startup paints yesterday's tasks the moment the page opens.",
+      "check": {
+        "kind": "contains",
+        "file": "script.js",
+        "pattern": "^renderTasks\\(\\s*\\)",
+        "flags": "m",
+        "hint": "Add renderTasks(); on its own line at the very bottom, with no spaces in front."
+      }
+    },
+    {
+      "stepId": "see-it-live",
+      "title": "Try it in the live preview",
+      "instruction": "Add two tasks in the live preview, then press Run again. If the preview lets the page use storage, your tasks come back. If it keeps the notebook locked, the page still works thanks to try/catch, and on your published site it will remember.",
+      "targetApp": "browser",
+      "uiTarget": "livePreview",
+      "file": "index.html",
+      "whyTitle": "How do I see the notebook?",
+      "whyExplanation": "In a normal browser, open DevTools (F12), go to the Application tab and click Local Storage. You will see the key tasks and your array, written as JSON text.",
+      "check": {
+        "kind": "manual"
+      }
+    }
+  ],
+  "homework": {
+    "title": "Remember more things",
+    "brief": "Your tasks survive a refresh. Now use the notebook on your own, with no code given. Drona checks each task as you type.",
+    "tasks": [
+      {
+        "id": "save-theme",
+        "text": "Make dark mode remembered: every time the theme is toggled, save it in localStorage under the key \"theme\".",
+        "hint": "Inside toggleTheme, write to the notebook. document.body.className is \"dark\" when dark mode is on. Wrap it in try/catch.",
+        "file": "script.js",
+        "check": {
+          "kind": "contains",
+          "file": "script.js",
+          "pattern": "localStorage\\.setItem\\(\\s*['\"`]theme['\"`]",
+          "hint": "Inside toggleTheme, call localStorage.setItem(\"theme\", ...)."
+        }
+      },
+      {
+        "id": "load-theme",
+        "text": "When the page opens, read the saved theme and switch dark mode on if it was \"dark\".",
+        "hint": "Read the \"theme\" key and compare it with \"dark\". If it matches, you already have a function that switches the theme!",
+        "file": "script.js",
+        "check": {
+          "kind": "contains",
+          "file": "script.js",
+          "pattern": "localStorage\\.getItem\\(\\s*['\"`]theme['\"`]\\s*\\)",
+          "hint": "Read the saved theme with localStorage.getItem(\"theme\")."
+        }
+      },
+      {
+        "id": "clear-all",
+        "text": "Add a \"Clear all\" button with the id clear-tasks under the task list. Clicking it empties the array, saves and redraws.",
+        "hint": "Use type=\"button\" in the HTML. In JavaScript: give the button a click listener, set the array back to empty, then the same two calls you make after adding a task.",
+        "file": "script.js",
+        "check": {
+          "kind": "all",
+          "checks": [
+            {
+              "kind": "htmlElement",
+              "file": "index.html",
+              "tag": "button",
+              "attrs": {
+                "id": "clear-tasks"
+              }
+            },
+            {
+              "kind": "contains",
+              "file": "script.js",
+              "pattern": "(?<!let\\s+)\\btasks\\s*=\\s*\\[\\s*\\]",
+              "hint": "Inside the click handler, set tasks = []; then save and render."
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "starter": {
+    "index.html": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <title>Asha | Portfolio</title>\n  <link rel=\"stylesheet\" href=\"styles.css\">\n  <script src=\"script.js\" defer></script>\n</head>\n<body>\n  <header>\n    <nav>\n      <a href=\"#\">Home</a>\n      <a href=\"#about\">About</a>\n      <a href=\"#projects\">Projects</a>\n      <a href=\"#tasks\">Tasks</a>\n      <a href=\"#contact\">Contact</a>\n    </nav>\n    <button id=\"theme-toggle\" type=\"button\" aria-pressed=\"false\">🌙 Dark mode</button>\n  </header>\n  <main>\n    <section id=\"about\">\n      <h1>Hi, I'm Asha</h1>\n      <p class=\"intro\">I'm learning to build websites, one line at a time.</p>\n      <h2>Skills</h2>\n      <ul class=\"skills\">\n        <li>HTML</li>\n        <li>CSS</li>\n        <li>JavaScript</li>\n        <li>Git</li>\n        <li>Problem solving</li>\n      </ul>\n      <img src=\"https://picsum.photos/seed/asha/600/400\" alt=\"Asha smiling at her laptop\">\n    </section>\n    <section id=\"projects\">\n      <h2>Projects</h2>\n      <div id=\"project-list\" class=\"projects\"></div>\n    </section>\n    <section id=\"playground\">\n      <h2>Playground</h2>\n      <p id=\"greeting\"></p>\n    </section>\n    <section id=\"tasks\">\n      <h2>My tasks</h2>\n      <form id=\"task-form\">\n        <label for=\"task-input\">New task</label>\n        <input id=\"task-input\" type=\"text\" placeholder=\"e.g. Practise flexbox\" required>\n        <button type=\"submit\">Add</button>\n      </form>\n      <ul id=\"task-list\"></ul>\n    </section>\n    <section id=\"contact\">\n      <h2>Contact</h2>\n      <p>Want to build something together? Say hello!</p>\n      <a class=\"btn\" href=\"mailto:asha@example.com\">Email me</a>\n    </section>\n  </main>\n  <footer>\n    <p>© 2026 Asha</p>\n  </footer>\n</body>\n</html>\n",
+    "styles.css": "* { box-sizing: border-box; }\n\n:root {\n  --brand: #6d28d9;\n  --text: #1c1830;\n  --bg: #faf9ff;\n  --card: #ffffff;\n}\n\nbody {\n  margin: 0;\n  font-family: system-ui, sans-serif;\n  color: var(--text);\n  background: var(--bg);\n  transition: background 0.3s, color 0.3s;\n}\n\nnav { display: flex; gap: 16px; justify-content: space-between; padding: 16px 24px; }\nnav a { color: var(--brand); }\nmain { max-width: 960px; margin: 0 auto; padding: 0 16px; }\n\n.projects {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));\n  gap: 24px;\n}\n\n.card { background: var(--card); padding: 20px; border-radius: 12px; }\n.btn { display: inline-block; padding: 12px 20px; background: var(--brand); color: #fff; border-radius: 8px; }\nimg { max-width: 100%; border-radius: 12px; }\n\n@media (min-width: 768px) {\n  h1 { font-size: 3rem; }\n}\n\n.highlight {\n  background: #ede9fe;\n  color: #4c1d95;\n  border-radius: 6px;\n  padding: 0 6px;\n}\n\nheader {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  padding-right: 24px;\n}\n\nbody.dark {\n  --brand: #a78bfa;\n  --text: #ede9fe;\n  --bg: #15121f;\n  --card: #221d33;\n}\n\n#task-form {\n  display: flex;\n  gap: 8px;\n}\n\n#task-input {\n  flex: 1;\n}\n",
+    "script.js": "const projects = [\n  { title: \"Navbar\", description: \"My first flexbox navigation bar.\", link: \"#\", isNew: false },\n  { title: \"Recipe page\", description: \"A tasty page built with semantic HTML.\", link: \"#\", isNew: false },\n  { title: \"Task list\", description: \"A to-do app powered by JavaScript.\", link: \"#tasks\", isNew: true },\n];\n\nfunction renderProjects(list) {\n  const container = document.querySelector(\"#project-list\");\n  let html = \"\";\n  for (const project of list) {\n    const badge = project.isNew ? \"<span>New!</span>\" : \"\";\n    html += `\n      <article class=\"card\">\n        <h3>${project.title} ${badge}</h3>\n        <p>${project.description}</p>\n        <a href=\"${project.link}\">View project</a>\n      </article>`;\n  }\n  container.innerHTML = html;\n}\n\nrenderProjects(projects);\n\nconst hour = new Date().getHours();\nlet message;\nif (hour < 12) {\n  message = \"Good morning! Thanks for visiting.\";\n} else if (hour < 18) {\n  message = \"Good afternoon! Thanks for visiting.\";\n} else {\n  message = \"Good evening! Thanks for visiting.\";\n}\ndocument.querySelector(\"#greeting\").textContent = message;\n\n// Day 22: talking to the page\nconst heading = document.querySelector(\"h1\");\nheading.innerHTML =\n  `Hi, I'm <span class=\"highlight\">Asha</span>`;\n\nconst skills = document.querySelectorAll(\".skills li\");\nfor (const skill of skills) {\n  skill.classList.add(\"highlight\");\n}\nconsole.log(`I found ${skills.length} skills`);\n\nconst intro = document.querySelector(\".intro\");\nintro.style.fontStyle = \"italic\";\n\ndocument.querySelector(\"#projects h2\").textContent = \"Things I've built\";\ndocument.querySelector(\"#greeting\").classList.toggle(\"highlight\");\ndocument.querySelector(\".btn\").style.fontSize = \"1.2rem\";\n\n// Day 23: dark mode\nconst themeToggle = document.querySelector(\"#theme-toggle\");\n\nfunction toggleTheme() {\n  document.body.classList.toggle(\"dark\");\n  const isDark =\n    document.body.classList.contains(\"dark\");\n  themeToggle.setAttribute(\"aria-pressed\", isDark);\n  if (isDark) {\n    themeToggle.textContent = \"☀️ Light mode\";\n  } else {\n    themeToggle.textContent = \"🌙 Dark mode\";\n  }\n}\n\nthemeToggle.addEventListener(\"click\", toggleTheme);\n\nheading.addEventListener(\"click\", function () {\n  heading.classList.toggle(\"highlight\");\n});\n\n// Day 24: the task list\nconst taskForm = document.querySelector(\"#task-form\");\nconst taskInput = document.querySelector(\"#task-input\");\nconst taskList = document.querySelector(\"#task-list\");\n\ntaskForm.addEventListener(\"submit\", function (event) {\n  event.preventDefault();\n  const text = taskInput.value.trim();\n  if (text === \"\") {\n    return;\n  }\n  const li = document.createElement(\"li\");\n  li.textContent = text;\n  taskList.append(li);\n  taskInput.value = \"\";\n  taskInput.focus();\n});\n"
+  },
+  "solution": {
+    "index.html": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <title>Asha | Portfolio</title>\n  <link rel=\"stylesheet\" href=\"styles.css\">\n  <script src=\"script.js\" defer></script>\n</head>\n<body>\n  <header>\n    <nav>\n      <a href=\"#\">Home</a>\n      <a href=\"#about\">About</a>\n      <a href=\"#projects\">Projects</a>\n      <a href=\"#tasks\">Tasks</a>\n      <a href=\"#contact\">Contact</a>\n    </nav>\n    <button id=\"theme-toggle\" type=\"button\" aria-pressed=\"false\">🌙 Dark mode</button>\n  </header>\n  <main>\n    <section id=\"about\">\n      <h1>Hi, I'm Asha</h1>\n      <p class=\"intro\">I'm learning to build websites, one line at a time.</p>\n      <h2>Skills</h2>\n      <ul class=\"skills\">\n        <li>HTML</li>\n        <li>CSS</li>\n        <li>JavaScript</li>\n        <li>Git</li>\n        <li>Problem solving</li>\n      </ul>\n      <img src=\"https://picsum.photos/seed/asha/600/400\" alt=\"Asha smiling at her laptop\">\n    </section>\n    <section id=\"projects\">\n      <h2>Projects</h2>\n      <div id=\"project-list\" class=\"projects\"></div>\n    </section>\n    <section id=\"playground\">\n      <h2>Playground</h2>\n      <p id=\"greeting\"></p>\n    </section>\n    <section id=\"tasks\">\n      <h2>My tasks</h2>\n      <form id=\"task-form\">\n        <label for=\"task-input\">New task</label>\n        <input id=\"task-input\" type=\"text\" placeholder=\"e.g. Practise flexbox\" required>\n        <button type=\"submit\">Add</button>\n      </form>\n      <ul id=\"task-list\"></ul>\n      <button id=\"clear-tasks\" type=\"button\">Clear all</button>\n    </section>\n    <section id=\"contact\">\n      <h2>Contact</h2>\n      <p>Want to build something together? Say hello!</p>\n      <a class=\"btn\" href=\"mailto:asha@example.com\">Email me</a>\n    </section>\n  </main>\n  <footer>\n    <p>© 2026 Asha</p>\n  </footer>\n</body>\n</html>\n",
+    "styles.css": "* { box-sizing: border-box; }\n\n:root {\n  --brand: #6d28d9;\n  --text: #1c1830;\n  --bg: #faf9ff;\n  --card: #ffffff;\n}\n\nbody {\n  margin: 0;\n  font-family: system-ui, sans-serif;\n  color: var(--text);\n  background: var(--bg);\n  transition: background 0.3s, color 0.3s;\n}\n\nnav { display: flex; gap: 16px; justify-content: space-between; padding: 16px 24px; }\nnav a { color: var(--brand); }\nmain { max-width: 960px; margin: 0 auto; padding: 0 16px; }\n\n.projects {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));\n  gap: 24px;\n}\n\n.card { background: var(--card); padding: 20px; border-radius: 12px; }\n.btn { display: inline-block; padding: 12px 20px; background: var(--brand); color: #fff; border-radius: 8px; }\nimg { max-width: 100%; border-radius: 12px; }\n\n@media (min-width: 768px) {\n  h1 { font-size: 3rem; }\n}\n\n.highlight {\n  background: #ede9fe;\n  color: #4c1d95;\n  border-radius: 6px;\n  padding: 0 6px;\n}\n\nheader {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  padding-right: 24px;\n}\n\nbody.dark {\n  --brand: #a78bfa;\n  --text: #ede9fe;\n  --bg: #15121f;\n  --card: #221d33;\n}\n\n#task-form {\n  display: flex;\n  gap: 8px;\n}\n\n#task-input {\n  flex: 1;\n}\n",
+    "script.js": "const projects = [\n  { title: \"Navbar\", description: \"My first flexbox navigation bar.\", link: \"#\", isNew: false },\n  { title: \"Recipe page\", description: \"A tasty page built with semantic HTML.\", link: \"#\", isNew: false },\n  { title: \"Task list\", description: \"A to-do app powered by JavaScript.\", link: \"#tasks\", isNew: true },\n];\n\nfunction renderProjects(list) {\n  const container = document.querySelector(\"#project-list\");\n  let html = \"\";\n  for (const project of list) {\n    const badge = project.isNew ? \"<span>New!</span>\" : \"\";\n    html += `\n      <article class=\"card\">\n        <h3>${project.title} ${badge}</h3>\n        <p>${project.description}</p>\n        <a href=\"${project.link}\">View project</a>\n      </article>`;\n  }\n  container.innerHTML = html;\n}\n\nrenderProjects(projects);\n\nconst hour = new Date().getHours();\nlet message;\nif (hour < 12) {\n  message = \"Good morning! Thanks for visiting.\";\n} else if (hour < 18) {\n  message = \"Good afternoon! Thanks for visiting.\";\n} else {\n  message = \"Good evening! Thanks for visiting.\";\n}\ndocument.querySelector(\"#greeting\").textContent = message;\n\n// Day 22: talking to the page\nconst heading = document.querySelector(\"h1\");\nheading.innerHTML =\n  `Hi, I'm <span class=\"highlight\">Asha</span>`;\n\nconst skills = document.querySelectorAll(\".skills li\");\nfor (const skill of skills) {\n  skill.classList.add(\"highlight\");\n}\nconsole.log(`I found ${skills.length} skills`);\n\nconst intro = document.querySelector(\".intro\");\nintro.style.fontStyle = \"italic\";\n\ndocument.querySelector(\"#projects h2\").textContent = \"Things I've built\";\ndocument.querySelector(\"#greeting\").classList.toggle(\"highlight\");\ndocument.querySelector(\".btn\").style.fontSize = \"1.2rem\";\n\n// Day 23: dark mode\nconst themeToggle = document.querySelector(\"#theme-toggle\");\n\nfunction toggleTheme() {\n  document.body.classList.toggle(\"dark\");\n  const isDark =\n    document.body.classList.contains(\"dark\");\n  themeToggle.setAttribute(\"aria-pressed\", isDark);\n  if (isDark) {\n    themeToggle.textContent = \"☀️ Light mode\";\n  } else {\n    themeToggle.textContent = \"🌙 Dark mode\";\n  }\n  try {\n    localStorage.setItem(\"theme\", document.body.className);\n  } catch (error) {\n    // Storage is locked here. The toggle still works.\n  }\n}\n\nthemeToggle.addEventListener(\"click\", toggleTheme);\n\nheading.addEventListener(\"click\", function () {\n  heading.classList.toggle(\"highlight\");\n});\n\ntry {\n  if (localStorage.getItem(\"theme\") === \"dark\") {\n    toggleTheme();\n  }\n} catch (error) {\n  // No saved theme to read.\n}\n\n// Days 24-25: the task list, saved in localStorage\nconst taskForm = document.querySelector(\"#task-form\");\nconst taskInput = document.querySelector(\"#task-input\");\nconst taskList = document.querySelector(\"#task-list\");\n\nlet tasks = [];\n\nfunction saveTasks() {\n  try {\n    const data = JSON.stringify(tasks);\n    localStorage.setItem(\"tasks\", data);\n  } catch (error) {\n    console.warn(\"Could not save tasks:\", error);\n  }\n}\n\nfunction renderTasks() {\n  taskList.innerHTML = \"\";\n  for (const task of tasks) {\n    const li = document.createElement(\"li\");\n    li.textContent = task.text;\n    taskList.append(li);\n  }\n}\n\ntaskForm.addEventListener(\"submit\", function (event) {\n  event.preventDefault();\n  const text = taskInput.value.trim();\n  if (text === \"\") {\n    return;\n  }\n  tasks.push({ text: text, done: false });\n  saveTasks();\n  renderTasks();\n  taskInput.value = \"\";\n  taskInput.focus();\n});\n\nconst clearButton = document.querySelector(\"#clear-tasks\");\nclearButton.addEventListener(\"click\", function () {\n  tasks = [];\n  saveTasks();\n  renderTasks();\n});\n\ntry {\n  const saved = localStorage.getItem(\"tasks\");\n  if (saved) {\n    tasks = JSON.parse(saved);\n  }\n} catch (error) {\n  console.warn(\"Could not load tasks:\", error);\n}\n\nrenderTasks();\n"
+  }
+}

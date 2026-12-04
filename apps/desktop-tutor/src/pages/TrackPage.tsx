@@ -17,11 +17,11 @@ import {
 } from 'lucide-react';
 import type { Course } from '@mentor/curriculum-engine/types';
 import type { Session } from '@mentor/curriculum-engine/schedule';
-import { courseState, courses, lessonForDay, type CourseState } from '../lib/courses';
+import { courseState, courses, dayTopic, lessonForDay, type CourseState } from '../lib/courses';
 import { downloadCourseCalendar } from '../lib/calendar';
 import { dayLabel, formatDate, formatTime, relative } from '../lib/format';
 import { navigate, trackPath } from '../lib/router';
-import { useStoreVersion } from '../lib/storage';
+import { readStored, useStoreVersion } from '../lib/storage';
 import { CATEGORY_LABEL } from '../components/AppShell';
 import { Breadcrumb } from '../components/Breadcrumb';
 import { CourseIcon, ToolBadges } from '../components/CourseIcon';
@@ -274,22 +274,40 @@ function Timeline({
     return range;
   });
   const currentModule = mods.findIndex((m) => current >= m.from && current <= m.to);
-  const [open, setOpen] = useState<number>(Math.max(0, currentModule));
+  // Every day is visible by default: the whole course at a glance.
+  const [open, setOpen] = useState<Set<number>>(() => new Set(mods.map((_, i) => i)));
+  const allOpen = open.size === mods.length;
+  const toggle = (i: number) =>
+    setOpen((prev) => {
+      const next = new Set(prev);
+      if (next.has(i)) next.delete(i);
+      else next.add(i);
+      return next;
+    });
 
   return (
+    <>
+    <div className="tl-tools">
+      <span className="muted">
+        {mods.length} modules · {course.durationDays} days · {course.lessonIds.length} classes ready
+      </span>
+      <button className="link-btn" onClick={() => setOpen(allOpen ? new Set() : new Set(mods.map((_, i) => i)))}>
+        {allOpen ? 'Collapse all' : 'Expand all days'}
+      </button>
+    </div>
     <ol className="timeline">
       {mods.map((m, i) => {
         const done = m.to <= completed;
         const here = i === currentModule;
         const first = byDay.get(m.from) ?? [...byDay.values()].find((s) => s.day >= m.from && s.day <= m.to);
         const last = byDay.get(m.to);
-        const isOpen = open === i;
+        const isOpen = open.has(i);
         return (
           <li key={m.title} className={`tl-node ${done ? 'done' : ''} ${here ? 'here' : ''}`} style={{ animationDelay: `${i * 70}ms` }}>
             <span className="tl-dot" aria-hidden>
               {done ? <Check size={14} /> : i + 1}
             </span>
-            <button className="tl-head" onClick={() => setOpen(isOpen ? -1 : i)} aria-expanded={isOpen}>
+            <button className="tl-head" onClick={() => toggle(i)} aria-expanded={isOpen}>
               <span className="tl-title">
                 <strong>{m.title}</strong>
                 {here && <span className="here-pill">You are here</span>}
@@ -311,19 +329,38 @@ function Timeline({
                   const lesson = lessonForDay(course, day);
                   const session = byDay.get(day);
                   const dayDone = day <= completed;
+                  const hwDone = lesson ? readStored<boolean>(`mentor.homework.${lesson.id}`, false) : false;
                   return (
-                    <li key={day} className={dayDone ? 'done' : day === current ? 'current' : ''}>
-                      <span className="day-num">Day {day}</span>
-                      <span className="day-title">{lesson?.title ?? m.topics[k % m.topics.length]}</span>
+                    <li key={day} className={`${dayDone ? 'done' : day === current ? 'current' : ''} ${lesson ? '' : 'later'}`}>
+                      <span className="day-num">
+                        {dayDone ? <Check size={14} /> : null}
+                        Day {day}
+                      </span>
+                      <span className="day-title">
+                        <strong>{dayTopic(course, day)}</strong>
+                        {lesson && <small>{lesson.summary}</small>}
+                        {lesson && (
+                          <span className="day-chips">
+                            <span>🎓 Class · {lesson.lecture?.length ?? 0} boards</span>
+                            <span>💻 {lesson.steps.length} lab steps</span>
+                            {lesson.homework && <span className={hwDone ? 'ok' : ''}>📝 Homework{hwDone ? ' ✓' : ` · ${lesson.homework.tasks.length} tasks`}</span>}
+                          </span>
+                        )}
+                      </span>
                       <span className="day-date">
                         {session ? `${dayLabel(session.start)} · ${formatTime(session.start)}` : dayDone ? 'Done' : ''}
                       </span>
                       {lesson ? (
-                        <button className="pill-btn" onClick={() => navigate(`/class/${lesson.id}`)}>
-                          {dayDone ? 'Review' : 'Enter class'}
-                        </button>
+                        <span className="day-actions">
+                          <button className="pill-btn" onClick={() => navigate(`/class/${lesson.id}`)}>
+                            {dayDone ? 'Review class' : 'Class'}
+                          </button>
+                          <button className="pill-btn lab" onClick={() => navigate(`/lab/${lesson.id}`)}>
+                            Code Lab
+                          </button>
+                        </span>
                       ) : (
-                        <span className="soon">In production</span>
+                        <span className="soon">Coming soon</span>
                       )}
                     </li>
                   );
@@ -341,5 +378,6 @@ function Timeline({
         </li>
       )}
     </ol>
+    </>
   );
 }

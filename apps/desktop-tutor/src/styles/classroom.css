@@ -32,7 +32,10 @@
 }
 .b-heading { margin: 0 0 18px; font-size: 34px; font-weight: 700; letter-spacing: -0.01em; color: #fef9c3; }
 .chalk-write { text-shadow: 0 0 1px rgba(255, 255, 255, 0.5); }
-.b-body { height: calc(100% - 70px); }
+.board-surface { display: flex; flex-direction: column; }
+.b-heading { flex: none; line-height: 1.2; }
+.b-body { flex: 1; min-height: 0; overflow: hidden; }
+.b-fit { height: 100%; }
 .b-title-wrap, .b-waiting { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%; text-align: center; }
 .b-waiting { animation: none; }
 .b-kicker {
@@ -408,3 +411,61 @@
   .class-controls .replay-btn { display: none; }
   .captions { font-size: 15px; }
 }
+
+
+/* ---------- live: code → what the browser shows ---------- */
+.b-live { display: grid; grid-template-columns: minmax(0, 1fr) 40px minmax(0, 0.95fr); align-items: stretch; height: 100%; }
+.b-live-code { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.b-live-code pre { flex: 1; margin: 0; padding: 14px 0; overflow: hidden; border-radius: 16px; background: rgba(0, 0, 0, 0.25); font-size: 20px; line-height: 1.6; white-space: pre-wrap; word-break: break-word; }
+.b-live-code .b-line { padding: 0 16px 0 52px; text-indent: -36px; }
+.b-live-code .b-ln { width: 36px; text-indent: 0; }
+.b-live-note { margin: 0; padding: 10px 14px; border-radius: 12px; border: 2px solid #fde68a; background: rgba(253, 230, 138, 0.08); color: #fff; font-size: 18px; animation: chalk-in 0.4s both; }
+.b-live-note span { margin-right: 8px; color: #fde68a; font: 700 16px var(--mono); }
+.b-live-arrow { align-self: center; justify-self: center; color: #fde68a; font-size: 34px; font-weight: 700; animation: nudge 1.4s ease-in-out infinite; }
+@keyframes nudge { 50% { transform: translateX(5px); } }
+.b-browser { display: flex; flex-direction: column; min-height: 0; overflow: hidden; border-radius: 14px; background: #fff; box-shadow: 0 14px 30px rgba(0, 0, 0, 0.35); animation: chalk-in 0.6s 0.4s both; }
+.b-browser-bar { display: flex; align-items: center; gap: 6px; padding: 8px 12px; background: #ece9f6; }
+.b-browser-bar i { width: 10px; height: 10px; border-radius: 50%; background: #f87171; }
+.b-browser-bar i:nth-child(2) { background: #fbbf24; }
+.b-browser-bar i:nth-child(3) { background: #4ade80; }
+.b-browser-bar span { margin-left: 8px; color: #6b6585; font-size: 13px; font-weight: 600; }
+.b-browser iframe { flex: 1; width: 100%; min-height: 0; border: 0; background: #fff; }
+
+/* ---------- analogy cards ---------- */
+.b-analogy { display: flex; flex-direction: column; justify-content: center; gap: 22px; height: 100%; }
+.b-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); gap: 18px; }
+.b-card { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; padding: 20px; border-radius: 20px; border: 2px solid rgba(255, 255, 255, 0.14); background: rgba(255, 255, 255, 0.04); animation: chalk-in 0.5s both; transition: border-color 0.35s, transform 0.35s, background 0.35s; }
+.b-card.on { border-color: #fde68a; background: rgba(253, 230, 138, 0.08); transform: translateY(-6px); }
+.b-emoji { font-size: 46px; line-height: 1; margin-bottom: 4px; }
+.b-card strong { color: #fef9c3; font-size: 22px; }
+.b-card p { margin: 0; color: #e9e5f8; font-size: 18px; line-height: 1.45; }
+.b-punch { align-self: center; margin: 0; padding: 10px 22px; border-radius: 999px; background: #86efac; color: #064e3b; font-size: 20px; font-weight: 700; text-align: center; animation: chalk-in 0.5s both; }
+
+/* ---------- steps: a process, one item per sentence ---------- */
+.b-steps { display: flex; align-items: stretch; gap: 0; height: 100%; margin: 0; padding: 0; list-style: none; }
+.b-steps li { position: relative; display: flex; flex: 1; flex-direction: column; align-items: center; justify-content: center; gap: 10px; min-width: 0; padding: 18px 12px; border-radius: 20px; text-align: center; transition: opacity 0.4s, background 0.4s, transform 0.4s; }
+.b-steps li + li::before { content: '→'; position: absolute; left: -14px; top: 50%; transform: translateY(-50%); color: rgba(255, 255, 255, 0.35); font-size: 28px; }
+.b-steps li.later { opacity: 0.3; }
+.b-steps li.on { background: rgba(253, 230, 138, 0.1); box-shadow: inset 0 0 0 2px #fde68a; transform: scale(1.04); }
+.b-step-icon { display: grid; place-items: center; width: 74px; height: 74px; border-radius: 22px; background: rgba(255, 255, 255, 0.08); font-size: 38px; font-weight: 800; color: #fde68a; }
+.b-steps strong { color: #fff; font-size: 21px; line-height: 1.25; }
+.b-steps small { color: #a7f3d0; font-size: 16px; line-height: 1.35; }
+
+/* ---------- quiz ---------- */
+.b-quiz { display: flex; flex-direction: column; justify-content: center; gap: 18px; height: 100%; }
+.b-q { margin: 0; color: #fff; font-size: 27px; font-weight: 650; }
+.b-options { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 0; padding: 0; list-style: none; }
+.b-options li { display: flex; align-items: center; gap: 14px; padding: 14px 18px; border-radius: 16px; border: 2px solid rgba(255, 255, 255, 0.16); font-size: 21px; animation: chalk-in 0.45s both; transition: all 0.4s; }
+.b-options li > span { display: grid; place-items: center; flex: none; width: 36px; height: 36px; border-radius: 50%; background: rgba(255, 255, 255, 0.12); font-weight: 800; }
+.b-options code { font-family: var(--mono); color: #fef9c3; white-space: pre-wrap; word-break: break-word; }
+.b-options li.right { border-color: #86efac; background: rgba(134, 239, 172, 0.14); transform: scale(1.03); }
+.b-options li.right > span { background: #86efac; color: #064e3b; }
+.b-options li.wrong { opacity: 0.38; }
+.b-explain { margin: 0; color: #a7f3d0; font-size: 20px; min-height: 30px; }
+/* Beginners must see exactly what to type: no ligatures (<!-- must not become an arrow). */
+.board-surface pre, .board-surface code { font-variant-ligatures: none; font-feature-settings: 'liga' 0, 'calt' 0; }
+.b-card { padding: 24px; }
+.b-emoji { font-size: 56px; }
+.b-card strong { font-size: 25px; }
+.b-card p { font-size: 20px; }
+.b-cards.n2 .b-card p, .b-cards.n3 .b-card p { font-size: 22px; }

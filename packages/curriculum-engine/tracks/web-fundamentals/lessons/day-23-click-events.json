@@ -1,0 +1,480 @@
+{
+  "$schema": "../../../schema/lesson.schema.json",
+  "id": "web-fundamentals-day-23",
+  "track": "web-fundamentals",
+  "day": 23,
+  "title": "Click events",
+  "summary": "Make your page react to visitors. Learn addEventListener and handler functions, then build an accessible dark-mode toggle that flips your CSS variables with one class.",
+  "durationMinutes": 45,
+  "lecture": [
+    {
+      "id": "welcome",
+      "gesture": "wave",
+      "say": "Welcome back! Yesterday JavaScript changed the page all by itself, the moment it loaded. Today the page starts listening to your visitors. We'll build a real dark mode button, the kind every modern site has.",
+      "board": {
+        "kind": "title",
+        "heading": "Day 23 · Click events",
+        "sub": "addEventListener · handler functions · dark mode"
+      }
+    },
+    {
+      "id": "doorbells",
+      "gesture": "point",
+      "say": "Think about the doorbell at your home. You don't stand at the door all day staring at it. You go about your life, and when the bell rings, you go and open the door. Events work exactly like that. A click is the doorbell, a listener is you waiting for it, and the handler is what you do when it rings.",
+      "board": {
+        "kind": "analogy",
+        "heading": "Events are doorbells",
+        "items": [
+          {
+            "icon": "🔔",
+            "title": "Event",
+            "text": "Something happens: a click, a key press, a form being sent."
+          },
+          {
+            "icon": "👂",
+            "title": "Listener",
+            "text": "addEventListener says: let me know when this doorbell rings."
+          },
+          {
+            "icon": "🏃",
+            "title": "Handler",
+            "text": "The function that runs when it rings. You go open the door."
+          }
+        ],
+        "punchline": "Your code doesn't watch the button. It waits for the bell."
+      }
+    },
+    {
+      "id": "first-listener",
+      "gesture": "point",
+      "say": "Here is your first click listener. We find the button, then call addEventListener with two things: the name of the event, click, and a function to run. Every click runs that function again. Go on, click the button on the board a few times.",
+      "board": {
+        "kind": "live",
+        "heading": "Your first click listener",
+        "language": "js",
+        "code": "const button = document.querySelector(\"button\");\nlet count = 0;\n\nbutton.addEventListener(\"click\", function () {\n  count = count + 1;\n  button.textContent = `Clicked ${count} times`;\n});",
+        "preview": "<style>body{font:15px system-ui,sans-serif;margin:0;padding:16px;background:#faf9ff;color:#1c1830}button{font:inherit;padding:8px 14px;border:0;border-radius:8px;background:#6d28d9;color:#fff;cursor:pointer}h1,h2,h3{margin:0 0 8px;color:#6d28d9}button{font-size:20px;padding:16px 26px}</style><h3>Doorbell test</h3><p>Click me as much as you like.</p><button>Click me</button><script>const button=document.querySelector(\"button\");let count=0;button.addEventListener(\"click\",function(){count=count+1;button.textContent=`Clicked ${count} times`;});</script>",
+        "notes": [
+          {
+            "line": 1,
+            "text": "Find the button"
+          },
+          {
+            "line": 4,
+            "text": "Listen for the click doorbell"
+          },
+          {
+            "line": 5,
+            "text": "This runs on every single click"
+          },
+          {
+            "line": 6,
+            "text": "Show the new count on the button"
+          }
+        ]
+      }
+    },
+    {
+      "id": "what-happens",
+      "gesture": "point",
+      "say": "Let's slow a click down. You press the mouse button. The browser notices and rings the click doorbell on that element. Every function listening for it gets called, one by one. Your function changes the DOM, and the browser repaints the page.",
+      "board": {
+        "kind": "steps",
+        "heading": "What happens when you click",
+        "items": [
+          {
+            "icon": "👆",
+            "label": "You click",
+            "detail": "the mouse goes down and up"
+          },
+          {
+            "icon": "🔔",
+            "label": "Event fires",
+            "detail": "the browser rings the click doorbell"
+          },
+          {
+            "icon": "📞",
+            "label": "Handler runs",
+            "detail": "your function is called"
+          },
+          {
+            "icon": "🎨",
+            "label": "Page updates",
+            "detail": "the browser repaints what changed"
+          }
+        ]
+      }
+    },
+    {
+      "id": "no-brackets",
+      "gesture": "point",
+      "say": "Here is the most common beginner mistake, and a favourite interview question. On the left, the brackets after sayHi run the function right now, once, and hand the result to the listener. On the right, we hand over the function itself, so the browser can call it on every click. No brackets means: here is the recipe, cook it later.",
+      "board": {
+        "kind": "compare",
+        "heading": "Pass the function, do not call it",
+        "left": {
+          "label": "Oops",
+          "code": "btn.addEventListener(\"click\", sayHi());",
+          "caption": "Runs once, right now. Clicks do nothing."
+        },
+        "right": {
+          "label": "Correct",
+          "code": "btn.addEventListener(\"click\", sayHi);",
+          "caption": "Runs on every click."
+        }
+      }
+    },
+    {
+      "id": "dark-css",
+      "gesture": "point",
+      "say": "Now, dark mode. Remember the CSS variables in your root rule? A body with the class dark can simply give those same variables new values. Every rule that uses them changes colour at once. One class, a whole new theme.",
+      "board": {
+        "kind": "live",
+        "heading": "body.dark overrides the variables",
+        "language": "css",
+        "code": ":root {\n  --text: #1c1830;\n  --bg: #faf9ff;\n  --card: #ffffff;\n}\n\nbody.dark {\n  --text: #ede9fe;\n  --bg: #15121f;\n  --card: #221d33;\n}",
+        "preview": "<style>:root{--text:#1c1830;--bg:#faf9ff;--card:#fff}.dark{--text:#ede9fe;--bg:#15121f;--card:#221d33}body{margin:0;font:15px system-ui,sans-serif;display:flex;height:100vh}.half{flex:1;background:var(--bg);color:var(--text);padding:16px}.card{background:var(--card);padding:14px;border-radius:12px;margin-top:10px}</style><div class=\"half\"><b>body</b><div class=\"card\">Hi, I am a card</div></div><div class=\"half dark\"><b>body.dark</b><div class=\"card\">Hi, I am a card</div></div>",
+        "notes": [
+          {
+            "line": 1,
+            "text": "The normal, light values"
+          },
+          {
+            "line": 7,
+            "text": "Only when body has the class dark"
+          },
+          {
+            "line": 8,
+            "text": "Same variable names, new values"
+          }
+        ]
+      }
+    },
+    {
+      "id": "dark-toggle",
+      "gesture": "point",
+      "say": "And here is the JavaScript that flips it. We find the button, write a function called toggleTheme, and connect them with addEventListener. classList toggle adds dark if it is missing and removes it if it is there. Click the moon on the board and watch the lights go out.",
+      "board": {
+        "kind": "live",
+        "heading": "A real dark mode toggle",
+        "language": "js",
+        "code": "const toggle = document.querySelector(\"#theme-toggle\");\n\nfunction toggleTheme() {\n  document.body.classList.toggle(\"dark\");\n}\n\ntoggle.addEventListener(\"click\", toggleTheme);",
+        "preview": "<style>:root{--text:#1c1830;--bg:#faf9ff;--card:#fff}body.dark{--text:#ede9fe;--bg:#15121f;--card:#221d33}body{font:15px system-ui,sans-serif;margin:0;padding:16px;background:var(--bg);color:var(--text);transition:background .3s,color .3s}button{font:inherit;padding:8px 14px;border:0;border-radius:8px;background:#6d28d9;color:#fff;cursor:pointer}.card{background:var(--card);border-radius:12px;padding:16px;margin-top:14px;box-shadow:0 2px 10px rgba(0,0,0,.12)}</style><button id=\"theme-toggle\">🌙 Toggle theme</button><div class=\"card\"><h3 style=\"margin:0 0 6px\">Hi, I'm Asha</h3>I build websites, one line at a time.</div><script>const toggle=document.querySelector(\"#theme-toggle\");function toggleTheme(){document.body.classList.toggle(\"dark\");}toggle.addEventListener(\"click\",toggleTheme);</script>",
+        "notes": [
+          {
+            "line": 1,
+            "text": "Find the button by its id"
+          },
+          {
+            "line": 3,
+            "text": "A named handler function"
+          },
+          {
+            "line": 4,
+            "text": "Flip the dark class on the body"
+          },
+          {
+            "line": 7,
+            "text": "Hand over the function, no brackets"
+          }
+        ]
+      }
+    },
+    {
+      "id": "aria-pressed",
+      "gesture": "point",
+      "say": "Here is a pro accessibility touch. People using screen readers can't see the colours change. The aria pressed attribute tells them whether the button is switched on, true or false. We read the state with classList contains and write it with setAttribute. Click and watch the attribute change.",
+      "board": {
+        "kind": "live",
+        "heading": "aria-pressed tells everyone the state",
+        "language": "js",
+        "code": "function toggleTheme() {\n  document.body.classList.toggle(\"dark\");\n  const isDark =\n    document.body.classList.contains(\"dark\");\n  toggle.setAttribute(\"aria-pressed\", isDark);\n}",
+        "preview": "<style>:root{--text:#1c1830;--bg:#faf9ff;--card:#fff}body.dark{--text:#ede9fe;--bg:#15121f;--card:#221d33}body{font:15px system-ui,sans-serif;margin:0;padding:16px;background:var(--bg);color:var(--text);transition:background .3s,color .3s}button{font:inherit;padding:8px 14px;border:0;border-radius:8px;background:#6d28d9;color:#fff;cursor:pointer}.card{background:var(--card);border-radius:12px;padding:16px;margin-top:14px;box-shadow:0 2px 10px rgba(0,0,0,.12)}code{background:var(--card);padding:4px 8px;border-radius:6px}</style><button id=\"theme-toggle\" aria-pressed=\"false\">🌙 Dark mode</button><p>A screen reader hears:</p><p><code id=\"out\">aria-pressed=\"false\"</code></p><script>const toggle=document.querySelector(\"#theme-toggle\");toggle.addEventListener(\"click\",function(){document.body.classList.toggle(\"dark\");const isDark=document.body.classList.contains(\"dark\");toggle.setAttribute(\"aria-pressed\",isDark);document.querySelector(\"#out\").textContent=`aria-pressed=\"${toggle.getAttribute(\"aria-pressed\")}\"`;});</script>",
+        "notes": [
+          {
+            "line": 2,
+            "text": "Flip the theme"
+          },
+          {
+            "line": 3,
+            "text": "Ask: is dark on now? true or false"
+          },
+          {
+            "line": 5,
+            "text": "Tell assistive technology the answer"
+          }
+        ]
+      }
+    },
+    {
+      "id": "quiz",
+      "say": "Quick check! Which line makes the button run go on every click? It's the middle one. The first runs go immediately, just once, because of the brackets.",
+      "board": {
+        "kind": "quiz",
+        "heading": "Quick check!",
+        "question": "Which line runs go() on EVERY click?",
+        "options": [
+          "btn.addEventListener(\"click\", go());",
+          "btn.addEventListener(\"click\", go);",
+          "btn.click = \"go\";"
+        ],
+        "answer": 1,
+        "explain": "Pass the function itself. With brackets, it runs once, right away."
+      }
+    },
+    {
+      "id": "mission",
+      "gesture": "celebrate",
+      "say": "Your mission: add a theme button, teach your CSS what dark means, and wire it up with a click listener. Pro tip: always give a button type equals button when it isn't submitting a form. It saves you from strange bugs later. Let's go to the lab.",
+      "board": {
+        "kind": "bullets",
+        "heading": "Your mission today",
+        "items": [
+          "Add a <button id=\"theme-toggle\"> to the header",
+          "Write body.dark to override the colour variables",
+          "Write a toggleTheme() handler function",
+          "Connect it with addEventListener(\"click\", …)",
+          "Report the state with aria-pressed"
+        ]
+      }
+    }
+  ],
+  "steps": [
+    {
+      "stepId": "theme-button",
+      "title": "Add the theme button",
+      "instruction": "In index.html, inside the header and right after the closing nav tag, add: <button id=\"theme-toggle\" type=\"button\" aria-pressed=\"false\">🌙 Dark mode</button>",
+      "targetApp": "vscode",
+      "file": "index.html",
+      "expectedCode": "<button id=\"theme-toggle\" type=\"button\" aria-pressed=\"false\">🌙 Dark mode</button>",
+      "whyTitle": "Why type=\"button\" and aria-pressed?",
+      "whyExplanation": "type=\"button\" says this button does not submit anything, which is a pro habit. aria-pressed=\"false\" tells screen readers this is an on/off switch that starts off.",
+      "check": {
+        "kind": "htmlElement",
+        "file": "index.html",
+        "tag": "button",
+        "attrs": {
+          "id": "theme-toggle",
+          "aria-pressed": "false"
+        },
+        "within": "header"
+      }
+    },
+    {
+      "stepId": "header-layout",
+      "title": "Put the button beside the nav",
+      "instruction": "In styles.css, add a header rule with display: flex; align-items: center; justify-content: space-between; and padding-right: 24px;",
+      "targetApp": "vscode",
+      "file": "styles.css",
+      "expectedCode": "header {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  padding-right: 24px;\n}",
+      "whyTitle": "Why flex on the header?",
+      "whyExplanation": "The header now has two children: the nav and the button. Flexbox lines them up in a row, links on the left and the switch on the right, just like real sites.",
+      "check": {
+        "kind": "cssDeclaration",
+        "file": "styles.css",
+        "selector": "header",
+        "property": "display",
+        "value": "flex"
+      }
+    },
+    {
+      "stepId": "dark-variables",
+      "title": "Teach CSS what dark means",
+      "instruction": "At the end of styles.css, add a body.dark rule that sets --text: #ede9fe; --bg: #15121f; and --card: #221d33;",
+      "targetApp": "vscode",
+      "file": "styles.css",
+      "expectedCode": "body.dark {\n  --text: #ede9fe;\n  --bg: #15121f;\n  --card: #221d33;\n}",
+      "whyTitle": "Why only change variables?",
+      "whyExplanation": "Your body, cards and text already use var(--bg), var(--text) and var(--card). Give the variables new values and every rule that uses them updates at once. That is why pros use CSS variables for themes.",
+      "check": {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "cssDeclaration",
+            "file": "styles.css",
+            "selector": "body.dark",
+            "property": "--bg",
+            "value": "#15121f"
+          },
+          {
+            "kind": "cssDeclaration",
+            "file": "styles.css",
+            "selector": "body.dark",
+            "property": "--text",
+            "value": "#ede9fe"
+          },
+          {
+            "kind": "cssDeclaration",
+            "file": "styles.css",
+            "selector": "body.dark",
+            "property": "--card",
+            "value": "#221d33"
+          }
+        ]
+      }
+    },
+    {
+      "stepId": "select-toggle",
+      "title": "Grab the button in JavaScript",
+      "instruction": "At the bottom of script.js, add a comment // Day 23: dark mode, then: const themeToggle = document.querySelector(\"#theme-toggle\");",
+      "targetApp": "vscode",
+      "file": "script.js",
+      "expectedCode": "// Day 23: dark mode\nconst themeToggle = document.querySelector(\"#theme-toggle\");",
+      "whyTitle": "Why the # in \"#theme-toggle\"?",
+      "whyExplanation": "Same as CSS: # means an id. Ids are unique, so this always finds exactly one element: your button.",
+      "check": {
+        "kind": "contains",
+        "file": "script.js",
+        "pattern": "querySelector\\(\\s*['\"`]#theme-toggle['\"`]\\s*\\)",
+        "hint": "Use document.querySelector(\"#theme-toggle\") with the # for an id."
+      }
+    },
+    {
+      "stepId": "toggle-function",
+      "title": "Write the handler function",
+      "instruction": "Write a function called toggleTheme that toggles the dark class on document.body.",
+      "targetApp": "vscode",
+      "file": "script.js",
+      "expectedCode": "function toggleTheme() {\n  document.body.classList.toggle(\"dark\");\n}",
+      "whyTitle": "Why a named function?",
+      "whyExplanation": "A name like toggleTheme says exactly what it does, and you can reuse it: from a click today, from a saved setting on Day 25. document.body is a built-in shortcut to the body tag.",
+      "check": {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "contains",
+            "file": "script.js",
+            "pattern": "function\\s+toggleTheme\\s*\\(",
+            "hint": "Start with function toggleTheme() {"
+          },
+          {
+            "kind": "contains",
+            "file": "script.js",
+            "pattern": "body\\.classList\\.toggle\\(\\s*['\"`]dark['\"`]\\s*\\)",
+            "hint": "Inside the function write document.body.classList.toggle(\"dark\");"
+          }
+        ]
+      }
+    },
+    {
+      "stepId": "listen-for-click",
+      "title": "Ring the doorbell",
+      "instruction": "Below the function, connect it: themeToggle.addEventListener(\"click\", toggleTheme);",
+      "targetApp": "vscode",
+      "file": "script.js",
+      "expectedCode": "themeToggle.addEventListener(\"click\", toggleTheme);",
+      "whyTitle": "Why no brackets after toggleTheme?",
+      "whyExplanation": "We hand the browser the function itself so it can call it on every click. toggleTheme() with brackets would run it once, right now, and never again.",
+      "check": {
+        "kind": "contains",
+        "file": "script.js",
+        "pattern": "addEventListener\\(\\s*['\"`]click['\"`]\\s*,\\s*toggleTheme\\s*\\)",
+        "hint": "Write themeToggle.addEventListener(\"click\", toggleTheme); with no brackets after toggleTheme."
+      }
+    },
+    {
+      "stepId": "aria-pressed",
+      "title": "Report the state to screen readers",
+      "instruction": "Inside toggleTheme, after the toggle line, store whether dark is on in const isDark, then call themeToggle.setAttribute(\"aria-pressed\", isDark);",
+      "targetApp": "vscode",
+      "file": "script.js",
+      "expectedCode": "  const isDark =\n    document.body.classList.contains(\"dark\");\n  themeToggle.setAttribute(\"aria-pressed\", isDark);",
+      "whyTitle": "Why does this matter?",
+      "whyExplanation": "A blind visitor cannot see the page go dark. aria-pressed=\"true\" lets their screen reader say \"Dark mode, pressed\". Small touches like this are what make you stand out in code reviews.",
+      "check": {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "contains",
+            "file": "script.js",
+            "pattern": "classList\\.contains\\(\\s*['\"`]dark['\"`]\\s*\\)",
+            "hint": "Use document.body.classList.contains(\"dark\") to check if dark is on."
+          },
+          {
+            "kind": "contains",
+            "file": "script.js",
+            "pattern": "setAttribute\\(\\s*['\"`]aria-pressed['\"`]\\s*,",
+            "hint": "Call themeToggle.setAttribute(\"aria-pressed\", isDark);"
+          }
+        ]
+      }
+    },
+    {
+      "stepId": "see-it-live",
+      "title": "Try it in the live preview",
+      "instruction": "Click your moon button in the live preview. The whole page should go dark, then light again on the next click.",
+      "targetApp": "browser",
+      "uiTarget": "livePreview",
+      "file": "index.html",
+      "whyTitle": "Why test it twice?",
+      "whyExplanation": "A toggle has two directions. Pros always check both, plus the keyboard: press Tab until the button is focused, then Enter or Space.",
+      "check": {
+        "kind": "manual"
+      }
+    }
+  ],
+  "homework": {
+    "title": "Polish your dark mode",
+    "brief": "Your switch works. Now make it feel finished, with no code given. Drona checks each task as you type.",
+    "tasks": [
+      {
+        "id": "button-label",
+        "text": "Make the button text say \"☀️ Light mode\" while dark mode is on, and \"🌙 Dark mode\" when it is off.",
+        "hint": "Inside toggleTheme you already know isDark. Use an if/else to set themeToggle.textContent.",
+        "file": "script.js",
+        "check": {
+          "kind": "contains",
+          "file": "script.js",
+          "pattern": "themeToggle\\.(textContent|innerText)\\s*=",
+          "hint": "Set themeToggle.textContent inside toggleTheme, depending on isDark."
+        }
+      },
+      {
+        "id": "smooth-switch",
+        "text": "Make the colours fade smoothly instead of snapping when the theme changes.",
+        "hint": "In the body rule of styles.css, the property that animates changes is called transition. Try the background and color over 0.3s.",
+        "file": "styles.css",
+        "check": {
+          "kind": "cssDeclaration",
+          "file": "styles.css",
+          "selector": "body",
+          "property": "transition"
+        }
+      },
+      {
+        "id": "dark-brand",
+        "text": "Purple links are hard to read on a dark background. Give --brand a lighter purple in dark mode.",
+        "hint": "Add one more variable inside body.dark. A light purple like #a78bfa reads well on dark.",
+        "file": "styles.css",
+        "check": {
+          "kind": "cssDeclaration",
+          "file": "styles.css",
+          "selector": "body.dark",
+          "property": "--brand"
+        }
+      },
+      {
+        "id": "clickable-heading",
+        "text": "Make the big heading clickable: each click toggles the highlight class on it.",
+        "hint": "You already have the heading in a const from yesterday. Give it its own click listener with a function inside.",
+        "file": "script.js",
+        "check": {
+          "kind": "contains",
+          "file": "script.js",
+          "pattern": "heading\\.addEventListener\\(\\s*['\"`]click['\"`]",
+          "hint": "Call heading.addEventListener(\"click\", ...) and toggle the class inside."
+        }
+      }
+    ]
+  },
+  "starter": {
+    "index.html": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <title>Asha | Portfolio</title>\n  <link rel=\"stylesheet\" href=\"styles.css\">\n  <script src=\"script.js\" defer></script>\n</head>\n<body>\n  <header>\n    <nav>\n      <a href=\"#\">Home</a>\n      <a href=\"#about\">About</a>\n      <a href=\"#projects\">Projects</a>\n      <a href=\"#contact\">Contact</a>\n    </nav>\n  </header>\n  <main>\n    <section id=\"about\">\n      <h1>Hi, I'm Asha</h1>\n      <p class=\"intro\">I'm learning to build websites, one line at a time.</p>\n      <h2>Skills</h2>\n      <ul class=\"skills\">\n        <li>HTML</li>\n        <li>CSS</li>\n        <li>JavaScript</li>\n        <li>Git</li>\n        <li>Problem solving</li>\n      </ul>\n      <img src=\"https://picsum.photos/seed/asha/600/400\" alt=\"Asha smiling at her laptop\">\n    </section>\n    <section id=\"projects\">\n      <h2>Projects</h2>\n      <div id=\"project-list\" class=\"projects\"></div>\n    </section>\n    <section id=\"playground\">\n      <h2>Playground</h2>\n      <p id=\"greeting\"></p>\n    </section>\n    <section id=\"contact\">\n      <h2>Contact</h2>\n      <p>Want to build something together? Say hello!</p>\n      <a class=\"btn\" href=\"mailto:asha@example.com\">Email me</a>\n    </section>\n  </main>\n  <footer>\n    <p>© 2026 Asha</p>\n  </footer>\n</body>\n</html>\n",
+    "styles.css": "* { box-sizing: border-box; }\n\n:root {\n  --brand: #6d28d9;\n  --text: #1c1830;\n  --bg: #faf9ff;\n  --card: #ffffff;\n}\n\nbody {\n  margin: 0;\n  font-family: system-ui, sans-serif;\n  color: var(--text);\n  background: var(--bg);\n}\n\nnav { display: flex; gap: 16px; justify-content: space-between; padding: 16px 24px; }\nnav a { color: var(--brand); }\nmain { max-width: 960px; margin: 0 auto; padding: 0 16px; }\n\n.projects {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));\n  gap: 24px;\n}\n\n.card { background: var(--card); padding: 20px; border-radius: 12px; }\n.btn { display: inline-block; padding: 12px 20px; background: var(--brand); color: #fff; border-radius: 8px; }\nimg { max-width: 100%; border-radius: 12px; }\n\n@media (min-width: 768px) {\n  h1 { font-size: 3rem; }\n}\n\n.highlight {\n  background: #ede9fe;\n  color: #4c1d95;\n  border-radius: 6px;\n  padding: 0 6px;\n}\n",
+    "script.js": "const projects = [\n  { title: \"Navbar\", description: \"My first flexbox navigation bar.\", link: \"#\", isNew: false },\n  { title: \"Recipe page\", description: \"A tasty page built with semantic HTML.\", link: \"#\", isNew: false },\n  { title: \"Task list\", description: \"A to-do app powered by JavaScript.\", link: \"#tasks\", isNew: true },\n];\n\nfunction renderProjects(list) {\n  const container = document.querySelector(\"#project-list\");\n  let html = \"\";\n  for (const project of list) {\n    const badge = project.isNew ? \"<span>New!</span>\" : \"\";\n    html += `\n      <article class=\"card\">\n        <h3>${project.title} ${badge}</h3>\n        <p>${project.description}</p>\n        <a href=\"${project.link}\">View project</a>\n      </article>`;\n  }\n  container.innerHTML = html;\n}\n\nrenderProjects(projects);\n\nconst hour = new Date().getHours();\nlet message;\nif (hour < 12) {\n  message = \"Good morning! Thanks for visiting.\";\n} else if (hour < 18) {\n  message = \"Good afternoon! Thanks for visiting.\";\n} else {\n  message = \"Good evening! Thanks for visiting.\";\n}\ndocument.querySelector(\"#greeting\").textContent = message;\n\n// Day 22: talking to the page\nconst heading = document.querySelector(\"h1\");\nheading.innerHTML =\n  `Hi, I'm <span class=\"highlight\">Asha</span>`;\n\nconst skills = document.querySelectorAll(\".skills li\");\nfor (const skill of skills) {\n  skill.classList.add(\"highlight\");\n}\nconsole.log(`I found ${skills.length} skills`);\n\nconst intro = document.querySelector(\".intro\");\nintro.style.fontStyle = \"italic\";\n\ndocument.querySelector(\"#projects h2\").textContent = \"Things I've built\";\ndocument.querySelector(\"#greeting\").classList.toggle(\"highlight\");\ndocument.querySelector(\".btn\").style.fontSize = \"1.2rem\";\n"
+  },
+  "solution": {
+    "index.html": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <title>Asha | Portfolio</title>\n  <link rel=\"stylesheet\" href=\"styles.css\">\n  <script src=\"script.js\" defer></script>\n</head>\n<body>\n  <header>\n    <nav>\n      <a href=\"#\">Home</a>\n      <a href=\"#about\">About</a>\n      <a href=\"#projects\">Projects</a>\n      <a href=\"#contact\">Contact</a>\n    </nav>\n    <button id=\"theme-toggle\" type=\"button\" aria-pressed=\"false\">🌙 Dark mode</button>\n  </header>\n  <main>\n    <section id=\"about\">\n      <h1>Hi, I'm Asha</h1>\n      <p class=\"intro\">I'm learning to build websites, one line at a time.</p>\n      <h2>Skills</h2>\n      <ul class=\"skills\">\n        <li>HTML</li>\n        <li>CSS</li>\n        <li>JavaScript</li>\n        <li>Git</li>\n        <li>Problem solving</li>\n      </ul>\n      <img src=\"https://picsum.photos/seed/asha/600/400\" alt=\"Asha smiling at her laptop\">\n    </section>\n    <section id=\"projects\">\n      <h2>Projects</h2>\n      <div id=\"project-list\" class=\"projects\"></div>\n    </section>\n    <section id=\"playground\">\n      <h2>Playground</h2>\n      <p id=\"greeting\"></p>\n    </section>\n    <section id=\"contact\">\n      <h2>Contact</h2>\n      <p>Want to build something together? Say hello!</p>\n      <a class=\"btn\" href=\"mailto:asha@example.com\">Email me</a>\n    </section>\n  </main>\n  <footer>\n    <p>© 2026 Asha</p>\n  </footer>\n</body>\n</html>\n",
+    "styles.css": "* { box-sizing: border-box; }\n\n:root {\n  --brand: #6d28d9;\n  --text: #1c1830;\n  --bg: #faf9ff;\n  --card: #ffffff;\n}\n\nbody {\n  margin: 0;\n  font-family: system-ui, sans-serif;\n  color: var(--text);\n  background: var(--bg);\n  transition: background 0.3s, color 0.3s;\n}\n\nnav { display: flex; gap: 16px; justify-content: space-between; padding: 16px 24px; }\nnav a { color: var(--brand); }\nmain { max-width: 960px; margin: 0 auto; padding: 0 16px; }\n\n.projects {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));\n  gap: 24px;\n}\n\n.card { background: var(--card); padding: 20px; border-radius: 12px; }\n.btn { display: inline-block; padding: 12px 20px; background: var(--brand); color: #fff; border-radius: 8px; }\nimg { max-width: 100%; border-radius: 12px; }\n\n@media (min-width: 768px) {\n  h1 { font-size: 3rem; }\n}\n\n.highlight {\n  background: #ede9fe;\n  color: #4c1d95;\n  border-radius: 6px;\n  padding: 0 6px;\n}\n\nheader {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  padding-right: 24px;\n}\n\nbody.dark {\n  --brand: #a78bfa;\n  --text: #ede9fe;\n  --bg: #15121f;\n  --card: #221d33;\n}\n",
+    "script.js": "const projects = [\n  { title: \"Navbar\", description: \"My first flexbox navigation bar.\", link: \"#\", isNew: false },\n  { title: \"Recipe page\", description: \"A tasty page built with semantic HTML.\", link: \"#\", isNew: false },\n  { title: \"Task list\", description: \"A to-do app powered by JavaScript.\", link: \"#tasks\", isNew: true },\n];\n\nfunction renderProjects(list) {\n  const container = document.querySelector(\"#project-list\");\n  let html = \"\";\n  for (const project of list) {\n    const badge = project.isNew ? \"<span>New!</span>\" : \"\";\n    html += `\n      <article class=\"card\">\n        <h3>${project.title} ${badge}</h3>\n        <p>${project.description}</p>\n        <a href=\"${project.link}\">View project</a>\n      </article>`;\n  }\n  container.innerHTML = html;\n}\n\nrenderProjects(projects);\n\nconst hour = new Date().getHours();\nlet message;\nif (hour < 12) {\n  message = \"Good morning! Thanks for visiting.\";\n} else if (hour < 18) {\n  message = \"Good afternoon! Thanks for visiting.\";\n} else {\n  message = \"Good evening! Thanks for visiting.\";\n}\ndocument.querySelector(\"#greeting\").textContent = message;\n\n// Day 22: talking to the page\nconst heading = document.querySelector(\"h1\");\nheading.innerHTML =\n  `Hi, I'm <span class=\"highlight\">Asha</span>`;\n\nconst skills = document.querySelectorAll(\".skills li\");\nfor (const skill of skills) {\n  skill.classList.add(\"highlight\");\n}\nconsole.log(`I found ${skills.length} skills`);\n\nconst intro = document.querySelector(\".intro\");\nintro.style.fontStyle = \"italic\";\n\ndocument.querySelector(\"#projects h2\").textContent = \"Things I've built\";\ndocument.querySelector(\"#greeting\").classList.toggle(\"highlight\");\ndocument.querySelector(\".btn\").style.fontSize = \"1.2rem\";\n\n// Day 23: dark mode\nconst themeToggle = document.querySelector(\"#theme-toggle\");\n\nfunction toggleTheme() {\n  document.body.classList.toggle(\"dark\");\n  const isDark =\n    document.body.classList.contains(\"dark\");\n  themeToggle.setAttribute(\"aria-pressed\", isDark);\n  if (isDark) {\n    themeToggle.textContent = \"☀️ Light mode\";\n  } else {\n    themeToggle.textContent = \"🌙 Dark mode\";\n  }\n}\n\nthemeToggle.addEventListener(\"click\", toggleTheme);\n\nheading.addEventListener(\"click\", function () {\n  heading.classList.toggle(\"highlight\");\n});\n"
+  }
+}

@@ -1,0 +1,545 @@
+{
+  "$schema": "../../../schema/lesson.schema.json",
+  "id": "web-fundamentals-day-21",
+  "track": "web-fundamentals",
+  "day": 21,
+  "title": "Mini project: projects from data",
+  "summary": "Bring all of JavaScript basics together: keep your portfolio projects in an array of objects, write a renderProjects function that loops over them, builds cards with template literals, adds a \"New!\" badge with an if, and paints them into the page.",
+  "durationMinutes": 45,
+  "lecture": [
+    {
+      "id": "welcome",
+      "gesture": "wave",
+      "say": "Welcome to project day! This is the last class of JavaScript basics, and today everything you learned works together as a team. Variables, functions, arrays, objects, ifs and loops. We will stop writing project cards by hand, and let JavaScript build them from data. Real developers do this every single day.",
+      "board": {
+        "kind": "title",
+        "heading": "Day 21 · Mini project: projects from data",
+        "sub": "arrays of objects · a loop · a function · template literals"
+      }
+    },
+    {
+      "id": "data-first",
+      "gesture": "point",
+      "say": "Think of a restaurant. The kitchen keeps one list of dishes, and every menu is printed from that list. Nobody hand-writes menus. Or think of a cookie cutter: one shape, as many cookies as you like. Our project list is the recipe book, and a card template is the cookie cutter.",
+      "board": {
+        "kind": "analogy",
+        "heading": "Data first, page second",
+        "items": [
+          {
+            "icon": "🍽️",
+            "title": "The menu",
+            "text": "Printed from the kitchen's list of dishes. Add a dish, the menu updates."
+          },
+          {
+            "icon": "🍪",
+            "title": "Cookie cutter",
+            "text": "One shape, many cookies. One card template, many project cards."
+          },
+          {
+            "icon": "🏭",
+            "title": "Assembly line",
+            "text": "A loop sends each project through the cutter, one after another."
+          }
+        ],
+        "punchline": "Change the data, and the page follows."
+      }
+    },
+    {
+      "id": "hand-vs-data",
+      "gesture": "point",
+      "say": "On the left is what we have now: every card typed by hand in HTML. Ten projects would mean ten copies, and one typo in each. On the right, the same cards as data. Add a line to the array, and a new card appears. This idea is the heart of every modern web app.",
+      "board": {
+        "kind": "compare",
+        "heading": "Hand-written cards vs cards from data",
+        "left": {
+          "label": "By hand (HTML)",
+          "code": "<article class=\"card\">\n  <h3>Navbar</h3>\n</article>\n<article class=\"card\">\n  <h3>Flexbox gallery</h3>\n</article>\n<!-- copy, paste, repeat... -->",
+          "caption": "Copy, paste, repeat. Easy to break."
+        },
+        "right": {
+          "label": "From data (JS)",
+          "code": "const projects = [\n  { title: 'Navbar', isNew: false },\n  { title: 'Flexbox gallery', isNew: false },\n  { title: 'Task list', isNew: true },\n];",
+          "caption": "One line per project. The loop does the rest."
+        }
+      }
+    },
+    {
+      "id": "recipe",
+      "gesture": "point",
+      "say": "Here is the recipe, in four steps. First, the data: an array of project objects. Second, a template: a template literal shaped like one card. Third, a loop that stamps one card per project. Fourth, put all the cards into the page at once.",
+      "board": {
+        "kind": "steps",
+        "heading": "The recipe for cards from data",
+        "items": [
+          {
+            "icon": "🗂️",
+            "label": "Data",
+            "detail": "an array of project objects"
+          },
+          {
+            "icon": "🍪",
+            "label": "Template",
+            "detail": "a template literal shaped like a card"
+          },
+          {
+            "icon": "🔁",
+            "label": "Loop",
+            "detail": "one card per project"
+          },
+          {
+            "icon": "🖼️",
+            "label": "Into the page",
+            "detail": "innerHTML paints the cards"
+          }
+        ]
+      }
+    },
+    {
+      "id": "template-stamp",
+      "gesture": "point",
+      "say": "Step two, the cookie cutter. A template literal can span many lines and hold real HTML tags. The dollar-sign braces drop values from the object into the right holes. Then innerHTML puts it on the page as real elements. Look right: a real card.",
+      "board": {
+        "kind": "live",
+        "heading": "A template literal is a card stamp",
+        "language": "js",
+        "code": "const project = {\n  title: 'Navbar',\n  description: 'My first Flexbox navbar.',\n};\n\nconst card = `\n  <div class=\"card\">\n    <h3>${project.title}</h3>\n    <small>${project.description}</small>\n  </div>`;\n\ndocument.getElementById('list').innerHTML = card;",
+        "preview": "<style>body{font:16px/1.5 system-ui,sans-serif;margin:0;padding:16px;background:#f6f3ff;color:#1f2937}p,li{background:#fff;border-left:4px solid #6d28d9;padding:10px 14px;border-radius:8px;margin:0 0 10px;list-style:none}ul{padding:0;margin:0}.card{background:#fff;border-radius:10px;padding:10px 14px;margin:0 0 10px;box-shadow:0 2px 6px rgba(0,0,0,.08)}b.new{background:#6d28d9;color:#fff;font-size:12px;padding:2px 8px;border-radius:999px;margin-left:6px}small{color:#6b7280}</style><div id=\"list\"></div><script>\nconst project = {\n  title: 'Navbar',\n  description: 'My first Flexbox navbar.',\n};\n\nconst card = `\n  <div class=\"card\">\n    <h3>${project.title}</h3>\n    <small>${project.description}</small>\n  </div>`;\n\ndocument.getElementById('list').innerHTML = card;\n</script>",
+        "notes": [
+          {
+            "line": 1,
+            "text": "The data for one card"
+          },
+          {
+            "line": 6,
+            "text": "Backticks can span many lines"
+          },
+          {
+            "line": 8,
+            "text": "Values drop into the holes"
+          },
+          {
+            "line": 12,
+            "text": "innerHTML turns it into real tags"
+          }
+        ]
+      }
+    },
+    {
+      "id": "textcontent-vs-innerhtml",
+      "gesture": "point",
+      "say": "Why innerHTML and not textContent? textContent shows your text exactly as written, angle brackets and all. innerHTML reads the tags and builds real elements. Pro tip, and this one matters: only use innerHTML with your own data. Never with something a visitor typed, because they could sneak in harmful code.",
+      "board": {
+        "kind": "live",
+        "heading": "textContent vs innerHTML",
+        "language": "js",
+        "code": "const html = '<b>Bold</b> move!';\n\ndocument.getElementById('a').textContent = html;\ndocument.getElementById('b').innerHTML = html;",
+        "preview": "<style>body{font:16px/1.5 system-ui,sans-serif;margin:0;padding:16px;background:#f6f3ff;color:#1f2937}p,li{background:#fff;border-left:4px solid #6d28d9;padding:10px 14px;border-radius:8px;margin:0 0 10px;list-style:none}ul{padding:0;margin:0}.card{background:#fff;border-radius:10px;padding:10px 14px;margin:0 0 10px;box-shadow:0 2px 6px rgba(0,0,0,.08)}b.new{background:#6d28d9;color:#fff;font-size:12px;padding:2px 8px;border-radius:999px;margin-left:6px}small{color:#6b7280}</style><p id=\"a\"></p><p id=\"b\"></p><script>\nconst html = '<b>Bold</b> move!';\n\ndocument.getElementById('a').textContent = html;\ndocument.getElementById('b').innerHTML = html;\n</script>",
+        "notes": [
+          {
+            "line": 1,
+            "text": "A string that contains a tag"
+          },
+          {
+            "line": 3,
+            "text": "textContent: shows the tag as text"
+          },
+          {
+            "line": 4,
+            "text": "innerHTML: builds a real bold tag"
+          }
+        ]
+      }
+    },
+    {
+      "id": "render-function",
+      "gesture": "point",
+      "say": "Now everything at once. A function called render projects takes a list. It starts with an empty string, loops over every project, and gives new projects a badge with an if. Then it paints all the cards in one go. Three projects in the array, three cards on the right.",
+      "board": {
+        "kind": "live",
+        "heading": "Function + loop + if = cards",
+        "language": "js",
+        "code": "function renderProjects(list) {\n  let html = '';\n  for (const project of list) {\n    let badge = '';\n    if (project.isNew) {\n      badge = '<b class=\"new\">New!</b>';\n    }\n    html += `<div class=\"card\">\n      ${project.title} ${badge}</div>`;\n  }\n  document.getElementById('list').innerHTML = html;\n}\n\nrenderProjects(projects);",
+        "preview": "<style>body{font:16px/1.5 system-ui,sans-serif;margin:0;padding:16px;background:#f6f3ff;color:#1f2937}p,li{background:#fff;border-left:4px solid #6d28d9;padding:10px 14px;border-radius:8px;margin:0 0 10px;list-style:none}ul{padding:0;margin:0}.card{background:#fff;border-radius:10px;padding:10px 14px;margin:0 0 10px;box-shadow:0 2px 6px rgba(0,0,0,.08)}b.new{background:#6d28d9;color:#fff;font-size:12px;padding:2px 8px;border-radius:999px;margin-left:6px}small{color:#6b7280}</style><div id=\"list\"></div><script>const projects = [\n  { title: 'Navbar', isNew: false },\n  { title: 'Flexbox gallery', isNew: false },\n  { title: 'Task list', isNew: true },\n];\nfunction renderProjects(list) {\n  let html = '';\n  for (const project of list) {\n    let badge = '';\n    if (project.isNew) {\n      badge = '<b class=\"new\">New!</b>';\n    }\n    html += `<div class=\"card\">\n      ${project.title} ${badge}</div>`;\n  }\n  document.getElementById('list').innerHTML = html;\n}\n\nrenderProjects(projects);\n</script>",
+        "notes": [
+          {
+            "line": 1,
+            "text": "A reusable machine: give it a list"
+          },
+          {
+            "line": 3,
+            "text": "One turn per project"
+          },
+          {
+            "line": 5,
+            "text": "Only new projects get a badge"
+          },
+          {
+            "line": 8,
+            "text": "Stamp a card, add it to html"
+          },
+          {
+            "line": 11,
+            "text": "Paint all cards at once"
+          },
+          {
+            "line": 14,
+            "text": "Switch the machine on"
+          }
+        ]
+      }
+    },
+    {
+      "id": "quiz-new-project",
+      "gesture": "point",
+      "say": "Quick check. You add a fourth object to the projects array. What else do you need to change? Nothing at all! The loop runs once per item, so a fourth card simply appears. That is the power of data.",
+      "board": {
+        "kind": "quiz",
+        "heading": "Quick check!",
+        "question": "You add a 4th project object to the array. What else must change for a 4th card to show?",
+        "options": [
+          "Copy another <article> into index.html",
+          "Nothing: the loop builds it",
+          "Write a second function"
+        ],
+        "answer": 1,
+        "explain": "The loop runs once per item in the array, so new data means a new card for free."
+      }
+    },
+    {
+      "id": "toolbox",
+      "gesture": "point",
+      "say": "Look how far you have come in one week. Variables to remember things. Functions to package work. Arrays for lists. Objects to group facts. And conditions and loops to decide and repeat. Today you use all five in one function.",
+      "board": {
+        "kind": "steps",
+        "heading": "Your JavaScript toolbox",
+        "items": [
+          {
+            "icon": "📦",
+            "label": "Variables",
+            "detail": "const and let remember things"
+          },
+          {
+            "icon": "🧩",
+            "label": "Functions",
+            "detail": "package work, reuse it"
+          },
+          {
+            "icon": "📚",
+            "label": "Arrays",
+            "detail": "lists of things"
+          },
+          {
+            "icon": "🪪",
+            "label": "Objects",
+            "detail": "labelled facts about one thing"
+          },
+          {
+            "icon": "🚦",
+            "label": "Ifs and loops",
+            "detail": "decide and repeat"
+          }
+        ]
+      }
+    },
+    {
+      "id": "mission",
+      "gesture": "celebrate",
+      "say": "Your mission. Replace the hand-written cards with an empty container. Move your projects into an array of objects. Write render projects, call it, and give new projects a shiny badge. Pro tip: keeping data separate from display is how React, Vue and every big framework think. You are learning the real thing. Let's build it!",
+      "board": {
+        "kind": "bullets",
+        "heading": "Your mission today",
+        "items": [
+          "Swap the hard-coded cards for an empty container",
+          "Keep your projects in an array of objects",
+          "Write renderProjects(list) with a loop",
+          "Add a \"New!\" badge with an if",
+          "Call it, and celebrate: JS basics done!"
+        ]
+      }
+    }
+  ],
+  "steps": [
+    {
+      "stepId": "empty-container",
+      "title": "Make an empty container",
+      "instruction": "In index.html, inside the projects section, delete the three <article class=\"card\"> blocks, and give the remaining div an id: <div id=\"project-list\" class=\"projects\"></div>",
+      "targetApp": "vscode",
+      "file": "index.html",
+      "expectedCode": "<div id=\"project-list\" class=\"projects\"></div>",
+      "whyTitle": "Why delete cards that already work?",
+      "whyExplanation": "From today, the projects live in JavaScript data, and the page is built from it. If we kept the HTML cards too, we would have two copies to keep in sync. We keep class=\"projects\" so your grid layout still works, and add an id so JavaScript can find the box.",
+      "check": {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "htmlElement",
+            "file": "index.html",
+            "tag": "div",
+            "within": "section",
+            "attrs": {
+              "id": "project-list",
+              "class": "projects"
+            }
+          },
+          {
+            "kind": "contains",
+            "file": "index.html",
+            "pattern": "^(?![\\s\\S]*<article)",
+            "hint": "Delete the three <article class=\"card\"> blocks: JavaScript will build the cards now."
+          }
+        ]
+      }
+    },
+    {
+      "stepId": "projects-array",
+      "title": "Start the projects array",
+      "instruction": "At the bottom of script.js, create const projects = [ ]; with one object inside: title: 'Navbar', description: 'My first navigation bar, built with Flexbox.', link: 'https://example.com/navbar', isNew: false.",
+      "targetApp": "vscode",
+      "file": "script.js",
+      "expectedCode": "const projects = [\n  {\n    title: 'Navbar',\n    description: 'My first navigation bar, built with Flexbox.',\n    link: 'https://example.com/navbar',\n    isNew: false,\n  },\n];",
+      "whyTitle": "Why projects with an s?",
+      "whyExplanation": "Plural names for arrays, singular for one item: projects is the list, project is one card. Your future teammates will thank you. Each object has the same four keys, so one loop can handle all of them.",
+      "check": {
+        "kind": "contains",
+        "file": "script.js",
+        "pattern": "const\\s+projects\\s*=\\s*\\[\\s*\\{(?=[^}]*\\btitle\\s*:)(?=[^}]*\\bdescription\\s*:)(?=[^}]*\\blink\\s*:)(?=[^}]*\\bisNew\\s*:)",
+        "hint": "The first object in the projects array needs four keys: title, description, link and isNew."
+      }
+    },
+    {
+      "stepId": "more-projects",
+      "title": "Add two more projects",
+      "instruction": "Add two more objects with the same four keys: 'Flexbox gallery' (isNew: false) and 'Task list' (isNew: true, it is coming next week!). Separate the objects with commas.",
+      "targetApp": "vscode",
+      "file": "script.js",
+      "expectedCode": "  {\n    title: 'Flexbox gallery',\n    description: 'A photo gallery that wraps nicely on any screen.',\n    link: 'https://example.com/gallery',\n    isNew: false,\n  },\n  {\n    title: 'Task list',\n    description: 'Coming next: a to-do list you can click and change.',\n    link: '#projects',\n    isNew: true,\n  },",
+      "whyTitle": "Why the same keys every time?",
+      "whyExplanation": "The loop will read project.title and project.isNew on every item. If one object spelled it Title, that card would show \"undefined\". A consistent shape is what makes data easy to work with.",
+      "check": {
+        "kind": "contains",
+        "file": "script.js",
+        "pattern": "const\\s+projects\\s*=\\s*\\[(?:[^\\]]*?\\btitle\\s*:){3}",
+        "hint": "The projects array needs three objects, each with a title."
+      }
+    },
+    {
+      "stepId": "render-function",
+      "title": "Start the renderProjects function",
+      "instruction": "Below the array, write function renderProjects(list) { } and inside it, let html = '';",
+      "targetApp": "vscode",
+      "file": "script.js",
+      "expectedCode": "function renderProjects(list) {\n  let html = '';\n}",
+      "whyTitle": "Why a function, and why \"list\"?",
+      "whyExplanation": "A function is a machine you can run again whenever the data changes. It takes any list, not just our array, so later you could render only the new projects. html starts as an empty basket that the loop will fill.",
+      "check": {
+        "kind": "contains",
+        "file": "script.js",
+        "pattern": "function\\s+renderProjects\\s*\\(\\s*list\\s*\\)\\s*\\{\\s*let\\s+html\\s*=\\s*(''|\"\"|``)",
+        "hint": "Write function renderProjects(list) { let html = ''; }"
+      }
+    },
+    {
+      "stepId": "loop-cards",
+      "title": "Stamp one card per project",
+      "instruction": "Inside the function, below let html, add a for (const project of list) loop. Inside it, add html += and a template literal for one card: an article with class card, an h3 with ${project.title}, a p with ${project.description}, and a link to ${project.link}.",
+      "targetApp": "vscode",
+      "file": "script.js",
+      "expectedCode": "  for (const project of list) {\n    html += `\n      <article class=\"card\">\n        <h3>${project.title}</h3>\n        <p>${project.description}</p>\n        <a href=\"${project.link}\">View project</a>\n      </article>`;\n  }",
+      "whyTitle": "Is this project the same as the Day 19 one?",
+      "whyExplanation": "No: this project is a new box that only lives inside the loop, and on each turn it holds the next item from the list. The card HTML is the same as before, so your existing .card styles apply automatically.",
+      "check": {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "contains",
+            "file": "script.js",
+            "pattern": "for\\s*\\(\\s*(const|let)\\s+\\w+\\s+of\\s+list\\s*\\)",
+            "hint": "Inside the function, write for (const project of list) { }"
+          },
+          {
+            "kind": "contains",
+            "file": "script.js",
+            "pattern": "html\\s*\\+=\\s*`[\\s\\S]*?\\$\\{\\s*\\w+\\.title\\s*\\}",
+            "hint": "Inside the loop, write html += followed by a template literal (backticks) that uses ${project.title}."
+          }
+        ]
+      }
+    },
+    {
+      "stepId": "new-badge",
+      "title": "Give new projects a badge",
+      "instruction": "At the top of the loop body (before html +=), add let badge = ''; and if (project.isNew) { badge = '<span class=\"badge\">New!</span>'; }. Then put ${badge} inside the h3, after the title.",
+      "targetApp": "vscode",
+      "file": "script.js",
+      "expectedCode": "    let badge = '';\n    if (project.isNew) {\n      badge = '<span class=\"badge\">New!</span>';\n    }\n    // and in the card:\n        <h3>${project.title} ${badge}</h3>",
+      "whyTitle": "Why start with an empty badge?",
+      "whyExplanation": "For old projects the if is skipped, so badge stays empty and ${badge} adds nothing. For new ones it becomes a little label. Notice: isNew is already true or false, so we do not need === true.",
+      "check": {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "contains",
+            "file": "script.js",
+            "pattern": "if\\s*\\(\\s*\\w+\\.isNew\\b",
+            "hint": "Write if (project.isNew) { ... } inside the loop."
+          },
+          {
+            "kind": "contains",
+            "file": "script.js",
+            "pattern": "\\$\\{\\s*badge\\s*\\}",
+            "hint": "Put ${badge} inside the h3 of your card template."
+          }
+        ]
+      }
+    },
+    {
+      "stepId": "paint-cards",
+      "title": "Paint the cards into the page",
+      "instruction": "After the loop (below its closing }) but still inside the function, add document.getElementById('project-list').innerHTML = html;",
+      "targetApp": "vscode",
+      "file": "script.js",
+      "expectedCode": "  document.getElementById('project-list').innerHTML = html;",
+      "whyTitle": "Why after the loop, not inside it?",
+      "whyExplanation": "Inside the loop, each turn would replace the page and you would only see the last card. Filling the basket first and painting once is also faster. Safety note: innerHTML is fine here because this is your own data, never use it with text visitors type.",
+      "check": {
+        "kind": "contains",
+        "file": "script.js",
+        "pattern": "getElementById\\(\\s*['\"`]project-list['\"`]\\s*\\)\\.innerHTML\\s*=\\s*html\\b",
+        "hint": "Write document.getElementById('project-list').innerHTML = html; after the loop."
+      }
+    },
+    {
+      "stepId": "call-render",
+      "title": "Switch the machine on",
+      "instruction": "Below the function (outside its braces), call it: renderProjects(projects);",
+      "targetApp": "vscode",
+      "file": "script.js",
+      "expectedCode": "renderProjects(projects);",
+      "whyTitle": "Why is the page still empty without this line?",
+      "whyExplanation": "Writing a function only builds the machine. Calling it presses the start button. Here we hand it the real projects array, which becomes list inside the function.",
+      "check": {
+        "kind": "contains",
+        "file": "script.js",
+        "pattern": "renderProjects\\(\\s*projects\\s*\\)",
+        "hint": "Call the function: renderProjects(projects);"
+      }
+    },
+    {
+      "stepId": "style-badge",
+      "title": "Make the badge shine",
+      "instruction": "In styles.css, add a .badge rule with background: var(--brand); color: #fff; font-size: 0.75rem; padding: 2px 10px; border-radius: 999px;",
+      "targetApp": "vscode",
+      "file": "styles.css",
+      "expectedCode": ".badge {\n  background: var(--brand);\n  color: #fff;\n  font-size: 0.75rem;\n  padding: 2px 10px;\n  border-radius: 999px;\n}",
+      "whyTitle": "Can CSS style HTML that JavaScript made?",
+      "whyExplanation": "Yes! Once innerHTML builds the span, it is a normal element, and CSS styles it like any other. A huge border-radius turns any box into a pill shape.",
+      "check": {
+        "kind": "cssDeclaration",
+        "file": "styles.css",
+        "selector": ".badge",
+        "property": "background"
+      }
+    },
+    {
+      "stepId": "preview-projects",
+      "title": "Admire your data-driven page",
+      "instruction": "Open the Live Preview and scroll to Projects. Three cards, built by JavaScript, and the Task list wears a New! badge.",
+      "targetApp": "browser",
+      "uiTarget": "livePreview",
+      "file": "index.html",
+      "whyTitle": "What did you just build?",
+      "whyExplanation": "A tiny version of how real sites work: data in, page out. Congratulations, you have finished JavaScript basics! Next up: the DOM module, where your page starts reacting to clicks.",
+      "check": {
+        "kind": "manual"
+      }
+    }
+  ],
+  "homework": {
+    "title": "Grow your project gallery",
+    "brief": "Your cards now come from data. Prove it by changing the data and the template. No code given: Drona checks each task as you type.",
+    "tasks": [
+      {
+        "id": "fourth-project",
+        "text": "Add a fourth project of your choice to the projects array, and watch a fourth card appear without touching index.html.",
+        "hint": "Copy the shape of an existing object: the same four keys, inside curly braces, separated from the others by a comma.",
+        "file": "script.js",
+        "check": {
+          "kind": "contains",
+          "file": "script.js",
+          "pattern": "const\\s+projects\\s*=\\s*\\[(?:[^\\]]*?\\btitle\\s*:){4}",
+          "hint": "The projects array needs four objects, each with a title."
+        }
+      },
+      {
+        "id": "project-count",
+        "text": "Above the cards, in a new paragraph with the id project-count, show how many projects you have built, for example \"I have built 4 projects so far.\"",
+        "hint": "Every array knows how many items it holds. Put that number into a template literal and use the speaker line.",
+        "file": "script.js",
+        "check": {
+          "kind": "all",
+          "checks": [
+            {
+              "kind": "htmlElement",
+              "file": "index.html",
+              "tag": "p",
+              "attrs": {
+                "id": "project-count"
+              }
+            },
+            {
+              "kind": "contains",
+              "file": "script.js",
+              "pattern": "projects\\.length",
+              "hint": "Use projects.length to count your projects."
+            }
+          ]
+        }
+      },
+      {
+        "id": "show-year",
+        "text": "Give every project a year key, and show \"Built in\" plus the year on every card.",
+        "hint": "Add the key to each object, then add one more line to the card template that reads it, the same way the title is read.",
+        "file": "script.js",
+        "check": {
+          "kind": "all",
+          "checks": [
+            {
+              "kind": "contains",
+              "file": "script.js",
+              "pattern": "\\byear\\s*:",
+              "hint": "Add a year key to your project objects."
+            },
+            {
+              "kind": "contains",
+              "file": "script.js",
+              "pattern": "\\$\\{\\s*\\w+\\.year\\s*\\}",
+              "hint": "Show ${project.year} inside the card template."
+            }
+          ]
+        }
+      },
+      {
+        "id": "classic-badge",
+        "text": "Older projects feel left out. Give every project that is not new a grey \"Classic\" badge instead.",
+        "hint": "Your if already handles new projects. Add the fallback branch you learned on Day 20, and give its span a second class to colour it grey in CSS.",
+        "file": "script.js",
+        "check": {
+          "kind": "contains",
+          "file": "script.js",
+          "pattern": "\\}\\s*else\\s*\\{\\s*badge\\s*=",
+          "hint": "After the if (project.isNew) block, add else { badge = ... }"
+        }
+      }
+    ]
+  },
+  "starter": {
+    "index.html": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <title>Asha | Portfolio</title>\n  <link rel=\"stylesheet\" href=\"styles.css\">\n  <script src=\"script.js\" defer></script>\n</head>\n<body>\n  <header>\n    <nav>\n      <a href=\"#\">Home</a>\n      <a href=\"#about\">About</a>\n      <a href=\"#projects\">Projects</a>\n      <a href=\"#contact\">Contact</a>\n    </nav>\n  </header>\n  <main>\n    <section id=\"about\">\n      <h1>Hi, I'm Asha</h1>\n      <p>I'm learning web development one day at a time, and this site is my proof.</p>\n      <h2>My skills</h2>\n      <ul>\n        <li>HTML</li>\n        <li>CSS</li>\n        <li>Flexbox</li>\n        <li>JavaScript</li>\n      </ul>\n      <img src=\"https://picsum.photos/seed/asha/600/400\" alt=\"Asha smiling at her laptop\">\n    </section>\n    <section id=\"projects\">\n      <h2>Projects</h2>\n      <div class=\"projects\">\n        <article class=\"card\">\n          <h3>Navbar</h3>\n          <p>My first navigation bar, built with Flexbox.</p>\n        </article>\n        <article class=\"card\">\n          <h3>Flexbox gallery</h3>\n          <p>A photo gallery that wraps nicely on any screen.</p>\n        </article>\n        <article class=\"card\">\n          <h3>Portfolio site</h3>\n          <p>This very page: HTML, CSS and a dash of JavaScript.</p>\n        </article>\n      </div>\n    </section>\n    <section id=\"playground\">\n      <h2>JavaScript playground</h2>\n      <p id=\"greeting\"></p>\n      <p id=\"output\"></p>\n      <p id=\"project-info\"></p>\n      <p id=\"tool-info\"></p>\n      <p id=\"about-me\"></p>\n      <p id=\"countdown\"></p>\n      <p id=\"day-type\"></p>\n      <p id=\"status\"></p>\n      <p id=\"tool-list\"></p>\n    </section>\n    <section id=\"contact\">\n      <h2>Contact</h2>\n      <p>Want to build something together? Say hello!</p>\n      <a class=\"btn\" href=\"mailto:asha@example.com\">Email me</a>\n    </section>\n  </main>\n  <footer>\n    <p>&copy; 2026 Asha. Built from scratch, one day at a time.</p>\n  </footer>\n</body>\n</html>\n",
+    "styles.css": "* { box-sizing: border-box; }\n\n:root {\n  --brand: #6d28d9;\n  --text: #1f2937;\n  --bg: #faf7ff;\n  --card: #ffffff;\n}\n\nbody {\n  margin: 0;\n  font-family: system-ui, sans-serif;\n  line-height: 1.6;\n  color: var(--text);\n  background: var(--bg);\n}\n\nnav { display: flex; justify-content: space-between; padding: 16px 24px; background: var(--card); }\nnav a { color: var(--brand); font-weight: 600; text-decoration: none; }\nmain { max-width: 960px; margin: 0 auto; padding: 24px 16px; }\n\n.projects {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));\n  gap: 16px;\n}\n\n.card { background: var(--card); padding: 20px; border-radius: 12px; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08); }\n.btn { display: inline-block; padding: 10px 20px; background: var(--brand); color: #fff; border-radius: 8px; text-decoration: none; }\nimg { max-width: 100%; border-radius: 12px; }\n\n@media (min-width: 768px) {\n  main { padding: 48px 24px; }\n  h1 { font-size: 3rem; }\n}\n",
+    "script.js": "const name = 'Asha';\nlet daysLearning = 18;\n\nfunction greet(person) {\n  return `Hello, I'm ${person} and I've been coding for ${daysLearning} days!`;\n}\n\nconst hour = new Date().getHours();\nlet timeGreeting;\n\nif (hour < 12) {\n  timeGreeting = 'Good morning';\n} else if (hour < 18) {\n  timeGreeting = 'Good afternoon';\n} else {\n  timeGreeting = 'Good evening';\n}\n\ndocument.getElementById('greeting').textContent = timeGreeting + '! ' + greet(name);\n\nconst skills = ['HTML', 'CSS', 'Flexbox', 'JavaScript'];\n\nlet skillList = '';\nfor (const skill of skills) {\n  skillList += '✓ ' + skill + '  ';\n}\n\ndocument.getElementById('output').textContent = 'Skills: ' + skillList;\n\n// Day 19: objects\nconst project = {\n  title: 'Portfolio site',\n  tech: 'HTML, CSS and JavaScript',\n  days: 18,\n  isFinished: false,\n  link: 'https://example.com/portfolio',\n};\n\nproject.days = 19;\n\ndocument.getElementById('project-info').textContent =\n  `${project.title}, day ${project.days}. ` +\n  `Built with ${project.tech}.`;\n\nconst tools = [\n  { name: 'VS Code', use: 'writing code' },\n  { name: 'Chrome', use: 'testing my pages' },\n  { name: 'Drona', use: 'learning something new every day' },\n];\n\ndocument.getElementById('tool-info').textContent =\n  `My favourite tool is ${tools[0].name}, for ${tools[0].use}. ` +\n  `I use ${tools.length} tools in total.`;\n\nconst me = {\n  name: 'Asha',\n  city: 'Pune',\n  favoriteFood: 'masala dosa',\n};\n\ndocument.getElementById('about-me').textContent =\n  `I live in ${me.city} and I run on ${me.favoriteFood}.`;\n\n// Day 20: loops and more decisions\nlet countdown = '';\nfor (let i = 10; i > 0; i--) {\n  countdown += i + '... ';\n}\ncountdown += 'Liftoff!';\ndocument.getElementById('countdown').textContent = countdown;\n\nconst today = new Date().getDay();\nif (today === 0 || today === 6) {\n  document.getElementById('day-type').textContent = 'Weekend coding session!';\n} else {\n  document.getElementById('day-type').textContent = 'Weekday grind. Keep going!';\n}\n\nif (hour >= 9 && hour < 17) {\n  document.getElementById('status').textContent = 'Asha is online right now.';\n} else {\n  document.getElementById('status').textContent = 'Asha is offline. Leave a message!';\n}\n\nlet toolNames = '';\nfor (const tool of tools) {\n  toolNames += tool.name + ' · ';\n}\ndocument.getElementById('tool-list').textContent = 'My toolbox: ' + toolNames;\n"
+  },
+  "solution": {
+    "index.html": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <title>Asha | Portfolio</title>\n  <link rel=\"stylesheet\" href=\"styles.css\">\n  <script src=\"script.js\" defer></script>\n</head>\n<body>\n  <header>\n    <nav>\n      <a href=\"#\">Home</a>\n      <a href=\"#about\">About</a>\n      <a href=\"#projects\">Projects</a>\n      <a href=\"#contact\">Contact</a>\n    </nav>\n  </header>\n  <main>\n    <section id=\"about\">\n      <h1>Hi, I'm Asha</h1>\n      <p>I'm learning web development one day at a time, and this site is my proof.</p>\n      <h2>My skills</h2>\n      <ul>\n        <li>HTML</li>\n        <li>CSS</li>\n        <li>Flexbox</li>\n        <li>JavaScript</li>\n      </ul>\n      <img src=\"https://picsum.photos/seed/asha/600/400\" alt=\"Asha smiling at her laptop\">\n    </section>\n    <section id=\"projects\">\n      <h2>Projects</h2>\n      <p id=\"project-count\"></p>\n      <div id=\"project-list\" class=\"projects\"></div>\n    </section>\n    <section id=\"playground\">\n      <h2>JavaScript playground</h2>\n      <p id=\"greeting\"></p>\n      <p id=\"output\"></p>\n      <p id=\"project-info\"></p>\n      <p id=\"tool-info\"></p>\n      <p id=\"about-me\"></p>\n      <p id=\"countdown\"></p>\n      <p id=\"day-type\"></p>\n      <p id=\"status\"></p>\n      <p id=\"tool-list\"></p>\n    </section>\n    <section id=\"contact\">\n      <h2>Contact</h2>\n      <p>Want to build something together? Say hello!</p>\n      <a class=\"btn\" href=\"mailto:asha@example.com\">Email me</a>\n    </section>\n  </main>\n  <footer>\n    <p>&copy; 2026 Asha. Built from scratch, one day at a time.</p>\n  </footer>\n</body>\n</html>\n",
+    "styles.css": "* { box-sizing: border-box; }\n\n:root {\n  --brand: #6d28d9;\n  --text: #1f2937;\n  --bg: #faf7ff;\n  --card: #ffffff;\n}\n\nbody {\n  margin: 0;\n  font-family: system-ui, sans-serif;\n  line-height: 1.6;\n  color: var(--text);\n  background: var(--bg);\n}\n\nnav { display: flex; justify-content: space-between; padding: 16px 24px; background: var(--card); }\nnav a { color: var(--brand); font-weight: 600; text-decoration: none; }\nmain { max-width: 960px; margin: 0 auto; padding: 24px 16px; }\n\n.projects {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));\n  gap: 16px;\n}\n\n.card { background: var(--card); padding: 20px; border-radius: 12px; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08); }\n.btn { display: inline-block; padding: 10px 20px; background: var(--brand); color: #fff; border-radius: 8px; text-decoration: none; }\nimg { max-width: 100%; border-radius: 12px; }\n\n@media (min-width: 768px) {\n  main { padding: 48px 24px; }\n  h1 { font-size: 3rem; }\n}\n\n.badge {\n  background: var(--brand);\n  color: #fff;\n  font-size: 0.75rem;\n  padding: 2px 10px;\n  border-radius: 999px;\n}\n\n.classic { background: #9ca3af; }\n",
+    "script.js": "const name = 'Asha';\nlet daysLearning = 18;\n\nfunction greet(person) {\n  return `Hello, I'm ${person} and I've been coding for ${daysLearning} days!`;\n}\n\nconst hour = new Date().getHours();\nlet timeGreeting;\n\nif (hour < 12) {\n  timeGreeting = 'Good morning';\n} else if (hour < 18) {\n  timeGreeting = 'Good afternoon';\n} else {\n  timeGreeting = 'Good evening';\n}\n\ndocument.getElementById('greeting').textContent = timeGreeting + '! ' + greet(name);\n\nconst skills = ['HTML', 'CSS', 'Flexbox', 'JavaScript'];\n\nlet skillList = '';\nfor (const skill of skills) {\n  skillList += '✓ ' + skill + '  ';\n}\n\ndocument.getElementById('output').textContent = 'Skills: ' + skillList;\n\n// Day 19: objects\nconst project = {\n  title: 'Portfolio site',\n  tech: 'HTML, CSS and JavaScript',\n  days: 18,\n  isFinished: false,\n  link: 'https://example.com/portfolio',\n};\n\nproject.days = 19;\n\ndocument.getElementById('project-info').textContent =\n  `${project.title}, day ${project.days}. ` +\n  `Built with ${project.tech}.`;\n\nconst tools = [\n  { name: 'VS Code', use: 'writing code' },\n  { name: 'Chrome', use: 'testing my pages' },\n  { name: 'Drona', use: 'learning something new every day' },\n];\n\ndocument.getElementById('tool-info').textContent =\n  `My favourite tool is ${tools[0].name}, for ${tools[0].use}. ` +\n  `I use ${tools.length} tools in total.`;\n\nconst me = {\n  name: 'Asha',\n  city: 'Pune',\n  favoriteFood: 'masala dosa',\n};\n\ndocument.getElementById('about-me').textContent =\n  `I live in ${me.city} and I run on ${me.favoriteFood}.`;\n\n// Day 20: loops and more decisions\nlet countdown = '';\nfor (let i = 10; i > 0; i--) {\n  countdown += i + '... ';\n}\ncountdown += 'Liftoff!';\ndocument.getElementById('countdown').textContent = countdown;\n\nconst today = new Date().getDay();\nif (today === 0 || today === 6) {\n  document.getElementById('day-type').textContent = 'Weekend coding session!';\n} else {\n  document.getElementById('day-type').textContent = 'Weekday grind. Keep going!';\n}\n\nif (hour >= 9 && hour < 17) {\n  document.getElementById('status').textContent = 'Asha is online right now.';\n} else {\n  document.getElementById('status').textContent = 'Asha is offline. Leave a message!';\n}\n\nlet toolNames = '';\nfor (const tool of tools) {\n  toolNames += tool.name + ' · ';\n}\ndocument.getElementById('tool-list').textContent = 'My toolbox: ' + toolNames;\n\n// Day 21: projects from data\nconst projects = [\n  {\n    title: 'Navbar',\n    description: 'My first navigation bar, built with Flexbox.',\n    link: 'https://example.com/navbar',\n    isNew: false,\n    year: 2026,\n  },\n  {\n    title: 'Flexbox gallery',\n    description: 'A photo gallery that wraps nicely on any screen.',\n    link: 'https://example.com/gallery',\n    isNew: false,\n    year: 2026,\n  },\n  {\n    title: 'JavaScript playground',\n    description: 'Greetings, countdowns and loops that change the page.',\n    link: '#playground',\n    isNew: true,\n    year: 2026,\n  },\n  {\n    title: 'Task list',\n    description: 'Coming next: a to-do list you can click and change.',\n    link: '#projects',\n    isNew: true,\n    year: 2026,\n  },\n];\n\nfunction renderProjects(list) {\n  let html = '';\n  for (const project of list) {\n    let badge = '';\n    if (project.isNew) {\n      badge = '<span class=\"badge\">New!</span>';\n    } else {\n      badge = '<span class=\"badge classic\">Classic</span>';\n    }\n    html += `\n      <article class=\"card\">\n        <h3>${project.title} ${badge}</h3>\n        <p>${project.description}</p>\n        <p>Built in ${project.year}</p>\n        <a href=\"${project.link}\">View project</a>\n      </article>`;\n  }\n  document.getElementById('project-list').innerHTML = html;\n}\n\nrenderProjects(projects);\n\ndocument.getElementById('project-count').textContent =\n  `I have built ${projects.length} projects so far.`;\n"
+  }
+}

@@ -1,0 +1,424 @@
+{
+  "$schema": "../../../schema/lesson.schema.json",
+  "id": "web-fundamentals-day-22",
+  "track": "web-fundamentals",
+  "day": 22,
+  "title": "Selecting elements",
+  "summary": "Meet the DOM, the family tree the browser builds from your HTML. Use querySelector and querySelectorAll to change your hero heading, highlight your skills and tweak styles from JavaScript.",
+  "durationMinutes": 45,
+  "lecture": [
+    {
+      "id": "welcome",
+      "gesture": "wave",
+      "say": "Welcome back, developer! Until today, your JavaScript mostly talked to itself. Today it starts talking to your page: grabbing elements, changing their words and lighting up your skills. It feels like a superpower. Honestly, it kind of is.",
+      "board": {
+        "kind": "title",
+        "heading": "Day 22 · Selecting elements",
+        "sub": "the DOM · querySelector · textContent · classList"
+      }
+    },
+    {
+      "id": "family-tree",
+      "gesture": "point",
+      "say": "When the browser reads your HTML, it builds a family tree out of it. We call that tree the DOM, short for Document Object Model. The ul tag is a parent, and every li inside it is a child. Tags side by side are siblings. JavaScript climbs this tree to find the thing it wants to change.",
+      "board": {
+        "kind": "analogy",
+        "heading": "The DOM is a family tree",
+        "items": [
+          {
+            "icon": "🌳",
+            "title": "document",
+            "text": "The great-grandparent at the top. Every element on the page descends from it."
+          },
+          {
+            "icon": "👪",
+            "title": "Parents and children",
+            "text": "A <ul> is a parent. Each <li> inside it is one of its children."
+          },
+          {
+            "icon": "👯",
+            "title": "Siblings",
+            "text": "Elements side by side, like <h1> and <p> in the same section."
+          }
+        ],
+        "punchline": "DOM = your HTML, turned into a tree that JavaScript can touch."
+      }
+    },
+    {
+      "id": "query-selector",
+      "gesture": "point",
+      "say": "Meet document dot querySelector. You give it a CSS selector, the very same kind you write in styles dot css. It hands back the first element that matches. Then you can change it. Press the button on the board and watch the heading change.",
+      "board": {
+        "kind": "live",
+        "heading": "querySelector finds the first match",
+        "language": "js",
+        "code": "const title = document.querySelector(\"h1\");\ntitle.textContent = \"Hello from JavaScript!\";",
+        "preview": "<style>body{font:15px system-ui,sans-serif;margin:0;padding:16px;background:#faf9ff;color:#1c1830}button{font:inherit;padding:8px 14px;border:0;border-radius:8px;background:#6d28d9;color:#fff;cursor:pointer}h1,h2,h3{margin:0 0 8px;color:#6d28d9}</style><h1>Hi, I'm Asha</h1><p>Two lines of JavaScript are waiting to run.</p><button id=\"run\">Run the code</button><script>document.querySelector(\"#run\").addEventListener(\"click\",function(){const title=document.querySelector(\"h1\");title.textContent=\"Hello from JavaScript!\";});</script>",
+        "notes": [
+          {
+            "line": 1,
+            "text": "Ask the document for the first <h1>"
+          },
+          {
+            "line": 2,
+            "text": "Replace the words inside it"
+          }
+        ]
+      }
+    },
+    {
+      "id": "query-selector-all",
+      "gesture": "point",
+      "say": "What if you want every match, not just the first one? Use querySelectorAll. It returns a list of elements, so we loop over it with for of, just like an array. Each skill gets a class, and CSS does the painting.",
+      "board": {
+        "kind": "live",
+        "heading": "querySelectorAll finds them all",
+        "language": "js",
+        "code": "const skills = document.querySelectorAll(\".skills li\");\nfor (const skill of skills) {\n  skill.classList.add(\"highlight\");\n}",
+        "preview": "<style>body{font:15px system-ui,sans-serif;margin:0;padding:16px;background:#faf9ff;color:#1c1830}button{font:inherit;padding:8px 14px;border:0;border-radius:8px;background:#6d28d9;color:#fff;cursor:pointer}h1,h2,h3{margin:0 0 8px;color:#6d28d9}.skills{display:flex;gap:8px;padding:0;list-style:none}.skills li{padding:6px 12px;border-radius:999px;background:#fff;border:1px solid #ddd6fe;transition:.3s}.highlight{background:#ede9fe!important;color:#4c1d95;font-weight:700;transform:scale(1.08)}</style><h3>Skills</h3><ul class=\"skills\"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Git</li></ul><button id=\"run\">Highlight them all</button><script>document.querySelector(\"#run\").addEventListener(\"click\",function(){const skills=document.querySelectorAll(\".skills li\");for(const skill of skills){skill.classList.add(\"highlight\");}});</script>",
+        "notes": [
+          {
+            "line": 1,
+            "text": "Every <li> inside .skills, as a list"
+          },
+          {
+            "line": 2,
+            "text": "Visit them one by one"
+          },
+          {
+            "line": 3,
+            "text": "Switch on the highlight class"
+          }
+        ]
+      }
+    },
+    {
+      "id": "text-vs-html",
+      "gesture": "point",
+      "say": "There are two ways to change the words inside an element. textContent puts in plain text, exactly as written, tags and all. innerHTML reads your text as HTML, so the b tag really becomes bold. Pro tip: always use textContent for anything a user typed. That way nobody can sneak their own code into your page.",
+      "board": {
+        "kind": "live",
+        "heading": "textContent vs innerHTML",
+        "language": "js",
+        "code": "const a = document.querySelector(\"#a\");\nconst b = document.querySelector(\"#b\");\n\na.textContent = \"I am <b>bold</b>\";\nb.innerHTML = \"I am <b>bold</b>\";",
+        "preview": "<style>body{font:15px system-ui,sans-serif;margin:0;padding:16px;background:#faf9ff;color:#1c1830}button{font:inherit;padding:8px 14px;border:0;border-radius:8px;background:#6d28d9;color:#fff;cursor:pointer}h1,h2,h3{margin:0 0 8px;color:#6d28d9}.box{background:#fff;border:2px dashed #c4b5fd;border-radius:10px;padding:12px;margin:0 0 12px}small{display:block;color:#6b7280;margin-bottom:4px}</style><small>textContent</small><p class=\"box\" id=\"a\"></p><small>innerHTML</small><p class=\"box\" id=\"b\"></p><script>const a=document.querySelector(\"#a\");const b=document.querySelector(\"#b\");a.textContent=\"I am <b>bold</b>\";b.innerHTML=\"I am <b>bold</b>\";</script>",
+        "notes": [
+          {
+            "line": 4,
+            "text": "Plain text: the tags show up as letters"
+          },
+          {
+            "line": 5,
+            "text": "Parsed as HTML: the word really is bold"
+          }
+        ]
+      }
+    },
+    {
+      "id": "class-list",
+      "gesture": "point",
+      "say": "Every element has a classList, which works like a row of light switches. Add switches a class on. Remove switches it off. Toggle flips it, whatever it was before. Try all three buttons on the board.",
+      "board": {
+        "kind": "live",
+        "heading": "classList: add, remove, toggle",
+        "language": "js",
+        "code": "const box = document.querySelector(\".box\");\n\nbox.classList.add(\"glow\");     // switch on\nbox.classList.remove(\"glow\");  // switch off\nbox.classList.toggle(\"glow\");  // flip it",
+        "preview": "<style>body{font:15px system-ui,sans-serif;margin:0;padding:16px;background:#faf9ff;color:#1c1830}button{font:inherit;padding:8px 14px;border:0;border-radius:8px;background:#6d28d9;color:#fff;cursor:pointer}h1,h2,h3{margin:0 0 8px;color:#6d28d9}.box{height:110px;border-radius:16px;background:#e5e7eb;display:grid;place-items:center;font-weight:700;margin-bottom:14px;transition:.3s}.glow{background:#6d28d9;color:#fff;box-shadow:0 0 30px #a78bfa}.row{display:flex;gap:8px}</style><div class=\"box\">I am a box</div><div class=\"row\"><button data-do=\"add\">add</button><button data-do=\"remove\">remove</button><button data-do=\"toggle\">toggle</button></div><script>const box=document.querySelector(\".box\");for(const btn of document.querySelectorAll(\"button\")){btn.addEventListener(\"click\",function(){box.classList[btn.dataset.do](\"glow\");});}</script>",
+        "notes": [
+          {
+            "line": 3,
+            "text": "add: the class is on"
+          },
+          {
+            "line": 4,
+            "text": "remove: the class is off"
+          },
+          {
+            "line": 5,
+            "text": "toggle: on if it was off, off if it was on"
+          }
+        ]
+      }
+    },
+    {
+      "id": "inline-style",
+      "gesture": "point",
+      "say": "You can also change a style directly with dot style. Notice that background dash color becomes backgroundColor in JavaScript, with a capital C. That is called camel case, because of the hump in the middle. Pro tip: real teams use classList for looks, and keep dot style for small one off tweaks.",
+      "board": {
+        "kind": "live",
+        "heading": "element.style: quick, but use it sparingly",
+        "language": "js",
+        "code": "const intro = document.querySelector(\".intro\");\n\nintro.style.fontStyle = \"italic\";\nintro.style.backgroundColor = \"#ede9fe\";",
+        "preview": "<style>body{font:15px system-ui,sans-serif;margin:0;padding:16px;background:#faf9ff;color:#1c1830}button{font:inherit;padding:8px 14px;border:0;border-radius:8px;background:#6d28d9;color:#fff;cursor:pointer}h1,h2,h3{margin:0 0 8px;color:#6d28d9}.intro{padding:12px;border-radius:10px;transition:.3s}</style><h2>Hi, I'm Asha</h2><p class=\"intro\">I'm learning to build websites, one line at a time.</p><button id=\"run\">Run the code</button><script>document.querySelector(\"#run\").addEventListener(\"click\",function(){const intro=document.querySelector(\".intro\");intro.style.fontStyle=\"italic\";intro.style.backgroundColor=\"#ede9fe\";});</script>",
+        "notes": [
+          {
+            "line": 3,
+            "text": "CSS font-style becomes fontStyle"
+          },
+          {
+            "line": 4,
+            "text": "background-color becomes backgroundColor"
+          }
+        ]
+      }
+    },
+    {
+      "id": "quiz",
+      "say": "Quick check! You want to highlight every project card on the page, not just the first one. Which line do you use? It's querySelectorAll, because plain querySelector stops at the very first match.",
+      "board": {
+        "kind": "quiz",
+        "heading": "Quick check!",
+        "question": "You want to highlight EVERY project card. Which do you use?",
+        "options": [
+          "document.querySelector(\".card\")",
+          "document.querySelectorAll(\".card\")",
+          "document.card"
+        ],
+        "answer": 1,
+        "explain": "querySelectorAll returns every match as a list. querySelector stops at the first."
+      }
+    },
+    {
+      "id": "todays-code",
+      "gesture": "point",
+      "say": "Here is all the JavaScript we will add today. We grab the heading and give it a highlighted name. We grab every skill and switch on the highlight class. Then a small style tweak on the intro. Read the notes: every line has a reason.",
+      "board": {
+        "kind": "code",
+        "heading": "Today's JavaScript, line by line",
+        "language": "js",
+        "code": "const heading = document.querySelector(\"h1\");\nheading.innerHTML =\n  `Hi, I'm <span class=\"highlight\">Asha</span>`;\n\nconst skills = document.querySelectorAll(\".skills li\");\nfor (const skill of skills) {\n  skill.classList.add(\"highlight\");\n}\n\nconst intro = document.querySelector(\".intro\");\nintro.style.fontStyle = \"italic\";",
+        "notes": [
+          {
+            "line": 1,
+            "text": "Find the big heading"
+          },
+          {
+            "line": 2,
+            "text": "innerHTML, because we want a real <span>"
+          },
+          {
+            "line": 5,
+            "text": "Every skill in the list"
+          },
+          {
+            "line": 7,
+            "text": "Light each one up"
+          },
+          {
+            "line": 11,
+            "text": "A one-off style tweak"
+          }
+        ]
+      }
+    },
+    {
+      "id": "mission",
+      "gesture": "celebrate",
+      "say": "That's the theory! First, a highlight class in your CSS. Then JavaScript will find your heading, your skills and your intro, and change them while the page is running. Pro tip: interviewers love asking about textContent versus innerHTML, and now you can answer like a pro. Let's go to the lab.",
+      "board": {
+        "kind": "bullets",
+        "heading": "Your mission today",
+        "items": [
+          "Add a .highlight class to styles.css",
+          "Change the hero heading from JavaScript",
+          "Highlight every skill with querySelectorAll",
+          "Tweak the intro with element.style",
+          "Count your skills in the console"
+        ]
+      }
+    }
+  ],
+  "steps": [
+    {
+      "stepId": "highlight-class",
+      "title": "Create a highlight class",
+      "instruction": "At the end of styles.css, add a .highlight rule with background: #ede9fe; color: #4c1d95; border-radius: 6px; and padding: 0 6px;",
+      "targetApp": "vscode",
+      "file": "styles.css",
+      "expectedCode": ".highlight {\n  background: #ede9fe;\n  color: #4c1d95;\n  border-radius: 6px;\n  padding: 0 6px;\n}",
+      "whyTitle": "Why prepare CSS before writing JavaScript?",
+      "whyExplanation": "JavaScript is great at switching things on and off, and CSS is great at painting. A class is the bridge: CSS says what .highlight looks like, JavaScript decides who gets it.",
+      "check": {
+        "kind": "cssDeclaration",
+        "file": "styles.css",
+        "selector": ".highlight",
+        "property": "background",
+        "value": "#ede9fe"
+      }
+    },
+    {
+      "stepId": "select-heading",
+      "title": "Grab the heading",
+      "instruction": "At the bottom of script.js, add a comment // Day 22: talking to the page, then on the next line: const heading = document.querySelector(\"h1\");",
+      "targetApp": "vscode",
+      "file": "script.js",
+      "expectedCode": "// Day 22: talking to the page\nconst heading = document.querySelector(\"h1\");",
+      "whyTitle": "What does querySelector give back?",
+      "whyExplanation": "It searches the DOM family tree and returns the first element that matches the CSS selector, here your one and only h1. We store it in a const so we can use it again without searching twice.",
+      "check": {
+        "kind": "contains",
+        "file": "script.js",
+        "pattern": "querySelector\\(\\s*['\"`]h1['\"`]\\s*\\)",
+        "hint": "Write const heading = document.querySelector(\"h1\"); with the h1 in quotes."
+      }
+    },
+    {
+      "stepId": "change-heading",
+      "title": "Give the heading a highlighted name",
+      "instruction": "On the next lines, set heading.innerHTML to a template string with your name wrapped in a span with class highlight.",
+      "targetApp": "vscode",
+      "file": "script.js",
+      "expectedCode": "heading.innerHTML =\n  `Hi, I'm <span class=\"highlight\">Asha</span>`;",
+      "whyTitle": "Why innerHTML here, and backticks?",
+      "whyExplanation": "We want the browser to build a real span tag, so we need innerHTML; textContent would show the tag as plain letters. Backticks let us use both the apostrophe in I'm and the double quotes around highlight without any escaping.",
+      "check": {
+        "kind": "contains",
+        "file": "script.js",
+        "pattern": "heading\\.innerHTML\\s*=",
+        "hint": "Set heading.innerHTML = followed by your new heading text in backticks."
+      }
+    },
+    {
+      "stepId": "select-skills",
+      "title": "Grab every skill",
+      "instruction": "Leave an empty line, then add: const skills = document.querySelectorAll(\".skills li\");",
+      "targetApp": "vscode",
+      "file": "script.js",
+      "expectedCode": "const skills = document.querySelectorAll(\".skills li\");",
+      "whyTitle": "What does \".skills li\" mean?",
+      "whyExplanation": "It is a CSS selector: every li that lives inside something with the class skills. querySelectorAll returns all of them as a list called a NodeList.",
+      "check": {
+        "kind": "contains",
+        "file": "script.js",
+        "pattern": "querySelectorAll\\(\\s*['\"`]\\.skills\\s+li['\"`]\\s*\\)",
+        "hint": "Use document.querySelectorAll(\".skills li\") and store it in const skills."
+      }
+    },
+    {
+      "stepId": "highlight-skills",
+      "title": "Light up each skill",
+      "instruction": "Loop over skills with for...of and add the highlight class to each one.",
+      "targetApp": "vscode",
+      "file": "script.js",
+      "expectedCode": "for (const skill of skills) {\n  skill.classList.add(\"highlight\");\n}",
+      "whyTitle": "Why not skills.classList.add?",
+      "whyExplanation": "skills is a list, not a single element, and lists do not have a classList. Each element in it does, so we visit them one by one. Note: no dot before highlight; classList already knows it is a class.",
+      "check": {
+        "kind": "contains",
+        "file": "script.js",
+        "pattern": "classList\\.add\\(\\s*['\"`]highlight['\"`]\\s*\\)",
+        "hint": "Inside the loop write skill.classList.add(\"highlight\"); with no dot before highlight."
+      }
+    },
+    {
+      "stepId": "count-skills",
+      "title": "Count your skills",
+      "instruction": "Below the loop, log how many skills were found: console.log(`I found ${skills.length} skills`);",
+      "targetApp": "vscode",
+      "file": "script.js",
+      "expectedCode": "console.log(`I found ${skills.length} skills`);",
+      "whyTitle": "Why log it?",
+      "whyExplanation": "Professionals check their assumptions. If this says 0, your selector found nothing, and you know exactly where to look. Open the console under the preview to see it.",
+      "check": {
+        "kind": "contains",
+        "file": "script.js",
+        "pattern": "skills\\.length",
+        "hint": "Use skills.length inside console.log to print how many skills there are."
+      }
+    },
+    {
+      "stepId": "style-intro",
+      "title": "Make the intro italic",
+      "instruction": "Leave an empty line, grab the intro with const intro = document.querySelector(\".intro\"); then set intro.style.fontStyle = \"italic\";",
+      "targetApp": "vscode",
+      "file": "script.js",
+      "expectedCode": "const intro = document.querySelector(\".intro\");\nintro.style.fontStyle = \"italic\";",
+      "whyTitle": "Why fontStyle and not font-style?",
+      "whyExplanation": "In JavaScript, a dash means minus, so CSS names turn into camelCase: font-style becomes fontStyle. Use .style for a quick tweak like this; for bigger looks, a class is cleaner.",
+      "check": {
+        "kind": "contains",
+        "file": "script.js",
+        "pattern": "\\.style\\.fontStyle\\s*=\\s*['\"`]italic['\"`]",
+        "hint": "Write intro.style.fontStyle = \"italic\"; with a capital S in fontStyle."
+      }
+    },
+    {
+      "stepId": "see-it-live",
+      "title": "Try it in the live preview",
+      "instruction": "Look at the live preview: your name should be highlighted in the heading, every skill lit up, and the intro in italics. Open the console to see your skill count.",
+      "targetApp": "browser",
+      "uiTarget": "livePreview",
+      "file": "index.html",
+      "whyTitle": "Why check the preview?",
+      "whyExplanation": "JavaScript changes the page after it loads, so the HTML file never changes. The preview is the only place you can see the DOM as it really is now.",
+      "check": {
+        "kind": "manual"
+      }
+    }
+  ],
+  "homework": {
+    "title": "Remote control your page",
+    "brief": "You can find and change any element now. Practise on your own: Drona checks each task as you type, but gives no code.",
+    "tasks": [
+      {
+        "id": "fifth-skill",
+        "text": "Add a fifth skill to the skills list in index.html. Watch it light up without touching your JavaScript.",
+        "hint": "Add one more li inside the ul with class skills. Your querySelectorAll loop will find it automatically.",
+        "file": "index.html",
+        "check": {
+          "kind": "htmlElement",
+          "file": "index.html",
+          "tag": "li",
+          "within": "ul",
+          "minCount": 5
+        }
+      },
+      {
+        "id": "rename-projects",
+        "text": "From JavaScript, change the text of the Projects heading to something more personal, like \"Things I've built\".",
+        "hint": "The selector \"#projects h2\" finds the h2 inside the section with id projects. Then set its textContent.",
+        "file": "script.js",
+        "check": {
+          "kind": "contains",
+          "file": "script.js",
+          "pattern": "querySelector\\(\\s*['\"`]#projects\\s+h2['\"`]\\s*\\)",
+          "hint": "Select the heading with \"#projects h2\" and change its textContent."
+        }
+      },
+      {
+        "id": "toggle-greeting",
+        "text": "Use classList.toggle to switch the highlight class on the greeting paragraph.",
+        "hint": "The greeting has id greeting. Select it, then call the classList method that flips a class.",
+        "file": "script.js",
+        "check": {
+          "kind": "contains",
+          "file": "script.js",
+          "pattern": "classList\\.toggle\\(\\s*['\"`]highlight['\"`]\\s*\\)",
+          "hint": "Call .classList.toggle(\"highlight\") on the greeting."
+        }
+      },
+      {
+        "id": "bigger-button",
+        "text": "Using element.style, make the Email me button text a little bigger.",
+        "hint": "The button has the class btn. The CSS property is font-size; remember how dashes become camelCase in JavaScript.",
+        "file": "script.js",
+        "check": {
+          "kind": "contains",
+          "file": "script.js",
+          "pattern": "\\.style\\.fontSize\\s*=",
+          "hint": "Set .style.fontSize on the .btn element, for example to \"1.2rem\"."
+        }
+      }
+    ]
+  },
+  "starter": {
+    "index.html": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <title>Asha | Portfolio</title>\n  <link rel=\"stylesheet\" href=\"styles.css\">\n  <script src=\"script.js\" defer></script>\n</head>\n<body>\n  <header>\n    <nav>\n      <a href=\"#\">Home</a>\n      <a href=\"#about\">About</a>\n      <a href=\"#projects\">Projects</a>\n      <a href=\"#contact\">Contact</a>\n    </nav>\n  </header>\n  <main>\n    <section id=\"about\">\n      <h1>Hi, I'm Asha</h1>\n      <p class=\"intro\">I'm learning to build websites, one line at a time.</p>\n      <h2>Skills</h2>\n      <ul class=\"skills\">\n        <li>HTML</li>\n        <li>CSS</li>\n        <li>JavaScript</li>\n        <li>Git</li>\n      </ul>\n      <img src=\"https://picsum.photos/seed/asha/600/400\" alt=\"Asha smiling at her laptop\">\n    </section>\n    <section id=\"projects\">\n      <h2>Projects</h2>\n      <div id=\"project-list\" class=\"projects\"></div>\n    </section>\n    <section id=\"playground\">\n      <h2>Playground</h2>\n      <p id=\"greeting\"></p>\n    </section>\n    <section id=\"contact\">\n      <h2>Contact</h2>\n      <p>Want to build something together? Say hello!</p>\n      <a class=\"btn\" href=\"mailto:asha@example.com\">Email me</a>\n    </section>\n  </main>\n  <footer>\n    <p>© 2026 Asha</p>\n  </footer>\n</body>\n</html>\n",
+    "styles.css": "* { box-sizing: border-box; }\n\n:root {\n  --brand: #6d28d9;\n  --text: #1c1830;\n  --bg: #faf9ff;\n  --card: #ffffff;\n}\n\nbody {\n  margin: 0;\n  font-family: system-ui, sans-serif;\n  color: var(--text);\n  background: var(--bg);\n}\n\nnav { display: flex; gap: 16px; justify-content: space-between; padding: 16px 24px; }\nnav a { color: var(--brand); }\nmain { max-width: 960px; margin: 0 auto; padding: 0 16px; }\n\n.projects {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));\n  gap: 24px;\n}\n\n.card { background: var(--card); padding: 20px; border-radius: 12px; }\n.btn { display: inline-block; padding: 12px 20px; background: var(--brand); color: #fff; border-radius: 8px; }\nimg { max-width: 100%; border-radius: 12px; }\n\n@media (min-width: 768px) {\n  h1 { font-size: 3rem; }\n}\n",
+    "script.js": "const projects = [\n  { title: \"Navbar\", description: \"My first flexbox navigation bar.\", link: \"#\", isNew: false },\n  { title: \"Recipe page\", description: \"A tasty page built with semantic HTML.\", link: \"#\", isNew: false },\n  { title: \"Task list\", description: \"A to-do app powered by JavaScript.\", link: \"#tasks\", isNew: true },\n];\n\nfunction renderProjects(list) {\n  const container = document.querySelector(\"#project-list\");\n  let html = \"\";\n  for (const project of list) {\n    const badge = project.isNew ? \"<span>New!</span>\" : \"\";\n    html += `\n      <article class=\"card\">\n        <h3>${project.title} ${badge}</h3>\n        <p>${project.description}</p>\n        <a href=\"${project.link}\">View project</a>\n      </article>`;\n  }\n  container.innerHTML = html;\n}\n\nrenderProjects(projects);\n\nconst hour = new Date().getHours();\nlet message;\nif (hour < 12) {\n  message = \"Good morning! Thanks for visiting.\";\n} else if (hour < 18) {\n  message = \"Good afternoon! Thanks for visiting.\";\n} else {\n  message = \"Good evening! Thanks for visiting.\";\n}\ndocument.querySelector(\"#greeting\").textContent = message;\n"
+  },
+  "solution": {
+    "index.html": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <title>Asha | Portfolio</title>\n  <link rel=\"stylesheet\" href=\"styles.css\">\n  <script src=\"script.js\" defer></script>\n</head>\n<body>\n  <header>\n    <nav>\n      <a href=\"#\">Home</a>\n      <a href=\"#about\">About</a>\n      <a href=\"#projects\">Projects</a>\n      <a href=\"#contact\">Contact</a>\n    </nav>\n  </header>\n  <main>\n    <section id=\"about\">\n      <h1>Hi, I'm Asha</h1>\n      <p class=\"intro\">I'm learning to build websites, one line at a time.</p>\n      <h2>Skills</h2>\n      <ul class=\"skills\">\n        <li>HTML</li>\n        <li>CSS</li>\n        <li>JavaScript</li>\n        <li>Git</li>\n        <li>Problem solving</li>\n      </ul>\n      <img src=\"https://picsum.photos/seed/asha/600/400\" alt=\"Asha smiling at her laptop\">\n    </section>\n    <section id=\"projects\">\n      <h2>Projects</h2>\n      <div id=\"project-list\" class=\"projects\"></div>\n    </section>\n    <section id=\"playground\">\n      <h2>Playground</h2>\n      <p id=\"greeting\"></p>\n    </section>\n    <section id=\"contact\">\n      <h2>Contact</h2>\n      <p>Want to build something together? Say hello!</p>\n      <a class=\"btn\" href=\"mailto:asha@example.com\">Email me</a>\n    </section>\n  </main>\n  <footer>\n    <p>© 2026 Asha</p>\n  </footer>\n</body>\n</html>\n",
+    "styles.css": "* { box-sizing: border-box; }\n\n:root {\n  --brand: #6d28d9;\n  --text: #1c1830;\n  --bg: #faf9ff;\n  --card: #ffffff;\n}\n\nbody {\n  margin: 0;\n  font-family: system-ui, sans-serif;\n  color: var(--text);\n  background: var(--bg);\n}\n\nnav { display: flex; gap: 16px; justify-content: space-between; padding: 16px 24px; }\nnav a { color: var(--brand); }\nmain { max-width: 960px; margin: 0 auto; padding: 0 16px; }\n\n.projects {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));\n  gap: 24px;\n}\n\n.card { background: var(--card); padding: 20px; border-radius: 12px; }\n.btn { display: inline-block; padding: 12px 20px; background: var(--brand); color: #fff; border-radius: 8px; }\nimg { max-width: 100%; border-radius: 12px; }\n\n@media (min-width: 768px) {\n  h1 { font-size: 3rem; }\n}\n\n.highlight {\n  background: #ede9fe;\n  color: #4c1d95;\n  border-radius: 6px;\n  padding: 0 6px;\n}\n",
+    "script.js": "const projects = [\n  { title: \"Navbar\", description: \"My first flexbox navigation bar.\", link: \"#\", isNew: false },\n  { title: \"Recipe page\", description: \"A tasty page built with semantic HTML.\", link: \"#\", isNew: false },\n  { title: \"Task list\", description: \"A to-do app powered by JavaScript.\", link: \"#tasks\", isNew: true },\n];\n\nfunction renderProjects(list) {\n  const container = document.querySelector(\"#project-list\");\n  let html = \"\";\n  for (const project of list) {\n    const badge = project.isNew ? \"<span>New!</span>\" : \"\";\n    html += `\n      <article class=\"card\">\n        <h3>${project.title} ${badge}</h3>\n        <p>${project.description}</p>\n        <a href=\"${project.link}\">View project</a>\n      </article>`;\n  }\n  container.innerHTML = html;\n}\n\nrenderProjects(projects);\n\nconst hour = new Date().getHours();\nlet message;\nif (hour < 12) {\n  message = \"Good morning! Thanks for visiting.\";\n} else if (hour < 18) {\n  message = \"Good afternoon! Thanks for visiting.\";\n} else {\n  message = \"Good evening! Thanks for visiting.\";\n}\ndocument.querySelector(\"#greeting\").textContent = message;\n\n// Day 22: talking to the page\nconst heading = document.querySelector(\"h1\");\nheading.innerHTML =\n  `Hi, I'm <span class=\"highlight\">Asha</span>`;\n\nconst skills = document.querySelectorAll(\".skills li\");\nfor (const skill of skills) {\n  skill.classList.add(\"highlight\");\n}\nconsole.log(`I found ${skills.length} skills`);\n\nconst intro = document.querySelector(\".intro\");\nintro.style.fontStyle = \"italic\";\n\ndocument.querySelector(\"#projects h2\").textContent = \"Things I've built\";\ndocument.querySelector(\"#greeting\").classList.toggle(\"highlight\");\ndocument.querySelector(\".btn\").style.fontSize = \"1.2rem\";\n"
+  }
+}

@@ -1,0 +1,490 @@
+{
+  "$schema": "../../../schema/lesson.schema.json",
+  "id": "web-fundamentals-day-12",
+  "track": "web-fundamentals",
+  "day": 12,
+  "title": "Mobile-first design",
+  "summary": "Refactor the portfolio to mobile-first: phone styles as the base, @media (min-width: 768px) to enhance, rem units for spacing and clamp() for a fluid heading.",
+  "durationMinutes": 45,
+  "lecture": [
+    {
+      "id": "welcome",
+      "gesture": "wave",
+      "say": "Welcome back! Yesterday you taught your page to shrink for phones. Today we flip the whole idea upside down, the way professional teams do it: we design for the phone first, and then add extras for bigger screens. It's called mobile-first, and it will make your CSS shorter and calmer.",
+      "board": {
+        "kind": "title",
+        "heading": "Day 12 · Mobile-first design",
+        "sub": "phone styles first · min-width · rem · clamp()"
+      }
+    },
+    {
+      "id": "suitcase",
+      "gesture": "point",
+      "say": "Think about packing. If you pack a tiny backpack first, you only take the essentials. For a longer trip, you simply add a bigger bag. Packing a huge suitcase and then trying to squeeze it into a backpack is much harder. CSS works the same way: adding is easier than undoing.",
+      "board": {
+        "kind": "analogy",
+        "heading": "Pack the small bag first",
+        "items": [
+          {
+            "icon": "🎒",
+            "title": "Small bag first",
+            "text": "Phone styles: just the essentials, one simple column."
+          },
+          {
+            "icon": "🧳",
+            "title": "Add for bigger trips",
+            "text": "Tablets and laptops get extra rules: rows, more space."
+          },
+          {
+            "icon": "😫",
+            "title": "The hard way",
+            "text": "Desktop first, then undo it all for phones. Lots of overriding."
+          }
+        ],
+        "punchline": "Start small, then add. Adding is easier than undoing."
+      }
+    },
+    {
+      "id": "compare",
+      "gesture": "point",
+      "say": "Here are both ways side by side. On the left is desktop-first, what we did yesterday: a row by default, and a max-width query that undoes it for phones. On the right is mobile-first: a column by default, and a min-width query that adds the row for bigger screens. Same result, but the right side only ever adds.",
+      "board": {
+        "kind": "compare",
+        "heading": "Desktop-first vs mobile-first",
+        "left": {
+          "label": "Desktop-first (yesterday)",
+          "code": "nav {\n  display: flex;\n}\n\n@media (max-width: 600px) {\n  nav {\n    flex-direction: column;\n  }\n}",
+          "caption": "Build big, then undo it for phones."
+        },
+        "right": {
+          "label": "Mobile-first (today)",
+          "code": "nav {\n  display: flex;\n  flex-direction: column;\n}\n\n@media (min-width: 768px) {\n  nav {\n    flex-direction: row;\n  }\n}",
+          "caption": "Build small, then add for big screens."
+        }
+      }
+    },
+    {
+      "id": "reading-order",
+      "gesture": "point",
+      "say": "Here's how to read a mobile-first stylesheet, from top to bottom. First come the base styles, outside any media query: that's what phones get. Next comes a min-width 768 pixels query: tablets and anything bigger add these rules. Finally, an optional min-width 1200 query for big desktop screens. Each layer stacks on top of the one before.",
+      "board": {
+        "kind": "steps",
+        "heading": "Reading a mobile-first stylesheet",
+        "items": [
+          {
+            "icon": "📱",
+            "label": "Base styles",
+            "detail": "Outside any @media: every screen, phones first"
+          },
+          {
+            "icon": "📲",
+            "label": "min-width: 768px",
+            "detail": "Tablets and up add these rules"
+          },
+          {
+            "icon": "🖥️",
+            "label": "min-width: 1200px",
+            "detail": "Big screens add a little more"
+          }
+        ]
+      }
+    },
+    {
+      "id": "min-width-live",
+      "gesture": "point",
+      "say": "Here's min-width for real. Min width 768 means: from 768 pixels and wider. This preview frame is phone-sized, so the query is off and you see the base style, a column. Open the same code on a laptop and the boxes jump into a row.",
+      "board": {
+        "kind": "live",
+        "heading": "min-width: from this width and up",
+        "language": "css",
+        "code": ".boxes {\n  display: flex;\n  flex-direction: column;\n  gap: 8px;\n}\n\n@media (min-width: 768px) {\n  .boxes {\n    flex-direction: row;\n  }\n}",
+        "preview": "<style>body{font:15px system-ui;margin:0;padding:12px;background:#faf9ff}.boxes{display:flex;flex-direction:column;gap:8px}.boxes div{background:#ede9fe;border-radius:8px;padding:12px;text-align:center}@media (min-width:768px){.boxes{flex-direction:row}}p{font-size:13px;color:#555;margin:0 0 8px}</style><p>This frame is phone-sized: base styles only.</p><div class=\"boxes\"><div>📱 One</div><div>📲 Two</div><div>💻 Three</div></div>",
+        "notes": [
+          {
+            "line": 3,
+            "text": "Base: phones get a column"
+          },
+          {
+            "line": 7,
+            "text": "768px and wider..."
+          },
+          {
+            "line": 9,
+            "text": "...switch to a row"
+          }
+        ]
+      }
+    },
+    {
+      "id": "why-pros",
+      "gesture": "point",
+      "say": "Why do professional teams work mobile-first? Phones get less CSS to override, so pages feel lighter. Designing for a small screen forces you to decide what really matters. And Google looks at the mobile version of your site when it decides how to rank it. Pro tip: if an interviewer asks what mobile-first means, say: base styles for phones, then min-width media queries to enhance.",
+      "board": {
+        "kind": "analogy",
+        "heading": "Why pros go mobile-first",
+        "items": [
+          {
+            "icon": "⚡",
+            "title": "Lighter",
+            "text": "Phones, often on slow networks, get simple styles with nothing to undo."
+          },
+          {
+            "icon": "🎯",
+            "title": "Focused",
+            "text": "A small screen forces you to keep only what matters."
+          },
+          {
+            "icon": "🔍",
+            "title": "Search engines",
+            "text": "Google ranks your site by how its mobile version looks and works."
+          }
+        ],
+        "punchline": "Interview answer: base styles for phones, min-width queries to enhance."
+      }
+    },
+    {
+      "id": "rem",
+      "gesture": "point",
+      "say": "Now, a better unit for sizes: rem. One rem equals the page's base font size, which is 16 pixels by default. So 1.5 rem is 24 pixels. The magic is this: when someone sets bigger text in their phone or browser settings, everything measured in rem grows with it. Pixels ignore their wishes, rem respects them. That's an accessibility win.",
+      "board": {
+        "kind": "live",
+        "heading": "rem: sizes that respect the reader",
+        "language": "css",
+        "code": "p {\n  font-size: 1rem;      /* 16px */\n}\n\nh2 {\n  font-size: 1.5rem;    /* 24px */\n}\n\nnav {\n  padding: 1rem 1.5rem; /* 16px 24px */\n}",
+        "preview": "<style>body{font:16px system-ui;margin:0;padding:14px;background:#faf9ff}h2{font-size:1.5rem;margin:0 0 6px}p{font-size:1rem;margin:0 0 12px}.big{font-size:20px;border-top:2px dashed #8b5cf6;padding-top:10px}.big h2{font-size:1.5em}.big p{font-size:1em}small{color:#6d28d9;font-weight:700}</style><small>Default settings (1rem = 16px)</small><h2>Skills</h2><p>I build friendly pages.</p><div class=\"big\"><small>Reader chose bigger text (1rem = 20px)</small><h2>Skills</h2><p>I build friendly pages.</p></div>",
+        "notes": [
+          {
+            "line": 2,
+            "text": "1rem = the base font size, 16px by default"
+          },
+          {
+            "line": 6,
+            "text": "1.5 times the base size"
+          },
+          {
+            "line": 10,
+            "text": "Spacing in rem grows with the text too"
+          }
+        ]
+      }
+    },
+    {
+      "id": "clamp",
+      "gesture": "point",
+      "say": "One more trick for headings: clamp. It takes three values: a minimum, a preferred size, and a maximum. The preferred size here is 5 v w, which means 5 percent of the screen width, so the heading grows smoothly as the screen gets wider. The minimum and maximum stop it from getting too tiny or too huge. No media query needed!",
+      "board": {
+        "kind": "live",
+        "heading": "clamp(): fluid font sizes",
+        "language": "css",
+        "code": "h1 {\n  font-size: clamp(1.75rem, 5vw, 2.75rem);\n}\n\n/* clamp(MIN, PREFERRED, MAX)\n   5vw = 5% of the screen width */",
+        "preview": "<style>body{font:16px system-ui;margin:0;padding:14px;background:#faf9ff}h1{font-size:clamp(1.75rem,5vw,2.75rem);margin:0 0 10px;color:#1c1830}.bar{display:flex;gap:6px;font-size:12px}.bar div{flex:1;background:#ede9fe;border-radius:6px;padding:6px;text-align:center}</style><h1>Hi, I'm Asha</h1><div class=\"bar\"><div>Phone<br><b>28px</b> (min)</div><div>Tablet<br><b>grows</b> with width</div><div>Laptop<br><b>44px</b> (max)</div></div>",
+        "notes": [
+          {
+            "line": 2,
+            "text": "Never smaller than 1.75rem, never bigger than 2.75rem"
+          },
+          {
+            "line": 6,
+            "text": "vw: 1 percent of the viewport width"
+          }
+        ]
+      }
+    },
+    {
+      "id": "quiz",
+      "say": "Quick check! In a mobile-first stylesheet, where do the phone styles go? The answer: in the base styles, outside any media query. Phones get the base, bigger screens add on top with min-width.",
+      "board": {
+        "kind": "quiz",
+        "heading": "Quick check!",
+        "question": "In mobile-first CSS, where do the phone styles go?",
+        "options": [
+          "Inside @media (min-width: 768px)",
+          "In the base styles, outside any @media",
+          "Inside @media (max-width: 600px)"
+        ],
+        "answer": 1,
+        "explain": "Base styles are for every screen, starting with phones. min-width queries add extras for bigger screens."
+      }
+    },
+    {
+      "id": "todays-css",
+      "gesture": "point",
+      "say": "Here's the new shape of your stylesheet. Phone styles at the top, then one min-width query that turns things into rows on bigger screens. Today you'll move your phone styles up into the base rules, delete yesterday's max-width query, and write this new one.",
+      "board": {
+        "kind": "code",
+        "heading": "Today's mobile-first skeleton",
+        "language": "css",
+        "code": "nav {\n  display: flex;\n  flex-direction: column;\n  padding: 1rem 1.5rem;\n}\n\n@media (min-width: 768px) {\n  nav { flex-direction: row; }\n  .projects { flex-direction: row; }\n  .card { flex: 1 1 240px; }\n}",
+        "notes": [
+          {
+            "line": 3,
+            "text": "Phones: a column, by default"
+          },
+          {
+            "line": 4,
+            "text": "Spacing in rem"
+          },
+          {
+            "line": 7,
+            "text": "Tablets and up..."
+          },
+          {
+            "line": 8,
+            "text": "...add the row back"
+          }
+        ]
+      }
+    },
+    {
+      "id": "mission",
+      "gesture": "celebrate",
+      "say": "That's the theory. Now let's refactor your portfolio. Refactor is a pro word: it means changing how code is written without changing what the user sees on a laptop. Pro tip: after each step, check both a narrow and a wide preview. Let's go!",
+      "board": {
+        "kind": "bullets",
+        "heading": "Your mission today",
+        "items": [
+          "Move the phone styles into the base rules",
+          "Delete yesterday's max-width query",
+          "Add @media (min-width: 768px) for bigger screens",
+          "Switch spacing to rem units",
+          "Make the h1 fluid with clamp()"
+        ]
+      }
+    }
+  ],
+  "steps": [
+    {
+      "stepId": "nav-mobile-base",
+      "title": "Phones first: stack the nav",
+      "instruction": "In the normal nav rule (not the one inside @media), add flex-direction: column; align-items: center; and gap: 0.5rem;",
+      "targetApp": "vscode",
+      "file": "styles.css",
+      "expectedCode": "nav {\n  display: flex;\n  flex-direction: column;\n  align-items: center;\n  gap: 0.5rem;\n  justify-content: space-between;\n  padding: 16px 24px;\n}",
+      "whyTitle": "Why put the column in the base rule?",
+      "whyExplanation": "In mobile-first, base styles are the phone styles. Every screen starts with a stacked nav, and only bigger screens will change it later.",
+      "check": {
+        "kind": "cssDeclaration",
+        "file": "styles.css",
+        "selector": "nav",
+        "property": "flex-direction",
+        "value": "column"
+      }
+    },
+    {
+      "stepId": "projects-mobile-base",
+      "title": "Phones first: stack the cards",
+      "instruction": "In the normal .projects rule, delete flex-wrap: wrap; and add flex-direction: column; Then delete the flex: 1 1 240px; line from the normal .card rule.",
+      "targetApp": "vscode",
+      "file": "styles.css",
+      "expectedCode": ".projects {\n  display: flex;\n  flex-direction: column;\n  gap: 24px;\n}",
+      "whyTitle": "Why remove flex from .card?",
+      "whyExplanation": "On phones the cards sit in a column, where flex: 1 1 240px would make them 240px tall. We will give that line back to bigger screens in a moment.",
+      "check": {
+        "kind": "cssDeclaration",
+        "file": "styles.css",
+        "selector": ".projects",
+        "property": "flex-direction",
+        "value": "column"
+      }
+    },
+    {
+      "stepId": "btn-mobile-base",
+      "title": "Phones first: a full-width button",
+      "instruction": "In the normal .btn rule, change display: inline-block; to display: block; and add text-align: center;",
+      "targetApp": "vscode",
+      "file": "styles.css",
+      "expectedCode": ".btn {\n  display: block;\n  text-align: center;\n  ...\n}",
+      "whyTitle": "Why a full-width button on phones?",
+      "whyExplanation": "Thumbs are big and screens are small. A wide button is easy to hit. Pro tip: Apple and Google both recommend tap targets of at least 44 to 48 pixels.",
+      "check": {
+        "kind": "cssDeclaration",
+        "file": "styles.css",
+        "selector": ".btn",
+        "property": "display",
+        "value": "block"
+      }
+    },
+    {
+      "stepId": "delete-max-width",
+      "title": "Delete yesterday's max-width queries",
+      "instruction": "Delete both @media (max-width: ...) blocks at the bottom of styles.css, from @media to its closing }.",
+      "targetApp": "vscode",
+      "file": "styles.css",
+      "whyTitle": "Why delete them?",
+      "whyExplanation": "The phone styles now live in the base rules, so those blocks have nothing left to do. Dead code confuses the next person who reads your file, and that person is usually future you.",
+      "check": {
+        "kind": "contains",
+        "file": "styles.css",
+        "pattern": "^(?![\\s\\S]*@media\\s*\\(\\s*max-width)",
+        "hint": "There is still an @media (max-width: ...) block in styles.css. Delete it."
+      }
+    },
+    {
+      "stepId": "add-min-width",
+      "title": "Add the tablet-and-up query",
+      "instruction": "At the bottom of styles.css, add @media (min-width: 768px) { } with a nav rule inside: flex-direction: row; and justify-content: space-between;",
+      "targetApp": "vscode",
+      "file": "styles.css",
+      "expectedCode": "@media (min-width: 768px) {\n  nav {\n    flex-direction: row;\n    justify-content: space-between;\n  }\n}",
+      "whyTitle": "Why min-width and why 768px?",
+      "whyExplanation": "min-width means \"this wide or wider\", so these rules only add things for bigger screens. 768px is roughly where a tablet in portrait begins, and where our row of links fits comfortably.",
+      "check": {
+        "kind": "cssDeclaration",
+        "file": "styles.css",
+        "selector": "nav",
+        "property": "flex-direction",
+        "value": "row",
+        "media": "min-width: 768px"
+      }
+    },
+    {
+      "stepId": "projects-row",
+      "title": "Rows of cards on bigger screens",
+      "instruction": "Inside the min-width query, add a .projects rule with flex-direction: row; and flex-wrap: wrap;",
+      "targetApp": "vscode",
+      "file": "styles.css",
+      "expectedCode": "  .projects {\n    flex-direction: row;\n    flex-wrap: wrap;\n  }",
+      "whyTitle": "Why add flex-wrap here?",
+      "whyExplanation": "In a row, wrap lets cards move to the next line when they run out of space, instead of squishing. On phones we didn’t need it, so it only lives here.",
+      "check": {
+        "kind": "cssDeclaration",
+        "file": "styles.css",
+        "selector": ".projects",
+        "property": "flex-direction",
+        "value": "row",
+        "media": "min-width: 768px"
+      }
+    },
+    {
+      "stepId": "cards-flex",
+      "title": "Give cards their size back",
+      "instruction": "Inside the min-width query, add a .card rule with flex: 1 1 240px;",
+      "targetApp": "vscode",
+      "file": "styles.css",
+      "expectedCode": "  .card {\n    flex: 1 1 240px;\n  }",
+      "whyTitle": "Why here and not in the base rule?",
+      "whyExplanation": "This line only makes sense in a row: grow, shrink, and start at 240px wide. Putting it where the row lives keeps every rule next to the reason it exists.",
+      "check": {
+        "kind": "cssDeclaration",
+        "file": "styles.css",
+        "selector": ".card",
+        "property": "flex",
+        "value": "1 1 240px",
+        "media": "min-width: 768px"
+      }
+    },
+    {
+      "stepId": "rem-padding",
+      "title": "Switch spacing to rem",
+      "instruction": "In the normal nav rule, change the padding to padding: 1rem 1.5rem; Do the same in main (padding: 1rem;) and .card (padding: 1rem;).",
+      "targetApp": "vscode",
+      "file": "styles.css",
+      "expectedCode": "  padding: 1rem 1.5rem;",
+      "whyTitle": "Why rem instead of px?",
+      "whyExplanation": "1rem is the base font size, 16px by default. If a reader asks their browser for bigger text, rem spacing grows along with it, so nothing gets cramped. Same look, more respect.",
+      "check": {
+        "kind": "cssDeclaration",
+        "file": "styles.css",
+        "selector": "nav",
+        "property": "padding",
+        "value": "1rem 1.5rem"
+      }
+    },
+    {
+      "stepId": "clamp-h1",
+      "title": "A fluid heading with clamp()",
+      "instruction": "After the body rule, add an h1 rule with font-size: clamp(1.75rem, 5vw, 2.75rem);",
+      "targetApp": "vscode",
+      "file": "styles.css",
+      "expectedCode": "h1 {\n  font-size: clamp(1.75rem, 5vw, 2.75rem);\n}",
+      "whyTitle": "What do the three numbers mean?",
+      "whyExplanation": "Minimum, preferred, maximum. The heading tries to be 5% of the screen width, but never smaller than 1.75rem or bigger than 2.75rem. One line replaces a pile of media queries.",
+      "check": {
+        "kind": "cssDeclaration",
+        "file": "styles.css",
+        "selector": "h1",
+        "property": "font-size",
+        "value": "clamp(1.75rem, 5vw, 2.75rem)"
+      }
+    },
+    {
+      "stepId": "test-widths",
+      "title": "Check narrow and wide",
+      "instruction": "Open the Live Preview. Make it narrow: you should see a stacked nav and cards. Make it wider than 768px: the nav and cards line up in rows, and the heading grows smoothly.",
+      "targetApp": "browser",
+      "uiTarget": "livePreview",
+      "file": "index.html",
+      "whyTitle": "Why check both sizes?",
+      "whyExplanation": "A refactor is only done when nothing changed for the user. Pro tip: drag the width slowly and watch for the exact moment it switches; that is your breakpoint.",
+      "check": {
+        "kind": "manual"
+      }
+    }
+  ],
+  "homework": {
+    "title": "Finish the mobile-first refactor",
+    "brief": "Your page is now mobile-first. Finish the job with these tasks, no code given. Drona checks each one as you type.",
+    "tasks": [
+      {
+        "id": "fluid-h2",
+        "text": "Make the h2 headings fluid too, growing between a small and a medium size as the screen widens.",
+        "hint": "Copy the idea of your h1 rule: one property, one function with three values. Pick smaller numbers.",
+        "file": "styles.css",
+        "check": {
+          "kind": "cssDeclaration",
+          "file": "styles.css",
+          "selector": "h2",
+          "property": "font-size"
+        }
+      },
+      {
+        "id": "desktop-padding",
+        "text": "On screens 768px and wider, give main more padding than on phones.",
+        "hint": "Add a main rule inside your min-width media query. Try a value in rem, a bit bigger than the base one.",
+        "file": "styles.css",
+        "check": {
+          "kind": "cssDeclaration",
+          "file": "styles.css",
+          "selector": "main",
+          "property": "padding",
+          "media": "min-width: 768px"
+        }
+      },
+      {
+        "id": "desktop-button",
+        "text": "On bigger screens, make the button go back to only being as wide as its text.",
+        "hint": "On phones it is display: block. Which display value did the button have before today?",
+        "file": "styles.css",
+        "check": {
+          "kind": "cssDeclaration",
+          "file": "styles.css",
+          "selector": ".btn",
+          "property": "display",
+          "value": "inline-block",
+          "media": "min-width: 768px"
+        }
+      },
+      {
+        "id": "big-screens",
+        "text": "Add a third layer for big screens, 1200px and wider, that lets main be wider (for example 1100px).",
+        "hint": "A new @media block with min-width and a bigger number, at the very bottom. Inside it, the property that limits how wide main can get.",
+        "file": "styles.css",
+        "check": {
+          "kind": "cssDeclaration",
+          "file": "styles.css",
+          "selector": "main",
+          "property": "max-width",
+          "media": "min-width: 1200px"
+        }
+      }
+    ]
+  },
+  "starter": {
+    "index.html": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <title>Asha | Portfolio</title>\n  <link rel=\"stylesheet\" href=\"styles.css\">\n</head>\n<body>\n  <header>\n    <nav>\n      <a href=\"#\">Home</a>\n      <a href=\"#about\">About</a>\n      <a href=\"#projects\">Projects</a>\n      <a href=\"#contact\">Contact</a>\n    </nav>\n  </header>\n\n  <main>\n    <section id=\"about\">\n      <h1>Hi, I'm Asha</h1>\n      <p>I'm learning web development one day at a time, and this site is where I show what I build.</p>\n      <h2>Skills I'm learning</h2>\n      <ul>\n        <li>HTML</li>\n        <li>CSS</li>\n        <li>Flexbox</li>\n        <li>Responsive design</li>\n      </ul>\n      <img src=\"https://picsum.photos/seed/portrait/400/400\" alt=\"Portrait of Asha\">\n    </section>\n\n    <section id=\"projects\">\n      <h2>Projects</h2>\n      <div class=\"projects\">\n        <article class=\"card\">\n          <h3>Weather app</h3>\n          <p>Shows today's forecast for any city you type in.</p>\n          <a href=\"#\">View project</a>\n        </article>\n        <article class=\"card\">\n          <h3>Recipe book</h3>\n          <p>A collection of my family's favourite recipes.</p>\n          <a href=\"#\">View project</a>\n        </article>\n        <article class=\"card\">\n          <h3>Task list</h3>\n          <p>A simple to-do list that remembers your tasks.</p>\n          <a href=\"#\">View project</a>\n        </article>\n      </div>\n    </section>\n\n    <section id=\"contact\">\n      <h2>Contact</h2>\n      <p>Want to work together or just say hi? Send me an email.</p>\n      <a class=\"btn\" href=\"mailto:asha@example.com\">Email me</a>\n    </section>\n  </main>\n\n  <footer>\n    <p>© 2025 Asha</p>\n  </footer>\n</body>\n</html>\n",
+    "styles.css": "*, *::before, *::after {\n  box-sizing: border-box;\n}\n\n:root {\n  --brand: #6d28d9;\n  --text: #1c1830;\n  --bg: #faf9ff;\n  --card: #ffffff;\n}\n\nbody {\n  margin: 0;\n  font-family: system-ui, sans-serif;\n  color: var(--text);\n  background: var(--bg);\n  line-height: 1.6;\n}\n\nheader {\n  background: #f6f3ff;\n}\n\nnav {\n  display: flex;\n  justify-content: space-between;\n  padding: 16px 24px;\n}\n\na {\n  color: var(--brand);\n}\n\nmain {\n  max-width: 960px;\n  margin: 0 auto;\n  padding: 24px;\n}\n\n.projects {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 24px;\n}\n\n.card {\n  flex: 1 1 240px;\n  padding: 24px;\n  border-radius: 12px;\n  background: var(--card);\n  box-shadow: 0 2px 8px rgba(0,0,0,0.08);\n  transition: transform 0.2s;\n}\n\n.card:hover {\n  transform: translateY(-2px);\n}\n\n.btn {\n  display: inline-block;\n  padding: 10px 18px;\n  border-radius: 8px;\n  background: var(--brand);\n  color: #fff;\n  text-decoration: none;\n}\n\n.btn:hover {\n  opacity: 0.9;\n}\n\n/* Phones: 600px wide or narrower */\n@media (max-width: 600px) {\n  nav {\n    flex-direction: column;\n    align-items: center;\n    gap: 8px;\n  }\n\n  main {\n    padding: 16px;\n  }\n\n  .projects {\n    flex-direction: column;\n  }\n\n  .card {\n    flex-basis: auto;\n    padding: 16px;\n  }\n\n  h1 {\n    font-size: 28px;\n  }\n\n  h2 {\n    font-size: 22px;\n  }\n\n  .btn {\n    display: block;\n    text-align: center;\n  }\n}\n\n/* Very small phones */\n@media (max-width: 400px) {\n  h1 {\n    font-size: 24px;\n  }\n}\n"
+  },
+  "solution": {
+    "index.html": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <title>Asha | Portfolio</title>\n  <link rel=\"stylesheet\" href=\"styles.css\">\n</head>\n<body>\n  <header>\n    <nav>\n      <a href=\"#\">Home</a>\n      <a href=\"#about\">About</a>\n      <a href=\"#projects\">Projects</a>\n      <a href=\"#contact\">Contact</a>\n    </nav>\n  </header>\n\n  <main>\n    <section id=\"about\">\n      <h1>Hi, I'm Asha</h1>\n      <p>I'm learning web development one day at a time, and this site is where I show what I build.</p>\n      <h2>Skills I'm learning</h2>\n      <ul>\n        <li>HTML</li>\n        <li>CSS</li>\n        <li>Flexbox</li>\n        <li>Responsive design</li>\n      </ul>\n      <img src=\"https://picsum.photos/seed/portrait/400/400\" alt=\"Portrait of Asha\">\n    </section>\n\n    <section id=\"projects\">\n      <h2>Projects</h2>\n      <div class=\"projects\">\n        <article class=\"card\">\n          <h3>Weather app</h3>\n          <p>Shows today's forecast for any city you type in.</p>\n          <a href=\"#\">View project</a>\n        </article>\n        <article class=\"card\">\n          <h3>Recipe book</h3>\n          <p>A collection of my family's favourite recipes.</p>\n          <a href=\"#\">View project</a>\n        </article>\n        <article class=\"card\">\n          <h3>Task list</h3>\n          <p>A simple to-do list that remembers your tasks.</p>\n          <a href=\"#\">View project</a>\n        </article>\n      </div>\n    </section>\n\n    <section id=\"contact\">\n      <h2>Contact</h2>\n      <p>Want to work together or just say hi? Send me an email.</p>\n      <a class=\"btn\" href=\"mailto:asha@example.com\">Email me</a>\n    </section>\n  </main>\n\n  <footer>\n    <p>© 2025 Asha</p>\n  </footer>\n</body>\n</html>\n",
+    "styles.css": "*, *::before, *::after {\n  box-sizing: border-box;\n}\n\n:root {\n  --brand: #6d28d9;\n  --text: #1c1830;\n  --bg: #faf9ff;\n  --card: #ffffff;\n}\n\nbody {\n  margin: 0;\n  font-family: system-ui, sans-serif;\n  color: var(--text);\n  background: var(--bg);\n  line-height: 1.6;\n}\n\nh1 {\n  font-size: clamp(1.75rem, 5vw, 2.75rem);\n}\n\nh2 {\n  font-size: clamp(1.375rem, 3vw, 1.75rem);\n}\n\nheader {\n  background: #f6f3ff;\n}\n\nnav {\n  display: flex;\n  flex-direction: column;\n  align-items: center;\n  gap: 0.5rem;\n  padding: 1rem 1.5rem;\n}\n\na {\n  color: var(--brand);\n}\n\nmain {\n  max-width: 960px;\n  margin: 0 auto;\n  padding: 1rem;\n}\n\n.projects {\n  display: flex;\n  flex-direction: column;\n  gap: 1.5rem;\n}\n\n.card {\n  padding: 1rem;\n  border-radius: 12px;\n  background: var(--card);\n  box-shadow: 0 2px 8px rgba(0,0,0,0.08);\n  transition: transform 0.2s;\n}\n\n.card:hover {\n  transform: translateY(-2px);\n}\n\n.btn {\n  display: block;\n  text-align: center;\n  padding: 10px 18px;\n  border-radius: 8px;\n  background: var(--brand);\n  color: #fff;\n  text-decoration: none;\n}\n\n.btn:hover {\n  opacity: 0.9;\n}\n\n/* Tablets and up: 768px and wider */\n@media (min-width: 768px) {\n  nav {\n    flex-direction: row;\n    justify-content: space-between;\n  }\n\n  main {\n    padding: 1.5rem;\n  }\n\n  .projects {\n    flex-direction: row;\n    flex-wrap: wrap;\n  }\n\n  .card {\n    flex: 1 1 240px;\n    padding: 1.5rem;\n  }\n\n  .btn {\n    display: inline-block;\n  }\n}\n\n/* Big screens: 1200px and wider */\n@media (min-width: 1200px) {\n  main {\n    max-width: 1100px;\n  }\n}\n"
+  }
+}

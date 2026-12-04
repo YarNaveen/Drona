@@ -1,0 +1,488 @@
+{
+  "$schema": "../../../schema/lesson.schema.json",
+  "id": "web-fundamentals-day-14",
+  "track": "web-fundamentals",
+  "day": 14,
+  "title": "Responsive images and polish",
+  "summary": "Add photos to the project cards, make every image fit its box with max-width: 100%, give card photos one shape with aspect-ratio and object-fit: cover, then test at real screen widths and review the module.",
+  "durationMinutes": 45,
+  "lecture": [
+    {
+      "id": "welcome",
+      "gesture": "wave",
+      "say": "Welcome to Day 14, the last day of the responsive design module! Today we add photos to your project cards and make sure images behave on every screen. Then we'll polish, test like professionals, and look back at everything you learned this week. Your portfolio is about to look seriously good.",
+      "board": {
+        "kind": "title",
+        "heading": "Day 14 · Responsive images and polish",
+        "sub": "max-width: 100% · aspect-ratio · object-fit · testing"
+      }
+    },
+    {
+      "id": "stubborn-images",
+      "gesture": "point",
+      "say": "Images are stubborn. A photo that is 600 pixels wide wants to be 600 pixels wide, even on a phone that is only 360 pixels wide. It's like carrying a big sofa through a small door: it doesn't fold itself. So we give images one simple rule: never be wider than your box.",
+      "board": {
+        "kind": "analogy",
+        "heading": "Images are stubborn",
+        "items": [
+          {
+            "icon": "🛋️",
+            "title": "Sofa vs door",
+            "text": "A 600px photo will not shrink for a 360px phone on its own."
+          },
+          {
+            "icon": "📏",
+            "title": "max-width: 100%",
+            "text": "The rule: never be wider than the box you live in."
+          },
+          {
+            "icon": "🧱",
+            "title": "display: block",
+            "text": "Images sit on a text line like letters. Block removes the tiny gap below."
+          }
+        ],
+        "punchline": "Three lines of CSS make every image on your site behave."
+      }
+    },
+    {
+      "id": "img-rule",
+      "gesture": "point",
+      "say": "Here is the problem and the fix, side by side. On the left, the photo ignores its small box and spills out. On the right, max width 100 percent shrinks it to fit, and height auto keeps its shape, so nobody looks stretched. Pro tip: almost every professional stylesheet starts with this exact rule.",
+      "board": {
+        "kind": "live",
+        "heading": "The image safety rule",
+        "language": "css",
+        "code": "img {\n  max-width: 100%;\n  height: auto;\n  display: block;\n}",
+        "preview": "<style>body{font:13px system-ui;margin:0;padding:12px;background:#faf9ff;display:flex;gap:16px}.box{width:170px;border:3px solid #1c1830;border-radius:12px;padding:8px;background:#fff}b{display:block;color:#6d28d9;margin-bottom:6px}.ok img{max-width:100%;height:auto;display:block;border-radius:6px}</style><div class=\"box\"><b>Without the rule</b><img src=\"https://picsum.photos/seed/gallery/300/200\" alt=\"Mountains\"></div><div class=\"box ok\"><b>With the rule</b><img src=\"https://picsum.photos/seed/gallery/300/200\" alt=\"Mountains\"></div>",
+        "notes": [
+          {
+            "line": 2,
+            "text": "Never wider than its box"
+          },
+          {
+            "line": 3,
+            "text": "Keep the original shape"
+          },
+          {
+            "line": 4,
+            "text": "No mystery gap underneath"
+          }
+        ]
+      }
+    },
+    {
+      "id": "frame-analogy",
+      "gesture": "point",
+      "say": "Now a different problem: your photos come in different shapes, but your cards should all match. Picture a photo frame. Fill stretches the photo to fit, so faces get squished. Contain shows the whole photo, with empty bars. Cover fills the frame and trims the edges, just like a phone wallpaper. Cover is almost always what you want.",
+      "board": {
+        "kind": "analogy",
+        "heading": "object-fit: framing a photo",
+        "items": [
+          {
+            "icon": "🫠",
+            "title": "fill (default)",
+            "text": "Stretches the photo to the frame. Squished faces, wobbly logos."
+          },
+          {
+            "icon": "🖼️",
+            "title": "contain",
+            "text": "Shows the whole photo, leaves empty bars around it."
+          },
+          {
+            "icon": "✂️",
+            "title": "cover",
+            "text": "Fills the whole frame and trims the edges. Like a phone wallpaper."
+          }
+        ],
+        "punchline": "Fixed shape + object-fit: cover = photos that always look right."
+      }
+    },
+    {
+      "id": "object-fit-live",
+      "gesture": "point",
+      "say": "Here's how it works in code. First, width 100 percent makes the image fill the card. Then aspect ratio 3 slash 2 gives every image the same shape: 3 units wide for every 2 units tall. Finally, object fit cover fills that shape without squishing. Look at the two photos on the right: same shape, very different results.",
+      "board": {
+        "kind": "live",
+        "heading": "aspect-ratio + object-fit: cover",
+        "language": "css",
+        "code": ".card img {\n  width: 100%;\n  aspect-ratio: 3 / 2;\n  object-fit: cover;\n}",
+        "preview": "<style>body{font:13px system-ui;margin:0;padding:12px;background:#faf9ff;display:flex;gap:14px}.c{flex:1;background:#fff;border-radius:10px;padding:8px;box-shadow:0 2px 8px rgba(0,0,0,.08)}b{display:block;color:#6d28d9;margin-bottom:6px}img{display:block;width:100%;aspect-ratio:3/2;border-radius:6px}.fill{object-fit:fill}.cover{object-fit:cover}</style><div class=\"c\"><b>fill: squished 🫠</b><img class=\"fill\" src=\"https://picsum.photos/seed/portrait/300/450\" alt=\"A tall photo squeezed\"></div><div class=\"c\"><b>cover: perfect ✂️</b><img class=\"cover\" src=\"https://picsum.photos/seed/portrait/300/450\" alt=\"A tall photo trimmed\"></div>",
+        "notes": [
+          {
+            "line": 2,
+            "text": "Fill the card from edge to edge"
+          },
+          {
+            "line": 3,
+            "text": "Every image: 3 wide for every 2 tall"
+          },
+          {
+            "line": 4,
+            "text": "Fill the shape, trim the edges, no squish"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gallery-live",
+      "gesture": "point",
+      "say": "Put it all together with yesterday's grid, and you get a responsive gallery. Every card has a photo, every photo has the same shape, and the grid decides how many columns fit. Pro tip: always write a useful alt text, describing what's in the picture. Screen readers read it aloud, and it shows up if the image fails to load.",
+      "board": {
+        "kind": "live",
+        "heading": "A responsive project gallery",
+        "language": "html",
+        "code": "<article class=\"card\">\n  <img src=\"weather.jpg\"\n       alt=\"Weather app showing a sunny forecast\">\n  <h3>Weather app</h3>\n  <p>Shows today's forecast.</p>\n</article>",
+        "preview": "<style>body{font:13px system-ui;margin:0;padding:12px;background:#faf9ff}.projects{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px}.card{background:#fff;border-radius:10px;padding:8px;box-shadow:0 2px 8px rgba(0,0,0,.08)}.card img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:6px}h3{margin:6px 0 2px;font-size:14px}p{margin:0;color:#555;font-size:12px}</style><div class=\"projects\"><div class=\"card\"><img src=\"https://picsum.photos/seed/weather/600/400\" alt=\"Weather app\"><h3>Weather app</h3><p>Forecasts</p></div><div class=\"card\"><img src=\"https://picsum.photos/seed/recipes/600/400\" alt=\"Recipe book\"><h3>Recipe book</h3><p>Family dishes</p></div><div class=\"card\"><img src=\"https://picsum.photos/seed/tasks/600/400\" alt=\"Task list\"><h3>Task list</h3><p>To-dos</p></div></div>",
+        "notes": [
+          {
+            "line": 2,
+            "text": "The picture goes first, above the title"
+          },
+          {
+            "line": 3,
+            "text": "alt: describe it for people who cannot see it"
+          }
+        ]
+      }
+    },
+    {
+      "id": "test-like-a-pro",
+      "gesture": "point",
+      "say": "Professionals never trust one screen size. First, drag your browser window narrow and wide and watch what happens. Second, open DevTools with F12 and press Control Shift M for the device toolbar, which pretends to be different phones. Third, open the page on your real phone, because fingers are not mouse pointers. And finally, check a few widths: 320, 768 and 1200 pixels.",
+      "board": {
+        "kind": "steps",
+        "heading": "Test like a pro",
+        "items": [
+          {
+            "icon": "↔️",
+            "label": "Drag the window",
+            "detail": "Narrow to wide: does anything break?"
+          },
+          {
+            "icon": "🛠️",
+            "label": "Device toolbar",
+            "detail": "F12, then Ctrl+Shift+M"
+          },
+          {
+            "icon": "📱",
+            "label": "Your real phone",
+            "detail": "Tap everything with a real thumb"
+          },
+          {
+            "icon": "📐",
+            "label": "Key widths",
+            "detail": "320px, 768px and 1200px"
+          }
+        ]
+      }
+    },
+    {
+      "id": "module-review",
+      "gesture": "point",
+      "say": "Let's look back at this whole module. Media queries let your CSS ask how wide the screen is. Mobile-first means phone styles in the base, then min-width queries to add more. Grid handles rows and columns at once, and auto-fit with minmax adapts by itself. And today, images learned to fit any box. That's real responsive design!",
+      "board": {
+        "kind": "analogy",
+        "heading": "Module review: responsive design",
+        "items": [
+          {
+            "icon": "📏",
+            "title": "Media queries",
+            "text": "@media asks: how wide is the screen? Then applies the rules inside."
+          },
+          {
+            "icon": "📱",
+            "title": "Mobile-first",
+            "text": "Base styles for phones, min-width queries add more. rem and clamp()."
+          },
+          {
+            "icon": "🧇",
+            "title": "CSS Grid",
+            "text": "Rows and columns. repeat(auto-fit, minmax()) adapts by itself."
+          },
+          {
+            "icon": "🖼️",
+            "title": "Responsive images",
+            "text": "max-width: 100%, aspect-ratio and object-fit: cover."
+          }
+        ],
+        "punchline": "One page, every screen. That is responsive design."
+      }
+    },
+    {
+      "id": "quiz",
+      "say": "Quick check! Which line stops an image from spilling out of its box? The answer is max width 100 percent. It lets the image shrink to fit, but never stretches it bigger than its real size.",
+      "board": {
+        "kind": "quiz",
+        "heading": "Quick check!",
+        "question": "Which line stops an image from overflowing its box?",
+        "options": [
+          "width: 600px",
+          "max-width: 100%",
+          "object-fit: fill"
+        ],
+        "answer": 1,
+        "explain": "max-width: 100% means \"never wider than my box\". Add height: auto to keep the shape."
+      }
+    },
+    {
+      "id": "todays-css",
+      "gesture": "point",
+      "say": "Here's today's CSS. One rule for every image on the site, and one for the images inside cards. Short, but it changes how the whole page feels.",
+      "board": {
+        "kind": "code",
+        "heading": "Today's CSS",
+        "language": "css",
+        "code": "img {\n  max-width: 100%;\n  height: auto;\n  display: block;\n}\n\n.card img {\n  width: 100%;\n  aspect-ratio: 3 / 2;\n  object-fit: cover;\n}",
+        "notes": [
+          {
+            "line": 1,
+            "text": "Every image on the site"
+          },
+          {
+            "line": 7,
+            "text": "Only images inside cards"
+          },
+          {
+            "line": 9,
+            "text": "Same shape for every card photo"
+          },
+          {
+            "line": 10,
+            "text": "Fill it, no squish"
+          }
+        ]
+      }
+    },
+    {
+      "id": "mission",
+      "gesture": "celebrate",
+      "say": "Last lab of the module! You'll add a photo to each project card, write the image safety rule, and give every card photo the same neat shape. Then you'll test your page like a pro. After this, your portfolio works beautifully on any screen, and next week we bring it to life with JavaScript. Let's go!",
+      "board": {
+        "kind": "bullets",
+        "heading": "Your mission today",
+        "items": [
+          "Add a photo with alt text to each project card",
+          "Write the image safety rule",
+          "Give card photos one shape with aspect-ratio",
+          "Stop the squish with object-fit: cover",
+          "Test at 320, 768 and 1200px"
+        ]
+      }
+    }
+  ],
+  "steps": [
+    {
+      "stepId": "card-images",
+      "title": "Add a photo to every card",
+      "instruction": "In index.html, inside each <article class=\"card\">, add an <img> as the first line, with a picsum src and a helpful alt. Use the seeds weather, recipes and tasks.",
+      "targetApp": "vscode",
+      "file": "index.html",
+      "expectedCode": "<img src=\"https://picsum.photos/seed/weather/600/400\" alt=\"Weather app showing a sunny forecast\">",
+      "whyTitle": "Why does every image need alt text?",
+      "whyExplanation": "Screen readers read the alt aloud to blind visitors, and browsers show it if the image fails to load. Describe what the picture shows, not \"image of\". It is also required for good accessibility scores.",
+      "check": {
+        "kind": "htmlElement",
+        "file": "index.html",
+        "tag": "img",
+        "within": "article",
+        "minCount": 3
+      }
+    },
+    {
+      "stepId": "img-max-width",
+      "title": "The image safety rule",
+      "instruction": "In styles.css, after the h2 rule, add an img rule with max-width: 100%;",
+      "targetApp": "vscode",
+      "file": "styles.css",
+      "expectedCode": "img {\n  max-width: 100%;\n}",
+      "whyTitle": "Why max-width and not width?",
+      "whyExplanation": "max-width lets a small image stay small but stops a big one from spilling out of its box. width: 100% would stretch tiny icons into blurry giants.",
+      "check": {
+        "kind": "cssDeclaration",
+        "file": "styles.css",
+        "selector": "img",
+        "property": "max-width",
+        "value": "100%"
+      }
+    },
+    {
+      "stepId": "img-height-auto",
+      "title": "Keep the shape",
+      "instruction": "In the img rule, add height: auto;",
+      "targetApp": "vscode",
+      "file": "styles.css",
+      "expectedCode": "  height: auto;",
+      "whyTitle": "Why height: auto?",
+      "whyExplanation": "When the width shrinks, auto lets the height shrink by the same amount, so the picture keeps its shape. Otherwise a height set in HTML could leave it stretched like a funhouse mirror.",
+      "check": {
+        "kind": "cssDeclaration",
+        "file": "styles.css",
+        "selector": "img",
+        "property": "height",
+        "value": "auto"
+      }
+    },
+    {
+      "stepId": "img-block",
+      "title": "Remove the mystery gap",
+      "instruction": "In the img rule, add display: block;",
+      "targetApp": "vscode",
+      "file": "styles.css",
+      "expectedCode": "  display: block;",
+      "whyTitle": "What mystery gap?",
+      "whyExplanation": "Images are inline by default, so they sit on a line of text like a big letter, with a little space below for letters like g and y. display: block removes that gap.",
+      "check": {
+        "kind": "cssDeclaration",
+        "file": "styles.css",
+        "selector": "img",
+        "property": "display",
+        "value": "block"
+      }
+    },
+    {
+      "stepId": "card-img-width",
+      "title": "Card photos fill the card",
+      "instruction": "After the .card:hover rule, add a .card img rule with width: 100%;",
+      "targetApp": "vscode",
+      "file": "styles.css",
+      "expectedCode": ".card img {\n  width: 100%;\n}",
+      "whyTitle": "Why .card img and not just img?",
+      "whyExplanation": "The space means \"an img inside a .card\". Only card photos stretch to the full card width, and your portrait in the About section is left alone.",
+      "check": {
+        "kind": "cssDeclaration",
+        "file": "styles.css",
+        "selector": ".card img",
+        "property": "width",
+        "value": "100%"
+      }
+    },
+    {
+      "stepId": "card-img-ratio",
+      "title": "One shape for every photo",
+      "instruction": "In the .card img rule, add aspect-ratio: 3 / 2;",
+      "targetApp": "vscode",
+      "file": "styles.css",
+      "expectedCode": "  aspect-ratio: 3 / 2;",
+      "whyTitle": "Why a fixed aspect ratio?",
+      "whyExplanation": "Real photos come in all shapes. aspect-ratio forces every card photo to be 3 wide for every 2 tall, so the cards line up perfectly in the grid. Pro tip: it also stops the page jumping while images load.",
+      "check": {
+        "kind": "cssDeclaration",
+        "file": "styles.css",
+        "selector": ".card img",
+        "property": "aspect-ratio",
+        "value": "3 / 2"
+      }
+    },
+    {
+      "stepId": "card-img-cover",
+      "title": "No more squished photos",
+      "instruction": "In the .card img rule, add object-fit: cover;",
+      "targetApp": "vscode",
+      "file": "styles.css",
+      "expectedCode": "  object-fit: cover;",
+      "whyTitle": "What does cover do?",
+      "whyExplanation": "When the photo shape and the frame shape differ, cover fills the frame completely and trims the extra edges, instead of stretching the picture. Like a phone wallpaper.",
+      "check": {
+        "kind": "cssDeclaration",
+        "file": "styles.css",
+        "selector": ".card img",
+        "property": "object-fit",
+        "value": "cover"
+      }
+    },
+    {
+      "stepId": "test-widths",
+      "title": "Test at three widths",
+      "instruction": "Open the Live Preview and check your page at about 320px, 768px and 1200px wide (in a real browser: F12, then Ctrl+Shift+M). Photos should never spill out, and all card photos should be the same shape.",
+      "targetApp": "browser",
+      "uiTarget": "livePreview",
+      "file": "index.html",
+      "whyTitle": "Why these three widths?",
+      "whyExplanation": "320px is a small phone, 768px a tablet, 1200px a laptop. If your page looks good at all three, it will look good almost everywhere. Pro tip: test on your real phone too.",
+      "check": {
+        "kind": "manual"
+      }
+    }
+  ],
+  "homework": {
+    "title": "Picture-perfect portfolio",
+    "brief": "Your cards have photos and your images behave. Now polish the rest of the page on your own, no code given. Drona checks each task as you type.",
+    "tasks": [
+      {
+        "id": "round-portrait",
+        "text": "Give your portrait in the About section a class called portrait, and make it a circle about 160px wide.",
+        "hint": "A circle is a square image with a border radius of half its size. Use a percentage so it works at any width.",
+        "file": "styles.css",
+        "check": {
+          "kind": "all",
+          "checks": [
+            {
+              "kind": "htmlElement",
+              "file": "index.html",
+              "tag": "img",
+              "attrs": {
+                "class": "portrait"
+              }
+            },
+            {
+              "kind": "cssDeclaration",
+              "file": "styles.css",
+              "selector": ".portrait",
+              "property": "border-radius",
+              "value": "50%"
+            }
+          ]
+        }
+      },
+      {
+        "id": "bigger-portrait",
+        "text": "On screens 768px and wider, make the portrait bigger.",
+        "hint": "Add a .portrait rule inside your min-width media query, with a larger width.",
+        "file": "styles.css",
+        "check": {
+          "kind": "cssDeclaration",
+          "file": "styles.css",
+          "selector": ".portrait",
+          "property": "width",
+          "media": "min-width: 768px"
+        }
+      },
+      {
+        "id": "rounded-photos",
+        "text": "Give the card photos slightly rounded corners, a bit smaller than the card corners.",
+        "hint": "You already have a .card img rule. The card uses 12px; try something smaller.",
+        "file": "styles.css",
+        "check": {
+          "kind": "cssDeclaration",
+          "file": "styles.css",
+          "selector": ".card img",
+          "property": "border-radius"
+        }
+      },
+      {
+        "id": "lazy-loading",
+        "text": "Make the three card photos load only when the visitor scrolls near them.",
+        "hint": "There is an HTML attribute for img called loading. Its value sounds like someone who does not want to get off the sofa.",
+        "file": "index.html",
+        "check": {
+          "kind": "htmlElement",
+          "file": "index.html",
+          "tag": "img",
+          "within": "article",
+          "attrs": {
+            "loading": "lazy"
+          },
+          "minCount": 3
+        }
+      }
+    ]
+  },
+  "starter": {
+    "index.html": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <title>Asha | Portfolio</title>\n  <link rel=\"stylesheet\" href=\"styles.css\">\n</head>\n<body>\n  <header>\n    <nav>\n      <a href=\"#\">Home</a>\n      <a href=\"#about\">About</a>\n      <a href=\"#projects\">Projects</a>\n      <a href=\"#contact\">Contact</a>\n    </nav>\n  </header>\n\n  <main>\n    <section id=\"about\">\n      <h1>Hi, I'm Asha</h1>\n      <p>I'm learning web development one day at a time, and this site is where I show what I build.</p>\n      <h2>Skills I'm learning</h2>\n      <ul class=\"skills\">\n        <li>HTML</li>\n        <li>CSS</li>\n        <li>Flexbox</li>\n        <li>Responsive design</li>\n      </ul>\n      <img src=\"https://picsum.photos/seed/portrait/400/400\" alt=\"Portrait of Asha\">\n    </section>\n\n    <section id=\"projects\">\n      <h2>Projects</h2>\n      <div class=\"projects\">\n        <article class=\"card\">\n          <h3>Weather app</h3>\n          <p>Shows today's forecast for any city you type in.</p>\n          <a href=\"#\">View project</a>\n        </article>\n        <article class=\"card\">\n          <h3>Recipe book</h3>\n          <p>A collection of my family's favourite recipes.</p>\n          <a href=\"#\">View project</a>\n        </article>\n        <article class=\"card\">\n          <h3>Task list</h3>\n          <p>A simple to-do list that remembers your tasks.</p>\n          <a href=\"#\">View project</a>\n        </article>\n      </div>\n    </section>\n\n    <section id=\"contact\">\n      <h2>Contact</h2>\n      <p>Want to work together or just say hi? Send me an email.</p>\n      <a class=\"btn\" href=\"mailto:asha@example.com\">Email me</a>\n    </section>\n  </main>\n\n  <footer>\n    <p>© 2025 Asha</p>\n  </footer>\n</body>\n</html>\n",
+    "styles.css": "*, *::before, *::after {\n  box-sizing: border-box;\n}\n\n:root {\n  --brand: #6d28d9;\n  --text: #1c1830;\n  --bg: #faf9ff;\n  --card: #ffffff;\n}\n\nbody {\n  margin: 0;\n  font-family: system-ui, sans-serif;\n  color: var(--text);\n  background: var(--bg);\n  line-height: 1.6;\n}\n\nh1 {\n  font-size: clamp(1.75rem, 5vw, 2.75rem);\n}\n\nh2 {\n  font-size: clamp(1.375rem, 3vw, 1.75rem);\n}\n\nheader {\n  background: #f6f3ff;\n}\n\nnav {\n  display: flex;\n  flex-direction: column;\n  align-items: center;\n  gap: 0.5rem;\n  padding: 1rem 1.5rem;\n}\n\na {\n  color: var(--brand);\n}\n\nmain {\n  max-width: 960px;\n  margin: 0 auto;\n  padding: 1rem;\n}\n\n.skills {\n  display: grid;\n  grid-template-columns: repeat(2, 1fr);\n  gap: 0.75rem;\n  list-style: none;\n  padding: 0;\n}\n\n.skills li {\n  background: #ede9fe;\n  padding: 0.5rem 0.75rem;\n  border-radius: 8px;\n  text-align: center;\n}\n\n.projects {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));\n  gap: 1.5rem;\n}\n\n.card {\n  display: grid;\n  gap: 0.5rem;\n  padding: 1rem;\n  border-radius: 12px;\n  background: var(--card);\n  box-shadow: 0 2px 8px rgba(0,0,0,0.08);\n  transition: transform 0.2s;\n}\n\n.card:hover {\n  transform: translateY(-2px);\n}\n\n.btn {\n  display: block;\n  text-align: center;\n  padding: 10px 18px;\n  border-radius: 8px;\n  background: var(--brand);\n  color: #fff;\n  text-decoration: none;\n}\n\n.btn:hover {\n  opacity: 0.9;\n}\n\n/* Tablets and up: 768px and wider */\n@media (min-width: 768px) {\n  nav {\n    flex-direction: row;\n    justify-content: space-between;\n  }\n\n  main {\n    padding: 1.5rem;\n  }\n\n  .skills {\n    grid-template-columns: repeat(4, 1fr);\n  }\n\n  .projects {\n    gap: 2rem;\n  }\n\n  .card {\n    padding: 1.5rem;\n  }\n\n  .btn {\n    display: inline-block;\n  }\n}\n\n/* Big screens: 1200px and wider */\n@media (min-width: 1200px) {\n  main {\n    max-width: 1100px;\n  }\n}\n"
+  },
+  "solution": {
+    "index.html": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <title>Asha | Portfolio</title>\n  <link rel=\"stylesheet\" href=\"styles.css\">\n</head>\n<body>\n  <header>\n    <nav>\n      <a href=\"#\">Home</a>\n      <a href=\"#about\">About</a>\n      <a href=\"#projects\">Projects</a>\n      <a href=\"#contact\">Contact</a>\n    </nav>\n  </header>\n\n  <main>\n    <section id=\"about\">\n      <h1>Hi, I'm Asha</h1>\n      <p>I'm learning web development one day at a time, and this site is where I show what I build.</p>\n      <h2>Skills I'm learning</h2>\n      <ul class=\"skills\">\n        <li>HTML</li>\n        <li>CSS</li>\n        <li>Flexbox</li>\n        <li>Responsive design</li>\n      </ul>\n      <img class=\"portrait\" src=\"https://picsum.photos/seed/portrait/400/400\" alt=\"Portrait of Asha\">\n    </section>\n\n    <section id=\"projects\">\n      <h2>Projects</h2>\n      <div class=\"projects\">\n        <article class=\"card\">\n          <img src=\"https://picsum.photos/seed/weather/600/400\" alt=\"Weather app showing a sunny forecast\" loading=\"lazy\">\n          <h3>Weather app</h3>\n          <p>Shows today's forecast for any city you type in.</p>\n          <a href=\"#\">View project</a>\n        </article>\n        <article class=\"card\">\n          <img src=\"https://picsum.photos/seed/recipes/600/400\" alt=\"A table full of home-cooked dishes\" loading=\"lazy\">\n          <h3>Recipe book</h3>\n          <p>A collection of my family's favourite recipes.</p>\n          <a href=\"#\">View project</a>\n        </article>\n        <article class=\"card\">\n          <img src=\"https://picsum.photos/seed/tasks/600/400\" alt=\"A notebook with a hand-written to-do list\" loading=\"lazy\">\n          <h3>Task list</h3>\n          <p>A simple to-do list that remembers your tasks.</p>\n          <a href=\"#\">View project</a>\n        </article>\n      </div>\n    </section>\n\n    <section id=\"contact\">\n      <h2>Contact</h2>\n      <p>Want to work together or just say hi? Send me an email.</p>\n      <a class=\"btn\" href=\"mailto:asha@example.com\">Email me</a>\n    </section>\n  </main>\n\n  <footer>\n    <p>© 2025 Asha</p>\n  </footer>\n</body>\n</html>\n",
+    "styles.css": "*, *::before, *::after {\n  box-sizing: border-box;\n}\n\n:root {\n  --brand: #6d28d9;\n  --text: #1c1830;\n  --bg: #faf9ff;\n  --card: #ffffff;\n}\n\nbody {\n  margin: 0;\n  font-family: system-ui, sans-serif;\n  color: var(--text);\n  background: var(--bg);\n  line-height: 1.6;\n}\n\nh1 {\n  font-size: clamp(1.75rem, 5vw, 2.75rem);\n}\n\nh2 {\n  font-size: clamp(1.375rem, 3vw, 1.75rem);\n}\n\nimg {\n  max-width: 100%;\n  height: auto;\n  display: block;\n}\n\n.portrait {\n  width: 160px;\n  border-radius: 50%;\n}\n\nheader {\n  background: #f6f3ff;\n}\n\nnav {\n  display: flex;\n  flex-direction: column;\n  align-items: center;\n  gap: 0.5rem;\n  padding: 1rem 1.5rem;\n}\n\na {\n  color: var(--brand);\n}\n\nmain {\n  max-width: 960px;\n  margin: 0 auto;\n  padding: 1rem;\n}\n\n.skills {\n  display: grid;\n  grid-template-columns: repeat(2, 1fr);\n  gap: 0.75rem;\n  list-style: none;\n  padding: 0;\n}\n\n.skills li {\n  background: #ede9fe;\n  padding: 0.5rem 0.75rem;\n  border-radius: 8px;\n  text-align: center;\n}\n\n.projects {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));\n  gap: 1.5rem;\n}\n\n.card {\n  display: grid;\n  gap: 0.5rem;\n  padding: 1rem;\n  border-radius: 12px;\n  background: var(--card);\n  box-shadow: 0 2px 8px rgba(0,0,0,0.08);\n  transition: transform 0.2s;\n}\n\n.card:hover {\n  transform: translateY(-2px);\n}\n\n.card img {\n  width: 100%;\n  aspect-ratio: 3 / 2;\n  object-fit: cover;\n  border-radius: 8px;\n}\n\n.btn {\n  display: block;\n  text-align: center;\n  padding: 10px 18px;\n  border-radius: 8px;\n  background: var(--brand);\n  color: #fff;\n  text-decoration: none;\n}\n\n.btn:hover {\n  opacity: 0.9;\n}\n\n/* Tablets and up: 768px and wider */\n@media (min-width: 768px) {\n  nav {\n    flex-direction: row;\n    justify-content: space-between;\n  }\n\n  main {\n    padding: 1.5rem;\n  }\n\n  .skills {\n    grid-template-columns: repeat(4, 1fr);\n  }\n\n  .projects {\n    gap: 2rem;\n  }\n\n  .card {\n    padding: 1.5rem;\n  }\n\n  .btn {\n    display: inline-block;\n  }\n\n  .portrait {\n    width: 240px;\n  }\n}\n\n/* Big screens: 1200px and wider */\n@media (min-width: 1200px) {\n  main {\n    max-width: 1100px;\n  }\n}\n"
+  }
+}

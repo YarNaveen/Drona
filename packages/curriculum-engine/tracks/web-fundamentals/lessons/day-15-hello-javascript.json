@@ -1,0 +1,483 @@
+{
+  "$schema": "../../../schema/lesson.schema.json",
+  "id": "web-fundamentals-day-15",
+  "track": "web-fundamentals",
+  "day": 15,
+  "title": "Hello JavaScript",
+  "summary": "Switch on the electricity: connect script.js with defer, write comments and console.log notes, and use your first \"speaker line\" to make the portfolio say hello on the page.",
+  "durationMinutes": 45,
+  "lecture": [
+    {
+      "id": "welcome",
+      "gesture": "wave",
+      "say": "Welcome back, developer! For two weeks you built the walls of your portfolio and painted every room. Today we switch on the electricity. You'll write your very first JavaScript, and by the end of class your page will say hello all by itself.",
+      "board": {
+        "kind": "title",
+        "heading": "Day 15 · Hello JavaScript",
+        "sub": "script tag · comments · console.log · your first speaker line"
+      }
+    },
+    {
+      "id": "electricity",
+      "gesture": "point",
+      "say": "Remember our house from Day 1? HTML built the walls and rooms. CSS painted them and moved the furniture in. JavaScript is the electricity. Press a switch and a light comes on, ring the bell and it chimes. Without it, your house looks lovely, but nothing happens when you touch it.",
+      "board": {
+        "kind": "analogy",
+        "heading": "JavaScript is the electricity of the house",
+        "items": [
+          {
+            "icon": "🧱",
+            "title": "HTML",
+            "text": "The walls and rooms: what is on the page."
+          },
+          {
+            "icon": "🎨",
+            "title": "CSS",
+            "text": "Paint and furniture: how the page looks."
+          },
+          {
+            "icon": "⚡",
+            "title": "JavaScript",
+            "text": "The electricity: lights, doorbells, anything that reacts or changes."
+          }
+        ],
+        "punchline": "HTML is what's there. CSS is how it looks. JavaScript is what it does."
+      }
+    },
+    {
+      "id": "how-browser-reads",
+      "gesture": "point",
+      "say": "Here's what the browser does when it opens your page. First, it reads index.html from top to bottom. When it meets the link tag, it fetches styles.css and paints. When it meets the script tag, it fetches script.js. Then it runs your JavaScript, one line at a time, top to bottom.",
+      "board": {
+        "kind": "steps",
+        "heading": "How the browser reads your page",
+        "items": [
+          {
+            "icon": "📄",
+            "label": "Reads index.html",
+            "detail": "top to bottom, like a recipe"
+          },
+          {
+            "icon": "🎨",
+            "label": "Fetches styles.css",
+            "detail": "and paints the page"
+          },
+          {
+            "icon": "📜",
+            "label": "Spots the script tag",
+            "detail": "a link to script.js"
+          },
+          {
+            "icon": "⚡",
+            "label": "Runs script.js",
+            "detail": "line by line, top to bottom"
+          }
+        ]
+      }
+    },
+    {
+      "id": "why-defer",
+      "gesture": "point",
+      "say": "We put the script tag at the end of the head, right under the stylesheet link. But there's a catch. Without defer, the browser runs the script straight away, before it has built the body, so your script can't find any paragraphs. The word defer means: download it now, but run it once the page is ready. Pro tip: a script in the head with defer is how most professional sites load JavaScript today.",
+      "board": {
+        "kind": "compare",
+        "heading": "Why the script tag needs defer",
+        "left": {
+          "label": "Without defer",
+          "code": "<head>\n  <script src=\"script.js\"></script>\n</head>\n<body>\n  <p id=\"output\"></p>\n</body>",
+          "caption": "Runs too early: the paragraph doesn't exist yet."
+        },
+        "right": {
+          "label": "With defer",
+          "code": "<head>\n  <script src=\"script.js\" defer></script>\n</head>\n<body>\n  <p id=\"output\"></p>\n</body>",
+          "caption": "Waits until the whole page is built, then runs."
+        }
+      }
+    },
+    {
+      "id": "console-log",
+      "gesture": "point",
+      "say": "Our first tool is console dot log. It writes a note into a hidden notebook called the console. Visitors never see it, but developers read it all day. In any browser, press F12 and choose Console to open it. It's how you ask your code: what is happening right now?",
+      "board": {
+        "kind": "live",
+        "heading": "console.log: the developer's notebook",
+        "language": "js",
+        "code": "console.log('Hello, developer!');\nconsole.log(2 + 3);\nconsole.log('I can do maths:', 7 * 6);",
+        "preview": "<style>body{font:18px/1.5 system-ui;margin:0;padding:20px;background:#f6f3ff;color:#1f2937}p{margin:6px 0}.out{color:#6d28d9;font-weight:700;font-size:22px}.con{background:#111827;color:#a7f3d0;font:15px ui-monospace,monospace;padding:12px;border-radius:8px;white-space:pre-wrap;min-height:60px}.con:before{content:\"DevTools Console\";display:block;color:#9ca3af;font-size:12px;margin-bottom:6px}</style><p>Visitors see the page. Developers also see this:</p><div class=\"con\" id=\"con\"></div><script>console.log=(...a)=>{document.getElementById('con').textContent+='> '+a.join(' ')+'\\n'};console.log('Hello, developer!');\nconsole.log(2 + 3);\nconsole.log('I can do maths:', 7 * 6);</script>",
+        "notes": [
+          {
+            "line": 1,
+            "text": "Text goes inside quotes"
+          },
+          {
+            "line": 2,
+            "text": "Numbers don't need quotes, and maths works"
+          },
+          {
+            "line": 3,
+            "text": "Log several things at once with commas"
+          }
+        ]
+      }
+    },
+    {
+      "id": "speaker-line",
+      "gesture": "point",
+      "say": "Console notes are invisible to visitors. So how do we put words on the actual page? With this magic speaker line. It finds the element with the id output and puts new words inside it. For now, copy it exactly, like a spell. On Day 22 we'll take it apart piece by piece.",
+      "board": {
+        "kind": "live",
+        "heading": "The magic speaker line",
+        "language": "js",
+        "code": "// Find the element with id=\"output\"...\n// ...and put new words inside it\ndocument.getElementById('output')\n  .textContent = 'Hello from JavaScript!';",
+        "preview": "<style>body{font:18px/1.5 system-ui;margin:0;padding:20px;background:#f6f3ff;color:#1f2937}p{margin:6px 0}.out{color:#6d28d9;font-weight:700;font-size:22px}.con{background:#111827;color:#a7f3d0;font:15px ui-monospace,monospace;padding:12px;border-radius:8px;white-space:pre-wrap;min-height:60px}.con:before{content:\"DevTools Console\";display:block;color:#9ca3af;font-size:12px;margin-bottom:6px}</style><p>My page says:</p><p class=\"out\" id=\"output\"></p><script>// Find the element with id=\"output\"...\n// ...and put new words inside it\ndocument.getElementById('output')\n  .textContent = 'Hello from JavaScript!';</script>",
+        "notes": [
+          {
+            "line": 3,
+            "text": "Find the element wearing the name tag output"
+          },
+          {
+            "line": 4,
+            "text": "Replace the words inside it"
+          }
+        ]
+      }
+    },
+    {
+      "id": "speaker-line-words",
+      "gesture": "point",
+      "say": "Let's read the speaker line like a sentence. Document is the whole page, the entire house. Get element by id finds the one room with that name tag. Text content is the words on that room's whiteboard, and the equals sign writes new words there. Capital letters matter, so copy them carefully.",
+      "board": {
+        "kind": "analogy",
+        "heading": "Read the speaker line like a sentence",
+        "items": [
+          {
+            "icon": "🏠",
+            "title": "document",
+            "text": "The whole page, like the entire house."
+          },
+          {
+            "icon": "🔎",
+            "title": "getElementById('output')",
+            "text": "Find the one room wearing the name tag output."
+          },
+          {
+            "icon": "✍️",
+            "title": ".textContent = '…'",
+            "text": "Wipe the room's whiteboard and write new words on it."
+          }
+        ],
+        "punchline": "Find the element, then change its words."
+      }
+    },
+    {
+      "id": "comments",
+      "gesture": "point",
+      "say": "Comments are notes for humans, and the browser skips them completely. Two slashes make a one-line comment. Slash star and star slash wrap a block of many lines. Pro tip: senior developers write comments that explain why, not what. They also comment out a line to switch it off while testing.",
+      "board": {
+        "kind": "live",
+        "heading": "Comments: notes for humans",
+        "language": "js",
+        "code": "// One-line comment: the browser skips it\n/* A block comment\n   can cover many lines */\ndocument.getElementById('output')\n  .textContent = 'Comments never run!';\n// document.getElementById('output')\n//   .textContent = 'I am switched off';",
+        "preview": "<style>body{font:18px/1.5 system-ui;margin:0;padding:20px;background:#f6f3ff;color:#1f2937}p{margin:6px 0}.out{color:#6d28d9;font-weight:700;font-size:22px}.con{background:#111827;color:#a7f3d0;font:15px ui-monospace,monospace;padding:12px;border-radius:8px;white-space:pre-wrap;min-height:60px}.con:before{content:\"DevTools Console\";display:block;color:#9ca3af;font-size:12px;margin-bottom:6px}</style><p class=\"out\" id=\"output\"></p><script>// One-line comment: the browser skips it\n/* A block comment\n   can cover many lines */\ndocument.getElementById('output')\n  .textContent = 'Comments never run!';\n// document.getElementById('output')\n//   .textContent = 'I am switched off';</script>",
+        "notes": [
+          {
+            "line": 1,
+            "text": "Two slashes: ignored until the end of the line"
+          },
+          {
+            "line": 2,
+            "text": "Slash-star opens a block comment"
+          },
+          {
+            "line": 6,
+            "text": "Commented out: this line is switched off"
+          }
+        ]
+      }
+    },
+    {
+      "id": "quiz",
+      "say": "Quick check! Which of these lines writes text that visitors can actually see on the page? It's the third one, the speaker line. Console log only writes in the developer's hidden notebook, and a comment never runs at all.",
+      "board": {
+        "kind": "quiz",
+        "heading": "Quick check!",
+        "question": "Which line puts text ON the page for visitors to see?",
+        "options": [
+          "console.log('Hi!')",
+          "// Hi!",
+          "document.getElementById('output').textContent = 'Hi!'"
+        ],
+        "answer": 2,
+        "explain": "console.log writes to the hidden console and comments never run. The speaker line changes the page itself."
+      }
+    },
+    {
+      "id": "todays-code",
+      "gesture": "point",
+      "say": "Here's all the JavaScript we'll write today. A comment that says what the file is for, a note for the console, and the speaker line that greets your visitors. In index.html we'll add the script tag and a small playground section for JavaScript to write in.",
+      "board": {
+        "kind": "code",
+        "heading": "Today's script.js, line by line",
+        "language": "js",
+        "code": "// script.js: the electricity of my portfolio\n\n// A note in the developer's notebook\nconsole.log('Hello from script.js!');\n\n// The magic speaker line\ndocument.getElementById('output')\n  .textContent = 'Hello! Welcome to my portfolio.';",
+        "notes": [
+          {
+            "line": 1,
+            "text": "A comment: what this file is for"
+          },
+          {
+            "line": 4,
+            "text": "Only developers see this, in DevTools"
+          },
+          {
+            "line": 7,
+            "text": "Find <p id=\"output\">..."
+          },
+          {
+            "line": 8,
+            "text": "...and greet every visitor"
+          }
+        ]
+      }
+    },
+    {
+      "id": "mission",
+      "gesture": "celebrate",
+      "say": "That's the theory! Your mission: create script.js, connect it, build a little playground section, and make your page speak. Pro tip: when JavaScript seems to do nothing, a professional's first move is to open the console and look for red error messages. Let's go to the lab!",
+      "board": {
+        "kind": "bullets",
+        "heading": "Your mission today",
+        "items": [
+          "Create script.js",
+          "Connect it with a script tag and defer",
+          "Build a JavaScript playground section",
+          "Write a comment and a console.log",
+          "Make your page say hello with the speaker line"
+        ]
+      }
+    }
+  ],
+  "steps": [
+    {
+      "stepId": "create-script-js",
+      "title": "Create script.js",
+      "instruction": "In the Explorer, create a new file next to index.html and name it script.js.",
+      "targetApp": "vscode",
+      "uiTarget": "explorer.newFile",
+      "file": "script.js",
+      "whyTitle": "Why a separate file?",
+      "whyExplanation": "Same reason styles.css lives on its own: HTML is the structure, CSS the look, JavaScript the behaviour. One job per file is how every professional team works.",
+      "check": {
+        "kind": "fileExists",
+        "file": "script.js"
+      }
+    },
+    {
+      "stepId": "connect-script",
+      "title": "Connect script.js",
+      "instruction": "In index.html, inside <head> right under the stylesheet link, add <script src=\"script.js\" defer></script>.",
+      "targetApp": "vscode",
+      "file": "index.html",
+      "expectedCode": "<script src=\"script.js\" defer></script>",
+      "whyTitle": "Why defer, and why the closing tag?",
+      "whyExplanation": "Without defer, the browser runs your script before the body exists, so it can't find your elements. defer means: download now, run when the page is ready. And a script tag always needs its closing </script>, even when it's empty.",
+      "check": {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "htmlElement",
+            "file": "index.html",
+            "tag": "script",
+            "attrs": {
+              "src": "script.js"
+            },
+            "within": "head"
+          },
+          {
+            "kind": "contains",
+            "file": "index.html",
+            "pattern": "<script[^>]*\\bdefer\\b",
+            "flags": "i",
+            "hint": "Add the word defer inside the opening script tag."
+          }
+        ]
+      }
+    },
+    {
+      "stepId": "add-playground",
+      "title": "Add a playground section",
+      "instruction": "Inside <main>, after the contact section, add <section id=\"playground\"> with an <h2> that says JavaScript playground.",
+      "targetApp": "vscode",
+      "file": "index.html",
+      "expectedCode": "<section id=\"playground\">\n  <h2>JavaScript playground</h2>\n</section>",
+      "whyTitle": "Why a playground?",
+      "whyExplanation": "It is a safe corner of your portfolio where JavaScript shows its results. You (and anyone visiting) can see every experiment right on the page.",
+      "check": {
+        "kind": "htmlElement",
+        "file": "index.html",
+        "tag": "section",
+        "attrs": {
+          "id": "playground"
+        }
+      }
+    },
+    {
+      "stepId": "add-output",
+      "title": "Add an empty output paragraph",
+      "instruction": "Inside the playground section, under the h2, add an empty paragraph: <p id=\"output\"></p>.",
+      "targetApp": "vscode",
+      "file": "index.html",
+      "expectedCode": "<p id=\"output\"></p>",
+      "whyTitle": "Why is it empty?",
+      "whyExplanation": "JavaScript will fill it! The id is a unique name tag, so your script can find exactly this paragraph among hundreds of elements.",
+      "check": {
+        "kind": "htmlElement",
+        "file": "index.html",
+        "tag": "p",
+        "attrs": {
+          "id": "output"
+        },
+        "within": "section"
+      }
+    },
+    {
+      "stepId": "first-comment",
+      "title": "Write your first comment",
+      "instruction": "On the first line of script.js, write a comment: // script.js: the electricity of my portfolio",
+      "targetApp": "vscode",
+      "file": "script.js",
+      "line": 1,
+      "expectedCode": "// script.js: the electricity of my portfolio",
+      "whyTitle": "Why start with a comment?",
+      "whyExplanation": "Comments are notes for humans; the browser skips them. A one-line summary at the top tells any teammate (or future you) what the file is for.",
+      "check": {
+        "kind": "contains",
+        "file": "script.js",
+        "pattern": "^\\s*(\\/\\/|\\/\\*)",
+        "flags": "m",
+        "hint": "Start the first line of script.js with two slashes: //"
+      }
+    },
+    {
+      "stepId": "console-log",
+      "title": "Log a message",
+      "instruction": "Below the comment, write console.log('Hello from script.js!');",
+      "targetApp": "vscode",
+      "file": "script.js",
+      "expectedCode": "console.log('Hello from script.js!');",
+      "whyTitle": "Where does this message go?",
+      "whyExplanation": "Into the console, the developer's notebook. The Code Lab preview doesn't show it, but in a real browser press F12 and open Console to read it. You'll use this every day as a developer.",
+      "check": {
+        "kind": "contains",
+        "file": "script.js",
+        "pattern": "console\\.log\\(\\s*['\"`][^'\"`\\n]+['\"`]\\s*\\)",
+        "hint": "Write console.log, then round brackets with your message in quotes inside."
+      }
+    },
+    {
+      "stepId": "speaker-line",
+      "title": "Make the page speak",
+      "instruction": "Add the magic speaker line: document.getElementById('output').textContent = 'Hello! Welcome to my portfolio.';",
+      "targetApp": "vscode",
+      "file": "script.js",
+      "expectedCode": "document.getElementById('output').textContent = 'Hello! Welcome to my portfolio.';",
+      "whyTitle": "What just happened?",
+      "whyExplanation": "JavaScript found the paragraph with id output and put your words inside it. Capitals matter: getElementByID with a capital D will not work. We take this line apart fully on Day 22.",
+      "check": {
+        "kind": "contains",
+        "file": "script.js",
+        "pattern": "document\\.getElementById\\(\\s*['\"`]output['\"`]\\s*\\)\\.textContent\\s*=\\s*['\"`][^'\"`\\n]+['\"`]",
+        "hint": "Copy the line exactly: watch the capital E, B and I in getElementById, the capital C in textContent, and the quotes around your message."
+      }
+    },
+    {
+      "stepId": "see-it-live",
+      "title": "See it live",
+      "instruction": "Click \"Live Preview\" and scroll down to the JavaScript playground. In your own browser, press F12 and open the Console tab to read your console.log notes too.",
+      "targetApp": "browser",
+      "uiTarget": "livePreview",
+      "file": "index.html",
+      "whyTitle": "Why check the page AND the console?",
+      "whyExplanation": "The page is what visitors see; the console is where JavaScript reports problems. Professionals keep both open: if your greeting is missing, the console usually says why in red.",
+      "check": {
+        "kind": "manual"
+      }
+    }
+  ],
+  "homework": {
+    "title": "Make your page talk more",
+    "brief": "Your page speaks! Now practise on your own, with no code given. Drona checks each task as you type.",
+    "tasks": [
+      {
+        "id": "fun-fact",
+        "text": "Add a second empty paragraph with the id fun-fact to your playground, then use a speaker line to write a fun fact about you into it.",
+        "hint": "Copy the pattern you already have: an empty p with an id in index.html, then a speaker line in script.js that uses the new id.",
+        "file": "script.js",
+        "check": {
+          "kind": "all",
+          "checks": [
+            {
+              "kind": "htmlElement",
+              "file": "index.html",
+              "tag": "p",
+              "attrs": {
+                "id": "fun-fact"
+              }
+            },
+            {
+              "kind": "contains",
+              "file": "script.js",
+              "pattern": "getElementById\\(\\s*['\"`]fun-fact['\"`]\\s*\\)\\.textContent\\s*=",
+              "hint": "Write a speaker line that targets the fun-fact paragraph."
+            }
+          ]
+        }
+      },
+      {
+        "id": "output-colour",
+        "text": "Make the greeting stand out: give #output its own text colour in styles.css.",
+        "hint": "A rule that starts with # picks one element by its id. Inside it, set the color property. Your --brand variable would look great.",
+        "file": "styles.css",
+        "check": {
+          "kind": "cssDeclaration",
+          "file": "styles.css",
+          "selector": "#output",
+          "property": "color"
+        }
+      },
+      {
+        "id": "block-comment",
+        "text": "At the top of script.js, add a block comment that spans at least two lines and describes what the file does.",
+        "hint": "A block comment starts with a slash and a star, and ends with a star and a slash. Everything in between is ignored.",
+        "file": "script.js",
+        "check": {
+          "kind": "contains",
+          "file": "script.js",
+          "pattern": "\\/\\*[\\s\\S]*?\\n[\\s\\S]*?\\*\\/",
+          "hint": "Wrap at least two lines between /* and */."
+        }
+      },
+      {
+        "id": "tab-title",
+        "text": "Use JavaScript to change the text on the browser tab.",
+        "hint": "The page is called document, and the tab's text is its title. Set it with an equals sign, just like textContent.",
+        "file": "script.js",
+        "check": {
+          "kind": "contains",
+          "file": "script.js",
+          "pattern": "document\\.title\\s*=\\s*\\S",
+          "hint": "Set document.title to some text in quotes."
+        }
+      }
+    ]
+  },
+  "starter": {
+    "index.html": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <title>Asha | Portfolio</title>\n  <link rel=\"stylesheet\" href=\"styles.css\">\n</head>\n<body>\n  <header>\n    <nav>\n      <a href=\"#\">Home</a>\n      <a href=\"#about\">About</a>\n      <a href=\"#projects\">Projects</a>\n      <a href=\"#contact\">Contact</a>\n    </nav>\n  </header>\n  <main>\n    <section id=\"about\">\n      <h1>Hi, I'm Asha</h1>\n      <p>I'm learning to build websites from scratch, one small step at a time.</p>\n      <h2>Skills I'm learning</h2>\n      <ul>\n        <li>HTML</li>\n        <li>CSS</li>\n        <li>Responsive design</li>\n        <li>JavaScript</li>\n      </ul>\n      <img src=\"https://picsum.photos/seed/portrait/400/400\" alt=\"Portrait of Asha\">\n    </section>\n    <section id=\"projects\">\n      <h2>Projects</h2>\n      <div class=\"projects\">\n        <article class=\"card\">\n          <img src=\"https://picsum.photos/seed/recipes/600/400\" alt=\"Screenshot of Recipe cards\">\n          <h3>Recipe cards</h3>\n          <p>A colourful page of my favourite recipes.</p>\n          <a href=\"#\">View project</a>\n        </article>\n        <article class=\"card\">\n          <img src=\"https://picsum.photos/seed/travel/600/400\" alt=\"Screenshot of Travel blog\">\n          <h3>Travel blog</h3>\n          <p>Photos and notes from my trip to the hills.</p>\n          <a href=\"#\">View project</a>\n        </article>\n        <article class=\"card\">\n          <img src=\"https://picsum.photos/seed/tasks/600/400\" alt=\"Screenshot of Task list\">\n          <h3>Task list</h3>\n          <p>A to-do app I am building with JavaScript.</p>\n          <a href=\"#\">View project</a>\n        </article>\n      </div>\n    </section>\n    <section id=\"contact\">\n      <h2>Contact</h2>\n      <p>Want to build something together? Say hello!</p>\n      <a class=\"btn\" href=\"mailto:asha@example.com\">Email me</a>\n    </section>\n  </main>\n  <footer>\n    <p>&copy; 2025 Asha</p>\n  </footer>\n</body>\n</html>\n",
+    "styles.css": "* { box-sizing: border-box; }\n:root {\n  --brand: #6d28d9;\n  --text: #1f2937;\n  --bg: #faf7ff;\n  --card: #ffffff;\n}\nbody {\n  margin: 0;\n  font-family: system-ui, sans-serif;\n  line-height: 1.6;\n  color: var(--text);\n  background: var(--bg);\n}\nnav { display: flex; justify-content: space-between; padding: 16px 24px; background: var(--card); }\na { color: var(--brand); }\nmain { max-width: 960px; margin: 0 auto; padding: 16px; }\nimg { max-width: 100%; }\n.projects {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));\n  gap: 24px;\n}\n.card { background: var(--card); padding: 16px; border-radius: 12px; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08); }\n.btn { display: inline-block; padding: 12px 24px; background: var(--brand); color: #fff; border-radius: 8px; text-decoration: none; }\nfooter { text-align: center; padding: 24px; }\n@media (min-width: 768px) {\n  main { padding: 32px; }\n  h1 { font-size: 3rem; }\n}\n"
+  },
+  "solution": {
+    "index.html": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <title>Asha | Portfolio</title>\n  <link rel=\"stylesheet\" href=\"styles.css\">\n  <script src=\"script.js\" defer></script>\n</head>\n<body>\n  <header>\n    <nav>\n      <a href=\"#\">Home</a>\n      <a href=\"#about\">About</a>\n      <a href=\"#projects\">Projects</a>\n      <a href=\"#contact\">Contact</a>\n    </nav>\n  </header>\n  <main>\n    <section id=\"about\">\n      <h1>Hi, I'm Asha</h1>\n      <p>I'm learning to build websites from scratch, one small step at a time.</p>\n      <h2>Skills I'm learning</h2>\n      <ul>\n        <li>HTML</li>\n        <li>CSS</li>\n        <li>Responsive design</li>\n        <li>JavaScript</li>\n      </ul>\n      <img src=\"https://picsum.photos/seed/portrait/400/400\" alt=\"Portrait of Asha\">\n    </section>\n    <section id=\"projects\">\n      <h2>Projects</h2>\n      <div class=\"projects\">\n        <article class=\"card\">\n          <img src=\"https://picsum.photos/seed/recipes/600/400\" alt=\"Screenshot of Recipe cards\">\n          <h3>Recipe cards</h3>\n          <p>A colourful page of my favourite recipes.</p>\n          <a href=\"#\">View project</a>\n        </article>\n        <article class=\"card\">\n          <img src=\"https://picsum.photos/seed/travel/600/400\" alt=\"Screenshot of Travel blog\">\n          <h3>Travel blog</h3>\n          <p>Photos and notes from my trip to the hills.</p>\n          <a href=\"#\">View project</a>\n        </article>\n        <article class=\"card\">\n          <img src=\"https://picsum.photos/seed/tasks/600/400\" alt=\"Screenshot of Task list\">\n          <h3>Task list</h3>\n          <p>A to-do app I am building with JavaScript.</p>\n          <a href=\"#\">View project</a>\n        </article>\n      </div>\n    </section>\n    <section id=\"contact\">\n      <h2>Contact</h2>\n      <p>Want to build something together? Say hello!</p>\n      <a class=\"btn\" href=\"mailto:asha@example.com\">Email me</a>\n    </section>\n    <section id=\"playground\">\n      <h2>JavaScript playground</h2>\n      <p id=\"output\"></p>\n      <p id=\"fun-fact\"></p>\n    </section>\n  </main>\n  <footer>\n    <p>&copy; 2025 Asha</p>\n  </footer>\n</body>\n</html>\n",
+    "styles.css": "* { box-sizing: border-box; }\n:root {\n  --brand: #6d28d9;\n  --text: #1f2937;\n  --bg: #faf7ff;\n  --card: #ffffff;\n}\nbody {\n  margin: 0;\n  font-family: system-ui, sans-serif;\n  line-height: 1.6;\n  color: var(--text);\n  background: var(--bg);\n}\nnav { display: flex; justify-content: space-between; padding: 16px 24px; background: var(--card); }\na { color: var(--brand); }\nmain { max-width: 960px; margin: 0 auto; padding: 16px; }\nimg { max-width: 100%; }\n.projects {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));\n  gap: 24px;\n}\n.card { background: var(--card); padding: 16px; border-radius: 12px; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08); }\n.btn { display: inline-block; padding: 12px 24px; background: var(--brand); color: #fff; border-radius: 8px; text-decoration: none; }\nfooter { text-align: center; padding: 24px; }\n@media (min-width: 768px) {\n  main { padding: 32px; }\n  h1 { font-size: 3rem; }\n}\n\n#output {\n  color: var(--brand);\n  font-weight: bold;\n}\n",
+    "script.js": "/*\n  script.js: the electricity of my portfolio.\n  Everything that moves or reacts lives here.\n*/\n\n// Say hello in the developer's notebook (DevTools Console)\nconsole.log('Hello from script.js!');\n\n// The magic speaker line: write text onto the page\ndocument.getElementById('output').textContent = 'Hello! Welcome to my portfolio.';\ndocument.getElementById('fun-fact').textContent = 'Fun fact: I wrote my first JavaScript today.';\n\n// Change the text on the browser tab\ndocument.title = 'Asha | Portfolio (now with JavaScript)';\n"
+  }
+}

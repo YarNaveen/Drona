@@ -55,7 +55,23 @@ export type Board =
       heading: string;
       left: { label: string; code: string; caption: string };
       right: { label: string; code: string; caption: string };
-    };
+    }
+  /** Code on the left, what the browser shows on the right (rendered live). */
+  | {
+      kind: 'live';
+      heading: string;
+      language: 'html' | 'css' | 'js';
+      code: string;
+      /** A full HTML page or a body fragment, rendered in a sandboxed frame. */
+      preview: string;
+      notes?: { line: number; text: string }[];
+    }
+  /** Real-world comparisons, one emoji card each: the "spoon-feeding" board. */
+  | { kind: 'analogy'; heading: string; items: { icon: string; title: string; text: string }[]; punchline?: string }
+  /** A process, left to right, revealed one step per sentence. */
+  | { kind: 'steps'; heading: string; items: { icon?: string; label: string; detail?: string }[] }
+  /** A quick question; the answer is revealed on the second sentence. */
+  | { kind: 'quiz'; heading: string; question: string; options: string[]; answer: number; explain: string };
 
 /** One "board" of the classroom lecture: what Drona says and what the board shows. */
 export interface LectureSlide {
@@ -63,6 +79,23 @@ export interface LectureSlide {
   say: string;
   board: Board;
   gesture?: 'point' | 'wave' | 'celebrate';
+}
+
+/** Practice after class, checked the same way as steps but with no code given away. */
+export interface HomeworkTask {
+  id: string;
+  /** What to build, in plain words. */
+  text: string;
+  /** A nudge shown when the student asks for help (not the answer). */
+  hint: string;
+  file?: string;
+  check: Check;
+}
+
+export interface Homework {
+  title: string;
+  brief: string;
+  tasks: HomeworkTask[];
 }
 
 export interface Lesson {
@@ -75,4 +108,9 @@ export interface Lesson {
   /** Classroom lecture shown before the hands-on lab. */
   lecture?: LectureSlide[];
   steps: LessonStep[];
+  /** Files the Code Lab starts with (e.g. yesterday's project), path -> contents. */
+  starter?: Record<string, string>;
+  /** Finished files after every step and homework task. Tests check every check passes on it. */
+  solution?: Record<string, string>;
+  homework?: Homework;
 }

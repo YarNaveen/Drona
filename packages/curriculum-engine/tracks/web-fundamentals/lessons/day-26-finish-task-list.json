@@ -1,0 +1,592 @@
+{
+  "$schema": "../../../schema/lesson.schema.json",
+  "id": "web-fundamentals-day-26",
+  "track": "web-fundamentals",
+  "day": 26,
+  "title": "Finish the task list",
+  "summary": "Turn your task list into a real app: mark tasks done, delete them, count what is left and show an empty state, all with one click listener using event delegation. Your portfolio now ships a working app.",
+  "durationMinutes": 45,
+  "lecture": [
+    {
+      "id": "welcome",
+      "gesture": "wave",
+      "say": "Welcome to Day 26, the finale of our task list! Today we mark tasks as done, delete them, count what's left and show a friendly message when the list is empty. By the end of class, your portfolio has a real working app inside it. That's a big deal.",
+      "board": {
+        "kind": "title",
+        "heading": "Day 26 · Finish the task list",
+        "sub": "done · delete · counter · event delegation"
+      }
+    },
+    {
+      "id": "sticky-notes",
+      "gesture": "point",
+      "say": "Think of your tasks as sticky notes on a fridge. Finished one? You strike a line through it. Don't need it? You crumple it up. And a glance at the fridge tells you how many are left. That is exactly what we'll build.",
+      "board": {
+        "kind": "analogy",
+        "heading": "Your tasks are sticky notes",
+        "items": [
+          {
+            "icon": "✅",
+            "title": "Done",
+            "text": "Strike a line through it. It stays, but it is finished."
+          },
+          {
+            "icon": "🗑️",
+            "title": "Delete",
+            "text": "Crumple it up. Gone from the fridge and the notebook."
+          },
+          {
+            "icon": "🔢",
+            "title": "Counter",
+            "text": "A glance tells you how many are still waiting."
+          }
+        ],
+        "punchline": "Every change: update the array, save it, redraw. Same three beats."
+      }
+    },
+    {
+      "id": "the-app",
+      "gesture": "point",
+      "say": "Here is the finished app, running for real. Click a task to strike it through, click again to bring it back. Delete removes it, and the counter keeps up. Play with it for a moment. In forty minutes, yours will do the same.",
+      "board": {
+        "kind": "live",
+        "heading": "Today's goal, running live",
+        "language": "js",
+        "code": "if (event.target.classList.contains(\"delete\")) {\n  tasks.splice(index, 1);\n} else {\n  tasks[index].done = !tasks[index].done;\n}\nsaveTasks();\nrenderTasks();",
+        "preview": "<style>body{font:15px system-ui,sans-serif;margin:0;padding:16px;background:#faf9ff;color:#1c1830}button{font:inherit;padding:8px 14px;border:0;border-radius:8px;background:#6d28d9;color:#fff;cursor:pointer}h1,h2,h3{margin:0 0 8px;color:#6d28d9}ul{list-style:none;padding:0;margin:10px 0}li{display:flex;justify-content:space-between;align-items:center;background:#fff;border-radius:10px;padding:6px 8px;margin:6px 0}.task-text{background:none;border:0;color:inherit;font:inherit;cursor:pointer;padding:4px}.done .task-text{text-decoration:line-through;opacity:.55}.delete{background:#fee2e2;color:#991b1b;padding:4px 10px}#count{font-weight:700;color:#6d28d9}</style><h3>My tasks</h3><ul></ul><p id=\"count\"></p><script>let tasks=[{text:\"Learn the DOM\",done:true},{text:\"Build a task list\",done:false},{text:\"Celebrate\",done:false}];const list=document.querySelector(\"ul\");function render(){list.innerHTML=\"\";for(const task of tasks){const li=document.createElement(\"li\");li.dataset.index=tasks.indexOf(task);if(task.done){li.classList.add(\"done\");}const t=document.createElement(\"button\");t.className=\"task-text\";t.textContent=task.text;t.setAttribute(\"aria-pressed\",task.done);const d=document.createElement(\"button\");d.className=\"delete\";d.textContent=\"Delete\";li.append(t,d);list.append(li);}let left=0;for(const task of tasks){if(!task.done){left++;}}const c=document.querySelector(\"#count\");if(c){c.textContent=left===1?\"1 task left\":left+\" tasks left\";}const e=document.querySelector(\"#empty\");if(e){e.hidden=tasks.length>0;}}list.addEventListener(\"click\",function(event){const li=event.target.closest(\"li\");if(!li){return;}const index=Number(li.dataset.index);if(event.target.classList.contains(\"delete\")){tasks.splice(index,1);}else if(event.target.classList.contains(\"task-text\")){tasks[index].done=!tasks[index].done;}render();});render();</script>",
+        "notes": [
+          {
+            "line": 1,
+            "text": "Was the delete button clicked?"
+          },
+          {
+            "line": 2,
+            "text": "Cut 1 item out at that position"
+          },
+          {
+            "line": 4,
+            "text": "Otherwise flip done: true ↔ false"
+          },
+          {
+            "line": 6,
+            "text": "Then the usual: save and redraw"
+          }
+        ]
+      }
+    },
+    {
+      "id": "not-operator",
+      "gesture": "point",
+      "say": "Let's zoom in on that exclamation mark. In JavaScript, it means not. Not true is false, and not false is true. So done equals not done flips the switch every time, like a light switch. Click the bulb on the board.",
+      "board": {
+        "kind": "live",
+        "heading": "! means \"not\": the flip-a-switch trick",
+        "language": "js",
+        "code": "let done = false;\n\nbulb.addEventListener(\"click\", function () {\n  done = !done;\n  bulb.textContent = done ? \"💡 on\" : \"⚫ off\";\n});",
+        "preview": "<style>body{font:15px system-ui,sans-serif;margin:0;padding:16px;background:#faf9ff;color:#1c1830}button{font:inherit;padding:8px 14px;border:0;border-radius:8px;background:#6d28d9;color:#fff;cursor:pointer}h1,h2,h3{margin:0 0 8px;color:#6d28d9}#bulb{font-size:26px;padding:18px 30px}p{font-size:18px}</style><button id=\"bulb\">⚫ off</button><p>done is <b id=\"v\">false</b></p><script>let done=false;const bulb=document.querySelector(\"#bulb\");bulb.addEventListener(\"click\",function(){done=!done;bulb.textContent=done?\"💡 on\":\"⚫ off\";document.querySelector(\"#v\").textContent=String(done);});</script>",
+        "notes": [
+          {
+            "line": 4,
+            "text": "Flip it: false becomes true, and back"
+          },
+          {
+            "line": 5,
+            "text": "Pro shortcut: condition ? if-true : if-false"
+          }
+        ]
+      }
+    },
+    {
+      "id": "delegation",
+      "gesture": "point",
+      "say": "Here's a pro technique called event delegation. Instead of giving every task its own listener, we put one listener on the whole list, like one receptionist for a whole office building. When anything inside is clicked, the click bubbles up to the list. event dot target tells us exactly which button was pressed.",
+      "board": {
+        "kind": "steps",
+        "heading": "Event delegation: one listener for all",
+        "items": [
+          {
+            "icon": "👆",
+            "label": "You click Delete",
+            "detail": "on the third task"
+          },
+          {
+            "icon": "🫧",
+            "label": "The click bubbles up",
+            "detail": "button → li → ul"
+          },
+          {
+            "icon": "🛎️",
+            "label": "The ul hears it",
+            "detail": "one listener, on the whole list"
+          },
+          {
+            "icon": "🎯",
+            "label": "event.target",
+            "detail": "says exactly which button it was"
+          }
+        ]
+      }
+    },
+    {
+      "id": "which-task",
+      "gesture": "point",
+      "say": "But which task was clicked? When we draw each li, we write its position into a data attribute, data index. Then closest li walks up the family tree from the clicked button to its li, and we read the number back. Click any button on the board and see what the list hears.",
+      "board": {
+        "kind": "live",
+        "heading": "data-index + closest(): which task?",
+        "language": "js",
+        "code": "li.dataset.index = tasks.indexOf(task);\n\ntaskList.addEventListener(\"click\", function (event) {\n  const li = event.target.closest(\"li\");\n  const index = Number(li.dataset.index);\n  // now we know which task!\n});",
+        "preview": "<style>body{font:15px system-ui,sans-serif;margin:0;padding:16px;background:#faf9ff;color:#1c1830}button{font:inherit;padding:8px 14px;border:0;border-radius:8px;background:#6d28d9;color:#fff;cursor:pointer}h1,h2,h3{margin:0 0 8px;color:#6d28d9}ul{list-style:none;padding:0;margin:10px 0}li{display:flex;justify-content:space-between;align-items:center;background:#fff;border-radius:10px;padding:6px 8px;margin:6px 0}.task-text{background:none;border:0;color:inherit;font:inherit;cursor:pointer;padding:4px}.done .task-text{text-decoration:line-through;opacity:.55}.delete{background:#fee2e2;color:#991b1b;padding:4px 10px}#count{font-weight:700;color:#6d28d9}#log{background:#1c1830;color:#ede9fe;padding:10px;border-radius:10px;font:13px ui-monospace,monospace}</style><ul><li data-index=\"0\"><button class=\"task-text\">Learn the DOM</button><button class=\"delete\">Delete</button></li><li data-index=\"1\"><button class=\"task-text\">Build a task list</button><button class=\"delete\">Delete</button></li></ul><p id=\"log\">Click any button…</p><script>document.querySelector(\"ul\").addEventListener(\"click\",function(event){const li=event.target.closest(\"li\");if(!li){return;}document.querySelector(\"#log\").textContent=\"target: .\"+event.target.className+\"  →  data-index: \"+li.dataset.index;});</script>",
+        "notes": [
+          {
+            "line": 1,
+            "text": "While drawing: remember the position"
+          },
+          {
+            "line": 3,
+            "text": "ONE listener on the whole list"
+          },
+          {
+            "line": 4,
+            "text": "From the clicked button up to its <li>"
+          },
+          {
+            "line": 5,
+            "text": "Data attributes are text: make it a number"
+          }
+        ]
+      }
+    },
+    {
+      "id": "counter-empty",
+      "gesture": "point",
+      "say": "Two finishing touches. A counter: loop over the tasks, count the ones not done, and write it on the page. And an empty state: a friendly message when there's nothing to show. Delete every task on the board and see what appears.",
+      "board": {
+        "kind": "live",
+        "heading": "A counter and an empty state",
+        "language": "js",
+        "code": "let left = 0;\nfor (const task of tasks) {\n  if (!task.done) {\n    left = left + 1;\n  }\n}\ntaskCount.textContent = `${left} tasks left`;\n\nemptyState.hidden = tasks.length > 0;",
+        "preview": "<style>body{font:15px system-ui,sans-serif;margin:0;padding:16px;background:#faf9ff;color:#1c1830}button{font:inherit;padding:8px 14px;border:0;border-radius:8px;background:#6d28d9;color:#fff;cursor:pointer}h1,h2,h3{margin:0 0 8px;color:#6d28d9}ul{list-style:none;padding:0;margin:10px 0}li{display:flex;justify-content:space-between;align-items:center;background:#fff;border-radius:10px;padding:6px 8px;margin:6px 0}.task-text{background:none;border:0;color:inherit;font:inherit;cursor:pointer;padding:4px}.done .task-text{text-decoration:line-through;opacity:.55}.delete{background:#fee2e2;color:#991b1b;padding:4px 10px}#count{font-weight:700;color:#6d28d9}#empty{color:#6b7280;font-style:italic}</style><ul></ul><p id=\"count\"></p><p id=\"empty\">No tasks yet. Add your first one above!</p><script>let tasks=[{text:\"Learn the DOM\",done:true},{text:\"Build a task list\",done:false},{text:\"Celebrate\",done:false}];const list=document.querySelector(\"ul\");function render(){list.innerHTML=\"\";for(const task of tasks){const li=document.createElement(\"li\");li.dataset.index=tasks.indexOf(task);if(task.done){li.classList.add(\"done\");}const t=document.createElement(\"button\");t.className=\"task-text\";t.textContent=task.text;t.setAttribute(\"aria-pressed\",task.done);const d=document.createElement(\"button\");d.className=\"delete\";d.textContent=\"Delete\";li.append(t,d);list.append(li);}let left=0;for(const task of tasks){if(!task.done){left++;}}const c=document.querySelector(\"#count\");if(c){c.textContent=left===1?\"1 task left\":left+\" tasks left\";}const e=document.querySelector(\"#empty\");if(e){e.hidden=tasks.length>0;}}list.addEventListener(\"click\",function(event){const li=event.target.closest(\"li\");if(!li){return;}const index=Number(li.dataset.index);if(event.target.classList.contains(\"delete\")){tasks.splice(index,1);}else if(event.target.classList.contains(\"task-text\")){tasks[index].done=!tasks[index].done;}render();});render();</script>",
+        "notes": [
+          {
+            "line": 3,
+            "text": "Only count tasks that are not done"
+          },
+          {
+            "line": 7,
+            "text": "Write the total on the page"
+          },
+          {
+            "line": 9,
+            "text": "Hide the message when there are tasks"
+          }
+        ]
+      }
+    },
+    {
+      "id": "quiz",
+      "say": "Quick check! Why do we put one click listener on the ul, instead of one on every button? Because the buttons are redrawn on every render, and brand new buttons would have no listeners. The ul stays put, so its one listener always works.",
+      "board": {
+        "kind": "quiz",
+        "heading": "Quick check!",
+        "question": "Why one listener on the <ul> instead of one per button?",
+        "options": [
+          "Listeners on buttons are not allowed",
+          "Buttons are redrawn on every render; the <ul> stays",
+          "It makes the buttons look nicer"
+        ],
+        "answer": 1,
+        "explain": "New buttons appear on every render. The list is always there, and clicks bubble up to it."
+      }
+    },
+    {
+      "id": "mission",
+      "gesture": "celebrate",
+      "say": "Your mission: done, delete, counter and empty state, and then you have shipped a real app. Pro tip: event delegation comes up in front end interviews all the time. You'll be able to explain it because you built it. Let's finish this!",
+      "board": {
+        "kind": "bullets",
+        "heading": "Your mission today",
+        "items": [
+          "Counter and empty-state paragraphs in HTML",
+          "Strike-through CSS for done tasks",
+          "A task button and a delete button per task",
+          "One click listener on the list (delegation)",
+          "Count what is left, show a message when empty"
+        ]
+      }
+    }
+  ],
+  "steps": [
+    {
+      "stepId": "counter-html",
+      "title": "Add the counter and empty message",
+      "instruction": "In index.html, right after <ul id=\"task-list\"></ul>, add <p id=\"task-count\"></p> and <p id=\"empty-state\">No tasks yet. Add your first one above!</p>",
+      "targetApp": "vscode",
+      "file": "index.html",
+      "expectedCode": "<p id=\"task-count\"></p>\n<p id=\"empty-state\">No tasks yet. Add your first one above!</p>",
+      "whyTitle": "Why an empty-state message?",
+      "whyExplanation": "A blank space looks broken. A friendly sentence tells new visitors what to do. Designers call this an empty state, and good apps always have one.",
+      "check": {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "htmlElement",
+            "file": "index.html",
+            "tag": "p",
+            "attrs": {
+              "id": "task-count"
+            },
+            "within": "section"
+          },
+          {
+            "kind": "htmlElement",
+            "file": "index.html",
+            "tag": "p",
+            "attrs": {
+              "id": "empty-state"
+            },
+            "within": "section"
+          }
+        ]
+      }
+    },
+    {
+      "stepId": "done-css",
+      "title": "Strike through finished tasks",
+      "instruction": "At the end of styles.css, add a .task-text rule that makes buttons look like plain text (background: none; border: none; color: inherit; font: inherit; cursor: pointer;), then a .done .task-text rule with text-decoration: line-through; and opacity: 0.6;",
+      "targetApp": "vscode",
+      "file": "styles.css",
+      "expectedCode": ".task-text {\n  background: none;\n  border: none;\n  color: inherit;\n  font: inherit;\n  cursor: pointer;\n}\n\n.done .task-text {\n  text-decoration: line-through;\n  opacity: 0.6;\n}",
+      "whyTitle": "Why make the task text a button?",
+      "whyExplanation": "A button can be reached with Tab and pressed with Enter, so keyboard users can mark tasks done too. The CSS just hides the button look. \".done .task-text\" means: a .task-text inside something with the class done.",
+      "check": {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "cssDeclaration",
+            "file": "styles.css",
+            "selector": ".done .task-text",
+            "property": "text-decoration",
+            "value": "line-through"
+          },
+          {
+            "kind": "cssDeclaration",
+            "file": "styles.css",
+            "selector": ".task-text",
+            "property": "background",
+            "value": "none"
+          }
+        ]
+      }
+    },
+    {
+      "stepId": "text-button",
+      "title": "Turn each task into a button",
+      "instruction": "In renderTasks, replace li.textContent = task.text; with a textButton: create a button, set className to \"task-text\", textContent to task.text, and aria-pressed to task.done. You will put it inside the li in the next step.",
+      "targetApp": "vscode",
+      "file": "script.js",
+      "expectedCode": "    const textButton = document.createElement(\"button\");\n    textButton.className = \"task-text\";\n    textButton.textContent = task.text;\n    textButton.setAttribute(\"aria-pressed\", task.done);",
+      "whyTitle": "Why aria-pressed again?",
+      "whyExplanation": "It is the same trick as your dark-mode switch: screen readers announce \"pressed\" for finished tasks. You are reusing a pattern, which is exactly what senior developers do.",
+      "check": {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "contains",
+            "file": "script.js",
+            "pattern": "className\\s*=\\s*['\"`]task-text['\"`]",
+            "hint": "Set textButton.className = \"task-text\";"
+          },
+          {
+            "kind": "contains",
+            "file": "script.js",
+            "pattern": "textButton\\.setAttribute\\(\\s*['\"`]aria-pressed['\"`]\\s*,\\s*task\\.done\\s*\\)",
+            "hint": "Add textButton.setAttribute(\"aria-pressed\", task.done);"
+          }
+        ]
+      }
+    },
+    {
+      "stepId": "delete-button",
+      "title": "Add a delete button",
+      "instruction": "Below the text button, create a deleteButton with className \"delete\", textContent \"Delete\" and an aria-label of `Delete ${task.text}`. Then append both: li.append(textButton, deleteButton);",
+      "targetApp": "vscode",
+      "file": "script.js",
+      "expectedCode": "    const deleteButton = document.createElement(\"button\");\n    deleteButton.className = \"delete\";\n    deleteButton.textContent = \"Delete\";\n    deleteButton.setAttribute(\"aria-label\", `Delete ${task.text}`);\n\n    li.append(textButton, deleteButton);",
+      "whyTitle": "Why an aria-label?",
+      "whyExplanation": "A screen reader user hearing \"Delete, Delete, Delete\" has no idea which is which. \"Delete Buy milk\" is crystal clear. append can take several elements at once.",
+      "check": {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "contains",
+            "file": "script.js",
+            "pattern": "className\\s*=\\s*['\"`]delete['\"`]",
+            "hint": "Set deleteButton.className = \"delete\";"
+          },
+          {
+            "kind": "contains",
+            "file": "script.js",
+            "pattern": "li\\.append\\(\\s*textButton\\s*,\\s*deleteButton\\s*\\)",
+            "hint": "Put both buttons in the li with li.append(textButton, deleteButton);"
+          }
+        ]
+      }
+    },
+    {
+      "stepId": "mark-done",
+      "title": "Remember the position and show done",
+      "instruction": "Right after creating the li, add li.dataset.index = tasks.indexOf(task); and then: if (task.done) { li.classList.add(\"done\"); }",
+      "targetApp": "vscode",
+      "file": "script.js",
+      "expectedCode": "    li.dataset.index = tasks.indexOf(task);\n    if (task.done) {\n      li.classList.add(\"done\");\n    }",
+      "whyTitle": "What is dataset?",
+      "whyExplanation": "dataset writes data- attributes onto an element: this one becomes data-index=\"2\" in the DOM. It is a sticky label that remembers which task in the array this li is drawing.",
+      "check": {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "contains",
+            "file": "script.js",
+            "pattern": "li\\.dataset\\.index\\s*=",
+            "hint": "Write li.dataset.index = tasks.indexOf(task);"
+          },
+          {
+            "kind": "contains",
+            "file": "script.js",
+            "pattern": "classList\\.add\\(\\s*['\"`]done['\"`]\\s*\\)",
+            "hint": "Inside if (task.done), call li.classList.add(\"done\");"
+          }
+        ]
+      }
+    },
+    {
+      "stepId": "delegate-click",
+      "title": "One listener for the whole list",
+      "instruction": "Below the submit handler, add taskList.addEventListener(\"click\", function (event) { ... }); Inside, find the li with event.target.closest(\"li\"), return if there is none, then read const index = Number(li.dataset.index);",
+      "targetApp": "vscode",
+      "file": "script.js",
+      "expectedCode": "taskList.addEventListener(\"click\", function (event) {\n  const li = event.target.closest(\"li\");\n  if (!li) {\n    return;\n  }\n  const index = Number(li.dataset.index);\n});",
+      "whyTitle": "Why event delegation?",
+      "whyExplanation": "Every render wipes and rebuilds the buttons, so listeners on them would vanish. The ul never goes away, and every click inside bubbles up to it. One listener, any number of tasks.",
+      "check": {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "contains",
+            "file": "script.js",
+            "pattern": "taskList\\.addEventListener\\(\\s*['\"`]click['\"`]",
+            "hint": "Listen for \"click\" on taskList itself."
+          },
+          {
+            "kind": "contains",
+            "file": "script.js",
+            "pattern": "event\\.target\\.closest\\(\\s*['\"`]li['\"`]\\s*\\)",
+            "hint": "Find the clicked task with event.target.closest(\"li\")."
+          },
+          {
+            "kind": "contains",
+            "file": "script.js",
+            "pattern": "Number\\(\\s*li\\.dataset\\.index\\s*\\)",
+            "hint": "Read the position with Number(li.dataset.index)."
+          }
+        ]
+      }
+    },
+    {
+      "stepId": "toggle-or-delete",
+      "title": "Delete or flip done",
+      "instruction": "Inside the list listener, after the index line: if the target has the class delete, remove it with tasks.splice(index, 1); else if it has the class task-text, flip tasks[index].done = !tasks[index].done; Then call saveTasks(); and renderTasks();",
+      "targetApp": "vscode",
+      "file": "script.js",
+      "expectedCode": "  if (event.target.classList.contains(\"delete\")) {\n    tasks.splice(index, 1);\n  } else if (event.target.classList.contains(\"task-text\")) {\n    tasks[index].done = !tasks[index].done;\n  }\n  saveTasks();\n  renderTasks();",
+      "whyTitle": "What does splice(index, 1) do?",
+      "whyExplanation": "splice cuts items out of an array: start at this position, remove 1 item. Then the usual beats: save the array, redraw the page. The page always matches the data.",
+      "check": {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "contains",
+            "file": "script.js",
+            "pattern": "tasks\\.splice\\(\\s*index\\s*,\\s*1\\s*\\)",
+            "hint": "Remove the task with tasks.splice(index, 1);"
+          },
+          {
+            "kind": "contains",
+            "file": "script.js",
+            "pattern": "\\.done\\s*=\\s*!\\s*tasks\\[\\s*index\\s*\\]\\.done",
+            "hint": "Flip it with tasks[index].done = !tasks[index].done;"
+          }
+        ]
+      }
+    },
+    {
+      "stepId": "counter",
+      "title": "Count the tasks left",
+      "instruction": "Grab the counter at the top with const taskCount = document.querySelector(\"#task-count\"); then write a function updateCounter that counts tasks that are not done and writes \"1 task left\" or \"3 tasks left\". Call updateCounter(); at the end of renderTasks.",
+      "targetApp": "vscode",
+      "file": "script.js",
+      "expectedCode": "function updateCounter() {\n  let left = 0;\n  for (const task of tasks) {\n    if (!task.done) {\n      left = left + 1;\n    }\n  }\n  if (left === 1) {\n    taskCount.textContent = \"1 task left\";\n  } else {\n    taskCount.textContent = `${left} tasks left`;\n  }\n}",
+      "whyTitle": "Why the special case for 1?",
+      "whyExplanation": "\"1 tasks left\" looks sloppy. Getting singular and plural right is a tiny detail that makes an app feel professional. The pro shortcut is the ternary: left === 1 ? \"task\" : \"tasks\".",
+      "check": {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "contains",
+            "file": "script.js",
+            "pattern": "querySelector\\(\\s*['\"`]#task-count['\"`]\\s*\\)",
+            "hint": "Select the counter with document.querySelector(\"#task-count\")."
+          },
+          {
+            "kind": "contains",
+            "file": "script.js",
+            "pattern": "function\\s+updateCounter\\s*\\(",
+            "hint": "Write function updateCounter() { ... }."
+          },
+          {
+            "kind": "contains",
+            "file": "script.js",
+            "pattern": "tasks left",
+            "hint": "Make the counter say how many \"tasks left\"."
+          },
+          {
+            "kind": "contains",
+            "file": "script.js",
+            "pattern": "^\\s+updateCounter\\(\\s*\\)",
+            "flags": "m",
+            "hint": "Call updateCounter(); at the end of renderTasks."
+          }
+        ]
+      }
+    },
+    {
+      "stepId": "empty-state",
+      "title": "Show the message only when empty",
+      "instruction": "Grab the message at the top with const emptyState = document.querySelector(\"#empty-state\"); then inside renderTasks, after the loop, add emptyState.hidden = tasks.length > 0;",
+      "targetApp": "vscode",
+      "file": "script.js",
+      "expectedCode": "emptyState.hidden = tasks.length > 0;",
+      "whyTitle": "How does hidden work?",
+      "whyExplanation": "hidden is a built-in on/off switch for any element. tasks.length > 0 is already true or false, so we can hand it over directly: tasks exist, message hidden.",
+      "check": {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "contains",
+            "file": "script.js",
+            "pattern": "querySelector\\(\\s*['\"`]#empty-state['\"`]\\s*\\)",
+            "hint": "Select the message with document.querySelector(\"#empty-state\")."
+          },
+          {
+            "kind": "contains",
+            "file": "script.js",
+            "pattern": "emptyState\\.hidden\\s*=\\s*tasks\\.length\\s*>\\s*0",
+            "hint": "Write emptyState.hidden = tasks.length > 0; inside renderTasks."
+          }
+        ]
+      }
+    },
+    {
+      "stepId": "see-it-live",
+      "title": "Try it in the live preview",
+      "instruction": "Celebrate in the live preview: add three tasks, finish one, delete one, and watch the counter. Then delete them all and meet your empty state. You just built a real app!",
+      "targetApp": "browser",
+      "uiTarget": "livePreview",
+      "file": "index.html",
+      "whyTitle": "Why does this matter so much?",
+      "whyExplanation": "Add, show, update, delete, save: these are the four moves behind almost every app on earth, from to-do lists to Instagram. You now know them all.",
+      "check": {
+        "kind": "manual"
+      }
+    }
+  ],
+  "homework": {
+    "title": "Make the app yours",
+    "brief": "Your portfolio now has a working app. Add the finishing touches on your own, with no code given. Drona checks each task as you type.",
+    "tasks": [
+      {
+        "id": "style-delete",
+        "text": "Make the delete buttons look gentle: give them a soft red background, no border and rounded corners.",
+        "hint": "The buttons have the class delete. A light red like #fee2e2 works well.",
+        "file": "styles.css",
+        "check": {
+          "kind": "cssDeclaration",
+          "file": "styles.css",
+          "selector": ".delete",
+          "property": "background"
+        }
+      },
+      {
+        "id": "clear-completed",
+        "text": "Add a \"Clear completed\" button with the id clear-done that removes every finished task at once.",
+        "hint": "Same pattern as Clear all, but build a new array with only the tasks that are not done, using a loop, then save and redraw.",
+        "file": "script.js",
+        "check": {
+          "kind": "all",
+          "checks": [
+            {
+              "kind": "htmlElement",
+              "file": "index.html",
+              "tag": "button",
+              "attrs": {
+                "id": "clear-done"
+              }
+            },
+            {
+              "kind": "contains",
+              "file": "script.js",
+              "pattern": "querySelector\\(\\s*['\"`]#clear-done['\"`]\\s*\\)",
+              "hint": "Select the button with document.querySelector(\"#clear-done\") and give it a click listener."
+            }
+          ]
+        }
+      },
+      {
+        "id": "all-done",
+        "text": "When there is at least one task and every task is finished, make the counter say \"All done! 🎉\" instead.",
+        "hint": "In updateCounter you already know left. Check two things together with &&: tasks.length and left.",
+        "file": "script.js",
+        "check": {
+          "kind": "contains",
+          "file": "script.js",
+          "pattern": "All done",
+          "hint": "Make the counter text say \"All done!\" when nothing is left."
+        }
+      },
+      {
+        "id": "escape-key",
+        "text": "Pressing the Escape key inside the task input should empty it.",
+        "hint": "This is a new doorbell: \"keydown\". The event object has a key property, which is \"Escape\" for that key.",
+        "file": "script.js",
+        "check": {
+          "kind": "all",
+          "checks": [
+            {
+              "kind": "contains",
+              "file": "script.js",
+              "pattern": "addEventListener\\(\\s*['\"`]keydown['\"`]",
+              "hint": "Listen for \"keydown\" on the task input."
+            },
+            {
+              "kind": "contains",
+              "file": "script.js",
+              "pattern": "['\"`]Escape['\"`]",
+              "hint": "Compare event.key with \"Escape\"."
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "starter": {
+    "index.html": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <title>Asha | Portfolio</title>\n  <link rel=\"stylesheet\" href=\"styles.css\">\n  <script src=\"script.js\" defer></script>\n</head>\n<body>\n  <header>\n    <nav>\n      <a href=\"#\">Home</a>\n      <a href=\"#about\">About</a>\n      <a href=\"#projects\">Projects</a>\n      <a href=\"#tasks\">Tasks</a>\n      <a href=\"#contact\">Contact</a>\n    </nav>\n    <button id=\"theme-toggle\" type=\"button\" aria-pressed=\"false\">🌙 Dark mode</button>\n  </header>\n  <main>\n    <section id=\"about\">\n      <h1>Hi, I'm Asha</h1>\n      <p class=\"intro\">I'm learning to build websites, one line at a time.</p>\n      <h2>Skills</h2>\n      <ul class=\"skills\">\n        <li>HTML</li>\n        <li>CSS</li>\n        <li>JavaScript</li>\n        <li>Git</li>\n        <li>Problem solving</li>\n      </ul>\n      <img src=\"https://picsum.photos/seed/asha/600/400\" alt=\"Asha smiling at her laptop\">\n    </section>\n    <section id=\"projects\">\n      <h2>Projects</h2>\n      <div id=\"project-list\" class=\"projects\"></div>\n    </section>\n    <section id=\"playground\">\n      <h2>Playground</h2>\n      <p id=\"greeting\"></p>\n    </section>\n    <section id=\"tasks\">\n      <h2>My tasks</h2>\n      <form id=\"task-form\">\n        <label for=\"task-input\">New task</label>\n        <input id=\"task-input\" type=\"text\" placeholder=\"e.g. Practise flexbox\" required>\n        <button type=\"submit\">Add</button>\n      </form>\n      <ul id=\"task-list\"></ul>\n      <button id=\"clear-tasks\" type=\"button\">Clear all</button>\n    </section>\n    <section id=\"contact\">\n      <h2>Contact</h2>\n      <p>Want to build something together? Say hello!</p>\n      <a class=\"btn\" href=\"mailto:asha@example.com\">Email me</a>\n    </section>\n  </main>\n  <footer>\n    <p>© 2026 Asha</p>\n  </footer>\n</body>\n</html>\n",
+    "styles.css": "* { box-sizing: border-box; }\n\n:root {\n  --brand: #6d28d9;\n  --text: #1c1830;\n  --bg: #faf9ff;\n  --card: #ffffff;\n}\n\nbody {\n  margin: 0;\n  font-family: system-ui, sans-serif;\n  color: var(--text);\n  background: var(--bg);\n  transition: background 0.3s, color 0.3s;\n}\n\nnav { display: flex; gap: 16px; justify-content: space-between; padding: 16px 24px; }\nnav a { color: var(--brand); }\nmain { max-width: 960px; margin: 0 auto; padding: 0 16px; }\n\n.projects {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));\n  gap: 24px;\n}\n\n.card { background: var(--card); padding: 20px; border-radius: 12px; }\n.btn { display: inline-block; padding: 12px 20px; background: var(--brand); color: #fff; border-radius: 8px; }\nimg { max-width: 100%; border-radius: 12px; }\n\n@media (min-width: 768px) {\n  h1 { font-size: 3rem; }\n}\n\n.highlight {\n  background: #ede9fe;\n  color: #4c1d95;\n  border-radius: 6px;\n  padding: 0 6px;\n}\n\nheader {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  padding-right: 24px;\n}\n\nbody.dark {\n  --brand: #a78bfa;\n  --text: #ede9fe;\n  --bg: #15121f;\n  --card: #221d33;\n}\n\n#task-form {\n  display: flex;\n  gap: 8px;\n}\n\n#task-input {\n  flex: 1;\n}\n",
+    "script.js": "const projects = [\n  { title: \"Navbar\", description: \"My first flexbox navigation bar.\", link: \"#\", isNew: false },\n  { title: \"Recipe page\", description: \"A tasty page built with semantic HTML.\", link: \"#\", isNew: false },\n  { title: \"Task list\", description: \"A to-do app powered by JavaScript.\", link: \"#tasks\", isNew: true },\n];\n\nfunction renderProjects(list) {\n  const container = document.querySelector(\"#project-list\");\n  let html = \"\";\n  for (const project of list) {\n    const badge = project.isNew ? \"<span>New!</span>\" : \"\";\n    html += `\n      <article class=\"card\">\n        <h3>${project.title} ${badge}</h3>\n        <p>${project.description}</p>\n        <a href=\"${project.link}\">View project</a>\n      </article>`;\n  }\n  container.innerHTML = html;\n}\n\nrenderProjects(projects);\n\nconst hour = new Date().getHours();\nlet message;\nif (hour < 12) {\n  message = \"Good morning! Thanks for visiting.\";\n} else if (hour < 18) {\n  message = \"Good afternoon! Thanks for visiting.\";\n} else {\n  message = \"Good evening! Thanks for visiting.\";\n}\ndocument.querySelector(\"#greeting\").textContent = message;\n\n// Day 22: talking to the page\nconst heading = document.querySelector(\"h1\");\nheading.innerHTML =\n  `Hi, I'm <span class=\"highlight\">Asha</span>`;\n\nconst skills = document.querySelectorAll(\".skills li\");\nfor (const skill of skills) {\n  skill.classList.add(\"highlight\");\n}\nconsole.log(`I found ${skills.length} skills`);\n\nconst intro = document.querySelector(\".intro\");\nintro.style.fontStyle = \"italic\";\n\ndocument.querySelector(\"#projects h2\").textContent = \"Things I've built\";\ndocument.querySelector(\"#greeting\").classList.toggle(\"highlight\");\ndocument.querySelector(\".btn\").style.fontSize = \"1.2rem\";\n\n// Day 23: dark mode\nconst themeToggle = document.querySelector(\"#theme-toggle\");\n\nfunction toggleTheme() {\n  document.body.classList.toggle(\"dark\");\n  const isDark =\n    document.body.classList.contains(\"dark\");\n  themeToggle.setAttribute(\"aria-pressed\", isDark);\n  if (isDark) {\n    themeToggle.textContent = \"☀️ Light mode\";\n  } else {\n    themeToggle.textContent = \"🌙 Dark mode\";\n  }\n  try {\n    localStorage.setItem(\"theme\", document.body.className);\n  } catch (error) {\n    // Storage is locked here. The toggle still works.\n  }\n}\n\nthemeToggle.addEventListener(\"click\", toggleTheme);\n\nheading.addEventListener(\"click\", function () {\n  heading.classList.toggle(\"highlight\");\n});\n\ntry {\n  if (localStorage.getItem(\"theme\") === \"dark\") {\n    toggleTheme();\n  }\n} catch (error) {\n  // No saved theme to read.\n}\n\n// Days 24-25: the task list, saved in localStorage\nconst taskForm = document.querySelector(\"#task-form\");\nconst taskInput = document.querySelector(\"#task-input\");\nconst taskList = document.querySelector(\"#task-list\");\n\nlet tasks = [];\n\nfunction saveTasks() {\n  try {\n    const data = JSON.stringify(tasks);\n    localStorage.setItem(\"tasks\", data);\n  } catch (error) {\n    console.warn(\"Could not save tasks:\", error);\n  }\n}\n\nfunction renderTasks() {\n  taskList.innerHTML = \"\";\n  for (const task of tasks) {\n    const li = document.createElement(\"li\");\n    li.textContent = task.text;\n    taskList.append(li);\n  }\n}\n\ntaskForm.addEventListener(\"submit\", function (event) {\n  event.preventDefault();\n  const text = taskInput.value.trim();\n  if (text === \"\") {\n    return;\n  }\n  tasks.push({ text: text, done: false });\n  saveTasks();\n  renderTasks();\n  taskInput.value = \"\";\n  taskInput.focus();\n});\n\nconst clearButton = document.querySelector(\"#clear-tasks\");\nclearButton.addEventListener(\"click\", function () {\n  tasks = [];\n  saveTasks();\n  renderTasks();\n});\n\ntry {\n  const saved = localStorage.getItem(\"tasks\");\n  if (saved) {\n    tasks = JSON.parse(saved);\n  }\n} catch (error) {\n  console.warn(\"Could not load tasks:\", error);\n}\n\nrenderTasks();\n"
+  },
+  "solution": {
+    "index.html": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <title>Asha | Portfolio</title>\n  <link rel=\"stylesheet\" href=\"styles.css\">\n  <script src=\"script.js\" defer></script>\n</head>\n<body>\n  <header>\n    <nav>\n      <a href=\"#\">Home</a>\n      <a href=\"#about\">About</a>\n      <a href=\"#projects\">Projects</a>\n      <a href=\"#tasks\">Tasks</a>\n      <a href=\"#contact\">Contact</a>\n    </nav>\n    <button id=\"theme-toggle\" type=\"button\" aria-pressed=\"false\">🌙 Dark mode</button>\n  </header>\n  <main>\n    <section id=\"about\">\n      <h1>Hi, I'm Asha</h1>\n      <p class=\"intro\">I'm learning to build websites, one line at a time.</p>\n      <h2>Skills</h2>\n      <ul class=\"skills\">\n        <li>HTML</li>\n        <li>CSS</li>\n        <li>JavaScript</li>\n        <li>Git</li>\n        <li>Problem solving</li>\n      </ul>\n      <img src=\"https://picsum.photos/seed/asha/600/400\" alt=\"Asha smiling at her laptop\">\n    </section>\n    <section id=\"projects\">\n      <h2>Projects</h2>\n      <div id=\"project-list\" class=\"projects\"></div>\n    </section>\n    <section id=\"playground\">\n      <h2>Playground</h2>\n      <p id=\"greeting\"></p>\n    </section>\n    <section id=\"tasks\">\n      <h2>My tasks</h2>\n      <form id=\"task-form\">\n        <label for=\"task-input\">New task</label>\n        <input id=\"task-input\" type=\"text\" placeholder=\"e.g. Practise flexbox\" required>\n        <button type=\"submit\">Add</button>\n      </form>\n      <ul id=\"task-list\"></ul>\n      <p id=\"task-count\"></p>\n      <p id=\"empty-state\">No tasks yet. Add your first one above!</p>\n      <button id=\"clear-tasks\" type=\"button\">Clear all</button>\n      <button id=\"clear-done\" type=\"button\">Clear completed</button>\n    </section>\n    <section id=\"contact\">\n      <h2>Contact</h2>\n      <p>Want to build something together? Say hello!</p>\n      <a class=\"btn\" href=\"mailto:asha@example.com\">Email me</a>\n    </section>\n  </main>\n  <footer>\n    <p>© 2026 Asha</p>\n  </footer>\n</body>\n</html>\n",
+    "styles.css": "* { box-sizing: border-box; }\n\n:root {\n  --brand: #6d28d9;\n  --text: #1c1830;\n  --bg: #faf9ff;\n  --card: #ffffff;\n}\n\nbody {\n  margin: 0;\n  font-family: system-ui, sans-serif;\n  color: var(--text);\n  background: var(--bg);\n  transition: background 0.3s, color 0.3s;\n}\n\nnav { display: flex; gap: 16px; justify-content: space-between; padding: 16px 24px; }\nnav a { color: var(--brand); }\nmain { max-width: 960px; margin: 0 auto; padding: 0 16px; }\n\n.projects {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));\n  gap: 24px;\n}\n\n.card { background: var(--card); padding: 20px; border-radius: 12px; }\n.btn { display: inline-block; padding: 12px 20px; background: var(--brand); color: #fff; border-radius: 8px; }\nimg { max-width: 100%; border-radius: 12px; }\n\n@media (min-width: 768px) {\n  h1 { font-size: 3rem; }\n}\n\n.highlight {\n  background: #ede9fe;\n  color: #4c1d95;\n  border-radius: 6px;\n  padding: 0 6px;\n}\n\nheader {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  padding-right: 24px;\n}\n\nbody.dark {\n  --brand: #a78bfa;\n  --text: #ede9fe;\n  --bg: #15121f;\n  --card: #221d33;\n}\n\n#task-form {\n  display: flex;\n  gap: 8px;\n}\n\n#task-input {\n  flex: 1;\n}\n\n.task-text {\n  background: none;\n  border: none;\n  color: inherit;\n  font: inherit;\n  cursor: pointer;\n}\n\n.done .task-text {\n  text-decoration: line-through;\n  opacity: 0.6;\n}\n\n.delete {\n  background: #fee2e2;\n  border: none;\n  border-radius: 6px;\n}\n",
+    "script.js": "const projects = [\n  { title: \"Navbar\", description: \"My first flexbox navigation bar.\", link: \"#\", isNew: false },\n  { title: \"Recipe page\", description: \"A tasty page built with semantic HTML.\", link: \"#\", isNew: false },\n  { title: \"Task list\", description: \"A to-do app powered by JavaScript.\", link: \"#tasks\", isNew: true },\n];\n\nfunction renderProjects(list) {\n  const container = document.querySelector(\"#project-list\");\n  let html = \"\";\n  for (const project of list) {\n    const badge = project.isNew ? \"<span>New!</span>\" : \"\";\n    html += `\n      <article class=\"card\">\n        <h3>${project.title} ${badge}</h3>\n        <p>${project.description}</p>\n        <a href=\"${project.link}\">View project</a>\n      </article>`;\n  }\n  container.innerHTML = html;\n}\n\nrenderProjects(projects);\n\nconst hour = new Date().getHours();\nlet message;\nif (hour < 12) {\n  message = \"Good morning! Thanks for visiting.\";\n} else if (hour < 18) {\n  message = \"Good afternoon! Thanks for visiting.\";\n} else {\n  message = \"Good evening! Thanks for visiting.\";\n}\ndocument.querySelector(\"#greeting\").textContent = message;\n\n// Day 22: talking to the page\nconst heading = document.querySelector(\"h1\");\nheading.innerHTML =\n  `Hi, I'm <span class=\"highlight\">Asha</span>`;\n\nconst skills = document.querySelectorAll(\".skills li\");\nfor (const skill of skills) {\n  skill.classList.add(\"highlight\");\n}\nconsole.log(`I found ${skills.length} skills`);\n\nconst intro = document.querySelector(\".intro\");\nintro.style.fontStyle = \"italic\";\n\ndocument.querySelector(\"#projects h2\").textContent = \"Things I've built\";\ndocument.querySelector(\"#greeting\").classList.toggle(\"highlight\");\ndocument.querySelector(\".btn\").style.fontSize = \"1.2rem\";\n\n// Day 23: dark mode\nconst themeToggle = document.querySelector(\"#theme-toggle\");\n\nfunction toggleTheme() {\n  document.body.classList.toggle(\"dark\");\n  const isDark =\n    document.body.classList.contains(\"dark\");\n  themeToggle.setAttribute(\"aria-pressed\", isDark);\n  if (isDark) {\n    themeToggle.textContent = \"☀️ Light mode\";\n  } else {\n    themeToggle.textContent = \"🌙 Dark mode\";\n  }\n  try {\n    localStorage.setItem(\"theme\", document.body.className);\n  } catch (error) {\n    // Storage is locked here. The toggle still works.\n  }\n}\n\nthemeToggle.addEventListener(\"click\", toggleTheme);\n\nheading.addEventListener(\"click\", function () {\n  heading.classList.toggle(\"highlight\");\n});\n\ntry {\n  if (localStorage.getItem(\"theme\") === \"dark\") {\n    toggleTheme();\n  }\n} catch (error) {\n  // No saved theme to read.\n}\n\n// Days 24-26: the task list\nconst taskForm = document.querySelector(\"#task-form\");\nconst taskInput = document.querySelector(\"#task-input\");\nconst taskList = document.querySelector(\"#task-list\");\nconst taskCount = document.querySelector(\"#task-count\");\nconst emptyState = document.querySelector(\"#empty-state\");\n\nlet tasks = [];\n\nfunction saveTasks() {\n  try {\n    const data = JSON.stringify(tasks);\n    localStorage.setItem(\"tasks\", data);\n  } catch (error) {\n    console.warn(\"Could not save tasks:\", error);\n  }\n}\n\nfunction updateCounter() {\n  let left = 0;\n  for (const task of tasks) {\n    if (!task.done) {\n      left = left + 1;\n    }\n  }\n  if (left === 1) {\n    taskCount.textContent = \"1 task left\";\n  } else {\n    taskCount.textContent = `${left} tasks left`;\n  }\n  if (tasks.length > 0 && left === 0) {\n    taskCount.textContent = \"All done! 🎉\";\n  }\n}\n\nfunction renderTasks() {\n  taskList.innerHTML = \"\";\n  for (const task of tasks) {\n    const li = document.createElement(\"li\");\n    li.dataset.index = tasks.indexOf(task);\n    if (task.done) {\n      li.classList.add(\"done\");\n    }\n\n    const textButton = document.createElement(\"button\");\n    textButton.className = \"task-text\";\n    textButton.textContent = task.text;\n    textButton.setAttribute(\"aria-pressed\", task.done);\n\n    const deleteButton = document.createElement(\"button\");\n    deleteButton.className = \"delete\";\n    deleteButton.textContent = \"Delete\";\n    deleteButton.setAttribute(\"aria-label\", `Delete ${task.text}`);\n\n    li.append(textButton, deleteButton);\n    taskList.append(li);\n  }\n  emptyState.hidden = tasks.length > 0;\n  updateCounter();\n}\n\ntaskForm.addEventListener(\"submit\", function (event) {\n  event.preventDefault();\n  const text = taskInput.value.trim();\n  if (text === \"\") {\n    return;\n  }\n  tasks.push({ text: text, done: false });\n  saveTasks();\n  renderTasks();\n  taskInput.value = \"\";\n  taskInput.focus();\n});\n\ntaskInput.addEventListener(\"keydown\", function (event) {\n  if (event.key === \"Escape\") {\n    taskInput.value = \"\";\n  }\n});\n\ntaskList.addEventListener(\"click\", function (event) {\n  const li = event.target.closest(\"li\");\n  if (!li) {\n    return;\n  }\n  const index = Number(li.dataset.index);\n  if (event.target.classList.contains(\"delete\")) {\n    tasks.splice(index, 1);\n  } else if (event.target.classList.contains(\"task-text\")) {\n    tasks[index].done = !tasks[index].done;\n  }\n  saveTasks();\n  renderTasks();\n});\n\nconst clearButton = document.querySelector(\"#clear-tasks\");\nclearButton.addEventListener(\"click\", function () {\n  tasks = [];\n  saveTasks();\n  renderTasks();\n});\n\nconst clearDoneButton = document.querySelector(\"#clear-done\");\nclearDoneButton.addEventListener(\"click\", function () {\n  const remaining = [];\n  for (const task of tasks) {\n    if (!task.done) {\n      remaining.push(task);\n    }\n  }\n  tasks = remaining;\n  saveTasks();\n  renderTasks();\n});\n\ntry {\n  const saved = localStorage.getItem(\"tasks\");\n  if (saved) {\n    tasks = JSON.parse(saved);\n  }\n} catch (error) {\n  console.warn(\"Could not load tasks:\", error);\n}\n\nrenderTasks();\n"
+  }
+}

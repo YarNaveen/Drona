@@ -4,15 +4,18 @@ import catalog from '@mentor/curriculum-engine/catalog/courses.json';
 import { lessons } from '../lessons';
 import { readStored } from './storage';
 
-export const courses = catalog as unknown as Course[];
+/** The catalog, with each course's lessons taken from the lesson files that exist, in day order. */
+export const courses = (catalog as unknown as Course[]).map((c) => ({
+  ...c,
+  lessonIds: lessons.filter((l) => l.track === c.id).map((l) => l.id),
+}));
 
 export const courseById = (id: string) => courses.find((c) => c.id === id);
 export const lessonById = (id: string) => lessons.find((l) => l.id === id);
 export const courseForLesson = (lessonId: string) => courses.find((c) => c.lessonIds.includes(lessonId));
 
 export function lessonForDay(course: Course, day: number): Lesson | undefined {
-  const id = course.lessonIds[day - 1];
-  return id ? lessonById(id) : undefined;
+  return lessons.find((l) => l.track === course.id && l.day === day);
 }
 
 export function moduleForDay(course: Course, day: number): CourseModule | undefined {
@@ -41,7 +44,7 @@ export function dayTopic(course: Course, day: number): string {
 
 /** The latest lesson that exists on or before this day. */
 export function latestLesson(course: Course, day: number): Lesson | undefined {
-  for (let d = Math.min(day, course.lessonIds.length); d >= 1; d--) {
+  for (let d = day; d >= 1; d--) {
     const l = lessonForDay(course, d);
     if (l) return l;
   }

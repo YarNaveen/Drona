@@ -1,0 +1,542 @@
+{
+  "$schema": "../../../schema/lesson.schema.json",
+  "id": "web-fundamentals-day-08",
+  "track": "web-fundamentals",
+  "day": 8,
+  "title": "Flexbox layouts",
+  "summary": "Master Flexbox: flex containers, direction, gap, alignment and wrapping. Lay your three project cards out in a row that wraps on small screens, and line up a logo and nav in the header.",
+  "durationMinutes": 45,
+  "lecture": [
+    {
+      "id": "welcome",
+      "gesture": "wave",
+      "say": "Welcome back, layout boss! On Day 1 you used one line of Flexbox to make a navbar. Today we open the whole toolbox. By the end of class your project cards will sit side by side, and politely move to a new row when the screen gets narrow.",
+      "board": {
+        "kind": "title",
+        "heading": "Day 8 · Flexbox layouts",
+        "sub": "display: flex · direction · gap · align · wrap"
+      }
+    },
+    {
+      "id": "bookshelf",
+      "gesture": "point",
+      "say": "Think of Flexbox as a bookshelf. The shelf is the container: the parent element where you write display flex. The books are the items: its direct children. And gap is like bookends between the books. You style the shelf, and the books arrange themselves.",
+      "board": {
+        "kind": "analogy",
+        "heading": "Flexbox is a bookshelf",
+        "items": [
+          {
+            "icon": "🪵",
+            "title": "Container",
+            "text": "The shelf: the parent that gets display: flex."
+          },
+          {
+            "icon": "📚",
+            "title": "Items",
+            "text": "The books: only its DIRECT children line up."
+          },
+          {
+            "icon": "📏",
+            "title": "Gap",
+            "text": "Equal space between books. No margin maths."
+          }
+        ],
+        "punchline": "Style the shelf, and the books line up by themselves."
+      }
+    },
+    {
+      "id": "flex-row",
+      "gesture": "point",
+      "say": "Remember this from Day 1? Without Flexbox, block elements stack on top of each other. Add display flex to the parent, and its children line up in a row. Watch the board switch between the two.",
+      "board": {
+        "kind": "diagram",
+        "heading": "display: flex turns a stack into a row",
+        "diagram": "flex-row"
+      }
+    },
+    {
+      "id": "direction",
+      "gesture": "point",
+      "say": "Flex direction picks which way the books go. Row is the default: left to right. Column stacks them top to bottom, but now you get all of Flexbox's spacing powers. And gap adds the same space between every item, with no margins to fiddle with.",
+      "board": {
+        "kind": "live",
+        "heading": "flex-direction and gap",
+        "language": "css",
+        "code": ".row {\n  display: flex;\n  gap: 12px;\n}\n.column {\n  display: flex;\n  flex-direction: column;\n  gap: 12px;\n}",
+        "preview": "<style>body{font:16px system-ui,sans-serif;margin:0;padding:16px;background:#faf7ff;color:#1f2937}.row,.column{display:flex;gap:12px;margin-bottom:16px}.column{flex-direction:column;width:160px}.row div,.column div{background:#ede9fe;border:2px solid #8b5cf6;border-radius:8px;padding:8px 14px}</style><div class=\"row\"><div>1</div><div>2</div><div>3</div></div><div class=\"column\"><div>1</div><div>2</div><div>3</div></div>",
+        "notes": [
+          {
+            "line": 2,
+            "text": "Row is the default direction"
+          },
+          {
+            "line": 3,
+            "text": "gap: equal space between items"
+          },
+          {
+            "line": 7,
+            "text": "column stacks them top to bottom"
+          }
+        ]
+      }
+    },
+    {
+      "id": "justify",
+      "gesture": "point",
+      "say": "Justify content works along the main direction, which is left to right in a row. It decides what happens with leftover space. Flex start packs items to the start, center puts them in the middle, and space between pushes them to the edges.",
+      "board": {
+        "kind": "diagram",
+        "heading": "justify-content: the main axis",
+        "diagram": "justify-content",
+        "caption": "In a row, justify-content moves items left and right."
+      }
+    },
+    {
+      "id": "align-items",
+      "gesture": "point",
+      "say": "Align items works on the other axis: up and down in a row. Here the logo is big and the links are small. Without help, they line up at the top and look lopsided. Align items center lines up their middles, like a perfectly hung picture.",
+      "board": {
+        "kind": "live",
+        "heading": "align-items: the cross axis",
+        "language": "css",
+        "code": "header {\n  display: flex;\n  justify-content: space-between;\n  align-items: center;\n}",
+        "preview": "<style>body{font:16px system-ui,sans-serif;margin:0;padding:16px;background:#faf7ff;color:#1f2937}header{display:flex;justify-content:space-between;align-items:center;background:#f6f3ff;padding:8px 16px;border-radius:8px;margin-bottom:12px}.off{align-items:flex-start}.logo{font-size:30px;font-weight:800;color:#6d28d9}nav{display:flex;gap:12px}a{color:#6d28d9;text-decoration:none}small{color:#6b7280}</style><small>align-items: flex-start</small><header class=\"off\"><span class=\"logo\">Asha</span><nav><a href=\"#\">About</a><a href=\"#\">Projects</a></nav></header><small>align-items: center</small><header><span class=\"logo\">Asha</span><nav><a href=\"#\">About</a><a href=\"#\">Projects</a></nav></header>",
+        "notes": [
+          {
+            "line": 3,
+            "text": "Main axis: logo left, nav right"
+          },
+          {
+            "line": 4,
+            "text": "Cross axis: middles line up"
+          }
+        ]
+      }
+    },
+    {
+      "id": "wrap",
+      "gesture": "point",
+      "say": "By default, Flexbox squeezes everything onto one line, even when it doesn't fit. Flex wrap, wrap, lets items move to a new row, like words in a paragraph. Then flex one one 240 pixels on each card says: start around 240 pixels wide, and grow to fill the row. Count the cards: three fit on the first row, and the fourth wraps and stretches.",
+      "board": {
+        "kind": "live",
+        "heading": "flex-wrap + flex: 1 1 240px",
+        "language": "css",
+        "code": ".projects {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 24px;\n}\n.card {\n  flex: 1 1 240px;\n}",
+        "preview": "<style>body{font:16px system-ui,sans-serif;margin:0;padding:16px;background:#faf7ff;color:#1f2937}.stage{width:800px;transform:scale(.48);transform-origin:0 0}.projects{display:flex;flex-wrap:wrap;gap:24px}.card{flex:1 1 240px;padding:24px;background:#fff;border:2px solid #ddd6fe;border-radius:12px;font-size:28px}</style><div class=\"stage\"><div class=\"projects\"><div class=\"card\">Card 1</div><div class=\"card\">Card 2</div><div class=\"card\">Card 3</div><div class=\"card\">Card 4 wraps to a new row and grows</div></div></div>",
+        "notes": [
+          {
+            "line": 1,
+            "text": "The container: our new wrapper div"
+          },
+          {
+            "line": 3,
+            "text": "Allow a new row when space runs out"
+          },
+          {
+            "line": 7,
+            "text": "Each card: about 240px, then grow"
+          }
+        ]
+      }
+    },
+    {
+      "id": "flex-shorthand",
+      "gesture": "point",
+      "say": "Let's read flex one one 240 pixels out loud. The first number is grow: one means take a fair share of any extra space. The second is shrink: one means squeeze a little if needed. The last is the basis: the ideal starting width.",
+      "board": {
+        "kind": "steps",
+        "heading": "Reading flex: 1 1 240px",
+        "items": [
+          {
+            "icon": "🌱",
+            "label": "grow: 1",
+            "detail": "take a fair share of extra space"
+          },
+          {
+            "icon": "🫧",
+            "label": "shrink: 1",
+            "detail": "squeeze a little when space is tight"
+          },
+          {
+            "icon": "📐",
+            "label": "basis: 240px",
+            "detail": "the ideal starting width"
+          }
+        ]
+      }
+    },
+    {
+      "id": "quiz",
+      "say": "Quick check! Your cards are squashed onto one line and spill off the screen. Which line lets them move to a new row? Flex wrap, wrap! Flex direction only changes the direction, and align items only lines them up.",
+      "board": {
+        "kind": "quiz",
+        "heading": "Quick check!",
+        "question": "Your cards are squashed into one line. Which declaration lets them move to a new row?",
+        "options": [
+          "flex-direction: row;",
+          "flex-wrap: wrap;",
+          "align-items: center;"
+        ],
+        "answer": 1,
+        "explain": "flex-wrap: wrap lets items flow onto new rows."
+      }
+    },
+    {
+      "id": "todays-css",
+      "gesture": "point",
+      "say": "Here's today's plan in code. A new projects wrapper becomes a wrapping flex row. Each card gets its flex size, and gap replaces the old margin. Then the header lines up a logo and the nav.",
+      "board": {
+        "kind": "code",
+        "heading": "Today's CSS, flex by flex",
+        "language": "css",
+        "code": ".projects {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 24px;\n}\n.card { flex: 1 1 240px; margin: 0; }\nheader {\n  display: flex;\n  justify-content: space-between;\n  align-items: center;\n}\nnav { gap: 24px; }",
+        "notes": [
+          {
+            "line": 1,
+            "text": "The shelf for the three cards"
+          },
+          {
+            "line": 6,
+            "text": "Card size; gap now does the spacing"
+          },
+          {
+            "line": 7,
+            "text": "Logo left, nav right"
+          },
+          {
+            "line": 12,
+            "text": "Space between the nav links"
+          }
+        ]
+      }
+    },
+    {
+      "id": "mission",
+      "gesture": "celebrate",
+      "say": "Off to the lab! Pro tip: real developers prefer gap over margins between flex items, because gap never adds stray space at the edges. Another one: Flexbox is for one direction, a row or a column. For full grids you'll meet CSS Grid later. Let's build!",
+      "board": {
+        "kind": "bullets",
+        "heading": "Your mission today",
+        "items": [
+          "Wrap the three cards in a <div class=\"projects\">",
+          "Make .projects a wrapping flex row with gap",
+          "Size each card with flex: 1 1 240px",
+          "Add a logo and align the header with Flexbox",
+          "Resize the window and watch the cards wrap"
+        ]
+      }
+    }
+  ],
+  "steps": [
+    {
+      "targetApp": "vscode",
+      "stepId": "wrap-projects",
+      "title": "Wrap the cards in a container",
+      "instruction": "In index.html, inside the projects section, put a <div class=\"projects\"> right after the h2 and close it with </div> after the third article, so all three articles are inside it.",
+      "file": "index.html",
+      "expectedCode": "<div class=\"projects\">\n  <article class=\"card\">…</article>\n  <article class=\"card\">…</article>\n  <article class=\"card\">…</article>\n</div>",
+      "whyTitle": "Why a new wrapper?",
+      "whyExplanation": "Flexbox lines up the DIRECT children of a container. If we made the section flex, the h2 would join the row too. The wrapper holds only the cards, so only they line up.",
+      "check": {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "htmlElement",
+            "file": "index.html",
+            "tag": "div",
+            "attrs": {
+              "class": "projects"
+            }
+          },
+          {
+            "kind": "htmlElement",
+            "file": "index.html",
+            "tag": "article",
+            "within": "div",
+            "attrs": {
+              "class": "card"
+            },
+            "minCount": 3
+          }
+        ]
+      }
+    },
+    {
+      "targetApp": "vscode",
+      "stepId": "projects-flex",
+      "title": "Make the wrapper a flex container",
+      "instruction": "In styles.css, add a rule for .projects with display: flex;",
+      "file": "styles.css",
+      "expectedCode": ".projects {\n  display: flex;\n}",
+      "whyTitle": "What happens now?",
+      "whyExplanation": "The wrapper becomes the bookshelf and the three cards become books in a row. They might look squashed for a moment. That is fine, we fix it in the next steps.",
+      "check": {
+        "kind": "cssDeclaration",
+        "file": "styles.css",
+        "selector": ".projects",
+        "property": "display",
+        "value": "flex"
+      }
+    },
+    {
+      "targetApp": "vscode",
+      "stepId": "projects-gap",
+      "title": "Add space between the cards",
+      "instruction": "In the .projects rule, add gap: 24px;",
+      "file": "styles.css",
+      "expectedCode": "  gap: 24px;",
+      "whyTitle": "Why gap instead of margin?",
+      "whyExplanation": "gap puts space only BETWEEN items, never on the outside edges. One line on the container replaces fiddly margins on every child.",
+      "check": {
+        "kind": "cssDeclaration",
+        "file": "styles.css",
+        "selector": ".projects",
+        "property": "gap",
+        "value": "24px"
+      }
+    },
+    {
+      "targetApp": "vscode",
+      "stepId": "projects-wrap",
+      "title": "Let the cards wrap",
+      "instruction": "In the .projects rule, add flex-wrap: wrap;",
+      "file": "styles.css",
+      "expectedCode": "  flex-wrap: wrap;",
+      "whyTitle": "Why allow wrapping?",
+      "whyExplanation": "Without it, Flexbox crams every card onto one line, even on a phone. With wrap, cards that do not fit move to the next row, like words in a paragraph.",
+      "check": {
+        "kind": "cssDeclaration",
+        "file": "styles.css",
+        "selector": ".projects",
+        "property": "flex-wrap",
+        "value": "wrap"
+      }
+    },
+    {
+      "targetApp": "vscode",
+      "stepId": "card-flex",
+      "title": "Size the cards",
+      "instruction": "In the .card rule, add flex: 1 1 240px; and change the margin to margin: 0;",
+      "file": "styles.css",
+      "expectedCode": "  flex: 1 1 240px;\n  margin: 0;",
+      "whyTitle": "What do the three numbers do?",
+      "whyExplanation": "Grow 1, shrink 1, start at 240px. Each card begins about 240px wide and stretches to fill the row; when there is not room for 240px, it wraps. We set margin to 0 because gap now handles the spacing.",
+      "check": {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "cssDeclaration",
+            "file": "styles.css",
+            "selector": ".card",
+            "property": "flex",
+            "value": "1 1 240px"
+          },
+          {
+            "kind": "cssDeclaration",
+            "file": "styles.css",
+            "selector": ".card",
+            "property": "margin",
+            "value": "0"
+          }
+        ]
+      }
+    },
+    {
+      "targetApp": "vscode",
+      "stepId": "add-logo",
+      "title": "Add a logo to the header",
+      "instruction": "In index.html, inside <header> and before <nav>, add <a href=\"#\" class=\"logo\">Asha</a> (use your own name).",
+      "file": "index.html",
+      "expectedCode": "<a href=\"#\" class=\"logo\">Asha</a>",
+      "whyTitle": "Why is the logo a link?",
+      "whyExplanation": "On almost every website, clicking the logo takes you home. Visitors expect it, so pros always make it a link.",
+      "check": {
+        "kind": "htmlElement",
+        "file": "index.html",
+        "tag": "a",
+        "within": "header",
+        "attrs": {
+          "class": "logo"
+        }
+      }
+    },
+    {
+      "targetApp": "vscode",
+      "stepId": "header-flex",
+      "title": "Put the logo and nav in a row",
+      "instruction": "In styles.css, add a rule for header with display: flex; justify-content: space-between; padding: 0 24px; and background: #f6f3ff;",
+      "file": "styles.css",
+      "expectedCode": "header {\n  display: flex;\n  justify-content: space-between;\n  padding: 0 24px;\n  background: #f6f3ff;\n}",
+      "whyTitle": "Why flex on the header?",
+      "whyExplanation": "The header has two children now: the logo and the nav. Flex puts them side by side, and space-between sends the logo left and the nav right. The background makes the whole strip one colour.",
+      "check": {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "cssDeclaration",
+            "file": "styles.css",
+            "selector": "header",
+            "property": "display",
+            "value": "flex"
+          },
+          {
+            "kind": "cssDeclaration",
+            "file": "styles.css",
+            "selector": "header",
+            "property": "justify-content",
+            "value": "space-between"
+          },
+          {
+            "kind": "cssDeclaration",
+            "file": "styles.css",
+            "selector": "header",
+            "property": "background",
+            "value": "#f6f3ff"
+          }
+        ]
+      }
+    },
+    {
+      "targetApp": "vscode",
+      "stepId": "header-align",
+      "title": "Line up their middles",
+      "instruction": "In the header rule, add align-items: center;",
+      "file": "styles.css",
+      "expectedCode": "  align-items: center;",
+      "whyTitle": "Why center on the cross axis?",
+      "whyExplanation": "The logo and the nav are different heights. align-items: center lines up their middles so nothing looks crooked. It is the easiest way to centre things vertically in CSS.",
+      "check": {
+        "kind": "cssDeclaration",
+        "file": "styles.css",
+        "selector": "header",
+        "property": "align-items",
+        "value": "center"
+      }
+    },
+    {
+      "targetApp": "vscode",
+      "stepId": "nav-gap",
+      "title": "Space out the nav links",
+      "instruction": "In the nav rule, add gap: 24px;",
+      "file": "styles.css",
+      "expectedCode": "  gap: 24px;",
+      "whyTitle": "Why did the links bunch up?",
+      "whyExplanation": "The nav used to be as wide as the page, so space-between spread the links out. Inside the header it only takes the room it needs, so there is no leftover space to share. gap gives the links fixed space instead.",
+      "check": {
+        "kind": "cssDeclaration",
+        "file": "styles.css",
+        "selector": "nav",
+        "property": "gap",
+        "value": "24px"
+      }
+    },
+    {
+      "stepId": "preview-in-browser",
+      "title": "See it in the browser",
+      "instruction": "Click \"Live Preview\" in the Code Lab (or refresh the page in your own browser) and look at what you built today.",
+      "targetApp": "browser",
+      "uiTarget": "livePreview",
+      "file": "index.html",
+      "whyTitle": "What should I look for?",
+      "whyExplanation": "Your logo sits on the left and the nav on the right, perfectly lined up. The three cards sit in a row. Now make the window narrow: the cards wrap onto new rows by themselves.",
+      "check": {
+        "kind": "manual"
+      }
+    }
+  ],
+  "homework": {
+    "title": "Flex everything",
+    "brief": "Use Flexbox on three more parts of your page. No code is given: choose the container, then the right properties. Drona checks as you type.",
+    "tasks": [
+      {
+        "id": "skills-row",
+        "text": "Make your skills list show its items side by side in a row with space between them, like little tags.",
+        "hint": "The container is the ul. Make it a flex container and give it a gap. Bonus: list-style: none and padding: 0 remove the bullets and the indent.",
+        "file": "styles.css",
+        "check": {
+          "kind": "all",
+          "checks": [
+            {
+              "kind": "cssDeclaration",
+              "file": "styles.css",
+              "selector": "ul",
+              "property": "display",
+              "value": "flex"
+            },
+            {
+              "kind": "cssDeclaration",
+              "file": "styles.css",
+              "selector": "ul",
+              "property": "gap"
+            }
+          ]
+        }
+      },
+      {
+        "id": "contact-column",
+        "text": "Turn the contact section into a vertical flex column with its heading, paragraph and link centred horizontally.",
+        "hint": "The #contact rule already exists. Make it flex, set the direction to column, and remember: in a column, the cross axis is left to right, so you need align-items.",
+        "file": "styles.css",
+        "check": {
+          "kind": "all",
+          "checks": [
+            {
+              "kind": "cssDeclaration",
+              "file": "styles.css",
+              "selector": "#contact",
+              "property": "display",
+              "value": "flex"
+            },
+            {
+              "kind": "cssDeclaration",
+              "file": "styles.css",
+              "selector": "#contact",
+              "property": "flex-direction",
+              "value": "column"
+            },
+            {
+              "kind": "cssDeclaration",
+              "file": "styles.css",
+              "selector": "#contact",
+              "property": "align-items",
+              "value": "center"
+            }
+          ]
+        }
+      },
+      {
+        "id": "footer-center",
+        "text": "Use Flexbox to centre the footer's content along the main axis.",
+        "hint": "In the footer rule: make it a flex container, then use the property that shares leftover space along the main axis.",
+        "file": "styles.css",
+        "check": {
+          "kind": "all",
+          "checks": [
+            {
+              "kind": "cssDeclaration",
+              "file": "styles.css",
+              "selector": "footer",
+              "property": "display",
+              "value": "flex"
+            },
+            {
+              "kind": "cssDeclaration",
+              "file": "styles.css",
+              "selector": "footer",
+              "property": "justify-content",
+              "value": "center"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "starter": {
+    "index.html": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <title>Asha | Portfolio</title>\n  <link rel=\"stylesheet\" href=\"styles.css\">\n</head>\n<body>\n  <header>\n    <nav>\n      <a href=\"#\">Home</a>\n      <a href=\"#about\">About</a>\n      <a href=\"#projects\">Projects</a>\n      <a href=\"#contact\">Contact</a>\n    </nav>\n  </header>\n  <main>\n    <section id=\"about\">\n      <h1>Asha Rao</h1>\n      <p>Hi! I'm learning to build websites, one day at a time. This page is my first real project.</p>\n      <h2>Skills I'm learning</h2>\n      <ul>\n        <li>HTML</li>\n        <li>CSS</li>\n        <li>JavaScript</li>\n        <li>Git</li>\n      </ul>\n      <img src=\"https://picsum.photos/seed/portrait/400/400\" alt=\"Portrait of Asha smiling\">\n    </section>\n    <section id=\"projects\">\n      <h2>Projects</h2>\n      <article class=\"card\">\n        <h3>Navigation bar</h3>\n        <p>My first navbar, built with HTML and Flexbox.</p>\n        <a href=\"#\">View project</a>\n      </article>\n      <article class=\"card\">\n        <h3>Recipe page</h3>\n        <p>A tidy recipe page with lists, images and headings.</p>\n        <a href=\"#\">View project</a>\n      </article>\n      <article class=\"card\">\n        <h3>Task list</h3>\n        <p>A to-do app I am building with JavaScript.</p>\n        <a href=\"#\">View project</a>\n      </article>\n    </section>\n    <section id=\"contact\">\n      <h2>Contact</h2>\n      <p>Want to say hello or work together? Send me an email.</p>\n      <a href=\"mailto:asha@example.com\">Email me</a>\n    </section>\n  </main>\n  <footer>\n    <p>© 2026 Asha Rao</p>\n  </footer>\n</body>\n</html>\n",
+    "styles.css": "*,\n*::before,\n*::after {\n  box-sizing: border-box;\n}\n\nnav {\n  display: flex;\n  justify-content: space-between;\n  padding: 16px 24px;\n  background: #f6f3ff;\n}\n\na {\n  color: #6d28d9;\n}\n\nbody {\n  margin: 0;\n  font-family: system-ui, sans-serif;\n  color: #1f2937;\n}\n\nh1,\nh2 {\n  color: #6d28d9;\n}\n\nmain {\n  max-width: 960px;\n  margin: 0 auto;\n  padding: 24px;\n}\n\n.card {\n  background: #f6f3ff;\n  padding: 24px;\n  border: 1px solid #ddd6fe;\n  border-radius: 12px;\n  margin: 16px 0;\n}\n\n#contact {\n  text-align: center;\n}\n\nnav a {\n  text-decoration: none;\n}\n\nnav a:hover {\n  text-decoration: underline;\n}\n\nfooter {\n  text-align: center;\n  padding: 24px;\n}\n\n#about li {\n  font-weight: 600;\n}\n\n.card h3 {\n  color: #4c1d95;\n}\n\nfooter p {\n  color: #6b7280;\n}\n\nimg {\n  width: 200px;\n  border-radius: 50%;\n}\n\nsection {\n  margin-bottom: 48px;\n}\n"
+  },
+  "solution": {
+    "index.html": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <title>Asha | Portfolio</title>\n  <link rel=\"stylesheet\" href=\"styles.css\">\n</head>\n<body>\n  <header>\n    <a href=\"#\" class=\"logo\">Asha</a>\n    <nav>\n      <a href=\"#\">Home</a>\n      <a href=\"#about\">About</a>\n      <a href=\"#projects\">Projects</a>\n      <a href=\"#contact\">Contact</a>\n    </nav>\n  </header>\n  <main>\n    <section id=\"about\">\n      <h1>Asha Rao</h1>\n      <p>Hi! I'm learning to build websites, one day at a time. This page is my first real project.</p>\n      <h2>Skills I'm learning</h2>\n      <ul>\n        <li>HTML</li>\n        <li>CSS</li>\n        <li>JavaScript</li>\n        <li>Git</li>\n      </ul>\n      <img src=\"https://picsum.photos/seed/portrait/400/400\" alt=\"Portrait of Asha smiling\">\n    </section>\n    <section id=\"projects\">\n      <h2>Projects</h2>\n      <div class=\"projects\">\n        <article class=\"card\">\n          <h3>Navigation bar</h3>\n          <p>My first navbar, built with HTML and Flexbox.</p>\n          <a href=\"#\">View project</a>\n        </article>\n        <article class=\"card\">\n          <h3>Recipe page</h3>\n          <p>A tidy recipe page with lists, images and headings.</p>\n          <a href=\"#\">View project</a>\n        </article>\n        <article class=\"card\">\n          <h3>Task list</h3>\n          <p>A to-do app I am building with JavaScript.</p>\n          <a href=\"#\">View project</a>\n        </article>\n      </div>\n    </section>\n    <section id=\"contact\">\n      <h2>Contact</h2>\n      <p>Want to say hello or work together? Send me an email.</p>\n      <a href=\"mailto:asha@example.com\">Email me</a>\n    </section>\n  </main>\n  <footer>\n    <p>© 2026 Asha Rao</p>\n  </footer>\n</body>\n</html>\n",
+    "styles.css": "*,\n*::before,\n*::after {\n  box-sizing: border-box;\n}\n\nheader {\n  display: flex;\n  justify-content: space-between;\n  align-items: center;\n  padding: 0 24px;\n  background: #f6f3ff;\n}\n\nnav {\n  display: flex;\n  justify-content: space-between;\n  gap: 24px;\n  padding: 16px 24px;\n  background: #f6f3ff;\n}\n\na {\n  color: #6d28d9;\n}\n\nbody {\n  margin: 0;\n  font-family: system-ui, sans-serif;\n  color: #1f2937;\n}\n\nh1,\nh2 {\n  color: #6d28d9;\n}\n\nmain {\n  max-width: 960px;\n  margin: 0 auto;\n  padding: 24px;\n}\n\n.projects {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 24px;\n}\n\n.card {\n  flex: 1 1 240px;\n  background: #f6f3ff;\n  padding: 24px;\n  border: 1px solid #ddd6fe;\n  border-radius: 12px;\n  margin: 0;\n}\n\n#contact {\n  display: flex;\n  flex-direction: column;\n  align-items: center;\n  text-align: center;\n}\n\nnav a {\n  text-decoration: none;\n}\n\nnav a:hover {\n  text-decoration: underline;\n}\n\nul {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 12px;\n  padding: 0;\n  list-style: none;\n}\n\nfooter {\n  display: flex;\n  justify-content: center;\n  text-align: center;\n  padding: 24px;\n}\n\n#about li {\n  font-weight: 600;\n}\n\n.card h3 {\n  color: #4c1d95;\n}\n\nfooter p {\n  color: #6b7280;\n}\n\nimg {\n  width: 200px;\n  border-radius: 50%;\n}\n\nsection {\n  margin-bottom: 48px;\n}\n"
+  }
+}

@@ -1,0 +1,486 @@
+{
+  "$schema": "../../../schema/lesson.schema.json",
+  "id": "web-fundamentals-day-04",
+  "track": "web-fundamentals",
+  "day": 4,
+  "title": "Links and images",
+  "summary": "Add a profile photo with good alt text, a Contact section with an email link, a safe link to another site, and links that jump around your page.",
+  "durationMinutes": 45,
+  "lecture": [
+    {
+      "id": "welcome",
+      "gesture": "wave",
+      "say": "Welcome to day four! Today your page gets a face and a doorbell. We'll add a profile photo, a contact section people can email you from, and links that jump around the page. Links and images are what turn a document into the web.",
+      "board": {
+        "kind": "title",
+        "heading": "Day 4 · Links and images",
+        "sub": "href · mailto · target and rel · img, src and alt"
+      }
+    },
+    {
+      "id": "links-are-doors",
+      "gesture": "point",
+      "say": "A link is a door, and the href is the address written on it. It can lead to another room in your house, to another house on the internet, to a spot in the same room, or even open your email app. Same a tag, different addresses.",
+      "board": {
+        "kind": "analogy",
+        "heading": "One a tag, four kinds of doors",
+        "items": [
+          {
+            "icon": "🚪",
+            "title": "about.html",
+            "text": "Relative: another page in your own folder."
+          },
+          {
+            "icon": "🌍",
+            "title": "https://…",
+            "text": "Absolute: a page on someone else's website."
+          },
+          {
+            "icon": "📍",
+            "title": "#contact",
+            "text": "A spot on this page, the element with that id."
+          },
+          {
+            "icon": "✉️",
+            "title": "mailto:",
+            "text": "Opens an email to that address."
+          }
+        ],
+        "punchline": "The tag never changes. Only the href does."
+      }
+    },
+    {
+      "id": "href-live",
+      "gesture": "point",
+      "say": "Here are all four in code. A relative link to your about page. An absolute link to GitHub. A hash link that jumps to the contact section. And a mailto link that opens a new email.",
+      "board": {
+        "kind": "live",
+        "heading": "Four kinds of href",
+        "language": "html",
+        "code": "<a href=\"about.html\">About page</a>\n<a href=\"https://github.com\">GitHub</a>\n<a href=\"#contact\">Say hello</a>\n<a href=\"mailto:asha@example.com\">Email me</a>",
+        "preview": "<style>body{font:16px system-ui;margin:0;padding:14px;background:#f6f3ff;color:#1f1640}a{color:#6d28d9}a{display:block;margin:8px 0;padding:8px 12px;background:#fff;border-radius:8px;text-decoration:none}</style><a href=\"#\">🚪 About page</a><a href=\"#\">🌍 GitHub</a><a href=\"#\">📍 Say hello</a><a href=\"#\">✉️ Email me</a>",
+        "notes": [
+          {
+            "line": 1,
+            "text": "Relative: a file next to this one"
+          },
+          {
+            "line": 2,
+            "text": "Absolute: the full web address"
+          },
+          {
+            "line": 3,
+            "text": "Jump to id=\"contact\" on this page"
+          },
+          {
+            "line": 4,
+            "text": "Open the visitor's email app"
+          }
+        ]
+      }
+    },
+    {
+      "id": "jump-steps",
+      "gesture": "point",
+      "say": "How does a hash link work? You click a link whose href is hash contact. The browser searches the page for an element with id contact. It scrolls straight to it. And the address bar ends with hash contact, so you can even share that exact spot.",
+      "board": {
+        "kind": "steps",
+        "heading": "How #contact finds its spot",
+        "items": [
+          {
+            "icon": "👆",
+            "label": "Click #contact",
+            "detail": "href=\"#contact\""
+          },
+          {
+            "icon": "🔎",
+            "label": "Find id=\"contact\"",
+            "detail": "ids are unique on a page"
+          },
+          {
+            "icon": "⬇️",
+            "label": "Scroll there",
+            "detail": "instantly, no new page"
+          },
+          {
+            "icon": "🔗",
+            "label": "Shareable URL",
+            "detail": "yoursite.com/#contact"
+          }
+        ]
+      }
+    },
+    {
+      "id": "new-tab",
+      "gesture": "point",
+      "say": "Sometimes a link should open in a new tab, so visitors don't lose your site. That's target blank. Pro tip: always pair it with rel noopener. It stops the other site from secretly controlling your tab. It's a real security habit that senior developers check for in code reviews.",
+      "board": {
+        "kind": "compare",
+        "heading": "Opening a new tab, safely",
+        "left": {
+          "label": "Risky",
+          "code": "<a href=\"https://github.com\"\n   target=\"_blank\">GitHub</a>",
+          "caption": "New tab, but the other page can reach back."
+        },
+        "right": {
+          "label": "Safe",
+          "code": "<a href=\"https://github.com\"\n   target=\"_blank\"\n   rel=\"noopener\">GitHub</a>",
+          "caption": "New tab, and your page stays yours."
+        }
+      }
+    },
+    {
+      "id": "img-live",
+      "gesture": "point",
+      "say": "Now images. The img tag has no closing tag, because there's nothing to wrap. src is where the picture lives. alt describes it in words. And width sets its size in pixels, so it doesn't fill the whole screen.",
+      "board": {
+        "kind": "live",
+        "heading": "img: src, alt and width",
+        "language": "html",
+        "code": "<img\n  src=\"https://picsum.photos/seed/portrait/400/400\"\n  alt=\"Asha smiling at the camera\"\n  width=\"200\">",
+        "preview": "<style>body{font:16px system-ui;margin:0;padding:14px;background:#f6f3ff;color:#1f1640}a{color:#6d28d9}img{border-radius:12px;display:block}</style><img src=\"https://picsum.photos/seed/portrait/400/400\" alt=\"Asha smiling at the camera\" width=\"200\">",
+        "notes": [
+          {
+            "line": 2,
+            "text": "src: where the picture lives"
+          },
+          {
+            "line": 3,
+            "text": "alt: the picture, described in words"
+          },
+          {
+            "line": 4,
+            "text": "width: 200 pixels wide"
+          }
+        ]
+      }
+    },
+    {
+      "id": "why-alt",
+      "gesture": "point",
+      "say": "Why does alt matter so much? Imagine describing a photo to a friend over the phone. That's what a screen reader does for blind visitors: it reads your alt text aloud. Alt text also shows up when an image fails to load, and search engines read it too.",
+      "board": {
+        "kind": "analogy",
+        "heading": "Alt text: a photo, told over the phone",
+        "items": [
+          {
+            "icon": "🔊",
+            "title": "Screen readers",
+            "text": "Read the alt aloud to people who can't see the image."
+          },
+          {
+            "icon": "📶",
+            "title": "Slow internet",
+            "text": "If the image fails to load, the alt shows instead."
+          },
+          {
+            "icon": "🔍",
+            "title": "Search engines",
+            "text": "They can't see pictures either. alt tells them what it is."
+          }
+        ],
+        "punchline": "No alt text? For some visitors, the picture simply doesn't exist."
+      }
+    },
+    {
+      "id": "quiz",
+      "gesture": "point",
+      "say": "Quick check! Which href jumps to the element with id contact on the same page? It's hash contact. The hash means: a spot on this page.",
+      "board": {
+        "kind": "quiz",
+        "heading": "Quick check!",
+        "question": "Which href jumps to id=\"contact\" on the same page?",
+        "options": [
+          "contact.html",
+          "#contact",
+          "mailto:contact"
+        ],
+        "answer": 1,
+        "explain": "# means \"a spot on this page\", followed by the id."
+      }
+    },
+    {
+      "id": "todays-code",
+      "gesture": "point",
+      "say": "Here's today's new code. A photo under your name. And a contact section, a named box with an id, holding your email link. Tomorrow we'll learn more about sections, today it's just a box with a name tag.",
+      "board": {
+        "kind": "code",
+        "heading": "Today's photo and Contact section",
+        "language": "html",
+        "code": "<img src=\"https://picsum.photos/seed/portrait/400/400\"\n     alt=\"Asha smiling\" width=\"200\">\n\n<section id=\"contact\">\n  <h2>Say hello</h2>\n  <p>Write to me:\n    <a href=\"mailto:asha@example.com\">Email</a>\n  </p>\n</section>",
+        "notes": [
+          {
+            "line": 1,
+            "text": "Your profile photo"
+          },
+          {
+            "line": 4,
+            "text": "A box with a name: id=\"contact\""
+          },
+          {
+            "line": 7,
+            "text": "Click it, and an email opens"
+          }
+        ]
+      }
+    },
+    {
+      "id": "mission",
+      "gesture": "celebrate",
+      "say": "Your mission: add your photo with great alt text, build the contact section, add a safe link to GitHub, and make the nav's Contact link finally work. Pro tip: write alt text like you're describing the photo to a friend, and never start it with image of, because screen readers already say image. Off to the lab!",
+      "board": {
+        "kind": "bullets",
+        "heading": "Your mission today",
+        "items": [
+          "Add a profile photo with src, alt and width",
+          "Build a Contact section with id=\"contact\"",
+          "Add an email link with mailto:",
+          "Link to GitHub in a new tab, safely",
+          "Add a \"say hello\" link that jumps down"
+        ]
+      }
+    }
+  ],
+  "steps": [
+    {
+      "stepId": "add-photo",
+      "title": "Add your profile photo",
+      "instruction": "In index.html, right under the h1, add an img with src=\"https://picsum.photos/seed/portrait/400/400\".",
+      "targetApp": "vscode",
+      "expectedCode": "<img src=\"https://picsum.photos/seed/portrait/400/400\">",
+      "file": "index.html",
+      "whyTitle": "Why does img have no closing tag?",
+      "whyExplanation": "An img doesn't wrap any content: it IS the content. Tags like this are called void elements. The browser just drops the picture right there.",
+      "check": {
+        "kind": "htmlElement",
+        "file": "index.html",
+        "tag": "img",
+        "attrs": {
+          "src": "https://picsum.photos/seed/portrait/400/400"
+        }
+      }
+    },
+    {
+      "stepId": "add-alt",
+      "title": "Describe the photo",
+      "instruction": "Add an alt attribute to the img that describes the picture, like alt=\"Asha smiling at the camera\".",
+      "targetApp": "vscode",
+      "expectedCode": "alt=\"Asha smiling at the camera\"",
+      "file": "index.html",
+      "whyTitle": "Is alt really required?",
+      "whyExplanation": "Yes. Screen readers read it aloud, and it shows if the image breaks. Without it, some readers announce the whole long URL instead. Ouch.",
+      "check": {
+        "kind": "contains",
+        "file": "index.html",
+        "pattern": "<img(?=[^>]*\\balt\\s*=\\s*[\"'][^\"']+[\"'])[^>]*>",
+        "flags": "i",
+        "hint": "Give your img an alt attribute with some words in it."
+      }
+    },
+    {
+      "stepId": "add-width",
+      "title": "Set the photo size",
+      "instruction": "Add width=\"200\" to the img so the photo is 200 pixels wide.",
+      "targetApp": "vscode",
+      "expectedCode": "width=\"200\"",
+      "file": "index.html",
+      "whyTitle": "Why set a width?",
+      "whyExplanation": "The picture is 400 pixels wide, which is huge next to your text. width shrinks it, and the browser keeps the proportions so your face isn't squashed.",
+      "check": {
+        "kind": "htmlElement",
+        "file": "index.html",
+        "tag": "img",
+        "attrs": {
+          "width": "200"
+        }
+      }
+    },
+    {
+      "stepId": "add-contact-section",
+      "title": "Build the Contact section",
+      "instruction": "At the bottom of the body, add a section with id=\"contact\", and inside it an h2 that says Say hello.",
+      "targetApp": "vscode",
+      "expectedCode": "<section id=\"contact\">\n  <h2>Say hello</h2>\n</section>",
+      "file": "index.html",
+      "whyTitle": "Why give it an id?",
+      "whyExplanation": "An id is a unique name tag for one element on the page. Your nav already has a link to #contact: now that link has somewhere to land.",
+      "check": {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "htmlElement",
+            "file": "index.html",
+            "tag": "section",
+            "attrs": {
+              "id": "contact"
+            }
+          },
+          {
+            "kind": "htmlElement",
+            "file": "index.html",
+            "tag": "h2",
+            "within": "section"
+          }
+        ]
+      }
+    },
+    {
+      "stepId": "add-mailto",
+      "title": "Add an email link",
+      "instruction": "Inside the contact section, add a p with a link whose href is mailto: followed by your email address.",
+      "targetApp": "vscode",
+      "expectedCode": "<p>Email me at <a href=\"mailto:asha@example.com\">asha@example.com</a></p>",
+      "file": "index.html",
+      "whyTitle": "What does mailto: do?",
+      "whyExplanation": "It opens the visitor's email app with your address already filled in. One click and they can hire you. Use an address you really check!",
+      "check": {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "htmlElement",
+            "file": "index.html",
+            "tag": "a",
+            "within": "section"
+          },
+          {
+            "kind": "contains",
+            "file": "index.html",
+            "pattern": "href\\s*=\\s*[\"']mailto:[^\"'\\s]+@[^\"'\\s]+[\"']",
+            "flags": "i",
+            "hint": "Write the href as mailto: followed by an email address, like mailto:asha@example.com."
+          }
+        ]
+      }
+    },
+    {
+      "stepId": "add-github-link",
+      "title": "Link to GitHub, safely",
+      "instruction": "In the contact section, add a link to https://github.com with target=\"_blank\" and rel=\"noopener\".",
+      "targetApp": "vscode",
+      "expectedCode": "<p><a href=\"https://github.com\" target=\"_blank\" rel=\"noopener\">Find me on GitHub</a></p>",
+      "file": "index.html",
+      "whyTitle": "Why both target and rel?",
+      "whyExplanation": "target=\"_blank\" opens a new tab so visitors keep your site open. rel=\"noopener\" stops that new page from controlling your tab. It's a security habit pros never skip.",
+      "check": {
+        "kind": "contains",
+        "file": "index.html",
+        "pattern": "<a(?=[^>]*\\btarget\\s*=\\s*[\"']_blank[\"'])(?=[^>]*\\brel\\s*=\\s*[\"'][^\"']*noopener)[^>]*>",
+        "flags": "i",
+        "hint": "Your link needs both target=\"_blank\" and rel=\"noopener\"."
+      }
+    },
+    {
+      "stepId": "add-say-hello",
+      "title": "Add a jump link",
+      "instruction": "At the end of your intro paragraph, add a link with the text say hello whose href is #contact.",
+      "targetApp": "vscode",
+      "expectedCode": "Want to work together? <a href=\"#contact\">Say hello</a>.",
+      "file": "index.html",
+      "whyTitle": "Isn't there already a #contact link?",
+      "whyExplanation": "Yes, in the nav! Good pages offer the next step right where the reader is. A friendly link inside your intro gets far more clicks than one hiding at the top.",
+      "check": {
+        "kind": "htmlElement",
+        "file": "index.html",
+        "tag": "a",
+        "attrs": {
+          "href": "#contact"
+        },
+        "minCount": 2
+      }
+    },
+    {
+      "stepId": "preview-links",
+      "title": "Click every link",
+      "instruction": "Open Live Preview. Click Contact in the nav and say hello in your intro: both should jump down. Then hover the email link.",
+      "targetApp": "browser",
+      "uiTarget": "livePreview",
+      "file": "index.html",
+      "whyTitle": "Why click them all?",
+      "whyExplanation": "Broken links are the most common bug on the web. Professionals click every link before they ship, every single time.",
+      "check": {
+        "kind": "manual"
+      }
+    }
+  ],
+  "homework": {
+    "title": "Links everywhere",
+    "brief": "Practise every kind of link on your own. No code given, Drona checks each task.",
+    "tasks": [
+      {
+        "id": "skills-jump",
+        "text": "Give your Skills h2 the id skills, then add a link in your intro paragraph that jumps to it.",
+        "hint": "Exactly like contact: an id on the heading, and a link whose href is a # followed by that id.",
+        "file": "index.html",
+        "check": {
+          "kind": "all",
+          "checks": [
+            {
+              "kind": "htmlElement",
+              "file": "index.html",
+              "tag": "h2",
+              "attrs": {
+                "id": "skills"
+              }
+            },
+            {
+              "kind": "htmlElement",
+              "file": "index.html",
+              "tag": "a",
+              "attrs": {
+                "href": "#skills"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "phone-link",
+        "text": "In the Contact section, add a link that starts a phone call when tapped on a mobile phone.",
+        "hint": "mailto: opens email. There is a similar three-letter word for telephone, followed by a colon and the number.",
+        "file": "index.html",
+        "check": {
+          "kind": "contains",
+          "file": "index.html",
+          "pattern": "href\\s*=\\s*[\"']tel:[+0-9][^\"']*[\"']",
+          "flags": "i",
+          "hint": "Use an href that starts with tel: followed by a phone number."
+        }
+      },
+      {
+        "id": "skill-link",
+        "text": "Turn one of your skills into a link to a helpful website about it (for example MDN for HTML), opening safely in a new tab.",
+        "hint": "Put an a tag inside the li, around the skill name. Remember the two attributes from GitHub.",
+        "file": "index.html",
+        "check": {
+          "kind": "htmlElement",
+          "file": "index.html",
+          "tag": "a",
+          "within": "li"
+        }
+      },
+      {
+        "id": "about-photo",
+        "text": "Add a picture to about.html, with alt text that really describes it.",
+        "hint": "Try https://picsum.photos/seed/desk/600/400 and look at what it shows before you describe it.",
+        "file": "about.html",
+        "check": {
+          "kind": "contains",
+          "file": "about.html",
+          "pattern": "<img(?=[^>]*\\balt\\s*=\\s*[\"'][^\"']+[\"'])[^>]*>",
+          "flags": "i",
+          "hint": "Your img in about.html needs an alt with some words in it."
+        }
+      }
+    ]
+  },
+  "starter": {
+    "index.html": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <meta name=\"description\" content=\"Asha's portfolio: projects, skills and how to say hello.\">\n  <meta name=\"author\" content=\"Asha\">\n  <title>Asha | Portfolio</title>\n  <link rel=\"stylesheet\" href=\"styles.css\">\n</head>\n<body>\n  <nav>\n    <a href=\"#\">Home</a>\n    <a href=\"#about\">About</a>\n    <a href=\"#projects\">Projects</a>\n    <a href=\"#contact\">Contact</a>\n  </nav>\n  <h1>Hi, I'm Asha</h1>\n  <p>I'm a <strong>beginner web developer</strong> who loves turning ideas into pages. I learn <em>one small step at a time</em>.</p>\n  <a href=\"about.html\">More about me</a>\n  <h2>Skills I'm learning</h2>\n  <ul>\n    <li>HTML</li>\n    <li>CSS</li>\n    <li>Git and GitHub</li>\n    <li>JavaScript</li>\n  </ul>\n  <h3>My learning plan</h3>\n  <ol>\n    <li>Build pages with HTML</li>\n    <li>Style them with CSS</li>\n    <li>Make them interactive with JavaScript</li>\n  </ol>\n</body>\n</html>\n",
+    "styles.css": "nav {\n  display: flex;\n  justify-content: space-between;\n  padding: 16px 24px;\n  background: #f6f3ff;\n}\n\na {\n  color: #6d28d9;\n}\n",
+    "about.html": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <meta name=\"description\" content=\"A little about Asha, a new web developer.\">\n  <title>About | Asha</title>\n  <link rel=\"stylesheet\" href=\"styles.css\">\n</head>\n<body>\n  <nav>\n    <a href=\"index.html\">Home</a>\n    <a href=\"index.html#projects\">Projects</a>\n    <a href=\"index.html#contact\">Contact</a>\n  </nav>\n  <h1>About me</h1>\n  <p>Hi! I'm learning to build websites, one day at a time.</p>\n  <h2>Fun facts</h2>\n  <ul>\n    <li>I drink too much chai</li>\n    <li>I name my plants</li>\n  </ul>\n</body>\n</html>\n"
+  },
+  "solution": {
+    "index.html": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <meta name=\"description\" content=\"Asha's portfolio: projects, skills and how to say hello.\">\n  <meta name=\"author\" content=\"Asha\">\n  <title>Asha | Portfolio</title>\n  <link rel=\"stylesheet\" href=\"styles.css\">\n</head>\n<body>\n  <nav>\n    <a href=\"#\">Home</a>\n    <a href=\"#about\">About</a>\n    <a href=\"#projects\">Projects</a>\n    <a href=\"#contact\">Contact</a>\n  </nav>\n  <h1>Hi, I'm Asha</h1>\n  <img src=\"https://picsum.photos/seed/portrait/400/400\" alt=\"Asha smiling at the camera\" width=\"200\">\n  <p>I'm a <strong>beginner web developer</strong> who loves turning ideas into pages. I learn <em>one small step at a time</em>. Peek at my <a href=\"#skills\">skills</a> or <a href=\"#contact\">say hello</a>.</p>\n  <a href=\"about.html\">More about me</a>\n  <h2 id=\"skills\">Skills I'm learning</h2>\n  <ul>\n    <li><a href=\"https://developer.mozilla.org/en-US/docs/Web/HTML\" target=\"_blank\" rel=\"noopener\">HTML</a></li>\n    <li>CSS</li>\n    <li>Git and GitHub</li>\n    <li>JavaScript</li>\n  </ul>\n  <h3>My learning plan</h3>\n  <ol>\n    <li>Build pages with HTML</li>\n    <li>Style them with CSS</li>\n    <li>Make them interactive with JavaScript</li>\n  </ol>\n  <section id=\"contact\">\n    <h2>Say hello</h2>\n    <p>Email me at <a href=\"mailto:asha@example.com\">asha@example.com</a></p>\n    <p>Or call me: <a href=\"tel:+15551234567\">+1 555 123 4567</a></p>\n    <p><a href=\"https://github.com\" target=\"_blank\" rel=\"noopener\">Find me on GitHub</a></p>\n  </section>\n</body>\n</html>\n",
+    "styles.css": "nav {\n  display: flex;\n  justify-content: space-between;\n  padding: 16px 24px;\n  background: #f6f3ff;\n}\n\na {\n  color: #6d28d9;\n}\n",
+    "about.html": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <meta name=\"description\" content=\"A little about Asha, a new web developer.\">\n  <title>About | Asha</title>\n  <link rel=\"stylesheet\" href=\"styles.css\">\n</head>\n<body>\n  <nav>\n    <a href=\"index.html\">Home</a>\n    <a href=\"index.html#projects\">Projects</a>\n    <a href=\"index.html#contact\">Contact</a>\n  </nav>\n  <h1>About me</h1>\n  <img src=\"https://picsum.photos/seed/desk/600/400\" alt=\"My desk with a laptop and a cup of chai\" width=\"300\">\n  <p>Hi! I'm learning to build websites, one day at a time.</p>\n  <h2>Fun facts</h2>\n  <ul>\n    <li>I drink too much chai</li>\n    <li>I name my plants</li>\n  </ul>\n</body>\n</html>\n"
+  }
+}

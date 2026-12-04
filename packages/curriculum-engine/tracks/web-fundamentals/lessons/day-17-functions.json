@@ -1,0 +1,507 @@
+{
+  "$schema": "../../../schema/lesson.schema.json",
+  "id": "web-fundamentals-day-17",
+  "track": "web-fundamentals",
+  "day": 17,
+  "title": "Functions",
+  "summary": "Write reusable little machines: declare and call functions, pass parameters, return values, meet arrow functions, and show a personal welcome and a course countdown on the page.",
+  "durationMinutes": 45,
+  "lecture": [
+    {
+      "id": "welcome",
+      "gesture": "wave",
+      "say": "Welcome back! So far your code runs once, from top to bottom. Today you'll write little machines you can use again and again. They're called functions, and every app you've ever used is built from thousands of them.",
+      "board": {
+        "kind": "title",
+        "heading": "Day 17 · Functions",
+        "sub": "declare · call · parameters · return · arrow functions"
+      }
+    },
+    {
+      "id": "recipe",
+      "gesture": "point",
+      "say": "A function is like a recipe. You write it down once and give it a name. Any time you want the dish, you cook it, and that's called calling the function. Ingredients go in, and a finished dish comes out.",
+      "board": {
+        "kind": "analogy",
+        "heading": "A function is a recipe",
+        "items": [
+          {
+            "icon": "📜",
+            "title": "Write it down",
+            "text": "Declare it once: the steps, written down under a name."
+          },
+          {
+            "icon": "👩‍🍳",
+            "title": "Cook it",
+            "text": "Call it whenever you're hungry, as often as you like."
+          },
+          {
+            "icon": "🥕",
+            "title": "Ingredients",
+            "text": "Parameters: what you hand in each time, like 'Ravi'."
+          },
+          {
+            "icon": "🍰",
+            "title": "The dish",
+            "text": "The return value: what comes back out, ready to use."
+          }
+        ],
+        "punchline": "Write once, cook a hundred times."
+      }
+    },
+    {
+      "id": "declare-call",
+      "gesture": "point",
+      "say": "Here's the recipe written down: the word function, the name greet, and in round brackets a parameter called person. The curly braces hold the steps. Below, we call greet three times with three different names, and get three different greetings. Write once, use many times.",
+      "board": {
+        "kind": "live",
+        "heading": "Declare once, call many times",
+        "language": "js",
+        "code": "function greet(person) {\n  return `Hi, ${person}!`;\n}\n\ndocument.getElementById('a')\n  .textContent = greet('Asha');\ndocument.getElementById('b')\n  .textContent = greet('Ravi');\ndocument.getElementById('c')\n  .textContent = greet('Mia');",
+        "preview": "<style>body{font:18px/1.5 system-ui;margin:0;padding:20px;background:#f6f3ff;color:#1f2937}p{margin:6px 0}.out{color:#6d28d9;font-weight:700;font-size:22px}.con{background:#111827;color:#a7f3d0;font:15px ui-monospace,monospace;padding:12px;border-radius:8px;white-space:pre-wrap;min-height:60px}.con:before{content:\"DevTools Console\";display:block;color:#9ca3af;font-size:12px;margin-bottom:6px}</style><p class=\"out\" id=\"a\"></p><p class=\"out\" id=\"b\"></p><p class=\"out\" id=\"c\"></p><script>function greet(person) {\n  return `Hi, ${person}!`;\n}\n\ndocument.getElementById('a')\n  .textContent = greet('Asha');\ndocument.getElementById('b')\n  .textContent = greet('Ravi');\ndocument.getElementById('c')\n  .textContent = greet('Mia');</script>",
+        "notes": [
+          {
+            "line": 1,
+            "text": "function, a name, (a parameter)"
+          },
+          {
+            "line": 2,
+            "text": "return hands back the result"
+          },
+          {
+            "line": 6,
+            "text": "Call it with an ingredient"
+          },
+          {
+            "line": 8,
+            "text": "Same recipe, new ingredient"
+          }
+        ]
+      }
+    },
+    {
+      "id": "one-call",
+      "gesture": "point",
+      "say": "Let's slow down one call. First, you call greet with Ravi, and JavaScript jumps into the recipe. Second, the parameter person becomes a box holding Ravi. Third, the body runs and builds the text. Finally, return hands the result back, and it takes the place of the call.",
+      "board": {
+        "kind": "steps",
+        "heading": "What happens when you call greet('Ravi')",
+        "items": [
+          {
+            "icon": "📞",
+            "label": "You call greet('Ravi')",
+            "detail": "JavaScript jumps into the recipe"
+          },
+          {
+            "icon": "📥",
+            "label": "person = 'Ravi'",
+            "detail": "the parameter box gets filled"
+          },
+          {
+            "icon": "⚙️",
+            "label": "The body runs",
+            "detail": "it builds the text Hi, Ravi!"
+          },
+          {
+            "icon": "🍰",
+            "label": "return hands it back",
+            "detail": "the call is replaced by the result"
+          }
+        ]
+      }
+    },
+    {
+      "id": "parameters",
+      "gesture": "point",
+      "say": "A function can take several ingredients, separated by commas. Here area takes a width and a height and returns them multiplied; the star means times. Order matters: the first value fills the first parameter. Because area returns a value, we can keep it in a box called room.",
+      "board": {
+        "kind": "live",
+        "heading": "Parameters: more than one ingredient",
+        "language": "js",
+        "code": "function area(width, height) {\n  return width * height;\n}\n\nconst room = area(4, 5);\n\ndocument.getElementById('out')\n  .textContent = `The room is ${room} square metres`;",
+        "preview": "<style>body{font:18px/1.5 system-ui;margin:0;padding:20px;background:#f6f3ff;color:#1f2937}p{margin:6px 0}.out{color:#6d28d9;font-weight:700;font-size:22px}.con{background:#111827;color:#a7f3d0;font:15px ui-monospace,monospace;padding:12px;border-radius:8px;white-space:pre-wrap;min-height:60px}.con:before{content:\"DevTools Console\";display:block;color:#9ca3af;font-size:12px;margin-bottom:6px}</style><p class=\"out\" id=\"out\"></p><script>function area(width, height) {\n  return width * height;\n}\n\nconst room = area(4, 5);\n\ndocument.getElementById('out')\n  .textContent = `The room is ${room} square metres`;</script>",
+        "notes": [
+          {
+            "line": 1,
+            "text": "Two parameters, separated by a comma"
+          },
+          {
+            "line": 2,
+            "text": "The star means multiply"
+          },
+          {
+            "line": 5,
+            "text": "The returned dish goes into a box"
+          }
+        ]
+      }
+    },
+    {
+      "id": "return-vs-log",
+      "gesture": "point",
+      "say": "This one trips up a lot of beginners, so picture a vending machine. A function that only logs is a machine that shouts the name of your snack but never drops it in the tray. Return actually hands the snack to you, so you can store it and use it. Pro tip: interviewers love asking the difference between return and console log.",
+      "board": {
+        "kind": "compare",
+        "heading": "return vs console.log",
+        "left": {
+          "label": "Only logs",
+          "code": "function add(a, b) {\n  console.log(a + b);\n}\nconst total = add(2, 3);\n// total is undefined!",
+          "caption": "Shouts the answer, then keeps it."
+        },
+        "right": {
+          "label": "Returns",
+          "code": "function add(a, b) {\n  return a + b;\n}\nconst total = add(2, 3);\n// total is 5",
+          "caption": "Hands the answer back to you."
+        }
+      }
+    },
+    {
+      "id": "arrow-functions",
+      "gesture": "point",
+      "say": "Modern JavaScript has a shorter way to write small functions, called arrow functions. You keep the recipe in a const box, list the parameters, then draw an arrow with an equals sign and a greater-than sign. When the body is a single expression, it's returned automatically. You'll see arrows everywhere in real code, so it's good to meet them early.",
+      "board": {
+        "kind": "live",
+        "heading": "Arrow functions: the short way",
+        "language": "js",
+        "code": "// Classic function\nfunction double(n) {\n  return n * 2;\n}\n\n// Arrow function: same idea, one line\nconst triple = (n) => n * 3;\n\ndocument.getElementById('out')\n  .textContent = `${double(5)} and ${triple(5)}`;",
+        "preview": "<style>body{font:18px/1.5 system-ui;margin:0;padding:20px;background:#f6f3ff;color:#1f2937}p{margin:6px 0}.out{color:#6d28d9;font-weight:700;font-size:22px}.con{background:#111827;color:#a7f3d0;font:15px ui-monospace,monospace;padding:12px;border-radius:8px;white-space:pre-wrap;min-height:60px}.con:before{content:\"DevTools Console\";display:block;color:#9ca3af;font-size:12px;margin-bottom:6px}</style><p>double(5) and triple(5):</p><p class=\"out\" id=\"out\"></p><script>// Classic function\nfunction double(n) {\n  return n * 2;\n}\n\n// Arrow function: same idea, one line\nconst triple = (n) => n * 3;\n\ndocument.getElementById('out')\n  .textContent = `${double(5)} and ${triple(5)}`;</script>",
+        "notes": [
+          {
+            "line": 2,
+            "text": "The classic recipe"
+          },
+          {
+            "line": 7,
+            "text": "Box name, (parameter), arrow, result"
+          },
+          {
+            "line": 10,
+            "text": "Both are called the same way"
+          }
+        ]
+      }
+    },
+    {
+      "id": "days-left",
+      "gesture": "point",
+      "say": "Now something useful for your portfolio. Our course is thirty days long. Give daysLeft today's day number, and it returns how many days are left. Tomorrow you'd just change seventeen to eighteen, and the maths happens for you.",
+      "board": {
+        "kind": "live",
+        "heading": "A useful function: days left",
+        "language": "js",
+        "code": "function daysLeft(today) {\n  return 30 - today;\n}\n\nconst left = daysLeft(17);\n\ndocument.getElementById('out')\n  .textContent = `Only ${left} days to go!`;",
+        "preview": "<style>body{font:18px/1.5 system-ui;margin:0;padding:20px;background:#f6f3ff;color:#1f2937}p{margin:6px 0}.out{color:#6d28d9;font-weight:700;font-size:22px}.con{background:#111827;color:#a7f3d0;font:15px ui-monospace,monospace;padding:12px;border-radius:8px;white-space:pre-wrap;min-height:60px}.con:before{content:\"DevTools Console\";display:block;color:#9ca3af;font-size:12px;margin-bottom:6px}</style><p>Zero to Web Developer: 30 days</p><p class=\"out\" id=\"out\"></p><script>function daysLeft(today) {\n  return 30 - today;\n}\n\nconst left = daysLeft(17);\n\ndocument.getElementById('out')\n  .textContent = `Only ${left} days to go!`;</script>",
+        "notes": [
+          {
+            "line": 2,
+            "text": "The rule lives in one place"
+          },
+          {
+            "line": 5,
+            "text": "Today is day 17"
+          }
+        ]
+      }
+    },
+    {
+      "id": "quiz",
+      "say": "Quick check! If square returns n times n, what does square of four give back? Sixteen! The parameter n becomes four, and four times four is sixteen.",
+      "board": {
+        "kind": "quiz",
+        "heading": "Quick check!",
+        "question": "function square(n) { return n * n; } What does square(4) give back?",
+        "options": [
+          "4",
+          "8",
+          "16",
+          "n * n"
+        ],
+        "answer": 2,
+        "explain": "n becomes 4, and 4 * 4 is 16."
+      }
+    },
+    {
+      "id": "todays-code",
+      "gesture": "point",
+      "say": "Here's what we'll write today: two classic functions, one arrow function, and speaker lines that put their results on the page. Every line has a job. By the end of class you'll read this like a recipe book.",
+      "board": {
+        "kind": "code",
+        "heading": "Today's code, line by line",
+        "language": "js",
+        "code": "function greet(person) {\n  return `Welcome, ${person}!`;\n}\n\nfunction daysLeft(today) {\n  return 30 - today;\n}\n\nconst minutesStudied = (days) => days * 45;\n\ndocument.getElementById('countdown').textContent =\n  `Only ${daysLeft(17)} days left in my course.`;",
+        "notes": [
+          {
+            "line": 1,
+            "text": "Recipe 1: a personal welcome"
+          },
+          {
+            "line": 5,
+            "text": "Recipe 2: course maths"
+          },
+          {
+            "line": 9,
+            "text": "Recipe 3: an arrow function"
+          },
+          {
+            "line": 12,
+            "text": "Call it inside a template literal"
+          }
+        ]
+      }
+    },
+    {
+      "id": "mission",
+      "gesture": "celebrate",
+      "say": "Your mission: write three little machines and show what they produce. Pro tip: name functions with a verb, like greet, calculate or show, so the name says what it does. Another pro habit: one function, one job. Let's go!",
+      "board": {
+        "kind": "bullets",
+        "heading": "Your mission today",
+        "items": [
+          "Write greet(person) and return a welcome",
+          "Show greet's result in your output paragraph",
+          "Write daysLeft(today) for a course countdown",
+          "Write minutesStudied as an arrow function",
+          "Put every result on the page"
+        ]
+      }
+    }
+  ],
+  "steps": [
+    {
+      "stepId": "declare-greet",
+      "title": "Write the greet recipe",
+      "instruction": "In script.js, after the console.log(greeting) line, write an empty function: function greet(person) { } with the closing brace on its own line.",
+      "targetApp": "vscode",
+      "file": "script.js",
+      "expectedCode": "function greet(person) {\n\n}",
+      "whyTitle": "What did we just write?",
+      "whyExplanation": "A recipe with a name (greet) and one ingredient slot (person). Nothing runs yet: writing a recipe down doesn't cook it.",
+      "check": {
+        "kind": "contains",
+        "file": "script.js",
+        "pattern": "function\\s+greet\\s*\\(\\s*\\w+\\s*\\)\\s*\\{",
+        "hint": "Write function, a space, greet, then (person) and an opening curly brace."
+      }
+    },
+    {
+      "stepId": "return-greet",
+      "title": "Return a welcome",
+      "instruction": "Inside the curly braces, add return `Welcome, ${person}!`;",
+      "targetApp": "vscode",
+      "file": "script.js",
+      "expectedCode": "  return `Welcome, ${person}!`;",
+      "whyTitle": "Why return?",
+      "whyExplanation": "return hands the finished text back to whoever called greet. Without it, greet would build the text and then throw it away.",
+      "check": {
+        "kind": "contains",
+        "file": "script.js",
+        "pattern": "function\\s+greet\\s*\\([^)]*\\)\\s*\\{[\\s\\S]*?return\\s+[`'\"]",
+        "hint": "Inside greet's braces, write return followed by a backtick string."
+      }
+    },
+    {
+      "stepId": "call-greet",
+      "title": "Call greet on the page",
+      "instruction": "Change the output speaker line to: document.getElementById('output').textContent = `${greet('visitor')} ${greeting}`;",
+      "targetApp": "vscode",
+      "file": "script.js",
+      "expectedCode": "document.getElementById('output').textContent = `${greet('visitor')} ${greeting}`;",
+      "whyTitle": "Calling means cooking",
+      "whyExplanation": "greet('visitor') runs the recipe with 'visitor' as the ingredient, and the whole call is replaced by 'Welcome, visitor!'. Yesterday's greeting follows right after it.",
+      "check": {
+        "kind": "contains",
+        "file": "script.js",
+        "pattern": "getElementById\\(\\s*['\"`]output['\"`]\\s*\\)\\.textContent\\s*=[^;\\n]*greet\\(",
+        "hint": "Call greet( ... ) on the right-hand side of the output speaker line."
+      }
+    },
+    {
+      "stepId": "countdown-paragraph",
+      "title": "Add a countdown paragraph",
+      "instruction": "In index.html, inside the playground section, add <p id=\"countdown\"></p>.",
+      "targetApp": "vscode",
+      "file": "index.html",
+      "expectedCode": "<p id=\"countdown\"></p>",
+      "whyTitle": "A new stage",
+      "whyExplanation": "Each result gets its own paragraph, so you can see exactly what every function produced.",
+      "check": {
+        "kind": "htmlElement",
+        "file": "index.html",
+        "tag": "p",
+        "attrs": {
+          "id": "countdown"
+        }
+      }
+    },
+    {
+      "stepId": "days-left",
+      "title": "Write daysLeft",
+      "instruction": "Back in script.js, under greet, write a function daysLeft(today) that returns 30 - today.",
+      "targetApp": "vscode",
+      "file": "script.js",
+      "expectedCode": "function daysLeft(today) {\n  return 30 - today;\n}",
+      "whyTitle": "Why a function for simple maths?",
+      "whyExplanation": "Because the rule lives in one place. If the course became 45 days, you'd change one number and every countdown on the site would be right.",
+      "check": {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "contains",
+            "file": "script.js",
+            "pattern": "function\\s+daysLeft\\s*\\(\\s*\\w+\\s*\\)|daysLeft\\s*=\\s*\\(?\\s*\\w+\\s*\\)?\\s*=>",
+            "hint": "Write function daysLeft(today) and an opening curly brace."
+          },
+          {
+            "kind": "contains",
+            "file": "script.js",
+            "pattern": "30\\s*-\\s*\\w+",
+            "hint": "Return 30 minus the parameter, like 30 - today."
+          }
+        ]
+      }
+    },
+    {
+      "stepId": "show-countdown",
+      "title": "Show the countdown",
+      "instruction": "With the other speaker lines, add document.getElementById('countdown').textContent = `Only ${daysLeft(17)} days left in my course.`;",
+      "targetApp": "vscode",
+      "file": "script.js",
+      "expectedCode": "document.getElementById('countdown').textContent = `Only ${daysLeft(17)} days left in my course.`;",
+      "whyTitle": "A call inside a template literal",
+      "whyExplanation": "Anything inside ${ } is worked out first. daysLeft(17) becomes 13, and 13 drops into the sentence.",
+      "check": {
+        "kind": "contains",
+        "file": "script.js",
+        "pattern": "getElementById\\(\\s*['\"`]countdown['\"`]\\s*\\)\\.textContent\\s*=[^;\\n]*daysLeft\\(\\s*\\d+\\s*\\)",
+        "hint": "Write a countdown speaker line that calls daysLeft with a day number, like daysLeft(17)."
+      }
+    },
+    {
+      "stepId": "arrow-minutes",
+      "title": "Write an arrow function",
+      "instruction": "Under daysLeft, add const minutesStudied = (days) => days * 45;",
+      "targetApp": "vscode",
+      "file": "script.js",
+      "expectedCode": "const minutesStudied = (days) => days * 45;",
+      "whyTitle": "Where's the return?",
+      "whyExplanation": "When an arrow function's body is a single expression, JavaScript returns it automatically. 45 is our minutes per class.",
+      "check": {
+        "kind": "contains",
+        "file": "script.js",
+        "pattern": "const\\s+minutesStudied\\s*=\\s*\\(?\\s*\\w+\\s*\\)?\\s*=>",
+        "hint": "Write const minutesStudied = then (days) => and the maths."
+      }
+    },
+    {
+      "stepId": "show-minutes",
+      "title": "Show your study minutes",
+      "instruction": "Change the fun-fact speaker line to: document.getElementById('fun-fact').textContent = `Fun fact: I have studied for ${minutesStudied(17)} minutes so far!`;",
+      "targetApp": "vscode",
+      "file": "script.js",
+      "expectedCode": "document.getElementById('fun-fact').textContent = `Fun fact: I have studied for ${minutesStudied(17)} minutes so far!`;",
+      "whyTitle": "Arrow or classic, you call it the same way",
+      "whyExplanation": "Both are functions, so both are called with round brackets. Seventeen classes times 45 minutes is 765 minutes of learning. Be proud!",
+      "check": {
+        "kind": "contains",
+        "file": "script.js",
+        "pattern": "getElementById\\(\\s*['\"`]fun-fact['\"`]\\s*\\)\\.textContent\\s*=[^;\\n]*minutesStudied\\(\\s*\\d+\\s*\\)",
+        "hint": "Call minutesStudied(17) inside the fun-fact speaker line."
+      }
+    },
+    {
+      "stepId": "see-it-live",
+      "title": "See it live",
+      "instruction": "Click \"Live Preview\" and scroll down to the JavaScript playground. In your own browser, press F12 and open the Console tab to read your console.log notes too.",
+      "targetApp": "browser",
+      "uiTarget": "livePreview",
+      "file": "index.html",
+      "whyTitle": "Change an ingredient",
+      "whyExplanation": "Try daysLeft(20) instead of daysLeft(17) and watch the page update. Functions turn one-off code into tools you can reuse.",
+      "check": {
+        "kind": "manual"
+      }
+    }
+  ],
+  "homework": {
+    "title": "Build your own recipes",
+    "brief": "Three new functions, no code given. Drona checks each one as you type.",
+    "tasks": [
+      {
+        "id": "percent-done",
+        "text": "Write a function called percentDone that takes the day number and returns how many percent of the 30-day course you've finished. Show its result in your countdown paragraph.",
+        "hint": "Percent means: divide by 30, then multiply by 100. Wrapping it in Math.round( ) removes the long decimals.",
+        "file": "script.js",
+        "check": {
+          "kind": "all",
+          "checks": [
+            {
+              "kind": "contains",
+              "file": "script.js",
+              "pattern": "function\\s+percentDone\\s*\\(|percentDone\\s*=\\s*\\(?",
+              "hint": "Create a function called percentDone."
+            },
+            {
+              "kind": "contains",
+              "file": "script.js",
+              "pattern": "textContent\\s*=[^;\\n]*percentDone\\(\\s*\\w+\\s*\\)",
+              "hint": "Call percentDone( ) inside a speaker line."
+            }
+          ]
+        }
+      },
+      {
+        "id": "introduce",
+        "text": "Add a paragraph with the id intro, then write a function introduce that takes TWO parameters (a name and a job) and returns a sentence using both. Show introduce(name, role) in the intro paragraph.",
+        "hint": "Separate the two parameters with a comma, and use both in one template literal.",
+        "file": "script.js",
+        "check": {
+          "kind": "all",
+          "checks": [
+            {
+              "kind": "htmlElement",
+              "file": "index.html",
+              "tag": "p",
+              "attrs": {
+                "id": "intro"
+              }
+            },
+            {
+              "kind": "contains",
+              "file": "script.js",
+              "pattern": "function\\s+introduce\\s*\\(\\s*\\w+\\s*,\\s*\\w+\\s*\\)|introduce\\s*=\\s*\\(\\s*\\w+\\s*,\\s*\\w+\\s*\\)\\s*=>",
+              "hint": "Write a function introduce with two parameters separated by a comma."
+            },
+            {
+              "kind": "contains",
+              "file": "script.js",
+              "pattern": "getElementById\\(\\s*['\"`]intro['\"`]\\s*\\)\\.textContent\\s*=[^;\\n]*introduce\\(",
+              "hint": "Show the result of introduce( ) in the intro paragraph."
+            }
+          ]
+        }
+      },
+      {
+        "id": "tab-greet",
+        "text": "Make the browser tab greet you: set the tab title using your greet function.",
+        "hint": "Your tab title line from Day 15 can call a function on the right-hand side of the equals sign.",
+        "file": "script.js",
+        "check": {
+          "kind": "contains",
+          "file": "script.js",
+          "pattern": "document\\.title\\s*=\\s*[^;\\n]*greet\\(",
+          "hint": "Set document.title using greet( )."
+        }
+      }
+    ]
+  },
+  "starter": {
+    "index.html": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <title>Asha | Portfolio</title>\n  <link rel=\"stylesheet\" href=\"styles.css\">\n  <script src=\"script.js\" defer></script>\n</head>\n<body>\n  <header>\n    <nav>\n      <a href=\"#\">Home</a>\n      <a href=\"#about\">About</a>\n      <a href=\"#projects\">Projects</a>\n      <a href=\"#contact\">Contact</a>\n    </nav>\n  </header>\n  <main>\n    <section id=\"about\">\n      <h1>Hi, I'm Asha</h1>\n      <p>I'm learning to build websites from scratch, one small step at a time.</p>\n      <h2>Skills I'm learning</h2>\n      <ul>\n        <li>HTML</li>\n        <li>CSS</li>\n        <li>Responsive design</li>\n        <li>JavaScript</li>\n      </ul>\n      <img src=\"https://picsum.photos/seed/portrait/400/400\" alt=\"Portrait of Asha\">\n    </section>\n    <section id=\"projects\">\n      <h2>Projects</h2>\n      <div class=\"projects\">\n        <article class=\"card\">\n          <img src=\"https://picsum.photos/seed/recipes/600/400\" alt=\"Screenshot of Recipe cards\">\n          <h3>Recipe cards</h3>\n          <p>A colourful page of my favourite recipes.</p>\n          <a href=\"#\">View project</a>\n        </article>\n        <article class=\"card\">\n          <img src=\"https://picsum.photos/seed/travel/600/400\" alt=\"Screenshot of Travel blog\">\n          <h3>Travel blog</h3>\n          <p>Photos and notes from my trip to the hills.</p>\n          <a href=\"#\">View project</a>\n        </article>\n        <article class=\"card\">\n          <img src=\"https://picsum.photos/seed/tasks/600/400\" alt=\"Screenshot of Task list\">\n          <h3>Task list</h3>\n          <p>A to-do app I am building with JavaScript.</p>\n          <a href=\"#\">View project</a>\n        </article>\n      </div>\n    </section>\n    <section id=\"contact\">\n      <h2>Contact</h2>\n      <p>Want to build something together? Say hello!</p>\n      <a class=\"btn\" href=\"mailto:asha@example.com\">Email me</a>\n    </section>\n    <section id=\"playground\">\n      <h2>JavaScript playground</h2>\n      <p id=\"output\"></p>\n      <p id=\"fun-fact\"></p>\n      <p id=\"types\"></p>\n      <p id=\"status\"></p>\n    </section>\n  </main>\n  <footer>\n    <p>&copy; 2025 Asha</p>\n  </footer>\n</body>\n</html>\n",
+    "styles.css": "* { box-sizing: border-box; }\n:root {\n  --brand: #6d28d9;\n  --text: #1f2937;\n  --bg: #faf7ff;\n  --card: #ffffff;\n}\nbody {\n  margin: 0;\n  font-family: system-ui, sans-serif;\n  line-height: 1.6;\n  color: var(--text);\n  background: var(--bg);\n}\nnav { display: flex; justify-content: space-between; padding: 16px 24px; background: var(--card); }\na { color: var(--brand); }\nmain { max-width: 960px; margin: 0 auto; padding: 16px; }\nimg { max-width: 100%; }\n.projects {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));\n  gap: 24px;\n}\n.card { background: var(--card); padding: 16px; border-radius: 12px; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08); }\n.btn { display: inline-block; padding: 12px 24px; background: var(--brand); color: #fff; border-radius: 8px; text-decoration: none; }\nfooter { text-align: center; padding: 24px; }\n@media (min-width: 768px) {\n  main { padding: 32px; }\n  h1 { font-size: 3rem; }\n}\n\n#output {\n  color: var(--brand);\n  font-weight: bold;\n}\n",
+    "script.js": "/*\n  script.js: the electricity of my portfolio.\n  Everything that moves or reacts lives here.\n*/\n\n// Say hello in the developer's notebook (DevTools Console)\nconsole.log('Hello from script.js!');\n\n// Facts about me, each in a labelled box\nconst name = 'Asha';\nconst role = 'web developer in training';\nconst city = 'Pune';\nlet yearsLearning = 1;\nconst isOpenToWork = true;\n\n// A year has passed! A let box can be refilled\nyearsLearning = yearsLearning + 1;\n\n// Fill in the blanks with a template literal\nconst greeting = `Hi, I'm ${name} from ${city}, a ${role}. Years learning: ${yearsLearning}.`;\nconsole.log(greeting);\n\n// The magic speaker line: write text onto the page\ndocument.getElementById('output').textContent = greeting;\ndocument.getElementById('fun-fact').textContent = 'Fun fact: I wrote my first JavaScript on Day 15.';\ndocument.getElementById('types').textContent = `yearsLearning is a ${typeof yearsLearning}. name is a ${typeof name}.`;\ndocument.getElementById('status').textContent = `Open to work: ${isOpenToWork}`;\n\n// Change the text on the browser tab\ndocument.title = 'Asha | Portfolio (now with JavaScript)';\n"
+  },
+  "solution": {
+    "index.html": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <title>Asha | Portfolio</title>\n  <link rel=\"stylesheet\" href=\"styles.css\">\n  <script src=\"script.js\" defer></script>\n</head>\n<body>\n  <header>\n    <nav>\n      <a href=\"#\">Home</a>\n      <a href=\"#about\">About</a>\n      <a href=\"#projects\">Projects</a>\n      <a href=\"#contact\">Contact</a>\n    </nav>\n  </header>\n  <main>\n    <section id=\"about\">\n      <h1>Hi, I'm Asha</h1>\n      <p>I'm learning to build websites from scratch, one small step at a time.</p>\n      <h2>Skills I'm learning</h2>\n      <ul>\n        <li>HTML</li>\n        <li>CSS</li>\n        <li>Responsive design</li>\n        <li>JavaScript</li>\n      </ul>\n      <img src=\"https://picsum.photos/seed/portrait/400/400\" alt=\"Portrait of Asha\">\n    </section>\n    <section id=\"projects\">\n      <h2>Projects</h2>\n      <div class=\"projects\">\n        <article class=\"card\">\n          <img src=\"https://picsum.photos/seed/recipes/600/400\" alt=\"Screenshot of Recipe cards\">\n          <h3>Recipe cards</h3>\n          <p>A colourful page of my favourite recipes.</p>\n          <a href=\"#\">View project</a>\n        </article>\n        <article class=\"card\">\n          <img src=\"https://picsum.photos/seed/travel/600/400\" alt=\"Screenshot of Travel blog\">\n          <h3>Travel blog</h3>\n          <p>Photos and notes from my trip to the hills.</p>\n          <a href=\"#\">View project</a>\n        </article>\n        <article class=\"card\">\n          <img src=\"https://picsum.photos/seed/tasks/600/400\" alt=\"Screenshot of Task list\">\n          <h3>Task list</h3>\n          <p>A to-do app I am building with JavaScript.</p>\n          <a href=\"#\">View project</a>\n        </article>\n      </div>\n    </section>\n    <section id=\"contact\">\n      <h2>Contact</h2>\n      <p>Want to build something together? Say hello!</p>\n      <a class=\"btn\" href=\"mailto:asha@example.com\">Email me</a>\n    </section>\n    <section id=\"playground\">\n      <h2>JavaScript playground</h2>\n      <p id=\"output\"></p>\n      <p id=\"fun-fact\"></p>\n      <p id=\"types\"></p>\n      <p id=\"status\"></p>\n      <p id=\"countdown\"></p>\n      <p id=\"intro\"></p>\n    </section>\n  </main>\n  <footer>\n    <p>&copy; 2025 Asha</p>\n  </footer>\n</body>\n</html>\n",
+    "styles.css": "* { box-sizing: border-box; }\n:root {\n  --brand: #6d28d9;\n  --text: #1f2937;\n  --bg: #faf7ff;\n  --card: #ffffff;\n}\nbody {\n  margin: 0;\n  font-family: system-ui, sans-serif;\n  line-height: 1.6;\n  color: var(--text);\n  background: var(--bg);\n}\nnav { display: flex; justify-content: space-between; padding: 16px 24px; background: var(--card); }\na { color: var(--brand); }\nmain { max-width: 960px; margin: 0 auto; padding: 16px; }\nimg { max-width: 100%; }\n.projects {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));\n  gap: 24px;\n}\n.card { background: var(--card); padding: 16px; border-radius: 12px; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08); }\n.btn { display: inline-block; padding: 12px 24px; background: var(--brand); color: #fff; border-radius: 8px; text-decoration: none; }\nfooter { text-align: center; padding: 24px; }\n@media (min-width: 768px) {\n  main { padding: 32px; }\n  h1 { font-size: 3rem; }\n}\n\n#output {\n  color: var(--brand);\n  font-weight: bold;\n}\n",
+    "script.js": "/*\n  script.js: the electricity of my portfolio.\n  Everything that moves or reacts lives here.\n*/\n\n// Say hello in the developer's notebook (DevTools Console)\nconsole.log('Hello from script.js!');\n\n// Facts about me, each in a labelled box\nconst name = 'Asha';\nconst role = 'web developer in training';\nconst city = 'Pune';\nlet yearsLearning = 1;\nconst isOpenToWork = true;\n\n// A year has passed! A let box can be refilled\nyearsLearning = yearsLearning + 1;\n\n// Fill in the blanks with a template literal\nconst greeting = `Hi, I'm ${name} from ${city}, a ${role}. Years learning: ${yearsLearning}.`;\nconsole.log(greeting);\n\n// Recipes: write them once, use them again and again\nfunction greet(person) {\n  return `Welcome, ${person}!`;\n}\n\nfunction daysLeft(today) {\n  return 30 - today;\n}\n\nfunction percentDone(day) {\n  return Math.round((day / 30) * 100);\n}\n\nfunction introduce(person, job) {\n  return `${person} is a ${job}.`;\n}\n\n// An arrow function: a short recipe on one line\nconst minutesStudied = (days) => days * 45;\n\n// The magic speaker line: write text onto the page\ndocument.getElementById('output').textContent = `${greet('visitor')} ${greeting}`;\ndocument.getElementById('fun-fact').textContent = `Fun fact: I have studied for ${minutesStudied(17)} minutes so far!`;\ndocument.getElementById('types').textContent = `yearsLearning is a ${typeof yearsLearning}. name is a ${typeof name}.`;\ndocument.getElementById('status').textContent = `Open to work: ${isOpenToWork}`;\ndocument.getElementById('countdown').textContent = `Only ${daysLeft(17)} days left in my course. ${percentDone(17)}% done!`;\ndocument.getElementById('intro').textContent = introduce(name, role);\n\n// Change the text on the browser tab\ndocument.title = `${greet(name)} | Portfolio`;\n"
+  }
+}

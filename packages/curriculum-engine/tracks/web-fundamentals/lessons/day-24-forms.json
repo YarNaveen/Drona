@@ -1,0 +1,539 @@
+{
+  "$schema": "../../../schema/lesson.schema.json",
+  "id": "web-fundamentals-day-24",
+  "track": "web-fundamentals",
+  "day": 24,
+  "title": "Forms",
+  "summary": "Build the task list for your portfolio: an accessible form with a label, input and submit button, a submit handler with preventDefault, and brand-new list items made with createElement.",
+  "durationMinutes": 45,
+  "lecture": [
+    {
+      "id": "welcome",
+      "gesture": "wave",
+      "say": "Welcome to Day 24! Today your portfolio gets its first real app: a task list. Visitors, or you, can type a task, press Add, and see it appear. Along the way you'll learn how every login box, search bar and checkout page on the internet works.",
+      "board": {
+        "kind": "title",
+        "heading": "Day 24 · Forms",
+        "sub": "submit · preventDefault · createElement"
+      }
+    },
+    {
+      "id": "order-slip",
+      "gesture": "point",
+      "say": "A form is like the order slip at a café. There is a blank line to write on, that's the input. Printed next to it are words telling you what to write, that's the label. And handing the slip to the counter is pressing the submit button.",
+      "board": {
+        "kind": "analogy",
+        "heading": "A form is an order slip",
+        "items": [
+          {
+            "icon": "📝",
+            "title": "Input",
+            "text": "The blank line you write on."
+          },
+          {
+            "icon": "🏷️",
+            "title": "Label",
+            "text": "The printed words that say what to write there."
+          },
+          {
+            "icon": "📮",
+            "title": "Submit",
+            "text": "Handing the slip over the counter: \"here you go!\""
+          }
+        ],
+        "punchline": "Label + input + submit button = the order slip of the web."
+      }
+    },
+    {
+      "id": "form-html",
+      "gesture": "point",
+      "say": "Here is our order slip in HTML. The label's for attribute matches the input's id, so they belong together. Click the words New task on the board: the cursor jumps into the box. Pro tip: screen readers read that label aloud, so never skip it. And required means the form refuses to be empty.",
+      "board": {
+        "kind": "live",
+        "heading": "A form, the accessible way",
+        "language": "html",
+        "code": "<form id=\"task-form\">\n  <label for=\"task-input\">New task</label>\n  <input id=\"task-input\" required>\n  <button type=\"submit\">Add</button>\n</form>",
+        "preview": "<style>body{font:15px system-ui,sans-serif;margin:0;padding:16px;background:#faf9ff;color:#1c1830}button{font:inherit;padding:8px 14px;border:0;border-radius:8px;background:#6d28d9;color:#fff;cursor:pointer}h1,h2,h3{margin:0 0 8px;color:#6d28d9}form{display:flex;gap:8px;align-items:center;flex-wrap:wrap}input{font:inherit;padding:8px 10px;border:2px solid #c4b5fd;border-radius:8px;flex:1;min-width:120px}input:focus{outline:3px solid #a78bfa}label{font-weight:600}ul{padding-left:20px}li{margin:6px 0}</style><form id=\"task-form\"><label for=\"task-input\">New task</label><input id=\"task-input\" required><button type=\"submit\">Add</button></form><p>👆 Click the words <b>New task</b>.</p><script>document.querySelector(\"form\").addEventListener(\"submit\",function(e){e.preventDefault();});</script>",
+        "notes": [
+          {
+            "line": 1,
+            "text": "The whole order slip"
+          },
+          {
+            "line": 2,
+            "text": "for must match the input id"
+          },
+          {
+            "line": 3,
+            "text": "required: no empty slips allowed"
+          },
+          {
+            "line": 4,
+            "text": "Pressing it (or Enter) submits"
+          }
+        ]
+      }
+    },
+    {
+      "id": "prevent-default",
+      "gesture": "point",
+      "say": "By default, submitting a form sends it to a server and reloads the page. That's old school, and it would wipe out our list. So when the submit doorbell rings, we call event dot preventDefault. It means: stop, browser, I've got this.",
+      "board": {
+        "kind": "steps",
+        "heading": "preventDefault: \"stop, I've got this\"",
+        "items": [
+          {
+            "icon": "⏎",
+            "label": "You press Add",
+            "detail": "or hit Enter in the input"
+          },
+          {
+            "icon": "🔔",
+            "label": "submit fires",
+            "detail": "the form rings its doorbell"
+          },
+          {
+            "icon": "✋",
+            "label": "preventDefault()",
+            "detail": "no reload, the browser stands back"
+          },
+          {
+            "icon": "🧑‍🍳",
+            "label": "Your code runs",
+            "detail": "read the input, update the page"
+          }
+        ]
+      }
+    },
+    {
+      "id": "read-value",
+      "gesture": "point",
+      "say": "Inside the handler, input dot value is whatever the visitor typed. trim cuts off spaces at the start and end, so a task of just spaces becomes empty. If it is empty, we return early and do nothing. Type something with lots of spaces on the board and press Add.",
+      "board": {
+        "kind": "live",
+        "heading": "Reading what they typed",
+        "language": "js",
+        "code": "form.addEventListener(\"submit\", function (event) {\n  event.preventDefault();\n  const text = input.value.trim();\n  if (text === \"\") {\n    return;\n  }\n  output.textContent = `You typed: \"${text}\"`;\n});",
+        "preview": "<style>body{font:15px system-ui,sans-serif;margin:0;padding:16px;background:#faf9ff;color:#1c1830}button{font:inherit;padding:8px 14px;border:0;border-radius:8px;background:#6d28d9;color:#fff;cursor:pointer}h1,h2,h3{margin:0 0 8px;color:#6d28d9}form{display:flex;gap:8px;align-items:center;flex-wrap:wrap}input{font:inherit;padding:8px 10px;border:2px solid #c4b5fd;border-radius:8px;flex:1;min-width:120px}input:focus{outline:3px solid #a78bfa}label{font-weight:600}ul{padding-left:20px}li{margin:6px 0}#out{margin-top:14px;padding:12px;background:#fff;border-radius:10px;border:2px dashed #c4b5fd}</style><form><label for=\"t\">Say something</label><input id=\"t\" value=\"   hello   \"><button type=\"submit\">Add</button></form><p id=\"out\">…</p><script>const form=document.querySelector(\"form\");const input=document.querySelector(\"input\");const list=document.querySelector(\"ul\");function add(event){event.preventDefault();const text=input.value.trim();if(text===\"\"){input.focus();return;}document.querySelector(\"#out\").textContent=`You typed: \"${text}\"`;}form.addEventListener(\"submit\",add);document.querySelector(\"button\").addEventListener(\"click\",add);</script>",
+        "notes": [
+          {
+            "line": 2,
+            "text": "Stop the page reload"
+          },
+          {
+            "line": 3,
+            "text": "What they typed, spaces trimmed off"
+          },
+          {
+            "line": 4,
+            "text": "Nothing there? Stop right here"
+          },
+          {
+            "line": 7,
+            "text": "Otherwise, use it"
+          }
+        ]
+      }
+    },
+    {
+      "id": "create-element",
+      "gesture": "point",
+      "say": "Now the fun part: making brand new elements. document dot createElement builds a fresh li, floating in mid air, not on the page yet. We put the text in with textContent, then append it to the list. Add a few tasks on the board and watch the list grow.",
+      "board": {
+        "kind": "live",
+        "heading": "createElement + append = new things!",
+        "language": "js",
+        "code": "const li = document.createElement(\"li\");\nli.textContent = text;\nlist.append(li);\n\ninput.value = \"\";",
+        "preview": "<style>body{font:15px system-ui,sans-serif;margin:0;padding:16px;background:#faf9ff;color:#1c1830}button{font:inherit;padding:8px 14px;border:0;border-radius:8px;background:#6d28d9;color:#fff;cursor:pointer}h1,h2,h3{margin:0 0 8px;color:#6d28d9}form{display:flex;gap:8px;align-items:center;flex-wrap:wrap}input{font:inherit;padding:8px 10px;border:2px solid #c4b5fd;border-radius:8px;flex:1;min-width:120px}input:focus{outline:3px solid #a78bfa}label{font-weight:600}ul{padding-left:20px}li{margin:6px 0}</style><form><label for=\"t\">New task</label><input id=\"t\" placeholder=\"e.g. Water the plants\"><button type=\"submit\">Add</button></form><ul></ul><script>const form=document.querySelector(\"form\");const input=document.querySelector(\"input\");const list=document.querySelector(\"ul\");function add(event){event.preventDefault();const text=input.value.trim();if(text===\"\"){input.focus();return;}const li=document.createElement(\"li\");li.textContent=text;list.append(li);input.value=\"\";input.focus();}form.addEventListener(\"submit\",add);document.querySelector(\"button\").addEventListener(\"click\",add);</script>",
+        "notes": [
+          {
+            "line": 1,
+            "text": "Build a brand-new <li> (not on the page yet)"
+          },
+          {
+            "line": 2,
+            "text": "Fill it, safely, with textContent"
+          },
+          {
+            "line": 3,
+            "text": "Stick it on the end of the list"
+          },
+          {
+            "line": 5,
+            "text": "Empty the box, ready for the next one"
+          }
+        ]
+      }
+    },
+    {
+      "id": "quiz",
+      "say": "Quick check! You forgot preventDefault in your submit handler. What happens when you press Add? The page reloads, and your new task vanishes the moment it appears.",
+      "board": {
+        "kind": "quiz",
+        "heading": "Quick check!",
+        "question": "You forgot event.preventDefault(). What happens when you press Add?",
+        "options": [
+          "Nothing at all",
+          "The page reloads and the new task vanishes",
+          "The task is added twice"
+        ],
+        "answer": 1,
+        "explain": "Submitting reloads the page by default. preventDefault() says \"stop, I've got this\"."
+      }
+    },
+    {
+      "id": "todays-code",
+      "gesture": "point",
+      "say": "Here is the whole handler we'll build, one step at a time. Prevent the reload, read and trim the text, stop if it is empty, create the li, append it, and clear the input. Six small ideas, and together they make an app.",
+      "board": {
+        "kind": "code",
+        "heading": "Today's JavaScript",
+        "language": "js",
+        "code": "taskForm.addEventListener(\"submit\", function (event) {\n  event.preventDefault();\n  const text = taskInput.value.trim();\n  if (text === \"\") {\n    return;\n  }\n  const li = document.createElement(\"li\");\n  li.textContent = text;\n  taskList.append(li);\n  taskInput.value = \"\";\n  taskInput.focus();\n});",
+        "notes": [
+          {
+            "line": 1,
+            "text": "Listen for submit on the form, not click"
+          },
+          {
+            "line": 2,
+            "text": "Stop, I've got this"
+          },
+          {
+            "line": 3,
+            "text": "Read it, trim it"
+          },
+          {
+            "line": 7,
+            "text": "Build a new list item"
+          },
+          {
+            "line": 9,
+            "text": "Put it on the page"
+          },
+          {
+            "line": 10,
+            "text": "Clear the box for the next task"
+          }
+        ]
+      }
+    },
+    {
+      "id": "mission",
+      "gesture": "celebrate",
+      "say": "Your mission: build the task section in HTML, then bring it to life with a submit handler. Pro tip: listen for submit on the form, not click on the button. Submit also fires when someone presses Enter, so keyboard users get it for free. Let's build!",
+      "board": {
+        "kind": "bullets",
+        "heading": "Your mission today",
+        "items": [
+          "Add a tasks section with a form and a list",
+          "Label + input + submit button",
+          "Listen for submit, call preventDefault()",
+          "Read, trim and check the input",
+          "createElement + append, then clear the box"
+        ]
+      }
+    }
+  ],
+  "steps": [
+    {
+      "stepId": "tasks-section",
+      "title": "Add the tasks section",
+      "instruction": "In index.html, after the playground section and before the contact section, add <section id=\"tasks\"> with an <h2>My tasks</h2> inside.",
+      "targetApp": "vscode",
+      "file": "index.html",
+      "expectedCode": "<section id=\"tasks\">\n  <h2>My tasks</h2>\n</section>",
+      "whyTitle": "Why a new section with an id?",
+      "whyExplanation": "Each part of your portfolio gets its own section, and the id lets links (and JavaScript) jump straight to it. Your Task list project card already links to #tasks!",
+      "check": {
+        "kind": "htmlElement",
+        "file": "index.html",
+        "tag": "section",
+        "attrs": {
+          "id": "tasks"
+        }
+      }
+    },
+    {
+      "stepId": "task-form",
+      "title": "Add the form with a label and input",
+      "instruction": "Inside the tasks section, under the h2, add <form id=\"task-form\"> containing a label for task-input and an input with id task-input, type text and required.",
+      "targetApp": "vscode",
+      "file": "index.html",
+      "expectedCode": "<form id=\"task-form\">\n  <label for=\"task-input\">New task</label>\n  <input id=\"task-input\" type=\"text\" required>\n</form>",
+      "whyTitle": "Why must for and id match?",
+      "whyExplanation": "That is how the label knows which box it describes. Clicking the label focuses the box, and screen readers announce \"New task, edit text\". required stops empty submissions before your code even runs.",
+      "check": {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "htmlElement",
+            "file": "index.html",
+            "tag": "form",
+            "attrs": {
+              "id": "task-form"
+            },
+            "within": "section"
+          },
+          {
+            "kind": "htmlElement",
+            "file": "index.html",
+            "tag": "label",
+            "attrs": {
+              "for": "task-input"
+            },
+            "within": "form"
+          },
+          {
+            "kind": "htmlElement",
+            "file": "index.html",
+            "tag": "input",
+            "attrs": {
+              "id": "task-input",
+              "required": ""
+            },
+            "within": "form"
+          }
+        ]
+      }
+    },
+    {
+      "stepId": "submit-button",
+      "title": "Add the submit button",
+      "instruction": "Inside the form, after the input, add <button type=\"submit\">Add</button>",
+      "targetApp": "vscode",
+      "file": "index.html",
+      "expectedCode": "<button type=\"submit\">Add</button>",
+      "whyTitle": "Why type=\"submit\"?",
+      "whyExplanation": "A submit button hands the slip over the counter: clicking it, or pressing Enter in the input, fires the form's submit event. Saying the type out loud is a pro habit, it makes your intent obvious.",
+      "check": {
+        "kind": "htmlElement",
+        "file": "index.html",
+        "tag": "button",
+        "attrs": {
+          "type": "submit"
+        },
+        "within": "form"
+      }
+    },
+    {
+      "stepId": "task-list",
+      "title": "Add the empty list",
+      "instruction": "After the closing form tag, still inside the section, add an empty <ul id=\"task-list\"></ul>",
+      "targetApp": "vscode",
+      "file": "index.html",
+      "expectedCode": "<ul id=\"task-list\"></ul>",
+      "whyTitle": "Why an empty list?",
+      "whyExplanation": "It is the shelf your tasks will sit on. It starts empty because JavaScript will fill it, one li at a time.",
+      "check": {
+        "kind": "htmlElement",
+        "file": "index.html",
+        "tag": "ul",
+        "attrs": {
+          "id": "task-list"
+        }
+      }
+    },
+    {
+      "stepId": "select-form-parts",
+      "title": "Grab the form, input and list",
+      "instruction": "At the bottom of script.js, add a comment // Day 24: the task list, then three consts: taskForm, taskInput and taskList, each using document.querySelector with its id.",
+      "targetApp": "vscode",
+      "file": "script.js",
+      "expectedCode": "// Day 24: the task list\nconst taskForm = document.querySelector(\"#task-form\");\nconst taskInput = document.querySelector(\"#task-input\");\nconst taskList = document.querySelector(\"#task-list\");",
+      "whyTitle": "Why grab them all at the top?",
+      "whyExplanation": "You will use each of them several times. Finding them once and giving them clear names keeps the rest of your code short and readable.",
+      "check": {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "contains",
+            "file": "script.js",
+            "pattern": "querySelector\\(\\s*['\"`]#task-form['\"`]\\s*\\)",
+            "hint": "Select the form with document.querySelector(\"#task-form\")."
+          },
+          {
+            "kind": "contains",
+            "file": "script.js",
+            "pattern": "querySelector\\(\\s*['\"`]#task-input['\"`]\\s*\\)",
+            "hint": "Select the input with document.querySelector(\"#task-input\")."
+          },
+          {
+            "kind": "contains",
+            "file": "script.js",
+            "pattern": "querySelector\\(\\s*['\"`]#task-list['\"`]\\s*\\)",
+            "hint": "Select the list with document.querySelector(\"#task-list\")."
+          }
+        ]
+      }
+    },
+    {
+      "stepId": "listen-submit",
+      "title": "Listen for submit and stop the reload",
+      "instruction": "Add taskForm.addEventListener(\"submit\", function (event) { ... }); and make its first line event.preventDefault();",
+      "targetApp": "vscode",
+      "file": "script.js",
+      "expectedCode": "taskForm.addEventListener(\"submit\", function (event) {\n  event.preventDefault();\n});",
+      "whyTitle": "What is event?",
+      "whyExplanation": "When the doorbell rings, the browser hands your function a note about what happened: the event object. Its preventDefault() method tells the browser: stop, I've got this. No reload.",
+      "check": {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "contains",
+            "file": "script.js",
+            "pattern": "taskForm\\.addEventListener\\(\\s*['\"`]submit['\"`]",
+            "hint": "Listen on taskForm for \"submit\", not \"click\"."
+          },
+          {
+            "kind": "contains",
+            "file": "script.js",
+            "pattern": "event\\.preventDefault\\(\\s*\\)",
+            "hint": "The first line inside should be event.preventDefault();"
+          }
+        ]
+      }
+    },
+    {
+      "stepId": "read-input",
+      "title": "Read and check what they typed",
+      "instruction": "Inside the handler, after preventDefault, add const text = taskInput.value.trim(); and then if text is empty, return.",
+      "targetApp": "vscode",
+      "file": "script.js",
+      "expectedCode": "  const text = taskInput.value.trim();\n  if (text === \"\") {\n    return;\n  }",
+      "whyTitle": "Why trim, when the input is required?",
+      "whyExplanation": "required is happy with a single space, but a task called \" \" is useless. trim removes spaces at both ends, and return stops the function early. Never fully trust what users type: that is a real pro rule.",
+      "check": {
+        "kind": "contains",
+        "file": "script.js",
+        "pattern": "taskInput\\.value\\.trim\\(\\s*\\)",
+        "hint": "Write const text = taskInput.value.trim();"
+      }
+    },
+    {
+      "stepId": "create-li",
+      "title": "Create the task and put it on the page",
+      "instruction": "Still inside the handler, create an li with document.createElement(\"li\"), set its textContent to text, and append it to taskList.",
+      "targetApp": "vscode",
+      "file": "script.js",
+      "expectedCode": "  const li = document.createElement(\"li\");\n  li.textContent = text;\n  taskList.append(li);",
+      "whyTitle": "Why textContent and not innerHTML?",
+      "whyExplanation": "This is text a visitor typed. textContent shows it as plain words, so if someone types a script tag it stays harmless text. That is how pros prevent a whole family of security bugs.",
+      "check": {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "contains",
+            "file": "script.js",
+            "pattern": "createElement\\(\\s*['\"`]li['\"`]\\s*\\)",
+            "hint": "Use document.createElement(\"li\") to build a new list item."
+          },
+          {
+            "kind": "contains",
+            "file": "script.js",
+            "pattern": "taskList\\.(append|appendChild)\\(",
+            "hint": "Finish with taskList.append(li);"
+          }
+        ]
+      }
+    },
+    {
+      "stepId": "clear-input",
+      "title": "Clear the box",
+      "instruction": "At the end of the handler, empty the input with taskInput.value = \"\"; and put the cursor back with taskInput.focus();",
+      "targetApp": "vscode",
+      "file": "script.js",
+      "expectedCode": "  taskInput.value = \"\";\n  taskInput.focus();",
+      "whyTitle": "Why focus() as well?",
+      "whyExplanation": "After adding a task, people usually want to add another. Emptying the box and keeping the cursor in it makes the app feel fast, and keyboard users never have to hunt for it.",
+      "check": {
+        "kind": "contains",
+        "file": "script.js",
+        "pattern": "taskInput\\.value\\s*=\\s*(\"\"|''|``)",
+        "hint": "Set taskInput.value = \"\"; to empty the box."
+      }
+    },
+    {
+      "stepId": "see-it-live",
+      "title": "Try it in the live preview",
+      "instruction": "In the live preview, add three tasks: one with the Add button and two by pressing Enter. Then try adding a task made only of spaces.",
+      "targetApp": "browser",
+      "uiTarget": "livePreview",
+      "file": "index.html",
+      "whyTitle": "Why test the weird cases?",
+      "whyExplanation": "Users will do things you never planned. Testers call these edge cases, and checking them is what turns code that works into code you can trust.",
+      "check": {
+        "kind": "manual"
+      }
+    }
+  ],
+  "homework": {
+    "title": "Make the task form shine",
+    "brief": "Your form works. Now make it friendlier and easier to reach, with no code given. Drona checks each task as you type.",
+    "tasks": [
+      {
+        "id": "form-row",
+        "text": "Put the label, input and button of the task form side by side with a small gap between them.",
+        "hint": "Write a CSS rule for the form using its id. You turned a stack into a row back on Day 1, and gap adds the space.",
+        "file": "styles.css",
+        "check": {
+          "kind": "cssDeclaration",
+          "file": "styles.css",
+          "selector": "#task-form",
+          "property": "display",
+          "value": "flex"
+        }
+      },
+      {
+        "id": "wide-input",
+        "text": "Make the input stretch to take up all the leftover space in that row.",
+        "hint": "Write a rule for the input using its id. Inside a flex row, one flex property tells a child to grow.",
+        "file": "styles.css",
+        "check": {
+          "kind": "cssDeclaration",
+          "file": "styles.css",
+          "selector": "#task-input",
+          "property": "flex"
+        }
+      },
+      {
+        "id": "placeholder",
+        "text": "Show an example task in light grey inside the empty input, like \"e.g. Practise flexbox\".",
+        "hint": "There is an attribute for exactly this: grey example text that disappears when you start typing.",
+        "file": "index.html",
+        "check": {
+          "kind": "contains",
+          "file": "index.html",
+          "pattern": "<input[^>]*placeholder\\s*=\\s*[\"'][^\"']+[\"']",
+          "flags": "i",
+          "hint": "Add a placeholder attribute with some example text to the task input."
+        }
+      },
+      {
+        "id": "nav-link",
+        "text": "Add a Tasks link to your navigation bar that jumps to the new section.",
+        "hint": "Copy how the Projects link is built. The href starts with # followed by the section id.",
+        "file": "index.html",
+        "check": {
+          "kind": "htmlElement",
+          "file": "index.html",
+          "tag": "a",
+          "attrs": {
+            "href": "#tasks"
+          },
+          "within": "nav"
+        }
+      }
+    ]
+  },
+  "starter": {
+    "index.html": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <title>Asha | Portfolio</title>\n  <link rel=\"stylesheet\" href=\"styles.css\">\n  <script src=\"script.js\" defer></script>\n</head>\n<body>\n  <header>\n    <nav>\n      <a href=\"#\">Home</a>\n      <a href=\"#about\">About</a>\n      <a href=\"#projects\">Projects</a>\n      <a href=\"#contact\">Contact</a>\n    </nav>\n    <button id=\"theme-toggle\" type=\"button\" aria-pressed=\"false\">🌙 Dark mode</button>\n  </header>\n  <main>\n    <section id=\"about\">\n      <h1>Hi, I'm Asha</h1>\n      <p class=\"intro\">I'm learning to build websites, one line at a time.</p>\n      <h2>Skills</h2>\n      <ul class=\"skills\">\n        <li>HTML</li>\n        <li>CSS</li>\n        <li>JavaScript</li>\n        <li>Git</li>\n        <li>Problem solving</li>\n      </ul>\n      <img src=\"https://picsum.photos/seed/asha/600/400\" alt=\"Asha smiling at her laptop\">\n    </section>\n    <section id=\"projects\">\n      <h2>Projects</h2>\n      <div id=\"project-list\" class=\"projects\"></div>\n    </section>\n    <section id=\"playground\">\n      <h2>Playground</h2>\n      <p id=\"greeting\"></p>\n    </section>\n    <section id=\"contact\">\n      <h2>Contact</h2>\n      <p>Want to build something together? Say hello!</p>\n      <a class=\"btn\" href=\"mailto:asha@example.com\">Email me</a>\n    </section>\n  </main>\n  <footer>\n    <p>© 2026 Asha</p>\n  </footer>\n</body>\n</html>\n",
+    "styles.css": "* { box-sizing: border-box; }\n\n:root {\n  --brand: #6d28d9;\n  --text: #1c1830;\n  --bg: #faf9ff;\n  --card: #ffffff;\n}\n\nbody {\n  margin: 0;\n  font-family: system-ui, sans-serif;\n  color: var(--text);\n  background: var(--bg);\n  transition: background 0.3s, color 0.3s;\n}\n\nnav { display: flex; gap: 16px; justify-content: space-between; padding: 16px 24px; }\nnav a { color: var(--brand); }\nmain { max-width: 960px; margin: 0 auto; padding: 0 16px; }\n\n.projects {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));\n  gap: 24px;\n}\n\n.card { background: var(--card); padding: 20px; border-radius: 12px; }\n.btn { display: inline-block; padding: 12px 20px; background: var(--brand); color: #fff; border-radius: 8px; }\nimg { max-width: 100%; border-radius: 12px; }\n\n@media (min-width: 768px) {\n  h1 { font-size: 3rem; }\n}\n\n.highlight {\n  background: #ede9fe;\n  color: #4c1d95;\n  border-radius: 6px;\n  padding: 0 6px;\n}\n\nheader {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  padding-right: 24px;\n}\n\nbody.dark {\n  --brand: #a78bfa;\n  --text: #ede9fe;\n  --bg: #15121f;\n  --card: #221d33;\n}\n",
+    "script.js": "const projects = [\n  { title: \"Navbar\", description: \"My first flexbox navigation bar.\", link: \"#\", isNew: false },\n  { title: \"Recipe page\", description: \"A tasty page built with semantic HTML.\", link: \"#\", isNew: false },\n  { title: \"Task list\", description: \"A to-do app powered by JavaScript.\", link: \"#tasks\", isNew: true },\n];\n\nfunction renderProjects(list) {\n  const container = document.querySelector(\"#project-list\");\n  let html = \"\";\n  for (const project of list) {\n    const badge = project.isNew ? \"<span>New!</span>\" : \"\";\n    html += `\n      <article class=\"card\">\n        <h3>${project.title} ${badge}</h3>\n        <p>${project.description}</p>\n        <a href=\"${project.link}\">View project</a>\n      </article>`;\n  }\n  container.innerHTML = html;\n}\n\nrenderProjects(projects);\n\nconst hour = new Date().getHours();\nlet message;\nif (hour < 12) {\n  message = \"Good morning! Thanks for visiting.\";\n} else if (hour < 18) {\n  message = \"Good afternoon! Thanks for visiting.\";\n} else {\n  message = \"Good evening! Thanks for visiting.\";\n}\ndocument.querySelector(\"#greeting\").textContent = message;\n\n// Day 22: talking to the page\nconst heading = document.querySelector(\"h1\");\nheading.innerHTML =\n  `Hi, I'm <span class=\"highlight\">Asha</span>`;\n\nconst skills = document.querySelectorAll(\".skills li\");\nfor (const skill of skills) {\n  skill.classList.add(\"highlight\");\n}\nconsole.log(`I found ${skills.length} skills`);\n\nconst intro = document.querySelector(\".intro\");\nintro.style.fontStyle = \"italic\";\n\ndocument.querySelector(\"#projects h2\").textContent = \"Things I've built\";\ndocument.querySelector(\"#greeting\").classList.toggle(\"highlight\");\ndocument.querySelector(\".btn\").style.fontSize = \"1.2rem\";\n\n// Day 23: dark mode\nconst themeToggle = document.querySelector(\"#theme-toggle\");\n\nfunction toggleTheme() {\n  document.body.classList.toggle(\"dark\");\n  const isDark =\n    document.body.classList.contains(\"dark\");\n  themeToggle.setAttribute(\"aria-pressed\", isDark);\n  if (isDark) {\n    themeToggle.textContent = \"☀️ Light mode\";\n  } else {\n    themeToggle.textContent = \"🌙 Dark mode\";\n  }\n}\n\nthemeToggle.addEventListener(\"click\", toggleTheme);\n\nheading.addEventListener(\"click\", function () {\n  heading.classList.toggle(\"highlight\");\n});\n"
+  },
+  "solution": {
+    "index.html": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <title>Asha | Portfolio</title>\n  <link rel=\"stylesheet\" href=\"styles.css\">\n  <script src=\"script.js\" defer></script>\n</head>\n<body>\n  <header>\n    <nav>\n      <a href=\"#\">Home</a>\n      <a href=\"#about\">About</a>\n      <a href=\"#projects\">Projects</a>\n      <a href=\"#tasks\">Tasks</a>\n      <a href=\"#contact\">Contact</a>\n    </nav>\n    <button id=\"theme-toggle\" type=\"button\" aria-pressed=\"false\">🌙 Dark mode</button>\n  </header>\n  <main>\n    <section id=\"about\">\n      <h1>Hi, I'm Asha</h1>\n      <p class=\"intro\">I'm learning to build websites, one line at a time.</p>\n      <h2>Skills</h2>\n      <ul class=\"skills\">\n        <li>HTML</li>\n        <li>CSS</li>\n        <li>JavaScript</li>\n        <li>Git</li>\n        <li>Problem solving</li>\n      </ul>\n      <img src=\"https://picsum.photos/seed/asha/600/400\" alt=\"Asha smiling at her laptop\">\n    </section>\n    <section id=\"projects\">\n      <h2>Projects</h2>\n      <div id=\"project-list\" class=\"projects\"></div>\n    </section>\n    <section id=\"playground\">\n      <h2>Playground</h2>\n      <p id=\"greeting\"></p>\n    </section>\n    <section id=\"tasks\">\n      <h2>My tasks</h2>\n      <form id=\"task-form\">\n        <label for=\"task-input\">New task</label>\n        <input id=\"task-input\" type=\"text\" placeholder=\"e.g. Practise flexbox\" required>\n        <button type=\"submit\">Add</button>\n      </form>\n      <ul id=\"task-list\"></ul>\n    </section>\n    <section id=\"contact\">\n      <h2>Contact</h2>\n      <p>Want to build something together? Say hello!</p>\n      <a class=\"btn\" href=\"mailto:asha@example.com\">Email me</a>\n    </section>\n  </main>\n  <footer>\n    <p>© 2026 Asha</p>\n  </footer>\n</body>\n</html>\n",
+    "styles.css": "* { box-sizing: border-box; }\n\n:root {\n  --brand: #6d28d9;\n  --text: #1c1830;\n  --bg: #faf9ff;\n  --card: #ffffff;\n}\n\nbody {\n  margin: 0;\n  font-family: system-ui, sans-serif;\n  color: var(--text);\n  background: var(--bg);\n  transition: background 0.3s, color 0.3s;\n}\n\nnav { display: flex; gap: 16px; justify-content: space-between; padding: 16px 24px; }\nnav a { color: var(--brand); }\nmain { max-width: 960px; margin: 0 auto; padding: 0 16px; }\n\n.projects {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));\n  gap: 24px;\n}\n\n.card { background: var(--card); padding: 20px; border-radius: 12px; }\n.btn { display: inline-block; padding: 12px 20px; background: var(--brand); color: #fff; border-radius: 8px; }\nimg { max-width: 100%; border-radius: 12px; }\n\n@media (min-width: 768px) {\n  h1 { font-size: 3rem; }\n}\n\n.highlight {\n  background: #ede9fe;\n  color: #4c1d95;\n  border-radius: 6px;\n  padding: 0 6px;\n}\n\nheader {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  padding-right: 24px;\n}\n\nbody.dark {\n  --brand: #a78bfa;\n  --text: #ede9fe;\n  --bg: #15121f;\n  --card: #221d33;\n}\n\n#task-form {\n  display: flex;\n  gap: 8px;\n}\n\n#task-input {\n  flex: 1;\n}\n",
+    "script.js": "const projects = [\n  { title: \"Navbar\", description: \"My first flexbox navigation bar.\", link: \"#\", isNew: false },\n  { title: \"Recipe page\", description: \"A tasty page built with semantic HTML.\", link: \"#\", isNew: false },\n  { title: \"Task list\", description: \"A to-do app powered by JavaScript.\", link: \"#tasks\", isNew: true },\n];\n\nfunction renderProjects(list) {\n  const container = document.querySelector(\"#project-list\");\n  let html = \"\";\n  for (const project of list) {\n    const badge = project.isNew ? \"<span>New!</span>\" : \"\";\n    html += `\n      <article class=\"card\">\n        <h3>${project.title} ${badge}</h3>\n        <p>${project.description}</p>\n        <a href=\"${project.link}\">View project</a>\n      </article>`;\n  }\n  container.innerHTML = html;\n}\n\nrenderProjects(projects);\n\nconst hour = new Date().getHours();\nlet message;\nif (hour < 12) {\n  message = \"Good morning! Thanks for visiting.\";\n} else if (hour < 18) {\n  message = \"Good afternoon! Thanks for visiting.\";\n} else {\n  message = \"Good evening! Thanks for visiting.\";\n}\ndocument.querySelector(\"#greeting\").textContent = message;\n\n// Day 22: talking to the page\nconst heading = document.querySelector(\"h1\");\nheading.innerHTML =\n  `Hi, I'm <span class=\"highlight\">Asha</span>`;\n\nconst skills = document.querySelectorAll(\".skills li\");\nfor (const skill of skills) {\n  skill.classList.add(\"highlight\");\n}\nconsole.log(`I found ${skills.length} skills`);\n\nconst intro = document.querySelector(\".intro\");\nintro.style.fontStyle = \"italic\";\n\ndocument.querySelector(\"#projects h2\").textContent = \"Things I've built\";\ndocument.querySelector(\"#greeting\").classList.toggle(\"highlight\");\ndocument.querySelector(\".btn\").style.fontSize = \"1.2rem\";\n\n// Day 23: dark mode\nconst themeToggle = document.querySelector(\"#theme-toggle\");\n\nfunction toggleTheme() {\n  document.body.classList.toggle(\"dark\");\n  const isDark =\n    document.body.classList.contains(\"dark\");\n  themeToggle.setAttribute(\"aria-pressed\", isDark);\n  if (isDark) {\n    themeToggle.textContent = \"☀️ Light mode\";\n  } else {\n    themeToggle.textContent = \"🌙 Dark mode\";\n  }\n}\n\nthemeToggle.addEventListener(\"click\", toggleTheme);\n\nheading.addEventListener(\"click\", function () {\n  heading.classList.toggle(\"highlight\");\n});\n\n// Day 24: the task list\nconst taskForm = document.querySelector(\"#task-form\");\nconst taskInput = document.querySelector(\"#task-input\");\nconst taskList = document.querySelector(\"#task-list\");\n\ntaskForm.addEventListener(\"submit\", function (event) {\n  event.preventDefault();\n  const text = taskInput.value.trim();\n  if (text === \"\") {\n    return;\n  }\n  const li = document.createElement(\"li\");\n  li.textContent = text;\n  taskList.append(li);\n  taskInput.value = \"\";\n  taskInput.focus();\n});\n"
+  }
+}

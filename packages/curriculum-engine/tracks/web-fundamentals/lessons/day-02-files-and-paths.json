@@ -1,0 +1,464 @@
+{
+  "$schema": "../../../schema/lesson.schema.json",
+  "id": "web-fundamentals-day-02",
+  "track": "web-fundamentals",
+  "day": 2,
+  "title": "Files, folders and paths",
+  "summary": "Name files like a pro, give your page a proper title and meta tags, and build a second page, about.html, linked both ways with relative paths.",
+  "durationMinutes": 45,
+  "lecture": [
+    {
+      "id": "welcome",
+      "gesture": "wave",
+      "say": "Welcome back, developer! Yesterday you built a navbar. Today we stay organised: we'll name files like professionals, give our page a proper name tag, and build a second page. By the end, your site will have two pages that link to each other.",
+      "board": {
+        "kind": "title",
+        "heading": "Day 2 · Files, folders and paths",
+        "sub": "file names · relative paths · title and meta tags · a second page"
+      }
+    },
+    {
+      "id": "folder-is-a-house",
+      "gesture": "point",
+      "say": "Think of your project folder as a house. Each file is a room with a name on the door. index.html is the front door: visitors always arrive there first. And a path is simply directions from one room to another.",
+      "board": {
+        "kind": "analogy",
+        "heading": "Your project folder is a house",
+        "items": [
+          {
+            "icon": "🏠",
+            "title": "Folder",
+            "text": "The whole house: every file of your website lives inside it."
+          },
+          {
+            "icon": "🚪",
+            "title": "index.html",
+            "text": "The front door. Browsers open it first, automatically."
+          },
+          {
+            "icon": "🛋️",
+            "title": "about.html",
+            "text": "Another room. Same house, different door."
+          },
+          {
+            "icon": "🧭",
+            "title": "Path",
+            "text": "Directions: \"go to the room called about.html\"."
+          }
+        ],
+        "punchline": "A link is just directions to another room."
+      }
+    },
+    {
+      "id": "naming",
+      "gesture": "point",
+      "say": "File names matter more than you think. Browsers are polite but very literal: ask for About.html and they will not guess you meant about.html. Spaces turn into ugly percent signs in web addresses. So pros use lowercase letters, hyphens instead of spaces, and the right extension.",
+      "board": {
+        "kind": "compare",
+        "heading": "Name files like a pro",
+        "left": {
+          "label": "Messy",
+          "code": "My Page FINAL (2).HTML\nAbout Me.html\nSTYLES.css",
+          "caption": "Spaces, capitals, guessing games."
+        },
+        "right": {
+          "label": "Professional",
+          "code": "index.html\nabout.html\nstyles.css",
+          "caption": "lowercase, no spaces, clear extension."
+        }
+      }
+    },
+    {
+      "id": "how-paths-work",
+      "gesture": "point",
+      "say": "Here is what happens when someone clicks a link to about.html. The browser reads the href. It looks in the same folder as the current page. It finds the file called about.html. And it opens that page. No internet address needed, because both files live side by side.",
+      "board": {
+        "kind": "steps",
+        "heading": "Following a relative path",
+        "items": [
+          {
+            "icon": "👆",
+            "label": "Click the link",
+            "detail": "href=\"about.html\""
+          },
+          {
+            "icon": "📂",
+            "label": "Look in this folder",
+            "detail": "the folder of the page you are on"
+          },
+          {
+            "icon": "🔎",
+            "label": "Find about.html",
+            "detail": "exact name, exact spelling"
+          },
+          {
+            "icon": "🖥️",
+            "label": "Open the page",
+            "detail": "the new page appears"
+          }
+        ]
+      }
+    },
+    {
+      "id": "relative-vs-absolute",
+      "gesture": "point",
+      "say": "There are two kinds of directions. A relative path is like saying: the room next door. An absolute path is the full postal address, with https and the whole domain. Use relative paths for your own files, and absolute ones for other websites.",
+      "board": {
+        "kind": "analogy",
+        "heading": "Relative vs absolute paths",
+        "items": [
+          {
+            "icon": "🚶",
+            "title": "Relative",
+            "text": "href=\"about.html\": \"the room next door\". For your own files."
+          },
+          {
+            "icon": "📮",
+            "title": "Absolute",
+            "text": "href=\"https://github.com\": a full address. For other sites."
+          }
+        ],
+        "punchline": "Your own pages: relative. Someone else's site: absolute."
+      }
+    },
+    {
+      "id": "link-two-pages",
+      "gesture": "point",
+      "say": "This is all it takes to link two pages. The href is just the file name, because both files sit in the same folder. Click it, and the browser swaps pages. Then about.html links back home with index.html.",
+      "board": {
+        "kind": "live",
+        "heading": "Two pages, linked both ways",
+        "language": "html",
+        "code": "<!-- in index.html -->\n<a href=\"about.html\">More about me</a>\n\n<!-- in about.html -->\n<a href=\"index.html\">Home</a>",
+        "preview": "<style>body{font:16px system-ui;margin:0;padding:14px;background:#f6f3ff;color:#1f1640}a{color:#6d28d9}.pg{background:#fff;border:2px solid #ddd6fe;border-radius:10px;padding:10px 14px;margin-bottom:12px}.n{font-size:12px;color:#7c6fa6}</style><div class=\"pg\"><div class=\"n\">index.html</div><a href=\"#\">More about me</a></div><div style=\"text-align:center;font-size:22px\">⇅</div><div class=\"pg\"><div class=\"n\">about.html</div><a href=\"#\">Home</a></div>",
+        "notes": [
+          {
+            "line": 2,
+            "text": "Same folder, so the file name is the whole path"
+          },
+          {
+            "line": 5,
+            "text": "And a way back home"
+          }
+        ]
+      }
+    },
+    {
+      "id": "title-and-meta",
+      "gesture": "point",
+      "say": "The head of a page holds information about the page, not on the page. The title tag is the text on the browser tab and in search results. A meta description is the little summary Google shows under your link. Pro tip: recruiters see your tab title first, so make it say who you are.",
+      "board": {
+        "kind": "live",
+        "heading": "The head: your page's name tag",
+        "language": "html",
+        "code": "<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"description\"\n        content=\"Asha's portfolio\">\n  <title>About | Asha</title>\n</head>",
+        "preview": "<style>body{margin:0;font:14px system-ui;background:#e9e6f5;color:#1f1640}.tab{display:inline-block;margin:14px 0 0 14px;padding:8px 18px;background:#fff;border-radius:10px 10px 0 0}.pg{margin:0 14px;background:#fff;padding:16px;height:90px}.g{margin:16px 14px;background:#fff;padding:12px;border-radius:8px}.g b{color:#1a0dab}</style><div class=\"tab\">🟣 About | Asha</div><div class=\"pg\">The page itself…</div><div class=\"g\"><b>About | Asha</b><br>Asha's portfolio</div>",
+        "notes": [
+          {
+            "line": 2,
+            "text": "Lets the page show any character, even emoji"
+          },
+          {
+            "line": 3,
+            "text": "The summary search engines show"
+          },
+          {
+            "line": 5,
+            "text": "The text on the browser tab"
+          }
+        ]
+      }
+    },
+    {
+      "id": "quiz",
+      "gesture": "point",
+      "say": "Quick check! Which of these is the best name for a page about you? The answer is about.html: all lowercase, no spaces, and the right extension.",
+      "board": {
+        "kind": "quiz",
+        "heading": "Quick check!",
+        "question": "Which file name is best for your About page?",
+        "options": [
+          "About Me.HTML",
+          "about.html",
+          "ABOUT_page (new).htm"
+        ],
+        "answer": 1,
+        "explain": "Lowercase, no spaces, .html: browsers and teammates love it."
+      }
+    },
+    {
+      "id": "todays-code",
+      "gesture": "point",
+      "say": "Here is the new page we'll write today. It's the same skeleton you already know, with its own title, the same stylesheet, a link home and a heading. Notice it reuses styles.css, so both pages share one look.",
+      "board": {
+        "kind": "code",
+        "heading": "Today's new page: about.html",
+        "language": "html",
+        "code": "<head>\n  <title>About | Asha</title>\n  <link rel=\"stylesheet\" href=\"styles.css\">\n</head>\n<body>\n  <nav>\n    <a href=\"index.html\">Home</a>\n  </nav>\n  <h1>About me</h1>\n</body>",
+        "notes": [
+          {
+            "line": 2,
+            "text": "Every page gets its own title"
+          },
+          {
+            "line": 3,
+            "text": "One stylesheet shared by all pages"
+          },
+          {
+            "line": 7,
+            "text": "A relative path back home"
+          },
+          {
+            "line": 9,
+            "text": "The big heading of this page"
+          }
+        ]
+      }
+    },
+    {
+      "id": "mission",
+      "gesture": "celebrate",
+      "say": "Your mission today: create about.html, give it a skeleton and a title, connect the stylesheet, and link both pages together. We'll also add a meta description to your home page. Pro tip: real teams agree on naming rules on day one, and lowercase with hyphens is the rule almost everyone uses. Let's go to the lab!",
+      "board": {
+        "kind": "bullets",
+        "heading": "Your mission today",
+        "items": [
+          "Create about.html with a full skeleton",
+          "Give it its own title and the shared stylesheet",
+          "Link about.html back to index.html",
+          "Add a meta description to index.html",
+          "Link index.html to about.html"
+        ]
+      }
+    }
+  ],
+  "steps": [
+    {
+      "stepId": "create-about-html",
+      "title": "Create about.html",
+      "instruction": "In the Explorer, click New File and name it about.html, all lowercase.",
+      "targetApp": "vscode",
+      "uiTarget": "explorer.newFile",
+      "file": "about.html",
+      "whyTitle": "Why lowercase and no spaces?",
+      "whyExplanation": "Web servers treat About.html and about.html as two different files, and spaces become %20 in addresses. Lowercase with no spaces means no surprises, ever.",
+      "check": {
+        "kind": "fileExists",
+        "file": "about.html"
+      }
+    },
+    {
+      "stepId": "about-skeleton",
+      "title": "Add the page skeleton",
+      "instruction": "In about.html, type ! and press Tab to expand the full HTML skeleton.",
+      "targetApp": "vscode",
+      "line": 1,
+      "expectedCode": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>…</head>\n<body>\n\n</body>\n</html>",
+      "file": "about.html",
+      "whyTitle": "Does every page need its own skeleton?",
+      "whyExplanation": "Yes. Each .html file is a complete page on its own, so each one needs DOCTYPE, head and body. The browser never mixes two files together.",
+      "check": {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "contains",
+            "file": "about.html",
+            "pattern": "<!doctype html>",
+            "flags": "i",
+            "hint": "about.html should start with <!DOCTYPE html>."
+          },
+          {
+            "kind": "htmlElement",
+            "file": "about.html",
+            "tag": "body"
+          }
+        ]
+      }
+    },
+    {
+      "stepId": "about-title",
+      "title": "Give the page a title",
+      "instruction": "Inside the title tag of about.html, replace the text with About | Asha (use your own name).",
+      "targetApp": "vscode",
+      "expectedCode": "<title>About | Asha</title>",
+      "file": "about.html",
+      "whyTitle": "Why does the title matter?",
+      "whyExplanation": "It is the text on the browser tab, in bookmarks and in Google results. \"Document\" tells nobody anything; \"About | Asha\" tells everyone where they are.",
+      "check": {
+        "kind": "contains",
+        "file": "about.html",
+        "pattern": "<title>[^<]*about[^<]*</title>",
+        "flags": "i",
+        "hint": "Put the word About inside the title tag of about.html."
+      }
+    },
+    {
+      "stepId": "about-stylesheet",
+      "title": "Share the stylesheet",
+      "instruction": "Inside the head of about.html, add a link tag that points to styles.css.",
+      "targetApp": "vscode",
+      "expectedCode": "<link rel=\"stylesheet\" href=\"styles.css\">",
+      "file": "about.html",
+      "whyTitle": "Why the same styles.css?",
+      "whyExplanation": "One stylesheet for every page means the whole site looks consistent, and one change restyles every page at once. That is how real sites stay tidy.",
+      "check": {
+        "kind": "htmlElement",
+        "file": "about.html",
+        "tag": "link",
+        "attrs": {
+          "rel": "stylesheet",
+          "href": "styles.css"
+        }
+      }
+    },
+    {
+      "stepId": "about-nav-home",
+      "title": "Add a way back home",
+      "instruction": "In the body of about.html, add a nav with one link: Home, with href=\"index.html\".",
+      "targetApp": "vscode",
+      "expectedCode": "<nav>\n  <a href=\"index.html\">Home</a>\n</nav>",
+      "file": "about.html",
+      "whyTitle": "Why href=\"index.html\" and not \"#\"?",
+      "whyExplanation": "Here \"#\" would mean \"the top of THIS page\". To travel to another page, the href names that file. Both files sit in the same folder, so the name alone is the whole path.",
+      "check": {
+        "kind": "htmlElement",
+        "file": "about.html",
+        "tag": "a",
+        "within": "nav",
+        "attrs": {
+          "href": "index.html"
+        }
+      }
+    },
+    {
+      "stepId": "about-heading",
+      "title": "Say what the page is",
+      "instruction": "Under the nav, add an h1 that says About me, and a short p with one sentence about you.",
+      "targetApp": "vscode",
+      "expectedCode": "<h1>About me</h1>\n<p>Hi! I'm learning to build websites.</p>",
+      "file": "about.html",
+      "whyTitle": "Why a big heading first?",
+      "whyExplanation": "Visitors decide in seconds whether they are in the right place. A clear h1 answers that instantly. We will learn all about headings tomorrow.",
+      "check": {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "htmlElement",
+            "file": "about.html",
+            "tag": "h1"
+          },
+          {
+            "kind": "htmlElement",
+            "file": "about.html",
+            "tag": "p"
+          }
+        ]
+      }
+    },
+    {
+      "stepId": "index-meta-description",
+      "title": "Describe your home page",
+      "instruction": "Switch to index.html. In the head, add a meta tag with name=\"description\" and a one-sentence summary of your site in content.",
+      "targetApp": "vscode",
+      "expectedCode": "<meta name=\"description\" content=\"Asha's portfolio: projects, skills and how to say hello.\">",
+      "file": "index.html",
+      "whyTitle": "Who reads a meta description?",
+      "whyExplanation": "Search engines show it under your link, and chat apps show it in link previews. It is invisible on the page but it is your first impression everywhere else.",
+      "check": {
+        "kind": "htmlElement",
+        "file": "index.html",
+        "tag": "meta",
+        "attrs": {
+          "name": "description"
+        }
+      }
+    },
+    {
+      "stepId": "index-link-about",
+      "title": "Link to your new page",
+      "instruction": "In index.html, below the nav, add a link with the text More about me that goes to about.html.",
+      "targetApp": "vscode",
+      "expectedCode": "<a href=\"about.html\">More about me</a>",
+      "file": "index.html",
+      "whyTitle": "Why a relative path here?",
+      "whyExplanation": "about.html lives right next to index.html, so the file name is enough. If you move the whole folder to a web host, relative links keep working without a single change.",
+      "check": {
+        "kind": "htmlElement",
+        "file": "index.html",
+        "tag": "a",
+        "attrs": {
+          "href": "about.html"
+        }
+      }
+    },
+    {
+      "stepId": "preview-two-pages",
+      "title": "Travel between pages",
+      "instruction": "Open Live Preview, click More about me, then click Home. Watch the tab title change as you go.",
+      "targetApp": "browser",
+      "uiTarget": "livePreview",
+      "file": "index.html",
+      "whyTitle": "Why test both directions?",
+      "whyExplanation": "A link that only works one way traps your visitors. Clicking every link yourself is the cheapest bug hunt there is.",
+      "check": {
+        "kind": "manual"
+      }
+    }
+  ],
+  "homework": {
+    "title": "Tidy up like a pro",
+    "brief": "Your site has two pages now. Polish them on your own, with no code given. Drona checks each task as you type.",
+    "tasks": [
+      {
+        "id": "author-meta",
+        "text": "Add a meta tag to index.html that says who wrote the page (its name is author).",
+        "hint": "It looks just like your description meta tag, but the name is different and content is your name.",
+        "file": "index.html",
+        "check": {
+          "kind": "htmlElement",
+          "file": "index.html",
+          "tag": "meta",
+          "attrs": {
+            "name": "author"
+          }
+        }
+      },
+      {
+        "id": "about-description",
+        "text": "Give about.html its own meta description that summarises that page.",
+        "hint": "Every page deserves its own summary. Copy the idea from index.html, then change the words.",
+        "file": "about.html",
+        "check": {
+          "kind": "htmlElement",
+          "file": "about.html",
+          "tag": "meta",
+          "attrs": {
+            "name": "description"
+          }
+        }
+      },
+      {
+        "id": "about-full-nav",
+        "text": "Give the nav in about.html at least three links, so visitors never feel lost: Home, plus links that jump to the Projects and Contact parts of your home page.",
+        "hint": "A path can point to another file AND a spot inside it: the file name, then a # and the spot's name.",
+        "file": "about.html",
+        "check": {
+          "kind": "htmlElement",
+          "file": "about.html",
+          "tag": "a",
+          "within": "nav",
+          "minCount": 3
+        }
+      }
+    ]
+  },
+  "starter": {
+    "index.html": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <title>Asha | Portfolio</title>\n  <link rel=\"stylesheet\" href=\"styles.css\">\n</head>\n<body>\n  <nav>\n    <a href=\"#\">Home</a>\n    <a href=\"#about\">About</a>\n    <a href=\"#projects\">Projects</a>\n    <a href=\"#contact\">Contact</a>\n  </nav>\n</body>\n</html>\n",
+    "styles.css": "nav {\n  display: flex;\n  justify-content: space-between;\n  padding: 16px 24px;\n  background: #f6f3ff;\n}\n\na {\n  color: #6d28d9;\n}\n"
+  },
+  "solution": {
+    "index.html": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <meta name=\"description\" content=\"Asha's portfolio: projects, skills and how to say hello.\">\n  <meta name=\"author\" content=\"Asha\">\n  <title>Asha | Portfolio</title>\n  <link rel=\"stylesheet\" href=\"styles.css\">\n</head>\n<body>\n  <nav>\n    <a href=\"#\">Home</a>\n    <a href=\"#about\">About</a>\n    <a href=\"#projects\">Projects</a>\n    <a href=\"#contact\">Contact</a>\n  </nav>\n  <a href=\"about.html\">More about me</a>\n</body>\n</html>\n",
+    "styles.css": "nav {\n  display: flex;\n  justify-content: space-between;\n  padding: 16px 24px;\n  background: #f6f3ff;\n}\n\na {\n  color: #6d28d9;\n}\n",
+    "about.html": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <meta name=\"description\" content=\"A little about Asha, a new web developer.\">\n  <title>About | Asha</title>\n  <link rel=\"stylesheet\" href=\"styles.css\">\n</head>\n<body>\n  <nav>\n    <a href=\"index.html\">Home</a>\n    <a href=\"index.html#projects\">Projects</a>\n    <a href=\"index.html#contact\">Contact</a>\n  </nav>\n  <h1>About me</h1>\n  <p>Hi! I'm learning to build websites, one day at a time.</p>\n</body>\n</html>\n"
+  }
+}

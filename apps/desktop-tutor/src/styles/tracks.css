@@ -264,3 +264,19 @@
 
 .tf-paper.p1 { z-index: 2; }
 .tf-paper.p0 { z-index: 1; }
+
+/* Every day of the course, with what it covers and where to go. */
+.tl-tools { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: -4px 0 14px; font-size: 13.5px; }
+.tl-days li { align-items: flex-start; padding: 12px 14px; }
+.tl-days li.later { opacity: 0.75; }
+.tl-days .day-num { display: inline-flex; align-items: center; gap: 4px; flex: none; width: 60px; padding-top: 2px; }
+.tl-days li.done .day-num { color: var(--ok); }
+.tl-days .day-title { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; min-width: 0; text-align: left; }
+.tl-days .day-title strong { font-size: 14.5px; font-weight: 650; }
+.tl-days .day-title small { color: #5d5875; font-size: 13px; line-height: 1.45; }
+.day-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+.day-chips span { padding: 2px 9px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); color: #4b4662; font-size: 11.5px; font-weight: 600; }
+.day-chips span.ok { background: var(--ok-soft); border-color: #bfe8cf; color: var(--ok); }
+.tl-days .day-date { padding-top: 3px; }
+.day-actions { display: flex; flex: none; gap: 6px; }
+.pill-btn.lab { background: #1e1733; color: #fff; }

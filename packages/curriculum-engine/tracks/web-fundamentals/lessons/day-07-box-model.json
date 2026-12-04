@@ -1,0 +1,519 @@
+{
+  "$schema": "../../../schema/lesson.schema.json",
+  "id": "web-fundamentals-day-07",
+  "track": "web-fundamentals",
+  "day": 7,
+  "title": "The box model",
+  "summary": "Every element is a box made of content, padding, border and margin. Learn the pro box-sizing reset, turn your projects into real cards, and center the page with max-width and margin: 0 auto.",
+  "durationMinutes": 45,
+  "lecture": [
+    {
+      "id": "welcome",
+      "gesture": "wave",
+      "say": "Welcome back! Here's a secret that will change how you see every website. Everything on a web page is a box. Headings, paragraphs, images, links: boxes, boxes, boxes. Today you learn how those boxes are built, and your project cards will finally look like cards.",
+      "board": {
+        "kind": "title",
+        "heading": "Day 7 · The box model",
+        "sub": "content · padding · border · margin"
+      }
+    },
+    {
+      "id": "picture-frame",
+      "gesture": "point",
+      "say": "Think of a framed photo on a wall. The photo itself is the content. The paper mat around the photo, inside the frame, is the padding. The frame is the border. And the empty wall between this frame and the next one is the margin.",
+      "board": {
+        "kind": "analogy",
+        "heading": "Every element is a framed photo",
+        "items": [
+          {
+            "icon": "🖼️",
+            "title": "Content",
+            "text": "The photo itself: your text or image."
+          },
+          {
+            "icon": "🧻",
+            "title": "Padding",
+            "text": "The mat around the photo, inside the frame."
+          },
+          {
+            "icon": "🟫",
+            "title": "Border",
+            "text": "The frame. It can be thin, thick, dashed or invisible."
+          },
+          {
+            "icon": "↔️",
+            "title": "Margin",
+            "text": "The empty wall between this frame and the next."
+          }
+        ],
+        "punchline": "Padding is inside the frame. Margin is outside it."
+      }
+    },
+    {
+      "id": "padding-margin",
+      "gesture": "point",
+      "say": "Here it is in real CSS. Padding pushes the text away from the border, so it can breathe. Margin pushes other boxes away from the outside. See the dashed line? That's the border, sitting right between the two.",
+      "board": {
+        "kind": "live",
+        "heading": "padding pushes in, margin pushes out",
+        "language": "css",
+        "code": ".card {\n  padding: 24px;\n  margin: 16px;\n  border: 2px dashed #8b5cf6;\n}",
+        "preview": "<style>body{font:16px system-ui,sans-serif;margin:0;padding:16px;background:#faf7ff;color:#1f2937}.card{padding:24px;margin:16px;border:2px dashed #8b5cf6;background:#fff}.tight{border:2px dashed #cbd5e1;background:#fff}</style><div class=\"tight\">No padding, no margin. Cramped!</div><div class=\"card\">24px of padding inside, 16px of margin outside.</div><div class=\"tight\">Another box, pushed away by the margin.</div>",
+        "notes": [
+          {
+            "line": 2,
+            "text": "Space INSIDE the border"
+          },
+          {
+            "line": 3,
+            "text": "Space OUTSIDE the border"
+          },
+          {
+            "line": 4,
+            "text": "The border sits in between"
+          }
+        ]
+      }
+    },
+    {
+      "id": "border-radius",
+      "gesture": "point",
+      "say": "A border takes three values: its width, its style, and its colour. Solid is the most common style. Then border radius rounds the corners. Twelve pixels gives that friendly, modern card look you see in almost every app.",
+      "board": {
+        "kind": "live",
+        "heading": "border and border-radius",
+        "language": "css",
+        "code": ".card {\n  padding: 24px;\n  border: 1px solid #ddd6fe;\n  border-radius: 12px;\n}",
+        "preview": "<style>body{font:16px system-ui,sans-serif;margin:0;padding:16px;background:#faf7ff;color:#1f2937}.row{display:flex;gap:12px}.card{padding:24px;border:1px solid #ddd6fe;border-radius:12px;background:#f6f3ff;flex:1}.square{padding:24px;border:1px solid #ddd6fe;background:#f6f3ff;flex:1}</style><div class=\"row\"><div class=\"square\">Sharp corners</div><div class=\"card\">border-radius: 12px</div></div><p>Same box, softer corners.</p>",
+        "notes": [
+          {
+            "line": 3,
+            "text": "width · style · colour"
+          },
+          {
+            "line": 4,
+            "text": "Rounded corners"
+          }
+        ]
+      }
+    },
+    {
+      "id": "box-sizing-problem",
+      "gesture": "point",
+      "say": "Now a famous surprise. By default, if you say width 300 pixels and then add padding and a border, the box grows bigger than 300. That's called content box, and it has confused developers for decades. Switch to border box, and padding fits inside the width you asked for.",
+      "board": {
+        "kind": "compare",
+        "heading": "Why boxes grow (and how to stop it)",
+        "left": {
+          "label": "content-box (default)",
+          "code": ".box {\n  width: 300px;\n  padding: 24px;\n  border: 2px solid;\n}",
+          "caption": "Real width: 352px. Surprise!"
+        },
+        "right": {
+          "label": "border-box",
+          "code": ".box {\n  box-sizing: border-box;\n  width: 300px;\n  padding: 24px;\n}",
+          "caption": "Real width: 300px. Exactly what you asked for."
+        }
+      }
+    },
+    {
+      "id": "reset",
+      "gesture": "point",
+      "say": "So professionals put this tiny reset at the very top of every stylesheet. The star selector means every element. The before and after parts cover hidden helper boxes too. Pro tip: you will see these exact four lines in almost every real project, so it is a great habit to start today.",
+      "board": {
+        "kind": "live",
+        "heading": "The pro habit: a box-sizing reset",
+        "language": "css",
+        "code": "*,\n*::before,\n*::after {\n  box-sizing: border-box;\n}",
+        "preview": "<style>body{font:16px system-ui,sans-serif;margin:0;padding:16px;background:#faf7ff;color:#1f2937}.box{width:220px;padding:24px;border:4px solid #8b5cf6;background:#fff;margin:8px 0}.a{box-sizing:content-box}.b{box-sizing:border-box}.ruler{width:220px;height:6px;background:#22c55e;border-radius:3px}</style><div class=\"ruler\"></div><div class=\"box a\">content-box: too wide</div><div class=\"box b\">border-box: fits the green ruler</div>",
+        "notes": [
+          {
+            "line": 1,
+            "text": "* = every element"
+          },
+          {
+            "line": 2,
+            "text": "and the hidden ::before boxes"
+          },
+          {
+            "line": 3,
+            "text": "and the hidden ::after boxes"
+          },
+          {
+            "line": 4,
+            "text": "Width now includes padding and border"
+          }
+        ]
+      }
+    },
+    {
+      "id": "centering",
+      "gesture": "point",
+      "say": "On a big screen, text that runs across the whole width is tiring to read. Max width says: never get wider than this. Margin zero auto says: no space on top and bottom, and split the leftover space equally left and right. The result is a neatly centered column.",
+      "board": {
+        "kind": "live",
+        "heading": "Centering with max-width + margin: 0 auto",
+        "language": "css",
+        "code": "main {\n  max-width: 960px;\n  margin: 0 auto;\n  padding: 24px;\n}",
+        "preview": "<style>body{font:16px system-ui,sans-serif;margin:0;padding:16px;background:#faf7ff;color:#1f2937}body{background:#e9e5f5}main{max-width:260px;margin:0 auto;padding:24px;background:#fff;border-radius:8px}small{display:block;text-align:center;margin-top:10px;color:#6b7280}</style><main><strong>My content</strong><p>I stay in a comfy column, centred, however wide the window gets.</p></main><small>(Shrunk to 260px so it fits on the board.)</small>",
+        "notes": [
+          {
+            "line": 2,
+            "text": "Never wider than 960px"
+          },
+          {
+            "line": 3,
+            "text": "0 top/bottom, auto left/right = centred"
+          },
+          {
+            "line": 4,
+            "text": "Space so text never touches the edge"
+          }
+        ]
+      }
+    },
+    {
+      "id": "shorthand",
+      "gesture": "point",
+      "say": "Padding and margin understand shortcuts. One value applies to all four sides. Two values mean top and bottom first, then left and right. Four values go clockwise, like a clock: top, right, bottom, left.",
+      "board": {
+        "kind": "steps",
+        "heading": "Shorthand: think of a clock",
+        "items": [
+          {
+            "icon": "1️⃣",
+            "label": "padding: 24px",
+            "detail": "all four sides"
+          },
+          {
+            "icon": "2️⃣",
+            "label": "margin: 0 auto",
+            "detail": "top & bottom, then left & right"
+          },
+          {
+            "icon": "🕛",
+            "label": "4 values",
+            "detail": "top, right, bottom, left: clockwise"
+          }
+        ]
+      }
+    },
+    {
+      "id": "quiz",
+      "say": "Quick check! You want more space inside a card, between its border and its text. Which property do you use? Padding! Margin would push the card away from its neighbours, not give the text room to breathe.",
+      "board": {
+        "kind": "quiz",
+        "heading": "Quick check!",
+        "question": "You want space INSIDE a card, between its border and the text. Which property?",
+        "options": [
+          "margin",
+          "padding",
+          "border"
+        ],
+        "answer": 1,
+        "explain": "Padding is inside the border. Margin is outside."
+      }
+    },
+    {
+      "id": "todays-css",
+      "gesture": "point",
+      "say": "Here's today's CSS. The reset goes at the very top. The card gets padding, a border, rounded corners and a margin. And main becomes a centred column. Every line is one part of the box model.",
+      "board": {
+        "kind": "code",
+        "heading": "Today's CSS, box by box",
+        "language": "css",
+        "code": "*, *::before, *::after { box-sizing: border-box; }\nbody { margin: 0; }\n.card {\n  padding: 24px;\n  border: 1px solid #ddd6fe;\n  border-radius: 12px;\n  margin: 16px 0;\n}\nmain {\n  max-width: 960px;\n  margin: 0 auto;\n  padding: 24px;\n}",
+        "notes": [
+          {
+            "line": 1,
+            "text": "The pro reset, first thing in the file"
+          },
+          {
+            "line": 2,
+            "text": "Remove the browser's default 8px edge"
+          },
+          {
+            "line": 4,
+            "text": "Breathing room inside each card"
+          },
+          {
+            "line": 7,
+            "text": "16px above and below each card"
+          },
+          {
+            "line": 11,
+            "text": "Centre the whole page"
+          }
+        ]
+      }
+    },
+    {
+      "id": "mission",
+      "gesture": "celebrate",
+      "say": "Time to build! You'll add the reset, then shape your cards and centre your page. Pro tip: when a layout looks weird, right-click it in the browser and choose Inspect. The developer tools draw the box model for you, with padding in green and margin in orange. Seniors do this all day long.",
+      "board": {
+        "kind": "bullets",
+        "heading": "Your mission today",
+        "items": [
+          "Add the box-sizing reset at the top of styles.css",
+          "Remove the body's default margin",
+          "Give .card padding, a border, rounded corners and a margin",
+          "Centre main with max-width and margin: 0 auto",
+          "Inspect a box in your browser's DevTools"
+        ]
+      }
+    }
+  ],
+  "steps": [
+    {
+      "targetApp": "vscode",
+      "stepId": "box-sizing-reset",
+      "title": "Add the box-sizing reset",
+      "instruction": "At the very top of styles.css, add a rule for *, *::before, *::after with box-sizing: border-box;",
+      "file": "styles.css",
+      "line": 1,
+      "expectedCode": "*,\n*::before,\n*::after {\n  box-sizing: border-box;\n}",
+      "whyTitle": "Why at the very top?",
+      "whyExplanation": "It is a base rule for every element, so it belongs first, before anything more specific. From now on, width means the full box, padding and border included. No more surprise growing boxes.",
+      "check": {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "cssDeclaration",
+            "file": "styles.css",
+            "selector": "*",
+            "property": "box-sizing",
+            "value": "border-box"
+          },
+          {
+            "kind": "cssDeclaration",
+            "file": "styles.css",
+            "selector": "*::before",
+            "property": "box-sizing",
+            "value": "border-box"
+          },
+          {
+            "kind": "cssDeclaration",
+            "file": "styles.css",
+            "selector": "*::after",
+            "property": "box-sizing",
+            "value": "border-box"
+          }
+        ]
+      }
+    },
+    {
+      "targetApp": "vscode",
+      "stepId": "body-margin",
+      "title": "Remove the default body margin",
+      "instruction": "In the body rule, add margin: 0;",
+      "file": "styles.css",
+      "expectedCode": "  margin: 0;",
+      "whyTitle": "Where did that margin come from?",
+      "whyExplanation": "Browsers add 8px of margin around the body by default. That is why your navbar never quite touched the edges. Setting it to 0 lets you control every pixel yourself.",
+      "check": {
+        "kind": "cssDeclaration",
+        "file": "styles.css",
+        "selector": "body",
+        "property": "margin",
+        "value": "0"
+      }
+    },
+    {
+      "targetApp": "vscode",
+      "stepId": "card-padding",
+      "title": "Give the cards breathing room",
+      "instruction": "In the .card rule, add padding: 24px;",
+      "file": "styles.css",
+      "expectedCode": "  padding: 24px;",
+      "whyTitle": "Why padding and not margin?",
+      "whyExplanation": "Padding is space INSIDE the card, so the text stops touching the edges. It also gets the card's background colour, which is what makes it look like a solid tile.",
+      "check": {
+        "kind": "cssDeclaration",
+        "file": "styles.css",
+        "selector": ".card",
+        "property": "padding",
+        "value": "24px"
+      }
+    },
+    {
+      "targetApp": "vscode",
+      "stepId": "card-border",
+      "title": "Draw a border",
+      "instruction": "In the .card rule, add border: 1px solid #ddd6fe;",
+      "file": "styles.css",
+      "expectedCode": "  border: 1px solid #ddd6fe;",
+      "whyTitle": "Why such a light border?",
+      "whyExplanation": "The border shorthand takes width, style and colour. A thin, pale border gently outlines the card without shouting. Designers call this subtle: you feel it more than you see it.",
+      "check": {
+        "kind": "cssDeclaration",
+        "file": "styles.css",
+        "selector": ".card",
+        "property": "border",
+        "value": "1px solid #ddd6fe"
+      }
+    },
+    {
+      "targetApp": "vscode",
+      "stepId": "card-radius",
+      "title": "Round the corners",
+      "instruction": "In the .card rule, add border-radius: 12px;",
+      "file": "styles.css",
+      "expectedCode": "  border-radius: 12px;",
+      "whyTitle": "Why round corners?",
+      "whyExplanation": "Rounded corners feel friendly and modern, and they make cards look like separate objects you could pick up. 8 to 16 pixels is the sweet spot most design systems use.",
+      "check": {
+        "kind": "cssDeclaration",
+        "file": "styles.css",
+        "selector": ".card",
+        "property": "border-radius",
+        "value": "12px"
+      }
+    },
+    {
+      "targetApp": "vscode",
+      "stepId": "card-margin",
+      "title": "Space the cards apart",
+      "instruction": "In the .card rule, add margin: 16px 0;",
+      "file": "styles.css",
+      "expectedCode": "  margin: 16px 0;",
+      "whyTitle": "What do the two values mean?",
+      "whyExplanation": "With two values, the first is top and bottom (16px) and the second is left and right (0). So the cards get space between them, but stay lined up with the rest of the page.",
+      "check": {
+        "kind": "cssDeclaration",
+        "file": "styles.css",
+        "selector": ".card",
+        "property": "margin",
+        "value": "16px 0"
+      }
+    },
+    {
+      "targetApp": "vscode",
+      "stepId": "main-max-width",
+      "title": "Limit the page width",
+      "instruction": "Add a new rule for main with max-width: 960px;",
+      "file": "styles.css",
+      "expectedCode": "main {\n  max-width: 960px;\n}",
+      "whyTitle": "Why max-width and not width?",
+      "whyExplanation": "width: 960px would be too wide for a phone and cause sideways scrolling. max-width means \"up to 960px\": on small screens it simply shrinks. Long lines are also hard to read, so this helps your visitors' eyes.",
+      "check": {
+        "kind": "cssDeclaration",
+        "file": "styles.css",
+        "selector": "main",
+        "property": "max-width",
+        "value": "960px"
+      }
+    },
+    {
+      "targetApp": "vscode",
+      "stepId": "main-center",
+      "title": "Centre the page",
+      "instruction": "In the main rule, add margin: 0 auto;",
+      "file": "styles.css",
+      "expectedCode": "  margin: 0 auto;",
+      "whyTitle": "How does auto centre things?",
+      "whyExplanation": "auto tells the browser: \"share the leftover space\". Left and right get equal shares, so the box sits in the middle. It is the classic centering trick every developer knows.",
+      "check": {
+        "kind": "cssDeclaration",
+        "file": "styles.css",
+        "selector": "main",
+        "property": "margin",
+        "value": "0 auto"
+      }
+    },
+    {
+      "targetApp": "vscode",
+      "stepId": "main-padding",
+      "title": "Keep content off the edges",
+      "instruction": "In the main rule, add padding: 24px;",
+      "file": "styles.css",
+      "expectedCode": "  padding: 24px;",
+      "whyTitle": "Why padding on main too?",
+      "whyExplanation": "On a narrow phone, max-width does nothing and the text would touch the screen edge. 24px of padding keeps a comfy gap on every screen size.",
+      "check": {
+        "kind": "cssDeclaration",
+        "file": "styles.css",
+        "selector": "main",
+        "property": "padding",
+        "value": "24px"
+      }
+    },
+    {
+      "stepId": "preview-in-browser",
+      "title": "See it in the browser",
+      "instruction": "Click \"Live Preview\" in the Code Lab (or refresh the page in your own browser) and look at what you built today.",
+      "targetApp": "browser",
+      "uiTarget": "livePreview",
+      "file": "index.html",
+      "whyTitle": "What should I look for?",
+      "whyExplanation": "Your page is now a centred column, and each project is a rounded card with space inside and between. Right-click a card and choose Inspect to see its padding, border and margin drawn as coloured layers.",
+      "check": {
+        "kind": "manual"
+      }
+    }
+  ],
+  "homework": {
+    "title": "Box it up",
+    "brief": "Use padding, margin, border-radius and width on new parts of your page. No code is given: Drona checks each task as you type.",
+    "tasks": [
+      {
+        "id": "round-portrait",
+        "text": "Turn your portrait image into a circle that is 200px wide.",
+        "hint": "Write a rule for img. Set its width, then a border-radius of 50% turns a square into a circle.",
+        "file": "styles.css",
+        "check": {
+          "kind": "all",
+          "checks": [
+            {
+              "kind": "cssDeclaration",
+              "file": "styles.css",
+              "selector": "img",
+              "property": "width"
+            },
+            {
+              "kind": "cssDeclaration",
+              "file": "styles.css",
+              "selector": "img",
+              "property": "border-radius",
+              "value": "50%"
+            }
+          ]
+        }
+      },
+      {
+        "id": "footer-padding",
+        "text": "Give the footer 24px of space inside it on every side.",
+        "hint": "Space inside a box is padding. One value covers all four sides. The footer rule already exists from Day 6.",
+        "file": "styles.css",
+        "check": {
+          "kind": "cssDeclaration",
+          "file": "styles.css",
+          "selector": "footer",
+          "property": "padding",
+          "value": "24px"
+        }
+      },
+      {
+        "id": "section-spacing",
+        "text": "Add 48px of space below every section so About, Projects and Contact feel like separate chapters.",
+        "hint": "Space outside a box is margin. Only the bottom side needs it: look for the property margin-bottom, in a rule for the section tag.",
+        "file": "styles.css",
+        "check": {
+          "kind": "cssDeclaration",
+          "file": "styles.css",
+          "selector": "section",
+          "property": "margin-bottom",
+          "value": "48px"
+        }
+      }
+    ]
+  },
+  "starter": {
+    "index.html": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <title>Asha | Portfolio</title>\n  <link rel=\"stylesheet\" href=\"styles.css\">\n</head>\n<body>\n  <header>\n    <nav>\n      <a href=\"#\">Home</a>\n      <a href=\"#about\">About</a>\n      <a href=\"#projects\">Projects</a>\n      <a href=\"#contact\">Contact</a>\n    </nav>\n  </header>\n  <main>\n    <section id=\"about\">\n      <h1>Asha Rao</h1>\n      <p>Hi! I'm learning to build websites, one day at a time. This page is my first real project.</p>\n      <h2>Skills I'm learning</h2>\n      <ul>\n        <li>HTML</li>\n        <li>CSS</li>\n        <li>JavaScript</li>\n        <li>Git</li>\n      </ul>\n      <img src=\"https://picsum.photos/seed/portrait/400/400\" alt=\"Portrait of Asha smiling\">\n    </section>\n    <section id=\"projects\">\n      <h2>Projects</h2>\n      <article class=\"card\">\n        <h3>Navigation bar</h3>\n        <p>My first navbar, built with HTML and Flexbox.</p>\n        <a href=\"#\">View project</a>\n      </article>\n      <article class=\"card\">\n        <h3>Recipe page</h3>\n        <p>A tidy recipe page with lists, images and headings.</p>\n        <a href=\"#\">View project</a>\n      </article>\n      <article class=\"card\">\n        <h3>Task list</h3>\n        <p>A to-do app I am building with JavaScript.</p>\n        <a href=\"#\">View project</a>\n      </article>\n    </section>\n    <section id=\"contact\">\n      <h2>Contact</h2>\n      <p>Want to say hello or work together? Send me an email.</p>\n      <a href=\"mailto:asha@example.com\">Email me</a>\n    </section>\n  </main>\n  <footer>\n    <p>© 2026 Asha Rao</p>\n  </footer>\n</body>\n</html>\n",
+    "styles.css": "nav {\n  display: flex;\n  justify-content: space-between;\n  padding: 16px 24px;\n  background: #f6f3ff;\n}\n\na {\n  color: #6d28d9;\n}\n\nbody {\n  font-family: system-ui, sans-serif;\n  color: #1f2937;\n}\n\nh1,\nh2 {\n  color: #6d28d9;\n}\n\n.card {\n  background: #f6f3ff;\n}\n\n#contact {\n  text-align: center;\n}\n\nnav a {\n  text-decoration: none;\n}\n\nnav a:hover {\n  text-decoration: underline;\n}\n\nfooter {\n  text-align: center;\n}\n\n#about li {\n  font-weight: 600;\n}\n\n.card h3 {\n  color: #4c1d95;\n}\n\nfooter p {\n  color: #6b7280;\n}\n"
+  },
+  "solution": {
+    "index.html": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <title>Asha | Portfolio</title>\n  <link rel=\"stylesheet\" href=\"styles.css\">\n</head>\n<body>\n  <header>\n    <nav>\n      <a href=\"#\">Home</a>\n      <a href=\"#about\">About</a>\n      <a href=\"#projects\">Projects</a>\n      <a href=\"#contact\">Contact</a>\n    </nav>\n  </header>\n  <main>\n    <section id=\"about\">\n      <h1>Asha Rao</h1>\n      <p>Hi! I'm learning to build websites, one day at a time. This page is my first real project.</p>\n      <h2>Skills I'm learning</h2>\n      <ul>\n        <li>HTML</li>\n        <li>CSS</li>\n        <li>JavaScript</li>\n        <li>Git</li>\n      </ul>\n      <img src=\"https://picsum.photos/seed/portrait/400/400\" alt=\"Portrait of Asha smiling\">\n    </section>\n    <section id=\"projects\">\n      <h2>Projects</h2>\n      <article class=\"card\">\n        <h3>Navigation bar</h3>\n        <p>My first navbar, built with HTML and Flexbox.</p>\n        <a href=\"#\">View project</a>\n      </article>\n      <article class=\"card\">\n        <h3>Recipe page</h3>\n        <p>A tidy recipe page with lists, images and headings.</p>\n        <a href=\"#\">View project</a>\n      </article>\n      <article class=\"card\">\n        <h3>Task list</h3>\n        <p>A to-do app I am building with JavaScript.</p>\n        <a href=\"#\">View project</a>\n      </article>\n    </section>\n    <section id=\"contact\">\n      <h2>Contact</h2>\n      <p>Want to say hello or work together? Send me an email.</p>\n      <a href=\"mailto:asha@example.com\">Email me</a>\n    </section>\n  </main>\n  <footer>\n    <p>© 2026 Asha Rao</p>\n  </footer>\n</body>\n</html>\n",
+    "styles.css": "*,\n*::before,\n*::after {\n  box-sizing: border-box;\n}\n\nnav {\n  display: flex;\n  justify-content: space-between;\n  padding: 16px 24px;\n  background: #f6f3ff;\n}\n\na {\n  color: #6d28d9;\n}\n\nbody {\n  margin: 0;\n  font-family: system-ui, sans-serif;\n  color: #1f2937;\n}\n\nh1,\nh2 {\n  color: #6d28d9;\n}\n\nmain {\n  max-width: 960px;\n  margin: 0 auto;\n  padding: 24px;\n}\n\n.card {\n  background: #f6f3ff;\n  padding: 24px;\n  border: 1px solid #ddd6fe;\n  border-radius: 12px;\n  margin: 16px 0;\n}\n\n#contact {\n  text-align: center;\n}\n\nnav a {\n  text-decoration: none;\n}\n\nnav a:hover {\n  text-decoration: underline;\n}\n\nfooter {\n  text-align: center;\n  padding: 24px;\n}\n\n#about li {\n  font-weight: 600;\n}\n\n.card h3 {\n  color: #4c1d95;\n}\n\nfooter p {\n  color: #6b7280;\n}\n\nimg {\n  width: 200px;\n  border-radius: 50%;\n}\n\nsection {\n  margin-bottom: 48px;\n}\n"
+  }
+}

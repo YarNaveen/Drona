@@ -54,7 +54,7 @@ export type Check =
       attrs?: Record<string, string>;
       minCount?: number;
     }
-  | { kind: 'cssDeclaration'; file: string; selector: string; property: string; value?: string }
+  | { kind: 'cssDeclaration'; file: string; selector: string; property: string; value?: string; /** Only rules inside an @media whose condition contains this text, e.g. "max-width: 600px". */ media?: string }
   | { kind: 'all'; checks: Check[] };
 
 export interface WhyCard {

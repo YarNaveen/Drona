@@ -1,0 +1,455 @@
+{
+  "$schema": "../../../schema/lesson.schema.json",
+  "id": "web-fundamentals-day-13",
+  "track": "web-fundamentals",
+  "day": 13,
+  "title": "CSS Grid",
+  "summary": "Learn when to use Grid instead of Flexbox, then turn the projects area into a grid that adapts with no media query and build a two-to-four-column skills grid.",
+  "durationMinutes": 45,
+  "lecture": [
+    {
+      "id": "welcome",
+      "gesture": "wave",
+      "say": "Welcome to Day 13! Today you meet the most powerful layout tool in CSS: Grid. Flexbox has been a great friend, but Grid can do something it can't: control rows and columns at the same time. By the end of class, your project cards will rearrange themselves on any screen, without a single media query.",
+      "board": {
+        "kind": "title",
+        "heading": "Day 13 · CSS Grid",
+        "sub": "two directions · fr · gap · repeat(auto-fit, minmax())"
+      }
+    },
+    {
+      "id": "train-vs-waffle",
+      "gesture": "point",
+      "say": "Here's the big difference. Flexbox is like a train: carriages in one line, either a row or a column. Grid is like a waffle or a chessboard: rows and columns at the same time, and every item lands in a neat cell. Both are great, you just pick the right tool.",
+      "board": {
+        "kind": "analogy",
+        "heading": "Flexbox vs Grid",
+        "items": [
+          {
+            "icon": "🚂",
+            "title": "Flexbox = a train",
+            "text": "One direction at a time: a row OR a column. Perfect for a navbar."
+          },
+          {
+            "icon": "🧇",
+            "title": "Grid = a waffle",
+            "text": "Rows AND columns together, every item in its own neat cell."
+          },
+          {
+            "icon": "🗓️",
+            "title": "Like a calendar",
+            "text": "Seven columns, as many rows as you need. That is grid thinking."
+          }
+        ],
+        "punchline": "One direction? Flexbox. Two directions? Grid."
+      }
+    },
+    {
+      "id": "first-grid",
+      "gesture": "point",
+      "say": "To make a grid, you need two lines. Display grid turns a box into a grid container, and its children become grid items. Then grid template columns describes the columns: here, three columns, each 100 pixels wide. Gap adds space between the cells, not around the outside. Six items, three columns, so the grid makes two rows all by itself.",
+      "board": {
+        "kind": "live",
+        "heading": "Your first grid",
+        "language": "css",
+        "code": ".grid {\n  display: grid;\n  grid-template-columns: 100px 100px 100px;\n  gap: 12px;\n}",
+        "preview": "<style>body{font:14px system-ui;margin:0;padding:12px;background:#faf9ff}.grid div{background:#ede9fe;border:2px solid #c4b5fd;border-radius:8px;padding:10px;text-align:center;font-weight:600;color:#4c1d95}.grid{display:grid;grid-template-columns:100px 100px 100px;gap:12px}</style><div class=\"grid\"><div>1</div><div>2</div><div>3</div><div>4</div><div>5</div><div>6</div></div>",
+        "notes": [
+          {
+            "line": 2,
+            "text": "Turn on grid: children become cells"
+          },
+          {
+            "line": 3,
+            "text": "Three columns, 100px each"
+          },
+          {
+            "line": 4,
+            "text": "Space between cells, not around them"
+          }
+        ]
+      }
+    },
+    {
+      "id": "fr-unit",
+      "gesture": "point",
+      "say": "Fixed pixels don't stretch, so Grid gives us a special unit: f r, short for fraction. Think of the free space as a pizza. One f r, two f r, one f r means four slices in total: the middle column gets two slices, the others get one each. Resize the screen and the slices resize too.",
+      "board": {
+        "kind": "live",
+        "heading": "The fr unit: share the pizza",
+        "language": "css",
+        "code": ".grid {\n  display: grid;\n  grid-template-columns: 1fr 2fr 1fr;\n  gap: 12px;\n}",
+        "preview": "<style>body{font:14px system-ui;margin:0;padding:12px;background:#faf9ff}.grid div{background:#ede9fe;border:2px solid #c4b5fd;border-radius:8px;padding:10px;text-align:center;font-weight:600;color:#4c1d95}.grid{display:grid;grid-template-columns:1fr 2fr 1fr;gap:12px}</style><div class=\"grid\"><div>1fr</div><div>2fr 🍕🍕</div><div>1fr</div><div>1fr</div><div>2fr 🍕🍕</div><div>1fr</div></div>",
+        "notes": [
+          {
+            "line": 3,
+            "text": "4 slices: 1 + 2 + 1. The middle gets half"
+          }
+        ]
+      }
+    },
+    {
+      "id": "repeat",
+      "gesture": "point",
+      "say": "Typing one f r twelve times would be boring and easy to get wrong. So we use repeat. Repeat three comma one f r means: three columns, each one f r. Pro tip: this is the cleanest way to write equal columns, and you'll see it in almost every professional codebase.",
+      "board": {
+        "kind": "live",
+        "heading": "repeat(): no copy-paste",
+        "language": "css",
+        "code": ".grid {\n  display: grid;\n  /* same as 1fr 1fr 1fr */\n  grid-template-columns: repeat(3, 1fr);\n  gap: 12px;\n}",
+        "preview": "<style>body{font:14px system-ui;margin:0;padding:12px;background:#faf9ff}.grid div{background:#ede9fe;border:2px solid #c4b5fd;border-radius:8px;padding:10px;text-align:center;font-weight:600;color:#4c1d95}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}</style><div class=\"grid\"><div>1</div><div>2</div><div>3</div><div>4</div><div>5</div><div>6</div></div>",
+        "notes": [
+          {
+            "line": 4,
+            "text": "Three equal columns, written once"
+          }
+        ]
+      }
+    },
+    {
+      "id": "magic-line",
+      "gesture": "point",
+      "say": "Now the most famous line in CSS Grid. Let's read it in four parts. Repeat means: make some columns. Auto fit means: as many as will fit in the space. Min max 240 pixels, one f r means: each column is at least 240 pixels, and it may grow to share the leftover space. Put together, the grid decides the number of columns by itself!",
+      "board": {
+        "kind": "steps",
+        "heading": "Decoding the magic grid line",
+        "items": [
+          {
+            "icon": "🔁",
+            "label": "repeat(...)",
+            "detail": "Make columns from one pattern"
+          },
+          {
+            "icon": "🤖",
+            "label": "auto-fit",
+            "detail": "As many columns as fit the space"
+          },
+          {
+            "icon": "📏",
+            "label": "minmax(240px, 1fr)",
+            "detail": "At least 240px wide, can grow"
+          },
+          {
+            "icon": "✨",
+            "label": "Result",
+            "detail": "Columns adapt, no media query"
+          }
+        ]
+      }
+    },
+    {
+      "id": "magic-live",
+      "gesture": "point",
+      "say": "Here it is in action. In this demo I used a minimum of 100 pixels so you can see several columns inside this small frame. Narrow screen: fewer columns. Wide screen: more columns. The items wrap into new rows automatically, and every column stays the same width.",
+      "board": {
+        "kind": "live",
+        "heading": "Columns that adapt by themselves",
+        "language": "css",
+        "code": ".grid {\n  display: grid;\n  grid-template-columns:\n    repeat(auto-fit, minmax(100px, 1fr));\n  gap: 12px;\n}",
+        "preview": "<style>body{font:14px system-ui;margin:0;padding:12px;background:#faf9ff}.grid div{background:#ede9fe;border:2px solid #c4b5fd;border-radius:8px;padding:10px;text-align:center;font-weight:600;color:#4c1d95}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:12px}.half{width:200px;margin-top:12px;border-top:2px dashed #8b5cf6;padding-top:8px}small{color:#6d28d9;font-weight:700}</style><small>Wide space</small><div class=\"grid\"><div>1</div><div>2</div><div>3</div><div>4</div><div>5</div><div>6</div></div><div class=\"half\"><small>Narrow space, same CSS</small><div class=\"grid\"><div>1</div><div>2</div><div>3</div><div>4</div><div>5</div><div>6</div></div></div>",
+        "notes": [
+          {
+            "line": 4,
+            "text": "At least 100px each, as many as fit"
+          },
+          {
+            "line": 5,
+            "text": "Rows appear automatically"
+          }
+        ]
+      }
+    },
+    {
+      "id": "compare",
+      "gesture": "point",
+      "say": "Compare yesterday's project layout with today's. On the left, Flexbox needs a base rule plus a media query plus card sizes. On the right, Grid does the same job in one rule. Less code means fewer bugs, and that's a pro habit worth having.",
+      "board": {
+        "kind": "compare",
+        "heading": "Flexbox + @media vs Grid alone",
+        "left": {
+          "label": "Flexbox (yesterday)",
+          "code": ".projects {\n  display: flex;\n  flex-direction: column;\n}\n@media (min-width: 768px) {\n  .projects { flex-direction: row;\n    flex-wrap: wrap; }\n  .card { flex: 1 1 240px; }\n}",
+          "caption": "Three rules and a breakpoint."
+        },
+        "right": {
+          "label": "Grid (today)",
+          "code": ".projects {\n  display: grid;\n  grid-template-columns:\n    repeat(auto-fit, minmax(240px, 1fr));\n  gap: 1.5rem;\n}",
+          "caption": "One rule. Adapts to every screen."
+        }
+      }
+    },
+    {
+      "id": "quiz",
+      "say": "Quick check! What does one f r mean in a grid? The answer is: one fraction of the free space. If there are three columns of one f r each, every column gets one third.",
+      "board": {
+        "kind": "quiz",
+        "heading": "Quick check!",
+        "question": "What does 1fr mean in grid-template-columns?",
+        "options": [
+          "1 pixel",
+          "One fraction of the free space",
+          "One font size"
+        ],
+        "answer": 1,
+        "explain": "fr = fraction. The free space is shared out in slices, like a pizza."
+      }
+    },
+    {
+      "id": "todays-css",
+      "gesture": "point",
+      "say": "Here's everything we'll write today. The projects become an adaptive grid. And your skills list becomes a neat grid of chips: two columns on phones, four on bigger screens.",
+      "board": {
+        "kind": "code",
+        "heading": "Today's CSS",
+        "language": "css",
+        "code": ".projects {\n  display: grid;\n  grid-template-columns:\n    repeat(auto-fit, minmax(240px, 1fr));\n}\n\n.skills {\n  display: grid;\n  grid-template-columns: repeat(2, 1fr);\n}\n\n@media (min-width: 768px) {\n  .skills { grid-template-columns: repeat(4, 1fr); }\n}",
+        "notes": [
+          {
+            "line": 2,
+            "text": "Projects: an adaptive grid"
+          },
+          {
+            "line": 9,
+            "text": "Skills: two columns on phones"
+          },
+          {
+            "line": 13,
+            "text": "Four columns from 768px up"
+          }
+        ]
+      }
+    },
+    {
+      "id": "mission",
+      "gesture": "celebrate",
+      "say": "Your turn! You'll swap Flexbox for Grid in the projects area, delete the code you no longer need, and build a skills grid. Pro tip: in interviews, people often ask when to use Flexbox and when to use Grid. Now you have the answer: one direction or two. Let's go to the lab!",
+      "board": {
+        "kind": "bullets",
+        "heading": "Your mission today",
+        "items": [
+          "Turn .projects into a grid",
+          "Add the auto-fit, minmax magic line",
+          "Delete the Flexbox code you no longer need",
+          "Build a skills grid: 2 columns, then 4",
+          "Resize and watch the columns adapt"
+        ]
+      }
+    }
+  ],
+  "steps": [
+    {
+      "stepId": "projects-grid",
+      "title": "Turn the projects into a grid",
+      "instruction": "In the normal .projects rule, change display: flex; to display: grid; and delete the flex-direction: column; line.",
+      "targetApp": "vscode",
+      "file": "styles.css",
+      "expectedCode": ".projects {\n  display: grid;\n  gap: 1.5rem;\n}",
+      "whyTitle": "Why Grid for the projects?",
+      "whyExplanation": "Cards sit in rows AND columns, which is two directions: exactly the job Grid was made for. gap still works the same way, so you keep it.",
+      "check": {
+        "kind": "cssDeclaration",
+        "file": "styles.css",
+        "selector": ".projects",
+        "property": "display",
+        "value": "grid"
+      }
+    },
+    {
+      "stepId": "projects-columns",
+      "title": "Add the magic line",
+      "instruction": "In the .projects rule, add grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));",
+      "targetApp": "vscode",
+      "file": "styles.css",
+      "expectedCode": "  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));",
+      "whyTitle": "What does this line do?",
+      "whyExplanation": "It makes as many columns as fit, each at least 240px and sharing any leftover space. A phone gets one column, a laptop gets three, and you wrote zero media queries.",
+      "check": {
+        "kind": "cssDeclaration",
+        "file": "styles.css",
+        "selector": ".projects",
+        "property": "grid-template-columns",
+        "value": "repeat(auto-fit, minmax(240px, 1fr))"
+      }
+    },
+    {
+      "stepId": "remove-old-flex",
+      "title": "Delete the Flexbox leftovers",
+      "instruction": "Inside @media (min-width: 768px), delete the whole .projects rule and the flex: 1 1 240px; line from the .card rule. Keep the .card padding.",
+      "targetApp": "vscode",
+      "file": "styles.css",
+      "expectedCode": "  .card {\n    padding: 1.5rem;\n  }",
+      "whyTitle": "Why delete working code?",
+      "whyExplanation": "Grid now sizes the cards, so those lines do nothing. Pro tip: senior developers love deleting code. Every line you remove is a line nobody has to understand later.",
+      "check": {
+        "kind": "contains",
+        "file": "styles.css",
+        "pattern": "^(?![\\s\\S]*flex\\s*:\\s*1\\s+1\\s+240px)",
+        "hint": "There is still a flex: 1 1 240px; line in styles.css. Delete it from the .card rule inside the media query."
+      }
+    },
+    {
+      "stepId": "skills-class",
+      "title": "Name the skills list",
+      "instruction": "In index.html, give the <ul> in the About section a class: <ul class=\"skills\">",
+      "targetApp": "vscode",
+      "file": "index.html",
+      "expectedCode": "<ul class=\"skills\">",
+      "whyTitle": "Why a class and not just ul?",
+      "whyExplanation": "A ul selector would style every list on the site, even ones you add later. A class targets exactly this list. Name classes by what they are (skills), not how they look (purple-boxes).",
+      "check": {
+        "kind": "htmlElement",
+        "file": "index.html",
+        "tag": "ul",
+        "attrs": {
+          "class": "skills"
+        }
+      }
+    },
+    {
+      "stepId": "skills-grid",
+      "title": "Make the skills a grid",
+      "instruction": "In styles.css, before the .projects rule, add a .skills rule with display: grid;",
+      "targetApp": "vscode",
+      "file": "styles.css",
+      "expectedCode": ".skills {\n  display: grid;\n}",
+      "whyTitle": "Why a grid for a list?",
+      "whyExplanation": "Four skills in a tall column waste space. A grid lays them out as tidy tiles, and the list is still a real list, so screen readers still announce \"list, 4 items\".",
+      "check": {
+        "kind": "cssDeclaration",
+        "file": "styles.css",
+        "selector": ".skills",
+        "property": "display",
+        "value": "grid"
+      }
+    },
+    {
+      "stepId": "skills-two-columns",
+      "title": "Two columns on phones",
+      "instruction": "In the .skills rule, add grid-template-columns: repeat(2, 1fr);",
+      "targetApp": "vscode",
+      "file": "styles.css",
+      "expectedCode": "  grid-template-columns: repeat(2, 1fr);",
+      "whyTitle": "Why exactly two?",
+      "whyExplanation": "Here you want control: always a neat 2 by 2 square on phones. repeat(2, 1fr) means two equal columns. auto-fit is great for cards; a fixed count is great for small tiles.",
+      "check": {
+        "kind": "cssDeclaration",
+        "file": "styles.css",
+        "selector": ".skills",
+        "property": "grid-template-columns",
+        "value": "repeat(2, 1fr)"
+      }
+    },
+    {
+      "stepId": "skills-four-columns",
+      "title": "Four columns on bigger screens",
+      "instruction": "Inside @media (min-width: 768px), add a .skills rule with grid-template-columns: repeat(4, 1fr);",
+      "targetApp": "vscode",
+      "file": "styles.css",
+      "expectedCode": "  .skills {\n    grid-template-columns: repeat(4, 1fr);\n  }",
+      "whyTitle": "Why a media query here, if Grid adapts?",
+      "whyExplanation": "auto-fit adapts on its own, but here you chose an exact layout: 2 by 2 on phones, one row of 4 on bigger screens. Grid and media queries are teammates, not rivals.",
+      "check": {
+        "kind": "cssDeclaration",
+        "file": "styles.css",
+        "selector": ".skills",
+        "property": "grid-template-columns",
+        "value": "repeat(4, 1fr)",
+        "media": "min-width: 768px"
+      }
+    },
+    {
+      "stepId": "skills-gap",
+      "title": "Space between the tiles",
+      "instruction": "In the normal .skills rule, add gap: 0.75rem;",
+      "targetApp": "vscode",
+      "file": "styles.css",
+      "expectedCode": "  gap: 0.75rem;",
+      "whyTitle": "Why gap instead of margin?",
+      "whyExplanation": "gap only adds space between cells, never on the outer edges, so the grid stays lined up with the rest of the page. No margin maths needed.",
+      "check": {
+        "kind": "cssDeclaration",
+        "file": "styles.css",
+        "selector": ".skills",
+        "property": "gap",
+        "value": "0.75rem"
+      }
+    },
+    {
+      "stepId": "test-widths",
+      "title": "Watch the grid adapt",
+      "instruction": "Open the Live Preview and slowly drag it from narrow to wide. Watch the project cards go from 1 column to 2 to 3, and the skills jump from 2 columns to 4 at 768px.",
+      "targetApp": "browser",
+      "uiTarget": "livePreview",
+      "file": "index.html",
+      "whyTitle": "Why drag slowly?",
+      "whyExplanation": "You will see the exact moments auto-fit adds a column. Pro tip: open DevTools, click the small \"grid\" badge next to .projects, and the browser draws the grid lines for you.",
+      "check": {
+        "kind": "manual"
+      }
+    }
+  ],
+  "homework": {
+    "title": "Grid it your way",
+    "brief": "Your projects and skills are now grids. Practise the idea on your own, no code given. Drona checks each task as you type.",
+    "tasks": [
+      {
+        "id": "no-bullets",
+        "text": "Remove the bullet points and the default left padding from the skills list.",
+        "hint": "Lists have a property that controls their bullet style. Setting it to none hides them. Padding 0 removes the indent.",
+        "file": "styles.css",
+        "check": {
+          "kind": "cssDeclaration",
+          "file": "styles.css",
+          "selector": ".skills",
+          "property": "list-style",
+          "value": "none"
+        }
+      },
+      {
+        "id": "skill-chips",
+        "text": "Turn each skill into a chip: give every skill item inside the skills list a soft background colour, some padding and rounded corners.",
+        "hint": "You need a selector for the li items inside .skills: write the class, a space, then the tag name.",
+        "file": "styles.css",
+        "check": {
+          "kind": "cssDeclaration",
+          "file": "styles.css",
+          "selector": ".skills li",
+          "property": "background"
+        }
+      },
+      {
+        "id": "card-grid",
+        "text": "Use grid inside each project card too, so its title, text and link are spaced evenly with a gap.",
+        "hint": "A grid can live inside a grid item. In the normal .card rule, turn on grid and add a small gap.",
+        "file": "styles.css",
+        "check": {
+          "kind": "cssDeclaration",
+          "file": "styles.css",
+          "selector": ".card",
+          "property": "gap"
+        }
+      },
+      {
+        "id": "wider-gap",
+        "text": "On screens 768px and wider, give the project grid a bigger gap than on phones.",
+        "hint": "Add a .projects rule back inside your min-width media query, with just one property.",
+        "file": "styles.css",
+        "check": {
+          "kind": "cssDeclaration",
+          "file": "styles.css",
+          "selector": ".projects",
+          "property": "gap",
+          "media": "min-width: 768px"
+        }
+      }
+    ]
+  },
+  "starter": {
+    "index.html": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <title>Asha | Portfolio</title>\n  <link rel=\"stylesheet\" href=\"styles.css\">\n</head>\n<body>\n  <header>\n    <nav>\n      <a href=\"#\">Home</a>\n      <a href=\"#about\">About</a>\n      <a href=\"#projects\">Projects</a>\n      <a href=\"#contact\">Contact</a>\n    </nav>\n  </header>\n\n  <main>\n    <section id=\"about\">\n      <h1>Hi, I'm Asha</h1>\n      <p>I'm learning web development one day at a time, and this site is where I show what I build.</p>\n      <h2>Skills I'm learning</h2>\n      <ul>\n        <li>HTML</li>\n        <li>CSS</li>\n        <li>Flexbox</li>\n        <li>Responsive design</li>\n      </ul>\n      <img src=\"https://picsum.photos/seed/portrait/400/400\" alt=\"Portrait of Asha\">\n    </section>\n\n    <section id=\"projects\">\n      <h2>Projects</h2>\n      <div class=\"projects\">\n        <article class=\"card\">\n          <h3>Weather app</h3>\n          <p>Shows today's forecast for any city you type in.</p>\n          <a href=\"#\">View project</a>\n        </article>\n        <article class=\"card\">\n          <h3>Recipe book</h3>\n          <p>A collection of my family's favourite recipes.</p>\n          <a href=\"#\">View project</a>\n        </article>\n        <article class=\"card\">\n          <h3>Task list</h3>\n          <p>A simple to-do list that remembers your tasks.</p>\n          <a href=\"#\">View project</a>\n        </article>\n      </div>\n    </section>\n\n    <section id=\"contact\">\n      <h2>Contact</h2>\n      <p>Want to work together or just say hi? Send me an email.</p>\n      <a class=\"btn\" href=\"mailto:asha@example.com\">Email me</a>\n    </section>\n  </main>\n\n  <footer>\n    <p>© 2025 Asha</p>\n  </footer>\n</body>\n</html>\n",
+    "styles.css": "*, *::before, *::after {\n  box-sizing: border-box;\n}\n\n:root {\n  --brand: #6d28d9;\n  --text: #1c1830;\n  --bg: #faf9ff;\n  --card: #ffffff;\n}\n\nbody {\n  margin: 0;\n  font-family: system-ui, sans-serif;\n  color: var(--text);\n  background: var(--bg);\n  line-height: 1.6;\n}\n\nh1 {\n  font-size: clamp(1.75rem, 5vw, 2.75rem);\n}\n\nh2 {\n  font-size: clamp(1.375rem, 3vw, 1.75rem);\n}\n\nheader {\n  background: #f6f3ff;\n}\n\nnav {\n  display: flex;\n  flex-direction: column;\n  align-items: center;\n  gap: 0.5rem;\n  padding: 1rem 1.5rem;\n}\n\na {\n  color: var(--brand);\n}\n\nmain {\n  max-width: 960px;\n  margin: 0 auto;\n  padding: 1rem;\n}\n\n.projects {\n  display: flex;\n  flex-direction: column;\n  gap: 1.5rem;\n}\n\n.card {\n  padding: 1rem;\n  border-radius: 12px;\n  background: var(--card);\n  box-shadow: 0 2px 8px rgba(0,0,0,0.08);\n  transition: transform 0.2s;\n}\n\n.card:hover {\n  transform: translateY(-2px);\n}\n\n.btn {\n  display: block;\n  text-align: center;\n  padding: 10px 18px;\n  border-radius: 8px;\n  background: var(--brand);\n  color: #fff;\n  text-decoration: none;\n}\n\n.btn:hover {\n  opacity: 0.9;\n}\n\n/* Tablets and up: 768px and wider */\n@media (min-width: 768px) {\n  nav {\n    flex-direction: row;\n    justify-content: space-between;\n  }\n\n  main {\n    padding: 1.5rem;\n  }\n\n  .projects {\n    flex-direction: row;\n    flex-wrap: wrap;\n  }\n\n  .card {\n    flex: 1 1 240px;\n    padding: 1.5rem;\n  }\n\n  .btn {\n    display: inline-block;\n  }\n}\n\n/* Big screens: 1200px and wider */\n@media (min-width: 1200px) {\n  main {\n    max-width: 1100px;\n  }\n}\n"
+  },
+  "solution": {
+    "index.html": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <title>Asha | Portfolio</title>\n  <link rel=\"stylesheet\" href=\"styles.css\">\n</head>\n<body>\n  <header>\n    <nav>\n      <a href=\"#\">Home</a>\n      <a href=\"#about\">About</a>\n      <a href=\"#projects\">Projects</a>\n      <a href=\"#contact\">Contact</a>\n    </nav>\n  </header>\n\n  <main>\n    <section id=\"about\">\n      <h1>Hi, I'm Asha</h1>\n      <p>I'm learning web development one day at a time, and this site is where I show what I build.</p>\n      <h2>Skills I'm learning</h2>\n      <ul class=\"skills\">\n        <li>HTML</li>\n        <li>CSS</li>\n        <li>Flexbox</li>\n        <li>Responsive design</li>\n      </ul>\n      <img src=\"https://picsum.photos/seed/portrait/400/400\" alt=\"Portrait of Asha\">\n    </section>\n\n    <section id=\"projects\">\n      <h2>Projects</h2>\n      <div class=\"projects\">\n        <article class=\"card\">\n          <h3>Weather app</h3>\n          <p>Shows today's forecast for any city you type in.</p>\n          <a href=\"#\">View project</a>\n        </article>\n        <article class=\"card\">\n          <h3>Recipe book</h3>\n          <p>A collection of my family's favourite recipes.</p>\n          <a href=\"#\">View project</a>\n        </article>\n        <article class=\"card\">\n          <h3>Task list</h3>\n          <p>A simple to-do list that remembers your tasks.</p>\n          <a href=\"#\">View project</a>\n        </article>\n      </div>\n    </section>\n\n    <section id=\"contact\">\n      <h2>Contact</h2>\n      <p>Want to work together or just say hi? Send me an email.</p>\n      <a class=\"btn\" href=\"mailto:asha@example.com\">Email me</a>\n    </section>\n  </main>\n\n  <footer>\n    <p>© 2025 Asha</p>\n  </footer>\n</body>\n</html>\n",
+    "styles.css": "*, *::before, *::after {\n  box-sizing: border-box;\n}\n\n:root {\n  --brand: #6d28d9;\n  --text: #1c1830;\n  --bg: #faf9ff;\n  --card: #ffffff;\n}\n\nbody {\n  margin: 0;\n  font-family: system-ui, sans-serif;\n  color: var(--text);\n  background: var(--bg);\n  line-height: 1.6;\n}\n\nh1 {\n  font-size: clamp(1.75rem, 5vw, 2.75rem);\n}\n\nh2 {\n  font-size: clamp(1.375rem, 3vw, 1.75rem);\n}\n\nheader {\n  background: #f6f3ff;\n}\n\nnav {\n  display: flex;\n  flex-direction: column;\n  align-items: center;\n  gap: 0.5rem;\n  padding: 1rem 1.5rem;\n}\n\na {\n  color: var(--brand);\n}\n\nmain {\n  max-width: 960px;\n  margin: 0 auto;\n  padding: 1rem;\n}\n\n.skills {\n  display: grid;\n  grid-template-columns: repeat(2, 1fr);\n  gap: 0.75rem;\n  list-style: none;\n  padding: 0;\n}\n\n.skills li {\n  background: #ede9fe;\n  padding: 0.5rem 0.75rem;\n  border-radius: 8px;\n  text-align: center;\n}\n\n.projects {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));\n  gap: 1.5rem;\n}\n\n.card {\n  display: grid;\n  gap: 0.5rem;\n  padding: 1rem;\n  border-radius: 12px;\n  background: var(--card);\n  box-shadow: 0 2px 8px rgba(0,0,0,0.08);\n  transition: transform 0.2s;\n}\n\n.card:hover {\n  transform: translateY(-2px);\n}\n\n.btn {\n  display: block;\n  text-align: center;\n  padding: 10px 18px;\n  border-radius: 8px;\n  background: var(--brand);\n  color: #fff;\n  text-decoration: none;\n}\n\n.btn:hover {\n  opacity: 0.9;\n}\n\n/* Tablets and up: 768px and wider */\n@media (min-width: 768px) {\n  nav {\n    flex-direction: row;\n    justify-content: space-between;\n  }\n\n  main {\n    padding: 1.5rem;\n  }\n\n  .skills {\n    grid-template-columns: repeat(4, 1fr);\n  }\n\n  .projects {\n    gap: 2rem;\n  }\n\n  .card {\n    padding: 1.5rem;\n  }\n\n  .btn {\n    display: inline-block;\n  }\n}\n\n/* Big screens: 1200px and wider */\n@media (min-width: 1200px) {\n  main {\n    max-width: 1100px;\n  }\n}\n"
+  }
+}

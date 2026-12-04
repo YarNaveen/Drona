@@ -1,0 +1,471 @@
+{
+  "$schema": "../../../schema/lesson.schema.json",
+  "id": "web-fundamentals-day-11",
+  "track": "web-fundamentals",
+  "day": 11,
+  "title": "Media queries",
+  "summary": "Make the portfolio phone friendly: understand the viewport tag, write your first @media (max-width: 600px) query and stack the nav and project cards on small screens.",
+  "durationMinutes": 45,
+  "lecture": [
+    {
+      "id": "welcome",
+      "gesture": "wave",
+      "say": "Welcome to Module 3, responsive design! Until now, your portfolio looked great on a laptop. Today we make it look great on a phone too. By the end of class, your page will rearrange itself when the screen gets small, like a polite guest making room on the sofa.",
+      "board": {
+        "kind": "title",
+        "heading": "Day 11 · Media queries",
+        "sub": "phones first-class · viewport tag · @media · breakpoints"
+      }
+    },
+    {
+      "id": "why-phones",
+      "gesture": "point",
+      "say": "Why bother? Because most people who visit websites today are holding a phone. A recruiter who gets your link will probably open it on the bus, on a small screen. So a good web page behaves like water: it takes the shape of whatever glass you pour it into.",
+      "board": {
+        "kind": "analogy",
+        "heading": "Why phones matter",
+        "items": [
+          {
+            "icon": "📱",
+            "title": "Most visitors",
+            "text": "More than half of all web visits come from phones, not laptops."
+          },
+          {
+            "icon": "👀",
+            "title": "First impression",
+            "text": "A recruiter opens your link on the bus. Squished page? Next candidate."
+          },
+          {
+            "icon": "💧",
+            "title": "Be like water",
+            "text": "Water fits any glass. A responsive page fits any screen."
+          }
+        ],
+        "punchline": "Responsive design = one page that looks right on every screen size."
+      }
+    },
+    {
+      "id": "the-problem",
+      "gesture": "point",
+      "say": "Here is our problem, live. This little frame is a phone, about as wide as a real one. Our nav is a flex row, so all four links try to squeeze onto one line, and they spill off the edge. The cards get squeezed too. Nothing is broken in the code, it simply wasn't designed for small screens yet.",
+      "board": {
+        "kind": "live",
+        "heading": "A desktop layout on a phone",
+        "language": "css",
+        "code": "nav {\n  display: flex;\n  justify-content: space-between;\n  gap: 24px;\n}",
+        "preview": "<style>body{font:14px system-ui;margin:0;padding:12px;background:#f6f3ff;display:flex;gap:14px;align-items:flex-start}.phone{width:170px;height:290px;border:3px solid #1c1830;border-radius:18px;overflow:hidden;background:#fff;padding:8px}.lbl{font-weight:700;font-size:12px;margin-bottom:6px;color:#6d28d9}nav{display:flex;justify-content:space-between;gap:24px;white-space:nowrap;background:#f6f3ff;padding:6px}a{color:#6d28d9}.row{display:flex;gap:6px;margin-top:10px}.c{flex:0 0 90px;height:70px;background:#ede9fe;border-radius:8px;padding:4px;font-size:11px}</style><div class=\"phone\"><div class=\"lbl\">Our page on a phone</div><nav><a>Home</a><a>About</a><a>Projects</a><a>Contact</a></nav><div class=\"row\"><div class=\"c\">Weather app</div><div class=\"c\">Recipe book</div><div class=\"c\">Task list</div></div></div>",
+        "notes": [
+          {
+            "line": 2,
+            "text": "A row: great on a laptop, cramped on a phone"
+          },
+          {
+            "line": 4,
+            "text": "The links spill off the right edge"
+          }
+        ]
+      }
+    },
+    {
+      "id": "viewport-tag",
+      "gesture": "point",
+      "say": "Before any CSS, one tag in the head matters a lot: the viewport meta tag. Without it, phones pretend to be a big desktop screen and shrink your whole page down, so the text becomes tiny. With it, the phone says: my width is my real width, show the page at normal size. You already have it from Day 1, and now you know why.",
+      "board": {
+        "kind": "live",
+        "heading": "The viewport tag: no more tiny text",
+        "language": "html",
+        "code": "<meta name=\"viewport\"\n  content=\"width=device-width, initial-scale=1.0\">",
+        "preview": "<style>body{font:14px system-ui;margin:0;padding:12px;background:#f6f3ff;display:flex;gap:14px;align-items:flex-start}.phone{width:170px;height:290px;border:3px solid #1c1830;border-radius:18px;overflow:hidden;background:#fff;padding:8px}.lbl{font-weight:700;font-size:12px;margin-bottom:6px;color:#6d28d9}.phone{height:200px}.tiny{font-size:6px}.ok{font-size:14px}</style><div class=\"phone\"><div class=\"lbl\">Without the tag</div><div class=\"tiny\"><b>Hi, I'm Asha</b><br>I'm learning web development one day at a time, and this site is where I show what I build. Zoom in to read me!</div></div><div class=\"phone\"><div class=\"lbl\">With the tag</div><div class=\"ok\"><b>Hi, I'm Asha</b><br>I'm learning web development one day at a time.</div></div>",
+        "notes": [
+          {
+            "line": 1,
+            "text": "A note to the browser, lives in the head"
+          },
+          {
+            "line": 2,
+            "text": "Use the real screen width, no zooming out"
+          }
+        ]
+      }
+    },
+    {
+      "id": "how-media-works",
+      "gesture": "point",
+      "say": "A media query is a question you ask the browser. First, the browser measures how wide the screen is. Then it reads your question, for example: is the screen 600 pixels wide or less? If the answer is yes, it applies the CSS rules inside. If the answer is no, it skips them completely, as if they weren't there.",
+      "board": {
+        "kind": "steps",
+        "heading": "How a media query works",
+        "items": [
+          {
+            "icon": "📏",
+            "label": "Browser measures",
+            "detail": "How wide is this screen right now?"
+          },
+          {
+            "icon": "❓",
+            "label": "Reads your question",
+            "detail": "Is it 600px wide or less?"
+          },
+          {
+            "icon": "✅",
+            "label": "Yes: apply rules",
+            "detail": "The CSS inside @media switches on"
+          },
+          {
+            "icon": "🚫",
+            "label": "No: skip them",
+            "detail": "The rules inside are ignored"
+          }
+        ]
+      }
+    },
+    {
+      "id": "media-live",
+      "gesture": "point",
+      "say": "Here's the real syntax. The at sign media starts the question, and the condition goes in round brackets. Inside the curly braces, you write normal CSS rules, just like you always do. This preview frame is narrower than 600 pixels, so the rule is switched on and the links stack in a column. Pro tip: always put media queries after your normal rules, because in CSS, later rules win.",
+      "board": {
+        "kind": "live",
+        "heading": "@media in action",
+        "language": "css",
+        "code": "nav {\n  display: flex;\n  gap: 16px;\n}\n\n@media (max-width: 600px) {\n  nav {\n    flex-direction: column;\n    align-items: center;\n  }\n}",
+        "preview": "<style>body{font:16px system-ui;margin:0;padding:12px;background:#faf9ff}nav{display:flex;gap:16px;background:#f6f3ff;padding:12px;border-radius:10px}a{color:#6d28d9}@media (max-width:600px){nav{flex-direction:column;align-items:center}}p{font-size:13px;color:#555}</style><p>This frame is under 600px wide, so the media query is ON:</p><nav><a href=\"#\">Home</a><a href=\"#\">About</a><a href=\"#\">Projects</a><a href=\"#\">Contact</a></nav>",
+        "notes": [
+          {
+            "line": 6,
+            "text": "The question: 600px wide or narrower?"
+          },
+          {
+            "line": 8,
+            "text": "Yes? Stack the links top to bottom"
+          },
+          {
+            "line": 9,
+            "text": "And centre them"
+          }
+        ]
+      }
+    },
+    {
+      "id": "breakpoints",
+      "gesture": "point",
+      "say": "The width in your question is called a breakpoint: the point where the layout switches. Common ones are around 600 pixels for phones and 1024 for tablets. But here's a pro tip that interviewers love: choose breakpoints where your design starts to look bad, not for one specific phone model. New phones come out every year, your design doesn't care.",
+      "board": {
+        "kind": "analogy",
+        "heading": "Breakpoints: where the layout switches",
+        "items": [
+          {
+            "icon": "📱",
+            "title": "Up to ~600px",
+            "text": "Phones. One column, big tap targets, stacked menus."
+          },
+          {
+            "icon": "📲",
+            "title": "~600 to 1024px",
+            "text": "Tablets. Room for two columns."
+          },
+          {
+            "icon": "💻",
+            "title": "Above ~1024px",
+            "text": "Laptops and desktops. Rows, side by side, lots of air."
+          }
+        ],
+        "punchline": "Pick breakpoints where YOUR design breaks, not for a specific phone."
+      }
+    },
+    {
+      "id": "stack-cards",
+      "gesture": "point",
+      "say": "The same trick works for our project cards. On a phone, the projects container switches to a column, so each card gets the full width. There's one sneaky detail. In a column, flex basis controls height instead of width, so we reset it to auto. Otherwise every card would be 240 pixels tall, like a very serious skyscraper.",
+      "board": {
+        "kind": "live",
+        "heading": "Stacking the cards on phones",
+        "language": "css",
+        "code": "@media (max-width: 600px) {\n  .projects {\n    flex-direction: column;\n  }\n\n  .card {\n    flex-basis: auto;\n  }\n}",
+        "preview": "<style>body{font:15px system-ui;margin:0;padding:12px;background:#faf9ff}.projects{display:flex;flex-wrap:wrap;gap:12px}.card{flex:1 1 240px;padding:12px;border-radius:10px;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.08)}h3{margin:0 0 4px}p{margin:0;font-size:13px}@media (max-width:600px){.projects{flex-direction:column}.card{flex-basis:auto}}</style><div class=\"projects\"><div class=\"card\"><h3>Weather app</h3><p>Today's forecast for any city.</p></div><div class=\"card\"><h3>Recipe book</h3><p>Family favourites.</p></div><div class=\"card\"><h3>Task list</h3><p>Remembers your tasks.</p></div></div>",
+        "notes": [
+          {
+            "line": 3,
+            "text": "Cards go top to bottom, full width"
+          },
+          {
+            "line": 7,
+            "text": "In a column, basis = height. Reset it!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "quiz",
+      "say": "Quick check! When does the CSS inside at media, max-width 600 pixels, apply? The answer is: on screens 600 pixels wide or narrower. Max width means up to this width and not more.",
+      "board": {
+        "kind": "quiz",
+        "heading": "Quick check!",
+        "question": "When does the CSS inside @media (max-width: 600px) apply?",
+        "options": [
+          "Only on screens wider than 600px",
+          "On screens 600px wide or narrower",
+          "Only on iPhones"
+        ],
+        "answer": 1,
+        "explain": "max-width means \"up to this width\". At 600px or less, the rules switch on."
+      }
+    },
+    {
+      "id": "todays-css",
+      "gesture": "point",
+      "say": "Here's the heart of what we'll write today. One media query at the bottom of styles.css, with a few rules inside. Each one fixes one phone problem we saw: the nav, the cards, the big heading and the padding.",
+      "board": {
+        "kind": "code",
+        "heading": "Today's phone styles",
+        "language": "css",
+        "code": "@media (max-width: 600px) {\n  nav { flex-direction: column; gap: 8px; }\n  .projects { flex-direction: column; }\n  .card { flex-basis: auto; }\n  h1 { font-size: 28px; }\n  main { padding: 16px; }\n}",
+        "notes": [
+          {
+            "line": 1,
+            "text": "Only for screens 600px or narrower"
+          },
+          {
+            "line": 2,
+            "text": "Stack the nav links"
+          },
+          {
+            "line": 3,
+            "text": "Stack the project cards"
+          },
+          {
+            "line": 5,
+            "text": "A smaller heading that fits"
+          },
+          {
+            "line": 6,
+            "text": "Less padding: every pixel counts on a phone"
+          }
+        ]
+      }
+    },
+    {
+      "id": "mission",
+      "gesture": "celebrate",
+      "say": "Time to make your portfolio phone friendly! You'll write one media query and fill it, step by step, and I'll check every line. Pro tip: real developers test on a narrow screen after every change, so we will too. Let's go to the lab!",
+      "board": {
+        "kind": "bullets",
+        "heading": "Your mission today",
+        "items": [
+          "Check the viewport tag is in place",
+          "Add @media (max-width: 600px) to styles.css",
+          "Stack the nav and the project cards",
+          "Shrink the heading and the padding for phones",
+          "Test your page at a narrow width"
+        ]
+      }
+    }
+  ],
+  "steps": [
+    {
+      "stepId": "check-viewport",
+      "title": "Check the viewport tag",
+      "instruction": "Open index.html and find the meta tag with name=\"viewport\" inside <head>. If it is missing, add it exactly as shown.",
+      "targetApp": "vscode",
+      "file": "index.html",
+      "expectedCode": "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">",
+      "whyTitle": "Why does this one tag matter so much?",
+      "whyExplanation": "Without it, phones pretend to be a 980px-wide desktop and shrink your page until the text is tiny. Your media queries would never even switch on. Pro tip: it belongs on every page you ever build.",
+      "check": {
+        "kind": "htmlElement",
+        "file": "index.html",
+        "tag": "meta",
+        "attrs": {
+          "name": "viewport"
+        }
+      }
+    },
+    {
+      "stepId": "add-media-query",
+      "title": "Add your first media query",
+      "instruction": "At the very bottom of styles.css, add @media (max-width: 600px) { } and, inside it, a nav rule with flex-direction: column;",
+      "targetApp": "vscode",
+      "file": "styles.css",
+      "expectedCode": "@media (max-width: 600px) {\n  nav {\n    flex-direction: column;\n  }\n}",
+      "whyTitle": "Why at the bottom of the file?",
+      "whyExplanation": "When two rules disagree, the later one wins. Putting the media query last means its phone styles override the normal nav rule, but only when the screen is narrow.",
+      "check": {
+        "kind": "cssDeclaration",
+        "file": "styles.css",
+        "selector": "nav",
+        "property": "flex-direction",
+        "value": "column",
+        "media": "max-width: 600px"
+      }
+    },
+    {
+      "stepId": "center-nav",
+      "title": "Centre the stacked links",
+      "instruction": "In the nav rule inside the media query, add align-items: center; and gap: 8px;",
+      "targetApp": "vscode",
+      "file": "styles.css",
+      "expectedCode": "  nav {\n    flex-direction: column;\n    align-items: center;\n    gap: 8px;\n  }",
+      "whyTitle": "Why centre them and add a gap?",
+      "whyExplanation": "In a column, align-items moves things left and right, so center puts the links in the middle. The gap keeps fingers from tapping the wrong link: tap targets need room.",
+      "check": {
+        "kind": "cssDeclaration",
+        "file": "styles.css",
+        "selector": "nav",
+        "property": "gap",
+        "value": "8px",
+        "media": "max-width: 600px"
+      }
+    },
+    {
+      "stepId": "stack-projects",
+      "title": "Stack the project cards",
+      "instruction": "Inside the same media query, add a .projects rule with flex-direction: column;",
+      "targetApp": "vscode",
+      "file": "styles.css",
+      "expectedCode": "  .projects {\n    flex-direction: column;\n  }",
+      "whyTitle": "Why not just let them wrap?",
+      "whyExplanation": "Wrapping depends on exact widths and can leave one lonely card on a row. A column says clearly: on phones, one card per line, full width, easy to read.",
+      "check": {
+        "kind": "cssDeclaration",
+        "file": "styles.css",
+        "selector": ".projects",
+        "property": "flex-direction",
+        "value": "column",
+        "media": "max-width: 600px"
+      }
+    },
+    {
+      "stepId": "reset-card-basis",
+      "title": "Reset the card size",
+      "instruction": "Still inside the media query, add a .card rule with flex-basis: auto;",
+      "targetApp": "vscode",
+      "file": "styles.css",
+      "expectedCode": "  .card {\n    flex-basis: auto;\n  }",
+      "whyTitle": "Why reset flex-basis?",
+      "whyExplanation": "flex-basis is the size along the main direction. In a row that means width, but in a column it means height, so every card would become 240px tall. auto lets the content decide.",
+      "check": {
+        "kind": "cssDeclaration",
+        "file": "styles.css",
+        "selector": ".card",
+        "property": "flex-basis",
+        "value": "auto",
+        "media": "max-width: 600px"
+      }
+    },
+    {
+      "stepId": "smaller-h1",
+      "title": "Shrink the big heading",
+      "instruction": "Inside the media query, add an h1 rule with font-size: 28px;",
+      "targetApp": "vscode",
+      "file": "styles.css",
+      "expectedCode": "  h1 {\n    font-size: 28px;\n  }",
+      "whyTitle": "Why make the heading smaller on phones?",
+      "whyExplanation": "A desktop-sized heading can break into four lines on a phone and push everything else off the screen. Smaller text keeps the heading important without shouting.",
+      "check": {
+        "kind": "cssDeclaration",
+        "file": "styles.css",
+        "selector": "h1",
+        "property": "font-size",
+        "value": "28px",
+        "media": "max-width: 600px"
+      }
+    },
+    {
+      "stepId": "phone-padding",
+      "title": "Less padding on phones",
+      "instruction": "Inside the media query, add a main rule with padding: 16px;",
+      "targetApp": "vscode",
+      "file": "styles.css",
+      "expectedCode": "  main {\n    padding: 16px;\n  }",
+      "whyTitle": "Why less padding?",
+      "whyExplanation": "On a 360px-wide phone, 24px on each side eats 48px of precious space. 16px still looks tidy and gives your content more room.",
+      "check": {
+        "kind": "cssDeclaration",
+        "file": "styles.css",
+        "selector": "main",
+        "property": "padding",
+        "value": "16px",
+        "media": "max-width: 600px"
+      }
+    },
+    {
+      "stepId": "test-widths",
+      "title": "Test it at a narrow width",
+      "instruction": "Open the Live Preview and make it narrow (drag its edge, or in a real browser press F12 then Ctrl+Shift+M for the device toolbar). Watch the nav and cards stack when you go under 600px.",
+      "targetApp": "browser",
+      "uiTarget": "livePreview",
+      "file": "index.html",
+      "whyTitle": "Why test by resizing?",
+      "whyExplanation": "Your CSS only switches at 600px, so you have to cross that line to see it work. Pro tip: real developers keep the device toolbar open while they build.",
+      "check": {
+        "kind": "manual"
+      }
+    }
+  ],
+  "homework": {
+    "title": "Polish the phone version",
+    "brief": "Your page now rearranges itself on phones. Make the small-screen version even better, with no code given. Drona checks each task as you type.",
+    "tasks": [
+      {
+        "id": "smaller-h2",
+        "text": "On phones, make the h2 headings a little smaller too.",
+        "hint": "Add another rule inside the same max-width 600px media query. Use the same property you used for h1.",
+        "file": "styles.css",
+        "check": {
+          "kind": "cssDeclaration",
+          "file": "styles.css",
+          "selector": "h2",
+          "property": "font-size",
+          "media": "max-width: 600px"
+        }
+      },
+      {
+        "id": "card-padding",
+        "text": "On phones, give the project cards less padding than on desktop.",
+        "hint": "You already have a .card rule inside the media query. Add the property that controls space inside the border.",
+        "file": "styles.css",
+        "check": {
+          "kind": "cssDeclaration",
+          "file": "styles.css",
+          "selector": ".card",
+          "property": "padding",
+          "media": "max-width: 600px"
+        }
+      },
+      {
+        "id": "full-width-button",
+        "text": "On phones, make the \"Email me\" button stretch across the full width, with its text centred.",
+        "hint": "The button has the class btn. Inline-block elements only take the width they need; which display value takes the whole line?",
+        "file": "styles.css",
+        "check": {
+          "kind": "cssDeclaration",
+          "file": "styles.css",
+          "selector": ".btn",
+          "property": "display",
+          "value": "block",
+          "media": "max-width: 600px"
+        }
+      },
+      {
+        "id": "tiny-phones",
+        "text": "Add a second media query for very small phones, 400px wide or narrower, that makes the h1 even smaller.",
+        "hint": "Copy the shape of your first media query, change the number in the brackets, and put it after the first one.",
+        "file": "styles.css",
+        "check": {
+          "kind": "cssDeclaration",
+          "file": "styles.css",
+          "selector": "h1",
+          "property": "font-size",
+          "media": "max-width: 400px"
+        }
+      }
+    ]
+  },
+  "starter": {
+    "index.html": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <title>Asha | Portfolio</title>\n  <link rel=\"stylesheet\" href=\"styles.css\">\n</head>\n<body>\n  <header>\n    <nav>\n      <a href=\"#\">Home</a>\n      <a href=\"#about\">About</a>\n      <a href=\"#projects\">Projects</a>\n      <a href=\"#contact\">Contact</a>\n    </nav>\n  </header>\n\n  <main>\n    <section id=\"about\">\n      <h1>Hi, I'm Asha</h1>\n      <p>I'm learning web development one day at a time, and this site is where I show what I build.</p>\n      <h2>Skills I'm learning</h2>\n      <ul>\n        <li>HTML</li>\n        <li>CSS</li>\n        <li>Flexbox</li>\n        <li>Responsive design</li>\n      </ul>\n      <img src=\"https://picsum.photos/seed/portrait/400/400\" alt=\"Portrait of Asha\">\n    </section>\n\n    <section id=\"projects\">\n      <h2>Projects</h2>\n      <div class=\"projects\">\n        <article class=\"card\">\n          <h3>Weather app</h3>\n          <p>Shows today's forecast for any city you type in.</p>\n          <a href=\"#\">View project</a>\n        </article>\n        <article class=\"card\">\n          <h3>Recipe book</h3>\n          <p>A collection of my family's favourite recipes.</p>\n          <a href=\"#\">View project</a>\n        </article>\n        <article class=\"card\">\n          <h3>Task list</h3>\n          <p>A simple to-do list that remembers your tasks.</p>\n          <a href=\"#\">View project</a>\n        </article>\n      </div>\n    </section>\n\n    <section id=\"contact\">\n      <h2>Contact</h2>\n      <p>Want to work together or just say hi? Send me an email.</p>\n      <a class=\"btn\" href=\"mailto:asha@example.com\">Email me</a>\n    </section>\n  </main>\n\n  <footer>\n    <p>© 2025 Asha</p>\n  </footer>\n</body>\n</html>\n",
+    "styles.css": "*, *::before, *::after {\n  box-sizing: border-box;\n}\n\n:root {\n  --brand: #6d28d9;\n  --text: #1c1830;\n  --bg: #faf9ff;\n  --card: #ffffff;\n}\n\nbody {\n  margin: 0;\n  font-family: system-ui, sans-serif;\n  color: var(--text);\n  background: var(--bg);\n  line-height: 1.6;\n}\n\nheader {\n  background: #f6f3ff;\n}\n\nnav {\n  display: flex;\n  justify-content: space-between;\n  padding: 16px 24px;\n}\n\na {\n  color: var(--brand);\n}\n\nmain {\n  max-width: 960px;\n  margin: 0 auto;\n  padding: 24px;\n}\n\n.projects {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 24px;\n}\n\n.card {\n  flex: 1 1 240px;\n  padding: 24px;\n  border-radius: 12px;\n  background: var(--card);\n  box-shadow: 0 2px 8px rgba(0,0,0,0.08);\n  transition: transform 0.2s;\n}\n\n.card:hover {\n  transform: translateY(-2px);\n}\n\n.btn {\n  display: inline-block;\n  padding: 10px 18px;\n  border-radius: 8px;\n  background: var(--brand);\n  color: #fff;\n  text-decoration: none;\n}\n\n.btn:hover {\n  opacity: 0.9;\n}\n"
+  },
+  "solution": {
+    "index.html": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <title>Asha | Portfolio</title>\n  <link rel=\"stylesheet\" href=\"styles.css\">\n</head>\n<body>\n  <header>\n    <nav>\n      <a href=\"#\">Home</a>\n      <a href=\"#about\">About</a>\n      <a href=\"#projects\">Projects</a>\n      <a href=\"#contact\">Contact</a>\n    </nav>\n  </header>\n\n  <main>\n    <section id=\"about\">\n      <h1>Hi, I'm Asha</h1>\n      <p>I'm learning web development one day at a time, and this site is where I show what I build.</p>\n      <h2>Skills I'm learning</h2>\n      <ul>\n        <li>HTML</li>\n        <li>CSS</li>\n        <li>Flexbox</li>\n        <li>Responsive design</li>\n      </ul>\n      <img src=\"https://picsum.photos/seed/portrait/400/400\" alt=\"Portrait of Asha\">\n    </section>\n\n    <section id=\"projects\">\n      <h2>Projects</h2>\n      <div class=\"projects\">\n        <article class=\"card\">\n          <h3>Weather app</h3>\n          <p>Shows today's forecast for any city you type in.</p>\n          <a href=\"#\">View project</a>\n        </article>\n        <article class=\"card\">\n          <h3>Recipe book</h3>\n          <p>A collection of my family's favourite recipes.</p>\n          <a href=\"#\">View project</a>\n        </article>\n        <article class=\"card\">\n          <h3>Task list</h3>\n          <p>A simple to-do list that remembers your tasks.</p>\n          <a href=\"#\">View project</a>\n        </article>\n      </div>\n    </section>\n\n    <section id=\"contact\">\n      <h2>Contact</h2>\n      <p>Want to work together or just say hi? Send me an email.</p>\n      <a class=\"btn\" href=\"mailto:asha@example.com\">Email me</a>\n    </section>\n  </main>\n\n  <footer>\n    <p>© 2025 Asha</p>\n  </footer>\n</body>\n</html>\n",
+    "styles.css": "*, *::before, *::after {\n  box-sizing: border-box;\n}\n\n:root {\n  --brand: #6d28d9;\n  --text: #1c1830;\n  --bg: #faf9ff;\n  --card: #ffffff;\n}\n\nbody {\n  margin: 0;\n  font-family: system-ui, sans-serif;\n  color: var(--text);\n  background: var(--bg);\n  line-height: 1.6;\n}\n\nheader {\n  background: #f6f3ff;\n}\n\nnav {\n  display: flex;\n  justify-content: space-between;\n  padding: 16px 24px;\n}\n\na {\n  color: var(--brand);\n}\n\nmain {\n  max-width: 960px;\n  margin: 0 auto;\n  padding: 24px;\n}\n\n.projects {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 24px;\n}\n\n.card {\n  flex: 1 1 240px;\n  padding: 24px;\n  border-radius: 12px;\n  background: var(--card);\n  box-shadow: 0 2px 8px rgba(0,0,0,0.08);\n  transition: transform 0.2s;\n}\n\n.card:hover {\n  transform: translateY(-2px);\n}\n\n.btn {\n  display: inline-block;\n  padding: 10px 18px;\n  border-radius: 8px;\n  background: var(--brand);\n  color: #fff;\n  text-decoration: none;\n}\n\n.btn:hover {\n  opacity: 0.9;\n}\n\n/* Phones: 600px wide or narrower */\n@media (max-width: 600px) {\n  nav {\n    flex-direction: column;\n    align-items: center;\n    gap: 8px;\n  }\n\n  main {\n    padding: 16px;\n  }\n\n  .projects {\n    flex-direction: column;\n  }\n\n  .card {\n    flex-basis: auto;\n    padding: 16px;\n  }\n\n  h1 {\n    font-size: 28px;\n  }\n\n  h2 {\n    font-size: 22px;\n  }\n\n  .btn {\n    display: block;\n    text-align: center;\n  }\n}\n\n/* Very small phones */\n@media (max-width: 400px) {\n  h1 {\n    font-size: 24px;\n  }\n}\n"
+  }
+}

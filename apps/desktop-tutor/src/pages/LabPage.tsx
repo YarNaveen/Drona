@@ -31,7 +31,7 @@ import {
 import type { Lesson, LessonStep } from '@mentor/curriculum-engine/types';
 import { locate, verify } from '@mentor/curriculum-engine/verify';
 import { describeLine, lint, type Mistake } from '@mentor/curriculum-engine/teacher';
-import { courseForLesson } from '../lib/courses';
+import { courseById, courseForLesson, lessonForDay } from '../lib/courses';
 import { playChime } from '../lib/chime';
 import { navigate, trackPath } from '../lib/router';
 import { speak, type SpeakHandle } from '../lib/speech';
@@ -82,7 +82,7 @@ export default function LabPage({ lesson }: { lesson: Lesson }) {
   const step = lesson.steps[state.index]!;
 
   // ---- project files (Monaco models are the source of truth; this is a snapshot) ----
-  const [files, setFiles] = useState<Files>(() => readStored<Files>(filesKey(lesson.id), {}));
+  const [files, setFiles] = useState<Files>(() => readStored<Files>(filesKey(lesson.id), lesson.starter ?? {}));
   const [tabs, setTabs] = useState<string[]>(() => Object.keys(files).slice(0, 3));
   const [active, setActive] = useState<string | null>(() => Object.keys(files)[0] ?? null);
   // Tablets and phones: the Explorer slides over the editor instead of taking its width.
@@ -234,7 +234,7 @@ export default function LabPage({ lesson }: { lesson: Lesson }) {
     monacoRef.current = m;
     // Drona's own checks replace Monaco's built-in ones, which are written for experts.
     m.languages.css.cssDefaults.setOptions({ ...m.languages.css.cssDefaults.options, validate: false });
-    for (const [name, text] of Object.entries(readStored<Files>(filesKey(lesson.id), {}))) ensureModel(name, text);
+    for (const [name, text] of Object.entries(readStored<Files>(filesKey(lesson.id), lesson.starter ?? {}))) ensureModel(name, text);
     const editor = m.editor.create(hostRef.current!, {
       model: null,
       theme: 'mentor-dark',
@@ -242,7 +242,7 @@ export default function LabPage({ lesson }: { lesson: Lesson }) {
       fontSize: 15,
       lineHeight: 23,
       fontFamily: "'Cascadia Code', 'Fira Code', Consolas, 'Courier New', monospace",
-      fontLigatures: true,
+      fontLigatures: false, // beginners must see the exact characters they type
       minimap: { enabled: false },
       glyphMargin: true,
       scrollBeyondLastLine: false,
@@ -599,14 +599,65 @@ export default function LabPage({ lesson }: { lesson: Lesson }) {
     if (!state.completed) return;
     setPreviewOpen(true);
     setCelebrate((c) => c + 1);
+    const next = lesson.homework ? ' Now try your homework: no code given this time, but I’ll check every task as you type.' : '';
     say(
       'praise',
-      { key: 'done', target: null, tone: 'success', title: `Day ${lesson.day} complete!`, body: <p>You built this from an empty folder, and you know why every line is there. Look at it live in the preview.</p> },
-      `Day ${lesson.day} complete! You built this from an empty folder, and you know why every line is there.`,
+      { key: 'done', target: null, tone: 'success', title: `Day ${lesson.day} complete!`, body: <p>You wrote every line yourself, and you know why each one is there.{next}</p> },
+      `Day ${lesson.day} complete! You wrote every line yourself, and you know why each one is there.${next}`,
       { force: true },
     );
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [state.completed]);
+
+  // ---------------------------------------------------------------- homework
+  // Checked live like the steps, but no code is given: just the goal and a hint on request.
+  const homework = lesson.homework;
+  const hwResults = useMemo(
+    () => (state.completed && homework ? homework.tasks.map((t) => verify(t.check, { files, activeFile: active })) : []),
+    [state.completed, homework, files, active],
+  );
+  const hwDone = hwResults.filter((r) => r.passed).length;
+  const hwAllDone = !!homework && hwResults.length > 0 && hwDone === homework.tasks.length;
+  const [hwChecked, setHwChecked] = useState(false);
+  const hwPrev = useRef<boolean[] | null>(null);
+  useEffect(() => {
+    if (!homework || !hwResults.length) return;
+    const now = hwResults.map((r) => r.passed);
+    const before = hwPrev.current;
+    hwPrev.current = now;
+    if (!before) return; // the first look isn't an achievement
+    const newly = homework.tasks.find((_, i) => now[i] && !before[i]);
+    if (!newly) return;
+    playChime();
+    setCelebrate((c) => c + 1);
+    if (now.every(Boolean)) {
+      writeStored(`mentor.homework.${lesson.id}`, true);
+      say('praise', { key: 'hw-done', target: null, tone: 'success', title: 'Homework done! 🏆', body: <p>Every task passed, with no code given. That’s exactly how professionals learn: try, check, fix.</p> }, 'Homework done! Every task passed, with no code given. That is exactly how professionals learn.', { force: true });
+    } else {
+      const left = now.filter((x) => !x).length;
+      say('praise', { key: `hw-${newly.id}`, target: null, tone: 'success', title: 'Task done!', body: <p>“{newly.text}” passed. {left} to go.</p> }, `Task done! ${left} to go.`, { force: true });
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [hwResults]);
+
+  const hwTarget = (file?: string): GuideTarget | null => (!file || files[file] === undefined ? null : file === active ? 'editor' : `file:${file}`);
+  const showHint = (i: number) => {
+    const t = homework!.tasks[i]!;
+    say('show', { key: `hint-${t.id}`, target: hwTarget(t.file), tone: 'info', title: 'A hint, not the answer 😉', body: <><p>{t.hint}</p>{t.file && <p className="pg-why">This happens in <code>{t.file}</code>.</p>}</> }, t.hint, { force: true });
+  };
+  const checkHomework = () => {
+    setHwChecked(true);
+    const i = hwResults.findIndex((r) => !r.passed);
+    if (i < 0) return;
+    const t = homework!.tasks[i]!;
+    const why = hwResults[i]!.failures;
+    say(
+      'mistake',
+      { key: `hwcheck-${t.id}-${why.join('|')}`, target: hwTarget(t.file), tone: 'warning', title: 'Almost! One thing is missing', body: <><p><b>{t.text}</b></p><ul className="pg-list">{why.slice(0, 2).map((f) => <li key={f}>{f}</li>)}</ul><p className="pg-why"><b>Hint:</b> {t.hint}</p></> },
+      `Almost! ${why[0] ?? ''} Hint: ${t.hint}`,
+      { force: true },
+    );
+  };
 
   // ---------------------------------------------------------------- tour
   useEffect(() => {
@@ -670,7 +721,7 @@ export default function LabPage({ lesson }: { lesson: Lesson }) {
   const createFile = (e: FormEvent) => {
     e.preventDefault();
     const name = newName.trim();
-    if (!/^[\w-]+(\.[\w-]+)*\.[a-z0-9]+$/i.test(name)) {
+    if (!/^(\.[\w-]+|[\w-]+(\.[\w-]+)*\.[a-z0-9]+)$/i.test(name)) {
       setNewError('Use a name with an ending, like index.html or styles.css');
       return;
     }
@@ -699,15 +750,18 @@ export default function LabPage({ lesson }: { lesson: Lesson }) {
   };
 
   const resetProject = () => {
-    if (!window.confirm('Start this lab over? Your files for this class are deleted and the steps restart.')) return;
+    if (!window.confirm('Start this lab over? Your changes in this class are undone and the steps restart.')) return;
     for (const model of modelsRef.current.values()) model.dispose();
     modelsRef.current.clear();
     explained.current.clear();
     announced.current.clear();
-    setTabs([]);
-    setActive(null);
-    setFiles({});
-    writeStored(filesKey(lesson.id), {});
+    // Back to how the class started: the starter project (or an empty folder on Day 1).
+    const start = lesson.starter ?? {};
+    for (const [name, text] of Object.entries(start)) ensureModel(name, text);
+    setTabs(Object.keys(start).slice(0, 3));
+    setActive(Object.keys(start)[0] ?? null);
+    setFiles(start);
+    writeStored(filesKey(lesson.id), start);
     dispatch({ type: 'restart' });
     setExplorerOpen(lesson.steps[0]?.uiTarget !== 'workbench.view.explorer');
   };
@@ -732,7 +786,20 @@ export default function LabPage({ lesson }: { lesson: Lesson }) {
   // ---------------------------------------------------------------- derived
   const fileNames = Object.keys(files).sort();
   previewOpenRef.current = previewOpen;
-  const preview = useMemo(() => (previewOpen ? buildPreview(files) : null), [previewOpen, files]);
+  // What the preview page saved in localStorage (e.g. the task list), kept between reloads.
+  const storageKey = `mentor.lab.${lesson.id}.storage`;
+  const previewStorage = useRef<Record<string, string>>(readStored(storageKey, {}));
+  useEffect(() => {
+    const onMessage = (e: MessageEvent) => {
+      const data = (e.data as { labStorage?: Record<string, string> } | null)?.labStorage;
+      if (!data || typeof data !== 'object') return;
+      previewStorage.current = data;
+      writeStored(storageKey, data);
+    };
+    window.addEventListener('message', onMessage);
+    return () => window.removeEventListener('message', onMessage);
+  }, [storageKey]);
+  const preview = useMemo(() => (previewOpen ? buildPreview(files, 'index.html', previewStorage.current) : null), [previewOpen, files]);
   const lang = active ? languageFor(active) : 'plaintext';
   const activeLines = useMemo(() => (active ? (files[active] ?? '').split('\n') : []), [files, active]);
   const lineInfo = useMemo(() => {
@@ -917,7 +984,7 @@ export default function LabPage({ lesson }: { lesson: Lesson }) {
                   </button>
                 </div>
                 {preview !== null ? (
-                  <iframe title="Live preview of index.html" sandbox="allow-scripts" srcDoc={preview} />
+                  <iframe title="Live preview of index.html" sandbox="allow-scripts allow-forms allow-modals" srcDoc={preview} />
                 ) : (
                   <div className="pv-empty">Create index.html and your page appears here.</div>
                 )}
@@ -1042,19 +1109,65 @@ export default function LabPage({ lesson }: { lesson: Lesson }) {
             {guide && <span className="lm-away">Drona is explaining something on your screen…</span>}
           </div>
           {state.completed ? (
-            <div className="lm-card done">
-              <span className="done-mark" aria-hidden>
-                ✓
-              </span>
-              <h3>Day {lesson.day} complete!</h3>
-              <p>You built it from an empty folder, and you know why every line is there. Look at it live in the preview.</p>
-              <button className="btn" onClick={() => navigate(course ? trackPath(course.category, course.id) : '/')}>
-                See your course timeline
-              </button>
-              <button className="btn btn-quiet" onClick={() => dispatch({ type: 'restart' })}>
-                Practice again
-              </button>
-            </div>
+            homework ? (
+              <div className={`lm-card hw ${hwAllDone ? 'passed' : ''}`}>
+                <div className="lm-progress">
+                  <span>
+                    Homework · {hwDone}/{homework.tasks.length}
+                  </span>
+                  <span className="lm-bar">
+                    <span style={{ width: `${(hwDone / homework.tasks.length) * 100}%` }} />
+                  </span>
+                </div>
+                <h3>{hwAllDone ? <>🏆 Homework done!</> : <>📝 {homework.title}</>}</h3>
+                <p>{homework.brief}</p>
+                <ol className="hw-tasks">
+                  {homework.tasks.map((t, i) => {
+                    const ok = hwResults[i]?.passed;
+                    return (
+                      <li key={t.id} className={ok ? 'ok' : ''}>
+                        <span className="hw-mark" aria-label={ok ? 'Done' : 'Not done yet'}>
+                          {ok ? <Check size={13} /> : i + 1}
+                        </span>
+                        <div>
+                          <p>{t.text}</p>
+                          {!ok && hwChecked && hwResults[i]?.failures[0] && <p className="hw-miss">{hwResults[i]!.failures[0]}</p>}
+                          {!ok && (
+                            <button className="link-btn" onClick={() => showHint(i)}>
+                              <Lightbulb size={13} /> Hint
+                            </button>
+                          )}
+                        </div>
+                      </li>
+                    );
+                  })}
+                </ol>
+                <div className="lm-actions">
+                  {hwAllDone ? (
+                    <NextClassButton lessonDay={lesson.day} courseId={course?.id} />
+                  ) : (
+                    <button className="btn" onClick={checkHomework}>
+                      <Check size={15} /> Check my homework
+                    </button>
+                  )}
+                  <button className="btn btn-quiet" onClick={() => dispatch({ type: 'restart' })}>
+                    Redo the steps
+                  </button>
+                </div>
+              </div>
+            ) : (
+              <div className="lm-card done">
+                <span className="done-mark" aria-hidden>
+                  ✓
+                </span>
+                <h3>Day {lesson.day} complete!</h3>
+                <p>You wrote every line yourself, and you know why each one is there. Look at it live in the preview.</p>
+                <NextClassButton lessonDay={lesson.day} courseId={course?.id} />
+                <button className="btn btn-quiet" onClick={() => dispatch({ type: 'restart' })}>
+                  Practice again
+                </button>
+              </div>
+            )
           ) : (
             <div className={`lm-card ${state.justPassed ? 'passed' : ''}`}>
               <div className="lm-progress">
@@ -1224,5 +1337,22 @@ function WholeFile({ name, lines, lang, mistakes, onPick }: { name: string | nul
         );
       })}
     </ol>
+  );
+}
+
+/** After a class: on to the next day's class if it exists, else back to the course timeline. */
+function NextClassButton({ lessonDay, courseId }: { lessonDay: number; courseId?: string }) {
+  const course = courseId ? courseById(courseId) : undefined;
+  const next = course ? lessonForDay(course, lessonDay + 1) : undefined;
+  if (next)
+    return (
+      <button className="btn" onClick={() => navigate(`/class/${next.id}`)}>
+        Next class: Day {next.day} →
+      </button>
+    );
+  return (
+    <button className="btn" onClick={() => navigate(course ? trackPath(course.category, course.id) : '/')}>
+      See your course timeline
+    </button>
   );
 }

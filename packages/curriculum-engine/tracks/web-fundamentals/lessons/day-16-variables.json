@@ -1,0 +1,534 @@
+{
+  "$schema": "../../../schema/lesson.schema.json",
+  "id": "web-fundamentals-day-16",
+  "track": "web-fundamentals",
+  "day": 16,
+  "title": "Variables and data types",
+  "summary": "Teach JavaScript to remember: store facts about yourself in const and let boxes, meet strings, numbers and booleans, and build your greeting with a template literal.",
+  "durationMinutes": 45,
+  "lecture": [
+    {
+      "id": "welcome",
+      "gesture": "wave",
+      "say": "Welcome back! Yesterday your page said its first words. Today we teach JavaScript to remember things. By the end of class, your greeting will be built from facts about you, each stored in its own labelled box.",
+      "board": {
+        "kind": "title",
+        "heading": "Day 16 · Variables and data types",
+        "sub": "let · const · strings · numbers · booleans · template literals"
+      }
+    },
+    {
+      "id": "labelled-boxes",
+      "gesture": "point",
+      "say": "A variable is a labelled box. You put a value inside and write a name on the label. Later you just say the name, and JavaScript fetches what's in the box. A const box is sealed; a let box has a lid you can open and refill.",
+      "board": {
+        "kind": "analogy",
+        "heading": "Variables are labelled boxes",
+        "items": [
+          {
+            "icon": "📦",
+            "title": "The box",
+            "text": "Holds one value: a name, a number, true or false."
+          },
+          {
+            "icon": "🏷️",
+            "title": "The label",
+            "text": "The variable's name. Say it, and JavaScript finds the box."
+          },
+          {
+            "icon": "🔒",
+            "title": "const",
+            "text": "A sealed box. Once filled, it keeps that value."
+          },
+          {
+            "icon": "✏️",
+            "title": "let",
+            "text": "A box with a lid. You can swap what is inside later."
+          }
+        ],
+        "punchline": "Make a box, stick on a label, put something inside."
+      }
+    },
+    {
+      "id": "const-box",
+      "gesture": "point",
+      "say": "Here we make a box called name and put the text Asha inside. The single equals sign means put this value in the box; it's not the maths equals. Then our speaker line from Day 15 shows the box's contents. Notice that name has no quotes, because we want what's inside the box, not the word name.",
+      "board": {
+        "kind": "live",
+        "heading": "const: make a box, use it by name",
+        "language": "js",
+        "code": "const name = 'Asha';\nconst job = 'web developer';\n\ndocument.getElementById('out')\n  .textContent = name;",
+        "preview": "<style>body{font:18px/1.5 system-ui;margin:0;padding:20px;background:#f6f3ff;color:#1f2937}p{margin:6px 0}.out{color:#6d28d9;font-weight:700;font-size:22px}.con{background:#111827;color:#a7f3d0;font:15px ui-monospace,monospace;padding:12px;border-radius:8px;white-space:pre-wrap;min-height:60px}.con:before{content:\"DevTools Console\";display:block;color:#9ca3af;font-size:12px;margin-bottom:6px}</style><p>The box called name holds:</p><p class=\"out\" id=\"out\"></p><script>const name = 'Asha';\nconst job = 'web developer';\n\ndocument.getElementById('out')\n  .textContent = name;</script>",
+        "notes": [
+          {
+            "line": 1,
+            "text": "const, a label, =, then the value"
+          },
+          {
+            "line": 4,
+            "text": "The speaker line, as on Day 15"
+          },
+          {
+            "line": 5,
+            "text": "Use the box by its name: no quotes"
+          }
+        ]
+      }
+    },
+    {
+      "id": "let-box",
+      "gesture": "point",
+      "say": "Let makes a box you can refill. Line two reads: take what's in score, add one, and put the result back in. Do it twice and score becomes three. Const boxes are sealed, so putting Goa into city would throw an error. Pro tip: professionals use const by default and only switch to let when a value really has to change.",
+      "board": {
+        "kind": "live",
+        "heading": "let boxes can be refilled",
+        "language": "js",
+        "code": "let score = 1;\nscore = score + 1;\nscore = score + 1;\n\nconst city = 'Pune';\n// city = 'Goa';  <- error! const is sealed\n\ndocument.getElementById('out')\n  .textContent = score;",
+        "preview": "<style>body{font:18px/1.5 system-ui;margin:0;padding:20px;background:#f6f3ff;color:#1f2937}p{margin:6px 0}.out{color:#6d28d9;font-weight:700;font-size:22px}.con{background:#111827;color:#a7f3d0;font:15px ui-monospace,monospace;padding:12px;border-radius:8px;white-space:pre-wrap;min-height:60px}.con:before{content:\"DevTools Console\";display:block;color:#9ca3af;font-size:12px;margin-bottom:6px}</style><p>score is now:</p><p class=\"out\" id=\"out\"></p><script>let score = 1;\nscore = score + 1;\nscore = score + 1;\n\nconst city = 'Pune';\n// city = 'Goa';  <- error! const is sealed\n\ndocument.getElementById('out')\n  .textContent = score;</script>",
+        "notes": [
+          {
+            "line": 1,
+            "text": "let: a box you can refill"
+          },
+          {
+            "line": 2,
+            "text": "Take what's inside, add 1, put it back"
+          },
+          {
+            "line": 6,
+            "text": "Try this and JavaScript complains"
+          }
+        ]
+      }
+    },
+    {
+      "id": "data-types",
+      "gesture": "point",
+      "say": "Every value has a type. Text in quotes is called a string, like letters threaded on a necklace. Numbers have no quotes, and you can do maths with them. A boolean is just true or false, like a light switch. Watch out: seven in quotes is text, not a number.",
+      "board": {
+        "kind": "analogy",
+        "heading": "Three kinds of things to put in boxes",
+        "items": [
+          {
+            "icon": "🔤",
+            "title": "String",
+            "text": "Text inside quotes: 'Asha', 'Hello!'. Quotes mean: these are words."
+          },
+          {
+            "icon": "🔢",
+            "title": "Number",
+            "text": "Digits with no quotes: 7, 3.5, -2. You can do maths with them."
+          },
+          {
+            "icon": "💡",
+            "title": "Boolean",
+            "text": "Only true or false, like a light switch. No quotes!"
+          }
+        ],
+        "punchline": "'7' in quotes is text. 7 without quotes is a number."
+      }
+    },
+    {
+      "id": "template-literals",
+      "gesture": "point",
+      "say": "Gluing text and boxes together used to be fiddly. Template literals make it easy. Use backticks instead of quotes; the backtick key is usually at the top left of your keyboard. Then write a dollar sign, a curly brace, a box name and a closing brace. JavaScript fills in the blank with what's in the box.",
+      "board": {
+        "kind": "live",
+        "heading": "Template literals: fill in the blanks",
+        "language": "js",
+        "code": "const name = 'Asha';\nconst role = 'web developer';\nlet years = 1;\n\nconst greeting = `Hi, I'm ${name}, a ${role}!`;\nconst more = `Learning for ${years} year.`;\n\ndocument.getElementById('out')\n  .textContent = greeting;\ndocument.getElementById('more')\n  .textContent = more;",
+        "preview": "<style>body{font:18px/1.5 system-ui;margin:0;padding:20px;background:#f6f3ff;color:#1f2937}p{margin:6px 0}.out{color:#6d28d9;font-weight:700;font-size:22px}.con{background:#111827;color:#a7f3d0;font:15px ui-monospace,monospace;padding:12px;border-radius:8px;white-space:pre-wrap;min-height:60px}.con:before{content:\"DevTools Console\";display:block;color:#9ca3af;font-size:12px;margin-bottom:6px}</style><p class=\"out\" id=\"out\"></p><p id=\"more\"></p><script>const name = 'Asha';\nconst role = 'web developer';\nlet years = 1;\n\nconst greeting = `Hi, I'm ${name}, a ${role}!`;\nconst more = `Learning for ${years} year.`;\n\ndocument.getElementById('out')\n  .textContent = greeting;\ndocument.getElementById('more')\n  .textContent = more;</script>",
+        "notes": [
+          {
+            "line": 5,
+            "text": "Backticks, then ${box} marks a blank"
+          },
+          {
+            "line": 6,
+            "text": "Numbers drop into the blanks too"
+          }
+        ]
+      }
+    },
+    {
+      "id": "typeof",
+      "gesture": "point",
+      "say": "Not sure what kind of value a box holds? Ask typeof. It answers with a word: string, number or boolean. Pro tip: look at the name isOpenToWork. Booleans usually start with is or has, so the name reads like a yes or no question.",
+      "board": {
+        "kind": "live",
+        "heading": "typeof: what's in the box?",
+        "language": "js",
+        "code": "const name = 'Asha';\nconst years = 2;\nconst isOpenToWork = true;\n\ndocument.getElementById('a')\n  .textContent = typeof name;\ndocument.getElementById('b')\n  .textContent = typeof years;\ndocument.getElementById('c')\n  .textContent = typeof isOpenToWork;",
+        "preview": "<style>body{font:18px/1.5 system-ui;margin:0;padding:20px;background:#f6f3ff;color:#1f2937}p{margin:6px 0}.out{color:#6d28d9;font-weight:700;font-size:22px}.con{background:#111827;color:#a7f3d0;font:15px ui-monospace,monospace;padding:12px;border-radius:8px;white-space:pre-wrap;min-height:60px}.con:before{content:\"DevTools Console\";display:block;color:#9ca3af;font-size:12px;margin-bottom:6px}</style><p>name → <b class=\"out\" id=\"a\"></b></p><p>years → <b class=\"out\" id=\"b\"></b></p><p>isOpenToWork → <b class=\"out\" id=\"c\"></b></p><script>const name = 'Asha';\nconst years = 2;\nconst isOpenToWork = true;\n\ndocument.getElementById('a')\n  .textContent = typeof name;\ndocument.getElementById('b')\n  .textContent = typeof years;\ndocument.getElementById('c')\n  .textContent = typeof isOpenToWork;</script>",
+        "notes": [
+          {
+            "line": 6,
+            "text": "typeof answers: string"
+          },
+          {
+            "line": 8,
+            "text": "number"
+          },
+          {
+            "line": 10,
+            "text": "boolean"
+          }
+        ]
+      }
+    },
+    {
+      "id": "why-not-var",
+      "gesture": "point",
+      "say": "You'll see var in old tutorials. It was the original way to make a box, but it lets you make two boxes with the same label without any warning, so mistakes hide. Let and const arrived in 2015, and they complain loudly instead. Pro tip: what's the difference between var, let and const is a classic interview question. Now you know the answer!",
+      "board": {
+        "kind": "compare",
+        "heading": "Why not var?",
+        "left": {
+          "label": "Old: var",
+          "code": "var name = 'Asha';\nvar name = 'Ravi';\n// No error! The first box\n// was silently replaced.",
+          "caption": "Quietly lets mistakes slip through."
+        },
+        "right": {
+          "label": "Modern: let and const",
+          "code": "let name = 'Asha';\nlet name = 'Ravi';\n// SyntaxError: 'name' has\n// already been declared",
+          "caption": "Catches the mistake straight away."
+        }
+      }
+    },
+    {
+      "id": "quiz",
+      "say": "Quick check! You want to store your birth year, which will never change. Which keyword do you use? Const! The value never changes, so seal the box.",
+      "board": {
+        "kind": "quiz",
+        "heading": "Quick check!",
+        "question": "You store your birth year. It will never change. Which keyword?",
+        "options": [
+          "let",
+          "const",
+          "var"
+        ],
+        "answer": 1,
+        "explain": "const: the value never changes, so seal the box. Skip var in modern code."
+      }
+    },
+    {
+      "id": "todays-code",
+      "gesture": "point",
+      "say": "Here's what we'll write today. Four boxes with facts about you, one greeting built from them, and two speaker lines that put the results on the page. Every line has a job, and you'll type each one yourself.",
+      "board": {
+        "kind": "code",
+        "heading": "Today's code, line by line",
+        "language": "js",
+        "code": "const name = 'Asha';\nconst role = 'web developer in training';\nlet yearsLearning = 1;\nconst isOpenToWork = true;\n\nconst greeting = `Hi, I'm ${name}, a ${role}.`;\n\ndocument.getElementById('output')\n  .textContent = greeting;\ndocument.getElementById('types').textContent =\n  `yearsLearning is a ${typeof yearsLearning}`;",
+        "notes": [
+          {
+            "line": 1,
+            "text": "Two strings in sealed boxes"
+          },
+          {
+            "line": 3,
+            "text": "A number that will grow: let"
+          },
+          {
+            "line": 4,
+            "text": "A boolean: true or false"
+          },
+          {
+            "line": 6,
+            "text": "Fill in the blanks"
+          },
+          {
+            "line": 9,
+            "text": "The box, not the word: no quotes"
+          },
+          {
+            "line": 11,
+            "text": "Ask what type the box holds"
+          }
+        ]
+      }
+    },
+    {
+      "id": "mission",
+      "gesture": "celebrate",
+      "say": "Your mission: fill four labelled boxes with facts about you, build a greeting from them, and put it on the page. Use your own name and role if you like! Pro tip: name variables in camel case, like yearsLearning: first word lowercase, every next word starts with a capital. Let's code!",
+      "board": {
+        "kind": "bullets",
+        "heading": "Your mission today",
+        "items": [
+          "Store your name and role in const boxes",
+          "Store yearsLearning in a let box",
+          "Add a boolean: isOpenToWork",
+          "Build a greeting with a template literal",
+          "Show the greeting and a typeof answer on the page"
+        ]
+      }
+    }
+  ],
+  "steps": [
+    {
+      "stepId": "const-name",
+      "title": "Make your first box",
+      "instruction": "In script.js, under the console.log line, write const name = 'Asha'; (use your own name if you like).",
+      "targetApp": "vscode",
+      "file": "script.js",
+      "expectedCode": "const name = 'Asha';",
+      "whyTitle": "Why const?",
+      "whyExplanation": "Your name won't change while the page runs, so we seal the box. Reaching for const first is a pro habit: it stops accidental changes.",
+      "check": {
+        "kind": "contains",
+        "file": "script.js",
+        "pattern": "const\\s+name\\s*=\\s*['\"`][^'\"`\\n]+['\"`]",
+        "hint": "Write const, then name, then =, then your name in quotes."
+      }
+    },
+    {
+      "stepId": "const-role",
+      "title": "Add your role",
+      "instruction": "On the next line, write const role = 'web developer in training';",
+      "targetApp": "vscode",
+      "file": "script.js",
+      "expectedCode": "const role = 'web developer in training';",
+      "whyTitle": "One fact per box",
+      "whyExplanation": "Each box holds one value with a clear label. Good names like role make code read almost like English.",
+      "check": {
+        "kind": "contains",
+        "file": "script.js",
+        "pattern": "const\\s+role\\s*=\\s*['\"`][^'\"`\\n]+['\"`]",
+        "hint": "Write const role = and your role in quotes."
+      }
+    },
+    {
+      "stepId": "let-years",
+      "title": "A box that can change",
+      "instruction": "Add let yearsLearning = 1;",
+      "targetApp": "vscode",
+      "file": "script.js",
+      "expectedCode": "let yearsLearning = 1;",
+      "whyTitle": "Why let, and why no quotes?",
+      "whyExplanation": "Years will go up, so this box needs a lid we can reopen: let. And 1 has no quotes because it is a number we can do maths with, not text.",
+      "check": {
+        "kind": "contains",
+        "file": "script.js",
+        "pattern": "let\\s+yearsLearning\\s*=\\s*\\d+",
+        "hint": "Write let, then yearsLearning (capital L), =, and a number without quotes."
+      }
+    },
+    {
+      "stepId": "boolean",
+      "title": "Add a true/false box",
+      "instruction": "Add const isOpenToWork = true;",
+      "targetApp": "vscode",
+      "file": "script.js",
+      "expectedCode": "const isOpenToWork = true;",
+      "whyTitle": "What is a boolean?",
+      "whyExplanation": "A value that is only true or false, like a light switch. Starting the name with \"is\" makes it read like a question: is open to work? true.",
+      "check": {
+        "kind": "contains",
+        "file": "script.js",
+        "pattern": "const\\s+isOpenToWork\\s*=\\s*(true|false)\\b",
+        "hint": "Write const isOpenToWork = true; with no quotes around true."
+      }
+    },
+    {
+      "stepId": "template-greeting",
+      "title": "Build a greeting",
+      "instruction": "Add const greeting = `Hi, I'm ${name}, a ${role}.`; using backticks, not quotes.",
+      "targetApp": "vscode",
+      "file": "script.js",
+      "expectedCode": "const greeting = `Hi, I'm ${name}, a ${role}.`;",
+      "whyTitle": "Why backticks?",
+      "whyExplanation": "Backticks switch on fill-in-the-blank mode: everything inside ${ } is replaced with the value in that box. With normal quotes, the page would literally show the dollar sign.",
+      "check": {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "contains",
+            "file": "script.js",
+            "pattern": "const\\s+greeting\\s*=\\s*`[^`]*\\$\\{\\s*name\\s*\\}",
+            "hint": "Start with const greeting = and a backtick, and put ${name} inside."
+          },
+          {
+            "kind": "contains",
+            "file": "script.js",
+            "pattern": "\\$\\{\\s*role\\s*\\}",
+            "hint": "Put ${role} inside the greeting too."
+          }
+        ]
+      }
+    },
+    {
+      "stepId": "show-greeting",
+      "title": "Show the greeting",
+      "instruction": "Change your output speaker line so it shows the greeting box: document.getElementById('output').textContent = greeting;",
+      "targetApp": "vscode",
+      "file": "script.js",
+      "expectedCode": "document.getElementById('output').textContent = greeting;",
+      "whyTitle": "Why no quotes around greeting?",
+      "whyExplanation": "With quotes, the page would show the word \"greeting\". Without them, JavaScript opens the box and shows what is inside. This is the most common beginner mix-up!",
+      "check": {
+        "kind": "contains",
+        "file": "script.js",
+        "pattern": "getElementById\\(\\s*['\"`]output['\"`]\\s*\\)\\.textContent\\s*=\\s*greeting\\b",
+        "hint": "After textContent = write greeting, with no quotes."
+      }
+    },
+    {
+      "stepId": "types-paragraph",
+      "title": "Add a paragraph for types",
+      "instruction": "In index.html, inside the playground section, add <p id=\"types\"></p>.",
+      "targetApp": "vscode",
+      "file": "index.html",
+      "expectedCode": "<p id=\"types\"></p>",
+      "whyTitle": "Another empty stage",
+      "whyExplanation": "Each id is a separate stage for JavaScript to write on. ids must be unique: two elements with the same id would confuse getElementById.",
+      "check": {
+        "kind": "htmlElement",
+        "file": "index.html",
+        "tag": "p",
+        "attrs": {
+          "id": "types"
+        }
+      }
+    },
+    {
+      "stepId": "show-typeof",
+      "title": "Ask typeof",
+      "instruction": "In script.js, add document.getElementById('types').textContent = `yearsLearning is a ${typeof yearsLearning}`;",
+      "targetApp": "vscode",
+      "file": "script.js",
+      "expectedCode": "document.getElementById('types').textContent = `yearsLearning is a ${typeof yearsLearning}`;",
+      "whyTitle": "What will it say?",
+      "whyExplanation": "typeof looks in the box and names the type: number. Developers reach for it when a value behaves strangely, like '7' + 1 giving '71' instead of 8.",
+      "check": {
+        "kind": "all",
+        "checks": [
+          {
+            "kind": "contains",
+            "file": "script.js",
+            "pattern": "getElementById\\(\\s*['\"`]types['\"`]\\s*\\)\\.textContent\\s*=",
+            "hint": "Write a speaker line that targets the types paragraph."
+          },
+          {
+            "kind": "contains",
+            "file": "script.js",
+            "pattern": "typeof\\s+yearsLearning",
+            "hint": "Use typeof yearsLearning inside the text."
+          }
+        ]
+      }
+    },
+    {
+      "stepId": "see-it-live",
+      "title": "See it live",
+      "instruction": "Click \"Live Preview\" and scroll down to the JavaScript playground. In your own browser, press F12 and open the Console tab to read your console.log notes too.",
+      "targetApp": "browser",
+      "uiTarget": "livePreview",
+      "file": "index.html",
+      "whyTitle": "Change one box, change the page",
+      "whyExplanation": "Your greeting is built from labelled boxes. Change your role in one place and the page updates everywhere it is used. That is the power of variables.",
+      "check": {
+        "kind": "manual"
+      }
+    }
+  ],
+  "homework": {
+    "title": "Fill more boxes",
+    "brief": "Your greeting is built from variables. Now add more on your own, with no code given. Drona checks each task as you type.",
+    "tasks": [
+      {
+        "id": "year-passes",
+        "text": "A year has passed! On a new line (don't edit the original let line), add 1 to yearsLearning, then show the years in your greeting.",
+        "hint": "Write the box name, an equals sign, then the box name plus 1. It must come before the greeting line, because code runs top to bottom.",
+        "file": "script.js",
+        "check": {
+          "kind": "all",
+          "checks": [
+            {
+              "kind": "contains",
+              "file": "script.js",
+              "pattern": "yearsLearning\\s*(=\\s*yearsLearning\\s*\\+\\s*1|\\+=\\s*1|\\+\\+)",
+              "hint": "Add 1 to yearsLearning on its own line."
+            },
+            {
+              "kind": "contains",
+              "file": "script.js",
+              "pattern": "\\$\\{\\s*yearsLearning\\s*\\}",
+              "hint": "Put ${yearsLearning} inside the greeting."
+            }
+          ]
+        }
+      },
+      {
+        "id": "city",
+        "text": "Make a new const box for your city and put it into the greeting.",
+        "hint": "Copy how role works: a const line with text in quotes, then a ${ } blank inside the backticks.",
+        "file": "script.js",
+        "check": {
+          "kind": "all",
+          "checks": [
+            {
+              "kind": "contains",
+              "file": "script.js",
+              "pattern": "const\\s+city\\s*=\\s*['\"`]",
+              "hint": "Create const city = with your city in quotes."
+            },
+            {
+              "kind": "contains",
+              "file": "script.js",
+              "pattern": "\\$\\{\\s*city\\s*\\}",
+              "hint": "Use ${city} inside the greeting."
+            }
+          ]
+        }
+      },
+      {
+        "id": "status",
+        "text": "Add a paragraph with the id status to the playground, and make it say whether you're open to work, using your isOpenToWork box.",
+        "hint": "Template literals can show booleans too: true and false appear as words on the page.",
+        "file": "script.js",
+        "check": {
+          "kind": "all",
+          "checks": [
+            {
+              "kind": "htmlElement",
+              "file": "index.html",
+              "tag": "p",
+              "attrs": {
+                "id": "status"
+              }
+            },
+            {
+              "kind": "contains",
+              "file": "script.js",
+              "pattern": "getElementById\\(\\s*['\"`]status['\"`]\\s*\\)\\.textContent\\s*=[^;\\n]*isOpenToWork",
+              "hint": "Write a speaker line for the status paragraph that uses isOpenToWork."
+            }
+          ]
+        }
+      },
+      {
+        "id": "typeof-more",
+        "text": "In the types paragraph, also show the type of a second box, like name or isOpenToWork.",
+        "hint": "Inside the same backticks, add another ${ } blank that uses typeof with a different box name.",
+        "file": "script.js",
+        "check": {
+          "kind": "contains",
+          "file": "script.js",
+          "pattern": "typeof\\s+(?!yearsLearning\\b)[A-Za-z_]\\w*",
+          "hint": "Use typeof with a box other than yearsLearning."
+        }
+      }
+    ]
+  },
+  "starter": {
+    "index.html": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <title>Asha | Portfolio</title>\n  <link rel=\"stylesheet\" href=\"styles.css\">\n  <script src=\"script.js\" defer></script>\n</head>\n<body>\n  <header>\n    <nav>\n      <a href=\"#\">Home</a>\n      <a href=\"#about\">About</a>\n      <a href=\"#projects\">Projects</a>\n      <a href=\"#contact\">Contact</a>\n    </nav>\n  </header>\n  <main>\n    <section id=\"about\">\n      <h1>Hi, I'm Asha</h1>\n      <p>I'm learning to build websites from scratch, one small step at a time.</p>\n      <h2>Skills I'm learning</h2>\n      <ul>\n        <li>HTML</li>\n        <li>CSS</li>\n        <li>Responsive design</li>\n        <li>JavaScript</li>\n      </ul>\n      <img src=\"https://picsum.photos/seed/portrait/400/400\" alt=\"Portrait of Asha\">\n    </section>\n    <section id=\"projects\">\n      <h2>Projects</h2>\n      <div class=\"projects\">\n        <article class=\"card\">\n          <img src=\"https://picsum.photos/seed/recipes/600/400\" alt=\"Screenshot of Recipe cards\">\n          <h3>Recipe cards</h3>\n          <p>A colourful page of my favourite recipes.</p>\n          <a href=\"#\">View project</a>\n        </article>\n        <article class=\"card\">\n          <img src=\"https://picsum.photos/seed/travel/600/400\" alt=\"Screenshot of Travel blog\">\n          <h3>Travel blog</h3>\n          <p>Photos and notes from my trip to the hills.</p>\n          <a href=\"#\">View project</a>\n        </article>\n        <article class=\"card\">\n          <img src=\"https://picsum.photos/seed/tasks/600/400\" alt=\"Screenshot of Task list\">\n          <h3>Task list</h3>\n          <p>A to-do app I am building with JavaScript.</p>\n          <a href=\"#\">View project</a>\n        </article>\n      </div>\n    </section>\n    <section id=\"contact\">\n      <h2>Contact</h2>\n      <p>Want to build something together? Say hello!</p>\n      <a class=\"btn\" href=\"mailto:asha@example.com\">Email me</a>\n    </section>\n    <section id=\"playground\">\n      <h2>JavaScript playground</h2>\n      <p id=\"output\"></p>\n      <p id=\"fun-fact\"></p>\n    </section>\n  </main>\n  <footer>\n    <p>&copy; 2025 Asha</p>\n  </footer>\n</body>\n</html>\n",
+    "styles.css": "* { box-sizing: border-box; }\n:root {\n  --brand: #6d28d9;\n  --text: #1f2937;\n  --bg: #faf7ff;\n  --card: #ffffff;\n}\nbody {\n  margin: 0;\n  font-family: system-ui, sans-serif;\n  line-height: 1.6;\n  color: var(--text);\n  background: var(--bg);\n}\nnav { display: flex; justify-content: space-between; padding: 16px 24px; background: var(--card); }\na { color: var(--brand); }\nmain { max-width: 960px; margin: 0 auto; padding: 16px; }\nimg { max-width: 100%; }\n.projects {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));\n  gap: 24px;\n}\n.card { background: var(--card); padding: 16px; border-radius: 12px; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08); }\n.btn { display: inline-block; padding: 12px 24px; background: var(--brand); color: #fff; border-radius: 8px; text-decoration: none; }\nfooter { text-align: center; padding: 24px; }\n@media (min-width: 768px) {\n  main { padding: 32px; }\n  h1 { font-size: 3rem; }\n}\n\n#output {\n  color: var(--brand);\n  font-weight: bold;\n}\n",
+    "script.js": "/*\n  script.js: the electricity of my portfolio.\n  Everything that moves or reacts lives here.\n*/\n\n// Say hello in the developer's notebook (DevTools Console)\nconsole.log('Hello from script.js!');\n\n// The magic speaker line: write text onto the page\ndocument.getElementById('output').textContent = 'Hello! Welcome to my portfolio.';\ndocument.getElementById('fun-fact').textContent = 'Fun fact: I wrote my first JavaScript today.';\n\n// Change the text on the browser tab\ndocument.title = 'Asha | Portfolio (now with JavaScript)';\n"
+  },
+  "solution": {
+    "index.html": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <title>Asha | Portfolio</title>\n  <link rel=\"stylesheet\" href=\"styles.css\">\n  <script src=\"script.js\" defer></script>\n</head>\n<body>\n  <header>\n    <nav>\n      <a href=\"#\">Home</a>\n      <a href=\"#about\">About</a>\n      <a href=\"#projects\">Projects</a>\n      <a href=\"#contact\">Contact</a>\n    </nav>\n  </header>\n  <main>\n    <section id=\"about\">\n      <h1>Hi, I'm Asha</h1>\n      <p>I'm learning to build websites from scratch, one small step at a time.</p>\n      <h2>Skills I'm learning</h2>\n      <ul>\n        <li>HTML</li>\n        <li>CSS</li>\n        <li>Responsive design</li>\n        <li>JavaScript</li>\n      </ul>\n      <img src=\"https://picsum.photos/seed/portrait/400/400\" alt=\"Portrait of Asha\">\n    </section>\n    <section id=\"projects\">\n      <h2>Projects</h2>\n      <div class=\"projects\">\n        <article class=\"card\">\n          <img src=\"https://picsum.photos/seed/recipes/600/400\" alt=\"Screenshot of Recipe cards\">\n          <h3>Recipe cards</h3>\n          <p>A colourful page of my favourite recipes.</p>\n          <a href=\"#\">View project</a>\n        </article>\n        <article class=\"card\">\n          <img src=\"https://picsum.photos/seed/travel/600/400\" alt=\"Screenshot of Travel blog\">\n          <h3>Travel blog</h3>\n          <p>Photos and notes from my trip to the hills.</p>\n          <a href=\"#\">View project</a>\n        </article>\n        <article class=\"card\">\n          <img src=\"https://picsum.photos/seed/tasks/600/400\" alt=\"Screenshot of Task list\">\n          <h3>Task list</h3>\n          <p>A to-do app I am building with JavaScript.</p>\n          <a href=\"#\">View project</a>\n        </article>\n      </div>\n    </section>\n    <section id=\"contact\">\n      <h2>Contact</h2>\n      <p>Want to build something together? Say hello!</p>\n      <a class=\"btn\" href=\"mailto:asha@example.com\">Email me</a>\n    </section>\n    <section id=\"playground\">\n      <h2>JavaScript playground</h2>\n      <p id=\"output\"></p>\n      <p id=\"fun-fact\"></p>\n      <p id=\"types\"></p>\n      <p id=\"status\"></p>\n    </section>\n  </main>\n  <footer>\n    <p>&copy; 2025 Asha</p>\n  </footer>\n</body>\n</html>\n",
+    "styles.css": "* { box-sizing: border-box; }\n:root {\n  --brand: #6d28d9;\n  --text: #1f2937;\n  --bg: #faf7ff;\n  --card: #ffffff;\n}\nbody {\n  margin: 0;\n  font-family: system-ui, sans-serif;\n  line-height: 1.6;\n  color: var(--text);\n  background: var(--bg);\n}\nnav { display: flex; justify-content: space-between; padding: 16px 24px; background: var(--card); }\na { color: var(--brand); }\nmain { max-width: 960px; margin: 0 auto; padding: 16px; }\nimg { max-width: 100%; }\n.projects {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));\n  gap: 24px;\n}\n.card { background: var(--card); padding: 16px; border-radius: 12px; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08); }\n.btn { display: inline-block; padding: 12px 24px; background: var(--brand); color: #fff; border-radius: 8px; text-decoration: none; }\nfooter { text-align: center; padding: 24px; }\n@media (min-width: 768px) {\n  main { padding: 32px; }\n  h1 { font-size: 3rem; }\n}\n\n#output {\n  color: var(--brand);\n  font-weight: bold;\n}\n",
+    "script.js": "/*\n  script.js: the electricity of my portfolio.\n  Everything that moves or reacts lives here.\n*/\n\n// Say hello in the developer's notebook (DevTools Console)\nconsole.log('Hello from script.js!');\n\n// Facts about me, each in a labelled box\nconst name = 'Asha';\nconst role = 'web developer in training';\nconst city = 'Pune';\nlet yearsLearning = 1;\nconst isOpenToWork = true;\n\n// A year has passed! A let box can be refilled\nyearsLearning = yearsLearning + 1;\n\n// Fill in the blanks with a template literal\nconst greeting = `Hi, I'm ${name} from ${city}, a ${role}. Years learning: ${yearsLearning}.`;\nconsole.log(greeting);\n\n// The magic speaker line: write text onto the page\ndocument.getElementById('output').textContent = greeting;\ndocument.getElementById('fun-fact').textContent = 'Fun fact: I wrote my first JavaScript on Day 15.';\ndocument.getElementById('types').textContent = `yearsLearning is a ${typeof yearsLearning}. name is a ${typeof name}.`;\ndocument.getElementById('status').textContent = `Open to work: ${isOpenToWork}`;\n\n// Change the text on the browser tab\ndocument.title = 'Asha | Portfolio (now with JavaScript)';\n"
+  }
+}
