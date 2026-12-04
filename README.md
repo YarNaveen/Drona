@@ -1,5 +1,7 @@
 # AI Visual Coding Mentor
 
+**Try it in your browser:** https://yarnaveen.github.io/Drona/ (the web version of the desktop tutor, rebuilt on every push to `main`).
+
 A desktop tutor that teaches beginners real software engineering inside their real
 tools. It tells them what to do in VS Code, explains *why*, checks their work
 deterministically as they type, and unlocks the next step.

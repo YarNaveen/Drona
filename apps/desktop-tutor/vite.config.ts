@@ -26,6 +26,8 @@ function devBridge(): Plugin {
 }
 
 export default defineConfig({
+  // GitHub Pages serves the web preview from /<repo>/; the desktop app uses /.
+  base: process.env.PAGES_BASE ?? '/',
   plugins: [react(), devBridge()],
   clearScreen: false,
   server: {
