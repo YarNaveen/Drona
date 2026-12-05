@@ -1,0 +1,674 @@
+{
+  "subject": "html",
+  "id": "html-text",
+  "title": "HTML Text",
+  "order": 2,
+  "blurb": "Headings, paragraphs, bold, quotes, comments and code: everything for putting words on a page.",
+  "topics": [
+    {
+      "id": "html-headings",
+      "title": "Headings: h1 to h6",
+      "covers": ["HTML Headings"],
+      "level": "beginner",
+      "minutes": 7,
+      "day": 3,
+      "intro": "Headings are the titles and subtitles of your page. HTML gives you six levels, from h1 (the most important) down to h6 (the least). They help readers skim, and they help search engines and screen readers understand how your page is organised.",
+      "analogy": {
+        "icon": "📰",
+        "title": "A newspaper front page",
+        "text": "The paper's name is huge at the top. Then come big headlines, then smaller sub-headlines, then the stories. You can tell what matters just from the sizes. h1 is the paper's name, h2 is a headline, h3 is a sub-headline."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "Six levels, like an outline",
+          "html": "<div class='w'><div class='h h1'>h1 Asha's Travel Blog</div><div class='h h2'>h2 Trip to Goa</div><div class='h h3'>h3 Day 1: Beaches</div><div class='h h3'>h3 Day 2: Food</div><div class='h h2'>h2 Trip to Shimla</div><div class='h h3'>h3 Day 1: Snow!</div></div>",
+          "css": "body{margin:0;font:14px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.w{display:flex;flex-direction:column;gap:6px}.h{border-radius:8px;padding:6px 12px;font-weight:700}.h1{font-size:20px;background:#7c5cff;color:#fff}.h2{font-size:16px;background:#efe9ff;margin-left:24px;border-left:4px solid #7c5cff}.h3{font-size:13px;background:#e3faf5;margin-left:48px;border-left:4px solid #22c3a6}",
+          "caption": "One h1 for the page, h2 for big sections, h3 for parts of those sections.",
+          "height": 260
+        },
+        {
+          "kind": "example",
+          "heading": "All six in a row",
+          "html": "<h1>Heading 1</h1>\n<h2>Heading 2</h2>\n<h3>Heading 3</h3>\n<h4>Heading 4</h4>\n<h5>Heading 5</h5>\n<h6>Heading 6</h6>",
+          "explain": "The browser makes each level a little smaller. But size isn't the point: the number tells everyone how important the heading is.",
+          "height": 300
+        },
+        {
+          "kind": "example",
+          "heading": "A real page outline",
+          "html": "<h1>Ravi's Recipes</h1>\n<h2>Breakfast</h2>\n<h3>Poha</h3>\n<p>Light, quick and tasty.</p>\n<h3>Idli</h3>\n<p>Soft and fluffy.</p>\n<h2>Dinner</h2>\n<h3>Dal tadka</h3>\n<p>Comfort in a bowl.</p>",
+          "explain": "Read just the headings and you already know the whole page: two meals, two dishes and one dish.",
+          "notes": [
+            { "line": 1, "text": "One h1: the page's main title" },
+            { "line": 2, "text": "h2 starts a section" },
+            { "line": 3, "text": "h3 is a part of that section" }
+          ],
+          "height": 320
+        },
+        {
+          "kind": "text",
+          "heading": "Pick levels by meaning, not size",
+          "body": "Don't choose h4 just because you want smaller text. Choose it because it's a sub-part of an h3. If you want a different size, change it with CSS.\n\nAnd don't skip levels on the way down: after an h2, the next level is h3, not h5. Screen reader users jump between headings to move around, so a clean outline is like a good table of contents."
+        },
+        {
+          "kind": "compare",
+          "heading": "Skipping versus stepping",
+          "left": { "label": "Skips levels", "code": "<h1>Shop</h1>\n<h4>Shoes</h4>", "note": "Where did h2 and h3 go? The outline looks broken." },
+          "right": { "label": "Steps down", "code": "<h1>Shop</h1>\n<h2>Shoes</h2>", "note": "Clear: Shoes is a section of Shop." }
+        },
+        {
+          "kind": "note",
+          "tone": "tip",
+          "text": "Use one h1 per page, describing what the whole page is about. Search engines pay special attention to it."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "There's no h7. If your outline needs seven levels, your page is probably a novel. Maybe split it into chapters."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "<h1>Small grey note</h1>\n<!-- used h1 just to make it bold -->",
+          "right": "<p class=\"note\">Small grey note</p>",
+          "why": "Headings mean \"this titles a section\". Use p plus CSS for text that just needs to look different."
+        },
+        {
+          "wrong": "<p><b>Contact us</b></p>",
+          "right": "<h2>Contact us</h2>",
+          "why": "Bold text looks like a heading but isn't one. Screen readers and search engines can't see it in the outline."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Which heading is the most important?",
+          "options": ["<h6>", "<h1>", "<h3>", "<head>"],
+          "answer": 1,
+          "explain": "h1 is the top level. The numbers go down in importance as they go up."
+        },
+        {
+          "question": "You want a smaller heading under an h2. What do you use?",
+          "options": ["h5, it's smaller", "h3", "Another h2 with small text", "p with bold"],
+          "answer": 1,
+          "explain": "Step one level down: h3. Size can always be adjusted with CSS."
+        }
+      ],
+      "tryIt": {
+        "task": "Add a 'Snacks' section with an h2, and two dishes under it as h3s with a short paragraph each.",
+        "html": "<h1>Ravi's Recipes</h1>\n<h2>Breakfast</h2>\n<h3>Poha</h3>\n<p>Light, quick and tasty.</p>"
+      },
+      "remember": "One h1, then step down through h2, h3 by meaning, never by looks.",
+      "related": ["html-paragraphs", "html-semantics", "html-seo"]
+    },
+    {
+      "id": "html-paragraphs",
+      "title": "Paragraphs, line breaks and lines",
+      "covers": ["HTML Paragraphs"],
+      "level": "beginner",
+      "minutes": 7,
+      "day": 3,
+      "intro": "The p element holds a paragraph: a block of text with a little space above and below. br breaks a line without starting a new paragraph, and hr draws a line between topics. And one surprise: HTML ignores the extra spaces and line breaks you type.",
+      "analogy": {
+        "icon": "📝",
+        "title": "Writing in your notebook",
+        "text": "When you start a new idea, you leave a gap and begin a new paragraph. That's p. When you write an address, you go to the next line without leaving a gap. That's br. When the topic changes completely, you draw a line across the page. That's hr."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "p, br and hr side by side",
+          "html": "<div class='pg'><div class='p'>&lt;p&gt; My name is Priya. I live in Jaipur.</div><div class='gap'>↕ space</div><div class='p'>&lt;p&gt; I like kites.<span class='br'>&lt;br&gt;</span><br>Big ones. Red ones.</div><div class='hr'>&lt;hr&gt; new topic</div><div class='p'>&lt;p&gt; Now about school...</div></div>",
+          "css": "body{margin:0;font:13px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.pg{background:#fff;border-radius:14px;padding:14px;width:300px;border:2px solid #eee}.p{background:#e3faf5;border-left:4px solid #22c3a6;border-radius:6px;padding:8px}.gap{color:#999;font-size:11px;text-align:center;padding:3px}.br{color:#d43d63;font:700 11px ui-monospace,monospace;margin-left:6px}.hr{border-top:3px solid #ffb547;margin:12px 0;color:#c98a14;font-size:11px;padding-top:2px;text-align:center}",
+          "caption": "p = new block with space; br = next line, same block; hr = a thematic break.",
+          "height": 260
+        },
+        {
+          "kind": "example",
+          "heading": "Paragraphs and breaks",
+          "html": "<p>Arjun loves trains. He knows every station from Mumbai to Pune.</p>\n<p>His address:<br>12 Station Road<br>Lonavala</p>\n<hr>\n<p>Next, his favourite snacks.</p>",
+          "notes": [
+            { "line": 1, "text": "One paragraph" },
+            { "line": 2, "text": "br: new line, same paragraph" },
+            { "line": 3, "text": "hr: a change of topic" }
+          ]
+        },
+        {
+          "kind": "text",
+          "heading": "HTML squashes your spaces",
+          "body": "Type ten spaces between two words, or press Enter five times in the middle of a paragraph, and the browser shows... one space. HTML collapses all runs of whitespace into a single space.\n\nThat's why you can indent your code neatly without messing up the page. When you need a real line break, use br. When you need a new paragraph, use another p."
+        },
+        {
+          "kind": "example",
+          "heading": "See the squashing, and the escape hatch",
+          "html": "<p>Lots      of     spaces\nand\nnew lines.</p>\n\n<pre>Lots      of     spaces\nand\nnew lines.</pre>",
+          "explain": "The p collapses everything onto one line. pre (preformatted) keeps every space and line break exactly as typed, in a fixed-width font.",
+          "notes": [
+            { "line": 1, "text": "Collapsed to single spaces" },
+            { "line": 5, "text": "pre keeps spacing as typed" }
+          ]
+        },
+        {
+          "kind": "compare",
+          "heading": "Spacing out text",
+          "left": { "label": "Hack", "code": "<p>Intro</p>\n<br><br><br>\n<p>Next</p>", "note": "Stacking br for space is fragile and meaningless." },
+          "right": { "label": "Proper", "code": "<p>Intro</p>\n<p>Next</p>\n/* CSS */ p { margin-bottom: 2em; }", "note": "Let CSS control the gap between paragraphs." }
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "Poems are where br shines. Every line of a poem is a new line, but the whole verse is one paragraph. Shakespeare would have used a lot of br."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "<p>Line one\nLine two</p>",
+          "right": "<p>Line one<br>Line two</p>",
+          "why": "Pressing Enter in your code doesn't make a new line on the page. Use br."
+        },
+        {
+          "wrong": "<p>First idea<br><br>Second idea</p>",
+          "right": "<p>First idea</p>\n<p>Second idea</p>",
+          "why": "Two separate ideas are two paragraphs. Double br only fakes the look."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "How does the browser show this?",
+          "code": "<p>Hi      there</p>",
+          "options": ["Hi      there (all spaces kept)", "Hi there (one space)", "Hithere", "An error"],
+          "answer": 1,
+          "explain": "Runs of spaces collapse into one. Use pre if you really need them kept."
+        },
+        {
+          "question": "Which tag moves to a new line inside the same paragraph?",
+          "options": ["<hr>", "<p>", "<br>", "<nl>"],
+          "answer": 2,
+          "explain": "br is a line break. p starts a whole new paragraph, hr draws a line."
+        }
+      ],
+      "tryIt": {
+        "task": "Write your own address with br line breaks, then add an hr and a paragraph about your hobby.",
+        "html": "<p>Arjun loves trains.</p>\n<p>His address:<br>12 Station Road<br>Lonavala</p>"
+      },
+      "remember": "p for paragraphs, br for line breaks, hr for topic changes; extra spaces get squashed.",
+      "related": ["html-headings", "html-formatting", "html-computercode"]
+    },
+    {
+      "id": "html-styles",
+      "title": "The style attribute",
+      "covers": ["HTML Styles"],
+      "level": "beginner",
+      "minutes": 7,
+      "intro": "The style attribute lets you add CSS straight onto one element: a colour, a size, a background. It's the quickest way to change how something looks, and a great way to try CSS for the very first time.",
+      "analogy": {
+        "icon": "🖍️",
+        "title": "A sticky note on one item",
+        "text": "Imagine a shop putting a \"50% off, red tag\" sticky note on a single shirt. Only that shirt changes. The style attribute is that sticky note: it styles one element only, right where it sits."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "Reading a style attribute",
+          "html": "<div class='w'><div class='code'>&lt;p style=\"<span class='pr'>color</span>: <span class='v'>purple</span>; <span class='pr'>font-size</span>: <span class='v'>20px</span>;\"&gt;</div><div class='lb'><span class='pr2'>property</span> : <span class='v2'>value</span> ; <i>repeat as needed</i></div><div class='res'>Hello, Meera!</div></div>",
+          "css": "body{margin:0;font:14px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.w{text-align:center}.code{font:600 15px ui-monospace,monospace;background:#fff;border:2px solid #ddd;border-radius:12px;padding:12px 16px;color:#7c5cff}.pr{color:#d43d63}.v{color:#129b84}.lb{margin:8px;font-size:12px}.pr2{color:#d43d63;font-weight:700}.v2{color:#129b84;font-weight:700}i{color:#888}.res{color:purple;font-size:20px;margin-top:8px}",
+          "caption": "property: value; pairs, separated by semicolons."
+        },
+        {
+          "kind": "example",
+          "heading": "Colour, size, background and alignment",
+          "html": "<h1 style=\"color: #7c5cff;\">Kabir's Kites</h1>\n<p style=\"font-size: 20px;\">Big text here.</p>\n<p style=\"background-color: #fff3dc; padding: 8px;\">Highlighted box.</p>\n<p style=\"text-align: center; font-family: Georgia;\">Centred, in Georgia.</p>",
+          "notes": [
+            { "line": 1, "text": "color changes the text colour" },
+            { "line": 2, "text": "font-size changes the size" },
+            { "line": 3, "text": "background-color fills behind it" },
+            { "line": 4, "text": "two properties on one element" }
+          ]
+        },
+        {
+          "kind": "table",
+          "heading": "Starter properties",
+          "columns": ["Property", "Example value", "Changes"],
+          "rows": [
+            ["color", "red, #22c3a6", "Text colour"],
+            ["background-color", "lightyellow", "Colour behind the element"],
+            ["font-size", "18px, 2em", "Text size"],
+            ["font-family", "Arial, Georgia", "The typeface"],
+            ["text-align", "left, center, right", "Horizontal alignment"]
+          ]
+        },
+        {
+          "kind": "text",
+          "heading": "Great for trying, not for whole sites",
+          "body": "Inline styles are handy for a quick test. But imagine 50 paragraphs each with style=\"color: navy\". Want them green tomorrow? That's 50 edits.\n\nFor real pages, put your CSS in one place (a style block or a .css file) and let it style many elements at once. You'll learn that in the HTML CSS topic."
+        },
+        {
+          "kind": "compare",
+          "heading": "Inline versus one shared rule",
+          "left": { "label": "Inline, repeated", "code": "<p style=\"color: navy;\">One</p>\n<p style=\"color: navy;\">Two</p>\n<p style=\"color: navy;\">Three</p>", "note": "Change the colour? Edit every line." },
+          "right": { "label": "One rule", "code": "<style>\n  p { color: navy; }\n</style>\n<p>One</p>\n<p>Two</p>\n<p>Three</p>", "note": "Change it once, every p follows." }
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "CSS uses American spelling: color, not colour; center, not centre. Write colour and the browser just shrugs and ignores you."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "<p style=\"color = red\">Hi</p>",
+          "right": "<p style=\"color: red;\">Hi</p>",
+          "why": "Inside style, use a colon between property and value, not an equals sign."
+        },
+        {
+          "wrong": "<p style=\"colour: red;\">Hi</p>",
+          "right": "<p style=\"color: red;\">Hi</p>",
+          "why": "Misspelled properties are silently ignored. CSS spells it color."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Which is a correct style attribute?",
+          "options": ["style=\"color=blue\"", "style=\"color: blue;\"", "style=\"blue: color;\"", "style=color(blue)"],
+          "answer": 1,
+          "explain": "property: value; inside double quotes."
+        },
+        {
+          "question": "Which property sets the colour behind an element?",
+          "options": ["color", "background-color", "fill", "text-color"],
+          "answer": 1,
+          "explain": "background-color paints the area behind the element. color is for the text itself."
+        }
+      ],
+      "tryIt": {
+        "task": "Make the heading teal (#22c3a6), give the first paragraph a light pink background, and centre the last paragraph.",
+        "html": "<h1>Kabir's Kites</h1>\n<p>Handmade kites for every festival.</p>\n<p>Come fly with us!</p>"
+      },
+      "remember": "style=\"property: value;\" styles one element; shared CSS styles many.",
+      "related": ["html-css", "html-colors"]
+    },
+    {
+      "id": "html-formatting",
+      "title": "Formatting text: bold, italic and friends",
+      "covers": ["HTML Formatting"],
+      "level": "beginner",
+      "minutes": 8,
+      "intro": "HTML has small inline tags that change the meaning or look of a few words: strong for importance, em for emphasis, mark for highlighting, small, del, ins, sub and sup. They work inside a paragraph without breaking it.",
+      "analogy": {
+        "icon": "🖊️",
+        "title": "Marking up your textbook",
+        "text": "Before an exam you underline key terms, highlight a definition with a yellow marker, strike out a wrong answer and write H₂O with a tiny 2. Formatting tags are your digital marker set."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "Your marker set",
+          "html": "<div class='g'><div><code>&lt;strong&gt;</code><strong>Important</strong></div><div><code>&lt;em&gt;</code><em>Stressed</em></div><div><code>&lt;mark&gt;</code><mark>Highlighted</mark></div><div><code>&lt;del&gt;</code><del>Removed</del></div><div><code>&lt;ins&gt;</code><ins>Added</ins></div><div><code>&lt;small&gt;</code><small>Fine print</small></div><div><code>&lt;sub&gt;</code><span>H<sub>2</sub>O</span></div><div><code>&lt;sup&gt;</code><span>x<sup>2</sup></span></div></div>",
+          "css": "body{margin:0;font:15px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.g{display:grid;grid-template-columns:repeat(4,110px);gap:8px}.g div{background:#fff;border:2px solid #efe9ff;border-radius:10px;padding:8px;display:flex;flex-direction:column;align-items:center;gap:6px}code{font:11px ui-monospace,monospace;color:#7c5cff}mark{background:#ffe7a8}",
+          "caption": "Each tag changes a few words inside a line."
+        },
+        {
+          "kind": "example",
+          "heading": "Formatting in a sentence",
+          "html": "<p><strong>Warning:</strong> the oven is hot.</p>\n<p>I <em>really</em> mean it.</p>\n<p>Today's word: <mark>photosynthesis</mark>.</p>\n<p>Price: <del>₹500</del> <ins>₹350</ins></p>\n<p>Water is H<sub>2</sub>O and 5<sup>2</sup> is 25.</p>\n<p><small>Offer valid till Sunday.</small></p>",
+          "notes": [
+            { "line": 1, "text": "strong: this matters" },
+            { "line": 2, "text": "em: say this word with stress" },
+            { "line": 4, "text": "del + ins: an edit you can see" },
+            { "line": 5, "text": "sub goes down, sup goes up" }
+          ]
+        },
+        {
+          "kind": "text",
+          "heading": "b versus strong, i versus em",
+          "body": "b and strong both look bold. i and em both look italic. The difference is meaning.\n\nstrong says \"this is important\" and em says \"stress this word\". Screen readers can change their voice for them. b and i only change looks: use b for things like a product name you want to stand out, and i for a foreign word or a thought, like <i>chalta hai</i>.\n\nWhen in doubt, strong and em are the safe choice."
+        },
+        {
+          "kind": "table",
+          "heading": "All the formatting tags",
+          "columns": ["Tag", "Meaning", "Looks like"],
+          "rows": [
+            ["<strong>", "Important", "Bold"],
+            ["<b>", "Stands out, no extra importance", "Bold"],
+            ["<em>", "Stressed emphasis", "Italic"],
+            ["<i>", "Different voice: foreign word, thought, term", "Italic"],
+            ["<mark>", "Highlighted / relevant", "Yellow background"],
+            ["<small>", "Side comment, fine print", "Smaller text"],
+            ["<del>", "Deleted text", "Strikethrough"],
+            ["<ins>", "Inserted text", "Underlined"],
+            ["<sub>", "Subscript", "Lowered, small"],
+            ["<sup>", "Superscript", "Raised, small"]
+          ]
+        },
+        {
+          "kind": "compare",
+          "heading": "Meaning beats looks",
+          "left": { "label": "Just bold", "code": "<p><b>Do not</b> touch the wire.</p>", "note": "Looks strong, but carries no meaning of importance." },
+          "right": { "label": "Truly important", "code": "<p><strong>Do not</strong> touch the wire.</p>", "note": "Same look, and assistive tech knows it matters." }
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "Shout-y paragraphs where everything is strong are like a teacher who underlines the whole textbook. If everything is important, nothing is."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "<strong><p>Note</p></strong>",
+          "right": "<p><strong>Note</strong></p>",
+          "why": "Formatting tags are inline: they go inside a paragraph, not around it."
+        },
+        {
+          "wrong": "<p>E = mc2</p>",
+          "right": "<p>E = mc<sup>2</sup></p>",
+          "why": "Use sup for powers so the 2 sits raised, as in real maths."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Which tag marks text as important?",
+          "options": ["<b>", "<strong>", "<big>", "<i>"],
+          "answer": 1,
+          "explain": "strong carries meaning: important. b only looks bold."
+        },
+        {
+          "question": "How do you write CO₂ with a lowered 2?",
+          "options": ["CO<sup>2</sup>", "CO<sub>2</sub>", "CO<small>2</small>", "CO<low>2</low>"],
+          "answer": 1,
+          "explain": "sub (subscript) lowers text. sup raises it."
+        },
+        {
+          "question": "Which pair shows a price change?",
+          "options": ["<del> and <ins>", "<b> and <i>", "<mark> and <small>", "<sub> and <sup>"],
+          "answer": 0,
+          "explain": "del shows the old, removed text and ins shows the new, inserted text."
+        }
+      ],
+      "tryIt": {
+        "task": "Highlight 'Friday' with mark, strike out the old time and add a new one with ins, and make 'Bring water' strong.",
+        "html": "<p>Cricket practice is on Friday.</p>\n<p>Time: 4pm</p>\n<p>Bring water and your bat.</p>"
+      },
+      "remember": "strong and em add meaning; b and i only add looks.",
+      "related": ["html-quotations", "html-paragraphs", "html-block-inline"]
+    },
+    {
+      "id": "html-quotations",
+      "title": "Quotes, citations and abbreviations",
+      "covers": ["HTML Quotations"],
+      "level": "beginner",
+      "minutes": 7,
+      "intro": "HTML has tags for words that come from somewhere else: blockquote for a long quote, q for a short one, cite for the title of a work, abbr for abbreviations, address for contact details and bdo for text direction. They tell the browser where words came from and what they mean.",
+      "analogy": {
+        "icon": "💬",
+        "title": "Quoting your teacher in an essay",
+        "text": "In an essay you put a short quote in quote marks inside your sentence, and set a long one apart in its own indented block. You also write the book's name in italics. These HTML tags are the same good habits, but for the web."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "Long quote, short quote",
+          "html": "<div class='pg'><p class='t'>Asha wrote in her diary:</p><div class='bq'><span>&lt;blockquote&gt;</span>Every morning I watch the sunrise over the sea. It never looks the same twice.</div><p class='t'>Her friend replied, <span class='q'>“Take me with you!”</span> <code>&lt;q&gt;</code></p></div>",
+          "css": "body{margin:0;font:14px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.pg{background:#fff;border-radius:14px;padding:16px;width:330px;border:2px solid #eee}.t{margin:4px 0}.bq{margin:10px 0 10px 24px;padding:10px 12px;border-left:4px solid #7c5cff;background:#efe9ff;border-radius:6px;font-style:italic}.bq span,code{display:block;font:700 11px ui-monospace,monospace;color:#7c5cff;font-style:normal}code{display:inline;color:#129b84}.q{background:#e3faf5;border-radius:4px;padding:0 3px}",
+          "caption": "blockquote stands on its own; q sits inside a sentence."
+        },
+        {
+          "kind": "example",
+          "heading": "blockquote and q",
+          "html": "<p>Our principal often says:</p>\n<blockquote cite=\"https://example.com/speech\">\n  Learning is a journey, not a race.\n  Walk it with curiosity.\n</blockquote>\n<p>Ravi said <q>I'll remember that</q> and smiled.</p>",
+          "explain": "The browser indents blockquote and adds quote marks around q automatically. The cite attribute on blockquote can hold the source's web address.",
+          "notes": [
+            { "line": 2, "text": "Long quote, own block" },
+            { "line": 6, "text": "Short quote, marks added for you" }
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "abbr, cite, address and bdo",
+          "html": "<p>The <abbr title=\"World Health Organization\">WHO</abbr> shares health advice.</p>\n<p>My favourite book is <cite>The Jungle Book</cite>.</p>\n<address>\n  Meera Shah<br>\n  14 Lake View, Udaipur\n</address>\n<p><bdo dir=\"rtl\">Hello Priya</bdo></p>",
+          "notes": [
+            { "line": 1, "text": "Hover WHO to see the full name" },
+            { "line": 2, "text": "cite = the title of a work" },
+            { "line": 3, "text": "Contact info, usually italic" },
+            { "line": 7, "text": "bdo flips the direction" }
+          ]
+        },
+        {
+          "kind": "table",
+          "heading": "Quotation tags",
+          "columns": ["Tag", "Use it for"],
+          "rows": [
+            ["<blockquote>", "A long quote from another source, on its own"],
+            ["<q>", "A short quote inside a sentence"],
+            ["<cite>", "The title of a book, film, song or artwork"],
+            ["<abbr title=\"...\">", "An abbreviation, with the full form in title"],
+            ["<address>", "Contact details for a person or page"],
+            ["<bdo dir=\"rtl\">", "Force text direction (right-to-left or left-to-right)"]
+          ]
+        },
+        {
+          "kind": "compare",
+          "heading": "Quote marks: by hand or by tag",
+          "left": { "label": "Typed by hand", "code": "<p>She said \"hi\".</p>", "note": "Works, but it's just characters, no meaning." },
+          "right": { "label": "With q", "code": "<p>She said <q>hi</q>.</p>", "note": "The browser adds the right marks for the page's language." }
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "bdo stands for Bi-Directional Override. Mostly useful for languages like Arabic and Urdu, and for writing secret messages backwards to your friends."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "<blockquote>Go</blockquote> for a single word in a sentence",
+          "right": "<p>He said <q>Go</q>.</p>",
+          "why": "blockquote is a block for long quotes. Short quotes inside a line use q."
+        },
+        {
+          "wrong": "<p>The <abbr>NASA</abbr> team</p>",
+          "right": "<p>The <abbr title=\"National Aeronautics and Space Administration\">NASA</abbr> team</p>",
+          "why": "abbr is most useful with a title giving the full form, which appears on hover."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Which tag is best for a short quote inside a sentence?",
+          "options": ["<blockquote>", "<q>", "<cite>", "<quote>"],
+          "answer": 1,
+          "explain": "q is inline and the browser adds quote marks around it."
+        },
+        {
+          "question": "Where does the full form of an abbreviation go?",
+          "options": ["In a cite attribute", "In the title attribute of abbr", "In a blockquote", "In the head"],
+          "answer": 1,
+          "explain": "<abbr title=\"full form\">SHORT</abbr> shows the full form on hover."
+        }
+      ],
+      "tryIt": {
+        "task": "Wrap the saying in a blockquote, put 'Panchatantra' in cite, and make 'ISRO' an abbr with its full name as the title.",
+        "html": "<p>A saying from the Panchatantra:</p>\n<p>United we stand, divided we fall.</p>\n<p>ISRO launches rockets.</p>"
+      },
+      "remember": "blockquote for long quotes, q for short ones, abbr with a title for short forms.",
+      "related": ["html-formatting", "html-comments"]
+    },
+    {
+      "id": "html-comments",
+      "title": "Comments: notes the browser ignores",
+      "covers": ["HTML Comments"],
+      "level": "beginner",
+      "minutes": 5,
+      "intro": "A comment is a note inside your code that the browser never shows. You write it between <!-- and -->. Use comments to explain tricky bits, leave reminders, or switch off some code without deleting it.",
+      "analogy": {
+        "icon": "📌",
+        "title": "Pencil notes in the margin",
+        "text": "In your notebook you scribble \"ask teacher about this\" in the margin. It helps you, but it isn't part of the answer. Comments are margin notes for your code: helpful to you, invisible to visitors."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "In the code, not on the page",
+          "html": "<div class='w'><div class='ed'><code class='c'>&lt;!-- Header starts here --&gt;</code><code>&lt;h1&gt;Priya's Art&lt;/h1&gt;</code><code class='c'>&lt;!-- TODO: add logo --&gt;</code><code>&lt;p&gt;Paintings for sale&lt;/p&gt;</code></div><div class='ar'>▶</div><div class='br'><h1>Priya's Art</h1><p>Paintings for sale</p></div></div>",
+          "css": "body{margin:0;font:14px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.w{display:flex;align-items:center;gap:12px}.ed{background:#1e1b2e;color:#eee;border-radius:12px;padding:10px}.ed code{display:block;font:12px ui-monospace,monospace;padding:3px 0}.c{color:#7fd8c5;font-style:italic}.ar{color:#7c5cff;font-size:22px}.br{background:#fff;border:2px solid #ddd;border-radius:12px;padding:10px 14px;width:150px}.br h1{font-size:18px;margin:0 0 6px}.br p{margin:0}",
+          "caption": "The comments vanish from the result."
+        },
+        {
+          "kind": "example",
+          "heading": "Comments in action",
+          "html": "<!-- Main heading -->\n<h1>Priya's Art</h1>\n\n<!-- TODO: add prices later -->\n<p>Paintings for sale.</p>\n\n<!--\n<p>Sold out! (hidden for now)</p>\n-->",
+          "explain": "Only the heading and one paragraph show. The last paragraph is \"commented out\": still in the file, switched off.",
+          "notes": [
+            { "line": 1, "text": "A label for the section" },
+            { "line": 4, "text": "A reminder for later" },
+            { "line": 7, "text": "Comments can span many lines" }
+          ]
+        },
+        {
+          "kind": "steps",
+          "heading": "Commenting out code to find a bug",
+          "items": [
+            { "label": "Something looks broken", "detail": "But you're not sure which part causes it." },
+            { "label": "Wrap a suspect part in <!-- -->", "detail": "It disappears from the page, but isn't deleted." },
+            { "label": "Refresh and look", "detail": "Problem gone? You found the culprit." },
+            { "label": "Remove the comment marks", "detail": "Fix that part and bring it back." }
+          ]
+        },
+        {
+          "kind": "note",
+          "tone": "warn",
+          "text": "Comments are hidden on the page, not secret. Anyone can see them with View Source. Never put passwords or private notes in comments."
+        },
+        {
+          "kind": "note",
+          "tone": "tip",
+          "text": "In VS Code, select some lines and press Ctrl + / (Cmd + / on Mac) to comment them in or out in one go."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "Developers love leaving funny comments. Somewhere out there is real code with <!-- I don't know why this works. Please don't touch it. -->"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "<!-- This is a note ->",
+          "right": "<!-- This is a note -->",
+          "why": "The closing needs two dashes. With one, the comment never ends and hides the rest of your page."
+        },
+        {
+          "wrong": "<!-- admin password: 1234 -->",
+          "right": "Keep secrets out of HTML completely.",
+          "why": "Anyone can read comments using View Source."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Which is a correct HTML comment?",
+          "options": ["// note", "/* note */", "<!-- note -->", "# note"],
+          "answer": 2,
+          "explain": "HTML comments start with <!-- and end with -->. The others are for CSS, JS or other languages."
+        },
+        {
+          "question": "Can visitors read your comments?",
+          "options": ["No, never", "Yes, via View Source", "Only on phones", "Only if bold"],
+          "answer": 1,
+          "explain": "Comments don't show on the page, but they're right there in the source code."
+        }
+      ],
+      "tryIt": {
+        "task": "Add a comment above each section, then comment out the 'Closed on Monday' paragraph.",
+        "html": "<h1>Kabir's Café</h1>\n<p>Best chai in town.</p>\n<p>Closed on Monday.</p>"
+      },
+      "remember": "<!-- notes for humans --> stay in the code and never show on the page.",
+      "related": ["html-style-guide", "html-elements"]
+    },
+    {
+      "id": "html-computercode",
+      "title": "Showing code on a page",
+      "covers": ["HTML Computercode"],
+      "level": "beginner",
+      "minutes": 7,
+      "intro": "When your page talks about code, HTML has tags for it: code for a piece of code, kbd for keys to press, samp for what a program prints, var for a variable, and pre to keep the spacing exactly as typed. Perfect for tutorials, docs and blogs about programming.",
+      "analogy": {
+        "icon": "🧑‍🍳",
+        "title": "A recipe card with special marks",
+        "text": "A good recipe marks ingredients in one style, the oven buttons to press in another, and what you should see at the end in a third. Code tags do the same: one style for code, one for keys, one for output, so the reader never mixes them up."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "Five tags, five jobs",
+          "html": "<div class='g'><div><b>&lt;code&gt;</b><code>let x = 5;</code><i>a bit of code</i></div><div><b>&lt;kbd&gt;</b><span><kbd>Ctrl</kbd>+<kbd>S</kbd></span><i>keys to press</i></div><div><b>&lt;samp&gt;</b><samp>File saved!</samp><i>program output</i></div><div><b>&lt;var&gt;</b><span><var>x</var> + <var>y</var></span><i>a variable</i></div><div class='wide'><b>&lt;pre&gt;</b><pre>if (hungry) {\n  eat();\n}</pre><i>keeps spaces and lines</i></div></div>",
+          "css": "body{margin:0;font:13px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.g{display:grid;grid-template-columns:repeat(4,120px);gap:8px}.g div{background:#fff;border:2px solid #efe9ff;border-radius:10px;padding:8px;display:flex;flex-direction:column;align-items:center;gap:6px}.wide{grid-column:span 4;flex-direction:row!important;justify-content:center}b{font:700 11px ui-monospace,monospace;color:#7c5cff}i{font-size:11px;color:#777}code,samp,pre{font:12px ui-monospace,monospace;background:#f3efff;padding:2px 6px;border-radius:4px;margin:0}kbd{font:11px ui-monospace,monospace;border:1px solid #bbb;border-bottom-width:3px;border-radius:5px;padding:1px 5px;background:#fff}samp{background:#e3faf5}",
+          "caption": "Each tag tells the reader what kind of computer text it is.",
+          "height": 240
+        },
+        {
+          "kind": "example",
+          "heading": "A mini tutorial",
+          "html": "<p>To save your work, press <kbd>Ctrl</kbd> + <kbd>S</kbd>.</p>\n<p>Use <code>console.log()</code> to print a message.</p>\n<p>The program replies: <samp>Hello, Arjun!</samp></p>\n<p>Area = <var>length</var> × <var>width</var></p>",
+          "css": "kbd { border: 1px solid #aaa; border-bottom-width: 3px; border-radius: 4px; padding: 0 5px; }\ncode, samp { background: #f3efff; padding: 1px 5px; border-radius: 4px; }",
+          "notes": [
+            { "line": 1, "text": "kbd for keyboard keys" },
+            { "line": 2, "text": "code for code in a sentence" },
+            { "line": 3, "text": "samp for what the computer prints" },
+            { "line": 4, "text": "var for a variable name" }
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "pre + code for a block of code",
+          "html": "<pre><code>function greet(name) {\n  return \"Hi \" + name;\n}\n\ngreet(\"Priya\");</code></pre>",
+          "css": "pre { background: #1e1b2e; color: #eee; padding: 12px; border-radius: 10px; }",
+          "explain": "code alone collapses spaces like any other text. Wrapping it in pre keeps the indentation and line breaks, which code really needs."
+        },
+        {
+          "kind": "compare",
+          "heading": "Why code blocks need pre",
+          "left": { "label": "code only", "code": "<code>if (ok) {\n  go();\n}</code>", "note": "Shows as one squashed line: if (ok) { go(); }" },
+          "right": { "label": "pre + code", "code": "<pre><code>if (ok) {\n  go();\n}</code></pre>", "note": "Keeps every line and indent." }
+        },
+        {
+          "kind": "note",
+          "tone": "warn",
+          "text": "Want to show an HTML tag as text, like <p>? Write &lt;p&gt; instead. Otherwise the browser thinks it's a real tag and makes a paragraph. See the HTML Entities topic."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "All these tags use a monospace font, where every letter is the same width. An i takes as much room as a W. That's why code lines up so neatly, like soldiers on parade."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "<code>\nfor (let i = 0; i < 3; i++) {\n  say(i);\n}\n</code>",
+          "right": "<pre><code>for (let i = 0; i &lt; 3; i++) {\n  say(i);\n}</code></pre>",
+          "why": "Without pre the lines collapse into one. And a bare < can be mistaken for a tag, so write &lt;."
+        },
+        {
+          "wrong": "<p>Press <code>Enter</code> to continue.</p>",
+          "right": "<p>Press <kbd>Enter</kbd> to continue.</p>",
+          "why": "A key on the keyboard is kbd. code is for code."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Which tag marks keyboard keys like Ctrl?",
+          "options": ["<code>", "<kbd>", "<key>", "<samp>"],
+          "answer": 1,
+          "explain": "kbd is for keyboard input."
+        },
+        {
+          "question": "What keeps the indentation of a code block?",
+          "options": ["<code> alone", "<pre>", "<var>", "<br> after every line"],
+          "answer": 1,
+          "explain": "pre preserves spaces and line breaks. Wrap code inside pre for code blocks."
+        }
+      ],
+      "tryIt": {
+        "task": "Put Ctrl and Z in kbd tags, put undo() in code, and wrap the function in pre and code so it keeps its shape.",
+        "html": "<p>Press Ctrl + Z to undo. In code, call undo().</p>\nfunction undo() {\n  goBack();\n}"
+      },
+      "remember": "code for code, kbd for keys, samp for output, var for variables, pre to keep the shape.",
+      "related": ["html-entities", "html-paragraphs", "html-formatting"]
+    }
+  ]
+}

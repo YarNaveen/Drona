@@ -1,0 +1,217 @@
+{
+  "subject": "css",
+  "id": "css-quality",
+  "title": "Fast and Accessible CSS",
+  "order": 56,
+  "blurb": "CSS that loads quickly and works for everyone: keyboard users, low vision, and people who don't like motion.",
+  "topics": [
+    {
+      "id": "css-optimization",
+      "title": "Optimization: lean, fast CSS",
+      "covers": ["CSS Optimization"],
+      "level": "intermediate",
+      "minutes": 9,
+      "intro": "Every byte of CSS must download before the page can paint. Optimized CSS is small, has no repeats, and avoids work that slows the browser down. A faster page feels better, ranks better in search, and saves mobile data.",
+      "analogy": {
+        "icon": "🎒",
+        "title": "Packing your school bag",
+        "text": "Carry three copies of the same notebook and your bag gets heavy and slow. Pack once, share what you can, leave the unused stuff at home. Optimizing CSS is packing a lighter bag: remove repeats, group what's shared, drop what nobody uses."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "From heavy to light",
+          "html": "<div class='flow'><div class='box big'>style.css<br><b>120 KB</b><small>repeats, unused rules, comments</small></div><span class='arr'>▶</span><div class='steps'><span>✂️ remove unused</span><span>🧩 group repeats</span><span>🗜️ minify</span><span>📦 gzip</span></div><span class='arr'>▶</span><div class='box small'>style.min.css<br><b>14 KB</b><small>same look</small></div></div>",
+          "css": "body{margin:0;font:13px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.flow{display:flex;align-items:center;gap:10px}.box{border-radius:14px;text-align:center;padding:10px;display:grid;gap:2px}.box b{font-size:20px}.box small{color:#555;font-size:11px}.big{background:#ffe3ea;border:2px solid #ff6b8b;width:130px;height:120px;align-content:center}.small{background:#d8f6ef;border:2px solid #22c3a6;width:90px;height:80px;align-content:center}.steps{display:grid;gap:5px}.steps span{background:#fff;border:2px solid #7c5cff;border-radius:8px;padding:4px 8px;font-size:12px}.arr{color:#7c5cff;font-size:20px}",
+          "caption": "Same page, same look, a fraction of the download.",
+          "height": 220
+        },
+        {
+          "kind": "compare",
+          "heading": "Group repeated rules",
+          "left": { "label": "Repeated", "code": "h1 { font-family: Georgia; color: #333; }\nh2 { font-family: Georgia; color: #333; }\nh3 { font-family: Georgia; color: #333; }", "note": "Three copies of the same two lines." },
+          "right": { "label": "Grouped", "code": "h1, h2, h3 {\n  font-family: Georgia;\n  color: #333;\n}", "note": "Written once. Change it in one place." }
+        },
+        {
+          "kind": "example",
+          "heading": "Shorthand and variables cut repetition",
+          "html": "<div class=\"card\">Asha's card</div>\n<div class=\"card alt\">Ravi's card</div>",
+          "css": ":root { --brand: #7c5cff; }\nbody { font-family: system-ui; }\n.card {\n  margin: 8px 0;               /* not 4 margin-* lines */\n  padding: 10px 14px;\n  border: 2px solid var(--brand);\n  border-radius: 10px;\n}\n.alt { --brand: #22c3a6; }",
+          "explain": "Shorthands like margin and border replace several lines each. A variable means one colour lives in one place, and a variant only changes the variable.",
+          "notes": [
+            { "line": 1, "text": "Card one" },
+            { "line": 2, "text": "Variant reuses all rules" }
+          ]
+        },
+        {
+          "kind": "steps",
+          "heading": "An optimization checklist",
+          "items": [
+            { "label": "Link CSS in the head with <link>", "detail": "Not @import inside CSS: @import makes the browser wait for one file before it even finds the next." },
+            { "label": "Delete unused rules", "detail": "Browser dev tools have a Coverage panel that shows which CSS never ran." },
+            { "label": "Keep selectors short", "detail": ".nav-link is quicker to read (for people and browsers) than body div ul li a." },
+            { "label": "Animate transform and opacity", "detail": "They're cheap. Animating width, top or margin makes the browser redo the layout every frame." },
+            { "label": "Minify and compress for production", "detail": "Build tools strip spaces and comments; the server gzips the file." }
+          ]
+        },
+        {
+          "kind": "note",
+          "tone": "tip",
+          "text": "Keep a readable version for yourself and ship a minified copy to visitors. You edit style.css; the build step makes style.min.css."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "Minified CSS looks like a cat walked across the keyboard: `h1,h2{color:#333;margin:0}`. The browser loves it. Humans, less so."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "/* main.css */\n@import url('buttons.css');\n@import url('forms.css');",
+          "right": "<link rel=\"stylesheet\" href=\"buttons.css\">\n<link rel=\"stylesheet\" href=\"forms.css\">",
+          "why": "@import loads files one after another. <link> tags in the HTML let the browser fetch them all at once."
+        },
+        {
+          "wrong": ".box:hover { width: 300px; transition: width 0.3s; }",
+          "right": ".box:hover { transform: scale(1.1); transition: transform 0.3s; }",
+          "why": "Changing width forces the page layout to be recalculated every frame. transform is handled by the graphics chip and stays smooth."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Which is the faster way to load two stylesheets?",
+          "options": ["Two @import lines in one CSS file", "Two <link> tags in the head", "A <style> tag that imports both", "They are the same"],
+          "answer": 1,
+          "explain": "<link> tags can download in parallel. @import chains them one after another."
+        },
+        {
+          "question": "Which property is cheapest to animate?",
+          "options": ["width", "margin-left", "transform", "top"],
+          "answer": 2,
+          "explain": "transform (and opacity) don't trigger layout, so the browser can animate them smoothly."
+        }
+      ],
+      "tryIt": {
+        "task": "Shrink this CSS: group the repeated heading rules, use the padding shorthand, and move the colour into a --brand variable.",
+        "html": "<h1>Title</h1>\n<h2>Subtitle</h2>\n<p class=\"box\">Meera's box</p>",
+        "css": "h1 { color: #7c5cff; font-family: Georgia; }\nh2 { color: #7c5cff; font-family: Georgia; }\n.box {\n  padding-top: 10px;\n  padding-right: 20px;\n  padding-bottom: 10px;\n  padding-left: 20px;\n  border: 2px solid #7c5cff;\n}"
+      },
+      "remember": "Pack light: group, shorten, delete what's unused, and animate only transform and opacity.",
+      "related": ["css-accessibility", "css-specificity"]
+    },
+    {
+      "id": "css-accessibility",
+      "title": "Accessibility: CSS that works for everyone",
+      "covers": ["CSS Accessibility"],
+      "level": "intermediate",
+      "minutes": 12,
+      "intro": "Your CSS decides whether people can actually read and use your page. Good contrast, visible focus outlines, text that can grow, and calmer motion for those who ask for it. Small choices, huge difference for people with low vision, keyboard users and anyone squinting at a phone in the sun.",
+      "analogy": {
+        "icon": "♿",
+        "title": "Ramps beside the stairs",
+        "text": "A building with a ramp still has stairs for those who want them. The ramp helps wheelchairs, prams, delivery trolleys and tired grandparents. Accessible CSS is the ramp: it helps the few who need it and quietly helps everyone else too."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "Contrast: can you read it?",
+          "html": "<div class='g'><div class='s bad1'>Light grey on white<small>ratio 1.6 : 1 ✕</small></div><div class='s bad2'>Blue on purple<small>ratio 1.9 : 1 ✕</small></div><div class='s ok1'>Dark text on white<small>ratio 12 : 1 ✓</small></div><div class='s ok2'>White on deep purple<small>ratio 7 : 1 ✓</small></div></div>",
+          "css": "body{margin:0;font:14px system-ui;display:grid;place-items:center;height:100vh;background:#f1f1f5}.g{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:420px}.s{border-radius:12px;padding:14px;font-weight:600;display:grid;gap:4px;border:3px solid}.s small{font-weight:700;font-size:11px}.bad1{background:#fff;color:#c8c8c8;border-color:#ff6b8b}.bad2{background:#7c5cff;color:#3d57d6;border-color:#ff6b8b}.ok1{background:#fff;color:#2a2a35;border-color:#22c3a6}.ok2{background:#4b2bb8;color:#fff;border-color:#22c3a6}.bad1 small,.bad2 small{color:#d6335a}.ok1 small{color:#129b84}.ok2 small{color:#9ff0de}",
+          "caption": "Aim for at least 4.5 : 1 for normal text and 3 : 1 for large text.",
+          "height": 220
+        },
+        {
+          "kind": "example",
+          "heading": "Never hide the focus ring, style it",
+          "html": "<p>Press Tab to move between the links:</p>\n<a href=\"#\">Home</a>\n<a href=\"#\">Courses</a>\n<a href=\"#\">Contact</a>",
+          "css": "body { font-family: system-ui; }\na { margin-right: 12px; color: #4b2bb8; }\na:focus-visible {\n  outline: 3px solid #ffb547;\n  outline-offset: 3px;\n  border-radius: 4px;\n}",
+          "explain": "Keyboard users move with Tab and need to see where they are. :focus-visible shows the ring for keyboard focus but not for mouse clicks, so it looks good for everyone.",
+          "notes": [
+            { "line": 2, "text": "Tab here: a yellow ring appears" }
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "Respect \"reduce motion\"",
+          "html": "<div class=\"spinner\">🌀</div>\n<p>If your system asks for less motion, I stand still.</p>",
+          "css": "body { font-family: system-ui; }\n.spinner { font-size: 40px; width: 50px; animation: spin 2s linear infinite; }\n@keyframes spin { to { transform: rotate(360deg); } }\n@media (prefers-reduced-motion: reduce) {\n  .spinner { animation: none; }\n}",
+          "explain": "Some people get dizzy or sick from movement on screen, and they switch on \"reduce motion\" in their phone or computer settings. This media query lets your CSS listen."
+        },
+        {
+          "kind": "example",
+          "heading": "Hide visually but keep for screen readers",
+          "html": "<button>\n  🔍\n  <span class=\"sr-only\">Search</span>\n</button>",
+          "css": ".sr-only {\n  position: absolute;\n  width: 1px; height: 1px;\n  overflow: hidden;\n  clip-path: inset(50%);\n  white-space: nowrap;\n}\nbutton { font-size: 24px; padding: 6px 10px; }",
+          "explain": "The emoji alone means nothing to a screen reader. The hidden span says \"Search\" out loud but takes no space on screen. display: none would hide it from screen readers too."
+        },
+        {
+          "kind": "table",
+          "heading": "The accessibility checklist for CSS",
+          "columns": ["Do", "Why"],
+          "rows": [
+            ["Contrast of 4.5 : 1 or more for text", "Readable for low vision and in bright sunlight"],
+            ["Keep or restyle focus outlines", "Keyboard users must see where they are"],
+            ["Use rem for font sizes", "Text grows when users choose bigger fonts"],
+            ["Don't use colour alone to show meaning", "Colour-blind users can't tell red from green; add an icon or text"],
+            ["Make tap targets at least 44 x 44px", "Fingers are bigger than mouse pointers"],
+            ["Honour prefers-reduced-motion", "Movement can cause dizziness"]
+          ]
+        },
+        {
+          "kind": "note",
+          "tone": "warn",
+          "text": "`*:focus { outline: none; }` is one of the most harmful lines in CSS. If you don't like the default ring, replace it with a nicer one, never with nothing."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "About 1 in 12 men are colour-blind. If your error message is only \"the red one\", a whole cricket team's worth of your users may be guessing."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "button:focus { outline: none; }",
+          "right": "button:focus-visible { outline: 3px solid #ffb547; outline-offset: 2px; }",
+          "why": "Removing the outline makes keyboard users lose their place. Style it instead."
+        },
+        {
+          "wrong": ".error { color: red; }  /* the only sign of an error */",
+          "right": ".error { color: #c0392b; }\n.error::before { content: \"⚠ \"; }",
+          "why": "Colour alone fails for colour-blind users. Add an icon or a word too."
+        },
+        {
+          "wrong": "p { color: #bbb; }  /* on a white page */",
+          "right": "p { color: #555; }",
+          "why": "Light grey on white has very low contrast. Darker text passes the 4.5 : 1 guideline."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "What does `:focus-visible` do?",
+          "options": ["Hides the focus ring always", "Shows focus styles mainly for keyboard users", "Makes elements visible on hover", "Selects visible elements"],
+          "answer": 1,
+          "explain": "It matches when the browser decides focus should be shown, which is mostly keyboard navigation, not mouse clicks."
+        },
+        {
+          "question": "Which media query checks whether a user wants less animation?",
+          "options": ["@media (max-motion)", "@media (prefers-reduced-motion: reduce)", "@media (animation: off)", "@media (motion: none)"],
+          "answer": 1,
+          "explain": "prefers-reduced-motion reflects the user's system setting."
+        },
+        {
+          "question": "Why is `display: none` wrong for a label that screen readers should still read?",
+          "options": ["It's not wrong", "It hides the element from screen readers too", "It only works on divs", "It makes the text bold"],
+          "answer": 1,
+          "explain": "display: none removes the element for everyone. Use a visually-hidden (sr-only) class instead."
+        }
+      ],
+      "tryIt": {
+        "task": "Fix this page: darken the text colour, give the buttons a visible :focus-visible outline, and stop the animation for people who prefer reduced motion.",
+        "html": "<p class=\"msg\">Priya's quiz starts soon.</p>\n<button>Start</button>\n<button>Skip</button>\n<div class=\"dot\">●</div>",
+        "css": "body { font-family: system-ui; }\n.msg { color: #ccc; }\nbutton:focus { outline: none; }\n.dot { color: #7c5cff; animation: blink 0.5s infinite alternate; }\n@keyframes blink { to { opacity: 0; } }"
+      },
+      "remember": "Readable contrast, visible focus, growable text, gentle motion: build the ramp, not just the stairs.",
+      "related": ["css-optimization", "css-units"]
+    }
+  ]
+}

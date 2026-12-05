@@ -1,0 +1,121 @@
+{
+  "subject": "css",
+  "id": "css-icons-chapter",
+  "title": "CSS Icons",
+  "order": 15,
+  "blurb": "Little pictures that speak faster than words: homes, hearts, search glasses and more.",
+  "topics": [
+    {
+      "id": "css-icons",
+      "title": "Icons with Font Awesome, Bootstrap Icons and Google",
+      "covers": ["CSS Icons", "Icons: Font Awesome", "Icons: Bootstrap", "Icons: Google"],
+      "level": "beginner",
+      "minutes": 12,
+      "intro": "Icons are tiny pictures like a house for Home or a magnifying glass for Search. The easiest way to add them is an icon library: you link one stylesheet, then write a small tag with a class name. Because these icons are really fonts (or SVG), you colour and size them with plain CSS, just like text.",
+      "analogy": {
+        "icon": "🚻",
+        "title": "Signs at a railway station",
+        "text": "You don't need to read Hindi, Tamil or English to find the toilet, the exit or the ticket counter. The little pictures do the talking. Icons on a website do the same job, as long as everyone uses the same well-known pictures."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "Three libraries, one idea",
+          "html": "<div class='g'><div class='c fa'><b>Font Awesome</b><code>&lt;i class=\"fa-solid fa-house\"&gt;&lt;/i&gt;</code><span>2000+ free icons</span></div><div class='c bs'><b>Bootstrap Icons</b><code>&lt;i class=\"bi bi-house\"&gt;&lt;/i&gt;</code><span>2000+ icons, all free</span></div><div class='c gg'><b>Google Material</b><code>&lt;span class=\"material-symbols-outlined\"&gt;home&lt;/span&gt;</code><span>name goes inside the tag</span></div><div class='arrow'>1. link the stylesheet &#9654; 2. add the tag &#9654; 3. style with color and font-size</div></div>",
+          "css": "body{margin:0;font:13px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.g{display:grid;grid-template-columns:repeat(3,170px);gap:10px}.c{background:#fff;border-radius:14px;padding:10px;border-top:6px solid}.fa{border-color:#7c5cff}.bs{border-color:#22c3a6}.gg{border-color:#ffb547}.c b{display:block;margin-bottom:6px}.c code{display:block;font:11px ui-monospace,monospace;background:#f3f0fa;padding:6px;border-radius:6px;word-break:break-all}.c span{display:block;margin-top:6px;color:#777;font-size:12px}.arrow{grid-column:1/-1;text-align:center;background:#2a2340;color:#fff;padding:8px;border-radius:10px;font-size:12px}",
+          "caption": "Different class names, same recipe.",
+          "height": 240
+        },
+        {
+          "kind": "example",
+          "heading": "Font Awesome",
+          "html": "<link rel=\"stylesheet\" href=\"https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css\">\n\n<p><i class=\"fa-solid fa-house\"></i> Home</p>\n<p><i class=\"fa-solid fa-heart love\"></i> Favourites</p>\n<p><i class=\"fa-brands fa-github big\"></i> GitHub</p>",
+          "css": "body { font: 18px system-ui; }\n.love { color: #ff6b8b; }\n.big { font-size: 32px; }",
+          "explain": "fa-solid picks the filled style, fa-house picks the picture. Brand logos use fa-brands. Needs the internet to load the icon font.",
+          "notes": [
+            { "line": 1, "text": "One link loads every icon" },
+            { "line": 3, "text": "style class + icon class" },
+            { "line": 4, "text": "coloured with plain CSS" }
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "Bootstrap Icons",
+          "html": "<link rel=\"stylesheet\" href=\"https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css\">\n\n<p><i class=\"bi bi-search\"></i> Search</p>\n<p><i class=\"bi bi-star-fill gold\"></i> Rated 5 stars</p>\n<p><i class=\"bi bi-bell\"></i> Alerts</p>",
+          "css": "body { font: 18px system-ui; }\n.gold { color: #ffb547; }\n.bi { margin-right: 6px; }",
+          "explain": "Every Bootstrap icon uses the class bi, plus bi- and the icon's name. You don't need the rest of Bootstrap to use them."
+        },
+        {
+          "kind": "example",
+          "heading": "Google Material Symbols",
+          "html": "<link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined\">\n\n<p><span class=\"material-symbols-outlined\">home</span> Home</p>\n<p><span class=\"material-symbols-outlined cart\">shopping_cart</span> Cart</p>",
+          "css": "body { font: 18px system-ui; }\n.material-symbols-outlined { vertical-align: middle; }\n.cart { color: #22c3a6; font-size: 36px; }",
+          "explain": "Google's icons work differently: the class is always the same and you type the icon's name as the text inside. The font turns the word into a picture.",
+          "notes": [
+            { "line": 3, "text": "the word home becomes a house" },
+            { "line": 4, "text": "names use underscores" }
+          ]
+        },
+        {
+          "kind": "table",
+          "heading": "Side by side",
+          "columns": ["Library", "Tag", "Pick an icon by"],
+          "rows": [
+            ["Font Awesome", "<i class=\"fa-solid fa-house\"></i>", "a class: fa- + name"],
+            ["Bootstrap Icons", "<i class=\"bi bi-house\"></i>", "a class: bi- + name"],
+            ["Google Material", "<span class=\"material-symbols-outlined\">home</span>", "the text inside"],
+            ["Emoji (no library)", "<span>🏠</span>", "just type it"]
+          ]
+        },
+        {
+          "kind": "note",
+          "tone": "tip",
+          "text": "An icon alone is a mystery to a screen reader. Put a word next to it, or add aria-label to the button, and add aria-hidden=\"true\" to the icon itself."
+        },
+        {
+          "kind": "note",
+          "tone": "warn",
+          "text": "Icon libraries download from the internet. If you're offline, the icons show as empty squares or plain words. For a tiny project, an emoji or an inline SVG works with no download at all."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "The floppy disk is still the Save icon, even though most students have never seen a floppy disk. Icons are older than some of their users."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "<i class=\"fa-house\"></i>",
+          "right": "<i class=\"fa-solid fa-house\"></i>",
+          "why": "Font Awesome needs a style class (fa-solid, fa-regular or fa-brands) as well as the icon name."
+        },
+        {
+          "wrong": "<i class=\"bi bi-house\"></i>  <!-- no link in head -->",
+          "right": "<link rel=\"stylesheet\" href=\"https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css\">\n<i class=\"bi bi-house\"></i>",
+          "why": "Without the stylesheet the browser has no idea what bi-house should look like, so nothing appears."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "How do you make a Font Awesome icon red and bigger?",
+          "options": ["With an image editor", "With color and font-size in CSS", "With the width attribute", "You can't change icons"],
+          "answer": 1,
+          "explain": "Icon fonts are text, so color and font-size work on them."
+        },
+        {
+          "question": "In Google Material Symbols, where does the icon's name go?",
+          "options": ["In the class", "In an id", "As the text inside the tag", "In the link URL only"],
+          "answer": 2,
+          "explain": "<span class=\"material-symbols-outlined\">home</span>: the word inside becomes the picture."
+        }
+      ],
+      "tryIt": {
+        "task": "Add a Font Awesome envelope (fa-envelope) next to Email and a phone (fa-phone) next to Call. Make them teal and 24px.",
+        "html": "<link rel=\"stylesheet\" href=\"https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css\">\n\n<p><i class=\"fa-solid fa-house\"></i> Home</p>\n<p>Email</p>\n<p>Call</p>",
+        "css": "body { font: 18px system-ui; }\n.fa-solid { }"
+      },
+      "remember": "Link the library, add the tag, style it like text.",
+      "related": ["css-google-fonts", "css-link-buttons"]
+    }
+  ]
+}

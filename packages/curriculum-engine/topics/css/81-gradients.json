@@ -1,0 +1,326 @@
+{
+  "subject": "css",
+  "id": "css-advanced-gradients",
+  "title": "CSS Gradients",
+  "order": 81,
+  "blurb": "Smooth colour blends in straight lines, circles and pie slices, with no image files at all.",
+  "topics": [
+    {
+      "id": "css-linear-gradients",
+      "title": "Gradients and linear-gradient",
+      "covers": ["CSS Gradients", "Linear Gradients"],
+      "level": "beginner",
+      "minutes": 11,
+      "intro": "A gradient is a smooth blend from one colour to another. CSS draws it for you, at any size, with no image file. linear-gradient blends along a straight line: top to bottom, left to right, or any angle you like. Gradients make buttons, banners and backgrounds look alive.",
+      "analogy": {
+        "icon": "🌅",
+        "title": "The sky at sunset",
+        "text": "Look up at sunset: deep blue at the top, orange near the horizon, and no line where one turns into the other. You only choose the colours and the direction; the sky does the blending. linear-gradient is a sunset you can point in any direction."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "Direction plus colour stops",
+          "html": "<div class='wrap'><div class='bar'><span class='stop s1'>#7c5cff<br>0%</span><span class='stop s2'>#22c3a6<br>50%</span><span class='stop s3'>#ffb547<br>100%</span></div><div class='arrow'>to right ▶</div><code>linear-gradient(to right, #7c5cff, #22c3a6, #ffb547)</code></div>",
+          "css": "body{margin:0;font:13px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.wrap{display:flex;flex-direction:column;align-items:center;gap:12px}.bar{position:relative;width:420px;height:70px;border-radius:14px;background:linear-gradient(to right,#7c5cff,#22c3a6,#ffb547)}.stop{position:absolute;top:78px;transform:translateX(-50%);font:600 11px ui-monospace,monospace;text-align:center;color:#444}.stop::before{content:'';position:absolute;left:50%;top:-14px;width:2px;height:10px;background:#444}.s1{left:2%}.s2{left:50%}.s3{left:98%}.arrow{margin-top:30px;font-weight:700;color:#5a3fd6}code{font:12px ui-monospace,monospace;background:#fff;padding:6px 10px;border-radius:8px;border:1px solid #e3dcff}",
+          "caption": "Each colour is a \"stop\". If you don't say where, the stops spread out evenly.",
+          "height": 240
+        },
+        {
+          "kind": "example",
+          "heading": "Your first gradients",
+          "html": "<div class='box down'>top to bottom</div>\n<div class='box right'>to right</div>\n<div class='box angle'>45deg</div>",
+          "css": "body { display: flex; gap: 12px; padding: 16px; font: 600 14px system-ui; }\n.box {\n  width: 130px; height: 110px;\n  display: grid; place-items: center;\n  color: white; border-radius: 14px;\n}\n.down  { background: linear-gradient(#7c5cff, #ff6b8b); }\n.right { background: linear-gradient(to right, #22c3a6, #7c5cff); }\n.angle { background: linear-gradient(45deg, #ffb547, #ff6b8b, #7c5cff); }",
+          "explain": "No direction means top to bottom. `to right` points the line rightwards. Angles work like a compass: 0deg points up, 90deg points right, 45deg points up-right.",
+          "notes": [
+            { "line": 1, "text": "default direction: top to bottom" },
+            { "line": 3, "text": "three colours spread evenly" }
+          ]
+        },
+        {
+          "kind": "text",
+          "heading": "Colour stops: you decide where each colour sits",
+          "body": "After each colour you can add a position: `linear-gradient(#7c5cff 20%, #22c3a6 80%)`. Before 20% it's solid purple, after 80% it's solid teal, and the blend happens in between.\n\nPut two stops at the same spot and the blend disappears: you get a hard line. That's how you draw stripes and flags with gradients.\n\nUse `transparent` as a colour to fade something into nothing, great for darkening the bottom of a photo so white text is readable."
+        },
+        {
+          "kind": "example",
+          "heading": "Hard stops make stripes and flags",
+          "html": "<div class='flag'></div>\n<div class='candy'></div>",
+          "css": "body { display: flex; gap: 16px; padding: 16px; }\n.flag {\n  width: 180px; height: 120px; border-radius: 8px;\n  background: linear-gradient(\n    #ff9933 0 33.3%,\n    #ffffff 33.3% 66.6%,\n    #138808 66.6% 100%\n  );\n  box-shadow: 0 4px 12px #0002;\n}\n.candy {\n  width: 180px; height: 120px; border-radius: 8px;\n  background: repeating-linear-gradient(45deg, #ff6b8b 0 14px, #fff 14px 28px);\n  background-size: 200% 200%;\n  animation: slide 3s linear infinite;\n}\n@keyframes slide { to { background-position: 100% 100%; } }",
+          "explain": "Each band starts exactly where the last ends, so there is no blur. repeating-linear-gradient repeats a pattern of stops forever: candy stripes that slide, like a barber's pole."
+        },
+        {
+          "kind": "example",
+          "heading": "A glowing gradient button",
+          "html": "<button class='glow'>Start learning 🚀</button>",
+          "css": "body { padding: 40px; background: #14122b; }\n.glow {\n  padding: 14px 30px; border: 0; border-radius: 999px;\n  font: 700 17px system-ui; color: white; cursor: pointer;\n  background: linear-gradient(90deg, #7c5cff, #ff6b8b, #ffb547, #7c5cff);\n  background-size: 300% 100%;\n  box-shadow: 0 8px 24px #ff6b8b55;\n  transition: background-position 0.6s, transform 0.2s;\n}\n.glow:hover {\n  background-position: 100% 0;\n  transform: translateY(-3px);\n}",
+          "explain": "The gradient is three times wider than the button. On hover we slide it along, so the colours flow across. Gradients themselves can't be transitioned, but their position can."
+        },
+        {
+          "kind": "table",
+          "heading": "linear-gradient cheat sheet",
+          "columns": ["You write", "What you get"],
+          "rows": [
+            ["linear-gradient(red, blue)", "top red, bottom blue"],
+            ["linear-gradient(to right, red, blue)", "left red, right blue"],
+            ["linear-gradient(to bottom right, ...)", "diagonal from the top-left corner"],
+            ["linear-gradient(135deg, ...)", "any angle: 0deg up, 90deg right, 180deg down"],
+            ["linear-gradient(red 30%, blue 70%)", "solid until 30%, blend, solid after 70%"],
+            ["linear-gradient(red 50%, blue 50%)", "hard line, no blend"],
+            ["repeating-linear-gradient(...)", "the stop pattern repeats forever"]
+          ]
+        },
+        {
+          "kind": "note",
+          "tone": "warn",
+          "text": "A gradient is an image, not a colour. It goes in `background` or `background-image`, never in `background-color` or `color`."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "Gradients are drawn by the browser, so they're razor sharp on any screen and weigh zero kilobytes. A sunset photo might weigh 300 KB; a sunset gradient is one line."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": ".banner { background-color: linear-gradient(red, blue); }",
+          "right": ".banner { background: linear-gradient(red, blue); }",
+          "why": "Gradients are images. background-color only accepts one plain colour, so the whole line is ignored."
+        },
+        {
+          "wrong": "linear-gradient(right, red, blue)",
+          "right": "linear-gradient(to right, red, blue)",
+          "why": "Directions need the word to: `to right`, `to top left`. Or use an angle like 90deg."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "With no direction given, which way does a linear gradient go?",
+          "options": ["Left to right", "Top to bottom", "Bottom to top", "Diagonally"],
+          "answer": 1,
+          "explain": "The default is to bottom: the first colour at the top."
+        },
+        {
+          "question": "What does this draw?",
+          "code": "linear-gradient(to right, black 50%, white 50%)",
+          "options": ["A smooth grey blend", "Left half black, right half white, with a sharp line", "All black", "All white"],
+          "answer": 1,
+          "explain": "Both stops sit at 50%, so there's no room to blend: a hard edge."
+        },
+        {
+          "question": "Which angle points the gradient to the right?",
+          "options": ["0deg", "90deg", "180deg", "270deg"],
+          "answer": 1,
+          "explain": "0deg is up, and angles turn clockwise, so 90deg is right."
+        }
+      ],
+      "tryIt": {
+        "task": "Make your own sunset: change the angle, add a fourth colour, then add a hard stop to draw a sea at the bottom.",
+        "html": "<div class='sky'>🌇</div>",
+        "css": "body { padding: 16px; }\n.sky {\n  height: 180px;\n  border-radius: 16px;\n  display: grid;\n  place-items: center;\n  font-size: 48px;\n  background: linear-gradient(#2b1e6b, #ff6b8b, #ffb547);\n}"
+      },
+      "remember": "linear-gradient(direction, colour stops): a sunset in any direction, and two stops at one spot make a hard line.",
+      "related": ["css-radial-gradients", "css-conic-gradients", "css-backgrounds-advanced"]
+    },
+    {
+      "id": "css-radial-gradients",
+      "title": "Radial gradients: blends that spread from a point",
+      "covers": ["Radial Gradients"],
+      "level": "intermediate",
+      "minutes": 9,
+      "intro": "radial-gradient blends outwards from a centre point in a circle or an oval. It's perfect for glows, spotlights, shiny buttons, suns and polka dots. You choose the shape, how big it is, where its centre sits, and the colour stops.",
+      "analogy": {
+        "icon": "💧",
+        "title": "A drop of ink in water",
+        "text": "Drop ink into a glass of water and the colour spreads out in rings: darkest in the middle, fading as it goes. A radial gradient is that ripple: you pick where the drop lands and how far it spreads."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "Stops become rings",
+          "html": "<div class='wrap'><div class='disc'><span class='c'>centre</span></div><div class='legend'><p><span class='d' style='background:#fff3c4'></span>first stop: the middle</p><p><span class='d' style='background:#ffb547'></span>second stop: a ring</p><p><span class='d' style='background:#ff6b8b'></span>third stop: the outside</p><code>radial-gradient(circle, #fff3c4, #ffb547, #ff6b8b)</code></div></div>",
+          "css": "body{margin:0;font:13px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.wrap{display:flex;gap:28px;align-items:center}.disc{width:170px;height:170px;border-radius:24px;background:radial-gradient(circle,#fff3c4,#ffb547,#ff6b8b);display:grid;place-items:center;position:relative}.c{font:700 11px ui-monospace,monospace;color:#8a5a00}.c::before{content:'';display:block;width:8px;height:8px;border-radius:50%;background:#8a5a00;margin:0 auto 4px}.legend p{display:flex;gap:8px;align-items:center;margin:6px 0}.d{width:16px;height:16px;border-radius:50%;display:inline-block;border:1px solid #0001}code{display:block;margin-top:10px;font:11px ui-monospace,monospace;background:#fff;padding:6px 8px;border-radius:8px;border:1px solid #e3dcff}",
+          "caption": "The first colour is in the middle and each next stop is a ring further out.",
+          "height": 230
+        },
+        {
+          "kind": "example",
+          "heading": "Ellipse, circle and a moved centre",
+          "html": "<div class='box a'>ellipse</div>\n<div class='box b'>circle</div>\n<div class='box c'>at top left</div>",
+          "css": "body { display: flex; gap: 12px; padding: 16px; font: 600 13px system-ui; }\n.box {\n  width: 150px; height: 100px; border-radius: 14px;\n  display: grid; place-items: center; color: #1e1b3a;\n}\n.a { background: radial-gradient(#ffffff, #7c5cff); }\n.b { background: radial-gradient(circle, #ffffff, #22c3a6); }\n.c { background: radial-gradient(circle at top left, #ffffff, #ff6b8b); }",
+          "explain": "The default shape is an ellipse that stretches with the box. `circle` keeps it round. `at top left` moves the centre; you can also use percentages like `at 30% 70%`.",
+          "notes": [
+            { "line": 1, "text": "default: ellipse, centred" },
+            { "line": 3, "text": "the centre can move anywhere" }
+          ]
+        },
+        {
+          "kind": "text",
+          "heading": "How big is the ripple?",
+          "body": "After the shape you can give a size. Keywords measure to the box's edges or corners:\n\n`closest-side`: the ripple reaches the nearest edge.\n`farthest-corner` (default): it reaches the farthest corner.\n\nOr give a length: `radial-gradient(circle 40px at center, ...)`. A small size with a hard stop makes a crisp dot, and add `transparent` after it so the rest of the box shows through."
+        },
+        {
+          "kind": "example",
+          "heading": "A shiny glass button and a sun",
+          "html": "<button class='gem'>Play ▶</button>\n<div class='sun'></div>",
+          "css": "body { display: flex; gap: 30px; align-items: center; padding: 24px; background: #1e1b3a; }\n.gem {\n  width: 110px; height: 110px; border: 0; border-radius: 50%;\n  font: 800 18px system-ui; color: white; cursor: pointer;\n  background: radial-gradient(circle at 30% 25%, #ffffffcc 0 8%, #9b84ff 30%, #4b2fc4 100%);\n  box-shadow: 0 10px 30px #7c5cff88;\n}\n.sun {\n  width: 140px; height: 140px; border-radius: 50%;\n  background: radial-gradient(circle, #fff6c9 0 30%, #ffb547 45%, #ff6b8b00 70%);\n  animation: pulse 2s ease-in-out infinite alternate;\n}\n@keyframes pulse { to { transform: scale(1.15); } }",
+          "explain": "Moving the centre up-left with a white stop makes a shiny highlight, so the button looks like a glass marble. The sun ends in transparent pink, so its glow fades into the night sky, and it gently pulses."
+        },
+        {
+          "kind": "example",
+          "heading": "Polka dots from a tiny repeating tile",
+          "html": "<div class='dots'>Asha's birthday 🎂</div>",
+          "css": "body { padding: 16px; }\n.dots {\n  height: 150px; border-radius: 16px;\n  display: grid; place-items: center;\n  font: 800 24px system-ui; color: #7c2a45;\n  background-color: #ffe1e8;\n  background-image: radial-gradient(circle, #ff6b8b 6px, transparent 7px);\n  background-size: 32px 32px;\n}",
+          "explain": "One tile is 32px square with a 6px pink dot in the middle. The tile repeats in both directions, so you get polka dots."
+        },
+        {
+          "kind": "table",
+          "heading": "radial-gradient building blocks",
+          "columns": ["Part", "Options", "Default"],
+          "rows": [
+            ["shape", "circle, ellipse", "ellipse"],
+            ["size", "closest-side, farthest-side, closest-corner, farthest-corner, or a length", "farthest-corner"],
+            ["position", "at center, at top left, at 30% 70%", "at center"],
+            ["stops", "colours with optional positions", "spread evenly"],
+            ["repeating-radial-gradient()", "rings that repeat, like a target", "-"]
+          ]
+        },
+        {
+          "kind": "note",
+          "tone": "tip",
+          "text": "A dark radial gradient over a photo (`radial-gradient(transparent 50%, #0008)`) makes a vignette: the edges darken and the eye goes to the centre. Photographers love it."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "radial-gradient(top left, white, pink)",
+          "right": "radial-gradient(circle at top left, white, pink)",
+          "why": "The centre position needs the word at. Without it the browser doesn't understand the gradient and draws nothing."
+        },
+        {
+          "wrong": ".dot { background: radial-gradient(circle, red 10px, white 10px); }\n/* on a coloured page: an ugly white box */",
+          "right": ".dot { background: radial-gradient(circle, red 10px, transparent 11px); }",
+          "why": "The outer colour fills the rest of the box. Use transparent so whatever is behind shows through."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "What is the default shape of a radial gradient?",
+          "options": ["circle", "ellipse", "square", "star"],
+          "answer": 1,
+          "explain": "It's an ellipse that matches the box's proportions. Write circle to force a round one."
+        },
+        {
+          "question": "How do you move the centre of a radial gradient to the bottom right?",
+          "options": ["radial-gradient(bottom right, ...)", "radial-gradient(at bottom right, ...)", "radial-gradient(to bottom right, ...)", "background-position: radial"],
+          "answer": 1,
+          "explain": "Positions use at. (to is for the direction of linear gradients.)"
+        }
+      ],
+      "tryIt": {
+        "task": "Move the shiny highlight on the marble to the right side, change its colours to teal, then make the polka dots smaller and closer together.",
+        "html": "<button class='gem'>Go</button>",
+        "css": "body { padding: 30px; background: #1e1b3a; }\n.gem {\n  width: 120px; height: 120px; border: 0; border-radius: 50%;\n  font: 800 20px system-ui; color: white;\n  background: radial-gradient(circle at 30% 25%, #ffffffcc 0 8%, #9b84ff 30%, #4b2fc4 100%);\n}"
+      },
+      "remember": "radial-gradient(shape size at position, stops): ripples from a point, and transparent lets the outside show through.",
+      "related": ["css-linear-gradients", "css-conic-gradients", "css-box-shadow"]
+    },
+    {
+      "id": "css-conic-gradients",
+      "title": "Conic gradients: colours around a centre",
+      "covers": ["Conic Gradients"],
+      "level": "intermediate",
+      "minutes": 9,
+      "intro": "conic-gradient sweeps colours around a centre point, like the hand of a clock. Instead of rings, you get slices. It's how you draw pie charts, colour wheels, loading spinners and checkerboards in pure CSS.",
+      "analogy": {
+        "icon": "🍕",
+        "title": "Slicing a pizza",
+        "text": "Stand at the middle of a pizza and turn around: you pass slice after slice. A conic gradient starts at 12 o'clock and turns clockwise, and each colour stop says where one slice ends and the next begins."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "It sweeps like a clock hand",
+          "html": "<div class='wrap'><div class='pie'><span class='n n0'>0deg</span><span class='n n90'>90deg</span><span class='n n180'>180deg</span><span class='n n270'>270deg</span><span class='hand'></span></div><div class='txt'><p><b>starts</b> at the top (12 o'clock)</p><p><b>turns</b> clockwise ↻</p><p><b>stops</b> are angles or %</p></div></div>",
+          "css": "body{margin:0;font:13px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.wrap{display:flex;gap:40px;align-items:center}.pie{position:relative;width:160px;height:160px;border-radius:50%;background:conic-gradient(#7c5cff,#22c3a6,#ffb547,#ff6b8b,#7c5cff)}.hand{position:absolute;left:50%;top:50%;width:3px;height:70px;background:#1e1b3a;transform-origin:top;transform:rotate(180deg);border-radius:2px}.n{position:absolute;font:700 11px ui-monospace,monospace;color:#444}.n0{top:-18px;left:50%;transform:translateX(-50%)}.n90{right:-46px;top:50%;transform:translateY(-50%)}.n180{bottom:-18px;left:50%;transform:translateX(-50%)}.n270{left:-52px;top:50%;transform:translateY(-50%)}.txt p{margin:8px 0}b{color:#5a3fd6}",
+          "caption": "With no stops given, the colours blend smoothly all the way round.",
+          "height": 240
+        },
+        {
+          "kind": "example",
+          "heading": "A colour wheel and a pie chart",
+          "html": "<div class='wheel'></div>\n<div class='pie'></div>",
+          "css": "body { display: flex; gap: 30px; padding: 20px; }\n.wheel {\n  width: 140px; height: 140px; border-radius: 50%;\n  background: conic-gradient(red, yellow, lime, cyan, blue, magenta, red);\n}\n.pie {\n  width: 140px; height: 140px; border-radius: 50%;\n  background: conic-gradient(\n    #7c5cff 0 40%,\n    #22c3a6 40% 70%,\n    #ffb547 70% 90%,\n    #ff6b8b 90% 100%\n  );\n}",
+          "explain": "The wheel blends smoothly, ending on red so there's no seam. The pie uses hard stops: purple fills 0 to 40%, teal 40 to 70%, and so on. That's a real pie chart with no JavaScript.",
+          "notes": [
+            { "line": 1, "text": "smooth blend: a colour wheel" },
+            { "line": 2, "text": "hard stops: pie chart slices" }
+          ]
+        },
+        {
+          "kind": "text",
+          "heading": "from and at: turning and moving the start",
+          "body": "`from 90deg` turns the starting line, so the first slice begins at 3 o'clock instead of 12.\n\n`at 30% 40%` moves the centre point, just like radial gradients.\n\nTogether: `conic-gradient(from 45deg at 50% 50%, ...)`.\n\nAnd `repeating-conic-gradient` repeats a slice pattern all the way round: perfect for sunbursts and checkerboards."
+        },
+        {
+          "kind": "example",
+          "heading": "A donut chart with a label",
+          "html": "<div class='donut'><span>72%</span></div>",
+          "css": "body { padding: 20px; font-family: system-ui; }\n.donut {\n  width: 150px; height: 150px; border-radius: 50%;\n  display: grid; place-items: center;\n  background:\n    radial-gradient(white 0 55%, transparent 56%),\n    conic-gradient(#22c3a6 0 72%, #e6e1ff 72% 100%);\n}\nspan { font: 800 28px system-ui; color: #127a68; }",
+          "explain": "Two layers: a white circle on top cuts out the middle, and a conic gradient underneath shows 72% done. Change both 72% values to show different progress."
+        },
+        {
+          "kind": "example",
+          "heading": "A spinner and a checkerboard",
+          "html": "<div class='spin'></div>\n<div class='chess'></div>",
+          "css": "body { display: flex; gap: 30px; align-items: center; padding: 20px; }\n.spin {\n  width: 70px; height: 70px; border-radius: 50%;\n  background: conic-gradient(#7c5cff00, #7c5cff);\n  mask: radial-gradient(transparent 55%, black 56%);\n  animation: turn 1s linear infinite;\n}\n@keyframes turn { to { transform: rotate(1turn); } }\n.chess {\n  width: 160px; height: 160px; border-radius: 8px;\n  background: repeating-conic-gradient(#1e1b3a 0 25%, #fff 0 50%) 0 0 / 40px 40px;\n  border: 3px solid #1e1b3a;\n}",
+          "explain": "The spinner fades from transparent to purple all the way round, a mask hollows out its middle, and it rotates forever. The checkerboard is a four-slice conic tile (dark, light, dark, light) repeated every 40px."
+        },
+        {
+          "kind": "compare",
+          "heading": "Three gradients, three shapes",
+          "left": { "label": "radial-gradient", "code": "radial-gradient(#fff, #7c5cff)", "note": "Colours change as you move out from the centre: rings." },
+          "right": { "label": "conic-gradient", "code": "conic-gradient(#fff, #7c5cff)", "note": "Colours change as you turn around the centre: slices. (linear changes along a straight line.)" }
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "\"Conic\" comes from cone. Look straight down on a party hat that's coloured in stripes from tip to brim, and you're looking at a conic gradient."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": ".pie { background: conic-gradient(red 0 50%, blue 50% 100%); }\n/* shows as a square, not a pie */",
+          "right": ".pie {\n  border-radius: 50%;\n  background: conic-gradient(red 0 50%, blue 50% 100%);\n}",
+          "why": "The gradient fills the whole box. Add border-radius: 50% to make it round."
+        },
+        {
+          "wrong": "conic-gradient(red, yellow, blue)",
+          "right": "conic-gradient(red, yellow, blue, red)",
+          "why": "A smooth wheel jumps from blue back to red at the top, leaving a hard seam. Repeat the first colour at the end to close the loop."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Where does a conic gradient start by default?",
+          "options": ["At the left, going right", "At the top (12 o'clock), going clockwise", "In the centre, going out", "At the bottom, going anticlockwise"],
+          "answer": 1,
+          "explain": "It starts at 0deg, straight up, and sweeps clockwise."
+        },
+        {
+          "question": "Which line draws a half purple, half teal pie (with border-radius: 50%)?",
+          "options": ["conic-gradient(purple, teal)", "conic-gradient(purple 0 50%, teal 50% 100%)", "radial-gradient(purple 50%, teal 50%)", "linear-gradient(purple, teal)"],
+          "answer": 1,
+          "explain": "Hard stops at 50% split the circle into two equal slices."
+        }
+      ],
+      "tryIt": {
+        "task": "Turn the pie into a 4-slice chart showing how Kabir spends his day: sleep 35%, school 30%, play 20%, homework 15%. Bonus: add from 90deg.",
+        "html": "<div class='pie'></div>",
+        "css": "body { padding: 24px; }\n.pie {\n  width: 160px;\n  height: 160px;\n  border-radius: 50%;\n  background: conic-gradient(#7c5cff 0 50%, #22c3a6 50% 100%);\n}"
+      },
+      "remember": "conic-gradient sweeps clockwise from 12 o'clock: hard stops make pie slices, a repeated first colour closes the wheel.",
+      "related": ["css-linear-gradients", "css-radial-gradients", "css-masking-gradients-svg"]
+    }
+  ]
+}

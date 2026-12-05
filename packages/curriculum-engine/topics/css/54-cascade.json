@@ -1,0 +1,310 @@
+{
+  "subject": "css",
+  "id": "css-cascade",
+  "title": "CSS Inheritance and Specificity",
+  "order": 54,
+  "blurb": "When two rules fight over one element, who wins? Inheritance, the specificity scoreboard and !important.",
+  "topics": [
+    {
+      "id": "css-inheritance",
+      "title": "Inheritance: what children get from parents",
+      "covers": ["CSS Inheritance"],
+      "level": "beginner",
+      "minutes": 8,
+      "intro": "Some CSS properties flow down from a parent to everything inside it. Set a font on body and every paragraph, heading and list picks it up. That's inheritance, and it saves you writing the same rule fifty times.",
+      "analogy": {
+        "icon": "👪",
+        "title": "Family traits, not family furniture",
+        "text": "Ravi inherits his mother's accent and the family surname without asking. But he doesn't inherit her car or her house. In CSS, text traits like color and font are inherited; box things like border, padding and background are not."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "Text traits flow down, box traits stay put",
+          "html": "<div class='tree'><div class='node p'>&lt;body&gt;<br><small>color: purple · font: Georgia · border: 2px</small></div><div class='arrows'><span>▼ inherits color, font</span><span class='x'>✕ not border</span></div><div class='kids'><div class='node c'>&lt;h1&gt;<br><small>purple · Georgia</small></div><div class='node c'>&lt;p&gt;<br><small>purple · Georgia</small></div><div class='node c'>&lt;li&gt;<br><small>purple · Georgia</small></div></div></div>",
+          "css": "body{margin:0;font:13px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.tree{display:grid;justify-items:center;gap:8px}.node{background:#fff;border-radius:12px;padding:8px 14px;text-align:center;font-weight:700}.node small{font-weight:400;color:#555}.p{border:2px solid #7c5cff}.c{border:2px dashed #22c3a6;color:#7c5cff;font-family:Georgia,serif}.arrows{display:flex;gap:16px;font-size:12px}.arrows span{background:#e3faf5;color:#129b84;padding:3px 8px;border-radius:8px}.arrows .x{background:#ffe3ea;color:#d6335a}.kids{display:flex;gap:10px}",
+          "caption": "Children pick up the parent's color and font, but not its border.",
+          "height": 230
+        },
+        {
+          "kind": "example",
+          "heading": "One rule, the whole page follows",
+          "html": "<body>\n  <h2>Meera's recipes</h2>\n  <p>Every line here is teal and uses Georgia.</p>\n  <ul><li>Poha</li><li>Upma</li></ul>\n</body>",
+          "css": "body {\n  color: #129b84;\n  font-family: Georgia, serif;\n  border: 3px solid #ffb547;\n}",
+          "explain": "color and font-family flowed into h2, p and li. The border only drew around body itself; the children didn't each get their own border.",
+          "notes": [
+            { "line": 2, "text": "Inherits color and font" },
+            { "line": 4, "text": "Even the list items" }
+          ]
+        },
+        {
+          "kind": "table",
+          "heading": "Inherited or not?",
+          "columns": ["Inherited (text traits)", "Not inherited (box traits)"],
+          "rows": [
+            ["color", "background"],
+            ["font-family, font-size, font-weight", "border"],
+            ["line-height, letter-spacing", "margin, padding"],
+            ["text-align", "width, height"],
+            ["visibility, cursor", "display, position"]
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "Forcing it: inherit, initial, unset",
+          "html": "<div class=\"card\">\n  <button>Normal button</button>\n  <button class=\"same\">I inherit</button>\n</div>",
+          "css": "body { font-family: system-ui; }\n.card { color: #7c5cff; font: 16px Georgia, serif; }\n.same { color: inherit; font: inherit; }",
+          "explain": "Buttons and inputs don't inherit fonts by default; browsers give them their own. The keyword inherit says \"copy whatever my parent has\". initial resets to the CSS default, and unset means inherit if the property normally inherits, otherwise initial."
+        },
+        {
+          "kind": "note",
+          "tone": "tip",
+          "text": "A popular trick: `button, input, select, textarea { font: inherit; }` at the top of your CSS, so form controls match the rest of your page."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "Inheritance is the laziest, best feature in CSS. Set the font once on body, put your feet up, and let the family tree do the work."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "h1 { font-family: Arial; }\np { font-family: Arial; }\nli { font-family: Arial; }",
+          "right": "body { font-family: Arial; }",
+          "why": "font-family is inherited, so setting it once on body covers everything inside."
+        },
+        {
+          "wrong": ".box { padding: 20px; }  /* expecting every child to get padding too */",
+          "right": ".box > * { padding: 20px; }",
+          "why": "padding isn't inherited. If you really want it on every child, select the children."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "You set `color: red` on a div. What colour is the text in a p inside it (with no other rules)?",
+          "options": ["Black", "Red", "Whatever the browser picks", "Invisible"],
+          "answer": 1,
+          "explain": "color is inherited, so the p picks up red from its parent."
+        },
+        {
+          "question": "Which of these is NOT inherited?",
+          "options": ["font-size", "color", "border", "line-height"],
+          "answer": 2,
+          "explain": "border is a box trait. Each element draws its own border only if a rule gives it one."
+        }
+      ],
+      "tryIt": {
+        "task": "Give .card a color and font-family and watch the text follow. Then make the button match using font: inherit and color: inherit.",
+        "html": "<div class=\"card\">\n  <h3>Kabir's playlist</h3>\n  <p>Five songs for a rainy day.</p>\n  <button>Play</button>\n</div>",
+        "css": ".card {\n  padding: 16px;\n  border: 2px solid #7c5cff;\n  border-radius: 12px;\n}"
+      },
+      "remember": "Text traits flow down the family tree; box traits stay with the box.",
+      "related": ["css-specificity", "css-important"]
+    },
+    {
+      "id": "css-specificity",
+      "title": "Specificity: the scoreboard that settles fights",
+      "covers": ["CSS Specificity", "Specificity Hierarchy"],
+      "level": "intermediate",
+      "minutes": 12,
+      "intro": "When two rules target the same element and set the same property, the browser needs a tiebreaker. It gives each selector a score, called specificity, and the higher score wins. If the scores tie, the rule written later wins.",
+      "analogy": {
+        "icon": "🏏",
+        "title": "A cricket scoreboard: wickets first",
+        "text": "Compare two scores like 1-0-0 and 0-9-9 column by column, left to right. The first column (ids) is like a six: one of those beats any number of singles in the columns after it. Inline styles are a column even further left. Only when a column ties do you look at the next one."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "The specificity scoreboard",
+          "html": "<div class='board'><div class='head'><span></span><b class='i'>IDs</b><b class='c'>Classes</b><b class='e'>Elements</b></div><div class='row'><code>p.intro</code><span class='i'>0</span><span class='c win'>1</span><span class='e'>1</span></div><div class='row'><code>#main</code><span class='i win'>1</span><span class='c'>0</span><span class='e'>0</span></div><div class='verdict'>Read left to right: 1 id beats any number of classes. <b>#main wins</b></div></div>",
+          "css": "body{margin:0;font:14px system-ui;display:grid;place-items:center;height:100vh;background:#1f1b3a}.board{background:#2b2550;border-radius:16px;padding:14px 18px;color:#fff;width:380px;box-shadow:0 8px 24px #0006}.head,.row{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:8px;align-items:center;text-align:center}.head b{font-size:12px;padding:4px;border-radius:6px}.i{color:#ff6b8b}.c{color:#ffb547}.e{color:#22c3a6}.row{margin-top:8px}.row code{background:#fff1;padding:6px;border-radius:8px;font:600 14px ui-monospace,monospace;text-align:left}.row span{font:700 28px ui-monospace,monospace;background:#0003;border-radius:8px;padding:2px 0}.row span.win{outline:3px solid currentColor}.verdict{margin-top:12px;font-size:13px;color:#ddd;text-align:center}.verdict b{color:#ff6b8b}",
+          "caption": "0-1-1 versus 1-0-0: compare the IDs column first. The id wins before classes are even counted.",
+          "height": 240
+        },
+        {
+          "kind": "steps",
+          "heading": "How to score a selector",
+          "items": [
+            { "label": "Count the IDs", "detail": "Each #something adds 1 to the first column." },
+            { "label": "Count classes, attributes and pseudo-classes", "detail": ".btn, [type=\"text\"] and :hover each add 1 to the middle column." },
+            { "label": "Count elements and pseudo-elements", "detail": "p, li, ::before each add 1 to the last column." },
+            { "label": "Compare left to right", "detail": "The first column that differs decides. 0-2-0 beats 0-1-5." },
+            { "label": "Tie? Last one wins", "detail": "Same score means the rule lower down in the CSS wins." }
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "Watch the fight",
+          "html": "<p id=\"hello\" class=\"note\">What colour am I?</p>",
+          "css": "p { color: gray; }            /* 0-0-1 */\n.note { color: orange; }      /* 0-1-0 */\np.note { color: teal; }       /* 0-1-1 */\n#hello { color: crimson; }    /* 1-0-0 wins */",
+          "explain": "All four rules match. The id rule scores 1-0-0, the highest, so the text is crimson. Delete that line and p.note (0-1-1) takes over with teal.",
+          "notes": [
+            { "line": 1, "text": "Elements only: weakest" },
+            { "line": 4, "text": "One id beats them all" }
+          ]
+        },
+        {
+          "kind": "table",
+          "heading": "The hierarchy, strongest first",
+          "columns": ["Source", "Example", "Score"],
+          "rows": [
+            ["!important", "color: red !important", "beats everything below (see next topic)"],
+            ["Inline style", "<p style=\"color:red\">", "beats any selector"],
+            ["ID", "#header", "1-0-0"],
+            ["Class, attribute, pseudo-class", ".btn  [href]  :hover", "0-1-0"],
+            ["Element, pseudo-element", "p  ::before", "0-0-1"],
+            ["Universal selector", "*", "0-0-0"]
+          ]
+        },
+        {
+          "kind": "compare",
+          "heading": "Winning fights the friendly way",
+          "left": { "label": "Arms race", "code": "#page .main div.card p { color: navy; }", "note": "Very hard to override later. You'll need an even longer selector." },
+          "right": { "label": "Flat and calm", "code": ".card-text { color: navy; }", "note": "One class, low score. Easy to change with another class written after it." }
+        },
+        {
+          "kind": "note",
+          "tone": "tip",
+          "text": "Keep most selectors to one or two classes. Low, even specificity means the order of your CSS decides, which is easy to reason about."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "`:where()` scores zero no matter what's inside it, and `:is()` takes the score of its strongest selector. They're the referees with secret powers."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": ".title { color: blue; }\n/* doesn't work because elsewhere: */\n#header h1 { color: black; }",
+          "right": "#header .title { color: blue; }  /* or better: drop the id selector */",
+          "why": "#header h1 scores 1-0-1, which beats .title at 0-1-0. Match or beat the score, or better, avoid styling with ids."
+        },
+        {
+          "wrong": "/* Assuming 11 classes beat 1 id */\n.a.b.c.d.e.f.g.h.i.j.k { color: red; }",
+          "right": "#x { color: red; }  /* still wins: 1-0-0 > 0-11-0 */",
+          "why": "Columns never carry over like normal numbers. Any id beats any number of classes."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Which selector has higher specificity?",
+          "code": "A: ul li.active a\nB: .nav .link",
+          "options": ["A (0-1-3)", "B (0-2-0)", "They tie", "Neither, order decides"],
+          "answer": 1,
+          "explain": "Compare the middle column first: B has 2 classes, A has 1. B wins even though A has more elements."
+        },
+        {
+          "question": "Two rules have exactly the same specificity. Which wins?",
+          "options": ["The first one written", "The one written later", "The shorter one", "Neither applies"],
+          "answer": 1,
+          "explain": "On a tie, the cascade picks the rule that comes last in the CSS."
+        },
+        {
+          "question": "What's the score of `#menu a:hover`?",
+          "options": ["1-1-1", "1-0-2", "0-2-1", "1-1-0"],
+          "answer": 0,
+          "explain": "One id (#menu), one pseudo-class (:hover), one element (a): 1-1-1."
+        }
+      ],
+      "tryIt": {
+        "task": "Predict the colour, then check. Remove rules one at a time from the bottom up and watch the winner change. Can you make the button orange without touching the #buy rule?",
+        "html": "<button id=\"buy\" class=\"btn primary\">Buy now</button>",
+        "css": "button { background: gray; color: white; padding: 10px 16px; border: 0; }\n.btn { background: teal; }\n.btn.primary { background: purple; }\n#buy { background: crimson; }"
+      },
+      "remember": "Score it IDs-Classes-Elements, compare left to right, and on a tie the last rule wins.",
+      "related": ["css-inheritance", "css-important"]
+    },
+    {
+      "id": "css-important",
+      "title": "!important: the emergency override",
+      "covers": ["CSS !important"],
+      "level": "intermediate",
+      "minutes": 7,
+      "intro": "Adding !important after a value makes that declaration beat every normal rule, no matter the specificity. It's powerful, so it's for emergencies: overriding styles you can't edit, or utility classes that must always win.",
+      "analogy": {
+        "icon": "🚑",
+        "title": "The ambulance siren",
+        "text": "On a normal road, traffic rules decide who goes first. An ambulance with its siren on goes before everyone. But if every car had a siren, the road would be chaos again. !important works the same way: great once, a mess when everywhere."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "!important jumps the queue",
+          "html": "<div class='q'><div class='lane imp'>🚑 <code>.note { color: green !important }</code><span>wins</span></div><div class='lane'>🪪 <code>style=\"color: red\"</code><span>inline</span></div><div class='lane'>#️⃣ <code>#msg { color: blue }</code><span>1-0-0</span></div><div class='lane'>🏷️ <code>.note { color: orange }</code><span>0-1-0</span></div></div>",
+          "css": "body{margin:0;font:13px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.q{display:grid;gap:8px;width:400px}.lane{display:flex;align-items:center;gap:10px;background:#fff;border:2px solid #ddd;border-radius:12px;padding:8px 12px}.lane code{flex:1;font:12px ui-monospace,monospace}.lane span{font-size:11px;background:#eee;padding:2px 8px;border-radius:8px}.imp{border-color:#ff6b8b;background:#fff0f3}.imp span{background:#ff6b8b;color:#fff;font-weight:700}",
+          "caption": "An !important declaration beats inline styles and ids, whatever its own specificity.",
+          "height": 220
+        },
+        {
+          "kind": "example",
+          "heading": "A weak selector with !important beats a strong one",
+          "html": "<p id=\"msg\" class=\"note\" style=\"color: red\">Who wins?</p>",
+          "css": "body { font: 20px system-ui; }\n#msg { color: blue; }\n.note { color: green !important; }",
+          "explain": "The id rule and even the inline style lose. The .note rule only scores 0-1-0, but !important puts it in a higher league.",
+          "notes": [
+            { "line": 1, "text": "Inline red: normally strong, still loses to !important" }
+          ]
+        },
+        {
+          "kind": "text",
+          "heading": "When two !important rules fight",
+          "body": "If two declarations are both !important, the usual rules come back: higher specificity wins, and on a tie the later one wins.\n\nThat's why !important spreads like a cold. Once one rule uses it, the next person needs !important too, plus a stronger selector. Soon nothing can be changed without a fight."
+        },
+        {
+          "kind": "table",
+          "heading": "Fine uses vs smells",
+          "columns": ["Okay to use", "Reach for something else"],
+          "rows": [
+            ["A utility like .hidden { display: none !important; }", "Fixing a rule you wrote yourself that \"won't apply\""],
+            ["Overriding a third-party widget's inline styles you can't edit", "Every other rule in a big file"],
+            ["Accessibility overrides, like reduced-motion resets", "Beating your own id selectors (remove the ids instead)"]
+          ]
+        },
+        {
+          "kind": "note",
+          "tone": "warn",
+          "text": "Before you type !important, ask why your rule loses. Usually a stronger selector or the order of your CSS is the real problem, and fixing that is a one-line change."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "In programming, `!` usually means \"not\". So `!important` looks like \"not important\". CSS loves a good joke."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": ".btn { color: white !important; }\n.btn-dark { color: black !important; }\n.btn-dark.big { color: gray !important; }",
+          "right": ".btn { color: white; }\n.btn-dark { color: black; }\n.btn-dark.big { color: gray; }",
+          "why": "When everything is important, nothing is. Without the !important the normal cascade already does what you want."
+        },
+        {
+          "wrong": "color: red; !important",
+          "right": "color: red !important;",
+          "why": "!important goes after the value and before the semicolon. Anywhere else it's a syntax error and gets ignored."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Which wins: `#title { color: blue; }` or `h1 { color: red !important; }`?",
+          "options": ["#title, because ids are stronger", "h1, because of !important", "Whichever comes last", "Neither"],
+          "answer": 1,
+          "explain": "!important declarations beat all normal declarations, whatever their specificity."
+        },
+        {
+          "question": "Two rules both use !important with equal specificity. Which applies?",
+          "options": ["The first one", "The later one", "Both mix together", "Neither"],
+          "answer": 1,
+          "explain": "Among !important rules, normal specificity and order rules apply again. Later wins the tie."
+        }
+      ],
+      "tryIt": {
+        "task": "Make the box hidden using the .hidden class without editing the #promo rule. Then try removing !important and see why it was needed.",
+        "html": "<div id=\"promo\" class=\"hidden\">Sale today, 50% off!</div>",
+        "css": "#promo { display: block; padding: 12px; background: #ffe7a8; }\n.hidden { display: none; }"
+      },
+      "remember": "!important is a siren: use it rarely, or nobody can hear it.",
+      "related": ["css-specificity", "css-inheritance"]
+    }
+  ]
+}

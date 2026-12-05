@@ -1,0 +1,251 @@
+{
+  "subject": "css",
+  "id": "css-advanced-2d-transforms",
+  "title": "CSS 2D Transforms",
+  "order": 83,
+  "blurb": "Slide, spin, grow and tilt any element without touching the layout around it.",
+  "topics": [
+    {
+      "id": "css-translate-rotate",
+      "title": "2D transforms: translate and rotate",
+      "covers": ["CSS 2D Transforms", "Translate / Rotate"],
+      "level": "intermediate",
+      "minutes": 10,
+      "intro": "The transform property lets you move, spin, resize and tilt an element after the page is laid out. translate() slides it, rotate() spins it. The best part: the neighbours don't move at all, so transforms are perfect for hover effects and animations.",
+      "analogy": {
+        "icon": "🪑",
+        "title": "Moving your chair, not your seat number",
+        "text": "In class, Asha has seat number 7. If she scoots her chair a little to the right or turns it to face the window, she still owns seat 7 and nobody else has to move. transform works the same way: the element keeps its reserved spot in the layout, it is only drawn somewhere else."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "Translate slides, rotate spins",
+          "html": "<div class='wrap'><div class='panel'><div class='t'>translate(60px, 20px)</div><div class='stage'><div class='ghost'>start</div><div class='box mv'>moved</div><span class='arr'>▶</span></div></div><div class='panel'><div class='t'>rotate(30deg)</div><div class='stage'><div class='ghost c'>start</div><div class='box rt'>spun</div></div></div></div>",
+          "css": "body{margin:0;font:13px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.wrap{display:flex;gap:22px}.panel{background:#fff;border-radius:14px;padding:12px 14px;box-shadow:0 2px 10px #0001}.t{font:600 12px ui-monospace,monospace;color:#7c5cff;margin-bottom:8px}.stage{position:relative;width:170px;height:120px;background:repeating-linear-gradient(0deg,#f1edff 0 1px,transparent 1px 20px),repeating-linear-gradient(90deg,#f1edff 0 1px,transparent 1px 20px);border-radius:10px}.ghost,.box{position:absolute;left:20px;top:20px;width:70px;height:50px;border-radius:10px;display:grid;place-items:center;font-weight:600}.ghost{border:2px dashed #b9a8ff;color:#9a88e6}.ghost.c,.rt{left:50px;top:35px}.box{color:#fff}.mv{background:#22c3a6;transform:translate(60px,20px)}.rt{background:#ff6b8b;transform:rotate(30deg)}.arr{position:absolute;left:96px;top:44px;color:#ffb547;font-size:18px}",
+          "caption": "The dashed box is where the element really lives. The coloured box is where transform draws it.",
+          "height": 220
+        },
+        {
+          "kind": "example",
+          "heading": "Slide it with translate()",
+          "html": "<div class=\"card\">Asha</div>\n<div class=\"card moved\">Ravi</div>\n<div class=\"card\">Meera</div>",
+          "css": "body { font-family: system-ui; padding: 20px; }\n.card {\n  width: 140px;\n  padding: 14px;\n  margin: 8px 0;\n  border-radius: 12px;\n  background: #ece6ff;\n}\n.moved {\n  transform: translateX(60px);\n  background: #22c3a6;\n  color: white;\n}",
+          "explain": "Ravi's card slides 60px to the right, but Asha and Meera stay exactly where they were. translateX moves sideways, translateY moves up and down, and translate(x, y) does both at once.",
+          "notes": [
+            { "line": 2, "text": "Only this card gets the transform" },
+            { "line": 3, "text": "Meera doesn't move up or down: the layout is untouched" }
+          ],
+          "height": 200
+        },
+        {
+          "kind": "example",
+          "heading": "Spin it with rotate(), and make it move on hover",
+          "html": "<div class=\"row\">\n  <div class=\"tile\">🎯</div>\n  <div class=\"tile\">⭐</div>\n  <div class=\"tile\">🚀</div>\n</div>",
+          "css": "body { font-family: system-ui; display: grid; place-items: center; height: 180px; margin: 0; }\n.row { display: flex; gap: 18px; }\n.tile {\n  width: 70px; height: 70px;\n  display: grid; place-items: center;\n  font-size: 30px;\n  border-radius: 16px;\n  background: linear-gradient(135deg, #7c5cff, #ff6b8b);\n  transition: transform 0.4s;\n}\n.tile:hover {\n  transform: translateY(-10px) rotate(15deg);\n}",
+          "explain": "Hover a tile: it lifts 10px and tilts 15 degrees. Positive degrees spin clockwise, negative degrees spin anticlockwise. The transition line makes the change smooth instead of a jump.",
+          "notes": [
+            { "line": 2, "text": "Hover any of these tiles" }
+          ],
+          "height": 180
+        },
+        {
+          "kind": "table",
+          "heading": "Translate and rotate at a glance",
+          "columns": ["Function", "Does", "Example"],
+          "rows": [
+            ["translateX(x)", "slides left or right", "translateX(40px)"],
+            ["translateY(y)", "slides up or down (positive = down)", "translateY(-10px)"],
+            ["translate(x, y)", "slides both ways at once", "translate(20px, 50%)"],
+            ["rotate(angle)", "spins around the centre", "rotate(45deg), rotate(-0.25turn)"],
+            ["transform-origin", "changes the pivot point", "transform-origin: top left"]
+          ]
+        },
+        {
+          "kind": "text",
+          "heading": "The pivot point: transform-origin",
+          "body": "By default an element spins around its centre, like a wheel on an axle. Change the pivot with `transform-origin`.\n\n`transform-origin: top left` makes it swing like a door hinge on its top-left corner. `transform-origin: bottom center` makes it sway like a tree. Percentages in translate are measured from the element's own size, so `translate(-50%, -50%)` moves it back by half its own width and height. That is the famous trick for centring things."
+        },
+        {
+          "kind": "example",
+          "heading": "A swinging sign with transform-origin",
+          "html": "<div class=\"sign\">OPEN</div>",
+          "css": "body { display: grid; place-items: center; height: 170px; margin: 0; font-family: system-ui; }\n.sign {\n  padding: 14px 28px;\n  font-weight: 800;\n  letter-spacing: 3px;\n  color: white;\n  background: #ff6b8b;\n  border-radius: 10px;\n  transform-origin: top center;\n  animation: swing 2s ease-in-out infinite alternate;\n}\n@keyframes swing {\n  from { transform: rotate(-12deg); }\n  to   { transform: rotate(12deg); }\n}",
+          "explain": "The sign hangs from its top edge and swings back and forth, like a shop sign in the wind. Change top center to center and it spins in place instead.",
+          "height": 170
+        },
+        {
+          "kind": "note",
+          "tone": "tip",
+          "text": "Order matters when you chain functions. translateX(80px) rotate(45deg) slides then spins. rotate(45deg) translateX(80px) spins first, so the slide goes off at an angle. Try both and watch the difference."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "1turn = 360deg. So rotate(0.5turn) is a half spin, and rotate(10turn) is a very dizzy element."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": ".a { transform: translateX(20px); }\n.a:hover { transform: rotate(10deg); }",
+          "right": ".a { transform: translateX(20px); }\n.a:hover { transform: translateX(20px) rotate(10deg); }",
+          "why": "A new transform replaces the old one completely. List every function you want in the same transform line."
+        },
+        {
+          "wrong": ".box { transform: rotate(45); }",
+          "right": ".box { transform: rotate(45deg); }",
+          "why": "Angles need a unit: deg, turn or rad. Without it the whole line is ignored."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "You translate a card 50px down. What happens to the card below it?",
+          "options": ["It moves down 50px too", "Nothing, it stays put", "It moves up to fill the gap", "It disappears"],
+          "answer": 1,
+          "explain": "Transforms only change where the element is drawn. Its space in the layout stays reserved, so neighbours don't move."
+        },
+        {
+          "question": "Which line makes an element swing from its top-left corner?",
+          "options": ["transform: rotate(top left)", "transform-origin: top left", "rotate-origin: corner", "transform: translate(top, left)"],
+          "answer": 1,
+          "explain": "transform-origin sets the pivot point that rotate (and scale) work around."
+        },
+        {
+          "question": "What does this do?",
+          "code": ".x { transform: translate(-50%, -50%); }",
+          "options": ["Shrinks it to half size", "Moves it back by half its own width and height", "Moves it half way across the page", "Nothing, percentages aren't allowed"],
+          "answer": 1,
+          "explain": "Percentages in translate refer to the element's own size. It's the classic centring trick together with top: 50%; left: 50%."
+        }
+      ],
+      "tryIt": {
+        "task": "Make the rocket fly diagonally up on hover: translate it 40px right and 40px up, and rotate it 20deg. Then change transform-origin and see what changes.",
+        "html": "<div class=\"rocket\">🚀</div>",
+        "css": "body { display: grid; place-items: center; height: 200px; margin: 0; }\n.rocket {\n  font-size: 60px;\n  transition: transform 0.5s;\n}\n.rocket:hover {\n  transform: translateX(10px);\n}"
+      },
+      "remember": "transform moves the drawing, not the seat: translate slides, rotate spins, transform-origin is the pivot.",
+      "related": ["css-scale-skew-matrix", "css-transitions", "css-3d-perspective"]
+    },
+    {
+      "id": "css-scale-skew-matrix",
+      "title": "Scale, skew and matrix",
+      "covers": ["Scale", "Skew / Matrix"],
+      "level": "intermediate",
+      "minutes": 9,
+      "intro": "scale() makes an element bigger or smaller, skew() slants it like italic text, and matrix() is the all-in-one shorthand the browser uses under the hood. scale is the star of hover effects: a button that grows a little when you point at it feels alive.",
+      "analogy": {
+        "icon": "🔍",
+        "title": "A magnifying glass and a pushed bookshelf",
+        "text": "scale is a magnifying glass: Ravi's drawing looks twice as big, but the paper on the desk hasn't changed. skew is a bookshelf someone pushed from the side: the top slides over, the bottom stays, and the rectangles become slanted parallelograms."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "What each function does to a square",
+          "html": "<div class='row'><div class='c'><div class='sq'></div><b>normal</b></div><div class='c'><div class='sq s1'></div><b>scale(1.3)</b></div><div class='c'><div class='sq s2'></div><b>scale(0.6)</b></div><div class='c'><div class='sq s3'></div><b>scaleX(1.5)</b></div><div class='c'><div class='sq s4'></div><b>skewX(20deg)</b></div></div>",
+          "css": "body{margin:0;font:12px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.row{display:flex;gap:26px;background:#fff;padding:24px 28px;border-radius:16px;box-shadow:0 2px 10px #0001}.c{display:flex;flex-direction:column;align-items:center;gap:22px}.sq{width:54px;height:54px;border-radius:8px;background:#7c5cff}.s1{transform:scale(1.3);background:#22c3a6}.s2{transform:scale(.6);background:#ffb547}.s3{transform:scaleX(1.5);background:#ff6b8b}.s4{transform:skewX(20deg);background:#4aa3ff}b{font:600 12px ui-monospace,monospace;color:#555}",
+          "caption": "scale changes size (1 = normal), scaleX only stretches sideways, skew slants.",
+          "height": 200
+        },
+        {
+          "kind": "example",
+          "heading": "The grow-on-hover card",
+          "html": "<div class=\"grid\">\n  <div class=\"card\">🍕<span>Pizza</span></div>\n  <div class=\"card\">🍜<span>Noodles</span></div>\n  <div class=\"card\">🥗<span>Salad</span></div>\n</div>",
+          "css": "body { font-family: system-ui; display: grid; place-items: center; height: 200px; margin: 0; background: #faf8ff; }\n.grid { display: flex; gap: 16px; }\n.card {\n  width: 100px; padding: 18px 0;\n  display: grid; place-items: center; gap: 6px;\n  font-size: 36px;\n  background: white;\n  border-radius: 16px;\n  box-shadow: 0 4px 12px #0002;\n  transition: transform 0.25s;\n}\n.card span { font-size: 14px; font-weight: 600; }\n.card:hover { transform: scale(1.12); }",
+          "explain": "Each card grows to 112% on hover. Because transforms don't change the layout, the other cards don't jump around. Values below 1 shrink: scale(0.9) is a nice 'pressed' look for :active.",
+          "notes": [
+            { "line": 2, "text": "Hover a card to see it grow" }
+          ],
+          "height": 200
+        },
+        {
+          "kind": "example",
+          "heading": "Skew for a speedy, slanted badge",
+          "html": "<span class=\"badge\"><span>SALE 50%</span></span>",
+          "css": "body { display: grid; place-items: center; height: 150px; margin: 0; font-family: system-ui; }\n.badge {\n  display: inline-block;\n  padding: 12px 26px;\n  background: linear-gradient(90deg, #ff6b8b, #ffb547);\n  transform: skewX(-15deg);\n}\n.badge span {\n  display: inline-block;\n  color: white;\n  font-weight: 800;\n  transform: skewX(15deg);\n}",
+          "explain": "The outer box slants -15 degrees, which looks fast and sporty. The text inside skews back +15 degrees, so the letters stay upright. Skew the box, un-skew the content: a handy trick.",
+          "notes": [
+            { "line": 1, "text": "Outer span: slanted box. Inner span: straight text" }
+          ],
+          "height": 150
+        },
+        {
+          "kind": "table",
+          "heading": "Scale, skew and matrix",
+          "columns": ["Function", "Does", "Example"],
+          "rows": [
+            ["scale(n)", "resizes both ways (1 = normal)", "scale(1.1), scale(0.5)"],
+            ["scale(x, y)", "different width and height factors", "scale(2, 0.5)"],
+            ["scaleX(n) / scaleY(n)", "stretches one direction only", "scaleX(-1) mirrors it"],
+            ["skew(x, y)", "slants along both axes", "skew(10deg, 5deg)"],
+            ["skewX(a) / skewY(a)", "slants one way", "skewX(-15deg)"],
+            ["matrix(a, b, c, d, e, f)", "scale, skew, rotate and translate in six numbers", "matrix(1, 0, 0, 1, 30, 10)"]
+          ]
+        },
+        {
+          "kind": "compare",
+          "heading": "matrix() is just a short way of writing the others",
+          "left": {
+            "label": "Readable functions",
+            "code": ".box {\n  transform: translate(30px, 10px) scale(2);\n}",
+            "note": "Easy to read and edit. Use this almost always."
+          },
+          "right": {
+            "label": "The same thing as matrix()",
+            "code": ".box {\n  transform: matrix(2, 0, 0, 2, 30, 10);\n}",
+            "note": "matrix(scaleX, skewY, skewX, scaleY, translateX, translateY). Mostly written by tools, not people."
+          }
+        },
+        {
+          "kind": "note",
+          "tone": "tip",
+          "text": "scaleX(-1) flips an element like a mirror. Great for making an arrow icon point the other way without drawing a second one."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "If you ever open the browser's dev tools and see a scary matrix(0.866, 0.5, -0.5, 0.866, 0, 0), relax. That's just rotate(30deg) wearing a disguise."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": ".card:hover { transform: scale(110%); width: 110%; }",
+          "right": ".card:hover { transform: scale(1.1); }",
+          "why": "Changing width pushes the whole layout around. scale only changes the drawing, so it's smooth and the neighbours stay still."
+        },
+        {
+          "wrong": ".btn:hover { transform: scale(2); }",
+          "right": ".btn:hover { transform: scale(1.05); }",
+          "why": "Small is better. A 5 to 12 percent grow feels friendly; doubling in size feels like the button is attacking you, and it covers its neighbours."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "What does transform: scale(0.5) do?",
+          "options": ["Makes it twice as big", "Makes it half the size", "Moves it 0.5px", "Slants it 0.5 degrees"],
+          "answer": 1,
+          "explain": "1 is normal size, so 0.5 is half and 2 is double."
+        },
+        {
+          "question": "Which function mirrors an element left to right?",
+          "options": ["skewX(180deg)", "scaleX(-1)", "rotate(-1)", "mirror(x)"],
+          "answer": 1,
+          "explain": "A negative scale flips it. scaleX(-1) flips horizontally, scaleY(-1) flips upside down."
+        },
+        {
+          "question": "Why use scale on hover instead of changing width and height?",
+          "options": ["scale is the only one that works on hover", "scale doesn't move the elements around it", "width can't be animated", "scale makes text bold"],
+          "answer": 1,
+          "explain": "transform leaves the layout alone, so nothing else shifts, and the browser can animate it very smoothly."
+        }
+      ],
+      "tryIt": {
+        "task": "Make the heart beat: on hover scale it to 1.3. Then give the label a skewX(-10deg) to make it look fast.",
+        "html": "<div class=\"heart\">❤️</div>\n<p class=\"label\">Like!</p>",
+        "css": "body { display: grid; place-items: center; height: 220px; margin: 0; font-family: system-ui; }\n.heart {\n  font-size: 60px;\n  transition: transform 0.2s;\n}\n.heart:hover {\n  /* scale me */\n}\n.label { font-weight: 800; color: #ff6b8b; }"
+      },
+      "remember": "scale resizes (1 is normal), skew slants, matrix is all of them squashed into six numbers.",
+      "related": ["css-translate-rotate", "css-button-hover-effects", "css-transitions"]
+    }
+  ]
+}

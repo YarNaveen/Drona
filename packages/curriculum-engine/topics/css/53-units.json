@@ -1,0 +1,127 @@
+{
+  "subject": "css",
+  "id": "css-units-chapter",
+  "title": "CSS Units",
+  "order": 53,
+  "blurb": "px, rem, %, vw and friends: how CSS measures things, and which ruler to pick.",
+  "topics": [
+    {
+      "id": "css-units",
+      "title": "Units: px, em, rem, %, vw and vh",
+      "covers": ["CSS Units", "Absolute Units", "Relative Units"],
+      "level": "beginner",
+      "minutes": 12,
+      "intro": "Every size in CSS needs a unit: 16px, 2rem, 50%, 100vh. Absolute units are fixed, like a steel ruler. Relative units measure against something else, like the font size or the screen, so your page can stretch and shrink gracefully.",
+      "analogy": {
+        "icon": "📏",
+        "title": "A ruler versus a recipe",
+        "text": "A ruler says \"10 centimetres\", always the same. A recipe says \"two cups of rice for every cup of dal\": the amount depends on how much dal you have. px is the ruler. em, rem, % and vw are the recipe: they scale with something else."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "Two families of units",
+          "html": "<div class='wrap'><div class='fam abs'><h4>Absolute: fixed size</h4><div class='ruler'><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><p><b>px</b> pixels (the one you'll use) · <b>cm mm in pt</b> mostly for print</p></div><div class='fam rel'><h4>Relative: measured against something</h4><div class='chips'><span><b>em</b> ▶ parent's font size</span><span><b>rem</b> ▶ root (html) font size</span><span><b>%</b> ▶ parent's size</span><span><b>vw / vh</b> ▶ 1% of screen width / height</span></div></div></div>",
+          "css": "body{margin:0;font:13px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.wrap{display:grid;gap:12px;width:440px}.fam{background:#fff;border-radius:14px;padding:10px 14px;border:2px solid}.abs{border-color:#ffb547}.rel{border-color:#22c3a6}h4{margin:0 0 8px;font-size:14px}.ruler{height:26px;border:2px solid #ffb547;border-radius:6px;background:#fff6e2;display:flex;justify-content:space-between;padding:0 6px}.ruler i{width:2px;height:12px;background:#c98a1a}p{margin:8px 0 0;color:#555}.chips{display:grid;grid-template-columns:1fr 1fr;gap:6px}.chips span{background:#e3faf5;border-radius:8px;padding:6px 8px}.chips b{color:#129b84}",
+          "caption": "Absolute units never change. Relative units grow and shrink with whatever they measure against.",
+          "height": 260
+        },
+        {
+          "kind": "example",
+          "heading": "px versus rem",
+          "html": "<p class=\"px\">I am 20px. Always 20px.</p>\n<p class=\"rem\">I am 1.25rem. I follow the root font size.</p>",
+          "css": "html { font-size: 16px; }\nbody { font-family: system-ui; }\n.px { font-size: 20px; }\n.rem { font-size: 1.25rem; }  /* 1.25 x 16 = 20px */",
+          "explain": "Right now both lines are 20px. But if a user sets a bigger default text size in their browser, the rem line grows with it and the px line stays stuck. That's why rem is kind to people who need larger text."
+        },
+        {
+          "kind": "example",
+          "heading": "em compounds, rem doesn't",
+          "html": "<div class=\"box\">\n  Parent (20px)\n  <div class=\"em\">\n    child 1.5em = 30px\n    <div class=\"em\">grandchild 1.5em = 45px!</div>\n  </div>\n  <div class=\"rem\">child 1.5rem = 24px</div>\n</div>",
+          "css": "html { font-size: 16px; }\n.box { font: 20px system-ui; }\n.em { font-size: 1.5em; color: #c0392b; }\n.rem { font-size: 1.5rem; color: #129b84; }",
+          "explain": "em multiplies by the parent's font size, so nesting makes it snowball: 20 x 1.5 = 30, then 30 x 1.5 = 45. rem always looks at the html element, so it stays predictable.",
+          "notes": [
+            { "line": 3, "text": "em: 1.5 x parent" },
+            { "line": 5, "text": "1.5 x 1.5 x 20 = 45px" },
+            { "line": 7, "text": "rem: 1.5 x 16, no snowball" }
+          ],
+          "height": 200
+        },
+        {
+          "kind": "example",
+          "heading": "% and viewport units",
+          "html": "<div class=\"parent\">\n  <div class=\"half\">50% of my parent</div>\n</div>\n<div class=\"screen\">50vw: half the screen width</div>",
+          "css": "body { font-family: system-ui; margin: 10px; }\n.parent { width: 300px; background: #eee; }\n.half { width: 50%; background: #ffe7a8; padding: 6px 0; }\n.screen { width: 50vw; background: #d8f6ef; padding: 6px 0; margin-top: 10px; }",
+          "explain": "50% means half of the parent box (150px here). 50vw means half of the browser window, whoever the parent is. Resize the window and only the teal bar changes."
+        },
+        {
+          "kind": "table",
+          "heading": "Which unit for which job",
+          "columns": ["Unit", "Measured against", "Good for"],
+          "rows": [
+            ["px", "nothing, it's fixed", "borders, shadows, tiny details"],
+            ["rem", "the html font size", "font sizes, spacing, almost everything"],
+            ["em", "the parent's font size", "padding on buttons that should grow with their text"],
+            ["%", "the parent's size", "widths inside a container"],
+            ["vw / vh", "1% of the viewport width / height", "full-screen sections, big hero text"],
+            ["ch", "the width of the \"0\" character", "readable line length: max-width: 65ch"],
+            ["cm, mm, in, pt", "real-world sizes", "print stylesheets only"]
+          ]
+        },
+        {
+          "kind": "note",
+          "tone": "tip",
+          "text": "A safe default: rem for font sizes and spacing, % or fr for widths, px for borders. You'll rarely go wrong."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "A CSS px isn't really one dot on your screen. On a sharp phone display, one CSS px may be 3 x 3 real dots. CSS quietly does the maths so your button doesn't become ant-sized."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "h1 { font-size: 32; }",
+          "right": "h1 { font-size: 32px; }",
+          "why": "Without a unit the browser doesn't know if you mean pixels, rems or bananas, so it ignores the rule. Only 0 is allowed without a unit."
+        },
+        {
+          "wrong": "li { font-size: 1.2em; }  /* lists inside lists keep growing */",
+          "right": "li { font-size: 1.2rem; }",
+          "why": "em compounds when elements nest. rem always measures from the root, so nested items stay the same size."
+        },
+        {
+          "wrong": "section { height: 100vh; }  /* text spills out on small phones */",
+          "right": "section { min-height: 100vh; }",
+          "why": "A fixed height can't grow when the content is taller than the screen. min-height says \"at least this tall\" and still grows."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "The html font size is 16px. How big is 2rem?",
+          "options": ["2px", "16px", "32px", "It depends on the parent"],
+          "answer": 2,
+          "explain": "rem multiplies the root (html) font size: 2 x 16 = 32px, no matter where the element sits."
+        },
+        {
+          "question": "Which unit means \"1% of the browser window's width\"?",
+          "options": ["%", "vw", "em", "vh"],
+          "answer": 1,
+          "explain": "vw = viewport width. 100vw is the full width of the window. % measures the parent instead."
+        },
+        {
+          "question": "A parent has font-size 10px. A child has font-size 2em, and its child also has 2em. How big is the grandchild?",
+          "options": ["20px", "40px", "10px", "2px"],
+          "answer": 1,
+          "explain": "em compounds: 10 x 2 = 20 for the child, then 20 x 2 = 40 for the grandchild."
+        }
+      ],
+      "tryIt": {
+        "task": "Change the html font-size to 20px and watch which boxes change. Then set .card width to 80% and padding to 1.5em.",
+        "html": "<div class=\"card\">\n  <h2>Asha's card</h2>\n  <p>Sized with rem, so it follows the root.</p>\n</div>",
+        "css": "html { font-size: 16px; }\nbody { font-family: system-ui; }\n.card { width: 300px; padding: 16px; background: #f3efff; border: 2px solid #7c5cff; border-radius: 12px; }\nh2 { font-size: 1.5rem; margin: 0; }\np { font-size: 1rem; }"
+      },
+      "remember": "px is a fixed ruler; rem, em, % and vw are recipes that scale. Reach for rem first.",
+      "related": ["css-math-functions", "css-rwd-intro"]
+    }
+  ]
+}

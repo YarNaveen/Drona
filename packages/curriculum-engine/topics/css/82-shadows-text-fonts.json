@@ -1,0 +1,351 @@
+{
+  "subject": "css",
+  "id": "css-advanced-shadows-text-fonts",
+  "title": "CSS Shadows, Text Effects and Custom Fonts",
+  "order": 82,
+  "blurb": "Depth with shadows, tidy text that never spills, and your very own fonts.",
+  "topics": [
+    {
+      "id": "css-box-shadow",
+      "title": "Shadows and box-shadow",
+      "covers": ["CSS Shadows", "Box Shadow"],
+      "level": "beginner",
+      "minutes": 10,
+      "intro": "box-shadow paints a shadow behind any box, so it seems to float above the page. You control how far the shadow moves, how blurry it is, how big it spreads and its colour. Soft shadows make cards look touchable; glows and inner shadows give buttons personality.",
+      "analogy": {
+        "icon": "🔦",
+        "title": "Holding a card under a desk lamp",
+        "text": "Lift a playing card above your desk under a lamp. A little lift: a sharp shadow right next to it. Lift it higher: the shadow moves away and goes soft. box-shadow lets you choose how high your box is floating."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "Four numbers and a colour",
+          "html": "<div class='wrap'><div class='card'>box</div><code><span class='x'>8px</span> <span class='y'>10px</span> <span class='b'>20px</span> <span class='s'>2px</span> <span class='c'>#7c5cff55</span></code><div class='keys'><span class='x'>x: right</span><span class='y'>y: down</span><span class='b'>blur: softness</span><span class='s'>spread: grow</span><span class='c'>colour</span></div></div>",
+          "css": "body{margin:0;font:13px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.wrap{display:flex;flex-direction:column;align-items:center;gap:18px}.card{width:160px;height:80px;background:#fff;border-radius:14px;display:grid;place-items:center;font-weight:700;color:#5a3fd6;box-shadow:8px 10px 20px 2px #7c5cff55}code{font:700 15px ui-monospace,monospace;background:#fff;padding:8px 12px;border-radius:10px;border:1px solid #e3dcff}.keys{display:flex;gap:8px}.keys span{padding:4px 8px;border-radius:8px;font-size:12px;font-weight:600}.x{color:#5a3fd6}.y{color:#129b84}.b{color:#c27a00}.s{color:#d6336c}.c{color:#555}.keys .x{background:#ece6ff}.keys .y{background:#d8f6ef}.keys .b{background:#fff1d6}.keys .s{background:#ffe1e8}.keys .c{background:#eee}",
+          "caption": "x and y move the shadow, blur softens it, spread grows or shrinks it, and a see-through colour keeps it gentle.",
+          "height": 230
+        },
+        {
+          "kind": "example",
+          "heading": "From flat to floating",
+          "html": "<div class='card flat'>flat</div>\n<div class='card low'>low</div>\n<div class='card high'>high</div>",
+          "css": "body { display: flex; gap: 22px; padding: 30px; background: #f4f2fb; font: 600 15px system-ui; }\n.card {\n  width: 110px; height: 90px;\n  display: grid; place-items: center;\n  background: white; border-radius: 14px;\n}\n.flat { box-shadow: none; }\n.low  { box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12); }\n.high { box-shadow: 0 18px 40px rgba(60, 40, 160, 0.25); }",
+          "explain": "Real shadows fall downwards, so x is 0 and y is positive. The higher the card floats, the further down, softer and lighter the shadow.",
+          "notes": [
+            { "line": 2, "text": "a gentle, close shadow" },
+            { "line": 3, "text": "far, soft shadow: floats high" }
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "A card that lifts when you hover",
+          "html": "<div class='card'>\n  <div class='emoji'>🏏</div>\n  <h3>Cricket club</h3>\n  <p>Saturdays, 7 am</p>\n</div>",
+          "css": "body { padding: 30px; background: #f4f2fb; font-family: system-ui; }\n.card {\n  width: 200px; padding: 20px; text-align: center;\n  background: white; border-radius: 18px;\n  box-shadow: 0 4px 10px rgba(60, 40, 160, 0.12);\n  transition: transform 0.3s, box-shadow 0.3s;\n}\n.card:hover {\n  transform: translateY(-8px);\n  box-shadow: 0 22px 40px rgba(60, 40, 160, 0.28);\n}\n.emoji { font-size: 44px; }\nh3 { margin: 6px 0 2px; }\np { margin: 0; color: #777; }",
+          "explain": "On hover the card moves up and its shadow grows and softens at the same time. Your eyes read that as \"it lifted off the table\"."
+        },
+        {
+          "kind": "text",
+          "heading": "inset, spread and many shadows",
+          "body": "Add the word `inset` and the shadow falls inside the box instead, like the box is pressed in. Great for pressed buttons and input fields.\n\nSpread (the fourth number) grows the shadow before blurring. `0 0 0 4px teal` with no blur draws a crisp ring, like an extra border that takes up no space.\n\nYou can list many shadows separated by commas. The first is on top. Layer a tight dark one and a wide soft one for very realistic depth, or several colours for a neon glow."
+        },
+        {
+          "kind": "example",
+          "heading": "Neon glow, pressed button and focus ring",
+          "html": "<div class='neon'>OPEN</div>\n<button class='press'>Press me</button>\n<input class='ring' placeholder='Focus me'>",
+          "css": "body { display: flex; gap: 20px; align-items: center; padding: 24px; background: #14122b; font: 700 16px system-ui; }\n.neon {\n  padding: 12px 20px; color: #fff; border-radius: 10px;\n  border: 2px solid #ff6b8b;\n  box-shadow: 0 0 8px #ff6b8b, 0 0 24px #ff6b8b, inset 0 0 12px #ff6b8b;\n  animation: flicker 2s infinite;\n}\n@keyframes flicker { 50% { box-shadow: 0 0 4px #ff6b8b, 0 0 10px #ff6b8b, inset 0 0 6px #ff6b8b; } }\n.press {\n  padding: 12px 18px; border: 0; border-radius: 10px; font: inherit;\n  background: #ffb547; box-shadow: 0 5px 0 #c27a00;\n}\n.press:active { transform: translateY(5px); box-shadow: inset 0 3px 6px #0004; }\n.ring { padding: 10px; border: 0; border-radius: 10px; font: inherit; outline: none; }\n.ring:focus { box-shadow: 0 0 0 4px #22c3a6; }",
+          "explain": "The neon sign stacks three glows (two outside, one inset) and flickers. The button's solid shadow is its 3D edge; when pressed, it sinks and the shadow goes inside. The input gets a crisp spread-only ring on focus."
+        },
+        {
+          "kind": "table",
+          "heading": "box-shadow recipes",
+          "columns": ["Recipe", "Code"],
+          "rows": [
+            ["Soft card", "0 4px 12px rgba(0,0,0,0.1)"],
+            ["Floating card", "0 20px 40px rgba(0,0,0,0.2)"],
+            ["Crisp ring", "0 0 0 3px #7c5cff"],
+            ["Glow", "0 0 20px #22c3a6"],
+            ["Pressed in", "inset 0 2px 6px rgba(0,0,0,0.3)"],
+            ["Realistic (two layers)", "0 1px 3px #0002, 0 12px 28px #0002"],
+            ["Remove", "none"]
+          ]
+        },
+        {
+          "kind": "note",
+          "tone": "tip",
+          "text": "Pure black shadows look dirty. Use a see-through version of your theme colour, like rgba(60, 40, 160, 0.2), and the shadow will feel like part of the design."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "Designers call a stack of shadows \"elevation\". Some apps define five levels, from \"resting on the table\" to \"floating like a dialog\". Your hover card just took the lift up two floors."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": ".card { box-shadow: 10px 10px black; }",
+          "right": ".card { box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15); }",
+          "why": "No blur plus solid black looks like a cardboard cut-out from 1998. Soft, see-through and mostly downward looks real."
+        },
+        {
+          "wrong": ".card { box-shadow: 0 4px 8px #0002; }\n.card { box-shadow: 0 0 0 2px teal; } /* first shadow vanished */",
+          "right": ".card { box-shadow: 0 4px 8px #0002, 0 0 0 2px teal; }",
+          "why": "A second box-shadow declaration replaces the first. Put all shadows in one list, separated by commas."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "In `box-shadow: 0 10px 20px 5px teal`, what does 20px control?",
+          "options": ["How far right it moves", "How far down it moves", "How blurry it is", "How much it grows"],
+          "answer": 2,
+          "explain": "The order is x, y, blur, spread, colour. 20px is the blur."
+        },
+        {
+          "question": "Which keyword puts the shadow inside the box?",
+          "options": ["inner", "inside", "inset", "in"],
+          "answer": 2,
+          "explain": "inset draws the shadow on the inside, making the box look pressed in."
+        },
+        {
+          "question": "How do you draw a crisp 3px ring around a box without changing its size?",
+          "options": ["border: 3px solid", "box-shadow: 0 0 0 3px purple", "box-shadow: 3px 3px purple", "outline-size: 3px"],
+          "answer": 1,
+          "explain": "Zero offset and zero blur with 3px spread makes a solid ring. Shadows never take up layout space."
+        }
+      ],
+      "tryIt": {
+        "task": "Give the card a softer purple shadow, make it lift higher on hover, then add a second shadow that draws a teal ring.",
+        "html": "<div class='card'>Meera's notes 📒</div>",
+        "css": "body { padding: 40px; background: #f4f2fb; font: 600 16px system-ui; }\n.card {\n  width: 200px; padding: 24px; text-align: center;\n  background: white; border-radius: 16px;\n  box-shadow: 4px 4px 0 black;\n  transition: 0.3s;\n}\n.card:hover {\n  transform: translateY(-4px);\n}"
+      },
+      "remember": "box-shadow: x y blur spread colour; soft and downward looks real, inset presses in, commas stack many.",
+      "related": ["css-text-effects", "css-transitions", "css-button-hover-effects"]
+    },
+    {
+      "id": "css-text-effects",
+      "title": "Text effects: overflow, wrapping and writing direction",
+      "covers": ["CSS Text Effects"],
+      "level": "intermediate",
+      "minutes": 10,
+      "intro": "Real text is messy: names that are too long, links with no spaces, headings that should run sideways. A handful of CSS properties keep text tidy: `text-overflow` adds a neat \"…\", `overflow-wrap` and `word-break` break long words, and `writing-mode` turns text vertical. Add a glowing text-shadow and your text is ready for anything.",
+      "analogy": {
+        "icon": "🏷️",
+        "title": "Writing names on lunchbox labels",
+        "text": "The label is small and Venkataramanan is long. You can squash the name onto two lines, or write \"Venkatara…\" so everyone still gets it. Or turn the label sideways and write down the edge. These are exactly the choices CSS text effects give you."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "Four ways to handle text that doesn't fit",
+          "html": "<div class='grid'><div class='c'><div class='box spill'>Supercalifragilistic</div><b>default</b><i>spills out</i></div><div class='c'><div class='box dots'>Supercalifragilistic</div><b>text-overflow: ellipsis</b><i>cut with …</i></div><div class='c'><div class='box wrap'>Supercalifragilistic</div><b>overflow-wrap: anywhere</b><i>breaks the word</i></div><div class='c'><div class='box vert'>Hello</div><b>writing-mode</b><i>runs top to bottom</i></div></div>",
+          "css": "body{margin:0;font:13px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.grid{display:flex;gap:20px}.c{display:flex;flex-direction:column;align-items:center;gap:4px;width:130px;text-align:center}.box{width:90px;min-height:40px;padding:6px;border:2px solid #7c5cff;border-radius:8px;background:#fff;font-weight:600;color:#333;text-align:left}.spill{white-space:nowrap;border-color:#ff6b8b}.dots{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-color:#22c3a6}.wrap{overflow-wrap:anywhere;border-color:#ffb547}.vert{writing-mode:vertical-rl;min-height:80px;width:auto;border-color:#7c5cff}b{font:700 11px ui-monospace,monospace;color:#5a3fd6;margin-top:6px}i{font-style:normal;color:#777;font-size:12px}",
+          "caption": "Pick the one that fits your design: cut, break, or turn.",
+          "height": 220
+        },
+        {
+          "kind": "example",
+          "heading": "text-overflow: the neat three dots",
+          "html": "<ul class='list'>\n  <li>📄 Priya_science_project_final_FINAL_v3.pdf</li>\n  <li>🖼️ holiday_photos_goa_beach_sunset.png</li>\n  <li>🎵 song.mp3</li>\n</ul>",
+          "css": "body { padding: 16px; font: 15px system-ui; }\n.list { width: 240px; padding: 0; list-style: none; }\n.list li {\n  padding: 10px; margin: 6px 0;\n  background: #f3efff; border-radius: 10px;\n  white-space: nowrap;\n  overflow: hidden;\n  text-overflow: ellipsis;\n}",
+          "explain": "text-overflow needs two friends: white-space: nowrap keeps the text on one line, and overflow: hidden hides what doesn't fit. Then ellipsis draws the \"…\". Short names like song.mp3 are untouched.",
+          "notes": [
+            { "line": 2, "text": "too long: will end with …" },
+            { "line": 4, "text": "fits fine, no dots" }
+          ]
+        },
+        {
+          "kind": "text",
+          "heading": "Breaking long words",
+          "body": "Browsers only wrap text at spaces and hyphens. A long link or a word with no spaces can burst out of a narrow box.\n\n`overflow-wrap: break-word` (the old name is `word-wrap`) breaks a word only if it can't fit on a line by itself. This is usually what you want.\n\n`word-break: break-all` breaks anywhere, even in normal words, which packs text tightly but looks choppy.\n\n`hyphens: auto` adds proper hyphens when the browser knows the language (set `lang` on the html tag)."
+        },
+        {
+          "kind": "example",
+          "heading": "A chat bubble that survives a giant link",
+          "html": "<p class='bubble bad'>Look: https://example.com/a-really-really-long-link-with-no-spaces</p>\n<p class='bubble good'>Look: https://example.com/a-really-really-long-link-with-no-spaces</p>",
+          "css": "body { padding: 16px; font: 15px system-ui; }\n.bubble {\n  width: 200px; padding: 10px 14px;\n  background: #e7fbf6; border-radius: 16px 16px 16px 4px;\n}\n.bad { outline: 2px dashed #ff6b8b; }\n.good { overflow-wrap: break-word; }",
+          "explain": "The first bubble lets the link run straight out of the box. The second breaks it only where needed, so it stays inside."
+        },
+        {
+          "kind": "example",
+          "heading": "Vertical text and a glowing title",
+          "html": "<div class='poster'>\n  <span class='side'>SUMMER CAMP</span>\n  <h1 class='glow'>Drona Nights</h1>\n</div>",
+          "css": "body { margin: 0; padding: 16px; }\n.poster {\n  display: flex; align-items: center; gap: 20px;\n  padding: 20px; border-radius: 16px; background: #14122b;\n}\n.side {\n  writing-mode: vertical-rl;\n  transform: rotate(180deg);\n  font: 800 14px system-ui; letter-spacing: 4px; color: #ffb547;\n}\n.glow {\n  margin: 0; font: 800 40px system-ui; color: #fff;\n  text-shadow: 0 0 6px #fff, 0 0 18px #7c5cff, 0 0 36px #7c5cff;\n  animation: breathe 2.5s ease-in-out infinite alternate;\n}\n@keyframes breathe { to { text-shadow: 0 0 4px #fff, 0 0 10px #22c3a6, 0 0 24px #22c3a6; } }",
+          "explain": "writing-mode: vertical-rl stacks the letters top to bottom; rotating it 180deg makes it read bottom to top, like a book spine. The title glows with three stacked text-shadows that slowly change from purple to teal."
+        },
+        {
+          "kind": "table",
+          "heading": "Text effect properties",
+          "columns": ["Property", "Useful values", "What it does"],
+          "rows": [
+            ["text-overflow", "clip, ellipsis", "shows … where text is cut (needs nowrap + overflow hidden)"],
+            ["overflow-wrap (word-wrap)", "normal, break-word, anywhere", "breaks long words only when they'd overflow"],
+            ["word-break", "normal, break-all, keep-all", "where lines may break inside words"],
+            ["hyphens", "none, manual, auto", "adds hyphens when breaking words"],
+            ["writing-mode", "horizontal-tb, vertical-rl, vertical-lr", "direction lines run"],
+            ["text-shadow", "x y blur colour", "shadows and glows on letters"],
+            ["-webkit-line-clamp", "a number (with display: -webkit-box)", "cut after N lines with …"]
+          ]
+        },
+        {
+          "kind": "note",
+          "tone": "tip",
+          "text": "Want \"…\" after three lines instead of one? Use `display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden;`. The odd names are history, but every modern browser supports it."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "Japanese and Chinese are traditionally written in vertical columns, right to left. That's exactly what `vertical-rl` means: vertical, columns going right-to-left."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": ".name { text-overflow: ellipsis; }",
+          "right": ".name {\n  white-space: nowrap;\n  overflow: hidden;\n  text-overflow: ellipsis;\n}",
+          "why": "On its own, text-overflow does nothing: the text wraps or spills instead of being cut. It needs nowrap and overflow: hidden."
+        },
+        {
+          "wrong": "p { word-break: break-all; } /* every paragraph */",
+          "right": "p { overflow-wrap: break-word; }",
+          "why": "break-all chops ordinary words at the edge of every line, making text hard to read. break-word only steps in for words that truly don't fit."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Which three properties together make a one-line \"…\" cut-off?",
+          "options": ["white-space: nowrap; overflow: hidden; text-overflow: ellipsis", "word-break: all; overflow: scroll; text-overflow: dots", "text-wrap: none; display: block; ellipsis: on", "overflow-wrap: anywhere; overflow: visible; text-overflow: clip"],
+          "answer": 0,
+          "explain": "Keep it on one line, hide the extra, and draw the ellipsis."
+        },
+        {
+          "question": "A long URL bursts out of a narrow card. What is the gentlest fix?",
+          "options": ["word-break: break-all", "overflow-wrap: break-word", "font-size: 1px", "writing-mode: vertical-rl"],
+          "answer": 1,
+          "explain": "break-word only breaks a word when it can't fit on a line by itself."
+        }
+      ],
+      "tryIt": {
+        "task": "Make the long file names end with … instead of spilling out. Then try a three-line clamp on the description paragraph.",
+        "html": "<div class='file'>📄 Arjun_cricket_scores_2026_season_complete.xlsx</div>\n<p class='desc'>This is a long description about the file. It keeps going and going, explaining every single score, every match and every rainy day when the game was cancelled and everyone went home sad.</p>",
+        "css": "body { padding: 16px; font: 15px system-ui; }\n.file {\n  width: 220px;\n  padding: 10px;\n  background: #f3efff;\n  border-radius: 10px;\n}\n.desc { width: 220px; color: #555; }"
+      },
+      "remember": "Cut it (ellipsis), break it (overflow-wrap) or turn it (writing-mode): text should never spill out of its box.",
+      "related": ["css-custom-fonts", "css-box-shadow", "css-backgrounds-advanced"]
+    },
+    {
+      "id": "css-custom-fonts",
+      "title": "Custom fonts with @font-face",
+      "covers": ["CSS Custom Fonts"],
+      "level": "intermediate",
+      "minutes": 10,
+      "intro": "@font-face lets you bring your own font into a page. You give the font a name, point to its file, and then use that name in font-family like any other font. Your site then looks the same on every computer, even ones that never had the font installed.",
+      "analogy": {
+        "icon": "🎒",
+        "title": "Packing your own pencil box",
+        "text": "If you trust the school to lend you a pen, you might get any old pen. Pack your own favourite pen and you write the same way everywhere. @font-face packs the font with your website, so every visitor sees your favourite letters."
+      },
+      "sections": [
+        {
+          "kind": "steps",
+          "heading": "Three steps to a custom font",
+          "items": [
+            { "label": "Get the font file", "detail": "Download a font you're allowed to use (many are free, like those on Google Fonts). Use the .woff2 format: it's small and every modern browser reads it." },
+            { "label": "Put it in your project", "detail": "For example fonts/Baloo.woff2, next to your CSS folder." },
+            { "label": "Introduce it with @font-face", "detail": "Give it a font-family name and a src that points to the file." },
+            { "label": "Use the name", "detail": "font-family: 'Baloo', system-ui, sans-serif; with fallbacks in case the file doesn't load." }
+          ]
+        },
+        {
+          "kind": "visual",
+          "heading": "@font-face introduces, font-family uses",
+          "html": "<div class='flow'><div class='b a'><b>@font-face</b><code>font-family: 'Baloo';<br>src: url(fonts/Baloo.woff2);</code><i>\"Meet Baloo. Here's where it lives.\"</i></div><div class='arr'>▶</div><div class='b c'><b>h1</b><code>font-family: 'Baloo', sans-serif;</code><i>\"Use Baloo here, please.\"</i></div><div class='arr'>▶</div><div class='b d'><span class='big'>Hello!</span><i>drawn with the font</i></div></div>",
+          "css": "body{margin:0;font:13px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.flow{display:flex;align-items:center;gap:10px}.b{background:#fff;border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:6px;width:170px;border:2px solid}.a{border-color:#7c5cff}.c{border-color:#22c3a6}.d{border-color:#ffb547;width:120px;align-items:center}b{font:700 13px ui-monospace,monospace;color:#5a3fd6}code{font:11px ui-monospace,monospace;background:#f5f3ff;padding:6px;border-radius:6px}i{font-style:normal;color:#777;font-size:12px}.arr{color:#7c5cff;font-size:20px}.big{font:800 26px Georgia,serif;color:#c27a00;font-style:italic}",
+          "caption": "@font-face doesn't style anything by itself. It just tells the browser the font exists.",
+          "height": 230
+        },
+        {
+          "kind": "compare",
+          "heading": "The rule in a real project",
+          "left": { "label": "styles.css", "code": "@font-face {\n  font-family: 'Baloo';\n  src: url('fonts/Baloo.woff2') format('woff2');\n  font-weight: 400;\n  font-display: swap;\n}\n\nh1 {\n  font-family: 'Baloo', system-ui, sans-serif;\n}", "note": "The name in @font-face is your choice. font-display: swap shows a fallback font at once and swaps in Baloo when it arrives." },
+          "right": { "label": "project folders", "code": "my-site/\n  index.html\n  styles.css\n  fonts/\n    Baloo.woff2", "note": "The url() path is relative to the CSS file, just like image paths." }
+        },
+        {
+          "kind": "example",
+          "heading": "Try it: a font named by you",
+          "html": "<h1>Ravi's Poetry Corner</h1>\n<p>Roses are red, CSS is neat,<br>fonts from @font-face can't be beat.</p>",
+          "css": "@font-face {\n  font-family: 'Fancy Title';\n  src: local('Georgia'), local('Times New Roman');\n  font-style: normal;\n}\nbody { padding: 16px; background: #fffaf0; }\nh1 {\n  font-family: 'Fancy Title', serif;\n  font-size: 34px; font-style: italic; color: #7c2a45;\n}\np { font: 17px/1.6 system-ui; color: #555; }",
+          "explain": "This demo works offline, so instead of downloading a file it uses local(), which borrows a font already on the computer. The point is the same: you invent a name, Fancy Title, and then use it anywhere. In a real site you'd put url('fonts/your-font.woff2') there.",
+          "notes": [
+            { "line": 1, "text": "this heading uses the font we named" }
+          ]
+        },
+        {
+          "kind": "text",
+          "heading": "Bold and italic need their own files",
+          "body": "Each weight and style is usually a separate file. Write one @font-face per file, all with the same font-family name but a different `font-weight` or `font-style`. Then `font-weight: 700` automatically picks the bold file.\n\nIf you skip the bold file, the browser fakes bold by smearing the regular letters. It works, but it looks blurry. Good designers call this \"faux bold\" and avoid it.\n\nVariable fonts hold every weight in one file: `font-weight: 100 900;` in the @font-face covers them all."
+        },
+        {
+          "kind": "table",
+          "heading": "Inside @font-face",
+          "columns": ["Descriptor", "Example", "Why"],
+          "rows": [
+            ["font-family", "'Baloo'", "the name you'll use later"],
+            ["src", "url('fonts/Baloo.woff2') format('woff2')", "where the file lives (list several as backups)"],
+            ["font-weight", "400, 700, or 100 900", "which weight this file is"],
+            ["font-style", "normal, italic", "which style this file is"],
+            ["font-display", "swap", "show fallback text while loading, no invisible text"],
+            ["unicode-range", "U+0900-097F", "only download for these characters (e.g. Devanagari)"]
+          ]
+        },
+        {
+          "kind": "note",
+          "tone": "warn",
+          "text": "Fonts are software with licences. Only use font files you're allowed to put on the web. Free open-licence fonts (like most on Google Fonts) are the safe choice."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "Without font-display: swap, some browsers hide your text for up to three seconds while the font downloads. Designers call that FOIT, the Flash Of Invisible Text. Sounds like a magic trick; feels like a broken page."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "@font-face {\n  font-family: 'Baloo';\n  src: url('Baloo.woff2');\n}\n/* forgot to use it */",
+          "right": "@font-face { font-family: 'Baloo'; src: url('fonts/Baloo.woff2'); }\nh1 { font-family: 'Baloo', sans-serif; }",
+          "why": "@font-face only introduces the font. Nothing changes until some rule uses the name in font-family."
+        },
+        {
+          "wrong": "h1 { font-family: 'Baloo'; }",
+          "right": "h1 { font-family: 'Baloo', system-ui, sans-serif; }",
+          "why": "If the file fails to load, a fallback list keeps the page readable in a similar style instead of the browser's default."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "What does @font-face do on its own?",
+          "options": ["Changes every font on the page", "Tells the browser a font exists and where its file is", "Downloads all Google Fonts", "Makes text bold"],
+          "answer": 1,
+          "explain": "It defines a font. You still apply it with font-family."
+        },
+        {
+          "question": "Which font file format should you use for the web today?",
+          "options": [".ttf", ".woff2", ".doc", ".svg"],
+          "answer": 1,
+          "explain": "woff2 is compressed, small and supported everywhere modern."
+        },
+        {
+          "question": "What does font-display: swap do?",
+          "options": ["Swaps bold and italic", "Shows a fallback font straight away and swaps in yours when it loads", "Lets users pick a font", "Swaps fonts every few seconds"],
+          "answer": 1,
+          "explain": "Text is readable immediately instead of invisible while the file downloads."
+        }
+      ],
+      "tryIt": {
+        "task": "Rename the font to 'Asha Serif' in both places. Then add a fallback list to the h1, and try local('Courier New') to see the font change.",
+        "html": "<h1>Asha's Story Time 📖</h1>\n<p>Once upon a time, a little div wanted a fancy font.</p>",
+        "css": "@font-face {\n  font-family: 'My Font';\n  src: local('Georgia');\n}\nbody { padding: 16px; }\nh1 {\n  font-family: 'My Font';\n  font-size: 32px;\n  color: #5a3fd6;\n}\np { font: 16px system-ui; }"
+      },
+      "remember": "@font-face introduces a font by name and file; font-family uses it, with fallbacks and font-display: swap.",
+      "related": ["css-text-effects", "css-variables"]
+    }
+  ]
+}

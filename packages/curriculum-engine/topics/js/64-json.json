@@ -1,0 +1,473 @@
+{
+  "subject": "js",
+  "id": "js-json",
+  "title": "JS JSON and Fetch",
+  "order": 64,
+  "blurb": "The text format the whole web uses to send data, and fetch, the way to ask for it.",
+  "topics": [
+    {
+      "id": "js-json-intro",
+      "title": "What JSON is: syntax and values",
+      "covers": ["JSON Intro", "JSON Syntax", "JSON Values"],
+      "level": "beginner",
+      "minutes": 9,
+      "intro": "JSON (JavaScript Object Notation, said 'Jason') is a way of writing data as plain text. It looks almost exactly like a JavaScript object, but stricter. Because it is just text, any program in any language can send it, save it and read it, which is why nearly every website and app speaks JSON.",
+      "analogy": {
+        "icon": "📝",
+        "title": "A filled-in admission form",
+        "text": "A school admission form has fixed boxes: Name, Age, Subjects. Anyone can read it, whether they're in Mumbai or Madrid, because the layout is agreed. JSON is that form for computers: labels in quotes, values in boxes, and strict rules so nobody misreads it."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "Anatomy of a JSON document",
+          "html": "<div class='w'><pre class='j'><span class='b'>{</span>\n  <span class='k'>\"name\"</span>: <span class='s'>\"Asha\"</span>,\n  <span class='k'>\"age\"</span>: <span class='n'>14</span>,\n  <span class='k'>\"topper\"</span>: <span class='t'>true</span>,\n  <span class='k'>\"subjects\"</span>: <span class='a'>[</span><span class='s'>\"Maths\"</span>, <span class='s'>\"Art\"</span><span class='a'>]</span>,\n  <span class='k'>\"address\"</span>: <span class='b'>{</span> <span class='k'>\"city\"</span>: <span class='s'>\"Pune\"</span> <span class='b'>}</span>,\n  <span class='k'>\"phone\"</span>: <span class='z'>null</span>\n<span class='b'>}</span></pre><div class='key'><div><i class='k'>■</i> keys: always \"double quotes\"</div><div><i class='s'>■</i> string</div><div><i class='n'>■</i> number</div><div><i class='t'>■</i> true / false</div><div><i class='a'>■</i> array [ ]</div><div><i class='b'>■</i> object { }</div><div><i class='z'>■</i> null</div></div></div>",
+          "css": "body{margin:0;font:13px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.w{display:flex;gap:18px;align-items:center}.j{margin:0;background:#fff;border:2px solid #e2dcff;border-radius:12px;padding:12px 16px;font:14px/1.6 ui-monospace,monospace}.k{color:#7c5cff;font-weight:700}.s{color:#129b84}.n{color:#d9480f}.t{color:#c2255c}.a{color:#b07a00;font-weight:700}.b{color:#1c7ed6;font-weight:700}.z{color:#888}.key div{margin:4px 0}.key i{font-style:normal}",
+          "caption": "Six kinds of value, and keys that are always double-quoted strings.",
+          "height": 260
+        },
+        {
+          "kind": "table",
+          "heading": "The only values JSON allows",
+          "columns": ["Type", "Example", "Notes"],
+          "rows": [
+            ["string", "\"Asha\"", "double quotes only"],
+            ["number", "14, 3.5, -2, 1e6", "no NaN, no Infinity, no leading zeros like 07"],
+            ["boolean", "true, false", "lowercase"],
+            ["null", "null", "means 'no value'"],
+            ["array", "[1, 2, 3]", "any values, in order"],
+            ["object", "{\"city\": \"Pune\"}", "keys must be double-quoted strings"]
+          ]
+        },
+        {
+          "kind": "compare",
+          "heading": "JavaScript object vs JSON text",
+          "left": {
+            "label": "JavaScript object (relaxed)",
+            "code": "{\n  name: 'Asha',          // keys can be bare\n  age: 14,\n  greet() { ... },       // functions OK\n  born: new Date(),      // dates OK\n  pet: undefined,        // undefined OK\n}                        // trailing comma OK",
+            "note": "Lives inside your running program. Can hold anything JavaScript has."
+          },
+          "right": {
+            "label": "JSON (strict)",
+            "code": "{\n  \"name\": \"Asha\",\n  \"age\": 14,\n  \"born\": \"2011-06-01\"\n}",
+            "note": "Just text. Double quotes everywhere, no functions, no undefined, no comments, no trailing comma. Dates become strings."
+          }
+        },
+        {
+          "kind": "example",
+          "heading": "JSON is a string until you parse it",
+          "js": "const text = '{\"name\": \"Asha\", \"age\": 14, \"subjects\": [\"Maths\", \"Art\"]}';\n\nconsole.log(typeof text);        // 'string'\nconsole.log(text.name);          // undefined: it's just characters\n\nconst student = JSON.parse(text);\nconsole.log(typeof student);     // 'object'\nconsole.log(student.name);       // 'Asha'\nconsole.log(student.subjects[1]); // 'Art'",
+          "explain": "The JSON arrives as text. JSON.parse turns it into a real object you can use with dots and brackets. (More on parse in the next topic.)"
+        },
+        {
+          "kind": "example",
+          "heading": "Spot the broken JSON",
+          "js": "const samples = [\n  '{\"city\": \"Pune\"}',\n  \"{'city': 'Pune'}\",\n  '{city: \"Pune\"}',\n  '{\"city\": \"Pune\",}',\n  '[1, 2, 3]',\n  '\"just a string\"'\n];\n\nfor (const s of samples) {\n  try {\n    JSON.parse(s);\n    console.log('✅ valid  ', s);\n  } catch {\n    console.log('❌ invalid', s);\n  }\n}",
+          "explain": "Single quotes, bare keys and trailing commas are all fine in JavaScript but break JSON. A bare array or even a lone string is valid JSON."
+        },
+        {
+          "kind": "note",
+          "tone": "tip",
+          "text": "JSON has no comments. If you need notes in a config file, add a key like \"_note\": \"...\", or use a format that allows comments."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "Douglas Crockford, who named JSON, says he didn't invent it, he 'discovered' it: the format was already hiding inside JavaScript. Like finding a twenty-rupee note in last winter's jacket."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "{ 'name': 'Ravi' }",
+          "right": "{ \"name\": \"Ravi\" }",
+          "why": "JSON only accepts double quotes, for keys and for strings."
+        },
+        {
+          "wrong": "{ \"scores\": [90, 85,] }",
+          "right": "{ \"scores\": [90, 85] }",
+          "why": "A trailing comma after the last item is a syntax error in JSON, even though JavaScript allows it."
+        },
+        {
+          "wrong": "{ \"pin\": 07, \"total\": NaN }",
+          "right": "{ \"pin\": \"07\", \"total\": null }",
+          "why": "Numbers can't start with 0, and NaN isn't allowed. Keep codes like PINs as strings and use null for 'no value'."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Which of these is valid JSON?",
+          "options": ["{name: \"Meera\"}", "{\"name\": 'Meera'}", "{\"name\": \"Meera\"}", "{\"name\": \"Meera\",}"],
+          "answer": 2,
+          "explain": "Keys and strings both need double quotes, and there must be no trailing comma."
+        },
+        {
+          "question": "Which value can NOT appear in JSON?",
+          "options": ["null", "false", "undefined", "[]"],
+          "answer": 2,
+          "explain": "JSON has string, number, boolean, null, array and object. undefined (and functions) don't exist in JSON."
+        }
+      ],
+      "tryIt": {
+        "task": "Fix the JSON text so it parses: there are four mistakes. Then add a \"hobbies\" array and print the second hobby.",
+        "js": "const text = `{\n  name: \"Kabir\",\n  'age': 13,\n  \"city\": \"Delhi\",\n  \"pet\": undefined,\n}`;\n\ntry {\n  const kid = JSON.parse(text);\n  console.log(kid);\n} catch (err) {\n  console.log('Still broken:', err.message);\n}"
+      },
+      "remember": "JSON is data as text: double quotes, six value types, no functions, no comments, no trailing commas.",
+      "related": ["js-json-parse-stringify", "js-json-fetch", "js-json-vs-xml"]
+    },
+    {
+      "id": "js-json-parse-stringify",
+      "title": "JSON.parse and JSON.stringify",
+      "covers": ["JSON Parse", "JSON Stringify"],
+      "level": "beginner",
+      "minutes": 10,
+      "day": 25,
+      "intro": "Two functions do all the work. `JSON.stringify` turns a JavaScript value into JSON text, ready to save or send. `JSON.parse` turns JSON text back into a value you can use. You'll use them every time you save to localStorage or talk to a server.",
+      "analogy": {
+        "icon": "🧳",
+        "title": "Packing and unpacking a suitcase",
+        "text": "You can't post your wardrobe. You fold the clothes flat into a suitcase (stringify), send it, and at the other end someone unpacks and hangs them up again (parse). Some things don't fold, like a running fan (a function). Those get left behind."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "Object ⇄ text",
+          "html": "<div class='w'><div class='obj'><b>JavaScript object</b><div class='o'>name → 'Asha'</div><div class='o'>marks → [92, 88]</div><small>use with dots: student.name</small></div><div class='arrows'><div class='r'>JSON.stringify ▶</div><div class='l'>◀ JSON.parse</div></div><div class='txt'><b>JSON string</b><code>'{\"name\":\"Asha\",\"marks\":[92,88]}'</code><small>save it, send it, store it</small></div></div>",
+          "css": "body{margin:0;font:13px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.w{display:flex;align-items:center;gap:14px}.obj,.txt{border-radius:14px;padding:12px 14px;min-width:150px}.obj{background:#e9e2ff;border:2px solid #7c5cff}.txt{background:#fff5dc;border:2px solid #ffb547;max-width:200px}.obj b,.txt b{display:block;margin-bottom:6px}.o{background:#fff;border-radius:6px;padding:4px 8px;margin:4px 0;font:12px ui-monospace,monospace}code{display:block;font:12px ui-monospace,monospace;word-break:break-all;background:#fff;padding:6px;border-radius:6px}small{display:block;color:#666;margin-top:6px}.arrows{font:700 13px ui-monospace,monospace;text-align:center}.r{color:#7c5cff;margin-bottom:12px}.l{color:#b07a00}",
+          "caption": "stringify packs a value into text; parse unpacks text into a value.",
+          "height": 220
+        },
+        {
+          "kind": "example",
+          "heading": "A round trip",
+          "js": "const student = { name: 'Asha', marks: [92, 88], topper: true };\n\nconst text = JSON.stringify(student);\nconsole.log(text);          // {\"name\":\"Asha\",\"marks\":[92,88],\"topper\":true}\nconsole.log(typeof text);   // 'string'\n\nconst back = JSON.parse(text);\nconsole.log(back.marks[0]); // 92\nconsole.log(back === student); // false: a brand new copy",
+          "explain": "After the round trip you have an equal-looking but completely separate object. Changing one doesn't change the other.",
+          "notes": [
+            { "line": 3, "text": "Object to text" },
+            { "line": 7, "text": "Text back to object" }
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "Pretty printing and picking keys",
+          "js": "const user = { name: 'Ravi', city: 'Chennai', password: 'shh', age: 15 };\n\n// 3rd argument: indent with 2 spaces, easy for humans to read\nconsole.log(JSON.stringify(user, null, 2));\n\n// 2nd argument as an array: only keep these keys\nconsole.log(JSON.stringify(user, ['name', 'city']));\n\n// Things JSON can't hold are dropped or changed\nconsole.log(JSON.stringify({ a: undefined, f() {}, d: new Date(0), n: NaN }));",
+          "explain": "The indent makes stored files readable. The key list is a handy way to leave out secrets. undefined and functions vanish, a Date becomes a string, NaN becomes null."
+        },
+        {
+          "kind": "example",
+          "heading": "Saving and loading a list (localStorage style)",
+          "html": "<button id='add'>Add a task</button>\n<button id='reload'>Pretend to reload</button>\n<p id='out'></p>",
+          "css": "body { font-family: system-ui; }\n#out { font: 13px ui-monospace, monospace; background: #fff5dc; padding: 8px; border-radius: 8px; }",
+          "js": "// The sandbox blocks localStorage, so this tiny object plays its part.\n// It stores strings only, just like the real one.\nconst storage = { data: {}, setItem(k, v) { this.data[k] = String(v); }, getItem(k) { return this.data[k] ?? null; } };\n\nlet tasks = [];\n\ndocument.querySelector('#add').onclick = () => {\n  tasks.push({ text: 'Task ' + (tasks.length + 1), done: false });\n  storage.setItem('tasks', JSON.stringify(tasks));\n  document.querySelector('#out').textContent = 'saved: ' + storage.getItem('tasks');\n};\n\ndocument.querySelector('#reload').onclick = () => {\n  tasks = JSON.parse(storage.getItem('tasks')) || [];\n  console.log('loaded', tasks.length, 'tasks; first:', tasks[0]);\n};",
+          "explain": "This is the day 25 pattern. Storage only keeps strings, so stringify on the way in and parse on the way out. In your own project, swap storage for the real localStorage.",
+          "height": 180
+        },
+        {
+          "kind": "example",
+          "heading": "Bad JSON throws: catch it",
+          "js": "function safeParse(text, fallback) {\n  try {\n    return JSON.parse(text);\n  } catch (err) {\n    console.log('Could not read JSON:', err.message);\n    return fallback;\n  }\n}\n\nconsole.log(safeParse('{\"ok\": true}', {}));\nconsole.log(safeParse('{ok: true}', {}));\nconsole.log(safeParse('', []));",
+          "explain": "JSON.parse throws a SyntaxError on broken text, which would stop your script. Wrapping it means a corrupted save can't crash the whole app."
+        },
+        {
+          "kind": "table",
+          "heading": "What stringify does with each value",
+          "columns": ["Value", "Becomes"],
+          "rows": [
+            ["'hi', 5, true, null", "\"hi\", 5, true, null"],
+            ["[1, 2] and { a: 1 }", "[1,2] and {\"a\":1}"],
+            ["new Date()", "a date string like \"2026-12-05T10:00:00.000Z\""],
+            ["NaN, Infinity", "null"],
+            ["undefined, functions (in an object)", "the key is left out"],
+            ["undefined, functions (in an array)", "null"]
+          ]
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "JSON.parse(JSON.stringify(obj)) was for years the internet's favourite 'copy everything' trick. Today structuredClone(obj) does it properly, dates and all. Retire the old trick with full honours."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "localStorage.setItem('tasks', tasks);",
+          "right": "localStorage.setItem('tasks', JSON.stringify(tasks));",
+          "why": "Storage turns values into strings with toString, so an array of objects becomes '[object Object],[object Object]'. stringify keeps the data."
+        },
+        {
+          "wrong": "const tasks = localStorage.getItem('tasks');\ntasks.push(newTask);",
+          "right": "const tasks = JSON.parse(localStorage.getItem('tasks')) || [];\ntasks.push(newTask);",
+          "why": "getItem gives back a string. You must parse it before you can push or loop, and handle null when nothing was saved."
+        },
+        {
+          "wrong": "const back = JSON.parse(text);\nback.born.getFullYear();",
+          "right": "const back = JSON.parse(text);\nnew Date(back.born).getFullYear();",
+          "why": "Dates come back from JSON as strings. Turn them into a Date again before using date methods."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "What does this log?",
+          "code": "console.log(typeof JSON.stringify({ a: 1 }));",
+          "options": ["'object'", "'string'", "'json'", "'undefined'"],
+          "answer": 1,
+          "explain": "stringify always produces a string of text."
+        },
+        {
+          "question": "What is the output?",
+          "code": "JSON.stringify({ name: 'Priya', greet() {} })",
+          "options": ["'{\"name\":\"Priya\",\"greet\":{}}'", "'{\"name\":\"Priya\"}'", "An error", "'{name:Priya}'"],
+          "answer": 1,
+          "explain": "Functions can't be stored in JSON, so the greet key is simply skipped."
+        },
+        {
+          "question": "What happens with JSON.parse(\"{'a': 1}\")?",
+          "options": ["Returns { a: 1 }", "Returns null", "Throws a SyntaxError", "Returns the string"],
+          "answer": 2,
+          "explain": "Single quotes aren't valid JSON, so parse throws. Use try/catch when the text might be bad."
+        }
+      ],
+      "tryIt": {
+        "task": "Stringify the settings with a 2-space indent and print it. Then parse it back, change theme to 'light', and stringify again leaving out the token key.",
+        "js": "const settings = { theme: 'dark', fontSize: 16, token: 'abc123', sound: true };\n\nconst text = JSON.stringify(settings);\nconsole.log(text);\n\nconst back = JSON.parse(text);\nconsole.log(back.theme);"
+      },
+      "remember": "stringify packs a value into JSON text; parse unpacks it; wrap parse in try/catch.",
+      "related": ["js-json-intro", "js-json-fetch", "js-api-storage", "js-project-todo"]
+    },
+    {
+      "id": "js-json-fetch",
+      "title": "fetch: getting JSON and showing it as HTML",
+      "covers": ["JS Fetch API", "JSON Fetch", "JSON HTML"],
+      "level": "intermediate",
+      "minutes": 14,
+      "intro": "`fetch(url)` asks a server for something and gives you a Promise of the answer. Most of the time that answer is JSON: a list of products, today's weather, a user's profile. You turn it into data with `response.json()` and then build HTML from it. This is how almost every modern page gets its content.",
+      "analogy": {
+        "icon": "🍱",
+        "title": "Ordering from a food app",
+        "text": "You tap Order (fetch). You don't stand at the door; you carry on with your day and get a promise that food will come. The delivery arrives in a sealed box (the Response). You check it's the right order (response.ok), open the box (response.json()), and put the food on plates for the family (build HTML)."
+      },
+      "sections": [
+        {
+          "kind": "steps",
+          "heading": "The four steps of every fetch",
+          "items": [
+            { "label": "Ask", "detail": "fetch(url) sends the request and returns a Promise straight away." },
+            { "label": "Check the response", "detail": "When it arrives, response.ok is true for success (status 200 to 299)." },
+            { "label": "Read the body", "detail": "await response.json() turns the JSON text into objects (it's a Promise too)." },
+            { "label": "Use it", "detail": "Loop over the data and build HTML, or show an error if anything failed." }
+          ]
+        },
+        {
+          "kind": "visual",
+          "heading": "Request out, response back",
+          "html": "<div class='w'><div class='you'>🧑‍💻 your page<code>fetch('/api/students')</code></div><div class='mid'><div class='go'>request ▶</div><div class='back'>◀ Response<br><small>status 200 · ok: true<br>body: '[{\"name\":\"Asha\"}, ...]'</small></div></div><div class='srv'>🖥️ server<code>sends JSON text</code></div></div><div class='then'>response.json() ▶ [ {name:'Asha'}, {name:'Ravi'} ] ▶ &lt;li&gt;Asha&lt;/li&gt;&lt;li&gt;Ravi&lt;/li&gt;</div>",
+          "css": "body{margin:0;font:13px system-ui;display:grid;place-items:center;align-content:center;gap:12px;height:100vh;background:#faf8ff}.w{display:flex;align-items:center;gap:12px}.you,.srv{padding:10px 12px;border-radius:14px;font-weight:700;text-align:center}.you{background:#e9e2ff;border:2px solid #7c5cff}.srv{background:#d8f7f0;border:2px solid #22c3a6}code{display:block;font:500 11px ui-monospace,monospace;margin-top:6px}.mid{display:flex;flex-direction:column;gap:8px;font:12px ui-monospace,monospace}.go{background:#f3efff;padding:6px 10px;border-radius:8px}.back{background:#fff5dc;padding:6px 10px;border-radius:8px}.back small{color:#666}.then{font:12px ui-monospace,monospace;background:#fff;border:2px dashed #ff6b8b;border-radius:10px;padding:8px 12px}",
+          "caption": "fetch gets a Response; json() unpacks the body; you turn the data into HTML.",
+          "height": 240
+        },
+        {
+          "kind": "example",
+          "heading": "Your first fetch (works offline)",
+          "js": "// A data: URL carries the JSON inside the address itself,\n// so this works with no internet and no server.\nconst url = 'data:application/json,' + encodeURIComponent('{\"name\": \"Asha\", \"city\": \"Pune\"}');\n\nfetch(url)\n  .then((response) => {\n    console.log('status:', response.status, 'ok:', response.ok);\n    return response.json();\n  })\n  .then((data) => {\n    console.log('Hello,', data.name, 'from', data.city);\n  })\n  .catch((err) => console.log('Something went wrong:', err.message));\n\nconsole.log('This line runs first: fetch does not wait!');",
+          "explain": "On a real site the url would be something like '/api/user' or 'https://api.example.com/user'. We use a data: URL so the example runs in the sandbox without a network. Notice the last line prints first.",
+          "notes": [
+            { "line": 3, "text": "The JSON lives inside the URL" },
+            { "line": 7, "text": "Check the response" },
+            { "line": 8, "text": "json() is a Promise too" }
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "JSON to HTML: a class list with async/await",
+          "html": "<button id='load'>Load class</button>\n<ul id='list'></ul>\n<p id='status'></p>",
+          "css": "body { font-family: system-ui; }\nul { list-style: none; padding: 0; }\nli { display: flex; justify-content: space-between; max-width: 220px; padding: 6px 10px; margin: 4px 0; background: #f3efff; border-radius: 8px; }\nli b { color: #7c5cff; }",
+          "js": "const json = JSON.stringify([\n  { name: 'Asha', score: 92 },\n  { name: 'Ravi', score: 85 },\n  { name: 'Meera', score: 97 }\n]);\nconst url = 'data:application/json,' + encodeURIComponent(json);\n\nasync function loadClass() {\n  const status = document.querySelector('#status');\n  status.textContent = 'Loading...';\n  try {\n    const response = await fetch(url);\n    if (!response.ok) throw new Error('HTTP ' + response.status);\n    const students = await response.json();\n\n    const list = document.querySelector('#list');\n    list.innerHTML = '';\n    for (const s of students) {\n      const li = document.createElement('li');\n      li.innerHTML = '<span></span><b></b>';\n      li.querySelector('span').textContent = s.name;\n      li.querySelector('b').textContent = s.score;\n      list.append(li);\n    }\n    status.textContent = students.length + ' students loaded';\n  } catch (err) {\n    status.textContent = '😟 Could not load: ' + err.message;\n  }\n}\n\ndocument.querySelector('#load').addEventListener('click', loadClass);",
+          "explain": "Press the button. The same four steps, written with await so it reads top to bottom. Names go in with textContent, so data from a server can never inject code into your page.",
+          "notes": [
+            { "line": 2, "text": "Filled from the JSON" },
+            { "line": 3, "text": "Loading / error messages go here" }
+          ],
+          "height": 240
+        },
+        {
+          "kind": "compare",
+          "heading": "Sending JSON to a server (POST)",
+          "left": {
+            "label": "GET: just ask (the default)",
+            "code": "const res = await fetch('/api/tasks');\nconst tasks = await res.json();",
+            "note": "Reading data. No options needed."
+          },
+          "right": {
+            "label": "POST: send data",
+            "code": "const res = await fetch('/api/tasks', {\n  method: 'POST',\n  headers: { 'Content-Type': 'application/json' },\n  body: JSON.stringify({ text: 'Buy milk' })\n});\nconst saved = await res.json();",
+            "note": "Saving data. The body must be a string, so stringify it, and tell the server it's JSON with the header."
+          }
+        },
+        {
+          "kind": "table",
+          "heading": "The Response object",
+          "columns": ["Part", "What it tells you"],
+          "rows": [
+            ["response.ok", "true if status is 200 to 299"],
+            ["response.status", "the number: 200 OK, 404 Not Found, 500 Server Error"],
+            ["response.headers.get('Content-Type')", "what kind of data came back"],
+            ["await response.json()", "body parsed as JSON"],
+            ["await response.text()", "body as plain text"],
+            ["await response.blob()", "body as a file (images, downloads)"]
+          ]
+        },
+        {
+          "kind": "note",
+          "tone": "warn",
+          "text": "fetch only rejects (goes to catch) when the network fails. A 404 or 500 still counts as 'a response arrived', so it resolves normally. Always check response.ok yourself."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "Before fetch, we used XMLHttpRequest: about ten lines of ceremony to ask for one file. fetch does it in one. The old way is in the Old Technologies chapter, like grandpa's radio in the museum."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "const data = fetch('/api/user');\nconsole.log(data.name);",
+          "right": "const res = await fetch('/api/user');\nconst data = await res.json();\nconsole.log(data.name);",
+          "why": "fetch returns a Promise, not the data. Wait for it, then wait again for json()."
+        },
+        {
+          "wrong": "const res = await fetch(url);\nconst data = await res.json(); // even if it's a 404 page",
+          "right": "const res = await fetch(url);\nif (!res.ok) throw new Error('HTTP ' + res.status);\nconst data = await res.json();",
+          "why": "Error pages are often HTML, so json() throws a confusing error. Check ok first and give a clear message."
+        },
+        {
+          "wrong": "list.innerHTML += '<li>' + user.name + '</li>';",
+          "right": "const li = document.createElement('li');\nli.textContent = user.name;\nlist.append(li);",
+          "why": "Data from a server can contain HTML or scripts. textContent shows it safely as text."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "What does fetch(url) return straight away?",
+          "options": ["The JSON data", "A Promise", "A string", "undefined"],
+          "answer": 1,
+          "explain": "fetch is asynchronous. It returns a Promise that later resolves to a Response."
+        },
+        {
+          "question": "The server answers with status 404. What does fetch do?",
+          "options": ["Rejects, so catch runs", "Resolves with response.ok === false", "Throws a SyntaxError", "Retries automatically"],
+          "answer": 1,
+          "explain": "Any response that arrives resolves the Promise. Only network failures reject. Check response.ok."
+        },
+        {
+          "question": "Why is there a second await in await res.json()?",
+          "options": ["It's optional", "Reading the body takes time, so json() returns a Promise", "To parse twice", "To check ok"],
+          "answer": 1,
+          "explain": "The body may still be streaming in, so json() is asynchronous too."
+        }
+      ],
+      "tryIt": {
+        "task": "Add a 'subject' to each student, show it in the list, and sort the students by score (highest first) before building the HTML.",
+        "html": "<ul id='list'></ul>",
+        "css": "body { font-family: system-ui; }\nli { padding: 4px 0; }",
+        "js": "const json = JSON.stringify([\n  { name: 'Asha', score: 92 },\n  { name: 'Ravi', score: 85 },\n  { name: 'Meera', score: 97 }\n]);\nconst url = 'data:application/json,' + encodeURIComponent(json);\n\nasync function load() {\n  const res = await fetch(url);\n  const students = await res.json();\n  for (const s of students) {\n    const li = document.createElement('li');\n    li.textContent = s.name + ': ' + s.score;\n    document.querySelector('#list').append(li);\n  }\n}\nload();"
+      },
+      "remember": "fetch, check ok, await json(), then build HTML with textContent.",
+      "related": ["js-json-parse-stringify", "js-async-promises", "js-async-await", "js-ajax-intro"]
+    },
+    {
+      "id": "js-json-vs-xml",
+      "title": "JSON vs XML",
+      "covers": ["JSON vs XML"],
+      "level": "beginner",
+      "minutes": 6,
+      "intro": "Before JSON took over, the web sent data as XML, a tag-based format that looks like HTML with made-up tags. Both carry the same information. JSON won for web apps because it is shorter and turns straight into JavaScript objects, but you'll still meet XML in RSS feeds, SVG, Office files and older systems.",
+      "analogy": {
+        "icon": "✉️",
+        "title": "A formal letter vs a WhatsApp message",
+        "text": "XML is a formal letter: 'Dear Sir, Name: Asha. Yours faithfully, Name ends.' Every item is opened and closed with ceremony. JSON is a WhatsApp message to a friend: same facts, half the words, and the other person understands instantly."
+      },
+      "sections": [
+        {
+          "kind": "compare",
+          "heading": "The same data, two ways",
+          "left": {
+            "label": "XML",
+            "code": "<students>\n  <student>\n    <name>Asha</name>\n    <score>92</score>\n  </student>\n  <student>\n    <name>Ravi</name>\n    <score>85</score>\n  </student>\n</students>",
+            "note": "Every value is wrapped in an opening and closing tag. Everything is text: 92 is the characters '9' and '2'."
+          },
+          "right": {
+            "label": "JSON",
+            "code": "{\n  \"students\": [\n    { \"name\": \"Asha\", \"score\": 92 },\n    { \"name\": \"Ravi\", \"score\": 85 }\n  ]\n}",
+            "note": "Shorter, has real arrays and real numbers, and JSON.parse gives you objects in one line."
+          }
+        },
+        {
+          "kind": "visual",
+          "heading": "Size of the same data",
+          "html": "<div class='c'><div class='row'><span class='lbl'>XML</span><div class='bar x'>127 characters</div></div><div class='row'><span class='lbl'>JSON</span><div class='bar j'>68</div></div><p>Less to download, less to read, fewer chances to make a typo.</p></div>",
+          "css": "body{margin:0;font:14px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.c{width:380px}.row{display:flex;align-items:center;gap:10px;margin:10px 0}.lbl{width:48px;font-weight:700}.bar{height:34px;border-radius:8px;color:#fff;font:600 13px system-ui;display:flex;align-items:center;padding-left:10px}.x{width:300px;background:#ff6b8b}.j{width:161px;background:#22c3a6}p{color:#555;font-size:13px}",
+          "caption": "For the student list above, written without spaces, the JSON is about half the size.",
+          "height": 200
+        },
+        {
+          "kind": "example",
+          "heading": "Reading both in JavaScript",
+          "js": "const xml = '<students><student><name>Asha</name><score>92</score></student><student><name>Ravi</name><score>85</score></student></students>';\nconst json = '{\"students\": [{\"name\": \"Asha\", \"score\": 92}, {\"name\": \"Ravi\", \"score\": 85}]}';\n\n// XML: parse into a document, then search it like HTML\nconst doc = new DOMParser().parseFromString(xml, 'application/xml');\nfor (const s of doc.querySelectorAll('student')) {\n  const name = s.querySelector('name').textContent;\n  const score = Number(s.querySelector('score').textContent);\n  console.log('XML :', name, score);\n}\n\n// JSON: one line and you have real objects\nfor (const s of JSON.parse(json).students) {\n  console.log('JSON:', s.name, s.score);\n}",
+          "explain": "XML needs DOMParser, querySelector, textContent and a Number() conversion for every value. JSON gives you objects with real numbers straight away."
+        },
+        {
+          "kind": "table",
+          "heading": "Side by side",
+          "columns": ["", "JSON", "XML"],
+          "rows": [
+            ["Looks like", "JavaScript objects", "HTML with your own tags"],
+            ["Arrays", "built in: [ ]", "repeat the same tag"],
+            ["Numbers and true/false", "real types", "everything is text"],
+            ["Comments", "not allowed", "allowed <!-- -->"],
+            ["Reading in JS", "JSON.parse(text)", "DOMParser + querySelector"],
+            ["Still used for", "almost all web APIs", "RSS, SVG, Office files, old enterprise systems"]
+          ]
+        },
+        {
+          "kind": "note",
+          "tone": "tip",
+          "text": "You already know some XML: SVG images are XML. That's why you can write <circle> and <rect> tags right inside your HTML."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "The X in AJAX stands for XML, but most AJAX today sends JSON. The name stuck around, like calling every photocopy a 'Xerox'."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "const score = doc.querySelector('score').textContent;\nconsole.log(score + 8); // '928'",
+          "right": "const score = Number(doc.querySelector('score').textContent);\nconsole.log(score + 8); // 100",
+          "why": "Every value in XML is text. Convert numbers yourself, or you'll glue strings together."
+        },
+        {
+          "wrong": "JSON.parse('<name>Asha</name>');",
+          "right": "new DOMParser().parseFromString('<name>Asha</name>', 'application/xml');",
+          "why": "JSON.parse only reads JSON. XML needs an XML parser like DOMParser."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Why do most web APIs use JSON instead of XML?",
+          "options": ["XML can't hold text", "JSON is shorter and parses straight into JS objects", "Browsers can't read XML", "JSON allows comments"],
+          "answer": 1,
+          "explain": "JSON is lighter and maps directly onto JavaScript objects and arrays. Browsers can read XML, just with more work."
+        },
+        {
+          "question": "In XML, what type is the value inside <age>14</age> when you read it?",
+          "options": ["A number", "A string", "A boolean", "It depends on the browser"],
+          "answer": 1,
+          "explain": "XML has no number type. textContent always gives a string."
+        }
+      ],
+      "tryIt": {
+        "task": "Add a third student to the XML, then turn the XML into an array of objects like [{ name: 'Asha', score: 92 }, ...] and print JSON.stringify of that array.",
+        "js": "const xml = '<students><student><name>Asha</name><score>92</score></student><student><name>Ravi</name><score>85</score></student></students>';\nconst doc = new DOMParser().parseFromString(xml, 'application/xml');\n\nconst result = [];\nfor (const s of doc.querySelectorAll('student')) {\n  // push an object for each student\n}\nconsole.log(JSON.stringify(result));"
+      },
+      "remember": "XML and JSON carry the same data; JSON is shorter, typed and one JSON.parse away from JavaScript.",
+      "related": ["js-json-intro", "js-ajax-intro", "js-json-fetch"]
+    }
+  ]
+}

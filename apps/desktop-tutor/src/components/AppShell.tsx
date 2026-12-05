@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import {
+  GraduationCap,
   Bell,
   BellOff,
   CalendarDays,
   ChevronDown,
-  ChevronRight,
   ChevronsLeft,
   ChevronsRight,
   Folder,
@@ -13,7 +13,7 @@ import {
   Library,
   LogOut,
   Menu as MenuIcon,
-  PencilLine,
+  MessageSquareCode,
   Plus,
   Search,
   Sparkles,
@@ -26,7 +26,9 @@ import { courseState, courses } from '../lib/courses';
 import { dayLabel, formatTime, initials, relative } from '../lib/format';
 import { navigate, trackPath, type Route } from '../lib/router';
 import { useStoreVersion } from '../lib/storage';
+import { LanguagePicker } from './LanguagePicker';
 import { Logo } from './Logo';
+import { MentorBot } from './MentorBot';
 
 interface Props {
   user: User;
@@ -82,7 +84,7 @@ export function AppShell({ user, route, search, onSearch, children }: Props) {
           </button>
           {!collapsed && (
             <span className="sb-brand">
-              <Logo size={28} /> AI Mentor
+              <Logo size={28} /> Drona
             </span>
           )}
         </div>
@@ -95,45 +97,45 @@ export function AppShell({ user, route, search, onSearch, children }: Props) {
             <button className={route.name === 'courses' || route.name === 'track' ? 'active' : ''} onClick={() => navigate('/courses')} aria-label="Courses">
               <Library size={20} />
             </button>
+            <button className={route.name === 'chat' ? 'active' : ''} onClick={() => navigate('/chat')} aria-label="Ask Drona">
+              <MessageSquareCode size={20} />
+            </button>
             <button className={route.name === 'schedule' ? 'active' : ''} onClick={() => navigate('/schedule')} aria-label="Schedule">
               <CalendarDays size={20} />
+            </button>
+            <button className={route.name === 'practice' ? 'active' : ''} onClick={() => navigate('/practice')} aria-label="Practice and exams">
+              <GraduationCap size={20} />
             </button>
           </nav>
         ) : (
           <>
             <SearchBox value={search} onChange={onSearch} />
 
-            <div className="sb-section">
-              <button
-                className={`sb-pill ${route.name === 'dashboard' || route.name === 'schedule' || route.name === 'courses' ? 'active' : ''}`}
-                onClick={() => navigate('/')}
-              >
-                <Sparkles size={17} />
-                <span>Overview</span>
-                <ChevronDown size={16} className="sb-pill-chev" />
-              </button>
-              <div className="sb-tree">
-                <TreeLink active={route.name === 'dashboard'} onClick={() => navigate('/')}>
-                  My Dashboard <ChevronRight size={15} />
-                </TreeLink>
-                <TreeLink active={route.name === 'courses'} onClick={() => navigate('/courses')}>
-                  All Courses <span className="count">{courses.length}</span>
-                </TreeLink>
-                <TreeLink active={route.name === 'schedule'} onClick={() => navigate('/schedule')}>
-                  Class Schedule <span className="count">{thisWeek}</span>
-                </TreeLink>
-              </div>
-            </div>
+            <nav className="sb-group" aria-label="Main">
+              <span className="sb-heading">Learn</span>
+              <NavItem icon={<LayoutGrid size={18} />} active={route.name === 'dashboard'} onClick={() => navigate('/')}>
+                Dashboard
+              </NavItem>
+              <NavItem icon={<Library size={18} />} active={route.name === 'courses'} onClick={() => navigate('/courses')} meta={<span className="count">{courses.length}</span>}>
+                All courses
+              </NavItem>
+              <NavItem icon={<CalendarDays size={18} />} active={route.name === 'schedule'} onClick={() => navigate('/schedule')} meta={thisWeek ? <span className="count">{thisWeek}</span> : undefined}>
+                Class schedule
+              </NavItem>
+              <NavItem icon={<GraduationCap size={18} />} active={route.name === 'practice'} onClick={() => navigate('/practice')}>
+                Tasks, quizzes &amp; exams
+              </NavItem>
+            </nav>
 
-            <div className="sb-divider" />
+            <nav className="sb-group" aria-label="AI help">
+              <span className="sb-heading">AI help</span>
+              <NavItem icon={<MessageSquareCode size={18} />} active={route.name === 'chat'} onClick={() => navigate('/chat')} meta={<span className="count new">AI</span>}>
+                Ask Drona
+              </NavItem>
+            </nav>
 
-            <div className="sb-section grow">
-              <div className="sb-label">
-                <span>Learning Tracks</span>
-                <button className="icon-btn" onClick={() => navigate('/courses')} aria-label="All courses">
-                  <PencilLine size={15} />
-                </button>
-              </div>
+            <nav className="sb-group grow" aria-label="Learning tracks">
+              <span className="sb-heading">Learning tracks</span>
               {CATEGORIES.map((cat) => (
                 <CategoryFolder
                   key={cat}
@@ -146,7 +148,7 @@ export function AppShell({ user, route, search, onSearch, children }: Props) {
               <button className="sb-new" onClick={() => navigate('/courses')}>
                 <Plus size={15} /> Browse all courses
               </button>
-            </div>
+            </nav>
 
             <NextClassCard next={upcoming[0]} />
           </>
@@ -175,11 +177,13 @@ export function AppShell({ user, route, search, onSearch, children }: Props) {
             </div>
           </div>
           <div className="topbar-right">
+            <LanguagePicker variant="topbar" />
             <ConnectionPill />
             <UserMenu user={user} />
           </div>
         </header>
         <div className="main-scroll">{children}</div>
+        {route.name !== 'chat' && <AskDronaFab />}
         <nav className="mobile-tabs" aria-label="Main">
           <button className={route.name === 'dashboard' ? 'on' : ''} onClick={() => navigate('/')}>
             <LayoutGrid size={21} />
@@ -189,9 +193,13 @@ export function AppShell({ user, route, search, onSearch, children }: Props) {
             <Library size={21} />
             <span>Courses</span>
           </button>
-          <button className={route.name === 'schedule' ? 'on' : ''} onClick={() => navigate('/schedule')}>
-            <CalendarDays size={21} />
-            <span>Schedule</span>
+          <button className={route.name === 'chat' ? 'on' : ''} onClick={() => navigate('/chat')}>
+            <MessageSquareCode size={21} />
+            <span>Ask AI</span>
+          </button>
+          <button className={route.name === 'practice' ? 'on' : ''} onClick={() => navigate('/practice')}>
+            <GraduationCap size={21} />
+            <span>Practice</span>
           </button>
           <button className={navOpen ? 'on' : ''} onClick={() => setNavOpen(true)}>
             <MenuIcon size={21} />
@@ -278,10 +286,28 @@ function SearchBox({ value, onChange }: { value: string; onChange: (q: string) =
   );
 }
 
-function TreeLink({ active, onClick, children }: { active: boolean; onClick: () => void; children: ReactNode }) {
+/** Drona waiting in the corner: one tap opens the AI chat. */
+function AskDronaFab() {
+  const [hi, setHi] = useState(0);
   return (
-    <button className={`tree-link ${active ? 'active' : ''}`} onClick={onClick}>
-      {children}
+    <button className="ask-fab" onClick={() => navigate('/chat')} onMouseEnter={() => setHi((n) => n + 1)} aria-label="Ask Drona: open the AI chat">
+      <span className="ask-fab-tip">
+        <strong>Ask Drona</strong>
+        <small>Code help, fixes, anything</small>
+      </span>
+      <span className="ask-fab-orb">
+        <MentorBot className="ask-fab-bot" waveKey={hi} label="Drona" />
+      </span>
+    </button>
+  );
+}
+
+function NavItem({ icon, active, onClick, meta, children }: { icon: ReactNode; active: boolean; onClick: () => void; meta?: ReactNode; children: ReactNode }) {
+  return (
+    <button className={`nav-item ${active ? 'active' : ''}`} onClick={onClick} aria-current={active ? 'page' : undefined}>
+      <span className="nav-icon">{icon}</span>
+      <span className="nav-label">{children}</span>
+      {meta}
     </button>
   );
 }
@@ -300,10 +326,11 @@ function CategoryFolder({
   const [open, setOpen] = useState(category === 'Web' || list.some((c) => c.id === activeId) || activeTrack === category);
   return (
     <div className="folder-node">
-      <button className="folder-row" onClick={() => setOpen(!open)} aria-expanded={open}>
-        {open ? <FolderOpen size={18} /> : <Folder size={18} />}
-        <span>{CATEGORY_LABEL[category]}</span>
-        {open ? <ChevronDown size={16} /> : <ChevronRight size={16} />}
+      <button className={`folder-row ${list.some((c) => c.id === activeId) || activeTrack === category ? 'has-active' : ''}`} onClick={() => setOpen(!open)} aria-expanded={open}>
+        <span className="nav-icon">{open ? <FolderOpen size={18} /> : <Folder size={18} />}</span>
+        <span className="nav-label">{CATEGORY_LABEL[category]}</span>
+        <span className="folder-n">{list.length}</span>
+        <ChevronDown size={15} className={`folder-chev ${open ? 'open' : ''}`} />
       </button>
       {open && (
         <div className="folder-children">
@@ -363,7 +390,7 @@ function ConnectionPill() {
   const label = vscode
     ? 'Your installed VS Code is connected'
     : socket === 'open'
-      ? 'Built-in Code Lab is ready. Install the AI Mentor extension to use your own VS Code too.'
+      ? 'Built-in Code Lab is ready. Install the Drona extension to use your own VS Code too.'
       : 'Built-in Code Lab is ready. The desktop VS Code bridge is offline.';
   return (
     <span className={`conn-pill ${vscode ? 'on' : 'local'}`} title={label}>

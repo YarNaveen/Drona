@@ -1,0 +1,378 @@
+/* ==========================================================================
+   Code Lab = VS Code, Dark Modern theme. Loaded after lab.css and overrides it,
+   so the workbench matches the real editor: colours, sizes, borders, menus.
+   ========================================================================== */
+.codelab {
+  --vs-bg: #181818;
+  --vs-editor: #1f1f1f;
+  --vs-border: #2b2b2b;
+  --vs-fg: #cccccc;
+  --vs-dim: #9d9d9d;
+  --vs-blue: #0078d4;
+  --vs-blue-hover: #026ec1;
+  --vs-hover: #2a2d2e;
+  --vs-select: #37373d;
+  --vs-focus: #04395e;
+  --vs-input: #313131;
+  --vs-input-border: #3c3c3c;
+  --vs-widget: #202020;
+  --vs-menu-border: #454545;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe WPC', 'Segoe UI', system-ui, Ubuntu, 'Droid Sans', sans-serif;
+  font-size: 13px;
+  background: var(--vs-bg);
+  color: var(--vs-fg);
+}
+.codelab button { font-family: inherit; }
+.codelab .spacer { flex: 1; }
+.codelab kbd { display: inline-block; min-width: 18px; padding: 1px 5px; border: 1px solid #47474766; border-bottom-color: #44444499; border-radius: 3px; background: #8080802b; color: var(--vs-fg); font: 11px var(--mono); text-align: center; box-shadow: inset 0 -1px 0 #44444499; }
+
+/* ---------- title bar ---------- */
+.codelab .lab-title { position: relative; gap: 0; height: 35px; padding: 0; background: var(--vs-bg); border-bottom: 1px solid var(--vs-border); }
+.vs-app-icon { display: grid; place-items: center; width: 35px; height: 35px; flex: none; border: 0; background: none; color: #3b9cff; }
+.vs-app-icon:hover { background: #ffffff1a; }
+.vs-menubar { display: flex; height: 100%; }
+.vs-menubar-full { display: flex; height: 100%; }
+.vs-menubar-compact { display: none; position: relative; }
+.vs-mb-wrap { position: relative; height: 100%; display: flex; align-items: center; }
+.vs-mb-btn { height: 26px; padding: 0 8px; border: 0; border-radius: 5px; background: none; color: var(--vs-fg); font-size: 13px; }
+.vs-mb-btn:hover, .vs-mb-btn.on { background: #ffffff1a; }
+.vs-menu { position: absolute; z-index: 120; top: calc(100% + 2px); left: 0; min-width: 240px; padding: 4px; border: 1px solid var(--vs-menu-border); border-radius: 6px; background: var(--vs-editor); box-shadow: 0 2px 8px rgba(0, 0, 0, 0.6); }
+.vs-menu-item { display: flex; align-items: center; width: 100%; height: 26px; padding: 0 10px 0 2px; border: 0; border-radius: 4px; background: none; color: var(--vs-fg); font-size: 13px; text-align: left; white-space: nowrap; }
+.vs-menu-item:hover:not(:disabled), .vs-menu-item.on { background: var(--vs-blue); color: #fff; }
+.vs-menu-item:disabled { opacity: 0.45; cursor: default; }
+.vs-menu-check { display: grid; place-items: center; width: 26px; flex: none; }
+.vs-menu-label { flex: 1; }
+.vs-menu-keys { margin-left: 28px; color: inherit; opacity: 0.75; font-size: 12px; }
+.vs-menu-sep { height: 1px; margin: 4px 0; background: var(--vs-menu-border); }
+.vs-menu-subwrap { position: relative; }
+.vs-submenu { position: absolute; left: 100%; top: -5px; }
+.vs-submenu .vs-menu { position: static; }
+
+.vs-command-center { position: absolute; left: 50%; top: 0; height: 100%; display: flex; align-items: center; gap: 6px; transform: translateX(-50%); width: min(38vw, 600px); }
+.vs-nav-arrow { display: grid; place-items: center; width: 24px; height: 24px; flex: none; border: 0; border-radius: 5px; background: none; color: var(--vs-fg); }
+.vs-nav-arrow:hover { background: #ffffff1a; }
+.vs-cc { flex: 1; min-width: 0; display: flex; align-items: center; justify-content: center; gap: 8px; height: 24px; padding: 0 10px; border: 1px solid #ffffff1f; border-radius: 6px; background: #ffffff0d; color: var(--vs-fg); font-size: 12.5px; }
+.vs-cc:hover { background: #ffffff1a; border-color: #ffffff2e; }
+.vs-cc-text { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.vs-cc-day { color: var(--vs-dim); }
+.vs-title-actions { margin-left: auto; display: flex; align-items: center; gap: 2px; padding-right: 8px; }
+.vs-layout { display: grid; place-items: center; width: 28px; height: 26px; border: 0; border-radius: 5px; background: none; color: var(--vs-dim); }
+.vs-layout:hover { background: #ffffff1a; color: var(--vs-fg); }
+.vs-layout.on { color: var(--vs-fg); }
+.vs-class-btn { display: inline-flex; align-items: center; gap: 6px; height: 24px; margin-left: 6px; padding: 0 10px; border: 0; border-radius: 5px; background: var(--vs-blue); color: #fff; font-size: 12.5px; }
+.vs-class-btn:hover { background: var(--vs-blue-hover); }
+
+/* ---------- activity bar ---------- */
+.codelab .lab-activity { width: 48px; padding: 0; background: var(--vs-bg); border-right: 1px solid var(--vs-border); }
+.codelab .lab-activity .spacer { flex: 1; }
+.codelab .act { width: 48px; height: 48px; color: #868686; }
+.codelab .act:hover { color: #d7d7d7; }
+.codelab .act.on { color: #d7d7d7; }
+.codelab .act.on::before { width: 2px; background: var(--vs-blue); }
+.act-badge { position: absolute; right: 8px; bottom: 8px; min-width: 16px; height: 16px; padding: 0 4px; border-radius: 8px; background: var(--vs-blue); color: #fff; font-size: 9px; font-weight: 600; line-height: 16px; text-align: center; }
+
+/* ---------- side bar ---------- */
+.codelab .lab-explorer { width: 260px; display: flex; flex-direction: column; overflow: hidden; background: var(--vs-bg); border-right: 1px solid var(--vs-border); animation: none; }
+.codelab .ex-head { flex: none; height: 35px; padding: 0 8px 0 20px; color: var(--vs-fg); font-size: 11px; font-weight: 400; letter-spacing: 0; }
+.ex-head-actions { display: flex; gap: 2px; }
+.codelab .ex-icon { color: var(--vs-fg); border-radius: 5px; }
+.codelab .ex-icon:hover { background: #ffffff1a; }
+.codelab .ex-folder { height: 22px; padding: 0 8px 0 4px; font-size: 11px; font-weight: 700; border-top: 1px solid transparent; }
+.codelab .ex-folder .ex-icon { opacity: 0; }
+.codelab .lab-explorer:hover .ex-folder .ex-icon, .codelab .ex-folder .ex-icon:focus-visible, .codelab .ex-folder .ex-icon[data-tour] { opacity: 1; }
+.codelab .ex-file { height: 22px; padding: 0 8px 0 22px; gap: 6px; border: 1px solid transparent; font-size: 13px; }
+.codelab .ex-file:hover { background: var(--vs-hover); }
+.codelab .ex-file.on { background: var(--vs-focus); border-color: var(--vs-blue); }
+.codelab .ex-new input { border-color: var(--vs-blue); background: var(--vs-input); }
+.codelab .ex-count { background: none; color: #cca700; padding: 0; }
+.vs-ficon { display: inline-grid; place-items: center; width: 16px; flex: none; font-family: var(--mono); font-weight: 700; line-height: 1; }
+.vs-section { display: flex; flex-direction: column; min-height: 0; border-top: 1px solid var(--vs-border); }
+.vs-section.grow { flex: 1; overflow-y: auto; border-top: 0; }
+.vs-section.open:not(.grow) { max-height: 40%; }
+.vs-section-head { display: flex; align-items: center; gap: 2px; width: 100%; height: 22px; flex: none; padding: 0 8px 0 2px; border: 0; background: none; color: var(--vs-fg); font-size: 11px; text-align: left; text-transform: uppercase; }
+.vs-section-head strong { flex: 1; font-weight: 700; }
+.vs-section-body { overflow-y: auto; padding-bottom: 6px; }
+.vs-badge { min-width: 18px; padding: 0 5px; border-radius: 9px; background: #616161; color: #fff; font-size: 11px; line-height: 18px; text-align: center; }
+.vs-empty { margin: 4px 20px 8px; color: var(--vs-dim); font-size: 12.5px; line-height: 1.5; }
+.vs-outline, .vs-changes, .vs-graph, .vs-exts, .vs-results { list-style: none; margin: 0; padding: 0; }
+.vs-outline button, .vs-changes button { display: flex; align-items: center; gap: 6px; width: 100%; height: 22px; padding: 0 12px 0 22px; border: 0; background: none; color: var(--vs-fg); font-size: 13px; text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.vs-outline button:hover, .vs-changes button:hover { background: var(--vs-hover); }
+.vs-sym { width: 14px; flex: none; font-family: var(--mono); font-size: 12px; text-align: center; }
+.vs-sym.k-tag { color: #75beff; }
+.vs-sym.k-rule { color: #ee9d28; }
+.vs-sym.k-media { color: #b180d7; }
+.vs-sym.k-fn { color: #b180d7; }
+.vs-sym.k-var { color: #75beff; }
+
+.vs-search { padding: 4px 12px 8px 8px; }
+.vs-search-row { display: flex; gap: 2px; }
+.vs-search-toggle { width: 16px; flex: none; padding: 0; border: 0; border-radius: 3px; background: none; color: var(--vs-fg); }
+.vs-search-toggle:hover { background: #ffffff1a; }
+.vs-search-inputs { flex: 1; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.vs-input { display: flex; align-items: center; min-height: 26px; padding: 0 2px 0 0; border: 1px solid var(--vs-input-border); border-radius: 2px; background: var(--vs-input); }
+.vs-input:focus-within { border-color: var(--vs-blue); }
+.vs-input input { flex: 1; min-width: 0; height: 24px; padding: 0 6px; border: 0; background: none; color: var(--vs-fg); font-size: 13px; outline: none; }
+.vs-input input::placeholder { color: #989898; }
+.vs-input button { display: grid; place-items: center; width: 22px; height: 20px; flex: none; border: 1px solid transparent; border-radius: 3px; background: none; color: var(--vs-fg); }
+.vs-input button:hover:not(:disabled) { background: #ffffff1a; }
+.vs-input button.on { border-color: var(--vs-blue); background: #2489db82; color: #fff; }
+.vs-input button:disabled { opacity: 0.4; }
+.vs-search-summary { margin: 8px 0 4px 18px; color: var(--vs-dim); font-size: 12.5px; }
+.vs-search-summary.muted { line-height: 1.5; }
+.vs-result-file { display: flex; align-items: center; gap: 4px; height: 22px; padding-left: 4px; font-size: 13px; }
+.vs-result-file span:nth-child(3) { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.vs-result-hit { display: block; width: 100%; height: 22px; padding: 0 8px 0 38px; border: 0; background: none; color: var(--vs-fg); font: 13px inherit; text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.vs-result-hit:hover { background: var(--vs-hover); }
+.vs-result-hit mark { background: #9e6a03aa; color: inherit; border-radius: 2px; }
+
+.vs-scm { display: flex; flex-direction: column; gap: 8px; padding: 6px 12px 10px 20px; }
+.vs-scm textarea { padding: 6px 8px; border: 1px solid var(--vs-input-border); border-radius: 2px; background: var(--vs-input); color: var(--vs-fg); font: 13px inherit; resize: vertical; outline: none; }
+.vs-scm textarea:focus { border-color: var(--vs-blue); }
+.vs-hint { margin: 0; color: var(--vs-dim); font-size: 12px; line-height: 1.5; }
+.vs-scm-kind { margin-left: auto; font-weight: 700; font-size: 12px; }
+.vs-scm-kind.k-M { color: #e2c08d; }
+.vs-scm-kind.k-U { color: #73c991; }
+.vs-scm-kind.k-D { color: #c74e39; }
+.vs-changes .strike { text-decoration: line-through; }
+.vs-graph li { display: flex; align-items: center; gap: 6px; height: 22px; padding: 0 12px 0 20px; color: var(--vs-fg); }
+.vs-graph svg { color: var(--vs-blue); flex: none; }
+.vs-graph-msg { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.vs-graph-time { color: var(--vs-dim); font-size: 12px; }
+.vs-run { display: flex; flex-direction: column; gap: 6px; padding: 8px 20px; }
+.vs-run p { margin: 0 0 10px; color: var(--vs-fg); font-size: 12.5px; line-height: 1.5; }
+.vs-run code { color: #d7ba7d; font-family: var(--mono); }
+.vs-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 26px; padding: 0 12px; border: 1px solid #ffffff12; border-radius: 2px; background: var(--vs-input); color: var(--vs-fg); font-size: 13px; }
+.vs-btn:hover:not(:disabled) { background: #3c3c3c; }
+.vs-btn.primary { border-color: #ffffff12; background: var(--vs-blue); color: #fff; }
+.vs-btn.primary:hover:not(:disabled) { background: var(--vs-blue-hover); }
+.vs-btn:disabled { opacity: 0.5; cursor: default; }
+.vs-btn.wide { width: 100%; }
+.vs-exts li { display: flex; gap: 10px; padding: 8px 12px 8px 20px; }
+.vs-exts li:hover { background: var(--vs-hover); }
+.vs-exts li.off { opacity: 0.7; }
+.vs-ext-icon { display: grid; place-items: center; width: 36px; height: 36px; flex: none; border-radius: 4px; background: #2b2b2b; font-size: 20px; }
+.vs-ext-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.vs-ext-main strong { color: var(--vs-fg); font-size: 13px; font-weight: 600; }
+.vs-ext-main span { color: var(--vs-dim); font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.vs-ext-main small { color: var(--vs-dim); font-size: 11.5px; }
+.vs-ext-tag { align-self: flex-start; padding: 0 6px; border-radius: 2px; background: var(--vs-blue); color: #fff; font-size: 10.5px; line-height: 17px; }
+
+/* ---------- editor tabs, breadcrumbs ---------- */
+.codelab .lab-tabs { height: 35px; background: var(--vs-bg); border-bottom: 1px solid var(--vs-border); }
+.codelab .lab-tab { background: var(--vs-bg); color: var(--vs-dim); border-right: 1px solid var(--vs-border); box-shadow: none; }
+.codelab .lab-tab.on { background: var(--vs-editor); color: #fff; box-shadow: inset 0 1px 0 var(--vs-blue); border-bottom: 1px solid var(--vs-editor); margin-bottom: -1px; }
+.codelab .lab-tab > button:first-child { gap: 6px; padding: 0 2px 0 10px; font-size: 13px; }
+.codelab .lab-tab .has-error { color: #f88070; }
+.codelab .tab-x { width: 20px; height: 20px; margin: 0 6px 0 4px; border-radius: 5px; opacity: 0; }
+.codelab .lab-tab.on .tab-x, .codelab .lab-tab:hover .tab-x { opacity: 1; }
+.codelab .tab-x:hover { background: #ffffff1a; }
+.vs-editor-actions { display: flex; align-items: center; gap: 2px; padding: 0 6px; }
+.codelab .lab-golive { height: 24px; margin: 0; padding: 0 8px; border: 0; border-radius: 5px; background: none; color: var(--vs-fg); font-size: 12.5px; }
+.codelab .lab-golive:hover { background: #ffffff1a; }
+.codelab .lab-golive.on { color: #fff; background: #ffffff14; }
+.vs-ea { display: grid; place-items: center; width: 24px; height: 22px; flex: none; border: 0; border-radius: 5px; background: none; color: var(--vs-fg); }
+.vs-ea:hover:not(:disabled) { background: #ffffff1a; }
+.vs-ea:disabled { opacity: 0.4; }
+.vs-ea.on { color: #fff; background: #ffffff14; box-shadow: inset 0 0 0 1px #ffffff1f; }
+.codelab .lab-crumbs { gap: 3px; height: 22px; padding: 0 12px; background: var(--vs-editor); color: #a9a9a9; font-size: 13px; white-space: nowrap; overflow: hidden; }
+.vs-crumb { display: inline-flex; align-items: center; gap: 3px; }
+.codelab .lab-editor { background: var(--vs-editor); }
+.codelab .mentor-line { background: rgba(0, 120, 212, 0.14); }
+.codelab .mentor-glyph { background: #3b9cff; box-shadow: 0 0 0 4px rgba(59, 156, 255, 0.25); }
+.codelab .lab-welcome { color: #ffffff14; gap: 26px; }
+.codelab .lab-welcome dl { grid-template-columns: auto auto; gap: 10px 14px; }
+.codelab .lab-welcome dt { justify-self: end; padding: 0; background: none; color: #9d9d9dcc; font: 13px inherit; }
+.codelab .lab-welcome dd { color: #9d9d9dcc; display: flex; align-items: center; gap: 3px; }
+
+/* ---------- Live Preview: an editor group of its own ---------- */
+.codelab .lab-preview { border-left: 1px solid var(--vs-border); background: var(--vs-editor); animation: none; }
+.codelab .pv-tabs { flex: none; }
+.pv-globe { color: #3b9cff; }
+.codelab .pv-bar { gap: 4px; height: 32px; padding: 0 8px; background: var(--vs-editor); border-bottom: 1px solid var(--vs-border); }
+.codelab .pv-url { padding: 3px 10px; border: 1px solid var(--vs-input-border); border-radius: 2px; background: var(--vs-input); color: var(--vs-fg); font-size: 12.5px; }
+.codelab .pv-live { color: #89d185; font-size: 11.5px; }
+.codelab .pv-live .dot { background: #89d185; }
+
+/* ---------- panel ---------- */
+.codelab .lab-panel { height: 240px; border-top: 1px solid var(--vs-border); background: var(--vs-bg); }
+.codelab.panel-max .lab-split { display: none; }
+.codelab.panel-max .lab-panel { flex: 1; height: auto; }
+.codelab .panel-tabs { gap: 0; height: 35px; flex: none; padding: 0 8px 0 10px; overflow-x: auto; scrollbar-width: none; }
+.codelab .panel-tabs [role='tab'] { position: relative; height: 35px; padding: 0 10px; border: 0; background: none; color: var(--vs-dim); font-size: 11px; letter-spacing: 0; text-transform: uppercase; white-space: nowrap; box-shadow: none; }
+.codelab .panel-tabs [role='tab']:hover { color: var(--vs-fg); }
+.codelab .panel-tabs [role='tab'].on { color: #e7e7e7; }
+.codelab .panel-tabs [role='tab'].on::after { content: ''; position: absolute; left: 10px; right: 10px; bottom: 4px; height: 1px; background: var(--vs-blue); }
+.codelab .panel-tabs .drona-first { margin-left: 10px; }
+.codelab .panel-tabs .drona-first::before { content: ''; position: absolute; left: -6px; top: 10px; bottom: 10px; width: 1px; background: #ffffff1f; }
+.codelab .panel-tabs .vs-ea { margin-left: 2px; }
+.codelab .pt-badge { min-width: 18px; margin-left: 5px; background: #616161; font-size: 11px; line-height: 18px; }
+.codelab .pt-badge.err { background: #616161; }
+.codelab .panel-body { padding: 2px 20px 12px; font-size: 13px; }
+.codelab .panel-body.flush { padding: 0; display: flex; flex-direction: column; overflow: hidden; }
+.codelab .problems { gap: 0; margin: 0; }
+.codelab .problems li button { align-items: center; gap: 8px; padding: 2px 6px; border: 0; border-radius: 0; background: none; color: var(--vs-fg); font-size: 13px; }
+.codelab .problems li button:hover { background: var(--vs-hover); border: 0; }
+.codelab .problems .pb-main { flex-direction: row; gap: 10px; flex-wrap: wrap; }
+.codelab .problems .pb-main strong { font-weight: 400; }
+.codelab .pb-fix { color: var(--vs-dim); }
+.codelab .pb-where { color: var(--vs-dim); }
+.codelab .sev-error { color: #f14c4c; }
+.codelab .sev-warning { color: #cca700; }
+.codelab .sev-info { color: #3794ff; }
+.codelab .sev-step { color: #3794ff; }
+.codelab .panel-empty { color: var(--vs-fg); }
+.vs-output { font-family: var(--mono); font-size: 12.5px; line-height: 1.6; }
+.vs-output-head { margin: 4px 0 6px; color: var(--vs-dim); font-family: inherit; font-size: 11px; text-transform: uppercase; }
+.vs-out-line { white-space: pre-wrap; }
+.t-dim { color: #8b8b8b; }
+.vs-console { font-family: var(--mono); font-size: 12.5px; }
+.vs-con-line { display: flex; align-items: flex-start; gap: 6px; padding: 3px 0; border-bottom: 1px solid #ffffff0d; white-space: pre-wrap; word-break: break-word; }
+.vs-con-line svg { flex: none; margin-top: 3px; }
+.vs-con-line.lvl-error { color: #f48771; background: #f1484814; }
+.vs-con-line.lvl-warn { color: #cca700; background: #cca70012; }
+.vs-ports { border-collapse: collapse; width: 100%; font-size: 13px; }
+.vs-ports th { padding: 6px 10px; border-bottom: 1px solid var(--vs-border); color: var(--vs-dim); font-weight: 400; text-align: left; }
+.vs-ports td { padding: 6px 10px; }
+.pv-dot { display: inline-block; width: 8px; height: 8px; margin-right: 6px; border-radius: 50%; background: #6e6e6e; }
+.pv-dot.on { background: #89d185; }
+.codelab .link-btn.inline { display: inline; margin: 0; color: #4daafc; }
+
+/* terminal */
+.vs-terminal { flex: 1; overflow-y: auto; padding: 4px 20px 10px; font: 13.5px/1.45 'Cascadia Mono', 'Cascadia Code', Consolas, 'Courier New', monospace; color: #cccccc; cursor: text; }
+.t-line { white-space: pre-wrap; word-break: break-all; min-height: 1.45em; }
+.t-prompt { color: #cccccc; }
+.t-input { display: flex; align-items: baseline; gap: 6px; }
+.t-input input { flex: 1; min-width: 40px; padding: 0; border: 0; background: none; color: #fff; font: inherit; outline: none; caret-color: #fff; }
+.t-err { color: #f14c4c; }
+.t-cmd { color: #e5e510; }
+.t-html { color: #e37933; }
+.t-css { color: #519aba; }
+.t-js { color: #cbcb41; }
+
+/* ---------- Drona: secondary side bar, styled like VS Code's Chat view ---------- */
+.codelab .lab-mentor { width: 360px; display: flex; flex-direction: column; overflow: hidden; background: var(--vs-bg); border-left: 1px solid var(--vs-border); }
+.codelab.no-chat .lab-mentor { display: none; }
+.lm-head { display: flex; align-items: center; gap: 2px; height: 35px; flex: none; padding: 0 8px 0 16px; }
+.lm-title { font-size: 11px; text-transform: uppercase; }
+.lm-scroll { flex: 1; min-height: 0; overflow-y: auto; }
+.codelab .lm-home { height: 150px; background: radial-gradient(60% 70% at 50% 85%, rgba(0, 120, 212, 0.22), transparent 70%); }
+.codelab .lm-away { color: #8bb9e6; }
+.codelab .lm-card { margin: 0 12px 12px; padding: 14px; border-radius: 6px; background: var(--vs-widget); border: 1px solid var(--vs-border); color: var(--vs-fg); }
+.codelab .lm-card.passed { border-color: #2ea043; box-shadow: 0 0 0 1px #2ea043; }
+.codelab .lm-card h3 { margin: 10px 0 6px; color: #fff; font-size: 15px; font-weight: 600; }
+.codelab .lm-card p { font-size: 13px; }
+.codelab .lm-card .lm-instr { color: #e7e7e7; font-size: 13.5px; }
+.codelab .lm-progress { color: var(--vs-dim); font-weight: 400; }
+.codelab .lm-bar { height: 4px; background: #ffffff14; }
+.codelab .lm-bar span { background: var(--vs-blue); }
+.codelab .lm-code { border: 1px solid var(--vs-border); border-radius: 4px; background: var(--vs-editor); color: #d7ba7d; font-family: var(--mono); }
+.codelab .link-btn { color: #4daafc; }
+.codelab .lm-why { border-radius: 4px; background: #ffffff0a; border-left: 2px solid #cca700; color: #e2c08d; font-weight: 600; }
+.codelab .lm-card .lm-why-body { color: var(--vs-fg); }
+.codelab .lm-fail { color: #e2c08d; }
+.codelab .lm-actions .btn { height: 26px; padding: 0 12px; border: 1px solid #ffffff12; border-radius: 2px; background: var(--vs-blue); color: #fff; font-size: 13px; font-weight: 400; box-shadow: none; }
+.codelab .lm-actions .btn:hover:not(:disabled) { background: var(--vs-blue-hover); transform: none; }
+.codelab .lm-card .btn-quiet { background: var(--vs-input); border-color: #ffffff12; color: var(--vs-fg); }
+.codelab .lm-card .btn-quiet:hover:not(:disabled) { background: #3c3c3c; }
+.codelab .lm-card .lm-live { color: var(--vs-dim); }
+.codelab .hw-tasks li { border-radius: 4px; background: #ffffff08; border-color: var(--vs-border); }
+.codelab .hw-mark { background: #0078d433; color: #8bc4f5; }
+.lm-chat { list-style: none; margin: 0; padding: 4px 12px 12px; display: flex; flex-direction: column; gap: 14px; }
+.lm-msg { display: flex; gap: 8px; }
+.lm-msg > div { min-width: 0; }
+.lm-msg strong { display: block; margin-bottom: 2px; color: #fff; font-size: 13px; font-weight: 600; }
+.lm-msg p { margin: 0; color: var(--vs-fg); font-size: 13px; line-height: 1.5; white-space: pre-wrap; }
+.lm-avatar { display: grid; place-items: center; width: 24px; height: 24px; flex: none; border-radius: 50%; background: #2b2b2b; color: var(--vs-fg); }
+.lm-msg.drona .lm-avatar { background: var(--vs-blue); color: #fff; }
+.lm-typing { display: flex; gap: 4px; padding-top: 6px; }
+.lm-typing i { width: 6px; height: 6px; border-radius: 50%; background: var(--vs-dim); animation: lm-dot 1.2s infinite ease-in-out; }
+.lm-typing i:nth-child(2) { animation-delay: 0.15s; }
+.lm-typing i:nth-child(3) { animation-delay: 0.3s; }
+@keyframes lm-dot { 40% { transform: translateY(-4px); opacity: 1; } 0%, 80%, 100% { opacity: 0.4; } }
+.lm-ask { flex: none; margin: 8px 12px 12px; border: 1px solid var(--vs-input-border); border-radius: 6px; background: var(--vs-input); }
+.lm-ask:focus-within { border-color: var(--vs-blue); }
+.lm-ask textarea { display: block; width: 100%; padding: 8px 10px 2px; border: 0; background: none; color: var(--vs-fg); font: 13px inherit; resize: none; outline: none; }
+.lm-ask textarea::placeholder { color: #989898; }
+.lm-ask-bar { display: flex; align-items: center; gap: 6px; padding: 2px 6px 6px 10px; }
+.lm-ask-ctx { flex: 1; display: inline-flex; align-items: center; gap: 4px; min-width: 0; color: var(--vs-dim); font-size: 12px; }
+
+/* ---------- status bar ---------- */
+.codelab .lab-status { gap: 0; height: 22px; padding: 0 6px 0 0; background: var(--vs-bg); border-top: 1px solid var(--vs-border); color: var(--vs-fg); font-size: 12px; }
+.st-remote { display: inline-flex; align-items: center; gap: 5px; height: 100%; padding: 0 10px; border: 0; background: var(--vs-blue); color: #fff; font-size: 12px; }
+.st-remote:hover { background: var(--vs-blue-hover); }
+.st-item { display: inline-flex; align-items: center; gap: 4px; height: 100%; padding: 0 6px; border: 0; background: none; color: inherit; font-size: 12px; white-space: nowrap; }
+button.st-item:hover { background: #ffffff1f; }
+.st-item.st-live { color: #89d185; }
+
+/* ---------- quick input (Ctrl+P / Ctrl+Shift+P) ---------- */
+.vs-quick-backdrop { position: fixed; inset: 0; z-index: 130; }
+.vs-quick { position: absolute; top: 6px; left: 50%; width: min(600px, calc(100vw - 20px)); transform: translateX(-50%); padding: 6px; border: 1px solid var(--vs-menu-border); border-radius: 8px; background: #222222; box-shadow: 0 0 12px rgba(0, 0, 0, 0.6); }
+.vs-quick input { width: 100%; height: 28px; padding: 0 8px; border: 1px solid var(--vs-blue); border-radius: 2px; background: var(--vs-input); color: var(--vs-fg); font-size: 13px; outline: none; }
+.vs-quick-list { max-height: 50vh; margin-top: 6px; overflow-y: auto; }
+.vs-quick-item { display: flex; align-items: center; gap: 6px; width: 100%; height: 24px; padding: 0 8px; border: 0; border-radius: 3px; background: none; color: var(--vs-fg); font-size: 13px; text-align: left; }
+.vs-quick-item.on { background: var(--vs-focus); color: #fff; box-shadow: inset 0 0 0 1px var(--vs-blue); }
+.vs-quick-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.vs-quick-desc { color: var(--vs-dim); font-size: 12px; }
+.vs-quick-item .vs-menu-keys { margin-left: auto; }
+.vs-quick-empty { padding: 6px 8px; color: var(--vs-dim); }
+
+/* ---------- Drona's bubble: VS Code hover-widget colours ---------- */
+.pg-ring { box-shadow: 0 0 0 2px #3b9cff, 0 0 18px 4px rgba(0, 120, 212, 0.5); }
+.pg-ring.dim { box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.5), 0 0 0 2px #3b9cff, 0 0 24px 6px rgba(0, 120, 212, 0.55); }
+.pg-bubble { border-top-color: var(--vs-blue, #0078d4); }
+.pg-btn.primary { border-color: #0078d4; background: #0078d4; }
+.pg-btn.primary:hover { background: #026ec1; }
+
+/* ---------- smaller screens ---------- */
+@media (max-width: 1180px) {
+  .codelab .lab-explorer { position: absolute; z-index: 30; top: 0; bottom: 0; left: 48px; width: min(280px, 80vw); box-shadow: 18px 0 40px rgba(0, 0, 0, 0.45); }
+  .codelab .lab-mentor { width: 310px; }
+  .vs-menubar-full { display: none; }
+  .vs-menubar-compact { display: flex; align-items: center; }
+  .vs-menubar-compact .vs-mb-btn { width: 34px; height: 30px; display: grid; place-items: center; }
+  .vs-command-center { width: min(46vw, 460px); }
+  .vs-cc-day { display: none; }
+  .codelab .ex-file { height: 32px; }
+  .codelab .ex-folder .ex-icon { opacity: 1; }
+}
+@media (max-width: 900px) {
+  .codelab .lab-title { height: 42px; }
+  .vs-app-icon { width: 40px; height: 42px; }
+  .vs-command-center { position: static; transform: none; flex: 1; width: auto; min-width: 0; margin: 0 6px; }
+  .vs-nav-arrow { display: none; }
+  .vs-title-actions .vs-layout { display: none; }
+  .vs-class-btn { margin: 0; padding: 0 8px; height: 30px; }
+  .vs-class-btn .lbl { display: none; }
+  .codelab .lab-mentor { width: auto; background: var(--vs-bg); }
+  .codelab.no-chat .lab-mentor { display: flex; }
+  .codelab .lab-mentor:not(.open) { overflow: hidden; }
+  .codelab .lab-mentor.open .lm-scroll { overflow-y: auto; }
+  .codelab .lm-handle { background: #1f1f1f; border-bottom: 1px solid var(--vs-border); }
+  .codelab .lm-handle-text small { color: #8bc4f5; }
+  .lm-head .lm-hide { display: none; }
+  .codelab .lab-mentor .lm-home { display: none; }
+  .codelab .lab-mentor .lm-card { margin: 12px; }
+  .codelab .lab-status { height: 26px; }
+  .st-remote .lbl, .st-item .lbl { display: none; }
+  .codelab .panel-tabs [role='tab'] { height: 34px; }
+  .codelab .lab-tab.on .tab-x, .codelab .tab-x { opacity: 1; }
+  .codelab .lab-golive .lbl { display: none; }
+  .codelab .pv-close { display: inline-flex; align-items: center; gap: 4px; height: 24px; margin-right: 6px; padding: 0 10px; border: 1px solid var(--vs-input-border); border-radius: 4px; background: var(--vs-input); color: #fff; font-size: 12.5px; }
+}
+@media (max-width: 560px) {
+  .vs-cc-text { font-size: 12px; }
+  .st-step { display: none; }
+}
+
+/* ---------- Drona's explain tabs in Dark Modern colours ---------- */
+.codelab .explain-summary { border-radius: 4px; background: #0078d41f; border-left: 2px solid var(--vs-blue); color: #e7e7e7; font-size: 14px; }
+.codelab .explain-line code { border-radius: 3px; background: #ffffff12; font-family: var(--mono); }
+.codelab .explain li { border-radius: 4px; background: var(--vs-widget); border-color: var(--vs-border); }
+.codelab .explain li strong { color: #569cd6; }
+.codelab .explain li p.ex-why { color: #89d185; }
+.codelab .explain-mistake { border-radius: 4px; }
+.codelab .explain-mistake .em-fix, .codelab .pb-fix { color: #89d185; }
+.codelab .whole-file li { border-bottom-color: #ffffff0d; }
+.codelab .whole-file li:hover { background: var(--vs-hover); }
+.codelab .whole-file code { font-family: var(--mono); }
+.pg-body code { background: #e8f1fb; color: #005fb8; }

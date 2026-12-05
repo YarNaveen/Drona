@@ -1,0 +1,116 @@
+{
+  "subject": "css",
+  "id": "css-math",
+  "title": "CSS Math Functions",
+  "order": 55,
+  "blurb": "Let the browser do the sums: calc(), min(), max() and clamp().",
+  "topics": [
+    {
+      "id": "css-math-functions",
+      "title": "calc(), min(), max() and clamp()",
+      "covers": ["CSS Math Functions"],
+      "level": "intermediate",
+      "minutes": 11,
+      "intro": "CSS can do maths while the page is showing. calc() mixes units, like \"the full width minus 40px\". min() and max() pick the smaller or bigger of two sizes. clamp() keeps a size between a floor and a ceiling. Together they make layouts that adjust themselves without media queries.",
+      "analogy": {
+        "icon": "🧮",
+        "title": "Rules for a pocket-money allowance",
+        "text": "Priya's parents say: \"You get 10% of what we save, but never less than ₹50 and never more than ₹200.\" That's clamp(50, 10%, 200). The middle value moves with the savings, the two ends keep it sensible."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "clamp(min, preferred, max)",
+          "html": "<div class='w'><div class='track'><div class='zone lo'>floor<br><b>1rem</b></div><div class='zone mid'>grows with screen<br><b>4vw</b></div><div class='zone hi'>ceiling<br><b>3rem</b></div></div><div class='axis'><span>small phone</span><span>▶ screen width ▶</span><span>big monitor</span></div><code>font-size: clamp(1rem, 4vw, 3rem);</code></div>",
+          "css": "body{margin:0;font:13px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.w{display:grid;gap:10px;justify-items:center}.track{display:flex;width:420px;height:80px;align-items:flex-end}.zone{flex:1;text-align:center;border-radius:10px 10px 0 0;padding:6px 4px;color:#333}.lo{height:30px;background:#ffe7a8}.mid{height:56px;background:linear-gradient(#d8f6ef,#b5ecdf);clip-path:polygon(0 46%,100% 0,100% 100%,0 100%)}.hi{height:80px;background:#e6dfff}.axis{display:flex;justify-content:space-between;width:420px;color:#777;font-size:12px}code{background:#fff;border:2px solid #7c5cff;border-radius:8px;padding:6px 10px;font:13px ui-monospace,monospace}",
+          "caption": "On small screens the size sits on the floor, in the middle it grows with the screen, on big screens it stops at the ceiling.",
+          "height": 230
+        },
+        {
+          "kind": "example",
+          "heading": "calc(): mix units",
+          "html": "<aside>Sidebar 200px</aside>\n<main>calc(100% - 200px)</main>",
+          "css": "body { margin: 0; display: flex; font-family: system-ui; }\naside { width: 200px; background: #ffe7a8; padding: 10px 0; }\nmain { width: calc(100% - 200px); background: #d8f6ef; padding: 10px 0; }",
+          "explain": "You can't write 100% - 200px as a plain value, because one is a percentage and the other is pixels. calc() works it out at display time, whatever the window size.",
+          "notes": [
+            { "line": 2, "text": "Whatever space is left" }
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "min() and max(): pick one",
+          "html": "<div class=\"card\">min(90%, 400px): never wider than 400px, never wider than the screen</div>\n<div class=\"tall\">max(100px, 20vh): at least 100px tall</div>",
+          "css": "body { font-family: system-ui; }\n.card { width: min(90%, 400px); background: #e6dfff; padding: 10px; margin-bottom: 10px; }\n.tall { height: max(100px, 20vh); background: #ffe3ea; padding: 10px; }",
+          "explain": "min() picks the smaller value, so it acts like a maximum width. max() picks the bigger one, so it acts like a minimum. Yes, it's backwards at first. Read min() as \"no more than\" and max() as \"no less than\"."
+        },
+        {
+          "kind": "example",
+          "heading": "clamp(): fluid headline",
+          "html": "<h1>Arjun's Bakery</h1>\n<p>Resize the window and watch the heading.</p>",
+          "css": "body { font-family: system-ui; }\nh1 {\n  font-size: clamp(1.5rem, 6vw, 3.5rem);\n  margin: 0;\n  color: #7c5cff;\n}",
+          "explain": "The heading grows smoothly with the screen but never drops below 1.5rem or goes above 3.5rem. One line replaces several media queries."
+        },
+        {
+          "kind": "table",
+          "heading": "The four functions",
+          "columns": ["Function", "Does", "Example"],
+          "rows": [
+            ["calc(a + b)", "adds, subtracts, multiplies, divides; units can mix", "calc(100vh - 60px)"],
+            ["min(a, b, ...)", "uses the smallest value", "width: min(100%, 600px)"],
+            ["max(a, b, ...)", "uses the largest value", "padding: max(1rem, 3vw)"],
+            ["clamp(min, ideal, max)", "ideal value, kept between min and max", "font-size: clamp(1rem, 2.5vw, 2rem)"]
+          ]
+        },
+        {
+          "kind": "note",
+          "tone": "warn",
+          "text": "Inside calc(), put spaces around + and -. `calc(100% -20px)` is broken; `calc(100% - 20px)` works. (Without spaces, -20px looks like a negative number, not a subtraction.)"
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "calc() works with CSS variables too: `calc(var(--gap) * 2)`. Your stylesheet just became a tiny calculator, no batteries needed."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "width: calc(100%-40px);",
+          "right": "width: calc(100% - 40px);",
+          "why": "+ and - need a space on both sides, otherwise the browser can't tell subtraction from a negative number."
+        },
+        {
+          "wrong": "width: max(100%, 600px);  /* wanted: never wider than 600px */",
+          "right": "width: min(100%, 600px);",
+          "why": "max() picks the bigger value, so it would always be at least 600px and overflow small screens. min() caps it."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "The screen is 320px wide. What width does `min(90%, 400px)` give a box whose parent is the full screen?",
+          "options": ["400px", "288px", "320px", "90px"],
+          "answer": 1,
+          "explain": "90% of 320 is 288. min() picks the smaller of 288px and 400px."
+        },
+        {
+          "question": "What does `clamp(16px, 5vw, 32px)` give on a 1000px-wide screen?",
+          "options": ["16px", "50px", "32px", "5px"],
+          "answer": 2,
+          "explain": "5vw is 50px, which is above the ceiling, so clamp() stops at 32px."
+        },
+        {
+          "question": "Which line is valid?",
+          "options": ["calc(100%-1rem)", "calc(100% - 1rem)", "calc(100% minus 1rem)", "calc[100% - 1rem]"],
+          "answer": 1,
+          "explain": "Round brackets, and spaces around the minus sign."
+        }
+      ],
+      "tryIt": {
+        "task": "Make the card min(90%, 500px) wide, give the heading a clamp() font size, and make main fill the height minus the 60px header with calc().",
+        "html": "<header>Header (60px)</header>\n<main>\n  <div class=\"card\">\n    <h2>Kabir's notes</h2>\n    <p>Resize me.</p>\n  </div>\n</main>",
+        "css": "body { margin: 0; font-family: system-ui; }\nheader { height: 60px; background: #7c5cff; color: white; }\nmain { height: 300px; background: #f3efff; padding: 10px; }\n.card { width: 300px; background: white; padding: 10px; border-radius: 10px; }\nh2 { font-size: 24px; }"
+      },
+      "remember": "calc() mixes, min() caps, max() floors, clamp() does both.",
+      "related": ["css-units", "css-rwd-intro"]
+    }
+  ]
+}

@@ -1,0 +1,212 @@
+{
+  "subject": "css",
+  "id": "css-introduction-chapter",
+  "title": "CSS Introduction",
+  "order": 1,
+  "blurb": "HTML builds the house. CSS paints it, arranges the furniture and hangs the curtains.",
+  "topics": [
+    {
+      "id": "css-what-is-css",
+      "title": "What is CSS?",
+      "covers": ["CSS Introduction"],
+      "level": "beginner",
+      "minutes": 6,
+      "day": 1,
+      "intro": "CSS stands for Cascading Style Sheets. It's the language that decides how a web page looks: colours, sizes, fonts, spacing and where things sit. HTML says what something is (a heading, a list, a button); CSS says how it should look.",
+      "analogy": {
+        "icon": "🏠",
+        "title": "A house and its paint",
+        "text": "HTML is the bricks and walls: a kitchen here, a bedroom there. CSS is everything that makes it feel like home: the paint colour, the curtains, where the sofa goes, how big the windows are. Same walls, totally different house, just by changing the decoration."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "Same HTML, with and without CSS",
+          "html": "<div class='wrap'><div class='side'><div class='tag'>HTML only</div><div class='plain'><div class='h'>Asha's Bakery</div><div class='p'>Fresh bread every morning.</div><div class='l'>• Bread<br>• Buns<br>• Cake</div></div></div><div class='arrow'>+ CSS ▶</div><div class='side'><div class='tag t2'>HTML + CSS</div><div class='fancy'><div class='fh'>🥐 Asha's Bakery</div><div class='fp'>Fresh bread every morning.</div><div class='chips'><span>Bread</span><span>Buns</span><span>Cake</span></div></div></div></div>",
+          "css": "body{margin:0;font:14px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.wrap{display:flex;align-items:center;gap:16px}.tag{font:700 12px system-ui;color:#7c5cff;margin-bottom:6px}.t2{color:#129b84}.plain{background:#fff;border:1px solid #ccc;padding:10px;width:170px;font-family:'Times New Roman',serif;color:#000}.h{font-size:20px;font-weight:700}.p{margin:6px 0}.arrow{font:700 14px system-ui;color:#ffb547}.fancy{width:190px;background:linear-gradient(135deg,#fff3e0,#ffe0ec);border-radius:16px;padding:14px;box-shadow:0 6px 18px #ff6b8b33}.fh{font:800 18px system-ui;color:#c2410c}.fp{color:#6b4a3a;margin:6px 0 10px}.chips{display:flex;gap:6px}.chips span{background:#ff6b8b;color:#fff;border-radius:99px;padding:3px 10px;font-size:12px;font-weight:600}",
+          "caption": "The words are identical. CSS changed only how they look.",
+          "height": 240
+        },
+        {
+          "kind": "text",
+          "heading": "What CSS does for you",
+          "body": "Without CSS every page looks like a plain document: black text, white background, blue underlined links. CSS lets you choose colours, fonts and sizes, add space around things, put items side by side, and change the layout on a phone versus a laptop.\n\nThe big win: you write the style once and it applies everywhere. Tell CSS \"all headings are purple\" and every heading on every page turns purple. Change your mind tomorrow? Change one line."
+        },
+        {
+          "kind": "example",
+          "heading": "Your first bit of CSS",
+          "html": "<h1>Ravi's Cricket Club</h1>\n<p>Practice every Sunday at 7 am.</p>",
+          "css": "h1 {\n  color: #7c5cff;\n  font-family: system-ui;\n}\np {\n  color: #555;\n  font-size: 18px;\n}",
+          "explain": "The HTML only says \"this is a heading, this is a paragraph\". The CSS picks a purple colour and a clean font for the heading, and a grey, slightly bigger size for the paragraph.",
+          "notes": [
+            { "line": 1, "text": "HTML: what it is" },
+            { "line": 2, "text": "CSS styles this paragraph" }
+          ]
+        },
+        {
+          "kind": "text",
+          "heading": "Why \"cascading\"?",
+          "body": "Styles flow down like water in a cascade. If you style the `body` with a font, every paragraph, heading and list inside it gets that font too, unless something closer says otherwise.\n\nAnd when two rules disagree, CSS has a fair system for deciding who wins: the more specific rule, or the one written later. You'll meet those rules properly later; for now just know CSS never flips a coin."
+        },
+        {
+          "kind": "steps",
+          "heading": "How the browser uses CSS",
+          "items": [
+            { "label": "Read the HTML", "detail": "The browser builds the list of elements: headings, paragraphs, images." },
+            { "label": "Read the CSS", "detail": "It collects every rule from your style sheets." },
+            { "label": "Match rules to elements", "detail": "Each rule says which elements it targets, like \"all p\"." },
+            { "label": "Paint the page", "detail": "It draws every element with its final colours, sizes and positions." }
+          ]
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "CSS was first proposed in 1994 by Håkon Wium Lie. Before that, people styled pages with tags like <font color=\"red\"> on every single line. Imagine painting a house one brick at a time."
+        },
+        {
+          "kind": "note",
+          "tone": "tip",
+          "text": "Keep the jobs separate: HTML for meaning, CSS for looks. Don't pick <h1> because it's big; pick it because it's the main heading, then use CSS to make it whatever size you like."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "<h3>Welcome!</h3>  <!-- picked h3 just because h1 looked too big -->",
+          "right": "<h1>Welcome!</h1>\n\nh1 { font-size: 24px; }",
+          "why": "Choose tags for what the content means, then size it with CSS. Search engines and screen readers rely on the meaning."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "What is CSS mainly for?",
+          "options": ["Adding interactivity like click handlers", "Deciding how the page looks", "Storing data in a database", "Writing the page's text"],
+          "answer": 1,
+          "explain": "CSS handles presentation: colours, fonts, spacing and layout. HTML gives the content, JavaScript adds behaviour."
+        },
+        {
+          "question": "What does the C in CSS stand for?",
+          "options": ["Computer", "Colourful", "Cascading", "Coded"],
+          "answer": 2,
+          "explain": "Cascading: styles flow down to the elements inside, and clear rules decide which style wins."
+        }
+      ],
+      "tryIt": {
+        "task": "Change the heading colour to teal (#22c3a6), make the paragraph 20px, and give the body a light background like #fff8ec.",
+        "html": "<h1>Meera's Plant Shop</h1>\n<p>Tiny plants for tiny flats.</p>",
+        "css": "body {\n  font-family: system-ui;\n}\nh1 {\n  color: #7c5cff;\n}\np {\n  font-size: 16px;\n}"
+      },
+      "remember": "HTML says what it is; CSS says how it looks.",
+      "related": ["css-syntax", "css-add-css"]
+    },
+    {
+      "id": "css-syntax",
+      "title": "CSS syntax: selector, property, value",
+      "covers": ["CSS Syntax"],
+      "level": "beginner",
+      "minutes": 7,
+      "day": 1,
+      "intro": "Every piece of CSS follows one pattern: pick some elements, then list what to change about them. That pattern is called a rule. Once you can read one rule, you can read all of CSS.",
+      "analogy": {
+        "icon": "📝",
+        "title": "Instructions for the tailor",
+        "text": "\"For Kabir's school shirt: colour white, sleeves short, pocket on the left.\" First you say WHO it's for, then a list of things, each one a name and a choice. A CSS rule is exactly that: who (the selector), then property: value pairs."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "The parts of a rule",
+          "html": "<div class='rule'><span class='sel'>h1</span> <span class='br'>{</span><div class='decl'><span class='prop'>color</span><span class='pun'>:</span> <span class='val'>purple</span><span class='semi'>;</span></div><div class='decl'><span class='prop'>font-size</span><span class='pun'>:</span> <span class='val'>32px</span><span class='semi'>;</span></div><span class='br'>}</span></div><div class='legend'><span class='k sel'>selector: who</span><span class='k prop'>property: what to change</span><span class='k val'>value: to what</span><span class='k semi'>; ends each line</span></div>",
+          "css": "body{margin:0;font:14px system-ui;display:grid;place-items:center;align-content:center;gap:14px;height:100vh;background:#faf8ff}.rule{font:20px ui-monospace,monospace;background:#fff;border-radius:14px;padding:16px 22px;box-shadow:0 4px 14px #7c5cff22}.decl{padding-left:28px;margin:4px 0}.sel{background:#e9e2ff;color:#5b3fd6;border-radius:6px;padding:2px 6px;font-weight:700}.prop{background:#d6f7f0;color:#0f7f6b;border-radius:6px;padding:2px 6px}.val{background:#fff0d1;color:#a8660a;border-radius:6px;padding:2px 6px}.semi{color:#ff6b8b;font-weight:800}.br{color:#888}.legend{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}.k{font:600 12px system-ui;padding:4px 10px;border-radius:99px}",
+          "caption": "Selector, curly braces, then property: value; pairs. Each pair is called a declaration.",
+          "height": 250
+        },
+        {
+          "kind": "example",
+          "heading": "A rule with three declarations",
+          "html": "<p>Priya scored 98 in maths!</p>",
+          "css": "p {\n  color: #0f7f6b;\n  font-size: 22px;\n  font-weight: bold;\n}",
+          "explain": "One selector (p), three declarations inside the braces. Every declaration is property, colon, value, semicolon.",
+          "notes": [
+            { "line": 1, "text": "The p selector finds this element" }
+          ]
+        },
+        {
+          "kind": "table",
+          "heading": "The vocabulary",
+          "columns": ["Word", "Meaning", "In `h1 { color: red; }`"],
+          "rows": [
+            ["Rule (rule set)", "A selector plus its block of declarations", "the whole line"],
+            ["Selector", "Which elements to style", "h1"],
+            ["Declaration block", "Everything between { and }", "{ color: red; }"],
+            ["Declaration", "One property: value pair", "color: red;"],
+            ["Property", "The thing you're changing", "color"],
+            ["Value", "What you're changing it to", "red"]
+          ]
+        },
+        {
+          "kind": "text",
+          "heading": "Spaces and lines don't matter (to the browser)",
+          "body": "The browser ignores extra spaces and line breaks, so `p{color:red;font-size:20px}` works fine. But humans read code too. The friendly habit is one declaration per line, indented with 2 spaces, like the examples here.\n\nThe last semicolon before `}` is optional, but always add it. The day you add another line underneath, you'll be glad it's already there."
+        },
+        {
+          "kind": "compare",
+          "heading": "Squashed vs readable",
+          "left": { "label": "Works, but hard to read", "code": "h1{color:#7c5cff;font-size:32px;margin:0}", "note": "Fine for computers, painful for you next week." },
+          "right": { "label": "Same rule, readable", "code": "h1 {\n  color: #7c5cff;\n  font-size: 32px;\n  margin: 0;\n}", "note": "One idea per line. Easy to scan and edit." }
+        },
+        {
+          "kind": "example",
+          "heading": "Several rules in one sheet",
+          "html": "<h1>Kabir's Kitchen</h1>\n<p>Dal, rice and love.</p>\n<a href=\"#\">See the menu</a>",
+          "css": "h1 {\n  color: #c2410c;\n}\n\np {\n  font-style: italic;\n}\n\na {\n  color: #7c5cff;\n  font-weight: bold;\n}",
+          "explain": "A style sheet is just a list of rules. Each one targets different elements."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "CSS uses American spelling: it's `color`, not `colour`. Write `colour: red;` and the browser shrugs and ignores it. Indian English teachers everywhere sigh."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "p {\n  color red;\n}",
+          "right": "p {\n  color: red;\n}",
+          "why": "The colon separates property from value. Without it the browser can't tell where one ends, so it skips the line."
+        },
+        {
+          "wrong": "p {\n  color: red\n  font-size: 20px;\n}",
+          "right": "p {\n  color: red;\n  font-size: 20px;\n}",
+          "why": "A missing semicolon glues two lines together into nonsense (`red font-size: 20px`), and both are thrown away."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "In `h2 { margin: 10px; }`, what is `margin`?",
+          "options": ["The selector", "The property", "The value", "The rule"],
+          "answer": 1,
+          "explain": "margin is the property, the thing being changed. 10px is the value, h2 is the selector."
+        },
+        {
+          "question": "What's wrong with this rule?",
+          "code": "p {\n  color: blue\n  font-size: 18px;\n}",
+          "options": ["Nothing", "Missing semicolon after blue", "p should be in quotes", "Braces should be brackets"],
+          "answer": 1,
+          "explain": "Without the semicolon after blue, both declarations break and neither applies."
+        },
+        {
+          "question": "What is one property: value pair called?",
+          "options": ["A selector", "A declaration", "A tag", "An attribute"],
+          "answer": 1,
+          "explain": "A declaration. A rule's block can hold as many declarations as you like."
+        }
+      ],
+      "tryIt": {
+        "task": "This CSS has two bugs, so it does nothing. Fix both, then add a third declaration that makes the text 24px.",
+        "html": "<p>Arjun's football team won 3-1!</p>",
+        "css": "p {\n  color #22c3a6;\n  font-weight: bold\n  font-family: system-ui;\n}"
+      },
+      "remember": "selector { property: value; } — who, what, to what, semicolon.",
+      "related": ["css-what-is-css", "css-selectors-basics", "css-errors"]
+    }
+  ]
+}

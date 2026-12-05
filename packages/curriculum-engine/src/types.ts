@@ -70,6 +70,10 @@ export type Board =
   | { kind: 'analogy'; heading: string; items: { icon: string; title: string; text: string }[]; punchline?: string }
   /** A process, left to right, revealed one step per sentence. */
   | { kind: 'steps'; heading: string; items: { icon?: string; label: string; detail?: string }[] }
+  /** A picture drawn in HTML/CSS (a diagram or an illustrated idea), shown full size. */
+  | { kind: 'visual'; heading: string; html: string; css?: string; caption?: string; /** Drawn for this height (px) at 600px wide. */ height?: number }
+  /** A small reference table; rows appear one by one as Drona reads them. */
+  | { kind: 'table'; heading: string; columns: string[]; rows: string[][] }
   /** A quick question; the answer is revealed on the second sentence. */
   | { kind: 'quiz'; heading: string; question: string; options: string[]; answer: number; explain: string };
 
@@ -98,6 +102,31 @@ export interface Homework {
   tasks: HomeworkTask[];
 }
 
+/**
+ * One multiple-choice question for the question bank: Quiz and Exam pages, and
+ * "Drona asks you a question" moments in class.
+ */
+export interface PracticeQuestion {
+  /** kebab-case, unique within the lesson. */
+  id: string;
+  /** ≤ 140 chars, plain text; may reference code in backticks. */
+  question: string;
+  /** Optional short snippet shown under the question (≤ 8 lines, ≤ 56 chars per line). */
+  code?: string;
+  /** 3–4 options, each ≤ 70 chars, exactly one correct. */
+  options: string[];
+  /** Index of the correct option. */
+  answer: number;
+  /** ≤ 220 chars, spoken aloud: why the right answer is right (and the trap). No markdown. */
+  explain: string;
+  level: 'easy' | 'medium' | 'hard';
+  /**
+   * 'recap': good for "remember yesterday?" at the start of the NEXT class.
+   * 'during': good to ask mid-lecture in THIS class.
+   */
+  ask?: 'recap' | 'during';
+}
+
 export interface Lesson {
   id: string;
   track: string;
@@ -113,4 +142,6 @@ export interface Lesson {
   /** Finished files after every step and homework task. Tests check every check passes on it. */
   solution?: Record<string, string>;
   homework?: Homework;
+  /** Question bank for quizzes, exams and in-class questions about this lesson. */
+  practice?: PracticeQuestion[];
 }

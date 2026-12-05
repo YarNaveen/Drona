@@ -1,0 +1,344 @@
+{
+  "subject": "css",
+  "id": "css-display-chapter",
+  "title": "CSS Display and Visibility",
+  "order": 40,
+  "blurb": "How a box sits on the page: on its own line, in the flow of text, hidden, or capped at a comfy width.",
+  "topics": [
+    {
+      "id": "css-display",
+      "title": "display: block, inline and none",
+      "covers": ["CSS Display"],
+      "level": "beginner",
+      "minutes": 10,
+      "intro": "Every element on a page has a display value that decides how it sits next to its neighbours. Block elements take a whole line to themselves. Inline elements sit inside a line of text like words. And display: none removes an element completely. Change display, and you change how the page flows.",
+      "analogy": {
+        "icon": "🚆",
+        "title": "Train coaches and passengers",
+        "text": "A block element is a train coach: it always takes the full width of the track, and the next coach comes after it, never beside it. Inline elements are passengers sitting in a row: they sit side by side and only take as much seat as they need. display: none is a passenger who got off the train, their seat is free for someone else."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "Block stacks, inline flows",
+          "html": "<div class='wrap'><div class='col'><b class='t'>display: block</b><div class='blk'>&lt;h1&gt; full width</div><div class='blk'>&lt;p&gt; full width</div><div class='blk'>&lt;div&gt; full width</div></div><div class='col'><b class='t'>display: inline</b><div class='line'>Hi <span class='in'>&lt;a&gt;</span> there <span class='in'>&lt;b&gt;</span> my <span class='in'>&lt;span&gt;</span> friend, inline boxes wrap like words.</div></div></div>",
+          "css": "body{margin:0;font:14px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.wrap{display:flex;gap:22px}.col{background:#fff;border-radius:14px;padding:14px;width:230px;box-shadow:0 2px 10px #7c5cff22}.t{display:block;font:700 13px ui-monospace,monospace;color:#7c5cff;margin-bottom:8px}.blk{background:#e8f0ff;border:2px solid #7c5cff;border-radius:8px;padding:8px;margin-bottom:6px;font:12px ui-monospace,monospace}.line{line-height:2.1}.in{background:#d6f7ef;border:2px solid #22c3a6;border-radius:6px;padding:2px 5px;font:12px ui-monospace,monospace}",
+          "caption": "Block boxes stack like coaches. Inline boxes sit in the line like words.",
+          "height": 240
+        },
+        {
+          "kind": "text",
+          "heading": "Every element already has a display",
+          "body": "You don't have to set display for things to work. The browser gives each tag a default. `<div>`, `<p>`, `<h1>` to `<h6>`, `<ul>`, `<li>`, `<section>` and `<form>` are block. `<span>`, `<a>`, `<b>`, `<em>`, `<img>` and `<label>` are inline.\n\nThe magic is that you can change it. A list of links is block by default, but with `display: inline` the items sit in a row, the first step to a navbar."
+        },
+        {
+          "kind": "example",
+          "heading": "Turning list items into a row",
+          "html": "<ul class=\"menu\">\n  <li>Home</li>\n  <li>Shop</li>\n  <li>Contact</li>\n</ul>\n<p>Each li is block by default, but the CSS makes them inline.</p>",
+          "css": "body { font-family: system-ui; }\n.menu li {\n  display: inline;\n  background: #f3efff;\n  padding: 4px 10px;\n  margin-right: 6px;\n}",
+          "explain": "Without the CSS, Home, Shop and Contact would stack one under another. With display: inline they share one line.",
+          "notes": [
+            { "line": 1, "text": "a list, block by default" },
+            { "line": 2, "text": "each li becomes inline from the CSS" }
+          ]
+        },
+        {
+          "kind": "table",
+          "heading": "The display values you'll use most",
+          "columns": ["Value", "Starts a new line?", "Width and height work?", "Typical use"],
+          "rows": [
+            ["block", "yes", "yes", "sections, paragraphs, cards"],
+            ["inline", "no", "no (only padding sideways is safe)", "words, links inside text"],
+            ["inline-block", "no", "yes", "buttons, badges in a row"],
+            ["none", "it's gone", "it's gone", "hiding things"],
+            ["flex", "yes (the container)", "yes", "rows and columns of items"],
+            ["grid", "yes (the container)", "yes", "two-way page layouts"]
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "display: none takes the box away",
+          "html": "<p>Asha</p>\n<p class=\"gone\">Ravi</p>\n<p>Meera</p>",
+          "css": "body { font-family: system-ui; }\np { background: #e8f0ff; padding: 6px; }\n.gone { display: none; }",
+          "explain": "Ravi is still in the HTML, but the browser draws nothing and leaves no gap. Meera moves up into his place."
+        },
+        {
+          "kind": "note",
+          "tone": "tip",
+          "text": "Changing display changes only how a box looks, not what the tag means. A <li> with display: inline is still a list item to screen readers. Pick tags for meaning, then use display for layout."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "display: none is the invisibility cloak that also removes your shadow. The page behaves as if the element was never born."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "span.badge {\n  width: 80px;\n  height: 30px;\n}",
+          "right": "span.badge {\n  display: inline-block;\n  width: 80px;\n  height: 30px;\n}",
+          "why": "Inline elements ignore width and height. Make them inline-block (or block) first, then the size sticks."
+        },
+        {
+          "wrong": "<span><div>Card</div></span>",
+          "right": "<div><span>Card</span></div>",
+          "why": "Putting a block element inside an inline one is invalid HTML. Keep blocks on the outside and inlines inside, and use CSS display if you need a different look."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Which of these is a block element by default?",
+          "options": ["<span>", "<a>", "<p>", "<em>"],
+          "answer": 2,
+          "explain": "A paragraph starts on a new line and takes the full width, so it is block."
+        },
+        {
+          "question": "What happens to the space where an element with display: none used to be?",
+          "options": ["It stays as an empty gap", "Other elements move in to fill it", "It turns grey", "The page reloads"],
+          "answer": 1,
+          "explain": "display: none removes the box from the layout, so neighbours close the gap."
+        }
+      ],
+      "tryIt": {
+        "task": "Make the three links sit on their own lines by changing display to block. Then hide Contact with display: none.",
+        "html": "<nav>\n  <a href=\"#\">Home</a>\n  <a href=\"#\">Shop</a>\n  <a href=\"#\" class=\"contact\">Contact</a>\n</nav>",
+        "css": "nav a {\n  display: inline;\n  background: #f3efff;\n  padding: 6px 10px;\n  font-family: system-ui;\n}"
+      },
+      "remember": "block takes the line, inline joins the line, none leaves the train.",
+      "related": ["css-inline-block", "css-visibility-hide", "css-flexbox-intro"]
+    },
+    {
+      "id": "css-visibility-hide",
+      "title": "Hiding things: display none vs visibility hidden",
+      "covers": ["Visibility / Hide"],
+      "level": "beginner",
+      "minutes": 7,
+      "intro": "There are two everyday ways to hide an element, and they behave differently. display: none removes the box completely. visibility: hidden makes it invisible but keeps its space. Knowing which one you want saves a lot of head-scratching.",
+      "analogy": {
+        "icon": "🎭",
+        "title": "Empty chair or no chair",
+        "text": "In a class photo, visibility: hidden is Ravi stepping out but leaving his chair: there's a gap where he stood. display: none is Ravi taking his chair with him: everyone shuffles over and there's no gap at all."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "Same row, two ways to hide the middle box",
+          "html": "<div class='rows'><div class='r'><code>visibility: hidden</code><div class='line'><i>A</i><i class='ghost'>B</i><i>C</i></div><small>B is invisible, its space stays</small></div><div class='r'><code>display: none</code><div class='line'><i>A</i><i>C</i></div><small>B is gone, C slides over</small></div></div>",
+          "css": "body{margin:0;font:14px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.rows{display:grid;gap:14px}.r{background:#fff;border-radius:14px;padding:12px 16px;box-shadow:0 2px 10px #7c5cff22}code{font:700 13px ui-monospace,monospace;color:#7c5cff}.line{display:flex;gap:8px;margin:8px 0}.line i{font-style:normal;width:60px;height:40px;display:grid;place-items:center;border-radius:8px;background:#22c3a6;color:#fff;font-weight:700}.line i.ghost{background:none;border:2px dashed #ff6b8b;color:#ff6b8b}small{color:#666}",
+          "caption": "Dashed box = invisible but still taking up room."
+        },
+        {
+          "kind": "example",
+          "heading": "See both side by side",
+          "html": "<div class=\"row\">\n  <span>A</span><span class=\"hide1\">B</span><span>C</span>\n</div>\n<div class=\"row\">\n  <span>A</span><span class=\"hide2\">B</span><span>C</span>\n</div>",
+          "css": "body { font-family: system-ui; }\n.row span {\n  display: inline-block;\n  width: 50px;\n  padding: 10px 0;\n  text-align: center;\n  background: #ffe7a8;\n  margin: 4px;\n}\n.hide1 { visibility: hidden; }\n.hide2 { display: none; }",
+          "notes": [
+            { "line": 2, "text": "B hidden with visibility, a gap stays" },
+            { "line": 5, "text": "B hidden with display none, no gap" }
+          ]
+        },
+        {
+          "kind": "table",
+          "heading": "Ways to hide, compared",
+          "columns": ["CSS", "Keeps its space?", "Can be clicked?", "Read by screen readers?"],
+          "rows": [
+            ["display: none", "no", "no", "no"],
+            ["visibility: hidden", "yes", "no", "no"],
+            ["opacity: 0", "yes", "yes (careful!)", "yes"]
+          ]
+        },
+        {
+          "kind": "text",
+          "heading": "When to use which",
+          "body": "Use `display: none` for things that should not exist right now: a closed menu, a tab that isn't selected, an error message before there's an error.\n\nUse `visibility: hidden` when the layout must not jump: a placeholder spot that will show a badge later, so nothing shifts when it appears."
+        },
+        {
+          "kind": "note",
+          "tone": "warn",
+          "text": "opacity: 0 only makes a box see-through. It is still there and still clickable, so an invisible button can catch clicks meant for something else."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": ".menu-closed { visibility: hidden; }\n/* the page has a big empty hole */",
+          "right": ".menu-closed { display: none; }",
+          "why": "visibility: hidden keeps the space. If you want the space gone too, use display: none."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "You hide a box but want nothing around it to move. Which do you use?",
+          "options": ["display: none", "visibility: hidden", "display: inline", "position: static"],
+          "answer": 1,
+          "explain": "visibility: hidden keeps the box's space, so the layout does not shift."
+        },
+        {
+          "question": "Which hidden element can still be clicked?",
+          "options": ["display: none", "visibility: hidden", "opacity: 0", "none of them"],
+          "answer": 2,
+          "explain": "opacity: 0 is just fully transparent. The box is still there and still catches clicks."
+        }
+      ],
+      "tryIt": {
+        "task": "Hide Priya with visibility: hidden and notice the gap. Then switch to display: none and watch Kabir slide over.",
+        "html": "<p><span>Arjun</span> <span class=\"p\">Priya</span> <span>Kabir</span></p>",
+        "css": "span {\n  display: inline-block;\n  padding: 8px 12px;\n  background: #d6f7ef;\n  font-family: system-ui;\n}\n.p {\n  /* hide me */\n}"
+      },
+      "remember": "visibility: hidden leaves the chair; display: none takes the chair too.",
+      "related": ["css-display", "css-opacity"]
+    },
+    {
+      "id": "css-inline-block",
+      "title": "display: inline-block",
+      "covers": ["CSS Inline-block"],
+      "level": "beginner",
+      "minutes": 7,
+      "intro": "inline-block is the best of both worlds. The box sits in a line next to its neighbours like inline, but it accepts width, height, padding and margin like a block. Perfect for buttons, badges and little cards in a row.",
+      "analogy": {
+        "icon": "🍱",
+        "title": "Tiffin boxes on a shelf",
+        "text": "Tiffin boxes sit side by side on a shelf (inline), but each one has its own fixed size and walls (block). If the shelf runs out of room, the next tiffin goes onto the shelf below."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "Three ways to place the same boxes",
+          "html": "<div class='g'><div class='c'><code>inline</code><p>text <span class='x i'>box</span> text <span class='x i'>box</span></p><small>size ignored</small></div><div class='c'><code>inline-block</code><p><span class='x ib'>box</span><span class='x ib'>box</span><span class='x ib'>box</span></p><small>in a row, sized</small></div><div class='c'><code>block</code><p><span class='x b'>box</span><span class='x b'>box</span></p><small>sized, stacked</small></div></div>",
+          "css": "body{margin:0;font:13px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.g{display:flex;gap:14px}.c{background:#fff;border-radius:14px;padding:12px;width:170px;box-shadow:0 2px 10px #7c5cff22}code{font:700 13px ui-monospace,monospace;color:#7c5cff}small{color:#777}.x{background:#ffe7a8;border:2px solid #ffb547;border-radius:6px;font-size:12px;text-align:center}.i{padding:0 3px}.ib{display:inline-block;width:40px;height:40px;line-height:40px;margin:3px}.b{display:block;width:80px;height:30px;line-height:30px;margin:4px 0}",
+          "caption": "inline-block: sits in a row like inline, takes a size like block."
+        },
+        {
+          "kind": "example",
+          "heading": "Badges in a row",
+          "html": "<p>Skills:\n  <span class=\"tag\">HTML</span>\n  <span class=\"tag\">CSS</span>\n  <span class=\"tag\">JS</span>\n</p>",
+          "css": "body { font-family: system-ui; }\n.tag {\n  display: inline-block;\n  width: 60px;\n  padding: 8px 0;\n  margin: 4px;\n  text-align: center;\n  background: #7c5cff;\n  color: white;\n  border-radius: 20px;\n}",
+          "explain": "Try changing inline-block to inline: the 60px width disappears and the top and bottom padding spill over the text lines.",
+          "notes": [
+            { "line": 2, "text": "span is inline by default" }
+          ]
+        },
+        {
+          "kind": "compare",
+          "heading": "inline vs inline-block",
+          "left": { "label": "inline", "code": "a {\n  display: inline;\n  width: 120px;   /* ignored */\n  padding: 12px;  /* overlaps lines */\n}", "note": "Width and height are ignored. Vertical padding paints but doesn't push other lines away." },
+          "right": { "label": "inline-block", "code": "a {\n  display: inline-block;\n  width: 120px;   /* works */\n  padding: 12px;  /* pushes lines */\n}", "note": "The box gets a real size and the line grows to fit it." }
+        },
+        {
+          "kind": "text",
+          "heading": "Where you'll meet it",
+          "body": "Before Flexbox existed, inline-block was the main way to put boxes side by side: navbars, galleries, button rows. Today Flexbox usually does that job better, but inline-block is still handy for one-off things inside text, like a badge or a small icon button.\n\nOne quirk: the spaces and newlines between inline-block elements in your HTML show up as small gaps, just like spaces between words."
+        },
+        {
+          "kind": "note",
+          "tone": "tip",
+          "text": "Inline-block boxes line up along the text baseline. If boxes of different heights look uneven, add vertical-align: top to them."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": ".btn { display: inline; height: 40px; }",
+          "right": ".btn { display: inline-block; height: 40px; }",
+          "why": "Height does nothing on inline elements. inline-block keeps the button in the line and lets the height work."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "What does inline-block give you that inline does not?",
+          "options": ["A new line before it", "Width and height that work", "It hides the element", "It becomes a flex container"],
+          "answer": 1,
+          "explain": "inline-block stays in the line but respects width, height and vertical padding."
+        },
+        {
+          "question": "Why do small gaps appear between inline-block items?",
+          "options": ["A browser bug", "The whitespace between tags in the HTML", "Default margin of 4px", "border-collapse"],
+          "answer": 1,
+          "explain": "They behave like words, so the space between tags is drawn as a space."
+        }
+      ],
+      "tryIt": {
+        "task": "Make the three boxes 80px wide and 80px tall, sitting in one row. Then add vertical-align: top.",
+        "html": "<div class=\"box\">One</div>\n<div class=\"box\">Two</div>\n<div class=\"box\">Three</div>",
+        "css": ".box {\n  background: #d6f7ef;\n  border: 2px solid #22c3a6;\n  margin: 4px;\n  font-family: system-ui;\n}"
+      },
+      "remember": "inline-block: sits like a word, sized like a box.",
+      "related": ["css-display", "css-navbar-horizontal", "css-image-gallery"]
+    },
+    {
+      "id": "css-max-width",
+      "title": "max-width: wide enough, never too wide",
+      "covers": ["CSS Max-width"],
+      "level": "beginner",
+      "minutes": 7,
+      "intro": "A block element stretches to fill the whole width of its parent. On a big monitor that makes lines of text far too long to read. max-width sets a ceiling: the box can shrink on small screens but never grows past the limit.",
+      "analogy": {
+        "icon": "🧢",
+        "title": "A stretchy cap with a strap",
+        "text": "A width is a cap of one fixed size: too big for a kid, too small for an adult. max-width is a stretchy cap with a strap: it fits any head up to a size, and then the strap stops it getting any bigger."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "width vs max-width on two screens",
+          "html": "<div class='g'><div class='scr big'><span>big screen</span><div class='box'>max-width: 300px<br>stops at 300px</div></div><div class='scr small'><span>phone</span><div class='box'>shrinks to fit</div></div><div class='scr small'><span>phone</span><div class='box bad'>width: 300px<br>sticks out ▶</div></div></div>",
+          "css": "body{margin:0;font:12px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.g{display:flex;gap:16px;align-items:flex-start}.scr{background:#fff;border:3px solid #444;border-radius:12px;padding:20px 8px 10px;position:relative}.scr span{position:absolute;top:3px;left:8px;color:#888}.big{width:340px}.small{width:120px}.box{background:#e8f0ff;border:2px solid #7c5cff;border-radius:8px;padding:10px;max-width:300px;margin:auto;text-align:center}.bad{width:150px;background:#ffe3ea;border-color:#ff6b8b}",
+          "caption": "max-width fits small screens and caps on big ones. A fixed width overflows the phone.",
+          "height": 200
+        },
+        {
+          "kind": "example",
+          "heading": "A readable column of text",
+          "html": "<article>\n  <h2>Meera's travel diary</h2>\n  <p>Day one in Goa. The sea was warm and the fish curry was even warmer. Tomorrow we try parasailing, if Arjun stops being scared.</p>\n</article>",
+          "css": "body { font-family: system-ui; background: #f3efff; }\narticle {\n  max-width: 320px;\n  margin: 0 auto;\n  background: white;\n  padding: 16px;\n  border-radius: 12px;\n}",
+          "explain": "max-width keeps the column narrow, and margin: 0 auto centres it. Make the preview narrower than 320px and the article shrinks instead of overflowing.",
+          "notes": [
+            { "line": 1, "text": "article is block, so it would fill the width" }
+          ]
+        },
+        {
+          "kind": "compare",
+          "heading": "width or max-width?",
+          "left": { "label": "width: 600px", "code": ".page {\n  width: 600px;\n}", "note": "Exactly 600px always. On a 375px phone you get a sideways scrollbar." },
+          "right": { "label": "max-width: 600px", "code": ".page {\n  max-width: 600px;\n}", "note": "Up to 600px. On a phone it simply takes the phone's width." }
+        },
+        {
+          "kind": "text",
+          "heading": "The centring pair",
+          "body": "`max-width` plus `margin: 0 auto` is the classic recipe for a centred page. The max-width stops the box, and the auto margins share the leftover space equally on both sides.\n\nFor text, a max-width around `60ch` to `70ch` (60 to 70 characters) is very comfortable to read."
+        },
+        {
+          "kind": "note",
+          "tone": "tip",
+          "text": "Images love max-width too. img { max-width: 100%; } means a picture can never be wider than its container, so it never breaks out on a phone."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": ".container {\n  width: 960px;\n  margin: 0 auto;\n}",
+          "right": ".container {\n  max-width: 960px;\n  margin: 0 auto;\n}",
+          "why": "A fixed width causes horizontal scrolling on smaller screens. max-width keeps the same look on desktops and still fits phones."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "A box has max-width: 500px. The screen is 350px wide. How wide is the box?",
+          "options": ["500px", "350px (or less, it fits the space)", "0px", "850px"],
+          "answer": 1,
+          "explain": "max-width is only a ceiling. On a smaller screen the box just takes the space available."
+        },
+        {
+          "question": "Which pair centres a block on the page?",
+          "options": ["max-width + margin: 0 auto", "max-width + text-align: center", "width + float: center", "display: none + margin"],
+          "answer": 0,
+          "explain": "The auto margins split the leftover space evenly on both sides."
+        }
+      ],
+      "tryIt": {
+        "task": "Change width to max-width and resize the preview. Then try max-width: 60ch.",
+        "html": "<div class=\"card\">Kabir's notes: CSS is like getting dressed. HTML is the body, CSS is the clothes, and JavaScript is the dancing.</div>",
+        "css": ".card {\n  width: 500px;\n  margin: 0 auto;\n  padding: 16px;\n  background: #fff3d6;\n  font-family: system-ui;\n}"
+      },
+      "remember": "max-width is a ceiling, not a size: it shrinks on phones and stops on big screens.",
+      "related": ["css-display", "css-align-horizontal", "css-rwd-images-videos"]
+    }
+  ]
+}

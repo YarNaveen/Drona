@@ -1,0 +1,360 @@
+{
+  "subject": "html",
+  "id": "html-quality",
+  "title": "Clean, Fast & Findable HTML",
+  "order": 22,
+  "blurb": "Write HTML that's neat to read, quick to load and easy for search engines to find.",
+  "topics": [
+    {
+      "id": "html-style-guide",
+      "title": "Style guide: writing tidy HTML",
+      "covers": ["HTML Style Guide"],
+      "level": "beginner",
+      "minutes": 8,
+      "day": 30,
+      "intro": "Browsers forgive a lot of messy HTML, but people don't. A style guide is a small set of habits (lowercase tags, quoted attributes, neat indenting) that makes your code easy to read, easy to fix and easy to share.",
+      "analogy": {
+        "icon": "🎒",
+        "title": "A well-packed school bag",
+        "text": "Priya's bag has books in one section, pens in a pouch, tiffin in its own pocket. She finds anything in two seconds. Kabir's bag is one big jumble. Both bags carry the same things, but only one is a joy to open. Tidy HTML is Priya's bag."
+      },
+      "sections": [
+        {
+          "kind": "compare",
+          "heading": "Same page, two styles",
+          "left": { "label": "Messy", "code": "<HTML><BODY>\n<P CLASS=intro>Hi\n<IMG SRC=asha.png>\n<ul><li>One<li>Two</ul>\n</BODY></HTML>", "note": "Shouty caps, missing quotes, unclosed tags, no alt, no indenting." },
+          "right": { "label": "Tidy", "code": "<!DOCTYPE html>\n<html lang=\"en\">\n<body>\n  <p class=\"intro\">Hi</p>\n  <img src=\"asha.png\" alt=\"Asha smiling\">\n  <ul>\n    <li>One</li>\n    <li>Two</li>\n  </ul>\n</body>\n</html>", "note": "Lowercase, quoted, closed, indented, with alt." }
+        },
+        {
+          "kind": "visual",
+          "heading": "Indenting shows the family tree",
+          "html": "<div class='t'><div class='l l0'>&lt;body&gt;</div><div class='l l1'>&lt;nav&gt;</div><div class='l l2'>&lt;ul&gt;</div><div class='l l3'>&lt;li&gt;Home&lt;/li&gt;</div><div class='l l3'>&lt;li&gt;About&lt;/li&gt;</div><div class='l l2'>&lt;/ul&gt;</div><div class='l l1'>&lt;/nav&gt;</div><div class='l l0'>&lt;/body&gt;</div></div><div class='key'><span class='k0'>parent</span><span class='k1'>child</span><span class='k2'>grandchild</span><span class='k3'>great-grandchild</span></div>",
+          "css": "body{margin:0;font:13px system-ui;display:grid;place-items:center;align-content:center;gap:10px;height:100vh;background:#faf8ff}.t{background:#fff;border-radius:14px;padding:12px 20px;border:2px solid #e6defe}.l{font:14px ui-monospace,monospace;padding:2px 8px;margin:3px 0;border-radius:6px;width:max-content}.l0{background:#e6defe}.l1{margin-left:24px;background:#c9f3ea}.l2{margin-left:48px;background:#ffe7a8}.l3{margin-left:72px;background:#ffd3dc}.key{display:flex;gap:6px}.key span{padding:2px 8px;border-radius:99px}.k0{background:#e6defe}.k1{background:#c9f3ea}.k2{background:#ffe7a8}.k3{background:#ffd3dc}",
+          "caption": "Two spaces per level: you can see who lives inside whom at a glance.",
+          "height": 260
+        },
+        {
+          "kind": "steps",
+          "heading": "The habits, one by one",
+          "items": [
+            { "label": "Start with <!DOCTYPE html>", "detail": "So the browser uses modern rules." },
+            { "label": "Add lang and charset", "detail": "<html lang=\"en\"> and <meta charset=\"UTF-8\"> every time." },
+            { "label": "Lowercase everything", "detail": "Tags, attributes and file names: <p class=\"note\">, about.html." },
+            { "label": "Quote attribute values", "detail": "class=\"big card\" works; class=big card breaks." },
+            { "label": "Close what you open", "detail": "</p>, </li>, </div>. Fewer surprises." },
+            { "label": "Indent children", "detail": "Two spaces per level, never mixed with tabs." },
+            { "label": "Always write alt on images", "detail": "And width and height to stop the page jumping." }
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "A clean starter page",
+          "html": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>Ravi's Recipes</title>\n</head>\n<body>\n  <h1>Ravi's Recipes</h1>\n  <!-- Recipe list -->\n  <ul class=\"recipes\">\n    <li>Poha</li>\n    <li>Upma</li>\n  </ul>\n</body>\n</html>",
+          "css": "body { font-family: system-ui; }\n.recipes { color: #5a3fd6; }",
+          "notes": [
+            { "line": 1, "text": "Doctype first" },
+            { "line": 4, "text": "charset first in head" },
+            { "line": 5, "text": "viewport for phones" },
+            { "line": 10, "text": "A short comment labels a section" }
+          ]
+        },
+        {
+          "kind": "table",
+          "heading": "Naming tips",
+          "columns": ["Thing", "Good", "Avoid"],
+          "rows": [
+            ["File names", "about-us.html", "About Us.HTML"],
+            ["Classes", "price-card", "redBox2"],
+            ["Ids", "main-menu", "div1"],
+            ["Images", "ravi-cooking.jpg", "IMG_20260101.JPG"]
+          ]
+        },
+        {
+          "kind": "note",
+          "tone": "tip",
+          "text": "Let your editor do the boring part. In VS Code, Format Document (Shift+Alt+F) fixes indenting in one keystroke. Prettier can do it every time you save."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "Code is read far more often than it's written. Future you, at 11 pm before a deadline, will thank present you for every tidy indent."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "<div class=card big>",
+          "right": "<div class=\"card big\">",
+          "why": "Without quotes, the space ends the value: the browser sees class=\"card\" and a strange attribute called big."
+        },
+        {
+          "wrong": "<ul>\n<li>Tea</li>\n    <li>Coffee</li>\n  <li>Juice</li>\n</ul>",
+          "right": "<ul>\n  <li>Tea</li>\n  <li>Coffee</li>\n  <li>Juice</li>\n</ul>",
+          "why": "Random indenting hides the structure. Siblings line up; children step in by two spaces."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Which line follows the style guide?",
+          "options": ["<IMG SRC=\"cat.png\">", "<img src=cat.png>", "<img src=\"cat.png\" alt=\"A sleepy cat\">", "<Img Src='cat.png'>"],
+          "answer": 2,
+          "explain": "Lowercase, quoted value, and alt text that describes the picture."
+        },
+        {
+          "question": "Why indent child elements?",
+          "options": ["Browsers require it", "It makes the page load faster", "It shows at a glance which elements are inside which", "It changes the layout"],
+          "answer": 2,
+          "explain": "Indenting doesn't change what the browser shows; it helps humans read the structure."
+        }
+      ],
+      "tryIt": {
+        "task": "Tidy this page: lowercase the tags, quote the attributes, close every tag, add alt, and indent with 2 spaces.",
+        "html": "<DIV CLASS=card>\n<H2>Meera</H2>\n<IMG SRC=meera.png>\n<P>Loves badminton\n</DIV>",
+        "css": ".card { font-family: system-ui; border: 1px solid #ccc; padding: 10px; }"
+      },
+      "remember": "Lowercase, quoted, closed and indented: HTML a friend can read.",
+      "related": ["html-basic", "html-comments", "html-performance"]
+    },
+    {
+      "id": "html-performance",
+      "title": "Performance: pages that load fast",
+      "covers": ["HTML Performance"],
+      "level": "intermediate",
+      "minutes": 10,
+      "day": 14,
+      "intro": "A slow page loses visitors: many people leave if it takes more than three seconds. Most speed comes from a few simple HTML habits: smaller images, lazy loading, non-blocking scripts and fixed image sizes so nothing jumps.",
+      "analogy": {
+        "icon": "🚂",
+        "title": "Loading a train",
+        "text": "If one passenger blocks the door with a giant trunk, nobody else gets on. A blocking script is that trunk. Smart stations let people board through many doors at once, and send heavy luggage later in the goods van. That's defer and lazy loading."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "What slows a page down",
+          "html": "<div class='w'><div class='row'><span class='n'>HTML</span><div class='bar'><i class='p' style='width:12%'></i></div></div><div class='row'><span class='n'>CSS</span><div class='bar'><i class='t' style='width:10%;margin-left:12%'></i></div></div><div class='row'><span class='n'>script</span><div class='bar'><i class='r' style='width:28%;margin-left:12%'></i><em>blocks!</em></div></div><div class='row'><span class='n'>hero.jpg 4 MB</span><div class='bar'><i class='a' style='width:60%;margin-left:40%'></i></div></div><div class='row'><span class='n'>hero.webp 150 KB</span><div class='bar'><i class='g' style='width:10%;margin-left:14%'></i><em class='ok'>fast</em></div></div></div>",
+          "css": "body{margin:0;font:13px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.w{width:440px}.row{display:flex;align-items:center;gap:8px;margin:6px 0}.n{width:130px;text-align:right;font:12px ui-monospace,monospace}.bar{flex:1;height:18px;background:#eee;border-radius:9px;display:flex;align-items:center;position:relative}.bar i{display:block;height:100%;border-radius:9px}.p{background:#7c5cff}.t{background:#22c3a6}.r{background:#ff6b8b}.a{background:#ffb547}.g{background:#22c3a6}.bar em{font-size:11px;margin-left:6px;color:#d6335b;font-style:normal;font-weight:700}.bar em.ok{color:#129b84}",
+          "caption": "A loading timeline: blocking scripts and huge images are the usual villains.",
+          "height": 240
+        },
+        {
+          "kind": "example",
+          "heading": "Images done right",
+          "html": "<img\n  src=\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 4 3'%3E%3Crect width='4' height='3' fill='%2322c3a6'/%3E%3C/svg%3E\"\n  alt=\"A green field\"\n  width=\"400\"\n  height=\"300\"\n  loading=\"lazy\"\n  decoding=\"async\">",
+          "css": "img { max-width: 100%; height: auto; border-radius: 12px; }",
+          "explain": "width and height reserve space before the picture arrives. loading=\"lazy\" waits until the user scrolls near it. decoding=\"async\" lets the browser keep working meanwhile.",
+          "notes": [
+            { "line": 4, "text": "width + height = no jumping (layout shift)" },
+            { "line": 6, "text": "lazy: load only when close to the screen" },
+            { "line": 7, "text": "decode without freezing the page" }
+          ]
+        },
+        {
+          "kind": "compare",
+          "heading": "Blocking script vs defer",
+          "left": { "label": "Blocks the page", "code": "<head>\n  <script src=\"app.js\"></script>\n</head>", "note": "The browser stops building the page until app.js downloads and runs." },
+          "right": { "label": "Defer", "code": "<head>\n  <script src=\"app.js\" defer></script>\n</head>", "note": "Downloads in the background, runs after the HTML is ready. In order, too." }
+        },
+        {
+          "kind": "table",
+          "heading": "Quick wins",
+          "columns": ["Do this", "In HTML", "Why"],
+          "rows": [
+            ["Smaller image formats", "<img src=\"photo.webp\">", "WebP/AVIF are often 3-5x smaller than PNG/JPG"],
+            ["Right-sized images", "srcset and sizes", "Phones don't download desktop-sized photos"],
+            ["Lazy-load below the fold", "loading=\"lazy\"", "Saves data for images nobody scrolls to"],
+            ["Reserve space", "width and height", "Stops content jumping while loading"],
+            ["Don't block on scripts", "defer or async", "The page appears sooner"],
+            ["Fetch key files early", "<link rel=\"preload\">", "The main font or hero image starts downloading at once"],
+            ["Fewer requests", "combine files, use CSS/emoji icons", "Each file costs a round trip"]
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "A fast head",
+          "html": "<head>\n  <meta charset=\"UTF-8\">\n  <title>Asha's Bakery</title>\n  <link rel=\"preload\" href=\"hero.webp\" as=\"image\">\n  <link rel=\"stylesheet\" href=\"style.css\">\n  <script src=\"app.js\" defer></script>\n</head>\n<body>\n  <p>The head is ready for speed.</p>\n</body>",
+          "notes": [
+            { "line": 4, "text": "Start the hero image download right away" },
+            { "line": 5, "text": "CSS early so the page isn't unstyled" },
+            { "line": 6, "text": "Script in head, but deferred" }
+          ]
+        },
+        {
+          "kind": "note",
+          "tone": "warn",
+          "text": "Don't lazy-load the big image at the very top of the page. The user sees it first, so it should load first. Lazy is for things further down."
+        },
+        {
+          "kind": "note",
+          "tone": "tip",
+          "text": "Measure, don't guess. In Chrome, open DevTools and run Lighthouse. It scores your speed and lists exactly what to fix."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "A 4 MB photo on a slow phone connection can take longer to arrive than it takes to make a cup of chai. Compress first, then enjoy the chai."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "<img src=\"team.jpg\" alt=\"Our team\">",
+          "right": "<img src=\"team.jpg\" alt=\"Our team\" width=\"800\" height=\"500\">",
+          "why": "Without sizes the browser doesn't know how much room to keep, so text jumps down when the picture appears."
+        },
+        {
+          "wrong": "<script src=\"big-library.js\"></script>\n<h1>Welcome</h1>",
+          "right": "<script src=\"big-library.js\" defer></script>\n<h1>Welcome</h1>",
+          "why": "A plain script stops the page from appearing until it's downloaded and run. defer lets the page show first."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "What does loading=\"lazy\" do on an image?",
+          "options": ["Makes it blurry", "Loads it only when the user scrolls near it", "Loads it twice", "Skips the alt text"],
+          "answer": 1,
+          "explain": "Images far down the page wait until they're needed, saving time and data."
+        },
+        {
+          "question": "Why add width and height to an img?",
+          "options": ["To stretch it", "So the browser reserves space and the page doesn't jump", "Search engines require it", "To make it lazy"],
+          "answer": 1,
+          "explain": "Reserved space prevents layout shift. CSS can still make it responsive."
+        },
+        {
+          "question": "What does defer do on a script tag?",
+          "options": ["Never runs the script", "Downloads it in the background and runs it after the HTML is parsed", "Runs it first, before anything", "Makes the file smaller"],
+          "answer": 1,
+          "explain": "defer keeps the page building while the script downloads, then runs it in order."
+        }
+      ],
+      "tryIt": {
+        "task": "Make this page faster: add defer to the script, and width, height and loading=\"lazy\" to the gallery image (but not the hero!).",
+        "html": "<script src=\"app.js\"></script>\n<img src=\"hero.webp\" alt=\"Bakery front\">\n<p>Scroll down for the gallery...</p>\n<img src=\"gallery-1.webp\" alt=\"Fresh bread\">",
+        "css": "img { max-width: 100%; height: auto; display: block; background: #eee; min-height: 40px; }"
+      },
+      "remember": "Small images, sizes set, lazy below the fold, scripts deferred.",
+      "related": ["html-images", "html-picture-element", "html-javascript", "html-seo"]
+    },
+    {
+      "id": "html-seo",
+      "title": "SEO: helping search engines find your page",
+      "covers": ["HTML SEO"],
+      "level": "intermediate",
+      "minutes": 10,
+      "day": 30,
+      "intro": "SEO means search engine optimisation: making your page easy for Google and others to understand, so it shows up when people search. Good HTML does most of the work: a clear title, a description, proper headings, alt text and real links.",
+      "analogy": {
+        "icon": "📚",
+        "title": "A library catalogue card",
+        "text": "A librarian can't read every book, so each one gets a card: title, short summary, topics. Search engines are librarians for billions of pages. Your title, description and headings are the card they read."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "Your HTML becomes a search result",
+          "html": "<div class='w'><div class='res'><div class='url'>ashasbakery.in › cakes</div><div class='ti'>Eggless Birthday Cakes in Pune | Asha's Bakery</div><div class='de'>Fresh eggless cakes baked daily. Order by 6 pm for next-day delivery anywhere in Pune.</div></div><div class='map'><span class='m1'>▲ &lt;link rel=\"canonical\"&gt; / the URL</span><span class='m2'>▲ &lt;title&gt;</span><span class='m3'>▲ &lt;meta name=\"description\"&gt;</span></div></div>",
+          "css": "body{margin:0;font:13px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.w{width:470px}.res{background:#fff;border-radius:14px;padding:14px 18px;box-shadow:0 4px 18px #7c5cff22}.url{color:#129b84;font-size:12px;border-left:4px solid #22c3a6;padding-left:6px}.ti{color:#5a3fd6;font-size:19px;margin:6px 0;border-left:4px solid #7c5cff;padding-left:6px}.de{color:#444;border-left:4px solid #ffb547;padding-left:6px}.map{display:flex;flex-direction:column;gap:4px;margin-top:12px;font:12px ui-monospace,monospace}.m1{color:#129b84}.m2{color:#5a3fd6}.m3{color:#c98400}",
+          "caption": "The title and meta description usually become the blue line and the grey text.",
+          "height": 250
+        },
+        {
+          "kind": "example",
+          "heading": "An SEO-ready head",
+          "html": "<head>\n  <meta charset=\"UTF-8\">\n  <title>Eggless Birthday Cakes in Pune | Asha's Bakery</title>\n  <meta name=\"description\" content=\"Fresh eggless cakes baked daily. Order by 6 pm for next-day delivery in Pune.\">\n  <link rel=\"canonical\" href=\"https://ashasbakery.in/cakes\">\n  <meta property=\"og:title\" content=\"Eggless Birthday Cakes\">\n  <meta property=\"og:image\" content=\"https://ashasbakery.in/cake.jpg\">\n</head>\n<body>\n  <h1>Eggless Birthday Cakes</h1>\n</body>",
+          "notes": [
+            { "line": 3, "text": "Unique title, about 50-60 characters" },
+            { "line": 4, "text": "A one-sentence summary, about 150 characters" },
+            { "line": 5, "text": "The one true address of this page" },
+            { "line": 6, "text": "Open Graph: how the link looks when shared on WhatsApp or social media" }
+          ]
+        },
+        {
+          "kind": "steps",
+          "heading": "The SEO checklist",
+          "items": [
+            { "label": "A unique, specific <title>", "detail": "What's on the page, then the site name." },
+            { "label": "A meta description", "detail": "One inviting sentence. It doesn't raise rank, but it wins clicks." },
+            { "label": "One <h1>, then h2, h3 in order", "detail": "Headings are the page's outline." },
+            { "label": "Semantic tags", "detail": "header, nav, main, article, footer tell search engines what each part is." },
+            { "label": "alt on every meaningful image", "detail": "Search engines can't see pictures; alt describes them." },
+            { "label": "Descriptive link text", "detail": "\"See our cake menu\" beats \"click here\"." },
+            { "label": "Fast and mobile-friendly", "detail": "Speed and a viewport tag count too." }
+          ]
+        },
+        {
+          "kind": "compare",
+          "heading": "Link text that helps",
+          "left": { "label": "Vague", "code": "<p>For our cake menu <a href=\"/cakes\">click here</a>.</p>", "note": "\"click here\" tells search engines nothing about the page it points to." },
+          "right": { "label": "Descriptive", "code": "<p>See our <a href=\"/cakes\">eggless cake menu</a>.</p>", "note": "The link text itself describes the destination." }
+        },
+        {
+          "kind": "table",
+          "heading": "Tags that matter for search",
+          "columns": ["Tag", "What it tells search engines"],
+          "rows": [
+            ["<title>", "The page's name; the clickable headline in results"],
+            ["<meta name=\"description\">", "The summary often shown under the title"],
+            ["<h1> to <h6>", "The main topic and sub-topics"],
+            ["<img alt>", "What an image shows"],
+            ["<link rel=\"canonical\">", "The preferred URL when the same page has several addresses"],
+            ["<meta property=\"og:...\">", "Title, image and text for link previews on social apps"],
+            ["<html lang>", "Which language searchers the page suits"]
+          ]
+        },
+        {
+          "kind": "note",
+          "tone": "warn",
+          "text": "Don't stuff keywords: \"cake cake best cake Pune cake\" in your title looks spammy to people and search engines alike. Write for humans first."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "Google's crawler is nicknamed Googlebot. It visits billions of pages and never once complains about the font. It does, however, love a good heading."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "<title>Home</title>",
+          "right": "<title>Ravi's Cycle Repairs in Nagpur | Open 7 days</title>",
+          "why": "Thousands of pages are called Home. A specific title tells searchers and search engines exactly what you offer."
+        },
+        {
+          "wrong": "<div class=\"big-bold\">Our Services</div>",
+          "right": "<h2>Our Services</h2>",
+          "why": "Text that only looks like a heading isn't one. Real heading tags build the outline search engines read."
+        },
+        {
+          "wrong": "<img src=\"cake.jpg\">",
+          "right": "<img src=\"cake.jpg\" alt=\"Chocolate birthday cake with candles\">",
+          "why": "Without alt, search engines (and blind visitors) have no idea what the image shows."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Which tag usually becomes the clickable headline in search results?",
+          "options": ["<h1>", "<title>", "<header>", "<meta charset>"],
+          "answer": 1,
+          "explain": "The title tag in head is what search engines usually show as the blue link."
+        },
+        {
+          "question": "What does a canonical link do?",
+          "options": ["Makes the page load faster", "Tells search engines the one preferred URL for this page", "Adds a favicon", "Links to the home page"],
+          "answer": 1,
+          "explain": "If a page can be reached by several URLs, canonical says which one counts."
+        },
+        {
+          "question": "Which link text is best for SEO?",
+          "options": ["click here", "read more", "this", "download the 2026 exam timetable"],
+          "answer": 3,
+          "explain": "Descriptive text tells search engines and users where the link goes."
+        }
+      ],
+      "tryIt": {
+        "task": "Improve this page for search: write a specific title and meta description, turn the fake heading into an h1, add alt to the image, and fix the link text.",
+        "html": "<head>\n  <title>Page</title>\n</head>\n<body>\n  <div class=\"big\">Kabir's Kite Shop</div>\n  <img src=\"kites.jpg\">\n  <p>For prices <a href=\"/prices\">click here</a>.</p>\n</body>",
+        "css": ".big { font: bold 28px system-ui; }\nbody { font-family: system-ui; }"
+      },
+      "remember": "Clear title, honest description, real headings, alt text and meaningful links.",
+      "related": ["html-page-title", "html-head", "html-semantics", "html-performance"]
+    }
+  ]
+}

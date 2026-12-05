@@ -1,0 +1,124 @@
+{
+  "subject": "css",
+  "id": "css-box-model-chapter",
+  "title": "CSS Box Model",
+  "order": 11,
+  "blurb": "Every element is a box with four layers: content, padding, border and margin.",
+  "topics": [
+    {
+      "id": "css-box-model",
+      "title": "The box model",
+      "covers": ["CSS Box Model"],
+      "level": "beginner",
+      "minutes": 12,
+      "day": 7,
+      "intro": "To the browser, every element on a page is a rectangle made of four layers: the content in the middle, padding around it, a border around that, and margin on the outside. Understanding these four layers is the key to spacing anything exactly the way you want.",
+      "analogy": {
+        "icon": "🍱",
+        "title": "A tiffin box on a lunch table",
+        "text": "The food is the content. The cloth napkin wrapped around the food inside the tin is padding. The steel tin itself is the border. And the space you leave between your tiffin and your friend's on the table is the margin. Four layers, one lunch."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "Four layers, from the inside out",
+          "html": "<div class='m'><span class='l lm'>margin</span><div class='b'><span class='l lb'>border</span><div class='p'><span class='l lp'>padding</span><div class='c'>content<br><small>width × height</small></div></div></div></div>",
+          "css": "body{margin:0;font:13px system-ui;display:grid;place-items:center;height:100vh;background:#fff}.m{position:relative;background:#fff3d6;border:2px dashed #ffb547;padding:30px;border-radius:14px}.b{position:relative;background:#7c5cff;padding:14px;border-radius:8px}.p{position:relative;background:#d9f7f0;padding:30px 40px}.c{background:#ffffff;border:2px dashed #3b2a8f;padding:14px 28px;text-align:center;font-weight:700;color:#3b2a8f}.c small{font:500 11px ui-monospace,monospace;color:#666}.l{position:absolute;top:6px;left:10px;font:700 11px ui-monospace,monospace}.lm{color:#b07400}.lb{color:#fff;top:-1px}.lp{color:#129b84;top:8px}",
+          "caption": "Amber margin, purple border, teal padding, white content. DevTools draws this exact picture for any element.",
+          "height": 260
+        },
+        {
+          "kind": "table",
+          "heading": "The four layers",
+          "columns": ["Layer", "What it is", "Coloured by background?", "Property"],
+          "rows": [
+            ["Content", "the text, image or child elements", "yes", "width, height"],
+            ["Padding", "space inside the border", "yes", "padding"],
+            ["Border", "the line around the padding", "has its own colour", "border"],
+            ["Margin", "space outside the border", "no, always transparent", "margin"]
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "All four layers on one box",
+          "html": "<div class='lunch'>Dal rice</div>\n<div class='lunch'>Paneer roll</div>",
+          "css": ".lunch {\n  width: 140px;\n  padding: 16px;\n  border: 6px solid #7c5cff;\n  margin: 20px;\n  background: #d9f7f0;\n  font-family: system-ui;\n}",
+          "explain": "Content is 140px wide. Teal padding cushions it. The purple border frames it. The 20px margin keeps the two tiffins apart.",
+          "notes": [{ "line": 1, "text": "Two boxes so you can see the margin between them" }]
+        },
+        {
+          "kind": "steps",
+          "heading": "Working out the real width (default content-box)",
+          "items": [
+            { "label": "Start with width", "detail": "140px of content" },
+            { "label": "Add padding on both sides", "detail": "16 + 16 = 32px, now 172px" },
+            { "label": "Add border on both sides", "detail": "6 + 6 = 12px, now 184px visible box" },
+            { "label": "Add margin on both sides", "detail": "20 + 20 = 40px, so it takes up 224px of room" },
+            { "label": "Or use box-sizing: border-box", "detail": "then the visible box is exactly the width you set" }
+          ]
+        },
+        {
+          "kind": "text",
+          "heading": "Seeing the box in DevTools",
+          "body": "Right-click any element on a web page and choose Inspect. In the Styles or Computed panel you'll find a box diagram: blue content, green padding, a border ring and orange margin, with the exact pixels for each side.\n\nHover over an element in the Elements panel and the page lights up in the same colours. This is the fastest way to answer \"where is this space coming from?\""
+        },
+        {
+          "kind": "example",
+          "heading": "border-box makes the maths easy",
+          "html": "<div class='row'>\n  <div class='half'>Meera</div>\n  <div class='half'>Arjun</div>\n</div>",
+          "css": "* { box-sizing: border-box; }\n.row { display: flex; width: 300px; background: #faf8ff; }\n.half {\n  width: 50%;\n  padding: 16px;\n  border: 4px solid #ff6b8b;\n  font-family: system-ui;\n}",
+          "explain": "Each half is exactly 150px including its padding and border, so they fit perfectly side by side. Without border-box, 50% + padding + border would be too wide."
+        },
+        {
+          "kind": "note",
+          "tone": "tip",
+          "text": "When something is the wrong size or in the wrong place, ask: is it the content, padding, border or margin? Nine times out of ten, a surprise default margin is the culprit."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "Yes, even a round button with border-radius: 50% is secretly a rectangle to the browser. It's just wearing a costume."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": ".card { width: 300px; padding: 20px; } /* expecting 300px total */",
+          "right": ".card { width: 300px; padding: 20px; box-sizing: border-box; }",
+          "why": "With the default content-box, padding is added outside the width, making it 340px."
+        },
+        {
+          "wrong": ".card { margin: 20px; background: #eee; } /* wants grey space around the text */",
+          "right": ".card { padding: 20px; background: #eee; }",
+          "why": "Background paints content and padding, never the margin."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Order the layers from the inside out.",
+          "options": ["content, border, padding, margin", "content, padding, border, margin", "margin, padding, border, content", "padding, content, border, margin"],
+          "answer": 1,
+          "explain": "Content, then padding, then border, then margin."
+        },
+        {
+          "question": "width: 200px; padding: 10px; border: 1px solid; margin: 5px; (content-box). How wide is the visible box, border to border?",
+          "options": ["200px", "222px", "232px", "211px"],
+          "answer": 1,
+          "explain": "200 + 10 + 10 + 1 + 1 = 222px. Margin is outside the visible box."
+        },
+        {
+          "question": "Which layer is always transparent?",
+          "options": ["Padding", "Border", "Margin", "Content"],
+          "answer": 2,
+          "explain": "Margin never takes the background colour."
+        }
+      ],
+      "tryIt": {
+        "task": "Make this look like a tiffin: 20px padding, an 8px solid border in #7c5cff, 24px margin, and rounded 12px corners. Then open DevTools and inspect the box diagram.",
+        "html": "<div class='tiffin'>Lemon rice 🍋</div>\n<div class='tiffin'>Curd rice 🥣</div>",
+        "css": ".tiffin {\n  width: 160px;\n  background: #d9f7f0;\n  font-family: system-ui;\n}"
+      },
+      "remember": "Content, padding, border, margin: food, napkin, tin, table space.",
+      "related": ["css-margins", "css-padding", "css-height-width", "css-border-style"]
+    }
+  ]
+}

@@ -1,0 +1,205 @@
+{
+  "subject": "css",
+  "id": "css-outline-chapter",
+  "title": "CSS Outline",
+  "order": 12,
+  "blurb": "A line drawn outside the border that takes up no space. The focus ring's best friend.",
+  "topics": [
+    {
+      "id": "css-outline",
+      "title": "Outline: style, width and colour",
+      "covers": ["CSS Outline", "Outline Style", "Outline Width", "Outline Color"],
+      "level": "beginner",
+      "minutes": 8,
+      "intro": "An outline is a line drawn just outside an element's border. It looks like a border, but it takes up no space, so adding one never moves anything around. Browsers use outlines to show which button or link has keyboard focus.",
+      "analogy": {
+        "icon": "🔦",
+        "title": "A torch beam on a stage",
+        "text": "On a school stage, a spotlight circle shows who's speaking. It doesn't push the other actors away; it's just light painted around the speaker. An outline is that spotlight: it highlights a box without changing the layout."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "Border takes space, outline doesn't",
+          "html": "<div class='two'><div class='col'><div class='t'>border: 8px</div><div class='row'><span class='n'>A</span><span class='n bd'>B</span><span class='n'>C</span></div><div class='cap bad'>neighbours pushed apart</div></div><div class='col'><div class='t'>outline: 8px</div><div class='row'><span class='n'>A</span><span class='n ol'>B</span><span class='n'>C</span></div><div class='cap ok'>nothing moves</div></div></div>",
+          "css": "body{margin:0;font:13px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.two{display:flex;gap:50px}.col{text-align:center}.t{font:700 12px ui-monospace,monospace;color:#3b2a8f;margin-bottom:14px}.row{display:flex;gap:0;justify-content:center;align-items:center;height:80px}.n{width:46px;height:46px;display:grid;place-items:center;background:#e9e3ff;font-weight:700;color:#3b2a8f}.bd{border:8px solid #ff6b8b}.ol{outline:8px solid #22c3a6;position:relative;z-index:1}.cap{margin-top:10px;font:600 12px ui-monospace,monospace}.bad{color:#c2334f}.ok{color:#129b84}",
+          "caption": "The border makes B bigger and shoves A and C. The outline just paints over the neighbours."
+        },
+        {
+          "kind": "example",
+          "heading": "Your first outline",
+          "html": "<p class='a'>Border</p>\n<p class='b'>Outline</p>",
+          "css": "p { background: #e9e3ff; padding: 10px; font-family: system-ui; }\n.a { border: 4px solid #ff6b8b; }\n.b {\n  outline-style: solid;\n  outline-width: 4px;\n  outline-color: #22c3a6;\n}",
+          "explain": "They look alike, but the outlined paragraph is not one pixel bigger. Also, outlines don't follow separate sides: it's all four or nothing.",
+          "notes": [{ "line": 2, "text": "Same thickness, but no extra space taken" }]
+        },
+        {
+          "kind": "visual",
+          "heading": "outline-style swatches",
+          "html": "<div class='grid'><div class='o' style='outline-style:solid'>solid</div><div class='o' style='outline-style:dashed'>dashed</div><div class='o' style='outline-style:dotted'>dotted</div><div class='o' style='outline-style:double'>double</div><div class='o' style='outline-style:groove'>groove</div><div class='o' style='outline-style:ridge'>ridge</div><div class='o' style='outline-style:inset'>inset</div><div class='o' style='outline-style:outset'>outset</div></div>",
+          "css": "body{margin:0;font:600 12px ui-monospace,monospace;display:grid;place-items:center;height:100vh;background:#faf8ff}.grid{display:grid;grid-template-columns:repeat(4,110px);gap:24px}.o{height:46px;display:grid;place-items:center;background:#fff;outline-width:6px;outline-color:#ffb547;color:#7a5200}",
+          "caption": "The same style names as borders. The default is none."
+        },
+        {
+          "kind": "table",
+          "heading": "The three outline parts",
+          "columns": ["Property", "Values", "Notes"],
+          "rows": [
+            ["outline-style", "none, solid, dashed, dotted, double, groove, ridge, inset, outset, auto", "required, default none; auto lets the browser draw its own focus ring"],
+            ["outline-width", "thin, medium, thick, or a length like 3px", "no units-less numbers"],
+            ["outline-color", "any colour, or invert in some browsers", "defaults to currentColor (the text colour)"]
+          ]
+        },
+        {
+          "kind": "text",
+          "heading": "Why outlines matter: keyboard focus",
+          "body": "Many people use the Tab key instead of a mouse. As they press Tab, the browser draws an outline around the focused link or button so they know where they are.\n\nIf you write `outline: none` on buttons because the ring looks \"ugly\", those people get lost. Instead, style the focus ring to match your design with `:focus-visible`."
+        },
+        {
+          "kind": "example",
+          "heading": "A friendly focus ring",
+          "html": "<button>Tab to me</button>\n<button>And me</button>",
+          "css": "button {\n  padding: 8px 16px;\n  border: 2px solid #7c5cff;\n  background: white;\n  border-radius: 8px;\n  font: 15px system-ui;\n}\nbutton:focus-visible {\n  outline-style: solid;\n  outline-width: 3px;\n  outline-color: #ffb547;\n}",
+          "explain": "Click into the result and press Tab. The amber ring shows which button is active, and nothing jumps around because outlines take no space."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "Outlines don't care about personal space. They happily paint on top of their neighbours, like that one cousin at every family photo."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "button:focus { outline: none; }",
+          "right": "button:focus-visible { outline: 3px solid #ffb547; }",
+          "why": "Removing the focus outline makes your site unusable by keyboard. Restyle it instead of deleting it."
+        },
+        {
+          "wrong": ".box { outline-left: 2px solid red; }",
+          "right": ".box { border-left: 2px solid red; }",
+          "why": "Outlines have no per-side properties. For one side, use a border."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "What's the big difference between outline and border?",
+          "options": ["Outline can't have colour", "Outline takes no space in the layout", "Outline is always dotted", "Border can't be rounded"],
+          "answer": 1,
+          "explain": "Outlines are drawn outside the border without affecting size or position."
+        },
+        {
+          "question": "Which of these does NOT exist?",
+          "options": ["outline-color", "outline-width", "outline-top", "outline-style"],
+          "answer": 2,
+          "explain": "Outlines always go around all four sides; there's no outline-top."
+        }
+      ],
+      "tryIt": {
+        "task": "Give the selected seat a 4px dashed outline in #ff6b8b using the three separate outline properties. Notice that the other seats don't move.",
+        "html": "<div class='seats'>\n  <span class='seat'>A1</span>\n  <span class='seat picked'>A2</span>\n  <span class='seat'>A3</span>\n</div>",
+        "css": ".seats { display: flex; gap: 6px; font-family: system-ui; }\n.seat { padding: 10px; background: #d9f7f0; border-radius: 6px; }"
+      },
+      "remember": "An outline is a border that takes no space; never delete it from focus without a replacement.",
+      "related": ["css-outline-shorthand-offset", "css-border-style"]
+    },
+    {
+      "id": "css-outline-shorthand-offset",
+      "title": "Outline shorthand and outline-offset",
+      "covers": ["Outline Shorthand", "Outline Offset"],
+      "level": "beginner",
+      "minutes": 6,
+      "intro": "Like border, outline has a one-line shorthand: outline: width style colour. And outline has a trick borders don't: outline-offset moves the line away from the box, leaving a gap, or even pulls it inside.",
+      "analogy": {
+        "icon": "🖼️",
+        "title": "A mount around a painting",
+        "text": "Framed paintings often have a white card gap between the picture and the frame. outline-offset is that gap: the frame floats a little away from the picture, and it looks much classier."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "outline-offset moves the line",
+          "html": "<div class='row'><div class='b' style='outline-offset:-10px'>-10px</div><div class='b' style='outline-offset:0'>0</div><div class='b' style='outline-offset:6px'>6px</div><div class='b' style='outline-offset:14px'>14px</div></div>",
+          "css": "body{margin:0;font:600 12px ui-monospace,monospace;display:grid;place-items:center;height:100vh;background:#faf8ff}.row{display:flex;gap:56px}.b{width:80px;height:80px;display:grid;place-items:center;background:#e9e3ff;border:3px solid #7c5cff;outline:3px dashed #ff6b8b;color:#3b2a8f}",
+          "caption": "Negative pulls the outline inside the box, positive pushes it outward."
+        },
+        {
+          "kind": "compare",
+          "heading": "Longhand vs shorthand",
+          "left": {
+            "label": "Three lines",
+            "code": "a:focus-visible {\n  outline-width: 3px;\n  outline-style: solid;\n  outline-color: #22c3a6;\n}",
+            "note": "Spelled out."
+          },
+          "right": {
+            "label": "One line",
+            "code": "a:focus-visible {\n  outline: 3px solid #22c3a6;\n}",
+            "note": "Same thing. Any order works, but style is required."
+          }
+        },
+        {
+          "kind": "example",
+          "heading": "Shorthand plus offset",
+          "html": "<img class='pic' src=\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='90'%3E%3Crect width='120' height='90' fill='%23ffb547'/%3E%3Ccircle cx='60' cy='45' r='24' fill='%23ff6b8b'/%3E%3C/svg%3E\" alt='A sun'>",
+          "css": ".pic {\n  outline: 3px solid #7c5cff;\n  outline-offset: 8px;\n  margin: 20px;\n}",
+          "explain": "The purple line floats 8px away from the picture, like a gallery mount. It still takes no space, so we add margin to keep it from touching other things.",
+          "notes": [{ "line": 1, "text": "An inline SVG picture, so it works offline" }]
+        },
+        {
+          "kind": "text",
+          "heading": "Where offset really helps",
+          "body": "Focus rings sitting right on the edge of a button can blend into its border. A small `outline-offset: 2px` or `3px` leaves a clear gap so the ring stands out.\n\nNegative offsets draw the outline inside the box, which makes a neat 'stitched' look on cards: `outline: 2px dashed white; outline-offset: -8px`."
+        },
+        {
+          "kind": "example",
+          "heading": "A stitched badge",
+          "html": "<div class='badge'>Kabir's Cricket Club</div>",
+          "css": ".badge {\n  background: #22c3a6;\n  color: white;\n  padding: 20px 28px;\n  border-radius: 12px;\n  outline: 2px dashed white;\n  outline-offset: -8px;\n  display: inline-block;\n  font: 600 16px system-ui;\n}",
+          "explain": "The dashed white outline sits 8px inside the edge, like stitching on a cloth patch."
+        },
+        {
+          "kind": "note",
+          "tone": "tip",
+          "text": "Outlines used to ignore border-radius and stay square. Modern browsers now follow the rounded corners, so outlines on pill buttons look smooth."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "outline-offset is the only CSS property that lets you draw outside the lines on purpose. Your nursery teacher would be shocked."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": ".btn { outline: 2px #22c3a6; }",
+          "right": ".btn { outline: 2px solid #22c3a6; }",
+          "why": "Without a style the outline stays at none. The style word is the one part you can't skip."
+        },
+        {
+          "wrong": ".btn { outline-offset: 4px; } /* expecting a visible gap */",
+          "right": ".btn { outline: 2px solid #22c3a6; outline-offset: 4px; }",
+          "why": "Offset only moves an outline that already exists. Set the outline first."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "What does outline-offset: -6px do?",
+          "options": ["Removes the outline", "Draws the outline 6px inside the box", "Makes the outline 6px thinner", "Shifts the box left"],
+          "answer": 1,
+          "explain": "Negative offsets pull the outline inward."
+        },
+        {
+          "question": "Which shorthand is valid?",
+          "options": ["outline: red 2px;", "outline: dotted;", "outline: 2px 4px solid;", "outline-all: 2px solid red;"],
+          "answer": 1,
+          "explain": "Only the style is required; width and colour take defaults."
+        }
+      ],
+      "tryIt": {
+        "task": "Use the outline shorthand to give the link a 3px solid amber (#ffb547) focus ring with a 4px offset. Click into the result and press Tab to see it.",
+        "html": "<a href='#' class='link'>Read Meera's story</a>",
+        "css": ".link {\n  font: 18px system-ui;\n  color: #7c5cff;\n}\n.link:focus-visible {\n  /* your outline here */\n}"
+      },
+      "remember": "outline: width style colour; outline-offset moves it out (or in).",
+      "related": ["css-outline", "css-rounded-borders"]
+    }
+  ]
+}

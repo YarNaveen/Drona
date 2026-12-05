@@ -274,10 +274,10 @@
     {
       "stepId": "card-images",
       "title": "Add a photo to every card",
-      "instruction": "In index.html, inside each <article class=\"card\">, add an <img> as the first line, with a picsum src and a helpful alt. Use the seeds weather, recipes and tasks.",
+      "instruction": "In index.html, inside each <article class=\"card\">, add an <img> as the first line, with a picsum src and a helpful alt. Use the seeds tasks, portfolio and recipes.",
       "targetApp": "vscode",
       "file": "index.html",
-      "expectedCode": "<img src=\"https://picsum.photos/seed/weather/600/400\" alt=\"Weather app showing a sunny forecast\">",
+      "expectedCode": "<img src=\"https://picsum.photos/seed/tasks/600/400\" alt=\"A notebook with a hand-written to-do list\">",
       "whyTitle": "Why does every image need alt text?",
       "whyExplanation": "Screen readers read the alt aloud to blind visitors, and browsers show it if the image fails to load. Describe what the picture shows, not \"image of\". It is also required for good accessibility scores.",
       "check": {
@@ -291,7 +291,7 @@
     {
       "stepId": "img-max-width",
       "title": "The image safety rule",
-      "instruction": "In styles.css, after the h2 rule, add an img rule with max-width: 100%;",
+      "instruction": "In styles.css, find the img rule you wrote on Day 7 (it turns every image into a 200px circle). Delete its two lines and put max-width: 100%; inside instead. The circle comes back for your portrait only, in today's homework.",
       "targetApp": "vscode",
       "file": "styles.css",
       "expectedCode": "img {\n  max-width: 100%;\n}",
@@ -478,11 +478,127 @@
     ]
   },
   "starter": {
-    "index.html": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <title>Asha | Portfolio</title>\n  <link rel=\"stylesheet\" href=\"styles.css\">\n</head>\n<body>\n  <header>\n    <nav>\n      <a href=\"#\">Home</a>\n      <a href=\"#about\">About</a>\n      <a href=\"#projects\">Projects</a>\n      <a href=\"#contact\">Contact</a>\n    </nav>\n  </header>\n\n  <main>\n    <section id=\"about\">\n      <h1>Hi, I'm Asha</h1>\n      <p>I'm learning web development one day at a time, and this site is where I show what I build.</p>\n      <h2>Skills I'm learning</h2>\n      <ul class=\"skills\">\n        <li>HTML</li>\n        <li>CSS</li>\n        <li>Flexbox</li>\n        <li>Responsive design</li>\n      </ul>\n      <img src=\"https://picsum.photos/seed/portrait/400/400\" alt=\"Portrait of Asha\">\n    </section>\n\n    <section id=\"projects\">\n      <h2>Projects</h2>\n      <div class=\"projects\">\n        <article class=\"card\">\n          <h3>Weather app</h3>\n          <p>Shows today's forecast for any city you type in.</p>\n          <a href=\"#\">View project</a>\n        </article>\n        <article class=\"card\">\n          <h3>Recipe book</h3>\n          <p>A collection of my family's favourite recipes.</p>\n          <a href=\"#\">View project</a>\n        </article>\n        <article class=\"card\">\n          <h3>Task list</h3>\n          <p>A simple to-do list that remembers your tasks.</p>\n          <a href=\"#\">View project</a>\n        </article>\n      </div>\n    </section>\n\n    <section id=\"contact\">\n      <h2>Contact</h2>\n      <p>Want to work together or just say hi? Send me an email.</p>\n      <a class=\"btn\" href=\"mailto:asha@example.com\">Email me</a>\n    </section>\n  </main>\n\n  <footer>\n    <p>© 2025 Asha</p>\n  </footer>\n</body>\n</html>\n",
-    "styles.css": "*, *::before, *::after {\n  box-sizing: border-box;\n}\n\n:root {\n  --brand: #6d28d9;\n  --text: #1c1830;\n  --bg: #faf9ff;\n  --card: #ffffff;\n}\n\nbody {\n  margin: 0;\n  font-family: system-ui, sans-serif;\n  color: var(--text);\n  background: var(--bg);\n  line-height: 1.6;\n}\n\nh1 {\n  font-size: clamp(1.75rem, 5vw, 2.75rem);\n}\n\nh2 {\n  font-size: clamp(1.375rem, 3vw, 1.75rem);\n}\n\nheader {\n  background: #f6f3ff;\n}\n\nnav {\n  display: flex;\n  flex-direction: column;\n  align-items: center;\n  gap: 0.5rem;\n  padding: 1rem 1.5rem;\n}\n\na {\n  color: var(--brand);\n}\n\nmain {\n  max-width: 960px;\n  margin: 0 auto;\n  padding: 1rem;\n}\n\n.skills {\n  display: grid;\n  grid-template-columns: repeat(2, 1fr);\n  gap: 0.75rem;\n  list-style: none;\n  padding: 0;\n}\n\n.skills li {\n  background: #ede9fe;\n  padding: 0.5rem 0.75rem;\n  border-radius: 8px;\n  text-align: center;\n}\n\n.projects {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));\n  gap: 1.5rem;\n}\n\n.card {\n  display: grid;\n  gap: 0.5rem;\n  padding: 1rem;\n  border-radius: 12px;\n  background: var(--card);\n  box-shadow: 0 2px 8px rgba(0,0,0,0.08);\n  transition: transform 0.2s;\n}\n\n.card:hover {\n  transform: translateY(-2px);\n}\n\n.btn {\n  display: block;\n  text-align: center;\n  padding: 10px 18px;\n  border-radius: 8px;\n  background: var(--brand);\n  color: #fff;\n  text-decoration: none;\n}\n\n.btn:hover {\n  opacity: 0.9;\n}\n\n/* Tablets and up: 768px and wider */\n@media (min-width: 768px) {\n  nav {\n    flex-direction: row;\n    justify-content: space-between;\n  }\n\n  main {\n    padding: 1.5rem;\n  }\n\n  .skills {\n    grid-template-columns: repeat(4, 1fr);\n  }\n\n  .projects {\n    gap: 2rem;\n  }\n\n  .card {\n    padding: 1.5rem;\n  }\n\n  .btn {\n    display: inline-block;\n  }\n}\n\n/* Big screens: 1200px and wider */\n@media (min-width: 1200px) {\n  main {\n    max-width: 1100px;\n  }\n}\n"
+    "index.html": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <meta name=\"description\" content=\"Asha's portfolio: projects, skills and how to say hello.\">\n  <meta name=\"author\" content=\"Asha\">\n  <title>Asha | Portfolio</title>\n  <link rel=\"stylesheet\" href=\"styles.css\">\n</head>\n<body>\n  <header>\n    <a href=\"#\" class=\"logo\">Asha</a>\n    <nav aria-label=\"Main\">\n      <a href=\"#\">Home</a>\n      <a href=\"#about\">About</a>\n      <a href=\"#projects\">Projects</a>\n      <a href=\"#contact\">Contact</a>\n    </nav>\n  </header>\n  <main>\n    <section id=\"about\">\n      <h1>Hi, I'm Asha</h1>\n      <img src=\"https://picsum.photos/seed/portrait/400/400\" alt=\"Asha smiling at the camera\" width=\"200\">\n      <p>I'm a <strong>beginner web developer</strong> who loves turning ideas into pages. I learn <em>one small step at a time</em>. Peek at my <a href=\"#skills\">skills</a> or <a href=\"#contact\">say hello</a>.</p>\n      <a href=\"about.html\">More about me</a>\n      <h2 id=\"skills\">Skills I'm learning</h2>\n      <ul class=\"skills\">\n        <li><a href=\"https://developer.mozilla.org/en-US/docs/Web/HTML\" target=\"_blank\" rel=\"noopener\">HTML</a></li>\n        <li>CSS</li>\n        <li>Git and GitHub</li>\n        <li>JavaScript</li>\n      </ul>\n      <h3>My learning plan</h3>\n      <ol>\n        <li>Build pages with HTML</li>\n        <li>Style them with CSS</li>\n        <li>Make them interactive with JavaScript</li>\n      </ol>\n    </section>\n    <section id=\"projects\">\n      <h2>Projects</h2>\n      <div class=\"projects\">\n        <article class=\"card\">\n          <h3>Task list app</h3>\n          <p>A to-do list that remembers your tasks. Coming later in this course!</p>\n          <a href=\"#\" class=\"btn\">View project</a>\n        </article>\n        <article class=\"card\">\n          <h3>This portfolio</h3>\n          <p>The site you are looking at, built line by line from scratch.</p>\n          <a href=\"#\" class=\"btn\">View project</a>\n        </article>\n        <article class=\"card\">\n          <h3>Recipe page</h3>\n          <p>My favourite chai recipe as a tidy, printable web page.</p>\n          <a href=\"#\" class=\"btn\">View project</a>\n        </article>\n      </div>\n    </section>\n    <section id=\"contact\">\n      <h2>Say hello</h2>\n      <p>Email me at <a href=\"mailto:asha@example.com\" class=\"btn\">asha@example.com</a></p>\n      <p>Or call me: <a href=\"tel:+15551234567\">+1 555 123 4567</a></p>\n      <p><a href=\"https://github.com\" target=\"_blank\" rel=\"noopener\">Find me on GitHub</a></p>\n    </section>\n  </main>\n  <footer>\n    <p>© 2026 Asha. Built from scratch. <a href=\"#\">Back to top</a></p>\n  </footer>\n</body>\n</html>\n",
+    "styles.css": "*,\n*::before,\n*::after {\n  box-sizing: border-box;\n}\n\n:root {\n  --brand: #6d28d9;\n  --text: #1f2937;\n  --muted: #6b7280;\n  --bg: #faf7ff;\n  --card: #ffffff;\n  --brand-dark: #5b21b6;\n}\n\nheader {\n  display: flex;\n  justify-content: space-between;\n  align-items: center;\n  padding: 0 24px;\n  background: var(--card);\n  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);\n}\n\nnav {\n  display: flex;\n  flex-direction: column;\n  align-items: center;\n  gap: 0.5rem;\n  justify-content: space-between;\n  padding: 1rem 1.5rem;\n  background: var(--card);\n}\n\na {\n  color: var(--brand);\n}\n\n.logo {\n  font-size: 1.5rem;\n  font-weight: 800;\n  text-decoration: none;\n}\n\nbody {\n  margin: 0;\n  font-family: system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif;\n  line-height: 1.6;\n  color: var(--text);\n  background: var(--bg);\n}\n\nh1 {\n  font-size: clamp(1.75rem, 5vw, 2.75rem);\n}\n\nh2 {\n  font-size: clamp(1.375rem, 3vw, 1.75rem);\n}\n\nh1,\nh2 {\n  color: var(--brand);\n}\n\nmain {\n  max-width: 960px;\n  margin: 0 auto;\n  padding: 1rem;\n}\n\n.skills {\n  display: grid;\n  grid-template-columns: repeat(2, 1fr);\n  gap: 0.75rem;\n}\n\n.skills li {\n  background: #ede9fe;\n  padding: 0.5rem 0.75rem;\n  border-radius: 8px;\n  text-align: center;\n}\n\n.skills li:first-child {\n  grid-column: span 2;\n}\n\n.projects {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));\n  gap: 24px;\n}\n\n.card {\n  display: grid;\n  gap: 0.5rem;\n  background: var(--card);\n  padding: 1rem;\n  border: 1px solid #ddd6fe;\n  border-radius: 12px;\n  margin: 0;\n  transition: transform 0.2s ease, box-shadow 0.2s ease;\n}\n\n.card:hover {\n  transform: translateY(-2px);\n  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);\n}\n\n.card p {\n  color: var(--muted);\n}\n\n#contact {\n  display: flex;\n  flex-direction: column;\n  align-items: center;\n  text-align: center;\n}\n\nnav a {\n  text-decoration: none;\n}\n\nnav a:hover {\n  text-decoration: underline;\n}\n\nul {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 12px;\n  padding: 0;\n  list-style: none;\n}\n\nfooter {\n  display: flex;\n  justify-content: center;\n  text-align: center;\n  padding: 24px;\n}\n\n#about li {\n  font-weight: 600;\n}\n\n.card h3 {\n  color: #4c1d95;\n}\n\nfooter p {\n  color: #6b7280;\n}\n\nimg {\n  width: 200px;\n  border-radius: 50%;\n}\n\nsection {\n  margin-bottom: 48px;\n}\n\n.btn {\n  display: block;\n  text-align: center;\n  padding: 12px 24px;\n  background: var(--brand);\n  color: #ffffff;\n  border-radius: 8px;\n  text-decoration: none;\n  font-weight: 600;\n  transition: background 0.2s ease, transform 0.2s ease;\n}\n\n.btn:hover {\n  background: var(--brand-dark);\n}\n\n.btn:focus-visible {\n  outline: 3px solid var(--text);\n  outline-offset: 2px;\n}\n\n.btn:active {\n  transform: translateY(1px);\n}\n\n/* Tablets and up: 768px and wider */\n@media (min-width: 768px) {\n  nav {\n    flex-direction: row;\n    justify-content: space-between;\n    gap: 24px;\n  }\n\n  main {\n    padding: 1.5rem;\n  }\n\n  .skills {\n    grid-template-columns: repeat(4, 1fr);\n  }\n\n  .projects {\n    gap: 2rem;\n  }\n\n  .card {\n    padding: 1.5rem;\n  }\n\n  .btn {\n    display: inline-block;\n  }\n}\n\n/* Big screens: 1200px and wider */\n@media (min-width: 1200px) {\n  main {\n    max-width: 1100px;\n  }\n}\n",
+    "about.html": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <meta name=\"description\" content=\"A little about Asha, a new web developer.\">\n  <title>About | Asha</title>\n  <link rel=\"stylesheet\" href=\"styles.css\">\n</head>\n<body>\n  <header>\n    <nav>\n      <a href=\"index.html\">Home</a>\n      <a href=\"index.html#projects\">Projects</a>\n      <a href=\"index.html#contact\">Contact</a>\n    </nav>\n  </header>\n  <main>\n    <h1>About me</h1>\n    <img src=\"https://picsum.photos/seed/desk/600/400\" alt=\"My desk with a laptop and a cup of chai\" width=\"300\">\n    <p>Hi! I'm learning to build websites, one day at a time.</p>\n    <h2>Fun facts</h2>\n    <ul>\n      <li>I drink too much chai</li>\n      <li>I name my plants</li>\n    </ul>\n  </main>\n  <footer>\n    <p>© 2026 Asha</p>\n  </footer>\n</body>\n</html>\n"
   },
   "solution": {
-    "index.html": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <title>Asha | Portfolio</title>\n  <link rel=\"stylesheet\" href=\"styles.css\">\n</head>\n<body>\n  <header>\n    <nav>\n      <a href=\"#\">Home</a>\n      <a href=\"#about\">About</a>\n      <a href=\"#projects\">Projects</a>\n      <a href=\"#contact\">Contact</a>\n    </nav>\n  </header>\n\n  <main>\n    <section id=\"about\">\n      <h1>Hi, I'm Asha</h1>\n      <p>I'm learning web development one day at a time, and this site is where I show what I build.</p>\n      <h2>Skills I'm learning</h2>\n      <ul class=\"skills\">\n        <li>HTML</li>\n        <li>CSS</li>\n        <li>Flexbox</li>\n        <li>Responsive design</li>\n      </ul>\n      <img class=\"portrait\" src=\"https://picsum.photos/seed/portrait/400/400\" alt=\"Portrait of Asha\">\n    </section>\n\n    <section id=\"projects\">\n      <h2>Projects</h2>\n      <div class=\"projects\">\n        <article class=\"card\">\n          <img src=\"https://picsum.photos/seed/weather/600/400\" alt=\"Weather app showing a sunny forecast\" loading=\"lazy\">\n          <h3>Weather app</h3>\n          <p>Shows today's forecast for any city you type in.</p>\n          <a href=\"#\">View project</a>\n        </article>\n        <article class=\"card\">\n          <img src=\"https://picsum.photos/seed/recipes/600/400\" alt=\"A table full of home-cooked dishes\" loading=\"lazy\">\n          <h3>Recipe book</h3>\n          <p>A collection of my family's favourite recipes.</p>\n          <a href=\"#\">View project</a>\n        </article>\n        <article class=\"card\">\n          <img src=\"https://picsum.photos/seed/tasks/600/400\" alt=\"A notebook with a hand-written to-do list\" loading=\"lazy\">\n          <h3>Task list</h3>\n          <p>A simple to-do list that remembers your tasks.</p>\n          <a href=\"#\">View project</a>\n        </article>\n      </div>\n    </section>\n\n    <section id=\"contact\">\n      <h2>Contact</h2>\n      <p>Want to work together or just say hi? Send me an email.</p>\n      <a class=\"btn\" href=\"mailto:asha@example.com\">Email me</a>\n    </section>\n  </main>\n\n  <footer>\n    <p>© 2025 Asha</p>\n  </footer>\n</body>\n</html>\n",
-    "styles.css": "*, *::before, *::after {\n  box-sizing: border-box;\n}\n\n:root {\n  --brand: #6d28d9;\n  --text: #1c1830;\n  --bg: #faf9ff;\n  --card: #ffffff;\n}\n\nbody {\n  margin: 0;\n  font-family: system-ui, sans-serif;\n  color: var(--text);\n  background: var(--bg);\n  line-height: 1.6;\n}\n\nh1 {\n  font-size: clamp(1.75rem, 5vw, 2.75rem);\n}\n\nh2 {\n  font-size: clamp(1.375rem, 3vw, 1.75rem);\n}\n\nimg {\n  max-width: 100%;\n  height: auto;\n  display: block;\n}\n\n.portrait {\n  width: 160px;\n  border-radius: 50%;\n}\n\nheader {\n  background: #f6f3ff;\n}\n\nnav {\n  display: flex;\n  flex-direction: column;\n  align-items: center;\n  gap: 0.5rem;\n  padding: 1rem 1.5rem;\n}\n\na {\n  color: var(--brand);\n}\n\nmain {\n  max-width: 960px;\n  margin: 0 auto;\n  padding: 1rem;\n}\n\n.skills {\n  display: grid;\n  grid-template-columns: repeat(2, 1fr);\n  gap: 0.75rem;\n  list-style: none;\n  padding: 0;\n}\n\n.skills li {\n  background: #ede9fe;\n  padding: 0.5rem 0.75rem;\n  border-radius: 8px;\n  text-align: center;\n}\n\n.projects {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));\n  gap: 1.5rem;\n}\n\n.card {\n  display: grid;\n  gap: 0.5rem;\n  padding: 1rem;\n  border-radius: 12px;\n  background: var(--card);\n  box-shadow: 0 2px 8px rgba(0,0,0,0.08);\n  transition: transform 0.2s;\n}\n\n.card:hover {\n  transform: translateY(-2px);\n}\n\n.card img {\n  width: 100%;\n  aspect-ratio: 3 / 2;\n  object-fit: cover;\n  border-radius: 8px;\n}\n\n.btn {\n  display: block;\n  text-align: center;\n  padding: 10px 18px;\n  border-radius: 8px;\n  background: var(--brand);\n  color: #fff;\n  text-decoration: none;\n}\n\n.btn:hover {\n  opacity: 0.9;\n}\n\n/* Tablets and up: 768px and wider */\n@media (min-width: 768px) {\n  nav {\n    flex-direction: row;\n    justify-content: space-between;\n  }\n\n  main {\n    padding: 1.5rem;\n  }\n\n  .skills {\n    grid-template-columns: repeat(4, 1fr);\n  }\n\n  .projects {\n    gap: 2rem;\n  }\n\n  .card {\n    padding: 1.5rem;\n  }\n\n  .btn {\n    display: inline-block;\n  }\n\n  .portrait {\n    width: 240px;\n  }\n}\n\n/* Big screens: 1200px and wider */\n@media (min-width: 1200px) {\n  main {\n    max-width: 1100px;\n  }\n}\n"
-  }
+    "index.html": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <meta name=\"description\" content=\"Asha's portfolio: projects, skills and how to say hello.\">\n  <meta name=\"author\" content=\"Asha\">\n  <title>Asha | Portfolio</title>\n  <link rel=\"stylesheet\" href=\"styles.css\">\n</head>\n<body>\n  <header>\n    <a href=\"#\" class=\"logo\">Asha</a>\n    <nav aria-label=\"Main\">\n      <a href=\"#\">Home</a>\n      <a href=\"#about\">About</a>\n      <a href=\"#projects\">Projects</a>\n      <a href=\"#contact\">Contact</a>\n    </nav>\n  </header>\n  <main>\n    <section id=\"about\">\n      <h1>Hi, I'm Asha</h1>\n      <img class=\"portrait\" src=\"https://picsum.photos/seed/portrait/400/400\" alt=\"Asha smiling at the camera\" width=\"200\">\n      <p>I'm a <strong>beginner web developer</strong> who loves turning ideas into pages. I learn <em>one small step at a time</em>. Peek at my <a href=\"#skills\">skills</a> or <a href=\"#contact\">say hello</a>.</p>\n      <a href=\"about.html\">More about me</a>\n      <h2 id=\"skills\">Skills I'm learning</h2>\n      <ul class=\"skills\">\n        <li><a href=\"https://developer.mozilla.org/en-US/docs/Web/HTML\" target=\"_blank\" rel=\"noopener\">HTML</a></li>\n        <li>CSS</li>\n        <li>Git and GitHub</li>\n        <li>JavaScript</li>\n      </ul>\n      <h3>My learning plan</h3>\n      <ol>\n        <li>Build pages with HTML</li>\n        <li>Style them with CSS</li>\n        <li>Make them interactive with JavaScript</li>\n      </ol>\n    </section>\n    <section id=\"projects\">\n      <h2>Projects</h2>\n      <div class=\"projects\">\n        <article class=\"card\">\n          <img src=\"https://picsum.photos/seed/tasks/600/400\" alt=\"A notebook with a hand-written to-do list\" loading=\"lazy\">\n          <h3>Task list app</h3>\n          <p>A to-do list that remembers your tasks. Coming later in this course!</p>\n          <a href=\"#\" class=\"btn\">View project</a>\n        </article>\n        <article class=\"card\">\n          <img src=\"https://picsum.photos/seed/portfolio/600/400\" alt=\"A laptop showing a colourful portfolio website\" loading=\"lazy\">\n          <h3>This portfolio</h3>\n          <p>The site you are looking at, built line by line from scratch.</p>\n          <a href=\"#\" class=\"btn\">View project</a>\n        </article>\n        <article class=\"card\">\n          <img src=\"https://picsum.photos/seed/recipes/600/400\" alt=\"A cup of masala chai next to a handwritten recipe\" loading=\"lazy\">\n          <h3>Recipe page</h3>\n          <p>My favourite chai recipe as a tidy, printable web page.</p>\n          <a href=\"#\" class=\"btn\">View project</a>\n        </article>\n      </div>\n    </section>\n    <section id=\"contact\">\n      <h2>Say hello</h2>\n      <p>Email me at <a href=\"mailto:asha@example.com\" class=\"btn\">asha@example.com</a></p>\n      <p>Or call me: <a href=\"tel:+15551234567\">+1 555 123 4567</a></p>\n      <p><a href=\"https://github.com\" target=\"_blank\" rel=\"noopener\">Find me on GitHub</a></p>\n    </section>\n  </main>\n  <footer>\n    <p>© 2026 Asha. Built from scratch. <a href=\"#\">Back to top</a></p>\n  </footer>\n</body>\n</html>\n",
+    "styles.css": "*,\n*::before,\n*::after {\n  box-sizing: border-box;\n}\n\n:root {\n  --brand: #6d28d9;\n  --text: #1f2937;\n  --muted: #6b7280;\n  --bg: #faf7ff;\n  --card: #ffffff;\n  --brand-dark: #5b21b6;\n}\n\nheader {\n  display: flex;\n  justify-content: space-between;\n  align-items: center;\n  padding: 0 24px;\n  background: var(--card);\n  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);\n}\n\nnav {\n  display: flex;\n  flex-direction: column;\n  align-items: center;\n  gap: 0.5rem;\n  justify-content: space-between;\n  padding: 1rem 1.5rem;\n  background: var(--card);\n}\n\na {\n  color: var(--brand);\n}\n\n.logo {\n  font-size: 1.5rem;\n  font-weight: 800;\n  text-decoration: none;\n}\n\nbody {\n  margin: 0;\n  font-family: system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif;\n  line-height: 1.6;\n  color: var(--text);\n  background: var(--bg);\n}\n\nh1 {\n  font-size: clamp(1.75rem, 5vw, 2.75rem);\n}\n\nh2 {\n  font-size: clamp(1.375rem, 3vw, 1.75rem);\n}\n\nh1,\nh2 {\n  color: var(--brand);\n}\n\nmain {\n  max-width: 960px;\n  margin: 0 auto;\n  padding: 1rem;\n}\n\n.skills {\n  display: grid;\n  grid-template-columns: repeat(2, 1fr);\n  gap: 0.75rem;\n}\n\n.skills li {\n  background: #ede9fe;\n  padding: 0.5rem 0.75rem;\n  border-radius: 8px;\n  text-align: center;\n}\n\n.skills li:first-child {\n  grid-column: span 2;\n}\n\n.projects {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));\n  gap: 24px;\n}\n\n.card {\n  display: grid;\n  gap: 0.5rem;\n  background: var(--card);\n  padding: 1rem;\n  border: 1px solid #ddd6fe;\n  border-radius: 12px;\n  margin: 0;\n  transition: transform 0.2s ease, box-shadow 0.2s ease;\n}\n\n.card:hover {\n  transform: translateY(-2px);\n  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);\n}\n\n.card img {\n  width: 100%;\n  aspect-ratio: 3 / 2;\n  object-fit: cover;\n  border-radius: 8px;\n}\n\n.card p {\n  color: var(--muted);\n}\n\n#contact {\n  display: flex;\n  flex-direction: column;\n  align-items: center;\n  text-align: center;\n}\n\nnav a {\n  text-decoration: none;\n}\n\nnav a:hover {\n  text-decoration: underline;\n}\n\nul {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 12px;\n  padding: 0;\n  list-style: none;\n}\n\nfooter {\n  display: flex;\n  justify-content: center;\n  text-align: center;\n  padding: 24px;\n}\n\n#about li {\n  font-weight: 600;\n}\n\n.card h3 {\n  color: #4c1d95;\n}\n\nfooter p {\n  color: #6b7280;\n}\n\nimg {\n  max-width: 100%;\n  height: auto;\n  display: block;\n}\n\n.portrait {\n  width: 160px;\n  border-radius: 50%;\n}\n\nsection {\n  margin-bottom: 48px;\n}\n\n.btn {\n  display: block;\n  text-align: center;\n  padding: 12px 24px;\n  background: var(--brand);\n  color: #ffffff;\n  border-radius: 8px;\n  text-decoration: none;\n  font-weight: 600;\n  transition: background 0.2s ease, transform 0.2s ease;\n}\n\n.btn:hover {\n  background: var(--brand-dark);\n}\n\n.btn:focus-visible {\n  outline: 3px solid var(--text);\n  outline-offset: 2px;\n}\n\n.btn:active {\n  transform: translateY(1px);\n}\n\n/* Tablets and up: 768px and wider */\n@media (min-width: 768px) {\n  nav {\n    flex-direction: row;\n    justify-content: space-between;\n    gap: 24px;\n  }\n\n  main {\n    padding: 1.5rem;\n  }\n\n  .skills {\n    grid-template-columns: repeat(4, 1fr);\n  }\n\n  .projects {\n    gap: 2rem;\n  }\n\n  .card {\n    padding: 1.5rem;\n  }\n\n  .btn {\n    display: inline-block;\n  }\n\n  .portrait {\n    width: 240px;\n  }\n}\n\n/* Big screens: 1200px and wider */\n@media (min-width: 1200px) {\n  main {\n    max-width: 1100px;\n  }\n}\n",
+    "about.html": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <meta name=\"description\" content=\"A little about Asha, a new web developer.\">\n  <title>About | Asha</title>\n  <link rel=\"stylesheet\" href=\"styles.css\">\n</head>\n<body>\n  <header>\n    <nav>\n      <a href=\"index.html\">Home</a>\n      <a href=\"index.html#projects\">Projects</a>\n      <a href=\"index.html#contact\">Contact</a>\n    </nav>\n  </header>\n  <main>\n    <h1>About me</h1>\n    <img src=\"https://picsum.photos/seed/desk/600/400\" alt=\"My desk with a laptop and a cup of chai\" width=\"300\">\n    <p>Hi! I'm learning to build websites, one day at a time.</p>\n    <h2>Fun facts</h2>\n    <ul>\n      <li>I drink too much chai</li>\n      <li>I name my plants</li>\n    </ul>\n  </main>\n  <footer>\n    <p>© 2026 Asha</p>\n  </footer>\n</body>\n</html>\n"
+  },
+  "practice": [
+    {
+      "id": "object-fit-cover",
+      "question": "Which `object-fit` value fills the frame and trims the edges, like a phone wallpaper?",
+      "options": [
+        "fill",
+        "contain",
+        "cover"
+      ],
+      "answer": 2,
+      "explain": "cover fills the whole frame and trims what doesn't fit. contain shows the whole photo with empty bars, and fill stretches it, squishing faces.",
+      "level": "easy",
+      "ask": "during"
+    },
+    {
+      "id": "max-width-img",
+      "question": "What does `max-width: 100%` do to an image?",
+      "options": [
+        "Always stretches it to fill the box",
+        "Lets it shrink to fit its box, but never grow past its real size",
+        "Crops it into a square",
+        "Hides it on phones"
+      ],
+      "answer": 1,
+      "explain": "max width 100 percent means never wider than your box. A big photo shrinks to fit, and a small one stays small instead of being stretched.",
+      "level": "easy",
+      "ask": "recap"
+    },
+    {
+      "id": "aspect-ratio",
+      "question": "What shape do the card photos get?",
+      "code": ".card img {\n  width: 100%;\n  aspect-ratio: 3 / 2;\n}",
+      "options": [
+        "3 wide for every 2 tall",
+        "Exactly 3px by 2px",
+        "A perfect square",
+        "2 wide for every 3 tall"
+      ],
+      "answer": 0,
+      "explain": "aspect ratio is width over height. 3 slash 2 means 3 units wide for every 2 tall, a landscape shape, at any size. It's not pixels.",
+      "level": "easy",
+      "ask": "during"
+    },
+    {
+      "id": "height-auto",
+      "question": "Why does the image safety rule include `height: auto`?",
+      "options": [
+        "It makes every image taller",
+        "It centres the image in its box",
+        "It hides broken images",
+        "The height shrinks with the width, so the picture keeps its shape"
+      ],
+      "answer": 3,
+      "explain": "When max width shrinks an image, height auto shrinks the height by the same amount. Without it, a height set in HTML could leave the photo stretched like a funhouse mirror.",
+      "level": "medium"
+    },
+    {
+      "id": "display-block-gap",
+      "question": "What does `display: block` on images get rid of?",
+      "options": [
+        "The image's border",
+        "Its alt text",
+        "The little gap below it, left for letters like g and y",
+        "Its rounded corners"
+      ],
+      "answer": 2,
+      "explain": "Images are inline by default, so they sit on a text line like a big letter, with room below for letters that hang down. display block removes that mystery gap.",
+      "level": "medium",
+      "ask": "recap"
+    },
+    {
+      "id": "card-img-selector",
+      "question": "Why write `.card img` here instead of just `img`?",
+      "code": ".card img {\n  width: 100%;\n}",
+      "options": [
+        "So only card photos fill the card; the portrait is left alone",
+        "Because a plain img selector doesn't work",
+        "Because it loads faster",
+        "To give the photo a border"
+      ],
+      "answer": 0,
+      "explain": "The space means an img inside a card. Only card photos stretch to the full width, and your portrait in the About section keeps its own size.",
+      "level": "medium",
+      "ask": "during"
+    },
+    {
+      "id": "no-width-100",
+      "question": "Why not put `width: 100%` in the rule for every image?",
+      "options": [
+        "width doesn't work on images",
+        "It would stretch small icons into blurry giants",
+        "It would hide every alt text",
+        "It breaks CSS Grid"
+      ],
+      "answer": 1,
+      "explain": "width 100 percent forces every image to fill its box, so a tiny icon gets blown up and blurry. max width only stops big images from spilling out.",
+      "level": "hard"
+    },
+    {
+      "id": "squished-photos",
+      "question": "Faces in these card photos look squished. Which change fixes it?",
+      "code": ".card img {\n  width: 100%;\n  aspect-ratio: 3 / 2;\n  object-fit: fill;\n}",
+      "options": [
+        "Change 3 / 2 to 1 / 1",
+        "Remove width: 100%",
+        "Change fill to cover",
+        "Add display: block"
+      ],
+      "answer": 2,
+      "explain": "fill stretches the photo to the frame's shape, which squishes faces. cover fills the frame and trims the edges instead. Changing the shape just squishes them differently.",
+      "level": "hard",
+      "ask": "recap"
+    }
+  ]
 }

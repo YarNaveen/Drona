@@ -1,0 +1,567 @@
+{
+  "subject": "html",
+  "id": "html-characters-and-encoding",
+  "title": "Special Characters & Encoding",
+  "order": 21,
+  "blurb": "Show <, ©, ₹ and 🎉 safely, tell the browser your language, and send spaces in a web address.",
+  "topics": [
+    {
+      "id": "html-entities",
+      "title": "Entities: writing characters HTML would misread",
+      "covers": ["HTML Entities"],
+      "level": "beginner",
+      "minutes": 8,
+      "intro": "Some characters mean something special to HTML. A < starts a tag, so if you want to show a real < on the page, you need a code for it. These codes are called entities: they start with & and end with ;.",
+      "analogy": {
+        "icon": "🎭",
+        "title": "A costume for a character",
+        "text": "Imagine Ravi wants to walk through the school gate, but the guard only lets teachers in. So Ravi wears a disguise. Entities are disguises: &lt; is a < in costume, so the browser lets it through as plain text instead of treating it as the start of a tag."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "How an entity is built",
+          "html": "<div class='w'><div class='e'><b class='a'>&amp;</b><b class='n'>lt</b><b class='s'>;</b></div><div class='lbls'><span class='la'>starts with &amp;</span><span class='ln'>a name or #number</span><span class='ls'>ends with ;</span></div><div class='res'>▼ the browser shows</div><div class='out'>&lt;</div></div>",
+          "css": "body{margin:0;font:14px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.w{text-align:center}.e{display:flex;gap:6px;justify-content:center}.e b{font:700 30px ui-monospace,monospace;padding:10px 18px;border-radius:12px}.a{background:#ffe7a8}.n{background:#e6defe;color:#5a3fd6}.s{background:#c9f3ea;color:#129b84}.lbls{display:flex;gap:10px;justify-content:center;margin-top:8px;font-size:12px}.lbls span{padding:4px 8px;border-radius:8px;background:#fff;border:1px solid #ddd}.res{margin:12px 0 6px;color:#888}.out{display:inline-block;font:700 40px system-ui;background:#fff;border:3px solid #22c3a6;border-radius:14px;padding:6px 26px}",
+          "caption": "&, then a name (or #number), then ; turns into one character.",
+          "height": 240
+        },
+        {
+          "kind": "example",
+          "heading": "Showing a tag as text",
+          "html": "<p>To make a paragraph, write &lt;p&gt;.</p>\n<p>Fish &amp; chips cost &#8377;120.</p>\n<p>Asha&nbsp;Sharma never splits across lines.</p>",
+          "css": "p { font: 18px system-ui; }",
+          "explain": "&lt; and &gt; show angle brackets instead of starting a tag. &amp; shows an ampersand. &#8377; is the rupee sign by number. &nbsp; is a space that never breaks a line.",
+          "notes": [
+            { "line": 1, "text": "&lt; and &gt; = < and >" },
+            { "line": 2, "text": "&amp; = &, &#8377; = ₹ by number" },
+            { "line": 3, "text": "&nbsp; keeps two words together" }
+          ]
+        },
+        {
+          "kind": "table",
+          "heading": "The entities you'll actually use",
+          "columns": ["Shows", "Name", "Number", "When"],
+          "rows": [
+            ["<", "&lt;", "&#60;", "showing code on a page"],
+            [">", "&gt;", "&#62;", "showing code on a page"],
+            ["&", "&amp;", "&#38;", "any & in text or a link"],
+            ["\"", "&quot;", "&#34;", "a quote inside an attribute"],
+            ["(non-breaking space)", "&nbsp;", "&#160;", "keep 10 km or Mr. Rao together"],
+            ["©", "&copy;", "&#169;", "footers"]
+          ]
+        },
+        {
+          "kind": "text",
+          "heading": "Names or numbers?",
+          "body": "Every entity has a number, like `&#169;`. Popular ones also have a name, like `&copy;`. Names are easier to remember; numbers work for every character, even ones with no name.\n\nYou can also write the number in hexadecimal with an x: `&#x20B9;` is the same rupee sign as `&#8377;`."
+        },
+        {
+          "kind": "compare",
+          "heading": "Many spaces vs one",
+          "left": { "label": "Typed spaces", "code": "<p>Ravi      Kumar</p>", "note": "HTML squashes many spaces into one. You see: Ravi Kumar" },
+          "right": { "label": "Non-breaking spaces", "code": "<p>Ravi&nbsp;&nbsp;&nbsp;Kumar</p>", "note": "Each &nbsp; is kept. But for real spacing, use CSS padding or margin." }
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "Entity names are case sensitive. &copy; gives ©, but &COPY; may just sit there looking confused. Lowercase is the safe habit."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "<p>Use the <b> tag for bold.</p>",
+          "right": "<p>Use the &lt;b&gt; tag for bold.</p>",
+          "why": "The browser sees a real <b> tag and makes the rest of the sentence bold instead of showing the text <b>."
+        },
+        {
+          "wrong": "<p>Price &copy 2026</p>",
+          "right": "<p>Price &copy; 2026</p>",
+          "why": "Always finish an entity with the semicolon. Without it, some entities still work by luck and others don't."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "What does &lt; show on the page?",
+          "options": ["<", ">", "&", "a space"],
+          "answer": 0,
+          "explain": "lt means less than: the < sign."
+        },
+        {
+          "question": "Why use &nbsp; between 10 and km?",
+          "options": ["It makes the text bold", "So 10 and km never get split onto two lines", "It adds a link", "Browsers need it for numbers"],
+          "answer": 1,
+          "explain": "A non-breaking space glues the two words together when the line wraps."
+        }
+      ],
+      "tryIt": {
+        "task": "Make the page show exactly: <h1> is the biggest heading & © Meera 2026. Use entities for <, >, & and ©.",
+        "html": "<p>Write it here</p>",
+        "css": "p { font: 18px system-ui; }"
+      },
+      "remember": "& starts it, ; ends it: &lt; &gt; &amp; let HTML's own characters show as text.",
+      "related": ["html-symbols", "html-character-sets", "html-computercode"]
+    },
+    {
+      "id": "html-symbols",
+      "title": "Symbols: ₹, €, ×, → and friends",
+      "covers": ["HTML Symbols"],
+      "level": "beginner",
+      "minutes": 6,
+      "intro": "Your keyboard has maybe a hundred keys, but the world has thousands of symbols: currency signs, maths signs, arrows, Greek letters. Entities let you write any of them, even when you can't type them.",
+      "analogy": {
+        "icon": "🔢",
+        "title": "Seat numbers in a stadium",
+        "text": "Every seat in a cricket stadium has a number. Tell the usher 'seat 8377' and you get exactly that seat. Every symbol has a number too, and &#8377; takes you straight to the rupee sign."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "A box of symbols",
+          "html": "<div class='g'><div class='c m'><b>₹</b><i>&amp;#8377;</i></div><div class='c m'><b>€</b><i>&amp;euro;</i></div><div class='c x'><b>×</b><i>&amp;times;</i></div><div class='c x'><b>÷</b><i>&amp;divide;</i></div><div class='c a'><b>→</b><i>&amp;rarr;</i></div><div class='c a'><b>↑</b><i>&amp;uarr;</i></div><div class='c p'><b>π</b><i>&amp;pi;</i></div><div class='c p'><b>Ω</b><i>&amp;Omega;</i></div></div><div class='k'><span class='m'>money</span><span class='x'>maths</span><span class='a'>arrows</span><span class='p'>Greek</span></div>",
+          "css": "body{margin:0;font:13px system-ui;display:grid;place-items:center;align-content:center;gap:10px;height:100vh;background:#faf8ff}.g{display:grid;grid-template-columns:repeat(4,90px);gap:8px}.c{background:#fff;border-radius:12px;padding:8px;text-align:center;border:2px solid}.c b{display:block;font-size:28px}.c i{font:12px ui-monospace,monospace;font-style:normal;color:#555}.m{border-color:#ffb547}.x{border-color:#7c5cff}.a{border-color:#22c3a6}.p{border-color:#ff6b8b}.k{display:flex;gap:8px}.k span{padding:2px 10px;border-radius:99px;border:2px solid}",
+          "caption": "Each symbol and the code that draws it.",
+          "height": 260
+        },
+        {
+          "kind": "example",
+          "heading": "A price tag with symbols",
+          "html": "<p>Mango &times; 3 = &#8377;150</p>\n<p>Next page &rarr;</p>\n<p>Area = &pi; r&sup2;</p>\n<p>&euro;10 &asymp; &#8377;900</p>",
+          "css": "p { font: 20px system-ui; margin: 6px 0; }",
+          "notes": [
+            { "line": 1, "text": "&times; is a real multiply sign, not the letter x" },
+            { "line": 3, "text": "&sup2; makes a small raised 2" },
+            { "line": 4, "text": "&asymp; means roughly equal" }
+          ]
+        },
+        {
+          "kind": "table",
+          "heading": "Handy symbols",
+          "columns": ["Symbol", "Code", "Meaning"],
+          "rows": [
+            ["₹", "&#8377;", "Indian rupee"],
+            ["€ £ ¥", "&euro; &pound; &yen;", "euro, pound, yen"],
+            ["× ÷ ±", "&times; &divide; &plusmn;", "multiply, divide, plus-minus"],
+            ["≤ ≥ ≠", "&le; &ge; &ne;", "less/greater or equal, not equal"],
+            ["← → ↑ ↓", "&larr; &rarr; &uarr; &darr;", "arrows"],
+            ["° ™ ®", "&deg; &trade; &reg;", "degrees, trademark, registered"]
+          ]
+        },
+        {
+          "kind": "text",
+          "heading": "Do I even need the code?",
+          "body": "If your page is saved as UTF-8 (it should be), you can paste ₹ or → straight into the HTML and it works.\n\nCodes are still useful when you can't type the symbol, when you want the source to be crystal clear (× vs x is hard to see), or when someone else's editor might mangle it."
+        },
+        {
+          "kind": "compare",
+          "heading": "Letter x vs times sign",
+          "left": { "label": "Letter x", "code": "<p>4 x 5 = 20</p>", "note": "Looks almost right, but a screen reader says \"4 ex 5\"." },
+          "right": { "label": "Real symbol", "code": "<p>4 &times; 5 = 20</p>", "note": "A proper multiply sign that reads as \"times\"." }
+        },
+        {
+          "kind": "note",
+          "tone": "tip",
+          "text": "Forgot a code? Search for the symbol's Unicode number (like U+20B9 for ₹). Turn the hex after U+ into &#x20B9; and you're done."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "<p>Temperature: 30 &deg C</p>",
+          "right": "<p>Temperature: 30&deg;C</p>",
+          "why": "The semicolon is part of the code. Leave it out and you may see the raw text &deg instead of °."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Which code shows a right arrow?",
+          "options": ["&rarr;", "&right;", "&arrow;", "&ra;"],
+          "answer": 0,
+          "explain": "rarr is short for right arrow. larr, uarr and darr are its siblings."
+        },
+        {
+          "question": "&#8377; and &#x20B9; both show ₹. Why?",
+          "options": ["One is a typo", "They're the same number, written in decimal and in hexadecimal", "The second only works in Chrome", "x means bold"],
+          "answer": 1,
+          "explain": "8377 in decimal is 20B9 in hex. The x tells the browser the number is hex."
+        }
+      ],
+      "tryIt": {
+        "task": "Build a mini shop sign: Samosa × 2 = ₹40, then a line '30°C today ↑'. Use codes for ×, ₹, ° and ↑.",
+        "html": "<p>Samosa x 2 = Rs 40</p>\n<p>30 C today</p>",
+        "css": "p { font: 22px system-ui; }"
+      },
+      "remember": "Every symbol has a number; &#number; or a friendly &name; prints it.",
+      "related": ["html-entities", "html-emojis", "html-character-sets"]
+    },
+    {
+      "id": "html-emojis",
+      "title": "Emojis in HTML",
+      "covers": ["HTML Emojis"],
+      "level": "beginner",
+      "minutes": 6,
+      "intro": "Emojis aren't pictures, they're characters, just like the letter A. That means you can type them into your HTML, size them with font-size, and they never need an image file.",
+      "analogy": {
+        "icon": "🔤",
+        "title": "Letters that happen to be little faces",
+        "text": "To the computer, 😀 is just another letter in a very big alphabet. Your phone and laptop each draw that letter in their own style, the way different fonts draw an A differently."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "An emoji is a character",
+          "html": "<div class='r'><div class='b'><span class='big'>A</span><i>U+0041</i></div><div class='b'><span class='big'>₹</span><i>U+20B9</i></div><div class='b hi'><span class='big'>😀</span><i>U+1F600</i></div></div><p>all three are just numbers in one giant alphabet</p>",
+          "css": "body{margin:0;font:14px system-ui;display:grid;place-items:center;align-content:center;height:100vh;background:#fff8ec}.r{display:flex;gap:14px}.b{background:#fff;border:2px solid #7c5cff;border-radius:14px;padding:10px 18px;text-align:center}.hi{border-color:#ffb547;background:#fff3d6}.big{display:block;font-size:44px;line-height:1.2}.b i{font:12px ui-monospace,monospace;font-style:normal;color:#666}p{color:#555;margin-top:12px}",
+          "caption": "Letters, symbols and emojis all live in Unicode with a number."
+        },
+        {
+          "kind": "example",
+          "heading": "Three ways to add an emoji",
+          "html": "<p>Typed: 🎉 Party time!</p>\n<p>By number: &#127881; Party time!</p>\n<p class=\"big\">🏏</p>",
+          "css": "p { font: 18px system-ui; }\n.big { font-size: 64px; margin: 0; }",
+          "explain": "Paste the emoji, or write its number. Because it's text, font-size makes it bigger.",
+          "notes": [
+            { "line": 1, "text": "Just paste it in" },
+            { "line": 2, "text": "&#127881; is 🎉 by number" },
+            { "line": 3, "text": "Sized with CSS like any text" }
+          ]
+        },
+        {
+          "kind": "text",
+          "heading": "Why they work",
+          "body": "Emojis need your page to use UTF-8, which every modern page should declare with `<meta charset=\"UTF-8\">`. Without it, 🎉 can turn into strange symbols like ðŸŽ‰.\n\nThe same emoji looks different on Android, iPhone and Windows, because each draws its own version. The meaning stays the same."
+        },
+        {
+          "kind": "compare",
+          "heading": "Decoration vs meaning",
+          "left": { "label": "Emoji alone", "code": "<button>🗑️</button>", "note": "A screen reader may say \"wastebasket\", or nothing helpful." },
+          "right": { "label": "Emoji with a label", "code": "<button aria-label=\"Delete task\">🗑️</button>", "note": "Everyone knows the button deletes a task." }
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "Screen readers read emojis out loud by their names. Five 🔥🔥🔥🔥🔥 in a row becomes \"fire fire fire fire fire\". Use them like chilli in food: a little is lovely."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "<head>\n  <title>Party 🎉</title>\n</head>",
+          "right": "<head>\n  <meta charset=\"UTF-8\">\n  <title>Party 🎉</title>\n</head>",
+          "why": "Without UTF-8 declared, the browser may guess a different encoding and show garbage instead of the emoji."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "How do you make an emoji bigger?",
+          "options": ["width attribute", "font-size in CSS", "zoom tag", "You can't"],
+          "answer": 1,
+          "explain": "Emojis are text characters, so font-size scales them."
+        },
+        {
+          "question": "Why does 😀 look different on two phones?",
+          "options": ["One phone is broken", "Each system draws its own emoji design for the same character", "The HTML is wrong", "Emojis are random"],
+          "answer": 1,
+          "explain": "The character is the same; the drawing comes from the device's emoji font."
+        }
+      ],
+      "tryIt": {
+        "task": "Make a weather card: a giant ☀️ (80px), then 'Pune 32°C' below it. Then try writing the sun by number: &#9728;.",
+        "html": "<div class=\"card\">\n  <p class=\"icon\">?</p>\n  <p>Pune 32&deg;C</p>\n</div>",
+        "css": ".card { font: 20px system-ui; text-align: center; }\n.icon { margin: 0; }"
+      },
+      "remember": "Emojis are characters: paste them, size them with font-size, and keep UTF-8 on.",
+      "related": ["html-symbols", "html-character-sets"]
+    },
+    {
+      "id": "html-character-sets",
+      "title": "Character sets and UTF-8",
+      "covers": ["HTML Character Sets"],
+      "level": "intermediate",
+      "minutes": 8,
+      "day": 2,
+      "intro": "Computers only store numbers. A character set is the agreed list that says which number is which letter. Today the whole web uses UTF-8, which has room for every script on Earth: English, Hindi, Tamil, Chinese and emojis.",
+      "analogy": {
+        "icon": "📖",
+        "title": "A codebook between two friends",
+        "text": "Asha and Kabir pass secret notes where 1 means A, 2 means B. It works only if both use the same codebook. If Kabir uses a different book, the note turns into nonsense. The charset line in your HTML tells the browser which codebook you used."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "From number to letter",
+          "html": "<div class='f'><div class='b n'>01000001<small>bytes in the file</small></div><span class='ar'>▶</span><div class='b c'>UTF-8<small>the codebook</small></div><span class='ar'>▶</span><div class='b l'>A<small>what you see</small></div></div><div class='f'><div class='b n'>E0 A4 A8<small>3 bytes</small></div><span class='ar'>▶</span><div class='b c'>UTF-8</div><span class='ar'>▶</span><div class='b l'>न</div></div>",
+          "css": "body{margin:0;font:14px system-ui;display:grid;place-items:center;align-content:center;gap:14px;height:100vh;background:#faf8ff}.f{display:flex;align-items:center;gap:10px}.b{min-width:110px;text-align:center;padding:10px;border-radius:12px;font:700 18px ui-monospace,monospace}.b small{display:block;font:12px system-ui;color:#555;margin-top:2px}.n{background:#e8f0ff}.c{background:#e6defe;color:#5a3fd6}.l{background:#c9f3ea;font-size:26px}.ar{color:#ffb547;font-size:20px}",
+          "caption": "UTF-8 turns stored bytes back into the right letters, from A to Hindi न.",
+          "height": 240
+        },
+        {
+          "kind": "example",
+          "heading": "Declare it once, first thing in head",
+          "html": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <title>Namaste</title>\n</head>\n<body>\n  <p>Hello · नमस्ते · வணக்கம் · 你好 · 👋</p>\n</body>\n</html>",
+          "css": "p { font: 22px system-ui; }",
+          "explain": "With UTF-8 declared, many scripts and an emoji sit happily in one line.",
+          "notes": [
+            { "line": 4, "text": "The very first thing inside head" },
+            { "line": 8, "text": "Every script works in UTF-8" }
+          ]
+        },
+        {
+          "kind": "steps",
+          "heading": "A short history",
+          "items": [
+            { "label": "ASCII (1960s)", "detail": "128 characters: English letters, digits, punctuation. No ₹, no é, no Hindi." },
+            { "label": "Many local sets", "detail": "Each region made its own 256-character set (like ISO-8859-1 for Western Europe). Pages broke when sets got mixed up." },
+            { "label": "Unicode", "detail": "One giant numbered list for every character in every language, plus emojis." },
+            { "label": "UTF-8", "detail": "A clever way to store Unicode: 1 byte for English, up to 4 for others. Now used by almost every website." }
+          ]
+        },
+        {
+          "kind": "table",
+          "heading": "Character sets compared",
+          "columns": ["Set", "Characters", "Use today?"],
+          "rows": [
+            ["ASCII", "128", "Inside UTF-8 (first 128 are the same)"],
+            ["ISO-8859-1", "256", "Old pages only"],
+            ["Windows-1252", "256", "Old pages only"],
+            ["UTF-8", "Over a million possible", "Yes, always"]
+          ]
+        },
+        {
+          "kind": "text",
+          "heading": "Mojibake: when the codebook is wrong",
+          "body": "If the file is saved as UTF-8 but the browser reads it with another set, you get mojibake: café shows as cafÃ©, and ₹ shows as â‚¹.\n\nThe fix has two parts: save files as UTF-8 in your editor (VS Code does by default) and put `<meta charset=\"UTF-8\">` in the first 1024 bytes of the page, so near the top of head."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "Mojibake is a Japanese word meaning roughly \"character transformation\". Japanese users saw so much of it in the early web that they named it."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "<head>\n  <title>Café Menu</title>\n  <link rel=\"stylesheet\" href=\"style.css\">\n  <meta charset=\"UTF-8\">\n</head>",
+          "right": "<head>\n  <meta charset=\"UTF-8\">\n  <title>Café Menu</title>\n  <link rel=\"stylesheet\" href=\"style.css\">\n</head>",
+          "why": "The browser must know the codebook before it reads any text, including the title. Put charset first."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Which charset should every new page use?",
+          "options": ["ASCII", "ISO-8859-1", "UTF-8", "Windows-1252"],
+          "answer": 2,
+          "explain": "UTF-8 covers every language and emoji, and it's the web standard."
+        },
+        {
+          "question": "You see cafÃ© instead of café. What's the likely cause?",
+          "options": ["A CSS bug", "The browser read the page with the wrong character set", "The word is misspelt", "The font is missing"],
+          "answer": 1,
+          "explain": "That's mojibake: UTF-8 bytes read with an old codebook."
+        }
+      ],
+      "tryIt": {
+        "task": "Add the missing charset line in the right place, then add your name in another script you know (Hindi, Tamil, anything).",
+        "html": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <title>My names</title>\n</head>\n<body>\n  <p>Priya · प्रिया</p>\n</body>\n</html>",
+        "css": "p { font: 22px system-ui; }"
+      },
+      "remember": "One codebook for everything: <meta charset=\"UTF-8\"> first in head, and save files as UTF-8.",
+      "related": ["html-head", "html-entities", "html-languages"]
+    },
+    {
+      "id": "html-languages",
+      "title": "Page language: lang, dir and hreflang",
+      "covers": ["HTML Languages"],
+      "level": "intermediate",
+      "minutes": 7,
+      "intro": "The lang attribute tells the browser, screen readers and search engines which language your text is in. With it, a screen reader pronounces Hindi like Hindi, and Google shows your page to the right people.",
+      "analogy": {
+        "icon": "🗣️",
+        "title": "A name tag that says 'I speak Hindi'",
+        "text": "At a big school fair, volunteers wear tags: 'English', 'हिन्दी', 'தமிழ்'. Visitors know whom to ask. lang is that tag on your page, or on one paragraph."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "Who reads lang?",
+          "html": "<div class='w'><div class='src'>&lt;html lang=\"hi\"&gt;</div><div class='arrows'>▼ &nbsp; ▼ &nbsp; ▼ &nbsp; ▼</div><div class='r'><div class='c a'>🔊<b>Screen readers</b><small>pick the right voice</small></div><div class='c b'>🔎<b>Search engines</b><small>show it to Hindi users</small></div><div class='c d'>🌐<b>Translate</b><small>knows the source</small></div><div class='c e'>✂️<b>Browser</b><small>hyphens, quotes, fonts</small></div></div></div>",
+          "css": "body{margin:0;font:13px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.w{text-align:center}.src{display:inline-block;font:700 18px ui-monospace,monospace;background:#e6defe;color:#5a3fd6;padding:10px 18px;border-radius:12px}.arrows{color:#ffb547;margin:8px 0;letter-spacing:30px}.r{display:flex;gap:10px}.c{width:120px;background:#fff;border-radius:12px;padding:10px;border:2px solid;font-size:22px}.c b{display:block;font-size:13px;margin-top:4px}.c small{font-size:11px;color:#666}.a{border-color:#7c5cff}.b{border-color:#22c3a6}.d{border-color:#ffb547}.e{border-color:#ff6b8b}",
+          "caption": "One small attribute, four helpers who use it.",
+          "height": 250
+        },
+        {
+          "kind": "example",
+          "heading": "Whole page in English, one line in Hindi",
+          "html": "<!DOCTYPE html>\n<html lang=\"en\">\n<body>\n  <p>Meera said hello in two languages:</p>\n  <p lang=\"hi\">नमस्ते, आप कैसे हैं?</p>\n  <p lang=\"ta\">வணக்கம்</p>\n</body>\n</html>",
+          "css": "p { font: 18px system-ui; }",
+          "notes": [
+            { "line": 2, "text": "The main language goes on html" },
+            { "line": 5, "text": "Override it for one element" }
+          ]
+        },
+        {
+          "kind": "table",
+          "heading": "Common language codes",
+          "columns": ["Code", "Language", "With a region"],
+          "rows": [
+            ["en", "English", "en-IN (India), en-GB, en-US"],
+            ["hi", "Hindi", "hi-IN"],
+            ["ta", "Tamil", "ta-IN"],
+            ["bn", "Bengali", "bn-IN"],
+            ["ar", "Arabic", "ar-EG"],
+            ["fr", "French", "fr-CA"]
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "Right-to-left text with dir",
+          "html": "<p lang=\"en\">Welcome!</p>\n<p lang=\"ar\" dir=\"rtl\">مرحبا بكم!</p>\n<p lang=\"ur\" dir=\"rtl\">خوش آمدید</p>",
+          "css": "p { font: 20px system-ui; border: 1px dashed #bbb; padding: 6px; }",
+          "explain": "Arabic and Urdu read right to left. dir=\"rtl\" flips the direction so the text starts on the right edge."
+        },
+        {
+          "kind": "text",
+          "heading": "hreflang: the same page in other languages",
+          "body": "If you have an English and a Hindi version of a page, tell search engines with link tags in head:\n\n`<link rel=\"alternate\" hreflang=\"hi\" href=\"/hi/\">`\n\nAnd on a normal link, `hreflang=\"hi\"` hints that the page it points to is in Hindi."
+        },
+        {
+          "kind": "note",
+          "tone": "tip",
+          "text": "VS Code's ! shortcut writes lang=\"en\" for you. If your site is in Hindi, change it! A wrong lang can make a screen reader read Hindi with an English accent, which nobody enjoys."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "<html>",
+          "right": "<html lang=\"en\">",
+          "why": "Without lang, screen readers and translators have to guess the language, and they often guess wrong."
+        },
+        {
+          "wrong": "<html lang=\"english\">",
+          "right": "<html lang=\"en\">",
+          "why": "lang uses short standard codes (en, hi, ta), not full names."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Where does the page's main language go?",
+          "options": ["<head lang>", "<html lang=\"...\">", "<meta language>", "<body language>"],
+          "answer": 1,
+          "explain": "Put it on the html element so it applies to the whole page."
+        },
+        {
+          "question": "Which attribute makes Arabic text flow right to left?",
+          "options": ["align=\"right\"", "dir=\"rtl\"", "lang=\"rtl\"", "flow=\"back\""],
+          "answer": 1,
+          "explain": "dir sets direction: ltr (default) or rtl."
+        }
+      ],
+      "tryIt": {
+        "task": "Give the page lang=\"en-IN\", mark the Hindi line with lang=\"hi\", and the Arabic line with lang=\"ar\" and dir=\"rtl\".",
+        "html": "<!DOCTYPE html>\n<html>\n<body>\n  <p>Good morning</p>\n  <p>सुप्रभात</p>\n  <p>صباح الخير</p>\n</body>\n</html>",
+        "css": "p { font: 20px system-ui; border: 1px dashed #bbb; padding: 6px; }"
+      },
+      "remember": "lang says which language, dir says which way it reads.",
+      "related": ["html-character-sets", "html-global-attributes", "html-seo"]
+    },
+    {
+      "id": "html-url-encoding",
+      "title": "URL encoding: spaces and symbols in web addresses",
+      "covers": ["HTML URL Encoding"],
+      "level": "intermediate",
+      "minutes": 8,
+      "intro": "Web addresses can only use a small set of safe characters. A space, a ₹ or a Hindi letter must be turned into a code like %20 first. This is called URL encoding (or percent-encoding).",
+      "analogy": {
+        "icon": "📦",
+        "title": "Packing fragile items for the post",
+        "text": "The courier only accepts boxes of standard shapes. So Arjun wraps his odd-shaped gift in a neat box with a label. URL encoding packs awkward characters into neat % boxes so they travel safely, and the server unpacks them on arrival."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "Before and after encoding",
+          "html": "<div class='w'><div class='row'><span class='tag'>you type</span><code>search?q=<b class='s'> </b>masala<b class='s'> </b>dosa<b class='a'>&amp;</b>city=Pune</code></div><div class='down'>▼ encode the value</div><div class='row'><span class='tag t2'>sent</span><code>search?q=masala<b class='s'>%20</b>dosa<b class='a'>%26</b>city%3DPune</code></div><div class='k'><span class='s'>space → %20</span><span class='a'>&amp; → %26</span></div></div>",
+          "css": "body{margin:0;font:14px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.w{text-align:center}.row{display:flex;gap:10px;align-items:center;justify-content:center}.tag{background:#e6defe;color:#5a3fd6;padding:4px 10px;border-radius:99px;font-weight:600}.t2{background:#c9f3ea;color:#129b84}code{font:16px ui-monospace,monospace;background:#fff;border:2px solid #ddd;border-radius:10px;padding:8px 12px}.s{background:#ffe7a8;border-radius:4px;padding:0 2px}.a{background:#ffd3dc;border-radius:4px;padding:0 2px}.down{color:#888;margin:10px 0}.k{margin-top:12px;display:flex;gap:10px;justify-content:center}.k span{padding:3px 10px}",
+          "caption": "Unsafe characters become % plus two hex digits.",
+          "height": 230
+        },
+        {
+          "kind": "text",
+          "heading": "How a % code is made",
+          "body": "Each unsafe character is turned into its UTF-8 bytes, and each byte is written as `%` plus two hex digits.\n\nA space is one byte, 20 in hex, so it becomes `%20`. The rupee sign ₹ is three bytes, so it becomes `%E2%82%B9`. Letters, digits and `- _ . ~` never need encoding."
+        },
+        {
+          "kind": "table",
+          "heading": "Codes you'll meet often",
+          "columns": ["Character", "Encoded", "Why it needs it"],
+          "rows": [
+            ["space", "%20 (or + in form data)", "spaces end a URL"],
+            ["&", "%26", "separates query values"],
+            ["=", "%3D", "joins a name to its value"],
+            ["?", "%3F", "starts the query part"],
+            ["/", "%2F", "separates folders"],
+            ["#", "%23", "starts a bookmark"]
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "Let JavaScript do it",
+          "js": "const dish = 'masala dosa & chai';\nconst safe = encodeURIComponent(dish);\nconsole.log(safe);\n\nconsole.log(decodeURIComponent(safe));\n\nconsole.log(encodeURIComponent('₹100'));",
+          "explain": "encodeURIComponent packs a value safely; decodeURIComponent unpacks it. Never encode by hand.",
+          "notes": [
+            { "line": 2, "text": "Encode a value before putting it in a URL" },
+            { "line": 5, "text": "Decode to get the original back" },
+            { "line": 7, "text": "₹ becomes three %-codes" }
+          ]
+        },
+        {
+          "kind": "compare",
+          "heading": "%20 or +?",
+          "left": { "label": "In a path", "code": "/files/my%20photo.png", "note": "In the path part of a URL, a space must be %20." },
+          "right": { "label": "In form data", "code": "/search?q=masala+dosa", "note": "When a form submits with GET, browsers turn spaces into +." }
+        },
+        {
+          "kind": "example",
+          "heading": "Links with spaces",
+          "html": "<a href=\"menu%20card.html\">Menu card</a><br>\n<a href=\"https://example.com/search?q=paneer%20tikka\">Search paneer tikka</a>",
+          "css": "a { font: 18px system-ui; }",
+          "explain": "Better still: name files without spaces (menu-card.html) so you never need %20."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "Browsers are kind: they often show you https://hi.wikipedia.org/wiki/भारत in the address bar, but quietly send %E0%A4%AD... behind the scenes. Copy it into a chat and you'll see the true, very long version."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "const url = '/search?q=' + 'fish & chips';",
+          "right": "const url = '/search?q=' + encodeURIComponent('fish & chips');",
+          "why": "The raw & splits the query, so the server sees q=fish and a mystery chips parameter."
+        },
+        {
+          "wrong": "<img src=\"My Holiday Photo.jpg\">",
+          "right": "<img src=\"my-holiday-photo.jpg\">",
+          "why": "Spaces in file names need %20 everywhere and break easily. Use lowercase names with hyphens."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "What does %20 stand for in a URL?",
+          "options": ["The number 20", "A space", "A percent sign", "Page 20"],
+          "answer": 1,
+          "explain": "A space is byte 20 in hex, so it's encoded as %20."
+        },
+        {
+          "question": "Which function safely encodes a search term for a URL?",
+          "options": ["escapeHTML()", "encodeURIComponent()", "toURL()", "JSON.stringify()"],
+          "answer": 1,
+          "explain": "encodeURIComponent encodes everything that could break a URL value, including & and =."
+        }
+      ],
+      "tryIt": {
+        "task": "Change the city to 'New Delhi' and the food to 'chole & bhature'. Build the URL with encodeURIComponent for both values and log it.",
+        "js": "const city = 'Pune';\nconst food = 'vada pav';\nconst url = '/find?city=' + city + '&food=' + food;\nconsole.log(url);"
+      },
+      "remember": "Unsafe characters travel as % codes; let encodeURIComponent pack them.",
+      "related": ["html-file-paths", "html-links", "html-character-sets"]
+    }
+  ]
+}

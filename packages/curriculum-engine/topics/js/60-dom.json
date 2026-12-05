@@ -1,0 +1,1210 @@
+{
+  "subject": "js",
+  "id": "js-dom",
+  "title": "JS HTML DOM",
+  "order": 60,
+  "blurb": "How JavaScript sees your page as a tree of objects, and reaches in to read and change anything on it.",
+  "topics": [
+    {
+      "id": "js-dom-intro",
+      "title": "The DOM: your page as a family tree",
+      "covers": [
+        "JS HTML DOM",
+        "HTML DOM API",
+        "DOM Nodes"
+      ],
+      "level": "beginner",
+      "minutes": 10,
+      "intro": "When the browser reads your HTML, it does not keep it as text. It builds a tree of objects called the DOM (Document Object Model). JavaScript can walk that tree and change any part of it, and the page updates instantly. That is how every button, menu and live counter on the web works.",
+      "analogy": {
+        "icon": "🌳",
+        "title": "A family tree drawn from a guest list",
+        "text": "Your HTML file is a guest list written on paper. The browser turns it into a family tree: html is the grandparent, head and body are its children, and every heading and paragraph hangs below them. JavaScript never edits the paper. It talks to the tree, and the screen always shows what the tree looks like right now."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "From HTML text to a tree of nodes",
+          "html": "<div class='wrap'><pre class='src'>&lt;html&gt;\n  &lt;head&gt;\n    &lt;title&gt;Shop&lt;/title&gt;\n  &lt;/head&gt;\n  &lt;body&gt;\n    &lt;h1&gt;Hello&lt;/h1&gt;\n    &lt;p&gt;Welcome&lt;/p&gt;\n  &lt;/body&gt;\n&lt;/html&gt;</pre><div class='arrow'>browser builds ▶</div><div class='tree'><div class='n doc'>document</div><div class='l'>│</div><div class='n el'>html</div><div class='kids'><div class='col'><div class='l'>│</div><div class='n el'>head</div><div class='l'>│</div><div class='n el'>title</div><div class='l'>│</div><div class='n tx'>\"Shop\"</div></div><div class='col'><div class='l'>│</div><div class='n el'>body</div><div class='kids'><div class='col'><div class='l'>│</div><div class='n el'>h1</div><div class='l'>│</div><div class='n tx'>\"Hello\"</div></div><div class='col'><div class='l'>│</div><div class='n el'>p</div><div class='l'>│</div><div class='n tx'>\"Welcome\"</div></div></div></div></div></div></div>",
+          "css": "body{margin:0;font:14px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff;color:#2a2440}.wrap{display:flex;align-items:center;gap:18px}.src{margin:0;background:#fff;border:2px solid #e3dcff;border-radius:12px;padding:10px 14px;font:12px/1.5 ui-monospace,monospace}.arrow{color:#7c5cff;font-weight:700}.tree{display:flex;flex-direction:column;align-items:center}.kids{display:flex;gap:14px;border-top:2px solid #c9bfff;padding-top:0}.col{display:flex;flex-direction:column;align-items:center}.l{color:#c9bfff;line-height:12px}.n{padding:5px 10px;border-radius:8px;font:600 12px ui-monospace,monospace}.doc{background:#7c5cff;color:#fff}.el{background:#e8e2ff;color:#5a3fd6}.tx{background:#d9f7ef;color:#0f7d68}",
+          "caption": "Purple boxes are element nodes, teal boxes are text nodes. Everything hangs from document.",
+          "height": 300
+        },
+        {
+          "kind": "text",
+          "heading": "What the DOM really is",
+          "body": "Every tag becomes an element node. The words inside tags become text nodes. The whole page is one object called `document`, and it sits at the very top.\n\nEach node is a JavaScript object with properties (things it knows, like `textContent` or `id`) and methods (things it can do, like `remove()`). The full set of these objects, properties and methods is called the HTML DOM API. API just means \"the buttons and levers you are allowed to use\".\n\nChange a node and the browser redraws that part of the screen. You never reload the page."
+        },
+        {
+          "kind": "example",
+          "heading": "Your first DOM change",
+          "html": "<h1 id=\"greet\">Hello, stranger</h1>\n<button id=\"btn\">Say my name</button>",
+          "js": "const heading = document.getElementById('greet');\nconst button = document.getElementById('btn');\n\nbutton.addEventListener('click', () => {\n  heading.textContent = 'Hello, Asha!';\n  console.log('The heading now says:', heading.textContent);\n});\n\nconsole.log('This node is a:', heading.nodeName);",
+          "explain": "JavaScript finds the h1 node by its id, then waits for a click. When it comes, it changes the node's text and the screen updates on its own.",
+          "notes": [
+            {
+              "line": 1,
+              "text": "id=\"greet\" is the handle JavaScript grabs"
+            },
+            {
+              "line": 2,
+              "text": "The button we listen to"
+            }
+          ]
+        },
+        {
+          "kind": "table",
+          "heading": "The kinds of nodes",
+          "columns": [
+            "Node type",
+            "nodeType number",
+            "Example",
+            "nodeName"
+          ],
+          "rows": [
+            [
+              "Document",
+              "9",
+              "the whole page",
+              "#document"
+            ],
+            [
+              "Element",
+              "1",
+              "<p>, <li>, <button>",
+              "P, LI, BUTTON"
+            ],
+            [
+              "Text",
+              "3",
+              "the words inside a tag, even spaces and line breaks",
+              "#text"
+            ],
+            [
+              "Comment",
+              "8",
+              "<!-- note -->",
+              "#comment"
+            ]
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "Peek at the nodes inside a list",
+          "html": "<ul id=\"menu\">\n  <li>Idli</li>\n  <!-- chef's pick -->\n  <li>Dosa</li>\n</ul>\n<button id=\"look\">Show me the nodes</button>",
+          "js": "document.getElementById('look').addEventListener('click', () => {\n  const menu = document.getElementById('menu');\n  menu.childNodes.forEach((node) => {\n    console.log(node.nodeType, node.nodeName, JSON.stringify(node.textContent));\n  });\n});",
+          "explain": "Surprise: the list has more than two children. The line breaks between tags are text nodes, and the comment is a node too. Most of the time you will want only the element nodes, and later topics show how.",
+          "notes": [
+            {
+              "line": 3,
+              "text": "A comment is a node as well"
+            }
+          ]
+        },
+        {
+          "kind": "table",
+          "heading": "The HTML DOM API you will use every day",
+          "columns": [
+            "Write this",
+            "What it does"
+          ],
+          "rows": [
+            [
+              "document.querySelector('.card')",
+              "find the first element matching a CSS selector"
+            ],
+            [
+              "el.textContent = 'Hi'",
+              "change the text inside an element"
+            ],
+            [
+              "el.style.color = 'red'",
+              "change one CSS property"
+            ],
+            [
+              "el.classList.add('active')",
+              "add a class"
+            ],
+            [
+              "el.addEventListener('click', fn)",
+              "run fn when something happens"
+            ],
+            [
+              "document.createElement('li')",
+              "make a brand-new element"
+            ],
+            [
+              "parent.append(child)",
+              "put an element on the page"
+            ],
+            [
+              "el.remove()",
+              "take an element off the page"
+            ]
+          ]
+        },
+        {
+          "kind": "note",
+          "tone": "tip",
+          "text": "Open your browser's DevTools (F12) and click the Elements tab. That is not your HTML file, it is the live DOM. Change something with JavaScript and you will see the tree update there too."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "The DOM is the most-used API on the planet. Every time you like a photo, a tiny bit of JavaScript is changing one node in a tree somewhere."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "<head>\n  <script>\n    document.getElementById('greet').textContent = 'Hi';\n  </script>\n</head>\n<body>\n  <h1 id=\"greet\">Hello</h1>\n</body>",
+          "right": "<body>\n  <h1 id=\"greet\">Hello</h1>\n  <script>\n    document.getElementById('greet').textContent = 'Hi';\n  </script>\n</body>",
+          "why": "The browser builds the tree from top to bottom. A script in the head runs before the h1 exists, so getElementById returns null and you get an error. Put scripts at the end of body, or use defer."
+        },
+        {
+          "wrong": "document.getElementByID('greet');",
+          "right": "document.getElementById('greet');",
+          "why": "DOM method names are case-sensitive. It is Id with a small d."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "What is the DOM?",
+          "options": [
+            "Your HTML file on disk",
+            "A tree of objects the browser builds from your HTML",
+            "A CSS framework",
+            "A special kind of JavaScript variable"
+          ],
+          "answer": 1,
+          "explain": "The browser reads the HTML and builds a live tree of node objects. JavaScript reads and changes that tree."
+        },
+        {
+          "question": "In <p>Hi</p>, what kind of node is \"Hi\"?",
+          "options": [
+            "An element node",
+            "A comment node",
+            "A text node",
+            "It is not a node"
+          ],
+          "answer": 2,
+          "explain": "The p is an element node and the words inside it are a separate text node, its child."
+        },
+        {
+          "question": "Which object sits at the very top of the tree?",
+          "options": [
+            "window.html",
+            "body",
+            "document",
+            "head"
+          ],
+          "answer": 2,
+          "explain": "document is the root. html, head and body all hang below it."
+        }
+      ],
+      "tryIt": {
+        "task": "Make the button change the paragraph too, so it reads \"Welcome to Drona's class\". Then log the nodeName of the paragraph.",
+        "html": "<h1 id=\"greet\">Hello, stranger</h1>\n<p id=\"msg\">Nothing yet</p>\n<button id=\"btn\">Change</button>",
+        "css": "body { font-family: system-ui; padding: 10px; }\nbutton { font: inherit; padding: 6px 14px; border-radius: 8px; border: 0; background: #7c5cff; color: white; cursor: pointer; margin: 4px 4px 4px 0; }",
+        "js": "const heading = document.getElementById('greet');\n\ndocument.getElementById('btn').addEventListener('click', () => {\n  heading.textContent = 'Hello, Ravi!';\n  // change the paragraph here\n});"
+      },
+      "remember": "HTML is the recipe; the DOM is the dish on the table. JavaScript changes the dish.",
+      "related": [
+        "js-dom-selecting",
+        "js-dom-changing-html",
+        "js-dom-navigation"
+      ]
+    },
+    {
+      "id": "js-dom-selecting",
+      "title": "Selecting elements",
+      "covers": [
+        "Selecting Elements",
+        "DOM Collections",
+        "DOM Node Lists"
+      ],
+      "level": "beginner",
+      "minutes": 11,
+      "day": 22,
+      "intro": "Before you can change an element, you have to find it. JavaScript gives you a few ways to point at elements: by id, by class, by tag, or by any CSS selector. Some return one element, others return a list, and those lists come in two flavours: collections and node lists.",
+      "analogy": {
+        "icon": "🔦",
+        "title": "Calling students in a classroom",
+        "text": "You can call one student by roll number (\"number 12, stand up\"): that is getElementById. You can say \"the first student in a red shirt\": that is querySelector. Or \"everyone in a red shirt\": that is querySelectorAll, and you get a group, not a person."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "One element or a whole group",
+          "html": "<div class='g'><div class='row'><code>getElementById('top')</code><span>▶</span><div class='pick'><i class='hit'>#top</i><i>p</i><i>p</i><i>p</i></div><b>1 element</b></div><div class='row'><code>querySelector('.red')</code><span>▶</span><div class='pick'><i>h1</i><i class='hit r'>.red</i><i class='r'>.red</i><i>p</i></div><b>first match</b></div><div class='row'><code>querySelectorAll('.red')</code><span>▶</span><div class='pick'><i>h1</i><i class='hit r'>.red</i><i class='hit r'>.red</i><i>p</i></div><b>a NodeList</b></div></div>",
+          "css": "body{margin:0;font:14px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff;color:#2a2440}.g{display:flex;flex-direction:column;gap:12px}.row{display:flex;align-items:center;gap:10px}code{width:200px;font:12px ui-monospace,monospace;background:#fff;border:2px solid #e3dcff;border-radius:8px;padding:6px 8px}span{color:#7c5cff}.pick{display:flex;gap:6px}i{font:12px ui-monospace,monospace;font-style:normal;padding:6px 8px;border-radius:8px;background:#eee;color:#666}i.r{background:#ffe0e7;color:#c2335a}i.hit{outline:3px solid #22c3a6;outline-offset:2px}b{font-size:12px;color:#0f7d68;width:90px}",
+          "caption": "The green outline shows what each method hands back.",
+          "height": 230
+        },
+        {
+          "kind": "table",
+          "heading": "The finder methods",
+          "columns": [
+            "Method",
+            "Finds",
+            "Returns"
+          ],
+          "rows": [
+            [
+              "document.getElementById('cart')",
+              "the element with id=\"cart\"",
+              "one element or null"
+            ],
+            [
+              "document.querySelector('.btn')",
+              "the first match for any CSS selector",
+              "one element or null"
+            ],
+            [
+              "document.querySelectorAll('li')",
+              "every match for any CSS selector",
+              "a NodeList (static)"
+            ],
+            [
+              "document.getElementsByClassName('btn')",
+              "every element with that class",
+              "an HTMLCollection (live)"
+            ],
+            [
+              "document.getElementsByTagName('p')",
+              "every element with that tag",
+              "an HTMLCollection (live)"
+            ]
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "Point and highlight",
+          "html": "<h2 id=\"title\">Snack menu</h2>\n<p class=\"veg\">Samosa</p>\n<p class=\"veg\">Pakora</p>\n<p>Chicken roll</p>\n<button id=\"one\">querySelector('.veg')</button>\n<button id=\"all\">querySelectorAll('.veg')</button>",
+          "css": "body { font-family: system-ui; padding: 10px; }\nbutton { font: inherit; padding: 6px 14px; border-radius: 8px; border: 0; background: #7c5cff; color: white; cursor: pointer; margin: 4px 4px 4px 0; }\n.lit { background: #d9f7ef; outline: 2px solid #22c3a6; }",
+          "js": "document.getElementById('one').addEventListener('click', () => {\n  const first = document.querySelector('.veg');\n  first.classList.toggle('lit');\n  console.log('Found one:', first.textContent);\n});\n\ndocument.getElementById('all').addEventListener('click', () => {\n  const all = document.querySelectorAll('.veg');\n  all.forEach((p) => p.classList.toggle('lit'));\n  console.log('Found', all.length, 'veg items');\n});",
+          "explain": "querySelector stops at the first match. querySelectorAll collects every match, and you loop over them with forEach.",
+          "notes": [
+            {
+              "line": 2,
+              "text": "Two elements share the class veg"
+            },
+            {
+              "line": 4,
+              "text": "No class, so neither button touches it"
+            }
+          ]
+        },
+        {
+          "kind": "text",
+          "heading": "Collections and node lists: lists that are not arrays",
+          "body": "When you ask for many elements you get a list-like object, not a real array. It has `length` and you can read items with `[0]`, `[1]`, but array tricks like `map` and `filter` are missing.\n\nAn HTMLCollection (from `getElementsByClassName`, `getElementsByTagName`, or `el.children`) is live: add a matching element to the page and it appears in the collection by itself.\n\nA NodeList from `querySelectorAll` is static: it is a snapshot taken at that moment. It does have `forEach`, which is handy. Need real array powers? Wrap either one: `Array.from(list)` or `[...list]`."
+        },
+        {
+          "kind": "example",
+          "heading": "Live vs static, side by side",
+          "html": "<ul id=\"list\">\n  <li class=\"item\">Asha</li>\n  <li class=\"item\">Ravi</li>\n</ul>\n<button id=\"add\">Add a student</button>",
+          "css": "body { font-family: system-ui; padding: 10px; }\nbutton { font: inherit; padding: 6px 14px; border-radius: 8px; border: 0; background: #7c5cff; color: white; cursor: pointer; margin: 4px 4px 4px 0; }",
+          "js": "const live = document.getElementsByClassName('item');\nconst snapshot = document.querySelectorAll('.item');\n\ndocument.getElementById('add').addEventListener('click', () => {\n  const li = document.createElement('li');\n  li.className = 'item';\n  li.textContent = 'New student';\n  document.getElementById('list').append(li);\n\n  console.log('HTMLCollection (live):', live.length);\n  console.log('NodeList (static):', snapshot.length);\n});",
+          "explain": "Both lists were made once, at the start. Click a few times: the live collection keeps growing, the static NodeList stays at 2."
+        },
+        {
+          "kind": "compare",
+          "heading": "HTMLCollection vs NodeList",
+          "left": {
+            "label": "HTMLCollection",
+            "code": "const c = document.getElementsByClassName('item');\nc.length;       // updates by itself\nc[0];           // works\nc.forEach(...); // error, no forEach\nArray.from(c).forEach(...); // works",
+            "note": "Live. Elements only. Comes from getElementsBy... and el.children."
+          },
+          "right": {
+            "label": "NodeList",
+            "code": "const n = document.querySelectorAll('.item');\nn.length;       // frozen at that moment\nn[0];           // works\nn.forEach(...); // works\n[...n].map(...); // spread for map/filter",
+            "note": "Static from querySelectorAll. Has forEach. (childNodes is a live NodeList that also includes text nodes.)"
+          }
+        },
+        {
+          "kind": "note",
+          "tone": "tip",
+          "text": "In new code, reach for querySelector and querySelectorAll first. They take any CSS selector you already know: '#id', '.class', 'nav a', 'input[type=email]'. One pair of methods for everything."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "querySelector is so handy that people wrote whole libraries (like jQuery's $) mostly to get it before browsers had it built in."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "document.querySelector('item').style.color = 'red';",
+          "right": "document.querySelector('.item').style.color = 'red';",
+          "why": "querySelector speaks CSS. 'item' looks for an <item> tag. For a class you need the dot, for an id the hash."
+        },
+        {
+          "wrong": "document.querySelectorAll('.item').style.color = 'red';",
+          "right": "document.querySelectorAll('.item').forEach((el) => {\n  el.style.color = 'red';\n});",
+          "why": "A NodeList is a group, and groups do not have a style. Loop and change each element."
+        },
+        {
+          "wrong": "const names = document.querySelectorAll('li').map((li) => li.textContent);",
+          "right": "const names = [...document.querySelectorAll('li')].map((li) => li.textContent);",
+          "why": "NodeLists have forEach but not map. Spread it into a real array first."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "What does querySelector return when nothing matches?",
+          "options": [
+            "An empty array",
+            "undefined",
+            "null",
+            "It throws an error"
+          ],
+          "answer": 2,
+          "explain": "No match gives null. Trying to use null (like null.textContent) is what throws the error."
+        },
+        {
+          "question": "Which list updates by itself when you add matching elements?",
+          "code": "const a = document.getElementsByClassName('x');\nconst b = document.querySelectorAll('.x');",
+          "options": [
+            "a only",
+            "b only",
+            "both",
+            "neither"
+          ],
+          "answer": 0,
+          "explain": "getElementsByClassName returns a live HTMLCollection. querySelectorAll returns a static NodeList snapshot."
+        },
+        {
+          "question": "How do you select every <a> inside the <nav>?",
+          "options": [
+            "document.querySelector('nav a')",
+            "document.querySelectorAll('nav a')",
+            "document.getElementById('nav a')",
+            "document.getElementsByTagName('nav a')"
+          ],
+          "answer": 1,
+          "explain": "querySelectorAll with the CSS selector \"nav a\" returns all of them. querySelector would stop at the first."
+        }
+      ],
+      "tryIt": {
+        "task": "Make the button turn every .done task green using querySelectorAll. Then log how many tasks there are in total with getElementsByTagName.",
+        "html": "<ul>\n  <li class=\"done\">Buy milk</li>\n  <li>Do homework</li>\n  <li class=\"done\">Water plants</li>\n</ul>\n<button id=\"go\">Show finished</button>",
+        "css": "body { font-family: system-ui; padding: 10px; }\nbutton { font: inherit; padding: 6px 14px; border-radius: 8px; border: 0; background: #7c5cff; color: white; cursor: pointer; margin: 4px 4px 4px 0; }",
+        "js": "document.getElementById('go').addEventListener('click', () => {\n  // select every .done and make it green\n});"
+      },
+      "remember": "One thing? querySelector. Everything? querySelectorAll, then loop.",
+      "related": [
+        "js-dom-intro",
+        "js-dom-changing-html",
+        "js-events-listener"
+      ]
+    },
+    {
+      "id": "js-dom-changing-html",
+      "title": "Changing HTML: text, attributes and new elements",
+      "covers": [
+        "Changing HTML"
+      ],
+      "level": "beginner",
+      "minutes": 11,
+      "intro": "Once you have an element, you can rewrite its text, swap its image, change its link, or build brand-new elements and add them to the page. This is how a shopping cart shows new items or a chat app shows new messages without reloading.",
+      "analogy": {
+        "icon": "🧾",
+        "title": "A restaurant whiteboard menu",
+        "text": "The menu board stays on the wall, but the staff wipe and rewrite parts of it all day: today's special changes, a sold-out dish gets crossed off, a new dish gets added at the bottom. Changing HTML with JavaScript is the same: the page stays, the parts change."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "Four ways to change what is on the page",
+          "html": "<div class='g'><div class='c'><b>textContent</b><div class='ba'><s>Hello</s><span>▶</span><em>Hi Asha</em></div><small>replace the words</small></div><div class='c'><b>setAttribute / .src</b><div class='ba'><s>cat.svg</s><span>▶</span><em>dog.svg</em></div><small>change an attribute</small></div><div class='c'><b>createElement + append</b><div class='ba'><s>2 items</s><span>▶</span><em>3 items</em></div><small>add a new element</small></div><div class='c'><b>remove()</b><div class='ba'><s>3 items</s><span>▶</span><em>2 items</em></div><small>take one away</small></div></div>",
+          "css": "body{margin:0;font:14px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff;color:#2a2440}.g{display:grid;grid-template-columns:1fr 1fr;gap:12px}.c{background:#fff;border:2px solid #e3dcff;border-radius:12px;padding:10px 14px;width:200px}b{font:600 12px ui-monospace,monospace;color:#7c5cff}.ba{display:flex;align-items:center;gap:8px;margin:8px 0 4px}s{background:#ffe0e7;color:#c2335a;padding:3px 8px;border-radius:6px}em{font-style:normal;background:#d9f7ef;color:#0f7d68;padding:3px 8px;border-radius:6px}span{color:#ffb547}small{color:#777}",
+          "caption": "Pink is before, teal is after.",
+          "height": 240
+        },
+        {
+          "kind": "example",
+          "heading": "Change text and an attribute",
+          "html": "<img id=\"pet\" width=\"80\" alt=\"A cat\"\n  src=\"data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'><text y='8' font-size='8'>🐱</text></svg>\">\n<p id=\"caption\">This is Mittens.</p>\n<button id=\"swap\">Swap pet</button>",
+          "css": "body { font-family: system-ui; padding: 10px; }\nbutton { font: inherit; padding: 6px 14px; border-radius: 8px; border: 0; background: #7c5cff; color: white; cursor: pointer; margin: 4px 4px 4px 0; }",
+          "js": "const dog = \"data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'><text y='8' font-size='8'>🐶</text></svg>\";\n\ndocument.getElementById('swap').addEventListener('click', () => {\n  const img = document.getElementById('pet');\n  img.src = dog;\n  img.setAttribute('alt', 'A dog');\n  document.getElementById('caption').textContent = 'This is Bruno.';\n  console.log('alt is now:', img.getAttribute('alt'));\n});",
+          "explain": "Common attributes like src, href, id and value are also properties, so img.src = ... works. For any attribute at all, setAttribute and getAttribute always work.",
+          "notes": [
+            {
+              "line": 1,
+              "text": "The image JavaScript will swap"
+            },
+            {
+              "line": 3,
+              "text": "The caption whose text changes"
+            }
+          ]
+        },
+        {
+          "kind": "compare",
+          "heading": "textContent vs innerHTML",
+          "left": {
+            "label": "textContent: plain text",
+            "code": "box.textContent = '<b>Hi</b>';\n// shows the characters: <b>Hi</b>",
+            "note": "Safe. Whatever you give it is shown as text. Use this for anything a user typed."
+          },
+          "right": {
+            "label": "innerHTML: real HTML",
+            "code": "box.innerHTML = '<b>Hi</b>';\n// shows a bold: Hi",
+            "note": "Powerful but risky. Never put user input in it: someone could sneak in harmful HTML."
+          }
+        },
+        {
+          "kind": "example",
+          "heading": "Build, add and remove elements",
+          "html": "<ul id=\"cart\">\n  <li>Notebook</li>\n</ul>\n<button id=\"add\">Add pencil</button>\n<button id=\"del\">Remove last</button>",
+          "css": "body { font-family: system-ui; padding: 10px; }\nbutton { font: inherit; padding: 6px 14px; border-radius: 8px; border: 0; background: #7c5cff; color: white; cursor: pointer; margin: 4px 4px 4px 0; }",
+          "js": "const cart = document.getElementById('cart');\nlet count = 0;\n\ndocument.getElementById('add').addEventListener('click', () => {\n  count++;\n  const li = document.createElement('li');\n  li.textContent = 'Pencil #' + count;\n  cart.append(li);\n  console.log('Items in cart:', cart.children.length);\n});\n\ndocument.getElementById('del').addEventListener('click', () => {\n  const last = cart.lastElementChild;\n  if (last) last.remove();\n  console.log('Items in cart:', cart.children.length);\n});",
+          "explain": "createElement makes a new element floating in memory. It only appears on screen when you append it to something already on the page.",
+          "notes": [
+            {
+              "line": 1,
+              "text": "The list we add to and remove from"
+            }
+          ]
+        },
+        {
+          "kind": "steps",
+          "heading": "Adding a new element, step by step",
+          "items": [
+            {
+              "label": "Create it",
+              "detail": "const li = document.createElement('li'); (exists, but not on the page yet)"
+            },
+            {
+              "label": "Fill it",
+              "detail": "li.textContent = 'Pencil'; li.className = 'item';"
+            },
+            {
+              "label": "Find a parent",
+              "detail": "const cart = document.querySelector('#cart');"
+            },
+            {
+              "label": "Attach it",
+              "detail": "cart.append(li) adds at the end, cart.prepend(li) adds at the start."
+            },
+            {
+              "label": "Later, remove it",
+              "detail": "li.remove();"
+            }
+          ]
+        },
+        {
+          "kind": "table",
+          "heading": "Changing HTML cheat sheet",
+          "columns": [
+            "Write this",
+            "What it does"
+          ],
+          "rows": [
+            [
+              "el.textContent = 'Hi'",
+              "set plain text (safe)"
+            ],
+            [
+              "el.innerHTML = '<b>Hi</b>'",
+              "set HTML (only with trusted text)"
+            ],
+            [
+              "el.setAttribute('href', '/home')",
+              "set any attribute"
+            ],
+            [
+              "el.getAttribute('href')",
+              "read any attribute"
+            ],
+            [
+              "el.removeAttribute('disabled')",
+              "delete an attribute"
+            ],
+            [
+              "input.value",
+              "what is typed in a form field"
+            ],
+            [
+              "document.createElement('p')",
+              "make a new element"
+            ],
+            [
+              "parent.append(el) / prepend(el)",
+              "add at end / start"
+            ],
+            [
+              "el.before(other) / after(other)",
+              "add next to an element"
+            ],
+            [
+              "el.replaceWith(other)",
+              "swap one element for another"
+            ],
+            [
+              "el.remove()",
+              "delete it from the page"
+            ]
+          ]
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "createElement is like baking a cake in the kitchen. Nobody at the party sees it until you append it to the table."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "const name = input.value;\nbox.innerHTML = 'Hello ' + name;",
+          "right": "const name = input.value;\nbox.textContent = 'Hello ' + name;",
+          "why": "If someone types HTML into the input, innerHTML would run it as real HTML. textContent shows it as harmless text."
+        },
+        {
+          "wrong": "const li = document.createElement('li');\nli.textContent = 'Milk';\n// nothing shows up!",
+          "right": "const li = document.createElement('li');\nli.textContent = 'Milk';\nlist.append(li);",
+          "why": "A created element lives only in memory until you attach it to an element that is already on the page."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Which is the safe choice for showing text a user typed?",
+          "options": [
+            "innerHTML",
+            "textContent",
+            "outerHTML",
+            "document.write"
+          ],
+          "answer": 1,
+          "explain": "textContent never treats the text as HTML, so nothing sneaky can run."
+        },
+        {
+          "question": "What does this show on the page?",
+          "code": "const p = document.createElement('p');\np.textContent = 'New!';",
+          "options": [
+            "A paragraph saying New!",
+            "Nothing yet",
+            "An error",
+            "The word p"
+          ],
+          "answer": 1,
+          "explain": "The paragraph exists only in memory. It needs append (or similar) to appear."
+        },
+        {
+          "question": "How do you change a link to point at /about?",
+          "options": [
+            "link.textContent = '/about'",
+            "link.setAttribute('href', '/about')",
+            "link.style.href = '/about'",
+            "link.append('/about')"
+          ],
+          "answer": 1,
+          "explain": "href is an attribute. setAttribute (or link.href = ...) changes it."
+        }
+      ],
+      "tryIt": {
+        "task": "Make \"Add\" create a new li using whatever is typed in the input (use textContent!), then clear the input. Bonus: ignore empty input.",
+        "html": "<input id=\"food\" placeholder=\"Favourite food\">\n<button id=\"add\">Add</button>\n<ul id=\"list\"></ul>",
+        "css": "body { font-family: system-ui; padding: 10px; }\nbutton { font: inherit; padding: 6px 14px; border-radius: 8px; border: 0; background: #7c5cff; color: white; cursor: pointer; margin: 4px 4px 4px 0; }",
+        "js": "const input = document.getElementById('food');\nconst list = document.getElementById('list');\n\ndocument.getElementById('add').addEventListener('click', () => {\n  // create an li, fill it, append it, clear the input\n});"
+      },
+      "remember": "Create, fill, append. And for user text, always textContent.",
+      "related": [
+        "js-dom-selecting",
+        "js-dom-changing-css",
+        "js-project-todo"
+      ]
+    },
+    {
+      "id": "js-dom-changing-css",
+      "title": "Changing CSS and animating with JavaScript",
+      "covers": [
+        "Changing CSS",
+        "DOM Animations"
+      ],
+      "level": "beginner",
+      "minutes": 12,
+      "intro": "JavaScript can restyle any element: change a colour, hide a box, switch a whole page to dark mode. Do it a little bit, many times a second, and you get animation. The best trick is usually not to write CSS in JavaScript at all, but to add or remove a class.",
+      "analogy": {
+        "icon": "👕",
+        "title": "A school uniform vs a costume change",
+        "text": "Setting el.style is like sewing one new button on a shirt: precise, but fiddly. Adding a class is like handing the student a whole new outfit that was designed ahead of time in CSS. Animation is a flipbook: draw the box a tiny bit further on each page, flip fast, and it moves."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "Two ways to restyle",
+          "html": "<div class='g'><div class='c'><b>el.style.background = 'gold'</b><div class='box' style='background:#ffb547'></div><small>one property, written inline</small></div><div class='or'>or</div><div class='c'><b>el.classList.add('dark')</b><div class='box dark'><i></i><i></i></div><small>a whole look, kept in CSS</small></div></div>",
+          "css": "body{margin:0;font:14px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff;color:#2a2440}.g{display:flex;align-items:center;gap:16px}.c{background:#fff;border:2px solid #e3dcff;border-radius:12px;padding:12px 14px;width:220px;text-align:center}b{display:block;font:600 12px ui-monospace,monospace;color:#7c5cff;margin-bottom:10px}.box{height:60px;border-radius:10px;margin:0 auto 8px;width:140px;display:flex;flex-direction:column;justify-content:center;gap:6px;padding:0 14px;box-sizing:border-box}.dark{background:#2a2440}.dark i{display:block;height:6px;border-radius:3px;background:#22c3a6}.dark i+i{background:#ff6b8b;width:60%}small{color:#777}.or{color:#ffb547;font-weight:700}",
+          "caption": "style changes one thing. classList swaps a whole design that lives in your CSS file."
+        },
+        {
+          "kind": "example",
+          "heading": "style and classList in action",
+          "html": "<div id=\"card\">Asha's profile card</div>\n<button id=\"color\">Random colour</button>\n<button id=\"theme\">Toggle dark mode</button>",
+          "css": "body { font-family: system-ui; padding: 10px; }\nbutton { font: inherit; padding: 6px 14px; border-radius: 8px; border: 0; background: #7c5cff; color: white; cursor: pointer; margin: 4px 4px 4px 0; }\n#card { padding: 20px; border-radius: 12px; background: #f3efff; margin-bottom: 10px; transition: all .3s; }\n#card.dark { background: #2a2440; color: white; }",
+          "js": "const card = document.getElementById('card');\n\ndocument.getElementById('color').addEventListener('click', () => {\n  const hue = Math.floor(Math.random() * 360);\n  card.style.borderLeft = '8px solid hsl(' + hue + ', 80%, 60%)';\n  console.log('style.borderLeft =', card.style.borderLeft);\n});\n\ndocument.getElementById('theme').addEventListener('click', () => {\n  card.classList.toggle('dark');\n  console.log('dark mode on?', card.classList.contains('dark'));\n});",
+          "explain": "CSS property names become camelCase in JavaScript: border-left becomes borderLeft, background-color becomes backgroundColor. classList.toggle adds the class if missing and removes it if present.",
+          "notes": [
+            {
+              "line": 1,
+              "text": "The element we restyle"
+            },
+            {
+              "line": 3,
+              "text": "This one swaps a whole class"
+            }
+          ]
+        },
+        {
+          "kind": "table",
+          "heading": "Styling tools",
+          "columns": [
+            "Write this",
+            "What it does"
+          ],
+          "rows": [
+            [
+              "el.style.color = 'red'",
+              "set one CSS property inline"
+            ],
+            [
+              "el.style.backgroundColor",
+              "dashed names become camelCase"
+            ],
+            [
+              "el.style.display = 'none'",
+              "hide an element"
+            ],
+            [
+              "el.style.color = ''",
+              "remove the inline style again"
+            ],
+            [
+              "el.classList.add('x')",
+              "add a class"
+            ],
+            [
+              "el.classList.remove('x')",
+              "remove a class"
+            ],
+            [
+              "el.classList.toggle('x')",
+              "add if missing, remove if there"
+            ],
+            [
+              "el.classList.contains('x')",
+              "true or false"
+            ],
+            [
+              "getComputedStyle(el).width",
+              "read the final style after all CSS is applied"
+            ]
+          ]
+        },
+        {
+          "kind": "text",
+          "heading": "How DOM animation works",
+          "body": "An animation is just many tiny changes in a row. Move a box 2 pixels, wait a moment, move it 2 more. Do that 60 times a second and the eye sees smooth motion.\n\nThe old way used `setInterval(fn, 16)`. The modern way is `requestAnimationFrame(fn)`: the browser calls your function right before it paints the next frame, about 60 times a second, and pauses when the tab is hidden so it saves battery.\n\nFor simple effects (fade, slide, grow) you often need no loop at all: add a class and let a CSS `transition` animate the change for you."
+        },
+        {
+          "kind": "example",
+          "heading": "A box that drives across the screen",
+          "html": "<div id=\"track\">\n  <div id=\"car\">🚗</div>\n</div>\n<button id=\"go\">Start</button>\n<button id=\"stop\">Stop</button>",
+          "css": "body { font-family: system-ui; padding: 10px; }\nbutton { font: inherit; padding: 6px 14px; border-radius: 8px; border: 0; background: #7c5cff; color: white; cursor: pointer; margin: 4px 4px 4px 0; }\n#track { position: relative; height: 50px; background: #eef9f6; border-radius: 10px; margin-bottom: 8px; overflow: hidden; }\n#car { position: absolute; top: 8px; left: 0; font-size: 28px; }",
+          "js": "const car = document.getElementById('car');\nlet x = 0;\nlet frameId = null;\n\nfunction step() {\n  x = (x + 3) % 300;\n  car.style.left = x + 'px';\n  frameId = requestAnimationFrame(step);\n}\n\ndocument.getElementById('go').addEventListener('click', () => {\n  if (frameId === null) step();\n});\n\ndocument.getElementById('stop').addEventListener('click', () => {\n  cancelAnimationFrame(frameId);\n  frameId = null;\n  console.log('Parked at', x, 'px');\n});",
+          "explain": "step moves the car 3px, then asks for the next frame, which calls step again. cancelAnimationFrame breaks the loop. The % 300 wraps the car back to the start.",
+          "notes": [
+            {
+              "line": 2,
+              "text": "The car is absolutely positioned inside the track"
+            }
+          ]
+        },
+        {
+          "kind": "steps",
+          "heading": "One frame of a requestAnimationFrame loop",
+          "items": [
+            {
+              "label": "Change a number",
+              "detail": "x = x + 3"
+            },
+            {
+              "label": "Apply it to the style",
+              "detail": "car.style.left = x + 'px'"
+            },
+            {
+              "label": "Book the next frame",
+              "detail": "requestAnimationFrame(step)"
+            },
+            {
+              "label": "Browser paints",
+              "detail": "You see the car in its new spot"
+            },
+            {
+              "label": "Repeat about 60 times a second",
+              "detail": "until cancelAnimationFrame stops it"
+            }
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "Let CSS do the animating",
+          "html": "<div id=\"panel\">Today's special: Masala Dosa</div>\n<button id=\"show\">Show / hide</button>",
+          "css": "body { font-family: system-ui; padding: 10px; }\nbutton { font: inherit; padding: 6px 14px; border-radius: 8px; border: 0; background: #7c5cff; color: white; cursor: pointer; margin: 4px 4px 4px 0; }\n#panel { padding: 16px; background: #fff4dc; border-radius: 12px; opacity: 0; transform: translateY(-10px); transition: opacity .4s, transform .4s; }\n#panel.open { opacity: 1; transform: translateY(0); }",
+          "js": "document.getElementById('show').addEventListener('click', () => {\n  const isOpen = document.getElementById('panel').classList.toggle('open');\n  console.log('open:', isOpen);\n});",
+          "explain": "JavaScript only flips a class. The CSS transition makes it fade and slide smoothly. Less code, and smoother too."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "Cartoons used 24 drawings per second. requestAnimationFrame gives you about 60. Your little car is smoother than old Mickey Mouse."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "box.style.background-color = 'pink';",
+          "right": "box.style.backgroundColor = 'pink';",
+          "why": "A dash means minus in JavaScript. CSS names with dashes become camelCase."
+        },
+        {
+          "wrong": "car.style.left = 50;",
+          "right": "car.style.left = 50 + 'px';",
+          "why": "CSS needs a unit. A bare number is ignored and nothing moves."
+        },
+        {
+          "wrong": "while (x < 300) {\n  x++;\n  car.style.left = x + 'px';\n}",
+          "right": "function step() {\n  x++;\n  car.style.left = x + 'px';\n  if (x < 300) requestAnimationFrame(step);\n}\nstep();",
+          "why": "A plain loop finishes before the browser paints even once, so the car just jumps to the end. Give the browser a frame between steps."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "How do you write font-size in JavaScript?",
+          "options": [
+            "el.style.font-size",
+            "el.style.fontSize",
+            "el.style.FontSize",
+            "el.style['font size']"
+          ],
+          "answer": 1,
+          "explain": "Dashed CSS names become camelCase: fontSize."
+        },
+        {
+          "question": "What does classList.toggle('dark') do?",
+          "options": [
+            "Always adds dark",
+            "Always removes dark",
+            "Adds it if missing, removes it if present",
+            "Checks if dark exists"
+          ],
+          "answer": 2,
+          "explain": "toggle flips the class on and off. contains is the one that only checks."
+        },
+        {
+          "question": "Why prefer requestAnimationFrame over setInterval for animation?",
+          "options": [
+            "It is shorter to type",
+            "It syncs with the browser's painting and pauses in hidden tabs",
+            "setInterval does not exist any more",
+            "It works without JavaScript"
+          ],
+          "answer": 1,
+          "explain": "It runs right before each paint, so motion is smooth, and it rests when nobody is watching."
+        }
+      ],
+      "tryIt": {
+        "task": "Make the ball bounce: when x reaches 260, go back the other way (hint: keep a speed variable and flip its sign). Add a button that toggles a .big class.",
+        "html": "<div id=\"track\"><div id=\"ball\"></div></div>\n<button id=\"go\">Go</button>",
+        "css": "body { font-family: system-ui; padding: 10px; }\nbutton { font: inherit; padding: 6px 14px; border-radius: 8px; border: 0; background: #7c5cff; color: white; cursor: pointer; margin: 4px 4px 4px 0; }\n#track { position: relative; height: 50px; background: #f3efff; border-radius: 10px; }\n#ball { position: absolute; top: 10px; left: 0; width: 30px; height: 30px; border-radius: 50%; background: #ff6b8b; }\n#ball.big { transform: scale(1.4); }",
+        "js": "const ball = document.getElementById('ball');\nlet x = 0;\nlet speed = 3;\n\nfunction step() {\n  x += speed;\n  // flip speed at the edges here\n  ball.style.left = x + 'px';\n  requestAnimationFrame(step);\n}\n\ndocument.getElementById('go').addEventListener('click', step);"
+      },
+      "remember": "Small change? style. Whole new look? classList. Movement? a little change every frame.",
+      "related": [
+        "js-dom-changing-html",
+        "js-canvas",
+        "js-events-listener"
+      ]
+    },
+    {
+      "id": "js-dom-navigation",
+      "title": "DOM navigation: parents, children and siblings",
+      "covers": [
+        "DOM Navigation"
+      ],
+      "level": "intermediate",
+      "minutes": 9,
+      "intro": "Every node knows its family: its parent, its children and the siblings beside it. DOM navigation means hopping from one element to its relatives instead of searching the whole page again. It is perfect for things like \"delete the row this button is in\".",
+      "analogy": {
+        "icon": "👨‍👩‍👧‍👦",
+        "title": "Finding someone at a family wedding",
+        "text": "You don't search the whole hall for Priya's mother. You find Priya and ask \"who is your parent?\". Her brother is her next sibling, and her kids are her children. DOM navigation is asking those questions of an element."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "The family words",
+          "html": "<div class='f'><div class='n p'>ul<br><small>parentElement</small></div><div class='down'>▼ ▼ ▼</div><div class='kids'><div class='n s'>li Asha<br><small>previousElementSibling</small></div><div class='side'>◀</div><div class='n me'>li Ravi<br><small>you are here</small></div><div class='side'>▶</div><div class='n s'>li Meera<br><small>nextElementSibling</small></div></div><div class='down'>▼</div><div class='n c'>span ⭐<br><small>firstElementChild / children</small></div></div>",
+          "css": "body{margin:0;font:14px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff;color:#2a2440}.f{display:flex;flex-direction:column;align-items:center;gap:6px}.kids{display:flex;align-items:center;gap:8px}.n{padding:8px 12px;border-radius:10px;font:600 13px ui-monospace,monospace;text-align:center}.n small{font:11px system-ui;opacity:.8}.p{background:#e8e2ff;color:#5a3fd6}.s{background:#fff4dc;color:#a86a00}.me{background:#7c5cff;color:#fff}.c{background:#d9f7ef;color:#0f7d68}.down,.side{color:#c9bfff;font-weight:700}",
+          "caption": "Starting from Ravi: up to the parent, sideways to siblings, down to children.",
+          "height": 260
+        },
+        {
+          "kind": "table",
+          "heading": "Navigation properties",
+          "columns": [
+            "Property",
+            "Gives you",
+            "Includes text nodes?"
+          ],
+          "rows": [
+            [
+              "el.parentElement",
+              "the parent element",
+              "no"
+            ],
+            [
+              "el.children",
+              "all child elements (HTMLCollection)",
+              "no"
+            ],
+            [
+              "el.firstElementChild / lastElementChild",
+              "first / last child element",
+              "no"
+            ],
+            [
+              "el.nextElementSibling / previousElementSibling",
+              "the element right after / before",
+              "no"
+            ],
+            [
+              "el.closest('.card')",
+              "nearest ancestor (or itself) matching a selector",
+              "no"
+            ],
+            [
+              "el.childNodes",
+              "every child node",
+              "yes"
+            ],
+            [
+              "el.firstChild / nextSibling / parentNode",
+              "node versions of the above",
+              "yes"
+            ]
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "Click a name, light up the family",
+          "html": "<ul id=\"class\">\n  <li>Asha</li>\n  <li>Ravi</li>\n  <li>Meera</li>\n  <li>Kabir</li>\n</ul>\n<p>Click any name.</p>",
+          "css": "body { font-family: system-ui; }\nli { cursor: pointer; padding: 4px 8px; border-radius: 6px; }\n.me { background: #7c5cff; color: white; }\n.near { background: #fff4dc; }",
+          "js": "const list = document.getElementById('class');\n\nlist.addEventListener('click', (e) => {\n  const me = e.target;\n  if (me.tagName !== 'LI') return;\n  [...list.children].forEach((li) => li.className = '');\n  me.classList.add('me');\n  const before = me.previousElementSibling;\n  const after = me.nextElementSibling;\n  if (before) before.classList.add('near');\n  if (after) after.classList.add('near');\n  console.log('Parent:', me.parentElement.id, '| before:', before?.textContent, '| after:', after?.textContent);\n});",
+          "explain": "From the clicked li we step sideways to its neighbours and up to its parent. At the ends of the list there is no sibling, so we get null and check for it."
+        },
+        {
+          "kind": "compare",
+          "heading": "Node properties vs element properties",
+          "left": {
+            "label": "Node versions (catch whitespace)",
+            "code": "ul.firstChild\n// #text \"\\n  \"  (the line break!)\nli.nextSibling\n// #text again",
+            "note": "They include text and comment nodes, so the spaces between tags get in the way."
+          },
+          "right": {
+            "label": "Element versions (what you want)",
+            "code": "ul.firstElementChild\n// <li>Asha</li>\nli.nextElementSibling\n// <li>Ravi</li>",
+            "note": "Skip text and comments. Use these 95% of the time."
+          }
+        },
+        {
+          "kind": "example",
+          "heading": "closest(): delete the row this button lives in",
+          "html": "<div class=\"task\">Buy milk <button class=\"del\">✕</button></div>\n<div class=\"task\">Read a chapter <button class=\"del\">✕</button></div>\n<div class=\"task\">Call Arjun <button class=\"del\">✕</button></div>",
+          "css": "body { font-family: system-ui; }\n.task { display: flex; justify-content: space-between; background: #f3efff; padding: 8px 12px; border-radius: 8px; margin: 6px 0; max-width: 260px; }\n.del { border: 0; background: #ff6b8b; color: white; border-radius: 6px; cursor: pointer; }",
+          "js": "document.querySelectorAll('.del').forEach((btn) => {\n  btn.addEventListener('click', () => {\n    const row = btn.closest('.task');\n    console.log('Removing:', row.firstChild.textContent.trim());\n    row.remove();\n  });\n});",
+          "explain": "closest walks up the family tree until it finds a match. The button doesn't need to know how deep it is nested."
+        },
+        {
+          "kind": "note",
+          "tone": "tip",
+          "text": "Use the optional chaining operator ?. when a relative might not exist: me.nextElementSibling?.textContent gives undefined instead of crashing at the end of a list."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "The DOM is the only family tree where a child can have exactly one parent, and you can move a child to a new parent with one line of code."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "const first = ul.firstChild;\nfirst.classList.add('top'); // error!",
+          "right": "const first = ul.firstElementChild;\nfirst.classList.add('top');",
+          "why": "firstChild is usually the whitespace text node before the first tag. Text nodes have no classList."
+        },
+        {
+          "wrong": "btn.parentElement.parentElement.parentElement.remove();",
+          "right": "btn.closest('.card').remove();",
+          "why": "Counting parents breaks the moment someone adds a wrapper div. closest finds the right ancestor by selector."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Which property skips text nodes and gives the next element?",
+          "options": [
+            "nextSibling",
+            "nextElementSibling",
+            "nextNode",
+            "sibling"
+          ],
+          "answer": 1,
+          "explain": "The Element versions (nextElementSibling, firstElementChild...) ignore whitespace text nodes."
+        },
+        {
+          "question": "What does btn.closest('li') return?",
+          "options": [
+            "The first li on the page",
+            "The nearest li that contains btn (or btn itself)",
+            "All li elements",
+            "The next li after btn"
+          ],
+          "answer": 1,
+          "explain": "closest walks up from the element through its ancestors and returns the first match."
+        }
+      ],
+      "tryIt": {
+        "task": "Make each \"Up\" button swap its row with the row above it. Hint: row.previousElementSibling, and parent.insertBefore(row, prev).",
+        "html": "<div id=\"list\">\n  <div class=\"row\">1. Asha <button class=\"up\">Up</button></div>\n  <div class=\"row\">2. Ravi <button class=\"up\">Up</button></div>\n  <div class=\"row\">3. Meera <button class=\"up\">Up</button></div>\n</div>",
+        "css": "body { font-family: system-ui; }\n.row { background: #f3efff; margin: 6px 0; padding: 6px 10px; border-radius: 8px; max-width: 220px; }",
+        "js": "document.querySelectorAll('.up').forEach((btn) => {\n  btn.addEventListener('click', () => {\n    const row = btn.closest('.row');\n    // find the row before and move this one above it\n  });\n});"
+      },
+      "remember": "Up with parentElement or closest, sideways with ElementSibling, down with children.",
+      "related": [
+        "js-dom-selecting",
+        "js-events-listener",
+        "js-dom-intro"
+      ]
+    },
+    {
+      "id": "js-dom-form-validation",
+      "title": "Form validation with HTML and JavaScript",
+      "covers": [
+        "Form Validation",
+        "API Validation"
+      ],
+      "level": "intermediate",
+      "minutes": 13,
+      "day": 24,
+      "intro": "Form validation checks that what someone typed makes sense before you use it: the email looks like an email, the age is a number, nothing required is empty. HTML gives you free checks with attributes, and the Constraint Validation API lets JavaScript ask \"is this field OK, and if not, why?\".",
+      "analogy": {
+        "icon": "🎟️",
+        "title": "The ticket checker at the cinema",
+        "text": "Before you get to your seat, someone checks: do you have a ticket, is it for this show, is it today? If not, they stop you politely and say what is wrong. Validation is that ticket checker for your form, standing between the user and your data."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "Where the checks happen",
+          "html": "<div class='flow'><div class='b u'>User types<br><small>asha@</small></div><span>▶</span><div class='b h'>HTML attributes<br><small>required · type=email<br>minlength · pattern</small></div><span>▶</span><div class='b j'>JavaScript<br><small>checkValidity()<br>validity · custom rules</small></div><span>▶</span><div class='res'><div class='ok'>✔ valid: send it</div><div class='bad'>✘ invalid: show a message</div></div></div>",
+          "css": "body{margin:0;font:14px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff;color:#2a2440}.flow{display:flex;align-items:center;gap:10px}.b{padding:12px 14px;border-radius:12px;text-align:center;font-weight:600}.b small{font:400 11px ui-monospace,monospace;opacity:.85}.u{background:#e8f0ff;color:#2f5bd3}.h{background:#fff4dc;color:#a86a00}.j{background:#e8e2ff;color:#5a3fd6}span{color:#c9bfff;font-weight:700}.res{display:flex;flex-direction:column;gap:8px}.ok,.bad{padding:8px 10px;border-radius:10px;font-size:12px;font-weight:600}.ok{background:#d9f7ef;color:#0f7d68}.bad{background:#ffe0e7;color:#c2335a}",
+          "caption": "HTML attributes catch the common problems for free. JavaScript adds friendly messages and custom rules."
+        },
+        {
+          "kind": "table",
+          "heading": "Free checks from HTML attributes",
+          "columns": [
+            "Attribute",
+            "Checks that",
+            "Example"
+          ],
+          "rows": [
+            [
+              "required",
+              "the field is not empty",
+              "<input required>"
+            ],
+            [
+              "type=\"email\" / \"url\" / \"number\"",
+              "the value has the right shape",
+              "<input type=\"email\">"
+            ],
+            [
+              "minlength / maxlength",
+              "the text length is in range",
+              "<input minlength=\"3\">"
+            ],
+            [
+              "min / max / step",
+              "a number is in range",
+              "<input type=\"number\" min=\"1\" max=\"99\">"
+            ],
+            [
+              "pattern",
+              "the text matches a regular expression",
+              "<input pattern=\"[0-9]{6}\">"
+            ]
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "Checking by hand with JavaScript",
+          "html": "<form id=\"signup\">\n  <input id=\"name\" placeholder=\"Your name\">\n  <button>Join</button>\n  <p id=\"msg\"></p>\n</form>",
+          "css": "body { font-family: system-ui; padding: 10px; }\nbutton { font: inherit; padding: 6px 14px; border-radius: 8px; border: 0; background: #7c5cff; color: white; cursor: pointer; margin: 4px 4px 4px 0; }\ninput { font: inherit; padding: 6px; border: 2px solid #ddd; border-radius: 8px; }\n.bad { border-color: #ff6b8b; }\n#msg { color: #c2335a; }",
+          "js": "const form = document.getElementById('signup');\nconst nameInput =document.getElementById('name');\nconst msg = document.getElementById('msg');\n\nform.addEventListener('submit', (e) => {\n  e.preventDefault();\n  const value = nameInput.value.trim();\n  if (value.length < 3) {\n    nameInput.classList.add('bad');\n    msg.textContent = 'Name needs at least 3 letters.';\n    return;\n  }\n  nameInput.classList.remove('bad');\n  msg.textContent = '';\n  console.log('Welcome,', value);\n});",
+          "explain": "preventDefault stops the form from reloading the page, so JavaScript can check first. If the check fails we show a message and return early.",
+          "notes": [
+            {
+              "line": 1,
+              "text": "Listen on the form, not the button"
+            },
+            {
+              "line": 4,
+              "text": "The error message goes here"
+            }
+          ]
+        },
+        {
+          "kind": "text",
+          "heading": "The Constraint Validation API",
+          "body": "Every input already knows whether it passes its HTML attributes. The Constraint Validation API is how JavaScript asks it.\n\n`input.checkValidity()` returns true or false. `input.validity` is an object full of true/false flags that say exactly what went wrong. `input.validationMessage` is the browser's ready-made explanation.\n\nNeed a rule HTML can't express, like \"passwords must match\"? Call `input.setCustomValidity('Passwords do not match')`. That marks the field invalid with your message. Call it with an empty string to clear it."
+        },
+        {
+          "kind": "example",
+          "heading": "Ask the field what is wrong",
+          "html": "<form id=\"f\" novalidate>\n  <input id=\"email\" type=\"email\" required placeholder=\"Email\">\n  <input id=\"pin\" pattern=\"[0-9]{6}\" placeholder=\"6-digit PIN code\">\n  <button>Check</button>\n</form>\n<pre id=\"out\"></pre>",
+          "css": "body { font-family: system-ui; padding: 10px; }\nbutton { font: inherit; padding: 6px 14px; border-radius: 8px; border: 0; background: #7c5cff; color: white; cursor: pointer; margin: 4px 4px 4px 0; }\ninput { font: inherit; padding: 6px; border-radius: 8px; border: 2px solid #ddd; display: block; margin: 6px 0; }\ninput:invalid { border-color: #ffb547; }\n#out { background: #f3efff; padding: 8px; border-radius: 8px; }",
+          "js": "const form = document.getElementById('f');\nconst out = document.getElementById('out');\n\nform.addEventListener('submit', (e) => {\n  e.preventDefault();\n  const lines = [];\n  for (const input of form.querySelectorAll('input')) {\n    const v = input.validity;\n    lines.push(input.id + ': ' + (input.checkValidity() ? 'OK' : input.validationMessage));\n    console.log(input.id, { valueMissing: v.valueMissing, typeMismatch: v.typeMismatch, patternMismatch: v.patternMismatch });\n  }\n  out.textContent = lines.join('\\n');\n});",
+          "explain": "novalidate turns off the browser's own popup bubbles so we can show messages our way. The fields still know if they are valid, and :invalid in CSS still works.",
+          "notes": [
+            {
+              "line": 1,
+              "text": "novalidate: we handle the messages ourselves"
+            },
+            {
+              "line": 2,
+              "text": "type=email and required give two free checks"
+            },
+            {
+              "line": 3,
+              "text": "pattern: exactly six digits"
+            }
+          ],
+          "height": 260
+        },
+        {
+          "kind": "table",
+          "heading": "The validity flags",
+          "columns": [
+            "input.validity.",
+            "true when"
+          ],
+          "rows": [
+            [
+              "valueMissing",
+              "a required field is empty"
+            ],
+            [
+              "typeMismatch",
+              "not a valid email / url"
+            ],
+            [
+              "patternMismatch",
+              "does not match pattern"
+            ],
+            [
+              "tooShort / tooLong",
+              "breaks minlength / maxlength"
+            ],
+            [
+              "rangeUnderflow / rangeOverflow",
+              "below min / above max"
+            ],
+            [
+              "stepMismatch",
+              "not a multiple of step"
+            ],
+            [
+              "customError",
+              "you called setCustomValidity with a message"
+            ],
+            [
+              "valid",
+              "everything passes"
+            ]
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "A custom rule: passwords must match",
+          "html": "<form id=\"pw\">\n  <input id=\"p1\" type=\"password\" placeholder=\"Password\" required>\n  <input id=\"p2\" type=\"password\" placeholder=\"Repeat it\" required>\n  <button>Save</button>\n</form>",
+          "css": "body { font-family: system-ui; padding: 10px; }\nbutton { font: inherit; padding: 6px 14px; border-radius: 8px; border: 0; background: #7c5cff; color: white; cursor: pointer; margin: 4px 4px 4px 0; }\ninput { font: inherit; padding: 6px; border-radius: 8px; border: 2px solid #ddd; }",
+          "js": "const p1 = document.getElementById('p1');\nconst p2 = document.getElementById('p2');\n\np2.addEventListener('input', () => {\n  p2.setCustomValidity(p1.value === p2.value ? '' : 'Passwords do not match');\n});\n\ndocument.getElementById('pw').addEventListener('submit', (e) => {\n  e.preventDefault();\n  console.log('Saved! Both passwords match.');\n});",
+          "explain": "While the message is set, the browser refuses to submit and shows your text in its bubble. An empty string means \"all good\"."
+        },
+        {
+          "kind": "note",
+          "tone": "warn",
+          "text": "Browser validation is for kindness, not security. Anyone can switch it off in DevTools. A real website must check everything again on the server."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "button.addEventListener('click', () => {\n  // check the form\n});",
+          "right": "form.addEventListener('submit', (e) => {\n  e.preventDefault();\n  // check the form\n});",
+          "why": "Pressing Enter submits a form without clicking the button. The submit event catches both ways."
+        },
+        {
+          "wrong": "p2.setCustomValidity('Passwords do not match');\n// never cleared",
+          "right": "p2.setCustomValidity(match ? '' : 'Passwords do not match');",
+          "why": "Once set, a custom message keeps the field invalid forever. Clear it with an empty string when the problem is fixed."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "What does e.preventDefault() do in a submit handler?",
+          "options": [
+            "Deletes the form",
+            "Stops the browser from sending the form and reloading the page",
+            "Clears all inputs",
+            "Turns off validation"
+          ],
+          "answer": 1,
+          "explain": "It cancels the default action (submitting), so your JavaScript stays in charge."
+        },
+        {
+          "question": "Which flag is true when a required field is empty?",
+          "options": [
+            "validity.typeMismatch",
+            "validity.valueMissing",
+            "validity.tooShort",
+            "validity.customError"
+          ],
+          "answer": 1,
+          "explain": "valueMissing means a required value was not given."
+        },
+        {
+          "question": "Is browser validation enough to keep bad data out?",
+          "options": [
+            "Yes, always",
+            "Only on mobile",
+            "No, the server must check again",
+            "Only with novalidate"
+          ],
+          "answer": 2,
+          "explain": "Browser checks help honest users. The server must still validate because anyone can bypass the browser."
+        }
+      ],
+      "tryIt": {
+        "task": "Add an age field (type number, min 5, max 120). In the submit handler, show \"Please enter a real age\" when validity.rangeUnderflow or rangeOverflow is true.",
+        "html": "<form id=\"f\" novalidate>\n  <input id=\"name\" required placeholder=\"Name\">\n  <button>Send</button>\n  <p id=\"msg\"></p>\n</form>",
+        "css": "body { font-family: system-ui; padding: 10px; }\nbutton { font: inherit; padding: 6px 14px; border-radius: 8px; border: 0; background: #7c5cff; color: white; cursor: pointer; margin: 4px 4px 4px 0; }\ninput { font: inherit; padding: 6px; border-radius: 8px; border: 2px solid #ddd; }",
+        "js": "const form = document.getElementById('f');\nconst msg = document.getElementById('msg');\n\nform.addEventListener('submit', (e) => {\n  e.preventDefault();\n  const name = document.getElementById('name');\n  if (name.validity.valueMissing) {\n    msg.textContent = 'Please tell us your name';\n    return;\n  }\n  msg.textContent = 'Thanks, ' + name.value + '!';\n});"
+      },
+      "remember": "HTML attributes check for free, the validity object says why, and the server always checks again.",
+      "related": [
+        "js-events-listener",
+        "js-dom-changing-html",
+        "js-api-intro"
+      ]
+    }
+  ]
+}

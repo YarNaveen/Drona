@@ -1,0 +1,333 @@
+{
+  "subject": "html",
+  "id": "html-colors-and-css",
+  "title": "Colors and CSS",
+  "order": 3,
+  "blurb": "Paint your page: colour names, RGB, HEX, HSL, and the three ways to add CSS.",
+  "topics": [
+    {
+      "id": "html-colors",
+      "title": "Colours on a web page",
+      "covers": ["HTML Colors"],
+      "level": "beginner",
+      "minutes": 7,
+      "day": 9,
+      "intro": "Every bit of a web page can have a colour: the text, the background behind it, and the border around it. You set colours with CSS, and the easiest way to start is with colour names like tomato or teal. Colour makes a page friendly, shows what matters, and helps people find their way.",
+      "analogy": {
+        "icon": "🎨",
+        "title": "Colouring a drawing book",
+        "text": "The drawing (your HTML) is already there in black lines. CSS is your box of crayons. You pick a crayon for the inside (background-color), one for the outline (border) and one for the words (color). Same picture, totally different mood."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "Three places a colour can go",
+          "html": "<div class='box'><span class='tag t1'>color: the text</span><p>Hello, Asha!</p><span class='tag t2'>background-color: the fill</span><span class='tag t3'>border: the outline</span></div>",
+          "css": "body{margin:0;font:14px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.box{position:relative;background:#e9fbf6;border:4px solid #ff6b8b;border-radius:16px;padding:40px 60px}.box p{margin:0;font:700 26px system-ui;color:#7c5cff}.tag{position:absolute;font:600 12px ui-monospace,monospace;padding:4px 8px;border-radius:8px;white-space:nowrap}.t1{top:-30px;left:20px;background:#efe9ff;color:#7c5cff}.t2{bottom:8px;right:10px;background:#c9f3e9;color:#129b84}.t3{bottom:-30px;left:20px;background:#ffe3ea;color:#d9406a}",
+          "caption": "color paints the words, background-color fills the box, border draws its edge.",
+          "height": 240
+        },
+        {
+          "kind": "example",
+          "heading": "Colour by name",
+          "html": "<h1 style=\"color: tomato;\">Ravi's Cricket Club</h1>\n<p style=\"background-color: lightyellow;\">Practice is at 6 am.</p>\n<p style=\"border: 3px solid teal;\">Bring your own bat.</p>",
+          "explain": "There are 140 or so colour names built into every browser. They're perfect for quick experiments. The style attribute holds CSS right on the element.",
+          "notes": [
+            { "line": 1, "text": "color changes the text" },
+            { "line": 2, "text": "background-color fills behind it" },
+            { "line": 3, "text": "border: width, style, colour" }
+          ]
+        },
+        {
+          "kind": "text",
+          "heading": "Names are a starting point",
+          "body": "Names are easy to read: `red`, `navy`, `gold`, `hotpink`, `slategray`. But there are only about 140 of them, and your designer might want a very exact shade.\n\nFor that, CSS has number-based colours: RGB, HEX and HSL. They can describe over 16 million colours. You'll meet them in the next topic. Every one of them works in exactly the same places as a name."
+        },
+        {
+          "kind": "example",
+          "heading": "The same colours from a stylesheet",
+          "html": "<div class=\"card\">\n  <h2>Meera's Menu</h2>\n  <p>Masala dosa: ₹60</p>\n</div>",
+          "css": ".card {\n  background-color: ivory;\n  border: 2px solid orange;\n  padding: 12px 18px;\n  font-family: system-ui;\n}\nh2 { color: darkorange; }\np { color: dimgray; }",
+          "explain": "In real projects you'll put colours in CSS rules like this rather than in style attributes, so one change recolours the whole site."
+        },
+        {
+          "kind": "table",
+          "heading": "Colour properties you'll use most",
+          "columns": ["Property", "What it colours", "Example"],
+          "rows": [
+            ["color", "the text", "color: navy;"],
+            ["background-color", "the area behind the content", "background-color: lavender;"],
+            ["border", "the outline (needs width and style too)", "border: 2px solid crimson;"],
+            ["border-color", "only the outline's colour", "border-color: gold;"]
+          ]
+        },
+        {
+          "kind": "note",
+          "tone": "warn",
+          "text": "Contrast matters. Light grey text on a white background looks stylish but many people simply can't read it. Dark text on a light background (or the other way round) is always the safe choice."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "Yes, `papayawhip`, `peachpuff` and `blanchedalmond` are real CSS colour names. Somebody was hungry when the list was made."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "<p style=\"colour: red;\">Hi</p>",
+          "right": "<p style=\"color: red;\">Hi</p>",
+          "why": "CSS uses American spelling. `colour` is silently ignored, so nothing happens and no error appears."
+        },
+        {
+          "wrong": "<p style=\"border-color: red;\">Hi</p>",
+          "right": "<p style=\"border: 2px solid red;\">Hi</p>",
+          "why": "A border needs a style (like solid) to show up at all. Colour alone draws nothing."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Which property changes the colour of the text itself?",
+          "options": ["background-color", "color", "text-color", "font-color"],
+          "answer": 1,
+          "explain": "Just `color`. There is no text-color or font-color property in CSS."
+        },
+        {
+          "question": "Why does this paragraph show no colour change?",
+          "code": "<p style=\"background-colour: pink;\">Hello</p>",
+          "options": ["pink isn't a colour name", "colour must be spelled color", "p can't have a background", "style needs double colons"],
+          "answer": 1,
+          "explain": "CSS property names use the spelling color. With a u, the browser doesn't recognise it and skips it."
+        }
+      ],
+      "tryIt": {
+        "task": "Give the heading a colour, the box a soft background and a 3px solid border. Try names like teal, coral, lavender and gold.",
+        "html": "<div class=\"box\">\n  <h2>Priya's Plant Shop</h2>\n  <p>Fresh tulsi every morning.</p>\n</div>",
+        "css": ".box {\n  padding: 16px;\n  font-family: system-ui;\n}\nh2 {\n}"
+      },
+      "remember": "color for words, background-color for the fill, border for the edge.",
+      "related": ["html-rgb-hex-hsl", "html-css", "html-styles"]
+    },
+    {
+      "id": "html-rgb-hex-hsl",
+      "title": "RGB, HEX and HSL colour values",
+      "covers": ["RGB", "HEX", "HSL"],
+      "level": "beginner",
+      "minutes": 10,
+      "day": 9,
+      "intro": "Colour names run out fast. RGB, HEX and HSL are three ways of writing a colour as numbers, so you can pick any of 16 million shades exactly. They all describe the same colours; they just spell them differently.",
+      "analogy": {
+        "icon": "💡",
+        "title": "Three torches in a dark room",
+        "text": "Shine a red, a green and a blue torch at the same wall. Turn each one up or down and the overlapping light makes every colour you can imagine. All three full on? White. All off? Black. That's RGB. HEX is the same three dials written in short code, and HSL is a friendlier set of dials: which colour, how strong, how bright."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "One colour, three spellings",
+          "html": "<div class='wrap'><div class='sw'></div><div class='list'><div class='r'><b>rgb</b>rgb(124, 92, 255)</div><div class='h'><b>hex</b>#7c5cff</div><div class='l'><b>hsl</b>hsl(252, 100%, 68%)</div></div></div>",
+          "css": "body{margin:0;font:14px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.wrap{display:flex;gap:22px;align-items:center}.sw{width:120px;height:120px;border-radius:20px;background:#7c5cff;box-shadow:0 8px 20px #7c5cff55}.list div{font:600 15px ui-monospace,monospace;background:#fff;border-radius:10px;padding:8px 12px;margin:6px 0;border-left:6px solid}.list b{display:inline-block;width:42px;font:700 11px system-ui;text-transform:uppercase}.r{border-color:#ff6b8b!important}.h{border-color:#ffb547!important}.l{border-color:#22c3a6!important}",
+          "caption": "All three lines paint exactly the same purple."
+        },
+        {
+          "kind": "text",
+          "heading": "RGB: mixing light",
+          "body": "`rgb(red, green, blue)` takes three numbers from 0 to 255. Zero means that light is off; 255 means fully on.\n\n`rgb(255, 0, 0)` is pure red. `rgb(0, 0, 0)` is black. `rgb(255, 255, 255)` is white. When all three numbers are equal you get a grey, like `rgb(128, 128, 128)`.\n\nAdd a fourth number for see-through colour: `rgb(255 0 0 / 0.5)` or the older `rgba(255, 0, 0, 0.5)`. The last value runs from 0 (invisible) to 1 (solid)."
+        },
+        {
+          "kind": "example",
+          "heading": "RGB in action",
+          "html": "<p class=\"a\">rgb(255, 99, 71)</p>\n<p class=\"b\">rgb(34, 195, 166)</p>\n<p class=\"c\">rgb(124, 92, 255) at half strength</p>",
+          "css": "p { padding: 10px; font: 600 15px system-ui; color: white; }\n.a { background: rgb(255, 99, 71); }\n.b { background: rgb(34, 195, 166); }\n.c { background: rgb(124 92 255 / 0.5); }",
+          "notes": [
+            { "line": 3, "text": "the / 0.5 makes it 50% see-through" }
+          ]
+        },
+        {
+          "kind": "text",
+          "heading": "HEX: the same numbers, written short",
+          "body": "A HEX colour starts with `#` and has six characters: two for red, two for green, two for blue. Each pair goes from `00` (off) to `ff` (full). It uses the digits 0-9 and then a-f, because hexadecimal counts to 15 in a single character.\n\n`#ff0000` is red, `#000000` is black, `#ffffff` is white. When each pair is a double, you can shorten it: `#ff6600` becomes `#f60`.\n\nHEX is what you'll see most in design tools and other people's code, so it's worth getting comfortable with it."
+        },
+        {
+          "kind": "text",
+          "heading": "HSL: colours the way people think",
+          "body": "`hsl(hue, saturation, lightness)`.\n\nHue is an angle on the colour wheel, 0 to 360: 0 is red, 120 is green, 240 is blue. Saturation is how strong the colour is: 0% is grey, 100% is vivid. Lightness: 0% is black, 50% is the normal colour, 100% is white.\n\nThe magic: keep the hue and just change lightness, and you get a matching family of shades. Perfect for buttons, hovers and backgrounds that belong together."
+        },
+        {
+          "kind": "example",
+          "heading": "One hue, a whole family",
+          "html": "<div class=\"row\">\n  <span style=\"background: hsl(170, 70%, 25%)\"></span>\n  <span style=\"background: hsl(170, 70%, 40%)\"></span>\n  <span style=\"background: hsl(170, 70%, 55%)\"></span>\n  <span style=\"background: hsl(170, 70%, 75%)\"></span>\n  <span style=\"background: hsl(170, 70%, 92%)\"></span>\n</div>",
+          "css": ".row { display: flex; gap: 8px; }\nspan { width: 60px; height: 60px; border-radius: 12px; }",
+          "explain": "Only the last number changes, from dark to pale. These five greens will always look good together."
+        },
+        {
+          "kind": "table",
+          "heading": "Same colours, three ways",
+          "columns": ["Colour", "RGB", "HEX", "HSL"],
+          "rows": [
+            ["Red", "rgb(255, 0, 0)", "#ff0000", "hsl(0, 100%, 50%)"],
+            ["Green", "rgb(0, 128, 0)", "#008000", "hsl(120, 100%, 25%)"],
+            ["Blue", "rgb(0, 0, 255)", "#0000ff", "hsl(240, 100%, 50%)"],
+            ["White", "rgb(255, 255, 255)", "#ffffff", "hsl(0, 0%, 100%)"],
+            ["Black", "rgb(0, 0, 0)", "#000000", "hsl(0, 0%, 0%)"]
+          ]
+        },
+        {
+          "kind": "note",
+          "tone": "tip",
+          "text": "Which one should you use? Any. Copy HEX from design tools, use HSL when you want shades of one colour, and use RGB with / 0.5 when you need see-through. Most code editors show a little colour square next to the value, and clicking it opens a picker."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "color: ff6b8b;",
+          "right": "color: #ff6b8b;",
+          "why": "Without the # the browser has no idea it's a HEX colour and ignores the whole line."
+        },
+        {
+          "wrong": "color: rgb(300, 0, 0);",
+          "right": "color: rgb(255, 0, 0);",
+          "why": "Each RGB number tops out at 255. Bigger numbers are squashed to 255, so you can't get 'more red' than full red."
+        },
+        {
+          "wrong": "color: hsl(200, 80, 50);",
+          "right": "color: hsl(200, 80%, 50%);",
+          "why": "In the classic comma form, saturation and lightness need the % sign or the colour is ignored."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "What colour is rgb(0, 0, 0)?",
+          "options": ["White", "Black", "Grey", "Invisible"],
+          "answer": 1,
+          "explain": "All three lights are switched off, so there's no light at all: black."
+        },
+        {
+          "question": "Which is the shorthand for #ffcc00?",
+          "options": ["#fc0", "#ffc", "#f0c", "#fc00"],
+          "answer": 0,
+          "explain": "Each pair is a double (ff, cc, 00), so keep one of each: #fc0."
+        },
+        {
+          "question": "In hsl(30, 90%, 50%), what does changing 50% to 85% do?",
+          "options": ["Changes it to a new colour", "Makes it paler", "Makes it greyer", "Makes it see-through"],
+          "answer": 1,
+          "explain": "The third value is lightness. Raising it mixes in more white, giving a paler orange."
+        }
+      ],
+      "tryIt": {
+        "task": "Make the three boxes the same colour: one with rgb(), one with HEX and one with hsl(). Then make the third box half see-through.",
+        "html": "<div class=\"a\">RGB</div>\n<div class=\"b\">HEX</div>\n<div class=\"c\">HSL</div>",
+        "css": "div { padding: 14px; margin: 6px 0; font: 600 16px system-ui; color: white; }\n.a { background: rgb(255, 107, 139); }\n.b { background: #000; }\n.c { background: hsl(0, 0%, 50%); }"
+      },
+      "remember": "RGB mixes light 0-255, HEX writes it as #rrggbb, HSL picks hue, strength and brightness.",
+      "related": ["html-colors", "html-css"]
+    },
+    {
+      "id": "html-css",
+      "title": "Adding CSS to HTML",
+      "covers": ["HTML CSS"],
+      "level": "beginner",
+      "minutes": 9,
+      "day": 1,
+      "intro": "HTML decides what is on the page; CSS (Cascading Style Sheets) decides how it looks. There are three ways to connect CSS to your HTML: inline in a style attribute, internal in a style tag, or external in a separate .css file. External is the one professionals use for real sites.",
+      "analogy": {
+        "icon": "👕",
+        "title": "A school uniform rulebook",
+        "text": "You could tell each student what to wear one by one (inline). You could pin a rule sheet in one classroom (internal). Or the school prints one rulebook that every classroom follows (external). Change the rulebook and the whole school changes in one go."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "Three ways in, from smallest to biggest reach",
+          "html": "<div class='row'><div class='c i'><b>Inline</b><code>style=\"...\"</code><span>one element</span></div><div class='arrow'>▶</div><div class='c n'><b>Internal</b><code>&lt;style&gt;</code><span>one page</span></div><div class='arrow'>▶</div><div class='c e'><b>External</b><code>styles.css</code><span>the whole site</span></div></div>",
+          "css": "body{margin:0;font:14px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.row{display:flex;align-items:center;gap:10px}.c{display:flex;flex-direction:column;gap:6px;align-items:center;padding:14px 18px;border-radius:14px;background:#fff;border:3px solid}.c b{font-size:16px}.c code{font:12px ui-monospace,monospace;background:#f3efff;padding:3px 6px;border-radius:6px}.c span{color:#666;font-size:12px}.i{border-color:#ff6b8b}.n{border-color:#ffb547}.e{border-color:#22c3a6;transform:scale(1.08)}.arrow{color:#7c5cff;font-size:18px}",
+          "caption": "External CSS reaches every page that links to it, so it wins for real projects."
+        },
+        {
+          "kind": "example",
+          "heading": "1. Inline: a style attribute",
+          "html": "<h1 style=\"color: teal; font-family: system-ui;\">Kabir's Kitchen</h1>\n<p style=\"color: gray;\">Open daily.</p>",
+          "explain": "Quick for a test, but painful to maintain: every element needs its own style, and changing the look means hunting through all of them."
+        },
+        {
+          "kind": "example",
+          "heading": "2. Internal: a style tag in the head",
+          "html": "<!DOCTYPE html>\n<html>\n<head>\n  <style>\n    h1 { color: teal; font-family: system-ui; }\n    p { color: gray; }\n  </style>\n</head>\n<body>\n  <h1>Kabir's Kitchen</h1>\n  <p>Open daily.</p>\n  <p>Try the paneer roll.</p>\n</body>\n</html>",
+          "notes": [
+            { "line": 4, "text": "style lives inside head" },
+            { "line": 5, "text": "one rule styles every h1 on this page" }
+          ],
+          "explain": "Now one rule styles every p on the page. But another page of your site won't get these styles."
+        },
+        {
+          "kind": "compare",
+          "heading": "3. External: a separate file",
+          "left": { "label": "index.html", "code": "<head>\n  <link rel=\"stylesheet\" href=\"styles.css\">\n</head>\n<body>\n  <h1>Kabir's Kitchen</h1>\n</body>", "note": "The link tag points at the CSS file." },
+          "right": { "label": "styles.css", "code": "h1 {\n  color: teal;\n  font-family: system-ui;\n}\np {\n  color: gray;\n}", "note": "Only CSS in here, no style tags." }
+        },
+        {
+          "kind": "text",
+          "heading": "How a CSS rule is built",
+          "body": "Every rule has a selector (which elements) and a block of declarations (what to change), like `p { color: gray; }`.\n\nEach declaration is a property, a colon, a value and a semicolon. You can stack as many as you like inside the curly braces.\n\nAnd the \"cascading\" part? If two rules disagree, the closer one usually wins: inline beats internal and external, and a later rule beats an earlier one with the same selector."
+        },
+        {
+          "kind": "table",
+          "heading": "Which way when?",
+          "columns": ["Way", "Where it goes", "Use it for"],
+          "rows": [
+            ["Inline", "style attribute on one element", "quick tests, one-off tweaks"],
+            ["Internal", "<style> in the <head>", "a single-page demo or email"],
+            ["External", "<link rel=\"stylesheet\" href=\"...\">", "every real website"]
+          ]
+        },
+        {
+          "kind": "note",
+          "tone": "tip",
+          "text": "External CSS has a speed bonus: the browser downloads styles.css once and remembers it, so every other page on your site loads faster."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "Before CSS existed, people styled pages with tags like <font color=\"red\">. Imagine changing the colour of a 500-page site that way. CSS saved a lot of weekends."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "<link href=\"styles.css\">",
+          "right": "<link rel=\"stylesheet\" href=\"styles.css\">",
+          "why": "Without rel=\"stylesheet\" the browser doesn't know the file is CSS and won't apply it."
+        },
+        {
+          "wrong": "/* styles.css */\n<style>\n  h1 { color: teal; }\n</style>",
+          "right": "/* styles.css */\nh1 { color: teal; }",
+          "why": "A .css file holds plain CSS only. The style tag is HTML and breaks the first rule."
+        },
+        {
+          "wrong": "p { color: gray }\nh1 { color teal; }",
+          "right": "p { color: gray; }\nh1 { color: teal; }",
+          "why": "A missing colon or semicolon makes the browser skip that declaration. Always write property: value;"
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Where does the link tag for an external stylesheet go?",
+          "options": ["At the end of the body", "Inside the head", "Inside the CSS file", "Anywhere in a p tag"],
+          "answer": 1,
+          "explain": "The link tag belongs in the head, so styles load before the page is shown."
+        },
+        {
+          "question": "You want 20 pages to share the same look. Which way is best?",
+          "options": ["Inline styles", "A style tag on each page", "One external .css file linked from each page", "Use b and i tags"],
+          "answer": 2,
+          "explain": "One file, linked everywhere. Change it once and all 20 pages update."
+        }
+      ],
+      "tryIt": {
+        "task": "Move the inline styles into the style tag as proper rules, so both paragraphs become gray without repeating yourself.",
+        "html": "<!DOCTYPE html>\n<html>\n<head>\n  <style>\n  </style>\n</head>\n<body>\n  <h1 style=\"color: crimson;\">Arjun's Bakery</h1>\n  <p style=\"color: gray;\">Fresh bread at 7.</p>\n  <p style=\"color: gray;\">Cakes to order.</p>\n</body>\n</html>"
+      },
+      "remember": "Inline for one element, internal for one page, external for the whole site.",
+      "related": ["html-styles", "html-colors", "html-head", "html-classes"]
+    }
+  ]
+}

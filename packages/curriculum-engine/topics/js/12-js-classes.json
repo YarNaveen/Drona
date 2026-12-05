@@ -1,0 +1,234 @@
+{
+  "subject": "js",
+  "id": "js-classes-chapter",
+  "title": "JS Classes",
+  "order": 12,
+  "blurb": "Blueprints for objects, and how one blueprint can build on another.",
+  "topics": [
+    {
+      "id": "js-classes",
+      "title": "Classes: a blueprint for objects",
+      "covers": ["JS Classes", "JS Class Static"],
+      "level": "intermediate",
+      "minutes": 12,
+      "intro": "A class is a blueprint for making objects of the same kind. It holds a constructor that sets up each new object, and methods every object can use. Static members belong to the class itself rather than to the objects it makes, which is handy for counters and helper tools.",
+      "analogy": {
+        "icon": "📐",
+        "title": "An architect's house plan",
+        "text": "One plan, many houses. Every house built from it has the same rooms, but each has its own family and its own wall colour. The plan itself isn't a house; you can't live in it. And some notes belong only to the plan, like \"houses built so far: 12\". Those are static."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "One class, many instances, one static shelf",
+          "html": "<div class='cls'><div class='h'>class Student</div><div class='parts'><span class='c'>constructor(name, marks)</span><span class='m'>report()</span><span class='s'>static count = 2</span></div></div><div class='ar'>▼ new Student(...) ▼</div><div class='objs'><div class='o'>asha<br><small>name: 'Asha'<br>marks: 91</small></div><div class='o'>ravi<br><small>name: 'Ravi'<br>marks: 84</small></div></div>",
+          "css": "body{margin:0;font:14px system-ui;display:grid;place-items:center;align-content:center;gap:8px;height:100vh;background:#faf8ff}.cls{background:#fff;border:3px solid #7c5cff;border-radius:16px;padding:10px 16px;text-align:center}.h{font:700 15px ui-monospace,monospace;color:#5a3fd6;margin-bottom:8px}.parts{display:flex;gap:8px}.parts span{padding:6px 10px;border-radius:8px;font:12px ui-monospace,monospace}.c{background:#e8f0ff}.m{background:#d9f7f0}.s{background:#ffe7a8;border:2px dashed #ffb547}.ar{color:#ff6b8b;font-weight:700;font-size:13px}.objs{display:flex;gap:14px}.o{background:#fff;border:2px solid #22c3a6;border-radius:12px;padding:8px 14px;font:700 13px ui-monospace,monospace;text-align:center}.o small{font-weight:400;color:#555}",
+          "caption": "Each instance gets its own data. Methods are shared. Static members (dashed) stay on the class.",
+          "height": 260
+        },
+        {
+          "kind": "example",
+          "heading": "Your first class",
+          "js": "class Student {\n  constructor(name, marks) {\n    this.name = name;\n    this.marks = marks;\n  }\n\n  report() {\n    console.log(this.name + ' scored ' + this.marks);\n  }\n}\n\nconst asha = new Student('Asha', 91);\nconst ravi = new Student('Ravi', 84);\n\nasha.report();\nravi.report();\nconsole.log(typeof Student);",
+          "explain": "Prints Asha scored 91, Ravi scored 84, then function. constructor runs once for each new object. report is written once and shared by all students. Underneath, a class is a special kind of function.",
+          "notes": [
+            { "line": 2, "text": "constructor sets up each new object" },
+            { "line": 7, "text": "Methods: no 'function' keyword, no commas" },
+            { "line": 12, "text": "new builds an instance" }
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "Fields, getters and private #data",
+          "js": "class Wallet {\n  #balance = 0;\n  owner;\n\n  constructor(owner) {\n    this.owner = owner;\n  }\n  add(amount) {\n    this.#balance += amount;\n  }\n  get balance() {\n    return this.#balance;\n  }\n}\n\nconst w = new Wallet('Meera');\nw.add(200);\nw.add(50);\nconsole.log(w.owner + ': Rs ' + w.balance);\nconsole.log(w.hasOwnProperty('#balance'));",
+          "explain": "Prints Meera: Rs 250, then false. Fields declared at the top get set on every new object. A name starting with # is truly private: code outside the class can't read or change it. Writing w.#balance outside the class is a syntax error.",
+          "notes": [
+            { "line": 2, "text": "# makes a private field" },
+            { "line": 11, "text": "A getter offers a read-only window" }
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "static: belongs to the class, not the objects",
+          "js": "class Ticket {\n  static count = 0;\n\n  constructor(passenger) {\n    this.passenger = passenger;\n    Ticket.count++;\n    this.number = Ticket.count;\n  }\n\n  static isValidName(name) {\n    return name.trim().length > 0;\n  }\n}\n\nconst t1 = new Ticket('Kabir');\nconst t2 = new Ticket('Priya');\n\nconsole.log(Ticket.count);\nconsole.log(t2.number);\nconsole.log(Ticket.isValidName('  '));\nconsole.log(t1.count);",
+          "explain": "Prints 2, 2, false, undefined. count lives on the Ticket class, shared by everyone, so it counts all tickets ever made. isValidName is a helper you call on the class. Individual tickets don't have them, so t1.count is undefined.",
+          "notes": [
+            { "line": 2, "text": "static field: one value on the class" },
+            { "line": 6, "text": "Use the class name to reach it" },
+            { "line": 10, "text": "static method: a class-level tool" }
+          ]
+        },
+        {
+          "kind": "table",
+          "heading": "Class parts at a glance",
+          "columns": ["Part", "Looks like", "Belongs to"],
+          "rows": [
+            ["constructor", "constructor(a, b) { ... }", "runs once per new object"],
+            ["method", "speak() { ... }", "shared by all instances"],
+            ["field", "score = 0;", "each instance gets its own"],
+            ["private field", "#pin = 1234;", "each instance, hidden from outside"],
+            ["getter / setter", "get total() { ... }", "instances, read like a property"],
+            ["static field / method", "static count = 0;", "the class itself"]
+          ]
+        },
+        {
+          "kind": "note",
+          "tone": "tip",
+          "text": "Classes are tidier syntax for constructor functions and prototypes. Methods you write in a class land on Student.prototype automatically. Same machine, cleaner dashboard."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "Math is like a class that only has static members: Math.round, Math.PI, Math.random. You never write new Math(). It's all toolbox and no houses."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "class Dog {\n  bark: function () { },\n  sit() { },\n}",
+          "right": "class Dog {\n  bark() { }\n  sit() { }\n}",
+          "why": "Class bodies aren't objects. No colons, no function keyword, no commas between methods."
+        },
+        {
+          "wrong": "const d = Dog('Moti');",
+          "right": "const d = new Dog('Moti');",
+          "why": "Classes must be called with new. Without it, JavaScript throws a TypeError."
+        },
+        {
+          "wrong": "console.log(t1.count); // trying to read a static field",
+          "right": "console.log(Ticket.count);",
+          "why": "Static members live on the class, so reach them through the class name."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "What prints?",
+          "code": "class Box {\n  static made = 0;\n  constructor() { Box.made++; }\n}\nnew Box(); new Box(); new Box();\nconsole.log(Box.made);",
+          "options": ["0", "1", "3", "undefined"],
+          "answer": 2,
+          "explain": "Each new Box() runs the constructor, which adds 1 to the single static counter."
+        },
+        {
+          "question": "Which line correctly defines a method inside a class?",
+          "options": ["greet: function() {}", "function greet() {}", "greet() {}", "greet = function() {},"],
+          "answer": 2,
+          "explain": "Inside a class body, methods are written as name() { }, with no commas."
+        },
+        {
+          "question": "What does a # in front of a field name do?",
+          "options": ["Makes it static", "Makes it private to the class", "Makes it a number", "Comments it out"],
+          "answer": 1,
+          "explain": "#name fields can only be used by code inside the class."
+        }
+      ],
+      "tryIt": {
+        "task": "Finish the Counter class: add an increment() method that adds 1 to value and a static created field that counts how many counters were made. Make two counters and print everything.",
+        "js": "class Counter {\n  constructor(label) {\n    this.label = label;\n    this.value = 0;\n  }\n  // add increment() and static created here\n}\n\nconst c = new Counter('Laddoos');\nconsole.log(c.label, c.value);"
+      },
+      "remember": "A class is a blueprint: constructor for setup, methods to share, static for the class itself.",
+      "related": ["js-class-inheritance", "js-object-constructors", "js-prototypes"]
+    },
+    {
+      "id": "js-class-inheritance",
+      "title": "Inheritance: classes that build on classes",
+      "covers": ["JS Class Inheritance"],
+      "level": "intermediate",
+      "minutes": 11,
+      "intro": "With extends, one class can start from everything another class has, then add or change a few things. The original is the parent class; the new one is the child. super calls the parent's constructor or methods, so you reuse code instead of copying it.",
+      "analogy": {
+        "icon": "🚲",
+        "title": "A bicycle and a motorbike",
+        "text": "A motorbike is a vehicle with wheels, brakes and a horn, just like a bicycle. It also has an engine, and its horn is louder. You don't design a motorbike from nothing; you start from \"vehicle\" and add the engine. That's extends. Reusing the original brakes is super."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "Parent, children and super",
+          "html": "<div class='p'><b>class Animal</b><span>name · eat() · speak()</span></div><div class='mid'><span>extends ▲</span><span>extends ▲</span></div><div class='kids'><div class='k'><b>class Dog</b><span>speak() ✎ 'Woof'</span><span class='new'>+ fetch()</span></div><div class='k'><b>class Cat</b><span>speak() ✎ 'Meow'</span><span class='new'>+ climb()</span></div></div><div class='key'><span class='i'>inherited for free</span><span class='o'>✎ overridden</span><span class='a'>+ added</span></div>",
+          "css": "body{margin:0;font:14px system-ui;display:grid;place-items:center;align-content:center;gap:6px;height:100vh;background:#fff9ec}.p{background:#ffb547;color:#4a2c00;border-radius:14px;padding:10px 18px;display:flex;flex-direction:column;align-items:center;gap:4px;font:13px ui-monospace,monospace}.mid{display:flex;gap:90px;color:#7c5cff;font-weight:700;font-size:13px}.kids{display:flex;gap:20px}.k{background:#fff;border:2px solid #22c3a6;border-radius:12px;padding:8px 14px;display:flex;flex-direction:column;gap:4px;font:12px ui-monospace,monospace;align-items:center}.k b{font-size:13px}.new{background:#d9f7f0;padding:2px 8px;border-radius:6px}.key{display:flex;gap:8px;margin-top:6px}.key span{font-size:11px;padding:3px 8px;border-radius:20px}.i{background:#ffe7a8}.o{background:#ffd9e1}.a{background:#d9f7f0}",
+          "caption": "Dog and Cat get name and eat() from Animal, replace speak(), and add their own tricks.",
+          "height": 260
+        },
+        {
+          "kind": "example",
+          "heading": "extends and super",
+          "js": "class Animal {\n  constructor(name) {\n    this.name = name;\n  }\n  eat() {\n    console.log(this.name + ' is eating');\n  }\n  speak() {\n    console.log(this.name + ' makes a sound');\n  }\n}\n\nclass Dog extends Animal {\n  constructor(name, breed) {\n    super(name);\n    this.breed = breed;\n  }\n  speak() {\n    console.log(this.name + ' says Woof!');\n  }\n}\n\nconst moti = new Dog('Moti', 'Indie');\nmoti.eat();\nmoti.speak();",
+          "explain": "Prints Moti is eating (inherited from Animal) and Moti says Woof! (Dog's own speak replaces the parent's). super(name) runs Animal's constructor so this.name gets set.",
+          "notes": [
+            { "line": 13, "text": "Dog starts with everything Animal has" },
+            { "line": 15, "text": "super(...) runs the parent constructor first" },
+            { "line": 18, "text": "Same name = override" }
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "Call the parent's method with super.method()",
+          "js": "class Account {\n  constructor(owner) {\n    this.owner = owner;\n  }\n  describe() {\n    return 'Account of ' + this.owner;\n  }\n}\n\nclass Savings extends Account {\n  constructor(owner, rate) {\n    super(owner);\n    this.rate = rate;\n  }\n  describe() {\n    return super.describe() + ', interest ' + this.rate + '%';\n  }\n}\n\nconst s = new Savings('Arjun', 7);\nconsole.log(s.describe());\nconsole.log(s instanceof Savings, s instanceof Account);",
+          "explain": "Prints Account of Arjun, interest 7%, then true true. super.describe() reuses the parent's text and adds to it. A Savings object counts as both a Savings and an Account.",
+          "notes": [
+            { "line": 16, "text": "Reuse the parent, then add" },
+            { "line": 22, "text": "instanceof checks the family line" }
+          ]
+        },
+        {
+          "kind": "steps",
+          "heading": "What happens in new Dog('Moti', 'Indie')",
+          "items": [
+            { "label": "Dog's constructor starts", "detail": "this isn't ready yet in a child class." },
+            { "label": "super(name) runs Animal's constructor", "detail": "The object is created and this.name is set." },
+            { "label": "Back in Dog: this.breed = breed", "detail": "Now this can be used." },
+            { "label": "moti.speak() looks on Dog first", "detail": "Found there, so Animal's version is skipped." },
+            { "label": "moti.eat() isn't on Dog", "detail": "JavaScript climbs to Animal and finds it." }
+          ]
+        },
+        {
+          "kind": "note",
+          "tone": "warn",
+          "text": "In a child constructor, call super() before you touch this. Using this first throws a ReferenceError: \"Must call super constructor in derived class before accessing 'this'\"."
+        },
+        {
+          "kind": "note",
+          "tone": "tip",
+          "text": "Inherit only when the child truly \"is a\" parent: a Dog is an Animal, a Savings is an Account. If it's more like \"has a\" (a Car has an Engine), store one object inside the other instead."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "Children inherit their parents' methods but can override them. Much like real kids inheriting your phone and then changing the wallpaper."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "class Dog extends Animal {\n  constructor(name) {\n    this.name = name;\n    super(name);\n  }\n}",
+          "right": "class Dog extends Animal {\n  constructor(name) {\n    super(name);\n  }\n}",
+          "why": "A child class must call super() before using this. Here super already sets name, so the extra line isn't needed."
+        },
+        {
+          "wrong": "class Dog extends Animal {\n  constructor(name, breed) {\n    this.breed = breed;\n  }\n}",
+          "right": "class Dog extends Animal {\n  constructor(name, breed) {\n    super(name);\n    this.breed = breed;\n  }\n}",
+          "why": "If a child has its own constructor, it must call super(). Leaving it out throws an error the moment you use new."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "What prints?",
+          "code": "class A { hi() { return 'A'; } }\nclass B extends A { hi() { return 'B' + super.hi(); } }\nconsole.log(new B().hi());",
+          "options": ["A", "B", "BA", "AB"],
+          "answer": 2,
+          "explain": "B's hi returns 'B' plus whatever A's hi returns, which is 'A'."
+        },
+        {
+          "question": "If a child class has no constructor at all, what happens?",
+          "options": ["It throws an error", "JavaScript gives it one that passes all arguments to super", "Objects get no properties", "It can't be used with new"],
+          "answer": 1,
+          "explain": "A missing child constructor behaves like constructor(...args) { super(...args); }."
+        }
+      ],
+      "tryIt": {
+        "task": "Make a Teacher class that extends Person, adds a subject, and overrides intro() to also mention the subject (use super.intro()).",
+        "js": "class Person {\n  constructor(name) {\n    this.name = name;\n  }\n  intro() {\n    return 'I am ' + this.name;\n  }\n}\n\n// class Teacher extends Person { ... }\n\nconst p = new Person('Priya');\nconsole.log(p.intro());"
+      },
+      "remember": "extends copies the family recipe; super() calls the parent first; same-named methods override.",
+      "related": ["js-classes", "js-prototypes", "js-object-methods"]
+    }
+  ]
+}

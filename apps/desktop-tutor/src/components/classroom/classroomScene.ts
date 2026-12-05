@@ -8,7 +8,7 @@
  */
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
-import { createBotEnvironment, createBotRig, type BotRig, type LookDirection } from '@mentor/mentor-bot';
+import { createBotEnvironment, createCuteBotRig, type Expression, type ExpressiveRig, type LookDirection } from '@mentor/mentor-bot';
 
 export interface ScreenRect {
   left: number;
@@ -24,6 +24,8 @@ export interface ClassroomScene {
   setTalking(talking: boolean): void;
   wave(): void;
   celebrate(): void;
+  /** Drona's face: happy, wow, sad, thinking… for a few seconds (0 = keep). */
+  setExpression(expression: Expression, seconds?: number): void;
   /** Where the board's writable area is on screen, in CSS pixels relative to the canvas. */
   boardRect(): ScreenRect;
   onResize(cb: () => void): void;
@@ -307,8 +309,8 @@ export function createClassroomScene(canvas: HTMLCanvasElement): ClassroomScene 
   buildRoom(scene);
 
   const botEnv = createBotEnvironment(renderer);
-  const bot: BotRig = createBotRig({ reducedMotion, envMap: botEnv.texture });
-  bot.root.scale.setScalar(0.72);
+  const bot: ExpressiveRig = createCuteBotRig({ reducedMotion, envMap: botEnv.texture });
+  bot.root.scale.setScalar(0.82);
   bot.root.position.copy(reducedMotion ? BOT_SPOT : DOOR_SPOT);
   bot.root.rotation.y = reducedMotion ? -0.35 : -Math.PI / 2;
   scene.add(bot.root);
@@ -391,6 +393,7 @@ export function createClassroomScene(canvas: HTMLCanvasElement): ClassroomScene 
     setTalking: (v) => bot.setTalking(v),
     wave: () => bot.wave(),
     celebrate: () => bot.celebrate(),
+    setExpression: (e, seconds) => bot.setExpression(e, seconds),
     boardRect() {
       const corners = [
         new THREE.Vector3(BOARD.x - BOARD.w / 2, BOARD.y + BOARD.h / 2, BOARD.z + 0.03),

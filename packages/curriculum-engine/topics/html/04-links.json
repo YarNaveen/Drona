@@ -1,0 +1,308 @@
+{
+  "subject": "html",
+  "id": "html-links",
+  "title": "HTML Links",
+  "order": 4,
+  "blurb": "The doors between pages: links, their colours, and jumping to a spot on the same page.",
+  "topics": [
+    {
+      "id": "html-links",
+      "title": "Links: going from page to page",
+      "covers": ["HTML Links"],
+      "level": "beginner",
+      "minutes": 9,
+      "day": 4,
+      "intro": "A link is a clickable bit of a page that takes you somewhere else: another page, another website, an email, or a phone number. You make one with the a tag (a for anchor) and tell it where to go with the href attribute. Links are what turn separate pages into a web.",
+      "analogy": {
+        "icon": "🚪",
+        "title": "A door with an address on it",
+        "text": "The words you see on the link are the sign on the door. The href is the address the door leads to. Visitors only read the sign; the browser only cares about the address. A good door has a clear sign: \"See the menu\", not \"Click here\"."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "Parts of a link",
+          "html": "<div class='code'><span class='tag'>&lt;a</span> <span class='attr'>href=\"menu.html\"</span><span class='tag'>&gt;</span><span class='txt'>See the menu</span><span class='tag'>&lt;/a&gt;</span></div><div class='labels'><span class='l1'>▲ opening tag</span><span class='l2'>▲ where it goes</span><span class='l3'>▲ what people click</span></div>",
+          "css": "body{margin:0;font:14px system-ui;display:grid;place-items:center;align-content:center;height:100vh;background:#faf8ff}.code{font:600 18px ui-monospace,monospace;background:#fff;padding:16px 20px;border-radius:14px;box-shadow:0 4px 14px #7c5cff22}.tag{color:#7c5cff}.attr{color:#d9406a;background:#ffe3ea;border-radius:6px;padding:2px 4px}.txt{color:#129b84;background:#d9f7f0;border-radius:6px;padding:2px 4px;text-decoration:underline}.labels{display:flex;gap:30px;margin-top:12px;font:600 12px system-ui}.l1{color:#7c5cff}.l2{color:#d9406a}.l3{color:#129b84}",
+          "caption": "href holds the address; the text between the tags is what the visitor sees and clicks."
+        },
+        {
+          "kind": "example",
+          "heading": "Your first links",
+          "html": "<p><a href=\"https://example.com\">Visit example.com</a></p>\n<p><a href=\"about.html\">About our school</a></p>\n<p><a href=\"mailto:asha@example.com\">Email Asha</a></p>\n<p><a href=\"tel:+919800000000\">Call the office</a></p>",
+          "notes": [
+            { "line": 1, "text": "absolute URL: another website" },
+            { "line": 2, "text": "relative URL: a page in your own folder" },
+            { "line": 3, "text": "mailto: opens the email app" },
+            { "line": 4, "text": "tel: dials on phones" }
+          ]
+        },
+        {
+          "kind": "text",
+          "heading": "Absolute vs relative addresses",
+          "body": "An absolute URL is the full address, starting with `https://`. Use it for other websites.\n\nA relative URL is a short address measured from the current page, like `about.html` or `images/logo.svg`. Use it for pages inside your own site. If you move the whole site to a new domain, relative links keep working."
+        },
+        {
+          "kind": "example",
+          "heading": "Opening in a new tab",
+          "html": "<a href=\"https://example.com\" target=\"_blank\" rel=\"noopener\">\n  Open example.com in a new tab\n</a>\n<p><a href=\"#\" title=\"This is a tooltip\">Hover me to see the title</a></p>",
+          "explain": "target=\"_blank\" opens a new tab. rel=\"noopener\" stops the new page from controlling yours, a good safety habit. The title attribute shows a small tooltip on hover.",
+          "notes": [
+            { "line": 1, "text": "_blank = new tab or window" }
+          ]
+        },
+        {
+          "kind": "table",
+          "heading": "Link attributes",
+          "columns": ["Attribute", "What it does", "Example"],
+          "rows": [
+            ["href", "where the link goes", "href=\"contact.html\""],
+            ["target", "where to open it (_self is the default, _blank is a new tab)", "target=\"_blank\""],
+            ["rel", "how the linked page relates to this one", "rel=\"noopener\""],
+            ["title", "a tooltip shown on hover", "title=\"Our menu\""],
+            ["download", "download the file instead of opening it", "download"]
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "Anything can be a link",
+          "html": "<a href=\"menu.html\">\n  <span style=\"font-size: 48px;\">🍛</span>\n</a>\n<a href=\"menu.html\" class=\"btn\">See the menu</a>",
+          "css": ".btn {\n  display: inline-block;\n  background: #7c5cff;\n  color: white;\n  padding: 10px 18px;\n  border-radius: 10px;\n  text-decoration: none;\n  font-family: system-ui;\n}",
+          "explain": "Wrap an image or emoji in an a tag and it becomes clickable. With a little CSS a link can look like a button."
+        },
+        {
+          "kind": "note",
+          "tone": "tip",
+          "text": "Write link text that makes sense on its own. Screen reader users often jump from link to link, so ten links all saying \"click here\" tell them nothing. \"Download the timetable (PDF)\" tells them everything."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "The very first website, made in 1991, was mostly links explaining how to make links. The web started by teaching itself."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "<a href=\"www.example.com\">Example</a>",
+          "right": "<a href=\"https://example.com\">Example</a>",
+          "why": "Without https:// the browser thinks www.example.com is a file in your folder and gives a not-found page."
+        },
+        {
+          "wrong": "<a>Contact us</a>",
+          "right": "<a href=\"contact.html\">Contact us</a>",
+          "why": "An a tag without href isn't a real link: it can't be clicked or reached with the keyboard."
+        },
+        {
+          "wrong": "To see the menu, <a href=\"menu.html\">click here</a>.",
+          "right": "<a href=\"menu.html\">See the menu</a>",
+          "why": "Descriptive link text helps everyone, including screen readers and search engines."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Which attribute tells a link where to go?",
+          "options": ["src", "link", "href", "goto"],
+          "answer": 2,
+          "explain": "href means hypertext reference: the address of the destination."
+        },
+        {
+          "question": "What does this link do?",
+          "code": "<a href=\"mailto:ravi@example.com\">Write to Ravi</a>",
+          "options": ["Opens a page called ravi", "Opens the visitor's email app addressed to Ravi", "Sends an email automatically", "Nothing, mailto is not allowed"],
+          "answer": 1,
+          "explain": "mailto: opens a new email in the visitor's mail app. It never sends anything by itself."
+        }
+      ],
+      "tryIt": {
+        "task": "Turn each line into a link: the first to https://example.com in a new tab, the second to contact.html, the third to an email for meera@example.com.",
+        "html": "<ul>\n  <li>Example website</li>\n  <li>Contact page</li>\n  <li>Email Meera</li>\n</ul>"
+      },
+      "remember": "a makes the door, href is the address, the text is the sign.",
+      "related": ["html-link-colors", "html-link-bookmarks", "html-file-paths"]
+    },
+    {
+      "id": "html-link-colors",
+      "title": "Link colours and states",
+      "covers": ["Link Colors"],
+      "level": "beginner",
+      "minutes": 7,
+      "intro": "Browsers give links a default look: blue and underlined, and purple once you've visited them. With CSS you can choose your own colours for each state of a link: normal, visited, hovered, being clicked, and focused with the keyboard.",
+      "analogy": {
+        "icon": "🚦",
+        "title": "A traffic signal with moods",
+        "text": "The same signal shows a different light depending on what's happening. A link is like that: one colour when it's waiting, another when your mouse is over it, another for the split second you press it, and another once you've already been there."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "The five states of a link",
+          "html": "<div class='row'><div class='s'><a class='link'>Menu</a><b>:link</b><i>not visited yet</i></div><div class='s'><a class='visited'>Menu</a><b>:visited</b><i>been there</i></div><div class='s'><a class='hover'>Menu</a><b>:hover</b><i>mouse over it</i></div><div class='s'><a class='focus'>Menu</a><b>:focus</b><i>keyboard on it</i></div><div class='s'><a class='active'>Menu</a><b>:active</b><i>being clicked</i></div></div>",
+          "css": "body{margin:0;font:14px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.row{display:flex;gap:10px}.s{display:flex;flex-direction:column;align-items:center;gap:6px;background:#fff;border-radius:12px;padding:14px 12px;min-width:84px;box-shadow:0 3px 10px #0001}.s a{font:700 16px system-ui;text-decoration:underline}.s b{font:600 12px ui-monospace,monospace;color:#444}.s i{font-size:11px;color:#888;font-style:normal}.link{color:#2f6bff}.visited{color:#7c5cff}.hover{color:#ff6b8b;text-decoration:none!important;background:#ffe3ea;padding:0 4px;border-radius:4px}.focus{color:#2f6bff;outline:3px solid #ffb547;outline-offset:2px;border-radius:2px}.active{color:#d9406a;transform:scale(.94)}",
+          "caption": "One link, five moods. CSS can style each one."
+        },
+        {
+          "kind": "example",
+          "heading": "Choosing your own colours",
+          "html": "<p>Read <a href=\"#one\">Asha's story</a> or <a href=\"#two\">Ravi's story</a>.</p>",
+          "css": "a:link { color: #129b84; }\na:visited { color: #7c5cff; }\na:hover { color: #ff6b8b; text-decoration: none; }\na:focus { outline: 3px solid #ffb547; }\na:active { color: crimson; }\np { font: 18px system-ui; }",
+          "explain": "Hover over the links and click one to see the colours change. Press Tab to see the focus outline. Each a:state rule in the CSS styles one mood."
+        },
+        {
+          "kind": "text",
+          "heading": "The order matters: LoVe HAte",
+          "body": "If several states apply at once (a visited link you're hovering over), the rule that comes later in your CSS wins.\n\nSo write them in this order: `:link`, `:visited`, `:hover`, `:focus`, `:active`. The classic memory trick is LoVe HAte: Link, Visited, Hover, Active (with focus slotted in next to hover). Put hover before visited and visited links would never change on hover."
+        },
+        {
+          "kind": "compare",
+          "heading": "Wrong order vs right order",
+          "left": { "label": "Hover gets beaten", "code": "a:hover { color: hotpink; }\na:visited { color: purple; }", "note": "Visited links stay purple even when hovered." },
+          "right": { "label": "LoVe HAte order", "code": "a:visited { color: purple; }\na:hover { color: hotpink; }", "note": "Hover comes later, so it wins." }
+        },
+        {
+          "kind": "example",
+          "heading": "Link styled as a button",
+          "html": "<a href=\"#\" class=\"btn\">Join the club</a>",
+          "css": ".btn {\n  display: inline-block;\n  padding: 10px 20px;\n  background: #22c3a6;\n  color: white;\n  border-radius: 10px;\n  text-decoration: none;\n  font: 600 16px system-ui;\n}\n.btn:hover { background: #129b84; }\n.btn:active { transform: scale(0.96); }"
+        },
+        {
+          "kind": "note",
+          "tone": "warn",
+          "text": "Don't remove the focus outline without giving a replacement. People who use the keyboard instead of a mouse rely on it to see where they are on the page."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "For privacy, browsers only let :visited change colours. Otherwise sneaky sites could measure your links and work out your browsing history."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "a:focus { outline: none; }",
+          "right": "a:focus { outline: 3px solid #ffb547; }",
+          "why": "Removing the outline leaves keyboard users lost. Restyle it, don't delete it."
+        },
+        {
+          "wrong": "a:hover { color: red; }\na:link { color: blue; }",
+          "right": "a:link { color: blue; }\na:hover { color: red; }",
+          "why": "The later rule wins, so :link written after :hover hides the hover colour."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Which pseudo-class styles a link while the mouse is over it?",
+          "options": [":active", ":hover", ":visited", ":over"],
+          "answer": 1,
+          "explain": ":hover applies while the pointer is on top of the element."
+        },
+        {
+          "question": "Which order is correct?",
+          "options": [":hover, :link, :visited, :active", ":link, :visited, :hover, :active", ":active, :hover, :visited, :link", "Order never matters"],
+          "answer": 1,
+          "explain": "LoVe HAte: link, visited, hover, active. Later rules win ties."
+        }
+      ],
+      "tryIt": {
+        "task": "Give the links a teal normal colour, a purple visited colour, and a pink hover colour with no underline. Then add a visible focus outline.",
+        "html": "<p><a href=\"#a\">Priya's recipes</a> | <a href=\"#b\">Kabir's games</a></p>",
+        "css": "p { font: 18px system-ui; }\n"
+      },
+      "remember": "Style link, visited, hover, focus, active, in that order, and never hide focus.",
+      "related": ["html-links", "html-colors", "html-buttons"]
+    },
+    {
+      "id": "html-link-bookmarks",
+      "title": "Bookmarks: jumping to a spot on the page",
+      "covers": ["Link Bookmarks"],
+      "level": "beginner",
+      "minutes": 6,
+      "intro": "A bookmark link jumps to a particular place on a page instead of the top. You give the target element an id, then link to it with href=\"#that-id\". It's how long pages get a handy table of contents and a back-to-top button.",
+      "analogy": {
+        "icon": "🔖",
+        "title": "A ribbon in a thick book",
+        "text": "Instead of flipping from page one every time, you tuck a ribbon at chapter 5 and open straight to it. The id is the ribbon; the # link opens the book right there."
+      },
+      "sections": [
+        {
+          "kind": "steps",
+          "heading": "Two steps to a bookmark",
+          "items": [
+            { "label": "Give the target an id", "detail": "<h2 id=\"rules\">Club rules</h2>" },
+            { "label": "Link to it with a #", "detail": "<a href=\"#rules\">Jump to the rules</a>" },
+            { "label": "Click and the page scrolls there", "detail": "The address bar ends with #rules too, so you can share that exact spot." }
+          ]
+        },
+        {
+          "kind": "visual",
+          "heading": "The link and its target",
+          "html": "<div class='page'><div class='toc'><b>Contents</b><span>▸ <u>#timings</u></span><span>▸ <u>#rules</u></span></div><div class='sec'>Welcome...</div><div class='sec'>id=\"timings\"</div><div class='sec hit'>id=\"rules\" ◀ you land here</div></div>",
+          "css": "body{margin:0;font:13px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff;position:relative}.page{background:#fff;border-radius:14px;padding:14px;width:260px;box-shadow:0 4px 14px #0001}.toc{display:flex;flex-direction:column;gap:3px;background:#efe9ff;border-radius:10px;padding:8px 12px;margin-bottom:8px;color:#7c5cff}.sec{border:2px dashed #ddd;border-radius:10px;padding:10px;margin-top:8px;font:12px ui-monospace,monospace;color:#888}.hit{border:2px solid #22c3a6;background:#e9fbf6;color:#129b84;font-weight:700}.arrow{display:none}",
+          "caption": "Clicking #rules in the contents scrolls straight to the element whose id is rules.",
+          "height": 260
+        },
+        {
+          "kind": "example",
+          "heading": "A mini table of contents",
+          "html": "<nav>\n  <a href=\"#timings\">Timings</a> |\n  <a href=\"#rules\">Rules</a>\n</nav>\n<h2 id=\"timings\">Timings</h2>\n<p class=\"tall\">Nets open at 6 am every day.</p>\n<h2 id=\"rules\">Rules</h2>\n<p class=\"tall\">Wear white. Bring water.</p>\n<a href=\"#top\">Back to top ▲</a>",
+          "css": "body { font-family: system-ui; }\n.tall { height: 300px; background: #f3efff; padding: 8px; }",
+          "height": 280,
+          "notes": [
+            { "line": 2, "text": "# + id = jump target" },
+            { "line": 5, "text": "the id it jumps to" },
+            { "line": 9, "text": "#top always means the top of the page" }
+          ]
+        },
+        {
+          "kind": "text",
+          "heading": "Bookmarks on other pages",
+          "body": "You can jump into another page too: put the id after the page name. `<a href=\"rules.html#dress-code\">` opens rules.html and scrolls to the element with id dress-code.\n\nThis works for other websites as well, as long as they have ids on their headings."
+        },
+        {
+          "kind": "example",
+          "heading": "Smooth scrolling",
+          "html": "<a href=\"#end\">Glide to the end</a>\n<div style=\"height: 400px\"></div>\n<p id=\"end\">You made it, Arjun!</p>",
+          "css": "html { scroll-behavior: smooth; }\nbody { font: 16px system-ui; }",
+          "height": 200,
+          "explain": "One line of CSS turns the jump into a smooth glide."
+        },
+        {
+          "kind": "note",
+          "tone": "tip",
+          "text": "Ids must be unique on a page and can't contain spaces. Use short lowercase words joined by dashes, like id=\"club-rules\"."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "<a href=\"rules\">Rules</a>\n<h2 id=\"rules\">Rules</h2>",
+          "right": "<a href=\"#rules\">Rules</a>\n<h2 id=\"rules\">Rules</h2>",
+          "why": "Without the # the browser looks for a file called rules, not a spot on this page."
+        },
+        {
+          "wrong": "<h2 id=\"#rules\">Rules</h2>",
+          "right": "<h2 id=\"rules\">Rules</h2>",
+          "why": "The # belongs only in the href. The id itself is just the name."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Which link jumps to <section id=\"faq\">?",
+          "options": ["<a href=\"faq\">", "<a href=\"#faq\">", "<a id=\"faq\">", "<a href=\".faq\">"],
+          "answer": 1,
+          "explain": "# plus the id name links to that element."
+        },
+        {
+          "question": "What does href=\"gallery.html#cats\" do?",
+          "options": ["Opens gallery.html at the top", "Opens gallery.html and scrolls to id cats", "Opens a file called cats", "It's an error"],
+          "answer": 1,
+          "explain": "Page name first, then # and the id to scroll to."
+        }
+      ],
+      "tryIt": {
+        "task": "Add ids to the two headings and make the contents links jump to them. Then add a smooth scroll.",
+        "html": "<p><a href=\"\">Breakfast</a> | <a href=\"\">Lunch</a></p>\n<h2>Breakfast</h2>\n<p style=\"height: 300px\">Idli, poha, upma.</p>\n<h2>Lunch</h2>\n<p style=\"height: 300px\">Rice, dal, sabzi.</p>",
+        "css": "body { font-family: system-ui; }"
+      },
+      "remember": "Give it an id, link to it with #id.",
+      "related": ["html-links", "html-id"]
+    }
+  ]
+}

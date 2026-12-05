@@ -1,0 +1,781 @@
+{
+  "subject": "css",
+  "id": "css-flexbox",
+  "title": "CSS Flexbox",
+  "order": 60,
+  "blurb": "Line things up in a row or a column, share out the space, and centre anything in two lines of CSS.",
+  "topics": [
+    {
+      "id": "css-flexbox-intro",
+      "title": "Flexbox: the flex container",
+      "covers": [
+        "Flexbox Intro",
+        "Flex Container"
+      ],
+      "level": "beginner",
+      "minutes": 10,
+      "day": 8,
+      "intro": "Flexbox is a way to lay out a group of boxes in one line, either a row or a column. You put display: flex on the parent, and every child becomes a flex item that lines up neatly. Navbars, button rows, cards side by side: this is the tool.",
+      "analogy": {
+        "icon": "🚆",
+        "title": "A train and its coaches",
+        "text": "The parent is the engine track, and the children are coaches. Say \"flex\" and the coaches couple up one after another in a line. You decide which way the track runs (sideways or up and down), whether coaches can spill onto a second track, and how much space sits between them."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "Parent says flex, children line up",
+          "html": "<div class='wrap'><div class='side'><div class='t'>Without flex</div><div class='box'><i>Home</i><i>Courses</i><i>About</i></div><div class='cap'>each div takes a whole line</div></div><div class='arrow'>▶</div><div class='side'><div class='t'>display: flex</div><div class='box flex'><i>Home</i><i>Courses</i><i>About</i></div><div class='cap'>items sit side by side</div></div></div>",
+          "css": "body{margin:0;font:13px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.wrap{display:flex;align-items:center;gap:18px}.side{text-align:center}.t{font:700 12px ui-monospace,monospace;color:#7c5cff;margin-bottom:6px}.box{border:3px dashed #7c5cff;border-radius:12px;padding:8px;background:#fff;width:200px}.box i{display:block;font-style:normal;background:#e8fbf6;border:2px solid #22c3a6;border-radius:8px;padding:6px;margin:4px}.flex{display:flex}.flex i{flex:1}.arrow{font-size:26px;color:#ffb547}.cap{font-size:12px;color:#666;margin-top:6px}",
+          "caption": "The dashed purple box is the flex container. The teal boxes are its flex items.",
+          "height": 230
+        },
+        {
+          "kind": "example",
+          "heading": "Your first flex container",
+          "html": "<nav class=\"menu\">\n  <a href=\"#\">Home</a>\n  <a href=\"#\">Courses</a>\n  <a href=\"#\">About</a>\n</nav>",
+          "css": ".menu {\n  display: flex;\n  gap: 12px;\n  background: #f3efff;\n  padding: 10px;\n  font-family: system-ui;\n}\n.menu a {\n  background: #7c5cff;\n  color: white;\n  padding: 8px 14px;\n  border-radius: 8px;\n  text-decoration: none;\n}",
+          "explain": "One line, display: flex, turns the nav into a flex container. The three links become flex items and sit in a row. gap puts equal space between them, with no margin tricks.",
+          "notes": [
+            {
+              "line": 1,
+              "text": "The parent: this gets display: flex"
+            },
+            {
+              "line": 2,
+              "text": "Each child becomes a flex item"
+            }
+          ]
+        },
+        {
+          "kind": "visual",
+          "heading": "Two arrows: main axis and cross axis",
+          "html": "<div class='stage'><div class='main'>main axis ▶ (flex-direction: row)</div><div class='row'><b>1</b><b>2</b><b>3</b></div><div class='cross'>▼<br>cross<br>axis</div></div>",
+          "css": "body{margin:0;font:13px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.stage{position:relative;padding:30px 70px 20px 20px}.row{display:flex;gap:10px;border:3px dashed #7c5cff;border-radius:12px;padding:12px;background:#fff;height:80px;align-items:flex-start}.row b{background:#ffe7a8;border-radius:8px;padding:10px 16px}.main{position:absolute;top:4px;left:20px;color:#7c5cff;font:700 12px ui-monospace,monospace;border-bottom:3px solid #7c5cff;padding-bottom:2px;width:290px}.cross{position:absolute;right:12px;top:40px;color:#ff6b8b;font:700 12px ui-monospace,monospace;text-align:center;border-left:3px solid #ff6b8b;padding-left:6px;height:80px}",
+          "caption": "Items travel along the main axis. The cross axis runs across it. Every flexbox property talks about one of these two arrows.",
+          "height": 220
+        },
+        {
+          "kind": "text",
+          "heading": "Why two axes matter",
+          "body": "With flex-direction: row (the default) the main axis runs left to right and the cross axis runs top to bottom.\n\nSwitch to flex-direction: column and the arrows swap: the main axis now runs top to bottom. That is why `justify-content` (main axis) sometimes moves things sideways and sometimes up and down. Always ask first: which way is my main axis?"
+        },
+        {
+          "kind": "example",
+          "heading": "Direction and wrapping",
+          "html": "<div class=\"row\">\n  <b>1</b><b>2</b><b>3</b><b>4</b><b>5</b>\n</div>\n<div class=\"col\">\n  <b>A</b><b>B</b><b>C</b>\n</div>",
+          "css": ".row {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 8px;\n  width: 220px;\n}\n.col {\n  display: flex;\n  flex-direction: column;\n  gap: 6px;\n  margin-top: 14px;\n  width: 80px;\n}\nb {\n  background: #ffe7a8;\n  padding: 10px 22px;\n  border-radius: 8px;\n  font-family: system-ui;\n}",
+          "explain": "The first box is too narrow for five items, so flex-wrap: wrap lets them drop onto a second line instead of squashing. The second box stacks its items top to bottom with flex-direction: column.",
+          "notes": [
+            {
+              "line": 1,
+              "text": "flex-wrap: wrap lets items move to a new line"
+            },
+            {
+              "line": 4,
+              "text": "flex-direction: column stacks items"
+            }
+          ],
+          "height": 260
+        },
+        {
+          "kind": "table",
+          "heading": "Flex container properties",
+          "columns": [
+            "Property",
+            "Common values",
+            "What it does"
+          ],
+          "rows": [
+            [
+              "display",
+              "flex | inline-flex",
+              "turns the element into a flex container"
+            ],
+            [
+              "flex-direction",
+              "row | row-reverse | column | column-reverse",
+              "which way the main axis runs"
+            ],
+            [
+              "flex-wrap",
+              "nowrap | wrap | wrap-reverse",
+              "may items spill onto new lines?"
+            ],
+            [
+              "flex-flow",
+              "row wrap",
+              "shorthand for direction + wrap"
+            ],
+            [
+              "gap",
+              "10px | 10px 20px",
+              "space between items (row gap, column gap)"
+            ],
+            [
+              "justify-content",
+              "flex-start | center | space-between ...",
+              "share space along the main axis"
+            ],
+            [
+              "align-items",
+              "stretch | center | flex-start ...",
+              "line items up on the cross axis"
+            ],
+            [
+              "align-content",
+              "flex-start | center | space-between ...",
+              "spread the lines when items wrap"
+            ]
+          ]
+        },
+        {
+          "kind": "note",
+          "tone": "tip",
+          "text": "Only direct children become flex items. A span inside a link inside a flex nav is not a flex item; the link is. If something refuses to line up, check it is really a direct child of the flex container."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "Before flexbox, centring a box in the middle of the page was a famous web developer joke. People wrote whole blog posts about it. Now it is three lines, and the joke has retired to a farm."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": ".menu a {\n  display: flex;\n}",
+          "right": ".menu {\n  display: flex;\n}",
+          "why": "display: flex goes on the parent. Putting it on each child makes each child a container for its own text, and the children still stack."
+        },
+        {
+          "wrong": ".row { display: flex; width: 200px; }\n/* 8 wide items get squashed */",
+          "right": ".row { display: flex; flex-wrap: wrap; width: 200px; }",
+          "why": "By default flex items stay on one line and shrink to fit. Add flex-wrap: wrap so they can move to a new line."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Which element gets display: flex?",
+          "options": [
+            "Every child",
+            "The parent that holds the items",
+            "The body only",
+            "The last child"
+          ],
+          "answer": 1,
+          "explain": "The parent becomes the flex container; its direct children automatically become flex items."
+        },
+        {
+          "question": "With flex-direction: column, which way does the main axis run?",
+          "options": [
+            "Left to right",
+            "Right to left",
+            "Top to bottom",
+            "There is no main axis"
+          ],
+          "answer": 2,
+          "explain": "column turns the main axis vertical, so items stack top to bottom."
+        },
+        {
+          "question": "What does gap: 12px do on a flex container?",
+          "code": ".row { display: flex; gap: 12px; }",
+          "options": [
+            "Adds 12px padding inside the row",
+            "Adds 12px between neighbouring items",
+            "Adds 12px margin outside the row",
+            "Nothing, gap is only for grid"
+          ],
+          "answer": 1,
+          "explain": "gap puts space between items only, never before the first or after the last. It works in flexbox and grid."
+        }
+      ],
+      "tryIt": {
+        "task": "Make the three cards sit in a row with 16px between them. Then try flex-direction: column, and then row-reverse. Watch the order flip.",
+        "html": "<div class=\"cards\">\n  <div class=\"card\">Asha</div>\n  <div class=\"card\">Ravi</div>\n  <div class=\"card\">Meera</div>\n</div>",
+        "css": ".cards {\n  /* add display: flex and gap here */\n}\n.card {\n  background: #e8fbf6;\n  border: 2px solid #22c3a6;\n  border-radius: 10px;\n  padding: 20px;\n  font-family: system-ui;\n}"
+      },
+      "remember": "display: flex on the parent; children line up along the main axis.",
+      "related": [
+        "css-flex-justify-content",
+        "css-flex-align-items"
+      ]
+    },
+    {
+      "id": "css-flex-justify-content",
+      "title": "justify-content: sharing space on the main axis",
+      "covers": [
+        "Flexbox Justify Content"
+      ],
+      "level": "beginner",
+      "minutes": 8,
+      "day": 8,
+      "intro": "When your items are smaller than their container, there is leftover space. justify-content decides where that space goes along the main axis: all at the end, split around the items, or piled on both sides so the items sit in the middle.",
+      "analogy": {
+        "icon": "🪑",
+        "title": "Chairs on a stage",
+        "text": "Three chairs on a long stage. Push them all to the left wing, all to the right, cluster them in the centre, or spread them out so the gaps are even. The chairs never change size; you only choose where the empty floor goes. That empty floor is what justify-content hands out."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "Every value, side by side",
+          "html": "<div class='list'><div class='r'><code>flex-start</code><div class='box' style='justify-content:flex-start'><b></b><b></b><b></b></div></div><div class='r'><code>center</code><div class='box' style='justify-content:center'><b></b><b></b><b></b></div></div><div class='r'><code>flex-end</code><div class='box' style='justify-content:flex-end'><b></b><b></b><b></b></div></div><div class='r'><code>space-between</code><div class='box' style='justify-content:space-between'><b></b><b></b><b></b></div></div><div class='r'><code>space-around</code><div class='box' style='justify-content:space-around'><b></b><b></b><b></b></div></div><div class='r'><code>space-evenly</code><div class='box' style='justify-content:space-evenly'><b></b><b></b><b></b></div></div></div>",
+          "css": "body{margin:0;font:12px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.r{display:flex;align-items:center;gap:10px;margin:5px 0}.r code{width:110px;text-align:right;color:#7c5cff;font-weight:700}.box{display:flex;width:240px;border:2px dashed #7c5cff;border-radius:10px;padding:5px;background:#fff}.box b{width:34px;height:20px;border-radius:6px;background:#22c3a6}.box b:nth-child(2){background:#ffb547}.box b:nth-child(3){background:#ff6b8b}",
+          "caption": "Same three items, same box. Only the leftover space moves.",
+          "height": 260
+        },
+        {
+          "kind": "example",
+          "heading": "Logo left, links right",
+          "html": "<header class=\"bar\">\n  <strong>Drona</strong>\n  <nav>Home · Learn · Help</nav>\n</header>",
+          "css": ".bar {\n  display: flex;\n  justify-content: space-between;\n  align-items: center;\n  background: #1e1b3a;\n  color: white;\n  padding: 12px 16px;\n  font-family: system-ui;\n  border-radius: 10px;\n}",
+          "explain": "space-between pushes the first item to the start and the last to the end, with all the leftover space between them. Perfect for a header with a logo on one side and a menu on the other.",
+          "notes": [
+            {
+              "line": 2,
+              "text": "First item goes to the start"
+            },
+            {
+              "line": 3,
+              "text": "Last item goes to the end"
+            }
+          ]
+        },
+        {
+          "kind": "table",
+          "heading": "What each value does",
+          "columns": [
+            "Value",
+            "Where the leftover space goes"
+          ],
+          "rows": [
+            [
+              "flex-start",
+              "all at the end; items huddle at the start (default)"
+            ],
+            [
+              "flex-end",
+              "all at the start; items huddle at the end"
+            ],
+            [
+              "center",
+              "split equally before and after; items in the middle"
+            ],
+            [
+              "space-between",
+              "only between items; first and last touch the edges"
+            ],
+            [
+              "space-around",
+              "half-size gaps at the edges, full gaps between items"
+            ],
+            [
+              "space-evenly",
+              "every gap the same, including the edges"
+            ]
+          ]
+        },
+        {
+          "kind": "compare",
+          "heading": "space-around vs space-evenly",
+          "left": {
+            "label": "space-around",
+            "code": "|  A    B    C  |",
+            "note": "Each item gets equal space on both sides, so the edge gaps are half the middle gaps."
+          },
+          "right": {
+            "label": "space-evenly",
+            "code": "|   A   B   C   |",
+            "note": "Every gap is equal, edges included. Usually what people actually want."
+          }
+        },
+        {
+          "kind": "example",
+          "heading": "In a column, it works up and down",
+          "html": "<div class=\"col\">\n  <b>Top</b>\n  <b>Bottom</b>\n</div>",
+          "css": ".col {\n  display: flex;\n  flex-direction: column;\n  justify-content: space-between;\n  height: 160px;\n  width: 120px;\n  border: 2px dashed #7c5cff;\n  padding: 6px;\n  font-family: system-ui;\n}\nb {\n  background: #ffe7a8;\n  padding: 8px;\n  border-radius: 6px;\n}",
+          "explain": "flex-direction: column makes the main axis vertical, so justify-content now spreads items top to bottom. The container needs a height, or there is no leftover space to share.",
+          "height": 200
+        },
+        {
+          "kind": "note",
+          "tone": "warn",
+          "text": "justify-content can only move items if there is spare space. If the items already fill the container (for example they have flex: 1), every value looks the same."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "Memory trick: justify = \"join the queue\" (along the line), align = \"across the line\". J for journey along, A for across."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": ".col { display: flex; flex-direction: column; justify-content: center; }\n/* nothing moves */",
+          "right": ".col { display: flex; flex-direction: column; justify-content: center; height: 300px; }",
+          "why": "A column is only as tall as its content, so there is no spare space to move. Give it a height (or min-height) first."
+        },
+        {
+          "wrong": ".bar { justify-content: space-between; }",
+          "right": ".bar { display: flex; justify-content: space-between; }",
+          "why": "justify-content does nothing on a normal block. The element must be a flex (or grid) container."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "You want a logo at the far left and a button at the far right. Which value?",
+          "options": [
+            "center",
+            "space-between",
+            "space-around",
+            "flex-end"
+          ],
+          "answer": 1,
+          "explain": "space-between sends the first item to the start and the last item to the end."
+        },
+        {
+          "question": "Which value gives equal gaps everywhere, including the two edges?",
+          "options": [
+            "space-around",
+            "space-between",
+            "space-evenly",
+            "stretch"
+          ],
+          "answer": 2,
+          "explain": "space-evenly makes all gaps identical. space-around gives half-size gaps at the edges."
+        }
+      ],
+      "tryIt": {
+        "task": "Try every justify-content value on this row: flex-start, center, flex-end, space-between, space-around, space-evenly. Then remove one item and see how space-between changes.",
+        "html": "<div class=\"row\">\n  <b>🍎</b>\n  <b>🍌</b>\n  <b>🍇</b>\n</div>",
+        "css": ".row {\n  display: flex;\n  justify-content: flex-start;\n  border: 2px dashed #7c5cff;\n  padding: 8px;\n}\nb {\n  font-size: 28px;\n  background: #fff3d6;\n  padding: 6px 10px;\n  border-radius: 8px;\n}"
+      },
+      "remember": "justify-content hands out the spare space along the main axis.",
+      "related": [
+        "css-flexbox-intro",
+        "css-flex-align-items"
+      ]
+    },
+    {
+      "id": "css-flex-align-items",
+      "title": "align-items: lining up on the cross axis",
+      "covers": [
+        "Flexbox Align Items"
+      ],
+      "level": "beginner",
+      "minutes": 8,
+      "day": 8,
+      "intro": "align-items decides how items sit across the line: stretched to fill the height, lined up at the top, the bottom, the middle, or on their text baseline. Together with justify-content it gives you perfect centring.",
+      "analogy": {
+        "icon": "📚",
+        "title": "Books on a shelf",
+        "text": "Books of different heights on one shelf. You can push them all against the bottom of the shelf, hang them from the top, float them in the middle, or (magic shelf!) stretch every book to the full shelf height. That is align-items."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "The five values",
+          "html": "<div class='grid'><div class='c'><div class='box' style='align-items:stretch'><b class='a'>Aa</b><b class='b'>Aa</b><b class='d'>Aa</b></div><code>stretch</code></div><div class='c'><div class='box' style='align-items:flex-start'><b class='a'>Aa</b><b class='b'>Aa</b><b class='d'>Aa</b></div><code>flex-start</code></div><div class='c'><div class='box' style='align-items:center'><b class='a'>Aa</b><b class='b'>Aa</b><b class='d'>Aa</b></div><code>center</code></div><div class='c'><div class='box' style='align-items:flex-end'><b class='a'>Aa</b><b class='b'>Aa</b><b class='d'>Aa</b></div><code>flex-end</code></div><div class='c'><div class='box' style='align-items:baseline'><b class='a'>Aa</b><b class='b'>Aa</b><b class='d'>Aa</b></div><code>baseline</code></div></div>",
+          "css": "body{margin:0;font:12px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.grid{display:flex;gap:12px}.c{text-align:center}.c code{color:#7c5cff;font-weight:700;display:block;margin-top:6px}.box{display:flex;gap:4px;height:110px;width:110px;border:2px dashed #7c5cff;border-radius:10px;padding:4px;background:#fff;border-top:3px solid #ff6b8b}.box b{border-radius:6px;padding:2px 5px;font-weight:600}.a{background:#ccf3ea;font-size:12px}.b{background:#ffe7a8;font-size:20px;padding-top:12px !important}.d{background:#ffd3dc;font-size:15px}",
+          "caption": "The pink edge marks where the cross axis starts. baseline lines up the bottoms of the letters, not the boxes.",
+          "height": 210
+        },
+        {
+          "kind": "example",
+          "heading": "Perfect centring in three lines",
+          "html": "<div class=\"stage\">\n  <div class=\"badge\">Centred!</div>\n</div>",
+          "css": ".stage {\n  display: flex;\n  justify-content: center;\n  align-items: center;\n  height: 160px;\n  background: #f3efff;\n  border-radius: 12px;\n}\n.badge {\n  background: #22c3a6;\n  color: white;\n  padding: 12px 20px;\n  border-radius: 10px;\n  font-family: system-ui;\n}",
+          "explain": "justify-content: center centres along the main axis (left-right), align-items: center centres across it (top-bottom). Together: dead centre.",
+          "notes": [
+            {
+              "line": 1,
+              "text": "The stage needs a height for vertical centring"
+            }
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "Icon and text that line up",
+          "html": "<button class=\"btn\">\n  <span class=\"icon\">▶</span>\n  Play lesson\n</button>",
+          "css": ".btn {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  font: 16px system-ui;\n  padding: 10px 16px;\n  border: 0;\n  border-radius: 999px;\n  background: #7c5cff;\n  color: white;\n}\n.icon {\n  font-size: 22px;\n}",
+          "explain": "The icon is bigger than the text. Without align-items: center it would sit a bit high or low. With it, both are centred on the same line."
+        },
+        {
+          "kind": "text",
+          "heading": "align-items vs align-content",
+          "body": "align-items lines up items inside each line.\n\n`align-content` only matters when items wrap onto several lines: it spreads the lines themselves (flex-start, center, space-between, and so on), just like justify-content does on the other axis. On a single line, align-content does nothing."
+        },
+        {
+          "kind": "table",
+          "heading": "Cheat sheet",
+          "columns": [
+            "Value",
+            "Items sit..."
+          ],
+          "rows": [
+            [
+              "stretch",
+              "stretched to the full cross size (default, if no height is set)"
+            ],
+            [
+              "flex-start",
+              "at the start of the cross axis (top, in a row)"
+            ],
+            [
+              "center",
+              "in the middle of the cross axis"
+            ],
+            [
+              "flex-end",
+              "at the end of the cross axis (bottom, in a row)"
+            ],
+            [
+              "baseline",
+              "so their first lines of text share one baseline"
+            ]
+          ]
+        },
+        {
+          "kind": "note",
+          "tone": "tip",
+          "text": "Cards in a row all the same height? That is stretch, the default. It is why flexbox cards line up nicely without you doing anything. Set a fixed height on a card and stretch stops working for it."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": ".row { display: flex; justify-content: center; }\n/* why isn't it vertically centred? */",
+          "right": ".row { display: flex; justify-content: center; align-items: center; height: 200px; }",
+          "why": "In a row, justify-content is horizontal. Vertical centring needs align-items, plus a container taller than the item."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "In a normal row, which property centres items vertically?",
+          "options": [
+            "justify-content: center",
+            "align-items: center",
+            "text-align: center",
+            "vertical-align: middle"
+          ],
+          "answer": 1,
+          "explain": "align-items works on the cross axis, which is vertical when flex-direction is row."
+        },
+        {
+          "question": "What is the default value of align-items?",
+          "options": [
+            "flex-start",
+            "center",
+            "stretch",
+            "baseline"
+          ],
+          "answer": 2,
+          "explain": "Items stretch to fill the cross axis by default, which is why flex cards come out the same height."
+        }
+      ],
+      "tryIt": {
+        "task": "Centre the emoji perfectly in the box. Then try align-items: flex-end, and then flex-direction: column to see the axes swap.",
+        "html": "<div class=\"box\">\n  <span>🎯</span>\n</div>",
+        "css": ".box {\n  display: flex;\n  height: 180px;\n  background: #fff3d6;\n  border-radius: 12px;\n  font-size: 40px;\n}"
+      },
+      "remember": "justify-content goes along, align-items goes across. Both center = dead centre.",
+      "related": [
+        "css-flex-justify-content",
+        "css-flex-items"
+      ]
+    },
+    {
+      "id": "css-flex-items",
+      "title": "Flex items: grow, shrink, basis, order",
+      "covers": [
+        "Flex Items"
+      ],
+      "level": "intermediate",
+      "minutes": 12,
+      "day": 8,
+      "intro": "The container sets the rules, but each item can ask for something special: grow to fill spare space, refuse to shrink, start at a certain size, jump to a different position, or line itself up differently from its friends.",
+      "analogy": {
+        "icon": "🍕",
+        "title": "Sharing a pizza",
+        "text": "flex-basis is the slice each friend starts with. If there is extra pizza, flex-grow says how many shares each one gets: Ravi with grow 2 gets twice as much extra as Asha with grow 1. If the pizza is too small, flex-shrink says who gives some back."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "flex-grow shares out the extra space",
+          "html": "<div class='wrap'><div class='r'><code>grow 0 0 0</code><div class='box'><b>A</b><b>B</b><b>C</b></div></div><div class='r'><code>grow 1 1 1</code><div class='box'><b style='flex:1'>A</b><b style='flex:1'>B</b><b style='flex:1'>C</b></div></div><div class='r'><code>grow 1 2 1</code><div class='box'><b style='flex:1'>A</b><b style='flex:2' class='big'>B ×2</b><b style='flex:1'>C</b></div></div></div>",
+          "css": "body{margin:0;font:13px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.r{display:flex;align-items:center;gap:10px;margin:8px 0}.r code{width:90px;text-align:right;color:#7c5cff;font-weight:700}.box{display:flex;gap:5px;width:260px;border:2px dashed #7c5cff;border-radius:10px;padding:5px;background:#fff}.box b{background:#ccf3ea;border-radius:6px;padding:6px 10px;text-align:center}.box .big{background:#ffe7a8}",
+          "caption": "grow 1 2 1: B gets two shares of the spare space for every one share A and C get.",
+          "height": 200
+        },
+        {
+          "kind": "table",
+          "heading": "Flex item properties",
+          "columns": [
+            "Property",
+            "Default",
+            "What it does"
+          ],
+          "rows": [
+            [
+              "flex-grow",
+              "0",
+              "how many shares of spare space the item takes"
+            ],
+            [
+              "flex-shrink",
+              "1",
+              "how much it gives back when space is short (0 = never shrink)"
+            ],
+            [
+              "flex-basis",
+              "auto",
+              "starting size before growing or shrinking"
+            ],
+            [
+              "flex",
+              "0 1 auto",
+              "shorthand: grow shrink basis. flex: 1 means 1 1 0"
+            ],
+            [
+              "order",
+              "0",
+              "visual position; lower numbers come first"
+            ],
+            [
+              "align-self",
+              "auto",
+              "overrides align-items for this one item"
+            ]
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "A sidebar and a main area",
+          "html": "<div class=\"page\">\n  <aside>Menu</aside>\n  <main>Lesson content fills the rest</main>\n</div>",
+          "css": ".page {\n  display: flex;\n  gap: 10px;\n  font-family: system-ui;\n}\naside {\n  flex: 0 0 120px;\n  background: #f3efff;\n  padding: 12px;\n}\nmain {\n  flex: 1;\n  background: #e8fbf6;\n  padding: 12px;\n}",
+          "explain": "The sidebar is fixed at 120px: it never grows (0) or shrinks (0). main has flex: 1, so it soaks up all the remaining width.",
+          "notes": [
+            {
+              "line": 2,
+              "text": "flex: 0 0 120px, a fixed width"
+            },
+            {
+              "line": 3,
+              "text": "flex: 1 takes everything left over"
+            }
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "order and align-self",
+          "html": "<div class=\"row\">\n  <b>1</b>\n  <b class=\"first\">2 (order -1)</b>\n  <b class=\"low\">3 (align-self)</b>\n</div>",
+          "css": ".row {\n  display: flex;\n  gap: 8px;\n  align-items: flex-start;\n  height: 110px;\n  border: 2px dashed #7c5cff;\n  font-family: system-ui;\n}\nb { background: #ffe7a8; padding: 10px; border-radius: 6px; }\n.first { order: -1; }\n.low { align-self: flex-end; }",
+          "explain": "Item 2 has order: -1, lower than everyone else's 0, so it jumps to the front. Item 3 uses align-self to sit at the bottom while the others stay at the top."
+        },
+        {
+          "kind": "compare",
+          "heading": "flex: 1 vs width",
+          "left": {
+            "label": "Fixed widths",
+            "code": ".a { width: 33%; }\n.b { width: 33%; }\n.c { width: 33%; }",
+            "note": "Add a gap and they overflow. Remove an item and there is a hole."
+          },
+          "right": {
+            "label": "flex: 1",
+            "code": ".a, .b, .c { flex: 1; }",
+            "note": "Equal shares of whatever space exists, gaps included. Add or remove items and it still fits."
+          }
+        },
+        {
+          "kind": "note",
+          "tone": "warn",
+          "text": "order only changes what you see. Screen readers and the Tab key still follow the HTML order. Use it for small visual tweaks, never to fix content that is in the wrong place in your HTML."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "A flex item with a long word and flex-shrink: 1 can still refuse to get smaller than that word. Add min-width: 0 to tell it \"really, you may shrink\". Every developer learns this one at 2 a.m."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": ".logo { flex: 1; }\n/* the logo stretches wide */",
+          "right": ".logo { flex: 0 0 auto; }\n.search { flex: 1; }",
+          "why": "flex: 1 means \"grow to fill space\". Give it only to the item that should stretch, like the search box."
+        },
+        {
+          "wrong": ".item { flex-grow: 1; }\n/* on the container */",
+          "right": ".item { flex-grow: 1; } /* on the child */",
+          "why": "grow, shrink, basis, order and align-self go on the items, not the container."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Three items have flex-grow 1, 1 and 2. There are 200px spare. How much extra does the third get?",
+          "options": [
+            "50px",
+            "66px",
+            "100px",
+            "200px"
+          ],
+          "answer": 2,
+          "explain": "Total shares = 4, so one share = 50px. The third has 2 shares = 100px."
+        },
+        {
+          "question": "Which property moves one item to the front without changing the HTML?",
+          "options": [
+            "align-self",
+            "order",
+            "flex-basis",
+            "z-index"
+          ],
+          "answer": 1,
+          "explain": "order: -1 (or any number lower than the others) shows it first. The HTML and Tab order stay the same."
+        },
+        {
+          "question": "What does flex: 0 0 200px mean?",
+          "options": [
+            "Grow, shrink, start at 200px",
+            "Never grow, never shrink, stay 200px",
+            "200px gap",
+            "Hide the item"
+          ],
+          "answer": 1,
+          "explain": "The three numbers are grow, shrink and basis. 0 0 200px is a fixed 200px item."
+        }
+      ],
+      "tryIt": {
+        "task": "Make the search box fill all the space between the logo and the button. Then give the button order: -1 and see it jump.",
+        "html": "<div class=\"bar\">\n  <b>Drona</b>\n  <input placeholder=\"Search lessons\">\n  <button>Go</button>\n</div>",
+        "css": ".bar {\n  display: flex;\n  gap: 8px;\n  align-items: center;\n  font-family: system-ui;\n}\ninput {\n  /* add flex: 1 here */\n  padding: 8px;\n}"
+      },
+      "remember": "flex: grow shrink basis. flex: 1 = take your fair share of what is left.",
+      "related": [
+        "css-flexbox-intro",
+        "css-flex-responsive"
+      ]
+    },
+    {
+      "id": "css-flex-responsive",
+      "title": "Responsive layouts with flexbox",
+      "covers": [
+        "Flex Responsive"
+      ],
+      "level": "intermediate",
+      "minutes": 10,
+      "day": 8,
+      "intro": "Flexbox bends to fit the screen. With flex-wrap and a sensible flex-basis, cards rearrange themselves with no media query at all. Add one media query and a row can turn into a column on phones.",
+      "analogy": {
+        "icon": "🧳",
+        "title": "Packing a suitcase",
+        "text": "A big suitcase fits three shirts side by side. A cabin bag fits only one per layer, so you stack them. Same shirts, different bag. Responsive flexbox does that packing for you whenever the screen size changes."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "Same cards, three screen sizes",
+          "html": "<div class='wrap'><div class='dev lap'><div class='lbl'>Laptop</div><div class='f'><b></b><b></b><b></b></div></div><div class='dev tab'><div class='lbl'>Tablet</div><div class='f'><b></b><b></b><b class='w'></b></div></div><div class='dev ph'><div class='lbl'>Phone</div><div class='f'><b class='w'></b><b class='w'></b><b class='w'></b></div></div></div>",
+          "css": "body{margin:0;font:13px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.wrap{display:flex;gap:16px;align-items:flex-end}.dev{border:3px solid #1e1b3a;border-radius:10px;padding:6px;background:#fff}.lbl{font:700 11px system-ui;color:#7c5cff;margin-bottom:4px;text-align:center}.f{display:flex;flex-wrap:wrap;gap:4px}.f b{flex:1 1 30%;height:34px;border-radius:5px;background:#22c3a6}.f b:nth-child(2){background:#ffb547}.f b:nth-child(3){background:#ff6b8b}.f .w{flex-basis:100%}.lap{width:220px}.tab{width:130px}.ph{width:60px}",
+          "caption": "flex-wrap lets cards drop to a new line when there is not enough room.",
+          "height": 200
+        },
+        {
+          "kind": "example",
+          "heading": "Cards that wrap by themselves",
+          "html": "<div class=\"cards\">\n  <div class=\"card\">HTML</div>\n  <div class=\"card\">CSS</div>\n  <div class=\"card\">JavaScript</div>\n  <div class=\"card\">Git</div>\n</div>",
+          "css": ".cards {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 10px;\n}\n.card {\n  flex: 1 1 140px;\n  background: #f3efff;\n  padding: 20px;\n  border-radius: 10px;\n  font-family: system-ui;\n}",
+          "explain": "Each card wants to be at least about 140px (flex-basis) and may grow (1). When the row gets too narrow for all four, the last cards wrap to a new line and grow to fill it. Drag the preview narrower to watch.",
+          "notes": [
+            {
+              "line": 1,
+              "text": "flex-wrap: wrap allows new lines"
+            },
+            {
+              "line": 2,
+              "text": "flex: 1 1 140px: grow, shrink, ideal size"
+            }
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "Row on big screens, column on phones",
+          "html": "<div class=\"split\">\n  <div class=\"pane\">Video</div>\n  <div class=\"pane\">Notes</div>\n</div>",
+          "css": ".split {\n  display: flex;\n  gap: 10px;\n  font-family: system-ui;\n}\n.pane {\n  flex: 1;\n  background: #e8fbf6;\n  padding: 30px;\n  border-radius: 10px;\n}\n@media (max-width: 500px) {\n  .split { flex-direction: column; }\n}",
+          "explain": "Below 500px wide the media query switches the direction to column, so the two panes stack instead of squashing side by side."
+        },
+        {
+          "kind": "steps",
+          "heading": "A recipe for responsive flex rows",
+          "items": [
+            {
+              "label": "Turn on flex and gap",
+              "detail": "display: flex; gap: 12px;"
+            },
+            {
+              "label": "Allow wrapping",
+              "detail": "flex-wrap: wrap;"
+            },
+            {
+              "label": "Give items an ideal size",
+              "detail": "flex: 1 1 200px; grow, shrink, start near 200px"
+            },
+            {
+              "label": "Fix tiny screens if needed",
+              "detail": "a media query that switches to flex-direction: column"
+            }
+          ]
+        },
+        {
+          "kind": "note",
+          "tone": "tip",
+          "text": "When you want neat rows AND neat columns (a real two-dimensional grid of cards), CSS Grid with repeat(auto-fit, minmax(...)) is often easier. Flexbox shines for one direction at a time."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "Your phone is rotated sideways more often than you think. Good flex layouts do not care: they just re-pack the suitcase."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": ".card { width: 300px; }\n/* row of 4 overflows on phones */",
+          "right": ".cards { display: flex; flex-wrap: wrap; }\n.card { flex: 1 1 300px; }",
+          "why": "A fixed width plus no wrapping means the row is wider than a phone. Let items wrap and grow instead."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Which property lets flex items move onto a new line on small screens?",
+          "options": [
+            "flex-grow",
+            "flex-wrap: wrap",
+            "flex-direction: row",
+            "align-items"
+          ],
+          "answer": 1,
+          "explain": "Without flex-wrap: wrap, items stay on one line and shrink instead."
+        },
+        {
+          "question": "What does this media query do?",
+          "code": "@media (max-width: 600px) {\n  .row { flex-direction: column; }\n}",
+          "options": [
+            "Hides the row on phones",
+            "Stacks items vertically when the screen is 600px or narrower",
+            "Makes the row 600px wide",
+            "Reverses the order on big screens"
+          ],
+          "answer": 1,
+          "explain": "max-width: 600px means \"600px and below\". There the row switches to a column."
+        }
+      ],
+      "tryIt": {
+        "task": "Make these profile cards wrap: add flex-wrap and give each card flex: 1 1 150px. Then narrow the preview and watch them re-pack.",
+        "html": "<div class=\"people\">\n  <div class=\"p\">Asha</div>\n  <div class=\"p\">Ravi</div>\n  <div class=\"p\">Meera</div>\n  <div class=\"p\">Arjun</div>\n  <div class=\"p\">Priya</div>\n</div>",
+        "css": ".people {\n  display: flex;\n  gap: 10px;\n}\n.p {\n  background: #fff3d6;\n  padding: 24px;\n  border-radius: 10px;\n  font-family: system-ui;\n}"
+      },
+      "remember": "wrap + a flexible basis = cards that re-pack themselves on any screen.",
+      "related": [
+        "css-flex-items",
+        "css-grid-intro"
+      ]
+    }
+  ]
+}

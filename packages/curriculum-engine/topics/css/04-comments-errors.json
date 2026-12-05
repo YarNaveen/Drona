@@ -1,0 +1,208 @@
+{
+  "subject": "css",
+  "id": "css-comments-errors-chapter",
+  "title": "CSS Comments and Errors",
+  "order": 4,
+  "blurb": "Leave notes for future you, and learn why broken CSS fails so quietly.",
+  "topics": [
+    {
+      "id": "css-comments",
+      "title": "CSS comments",
+      "covers": ["CSS Comments"],
+      "level": "beginner",
+      "minutes": 5,
+      "intro": "A comment is a note inside your CSS that the browser completely ignores. You use it to explain why a rule exists, label sections of a long file, or switch a rule off for a moment without deleting it.",
+      "analogy": {
+        "icon": "🗒️",
+        "title": "Pencil notes in your textbook",
+        "text": "You scribble \"important for exam!\" in the margin of your science book. The printed lesson doesn't change, but future you knows what matters. CSS comments are those margin notes: the browser skips them, people reading the code don't."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "What the browser sees",
+          "html": "<div class='w'><div class='box'><div class='t'>You write</div><pre><span class='c'>/* Header colours */</span>\nh1 {\n  color: teal;\n  <span class='c'>/* color: red; */</span>\n}</pre></div><div class='ar'>▶</div><div class='box'><div class='t'>Browser reads</div><pre>\nh1 {\n  color: teal;\n\n}</pre></div></div>",
+          "css": "body{margin:0;font:13px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.w{display:flex;align-items:center;gap:14px}.box{background:#fff;border-radius:14px;padding:12px 16px;box-shadow:0 4px 12px #7c5cff22;width:190px}.t{font-weight:800;color:#5b3fd6;margin-bottom:6px}pre{margin:0;font:13px/1.6 ui-monospace,monospace}.c{color:#9a9a9a;background:#f1f1f1;border-radius:4px;font-style:italic}.ar{font-size:24px;color:#ffb547}",
+          "caption": "Everything between /* and */ disappears for the browser.",
+          "height": 220
+        },
+        {
+          "kind": "example",
+          "heading": "Comments in action",
+          "html": "<h1>Priya's Portfolio</h1>\n<p>Designer and doodler.</p>",
+          "css": "/* ===== Headings ===== */\nh1 {\n  color: #7c5cff; /* brand purple */\n  font-family: system-ui;\n}\n\n/* ===== Text ===== */\np {\n  /* color: red;  switched off for now */\n  color: #555;\n}",
+          "explain": "Three jobs in one sheet: line 1 of the CSS labels a section, line 3 explains a value at the end of the line, and line 9 switches a rule off. The red colour never applies because it's inside a comment."
+        },
+        {
+          "kind": "text",
+          "heading": "One syntax, many lines",
+          "body": "CSS has just one kind of comment: start with `/*`, end with `*/`. It can be on one line or stretch across many.\n\nThere is no `//` line comment in CSS (that's JavaScript). And comments can't be nested: the first `*/` closes the comment, even if you opened two."
+        },
+        {
+          "kind": "compare",
+          "heading": "Comments in CSS vs HTML",
+          "left": { "label": "CSS", "code": "/* a CSS comment */\np { color: teal; }", "note": "Slash-star, star-slash." },
+          "right": { "label": "HTML", "code": "<!-- an HTML comment -->\n<p>Hello</p>", "note": "Different language, different marks. <!-- --> does nothing useful in CSS." }
+        },
+        {
+          "kind": "note",
+          "tone": "tip",
+          "text": "Write comments that explain WHY, not WHAT. `color: red;` already says it's red. `/* red so the sale price stands out */` tells the next person something they can't see."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "Commenting a line out is the CSS version of \"let me just keep this in the fridge, maybe I'll need it\". Do clean the fridge sometimes."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "// make headings purple\nh1 { color: purple; }",
+          "right": "/* make headings purple */\nh1 { color: purple; }",
+          "why": "// isn't a CSS comment. The browser treats it as broken code and can throw away the rule that follows."
+        },
+        {
+          "wrong": "/* start\n  h1 { color: teal; }\n",
+          "right": "/* start */\nh1 { color: teal; }",
+          "why": "A comment with no closing */ swallows everything after it, so the rest of your file silently stops working."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Which is a valid CSS comment?",
+          "options": ["// note", "<!-- note -->", "/* note */", "# note"],
+          "answer": 2,
+          "explain": "CSS only understands /* ... */."
+        },
+        {
+          "question": "What colour is the paragraph?",
+          "code": "p {\n  color: blue;\n  /* color: green; */\n}",
+          "options": ["green", "blue", "black (default)", "Nothing shows"],
+          "answer": 1,
+          "explain": "The green line is commented out, so only blue applies."
+        }
+      ],
+      "tryIt": {
+        "task": "Add a section comment above each rule, then comment out the font-size line so the heading goes back to its normal size.",
+        "html": "<h1>Arjun's Workshop</h1>\n<p>Wooden toys made by hand.</p>",
+        "css": "h1 {\n  color: #c2410c;\n  font-size: 60px;\n}\n\np {\n  color: #555;\n}"
+      },
+      "remember": "/* the browser skips this */ — explain why, not what.",
+      "related": ["css-errors", "css-syntax"]
+    },
+    {
+      "id": "css-errors",
+      "title": "CSS errors: why broken CSS fails quietly",
+      "covers": ["CSS Errors"],
+      "level": "beginner",
+      "minutes": 8,
+      "intro": "CSS never shows a big red error. When the browser finds something it doesn't understand, it quietly skips that piece and carries on. That's forgiving, but it also means you have to learn how to spot the problem yourself.",
+      "analogy": {
+        "icon": "🧾",
+        "title": "A shopping list with a smudge",
+        "text": "Mum's list says \"milk, br@#d, eggs\". You can't read the middle item, so you buy milk and eggs and skip the smudge. You don't refuse to go shopping. The browser does exactly this with CSS: it skips the line it can't read and does the rest."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "The browser skips only what it can't read",
+          "html": "<div class='box'><div class='l ok'><span>h1 {</span></div><div class='l ok in'><span>color: teal;</span><b>✓ applied</b></div><div class='l bad in'><span>font-size 40px;</span><b>✗ skipped (no colon)</b></div><div class='l bad in'><span>colr: red;</span><b>✗ skipped (unknown property)</b></div><div class='l bad in'><span>margin: 10 px;</span><b>✗ skipped (bad value)</b></div><div class='l ok in'><span>font-weight: bold;</span><b>✓ applied</b></div><div class='l ok'><span>}</span></div></div>",
+          "css": "body{margin:0;font:13px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.box{background:#fff;border-radius:14px;padding:12px 16px;box-shadow:0 4px 12px #7c5cff22;width:360px}.l{display:flex;justify-content:space-between;align-items:center;font:14px/1.9 ui-monospace,monospace;border-radius:6px;padding:0 8px}.in{margin-left:18px}.l b{font:700 11px system-ui}.ok b{color:#0f7f6b}.bad{background:#fff0f3;text-decoration:line-through;text-decoration-color:#ff6b8b}.bad b{color:#e0315a;text-decoration:none}",
+          "caption": "Three broken lines are thrown away; the two good ones still work.",
+          "height": 250
+        },
+        {
+          "kind": "example",
+          "heading": "Spot the silent failures",
+          "html": "<h1>Meera's Café</h1>\n<p>Chai, coffee and cake.</p>",
+          "css": "h1 {\n  color: #7c5cff;\n  font-size 40px;\n  font-family: system-ui;\n}\n\np {\n  colour: red;\n  color: #555;\n  padding: 10 px;\n}",
+          "explain": "The heading is purple but not 40px (missing colon). The paragraph is grey, not red (colour is British spelling, not a CSS property), and gets no padding (there must be no space between 10 and px).",
+          "notes": []
+        },
+        {
+          "kind": "table",
+          "heading": "The usual suspects",
+          "columns": ["Mistake", "Example", "What happens"],
+          "rows": [
+            ["Missing colon", "color red;", "that declaration is skipped"],
+            ["Missing semicolon", "color: red font-size: 20px;", "both lines merge into nonsense and are skipped"],
+            ["Misspelled property", "colr: red; / colour: red;", "unknown property, skipped"],
+            ["Bad value or unit", "width: 10 px; / width: 10;", "invalid value, skipped"],
+            ["Missing brace", "p { color: red;  h1 { ... }", "the next rules get swallowed"],
+            ["Wrong selector", "star { } instead of .star { }", "rule is valid but matches nothing"]
+          ]
+        },
+        {
+          "kind": "text",
+          "heading": "Why some errors hurt more than others",
+          "body": "A bad declaration only costs you that one line: the browser jumps to the next semicolon and continues.\n\nA missing `}` is worse. The browser thinks the rule is still open, so the next rule's selector gets read as part of it, and things break from there down. If half your page suddenly loses its styles, look for a missing brace just above where the trouble starts."
+        },
+        {
+          "kind": "steps",
+          "heading": "How to hunt a CSS bug",
+          "items": [
+            { "label": "Right-click the element and choose Inspect", "detail": "The browser's DevTools open with that element selected." },
+            { "label": "Find your rule in the Styles panel", "detail": "If it's missing entirely, the selector doesn't match (check dots, hashes, spelling)." },
+            { "label": "Look for crossed-out or warning lines", "detail": "Struck-through means overridden by another rule; a yellow warning triangle means invalid." },
+            { "label": "Check the punctuation around the problem", "detail": "Colons, semicolons, braces and units, in that order." }
+          ]
+        },
+        {
+          "kind": "compare",
+          "heading": "Missing brace: before and after",
+          "left": { "label": "Broken", "code": "h1 {\n  color: teal;\n\np {\n  color: gray;\n}", "note": "The h1 rule never closes, so the p rule is swallowed into it. The paragraph stays black." },
+          "right": { "label": "Fixed", "code": "h1 {\n  color: teal;\n}\n\np {\n  color: gray;\n}", "note": "Every { has its }. Both rules work." }
+        },
+        {
+          "kind": "note",
+          "tone": "tip",
+          "text": "A good code editor (like VS Code) underlines CSS mistakes as you type. If a property name stays white instead of turning coloured, it's probably misspelled."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "The browser's attitude to bad CSS: \"I didn't see anything.\" Very polite. Very unhelpful. That's why DevTools is your best friend."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "width: 200 px;",
+          "right": "width: 200px;",
+          "why": "Number and unit must touch. With a space, the whole value is invalid and ignored."
+        },
+        {
+          "wrong": "margin: 20;",
+          "right": "margin: 20px;",
+          "why": "Lengths need a unit (only 0 can go without one). 20 of what? The browser won't guess."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "What does the browser do with a CSS line it can't understand?",
+          "options": ["Shows an error popup", "Stops reading the whole file", "Skips that line and carries on", "Crashes the page"],
+          "answer": 2,
+          "explain": "CSS is forgiving: invalid declarations are dropped and the rest still applies."
+        },
+        {
+          "question": "Which declaration will actually work?",
+          "options": ["padding: 12 px;", "colr: blue;", "font-size: 18px;", "margin 10px;"],
+          "answer": 2,
+          "explain": "The others have a space before the unit, a misspelled property, or a missing colon."
+        },
+        {
+          "question": "Half your page lost its styles after one rule. Most likely cause?",
+          "options": ["A missing closing brace }", "A comment", "Too many colours", "Using a class"],
+          "answer": 0,
+          "explain": "An unclosed rule swallows the rules after it."
+        }
+      ],
+      "tryIt": {
+        "task": "This CSS has four bugs. Find and fix them all so the card has a teal heading, 18px grey text and padding.",
+        "html": "<div class=\"card\">\n  <h2>Kabir's Bike Repair</h2>\n  <p>Flat tyre? We fix it in 10 minutes.</p>\n</div>",
+        "css": "card {\n  padding: 16 px;\n  background: #f3fbf9;\n}\n\nh2 {\n  color: #0f7f6b\n  font-family: system-ui;\n}\n\np {\n  colour: #555;\n  font-size: 18px;\n}"
+      },
+      "remember": "CSS fails silently: when a style won't show, check the punctuation, the spelling and the selector.",
+      "related": ["css-syntax", "css-comments"]
+    }
+  ]
+}

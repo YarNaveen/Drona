@@ -7,6 +7,10 @@ export type Route =
   | { name: 'track'; category: Course['category']; courseId?: string; section?: string }
   | { name: 'course'; id: string; section?: string }
   | { name: 'schedule' }
+  | { name: 'chat'; chatId?: string }
+  | { name: 'practice'; section?: string }
+  | { name: 'quiz'; lessonId: string }
+  | { name: 'exam'; examId: string }
   | { name: 'learn'; lessonId: string }
   | { name: 'class'; lessonId: string }
   | { name: 'lab'; lessonId: string };
@@ -25,6 +29,14 @@ export function parseRoute(hash: string): Route {
     }
     case 'schedule':
       return { name: 'schedule' };
+    case 'chat':
+      return { name: 'chat', chatId: parts[1] };
+    case 'practice':
+      return { name: 'practice', section };
+    case 'quiz':
+      return parts[1] ? { name: 'quiz', lessonId: parts[1] } : { name: 'practice', section: 'quizzes' };
+    case 'exam':
+      return parts[1] ? { name: 'exam', examId: parts[1] } : { name: 'practice', section: 'exams' };
     case 'learn':
     case 'class':
     case 'lab':
@@ -37,6 +49,24 @@ export function parseRoute(hash: string): Route {
 
 export function navigate(path: string): void {
   window.location.hash = path;
+}
+
+/*
+ * In-app history, so every Back button returns to the page the student came
+ * from (Tasks → Code Lab → Back lands on Tasks, not the classroom).
+ */
+const norm = (h: string) => '#' + h.replace(/^#?\/?/, '/');
+const trail: string[] = [norm(window.location.hash)];
+window.addEventListener('hashchange', () => {
+  const now = norm(window.location.hash);
+  if (trail.length > 1 && trail[trail.length - 2] === now) trail.pop();
+  else if (trail[trail.length - 1] !== now) trail.push(now);
+});
+
+/** Go back to the previous page in the app; if there is none (opened from a link), go to `fallback`. */
+export function goBack(fallback: string): void {
+  if (trail.length > 1) window.history.back();
+  else window.location.replace(`#${fallback.startsWith('/') ? fallback : `/${fallback}`}`);
 }
 
 export const trackPath = (category: Course['category'], courseId?: string) =>

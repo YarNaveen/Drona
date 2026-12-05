@@ -1,0 +1,318 @@
+{
+  "subject": "html",
+  "id": "html-lists",
+  "title": "HTML Lists",
+  "order": 16,
+  "blurb": "Bullets, numbered steps and word-meaning pairs: the three ways HTML lines things up.",
+  "topics": [
+    {
+      "id": "html-lists-unordered",
+      "title": "Lists and bullet points (ul)",
+      "covers": ["HTML Lists", "Unordered Lists"],
+      "level": "beginner",
+      "minutes": 7,
+      "day": 3,
+      "intro": "A list groups items that belong together, like things to pack or links in a menu. HTML has three kinds of list. The most common is the unordered list, ul, where order doesn't matter and each item gets a bullet.",
+      "analogy": {
+        "icon": "🛒",
+        "title": "A shopping list on the fridge",
+        "text": "Milk, bread, bananas. You can buy them in any order and nothing breaks. The paper is the ul, and each line you write on it is an li. That's an unordered list."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "ul is the box, li is each item",
+          "html": "<div class='ul'><div class='tag'>&lt;ul&gt; the whole list</div><div class='li'><span class='dot'>•</span>&lt;li&gt; Milk</div><div class='li'><span class='dot'>•</span>&lt;li&gt; Bread</div><div class='li'><span class='dot'>•</span>&lt;li&gt; Bananas</div></div><div class='side'>order doesn't matter<br>▶ bullets</div>",
+          "css": "body{margin:0;font:14px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff;grid-auto-flow:column;gap:18px}.ul{border:3px dashed #7c5cff;border-radius:14px;padding:12px 16px;background:#fff;width:240px}.tag{font:600 12px ui-monospace,monospace;color:#7c5cff;margin-bottom:8px}.li{font:13px ui-monospace,monospace;background:#e3fbf6;border:2px solid #22c3a6;border-radius:10px;padding:7px 10px;margin-top:8px}.dot{color:#129b84;font-weight:700;margin-right:8px}.side{background:#fff4dc;border:2px solid #ffb547;border-radius:12px;padding:10px 12px;color:#9a6200;font-weight:600;text-align:center}",
+          "caption": "One ul holds many li items. The browser draws a bullet before each.",
+          "height": 230
+        },
+        {
+          "kind": "example",
+          "heading": "Your first bullet list",
+          "html": "<h3>Things to pack for the trip</h3>\n<ul>\n  <li>Water bottle</li>\n  <li>Tiffin box</li>\n  <li>Cap</li>\n  <li>Charger</li>\n</ul>",
+          "css": "body { font-family: system-ui; }",
+          "explain": "ul opens the list, every li is one item, and /ul closes it. The bullets and the indent come free from the browser.",
+          "notes": [
+            { "line": 2, "text": "ul = unordered list" },
+            { "line": 3, "text": "li = list item, one per thing" }
+          ]
+        },
+        {
+          "kind": "text",
+          "heading": "Why not just type dashes?",
+          "body": "You could write \"- Water bottle\" on separate lines, but the browser would see plain text. A real list tells the browser, search engines and screen readers \"these 4 things belong together\". A screen reader even says \"list, 4 items\" before reading them.\n\nLists are also how almost every website builds its navigation menu: a ul of links, styled sideways with CSS."
+        },
+        {
+          "kind": "example",
+          "heading": "Changing the bullet and nesting a list",
+          "html": "<ul class=\"menu\">\n  <li>Fruits\n    <ul>\n      <li>Mango</li>\n      <li>Banana</li>\n    </ul>\n  </li>\n  <li>Vegetables</li>\n</ul>",
+          "css": "body { font-family: system-ui; }\n.menu { list-style-type: square; }\n.menu ul { list-style-type: circle; }",
+          "explain": "A list inside a list is called nesting. The inner ul must sit inside an li, right after its text. CSS list-style-type changes the bullet shape.",
+          "notes": [
+            { "line": 2, "text": "The parent item's text" },
+            { "line": 3, "text": "The inner ul lives inside this li" },
+            { "line": 7, "text": "Close the li only after the inner list" }
+          ]
+        },
+        {
+          "kind": "table",
+          "heading": "Bullet shapes with list-style-type",
+          "columns": ["Value", "Looks like"],
+          "rows": [
+            ["disc", "● filled circle (the default)"],
+            ["circle", "○ hollow circle"],
+            ["square", "■ small square"],
+            ["none", "no bullet at all (handy for menus)"]
+          ]
+        },
+        {
+          "kind": "note",
+          "tone": "tip",
+          "text": "Making a nav bar? Use `list-style: none; padding: 0;` on the ul to remove bullets and the indent, then `display: flex` to line the items up in a row."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "li is the only child a ul allows directly. Think of ul as a strict class monitor: \"Only li in my line, please!\""
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "<ul>\n  <p>Milk</p>\n  <p>Bread</p>\n</ul>",
+          "right": "<ul>\n  <li>Milk</li>\n  <li>Bread</li>\n</ul>",
+          "why": "A ul may only contain li elements directly. Anything else should go inside an li."
+        },
+        {
+          "wrong": "<ul>\n  <li>Fruits</li>\n  <ul>\n    <li>Mango</li>\n  </ul>\n</ul>",
+          "right": "<ul>\n  <li>Fruits\n    <ul>\n      <li>Mango</li>\n    </ul>\n  </li>\n</ul>",
+          "why": "A nested list belongs inside the li it describes, not between two li items."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Which tag wraps each single item in a list?",
+          "options": ["<ul>", "<li>", "<item>", "<ol>"],
+          "answer": 1,
+          "explain": "li means list item. Both ul and ol hold li elements."
+        },
+        {
+          "question": "How do you remove the bullets from a ul?",
+          "options": ["<ul bullets=\"no\">", "list-style-type: none;", "text-decoration: none;", "display: none;"],
+          "answer": 1,
+          "explain": "list-style-type: none hides the markers. display: none would hide the whole list!"
+        }
+      ],
+      "tryIt": {
+        "task": "Add two more snacks to the list, then nest a small list of three flavours under Chips. Finally change the bullets to squares.",
+        "html": "<h3>Snacks for movie night</h3>\n<ul>\n  <li>Popcorn</li>\n  <li>Chips</li>\n</ul>",
+        "css": "body { font-family: system-ui; }\nul { list-style-type: disc; }"
+      },
+      "remember": "ul makes a bullet list; every item is an li, and nested lists live inside an li.",
+      "related": ["html-lists-ordered", "html-lists-description"]
+    },
+    {
+      "id": "html-lists-ordered",
+      "title": "Numbered lists (ol)",
+      "covers": ["Ordered Lists"],
+      "level": "beginner",
+      "minutes": 7,
+      "day": 3,
+      "intro": "When the order of items matters, like recipe steps or a top-5 ranking, use an ordered list, ol. The browser numbers the items for you, and renumbers them when you add or remove one.",
+      "analogy": {
+        "icon": "🍳",
+        "title": "Steps of a recipe",
+        "text": "Boil water, add Maggi, wait two minutes, eat. Swap step 1 and step 4 and you're eating dry noodles. When order changes the meaning, it's an ol."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "ul vs ol at a glance",
+          "html": "<div class='box ul'><div class='tag'>&lt;ul&gt; any order</div><p>• Milk</p><p>• Bread</p><p>• Eggs</p></div><div class='box ol'><div class='tag'>&lt;ol&gt; order matters</div><p><b>1.</b> Boil water</p><p><b>2.</b> Add noodles</p><p><b>3.</b> Wait 2 min</p></div>",
+          "css": "body{margin:0;font:14px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff;grid-auto-flow:column;gap:20px}.box{background:#fff;border-radius:14px;padding:12px 16px;width:180px}.box p{margin:8px 0;padding:6px 10px;border-radius:8px}.ul{border:3px solid #22c3a6}.ul p{background:#e3fbf6}.ol{border:3px solid #7c5cff}.ol p{background:#efe9ff}.ol b{color:#7c5cff}.tag{font:600 12px ui-monospace,monospace;color:#555}",
+          "caption": "Same li items inside. The outer tag decides: bullets or numbers.",
+          "height": 220
+        },
+        {
+          "kind": "example",
+          "heading": "A numbered recipe",
+          "html": "<h3>Masala chai</h3>\n<ol>\n  <li>Boil water with ginger</li>\n  <li>Add tea leaves</li>\n  <li>Pour in milk and sugar</li>\n  <li>Strain into a cup</li>\n</ol>",
+          "css": "body { font-family: system-ui; }",
+          "explain": "Exactly like a ul, just with ol on the outside. Delete a step and the numbers fix themselves.",
+          "notes": [
+            { "line": 2, "text": "ol = ordered list" },
+            { "line": 3, "text": "Numbers are added automatically" }
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "Letters, Roman numerals, a start number, counting down",
+          "html": "<ol type=\"A\">\n  <li>Asha</li>\n  <li>Ravi</li>\n</ol>\n<ol type=\"i\" start=\"3\">\n  <li>Chapter three</li>\n  <li>Chapter four</li>\n</ol>\n<ol reversed>\n  <li>Third place</li>\n  <li>Second place</li>\n  <li>Winner!</li>\n</ol>",
+          "css": "body { font-family: system-ui; }",
+          "notes": [
+            { "line": 1, "text": "type=\"A\" uses capital letters" },
+            { "line": 5, "text": "start=\"3\" begins counting at iii" },
+            { "line": 9, "text": "reversed counts down: 3, 2, 1" }
+          ]
+        },
+        {
+          "kind": "table",
+          "heading": "Attributes of ol",
+          "columns": ["Attribute", "Example", "Effect"],
+          "rows": [
+            ["type", "type=\"1\" / \"A\" / \"a\" / \"I\" / \"i\"", "numbers, letters or Roman numerals"],
+            ["start", "start=\"5\"", "first item gets 5"],
+            ["reversed", "reversed", "counts downwards"],
+            ["value (on li)", "<li value=\"10\">", "this item jumps to 10, the rest follow"]
+          ]
+        },
+        {
+          "kind": "compare",
+          "heading": "Typing numbers yourself vs letting ol do it",
+          "left": { "label": "Hand-typed", "code": "<p>1. Wake up</p>\n<p>2. Brush</p>\n<p>3. School</p>", "note": "Insert a step and you must renumber everything by hand." },
+          "right": { "label": "ol", "code": "<ol>\n  <li>Wake up</li>\n  <li>Brush</li>\n  <li>School</li>\n</ol>", "note": "Add or remove items freely; numbers stay correct." }
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "Ask yourself: if I shuffle these, does anything break? Shopping list: no, use ul. Cricket batting order: yes, use ol."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "<ol>\n  <li>1. Boil water</li>\n  <li>2. Add tea</li>\n</ol>",
+          "right": "<ol>\n  <li>Boil water</li>\n  <li>Add tea</li>\n</ol>",
+          "why": "ol already adds the numbers. Typing them too gives you \"1. 1. Boil water\"."
+        },
+        {
+          "wrong": "<ol start=\"three\">",
+          "right": "<ol start=\"3\">",
+          "why": "start always takes a plain number, even when type shows letters or Roman numerals."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Which list fits the steps to log in to a website?",
+          "options": ["ul", "ol", "dl", "Any, they're the same"],
+          "answer": 1,
+          "explain": "The steps must happen in order, so an ordered list is right."
+        },
+        {
+          "question": "What does this show?",
+          "code": "<ol type=\"a\" start=\"2\">\n  <li>Tea</li>\n</ol>",
+          "options": ["2. Tea", "a. Tea", "b. Tea", "B. Tea"],
+          "answer": 2,
+          "explain": "type=\"a\" means small letters, and start=\"2\" means the second letter: b."
+        },
+        {
+          "question": "Which attribute makes a list count down?",
+          "options": ["reverse", "reversed", "desc", "order=\"down\""],
+          "answer": 1,
+          "explain": "reversed is a true/false attribute; just writing it turns countdown on."
+        }
+      ],
+      "tryIt": {
+        "task": "Make this a top-3 countdown: add a third song, make the list count down with reversed, then try type=\"I\" for Roman numerals.",
+        "html": "<h3>My top songs</h3>\n<ol>\n  <li>Song A</li>\n  <li>Song B</li>\n</ol>",
+        "css": "body { font-family: system-ui; }"
+      },
+      "remember": "Use ol when order matters; the browser does the counting.",
+      "related": ["html-lists-unordered", "html-lists-description"]
+    },
+    {
+      "id": "html-lists-description",
+      "title": "Description lists (dl, dt, dd)",
+      "covers": ["Description Lists"],
+      "level": "beginner",
+      "minutes": 6,
+      "intro": "A description list pairs a term with what it means, like a glossary or a profile card. dl wraps the list, dt is the term, and dd is its description.",
+      "analogy": {
+        "icon": "📖",
+        "title": "A dictionary page",
+        "text": "Each entry has a bold word and, just below it, its meaning, pushed in a little. The word is the dt (description term). The meaning is the dd (description details)."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "A term, then its details",
+          "html": "<div class='dl'><div class='tag'>&lt;dl&gt;</div><div class='dt'>&lt;dt&gt; Chai</div><div class='dd'>&lt;dd&gt; Indian spiced milk tea</div><div class='dt'>&lt;dt&gt; Samosa</div><div class='dd'>&lt;dd&gt; Fried pastry with a spicy filling</div></div>",
+          "css": "body{margin:0;font:14px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.dl{border:3px dashed #7c5cff;border-radius:14px;padding:12px 16px;background:#fff;width:300px}.tag{font:600 12px ui-monospace,monospace;color:#7c5cff}.dt,.dd{font:13px ui-monospace,monospace;border-radius:8px;padding:7px 10px;margin-top:8px}.dt{background:#ffe7a8;font-weight:700}.dd{background:#e8f0ff;margin-left:30px}",
+          "caption": "dt names the thing; dd (indented) explains it.",
+          "height": 240
+        },
+        {
+          "kind": "example",
+          "heading": "A tiny glossary",
+          "html": "<dl>\n  <dt>HTML</dt>\n  <dd>The structure of a web page.</dd>\n  <dt>CSS</dt>\n  <dd>The look: colours, fonts, layout.</dd>\n  <dt>JavaScript</dt>\n  <dd>The behaviour: clicks and changes.</dd>\n</dl>",
+          "css": "body { font-family: system-ui; }\ndt { font-weight: bold; color: #7c5cff; }\ndd { margin: 0 0 10px 20px; }",
+          "notes": [
+            { "line": 1, "text": "dl = description list" },
+            { "line": 2, "text": "dt = the term" },
+            { "line": 3, "text": "dd = its description" }
+          ]
+        },
+        {
+          "kind": "text",
+          "heading": "When to reach for dl",
+          "body": "Use a description list whenever your content comes in name-value pairs: a glossary, an FAQ, a product's specs (Weight: 1.2 kg), or a profile (City: Pune).\n\nOne term can have several dd details, and several dt terms can share one dd. Just keep them in the order term(s) first, then details."
+        },
+        {
+          "kind": "example",
+          "heading": "A profile card with dl",
+          "html": "<dl class=\"card\">\n  <dt>Name</dt>\n  <dd>Meera</dd>\n  <dt>Languages</dt>\n  <dd>Hindi</dd>\n  <dd>English</dd>\n</dl>",
+          "css": "body { font-family: system-ui; }\n.card { display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; padding: 12px; border: 2px solid #22c3a6; border-radius: 12px; width: 220px; }\ndt { font-weight: bold; grid-column: 1; }\ndd { margin: 0; grid-column: 2; }",
+          "explain": "Languages has two dd items. A little CSS grid puts terms on the left and details on the right.",
+          "notes": [{ "line": 5, "text": "One term, two details below it" }]
+        },
+        {
+          "kind": "table",
+          "heading": "The three list types",
+          "columns": ["List", "Tags", "Use it for"],
+          "rows": [
+            ["Unordered", "<ul> + <li>", "items in any order"],
+            ["Ordered", "<ol> + <li>", "steps, rankings"],
+            ["Description", "<dl> + <dt> + <dd>", "term and meaning pairs"]
+          ]
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "dt = \"define this\", dd = \"definition, dear\". Unofficial, but it sticks."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "<dl>\n  <li>HTML: structure</li>\n</dl>",
+          "right": "<dl>\n  <dt>HTML</dt>\n  <dd>Structure</dd>\n</dl>",
+          "why": "dl uses dt and dd, never li."
+        },
+        {
+          "wrong": "<dl>\n  <dd>Structure</dd>\n  <dt>HTML</dt>\n</dl>",
+          "right": "<dl>\n  <dt>HTML</dt>\n  <dd>Structure</dd>\n</dl>",
+          "why": "The term comes first and its details follow, just like a dictionary."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "In a description list, which tag holds the meaning?",
+          "options": ["<dt>", "<dd>", "<dl>", "<li>"],
+          "answer": 1,
+          "explain": "dd holds the description details. dt holds the term."
+        },
+        {
+          "question": "Which content fits a dl best?",
+          "options": ["Steps to bake a cake", "A grocery list", "Phone specs: Battery, Screen, Weight", "A paragraph of text"],
+          "answer": 2,
+          "explain": "Specs are name-value pairs, which is exactly what dt and dd describe."
+        }
+      ],
+      "tryIt": {
+        "task": "Add two more words to this cricket glossary: Wicket and Over, each with a short meaning.",
+        "html": "<dl>\n  <dt>Six</dt>\n  <dd>The ball goes over the boundary without bouncing.</dd>\n</dl>",
+        "css": "body { font-family: system-ui; }\ndt { font-weight: bold; }"
+      },
+      "remember": "dl for pairs: dt names it, dd explains it.",
+      "related": ["html-lists-unordered", "html-lists-ordered"]
+    }
+  ]
+}

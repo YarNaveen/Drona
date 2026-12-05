@@ -89,7 +89,7 @@ export function EnrollModal({ course, onClose }: { course: Course; onClose: () =
               >
                 <Bell size={22} />
                 <strong>{notify ? 'Reminders are on' : 'Turn on reminders'}</strong>
-                <small>AI Mentor pops up 10 minutes before class and again when it starts.</small>
+                <small>Drona pops up 10 minutes before class and again when it starts.</small>
               </button>
             </div>
 

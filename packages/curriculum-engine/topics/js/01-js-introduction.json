@@ -1,0 +1,513 @@
+{
+  "subject": "js",
+  "id": "js-introduction",
+  "title": "JS Introduction",
+  "order": 1,
+  "blurb": "Meet JavaScript: the language that makes web pages actually do things.",
+  "topics": [
+    {
+      "id": "js-introduction",
+      "title": "What JavaScript is and where it goes",
+      "covers": [
+        "JS Introduction",
+        "JS Where To"
+      ],
+      "level": "beginner",
+      "minutes": 9,
+      "day": 15,
+      "intro": "HTML builds the page, CSS makes it pretty, and JavaScript makes it move. JavaScript is a programming language that runs inside the browser, so it can react to clicks, change text, check forms and remember things. You add it to a page with a script tag, either written right there or kept in its own .js file.",
+      "analogy": {
+        "icon": "🏠",
+        "title": "A house with electricity",
+        "text": "HTML is the walls and rooms. CSS is the paint and curtains. JavaScript is the wiring: flip a switch and the light comes on. A house without wiring still stands, but nothing happens when you press anything."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "Three languages, three jobs",
+          "html": "<div class='row'><div class='c h'><b>HTML</b><span>structure</span><i>the walls</i></div><div class='plus'>+</div><div class='c s'><b>CSS</b><span>style</span><i>the paint</i></div><div class='plus'>+</div><div class='c j'><b>JavaScript</b><span>behaviour</span><i>the wiring ⚡</i></div></div>",
+          "css": "body{margin:0;font:14px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff;color:#2a2340}.row{display:flex;align-items:center;gap:10px}.c{display:flex;flex-direction:column;align-items:center;gap:4px;padding:16px 18px;border-radius:14px;min-width:110px;background:#fff;border:3px solid}.c b{font-size:16px}.c span{font:600 12px ui-monospace,monospace}.c i{font-size:12px;color:#6b6385}.h{border-color:#ff6b8b}.s{border-color:#22c3a6}.j{border-color:#ffb547;background:#fff7e6}.plus{font-size:22px;color:#7c5cff;font-weight:700}",
+          "caption": "Every web page uses the same team: HTML for what is there, CSS for how it looks, JavaScript for what it does."
+        },
+        {
+          "kind": "text",
+          "heading": "What can JavaScript do?",
+          "body": "Almost everything you think of as \"the page doing something\" is JavaScript: a menu that opens, a like button that counts, a form that says \"that email looks wrong\", a game, a to-do list that remembers your tasks.\n\nIt is also the only programming language every browser understands out of the box. No install, no setup. If you have a browser, you already have JavaScript.\n\nOne naming warning: JavaScript has nothing to do with Java. The names are similar for marketing reasons from the 1990s, like how a pineapple is neither a pine nor an apple."
+        },
+        {
+          "kind": "example",
+          "heading": "Your first line of JavaScript",
+          "js": "console.log('Namaste from JavaScript!');\nconsole.log(2 + 3);",
+          "explain": "console.log prints whatever you give it into the console (the box under the result). This prints two lines: Namaste from JavaScript! and then 5, because JavaScript worked out 2 + 3 for you.",
+          "notes": [
+            {
+              "line": 1,
+              "text": "Text goes in quotes"
+            },
+            {
+              "line": 2,
+              "text": "Maths does not, JavaScript calculates it"
+            }
+          ]
+        },
+        {
+          "kind": "text",
+          "heading": "Where does the code go?",
+          "body": "JavaScript lives inside a `<script>` tag. There are two ways to use it.\n\nInline: write the code between `<script>` and `</script>` right in your HTML file. Handy for tiny experiments.\n\nExternal file: put the code in its own file, say `app.js`, and point to it with `<script src=\"app.js\"></script>`. This is what real projects do: one file can serve many pages, and your HTML stays tidy.\n\nEither way, put the script at the end of `<body>`, or add the `defer` attribute in the `<head>`. Then the page's HTML is fully built before your code tries to use it."
+        },
+        {
+          "kind": "example",
+          "heading": "A script that changes the page",
+          "html": "<h1 id=\"title\">Hello!</h1>\n<p>Watch the heading change.</p>\n\n<script>\n  const title = document.querySelector('#title');\n  title.textContent = 'Hello, Asha!';\n  console.log('Heading updated');\n</script>",
+          "explain": "The browser builds the h1 and p first, then reaches the script and runs it. The script finds the heading and swaps its text, then prints Heading updated in the console.",
+          "notes": [
+            {
+              "line": 4,
+              "text": "The script sits after the HTML it uses"
+            },
+            {
+              "line": 5,
+              "text": "Find the element by its id"
+            },
+            {
+              "line": 6,
+              "text": "Change its text"
+            }
+          ]
+        },
+        {
+          "kind": "compare",
+          "heading": "Inline script vs external file",
+          "left": {
+            "label": "Inline",
+            "code": "<body>\n  <h1>Shop</h1>\n  <script>\n    console.log('hi');\n  </script>\n</body>",
+            "note": "Quick for small tests, but the code is stuck in this one page."
+          },
+          "right": {
+            "label": "External file",
+            "code": "<head>\n  <script src=\"app.js\" defer></script>\n</head>\n<body>\n  <h1>Shop</h1>\n</body>",
+            "note": "Code lives in app.js. Reuse it on every page; defer waits for the HTML."
+          }
+        },
+        {
+          "kind": "note",
+          "tone": "tip",
+          "text": "A script with src must be empty inside. `<script src=\"app.js\">console.log('x')</script>` runs only app.js and silently ignores the code in the middle."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "JavaScript's first version was written in about 10 days in 1995. It now runs on billions of devices. Not bad for a rush job."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "<head>\n  <script src=\"app.js\"></script>\n</head>",
+          "right": "<head>\n  <script src=\"app.js\" defer></script>\n</head>",
+          "why": "Without defer the script runs before the body exists, so code that looks for elements finds nothing (null). defer waits until the HTML is ready."
+        },
+        {
+          "wrong": "<script src=\"app.js\">\n  console.log('extra');\n</script>",
+          "right": "<script src=\"app.js\"></script>\n<script>\n  console.log('extra');\n</script>",
+          "why": "A script tag with src ignores anything written inside it. Use a second script tag for inline code."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Which job belongs to JavaScript?",
+          "options": [
+            "Choosing the font colour",
+            "Adding a heading to the page",
+            "Making a counter go up when a button is clicked",
+            "Saving the file as .html"
+          ],
+          "answer": 2,
+          "explain": "Reacting to things and changing the page is behaviour, and behaviour is JavaScript. Colours are CSS, headings are HTML."
+        },
+        {
+          "question": "Where is the safest place for a plain script tag?",
+          "options": [
+            "At the very top of the head, no attributes",
+            "At the end of the body (or in the head with defer)",
+            "Inside a <p>",
+            "After </html>"
+          ],
+          "answer": 1,
+          "explain": "At the end of the body (or with defer) the HTML is already built, so your code can find the elements it needs."
+        },
+        {
+          "question": "How do you load code from a file called app.js?",
+          "options": [
+            "<script href=\"app.js\">",
+            "<js src=\"app.js\">",
+            "<script src=\"app.js\"></script>",
+            "<link src=\"app.js\">"
+          ],
+          "answer": 2,
+          "explain": "script uses src (like img). link and href are for CSS files."
+        }
+      ],
+      "tryIt": {
+        "task": "Change the message to greet yourself, then add a third console.log that prints 10 * 7.",
+        "js": "console.log('Hello, I am learning JavaScript!');\nconsole.log(100 - 1);"
+      },
+      "remember": "HTML is the walls, CSS the paint, JavaScript the wiring: put it in a script tag at the end of body or use defer.",
+      "related": [
+        "js-output",
+        "js-syntax",
+        "js-variables"
+      ]
+    },
+    {
+      "id": "js-output",
+      "title": "Showing output: console.log and friends",
+      "covers": [
+        "JS Output"
+      ],
+      "level": "beginner",
+      "minutes": 8,
+      "day": 15,
+      "intro": "Code that runs silently is a mystery. Output is how JavaScript shows you what it is doing. The console is your private notebook for checking values, and changing an element's text is how you show things to the people using your page.",
+      "analogy": {
+        "icon": "📓",
+        "title": "A chef's notebook vs the menu board",
+        "text": "A chef scribbles notes in a notebook only the kitchen sees: \"sauce needs salt\". That's console.log. The menu board outside is for customers. That's writing into the page with textContent or innerHTML."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "Two audiences for output",
+          "html": "<div class='g'><div class='code'>your code</div><div class='arrows'><span>▶</span><span>▶</span></div><div class='outs'><div class='o con'><b>🛠️ Console</b><code>console.log(x)</code><i>for you, the developer</i></div><div class='o page'><b>🖥️ The page</b><code>el.textContent = x</code><i>for your visitors</i></div></div></div>",
+          "css": "body{margin:0;font:14px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff;color:#2a2340}.g{display:flex;align-items:center;gap:14px}.code{background:#7c5cff;color:#fff;padding:18px 16px;border-radius:14px;font-weight:700}.arrows{display:flex;flex-direction:column;gap:46px;color:#7c5cff;font-size:20px}.outs{display:flex;flex-direction:column;gap:12px}.o{background:#fff;border:3px solid;border-radius:14px;padding:10px 14px;display:flex;flex-direction:column;gap:4px;min-width:200px}.o code{font:12px ui-monospace,monospace;background:#f3efff;padding:3px 6px;border-radius:6px}.o i{font-size:12px;color:#6b6385}.con{border-color:#22c3a6}.page{border-color:#ffb547}",
+          "caption": "Console output is your backstage view. Page output is what visitors see.",
+          "height": 240
+        },
+        {
+          "kind": "example",
+          "heading": "console.log prints anything",
+          "js": "console.log('Ravi');\nconsole.log(42);\nconsole.log('Score:', 92);\nconsole.log(['tea', 'coffee']);",
+          "explain": "Prints four lines: Ravi, then 42, then Score: 92 (several values are printed with a space between them), then the list [ 'tea', 'coffee' ].",
+          "notes": [
+            {
+              "line": 3,
+              "text": "Commas let you print a label and a value together"
+            }
+          ]
+        },
+        {
+          "kind": "table",
+          "heading": "Ways to output",
+          "columns": [
+            "Way",
+            "Who sees it",
+            "Use it for"
+          ],
+          "rows": [
+            [
+              "console.log(x)",
+              "you, in the console",
+              "checking values while you build"
+            ],
+            [
+              "console.warn(x) / console.error(x)",
+              "you, in yellow / red",
+              "flagging problems"
+            ],
+            [
+              "el.textContent = x",
+              "visitors, on the page",
+              "showing plain text"
+            ],
+            [
+              "el.innerHTML = x",
+              "visitors, on the page",
+              "showing text with HTML tags in it"
+            ],
+            [
+              "alert(x)",
+              "visitors, as a popup",
+              "rarely; it blocks the whole page"
+            ],
+            [
+              "document.write(x)",
+              "visitors",
+              "never; it can wipe the page"
+            ]
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "Writing into the page",
+          "html": "<p id=\"total\">...</p>\n<p id=\"fancy\">...</p>\n\n<script>\n  const total = 3 * 40;\n  document.querySelector('#total').textContent = 'Total: ₹' + total;\n  document.querySelector('#fancy').innerHTML = 'That is <b>cheap</b>!';\n  console.log('Shown on page:', total);\n</script>",
+          "explain": "The first paragraph shows Total: ₹120 as plain text. The second uses innerHTML, so the b tag is turned into real bold text. The console prints Shown on page: 120.",
+          "notes": [
+            {
+              "line": 6,
+              "text": "textContent: plain text only"
+            },
+            {
+              "line": 7,
+              "text": "innerHTML: tags become real HTML"
+            }
+          ]
+        },
+        {
+          "kind": "compare",
+          "heading": "textContent vs innerHTML",
+          "left": {
+            "label": "textContent",
+            "code": "el.textContent = '<b>Hi</b>';\n// page shows: <b>Hi</b>",
+            "note": "Shows the characters exactly. Safe for anything a user typed."
+          },
+          "right": {
+            "label": "innerHTML",
+            "code": "el.innerHTML = '<b>Hi</b>';\n// page shows: Hi (in bold)",
+            "note": "Builds real HTML. Only use it with text you wrote yourself."
+          }
+        },
+        {
+          "kind": "note",
+          "tone": "tip",
+          "text": "Open the browser console with F12 (or Ctrl+Shift+J, Cmd+Option+J on Mac). Sprinkle console.log everywhere while learning. Professionals do it too, they just tidy up afterwards."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "console.log is the most typed line of code in the world. Probably. Nobody has counted, because they were all busy typing console.log."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "console.log('Total: ' total);",
+          "right": "console.log('Total: ', total);",
+          "why": "Separate values with commas (or join them with +). Two values side by side with nothing between is a syntax error."
+        },
+        {
+          "wrong": "alert('Saved!');",
+          "right": "document.querySelector('#msg').textContent = 'Saved!';",
+          "why": "alert freezes the page until it is clicked and annoys visitors. Show messages inside the page instead."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "What does this print?",
+          "code": "console.log('Age:', 12 + 1);",
+          "options": [
+            "Age: 12 + 1",
+            "Age: 13",
+            "Age:121",
+            "Nothing"
+          ],
+          "answer": 1,
+          "explain": "JavaScript works out 12 + 1 first, then prints the label and the value with a space between: Age: 13."
+        },
+        {
+          "question": "A visitor typed their name into a box. Which is safe for showing it on the page?",
+          "options": [
+            "innerHTML",
+            "textContent",
+            "document.write",
+            "Either innerHTML or document.write"
+          ],
+          "answer": 1,
+          "explain": "textContent never turns text into HTML, so nothing sneaky a user types can run on your page."
+        }
+      ],
+      "tryIt": {
+        "task": "Print your name, your age, and a line like \"Next year I will be 13\" where the number is calculated with +.",
+        "js": "console.log('Name:', 'Meera');\nconsole.log('Age:', 12);"
+      },
+      "remember": "console.log talks to you; textContent talks to your visitors.",
+      "related": [
+        "js-introduction",
+        "js-syntax",
+        "js-debugging"
+      ]
+    },
+    {
+      "id": "js-syntax",
+      "title": "Syntax, statements and comments",
+      "covers": [
+        "JS Syntax",
+        "JS Statements",
+        "JS Comments"
+      ],
+      "level": "beginner",
+      "minutes": 9,
+      "intro": "Syntax is the spelling and grammar of a programming language. A program is a list of statements, each one an instruction the computer carries out in order, top to bottom. Comments are notes for humans that the computer skips.",
+      "analogy": {
+        "icon": "🍳",
+        "title": "A recipe card",
+        "text": "A recipe is a list of steps done in order: boil water, add rice, wait 15 minutes. Each step is a statement. The little note in the margin, \"Ravi likes extra salt\", is a comment: useful to the cook, ignored by the rice."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "Anatomy of a statement",
+          "html": "<div class='wrap'><div class='line'><span class='k'>let</span> <span class='n'>price</span> <span class='o'>=</span> <span class='v'>40</span><span class='semi'>;</span> <span class='cm'>// one samosa</span></div><div class='labels'><span class='k'>keyword</span><span class='n'>name</span><span class='o'>operator</span><span class='v'>value</span><span class='semi'>end ;</span><span class='cm'>comment (skipped)</span></div></div>",
+          "css": "body{margin:0;font:14px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff;color:#2a2340}.wrap{background:#fff;border-radius:16px;padding:20px 24px;border:2px solid #e4ddff}.line{font:600 24px ui-monospace,monospace}.labels{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}.labels span{font:600 12px system-ui;padding:5px 9px;border-radius:999px;color:#fff}.k{color:#7c5cff}.n{color:#129b84}.o{color:#d98a00}.v{color:#e0466a}.semi{color:#555}.cm{color:#9a93b3;font-style:italic}.labels .k{background:#7c5cff}.labels .n{background:#22c3a6}.labels .o{background:#ffb547}.labels .v{background:#ff6b8b}.labels .semi{background:#777}.labels .cm{background:#b9b2d0;font-style:normal}",
+          "caption": "One statement: a keyword, a name, an operator, a value, and a semicolon to end it. The comment is just for people."
+        },
+        {
+          "kind": "example",
+          "heading": "Statements run top to bottom",
+          "js": "let price = 40;          // a samosa costs 40\nlet count = 3;           // Arjun wants three\nlet total = price * count;\nconsole.log(total);      // 120\n\n/*\n  This whole block is a comment.\n  JavaScript skips every line of it.\n*/\nconsole.log('Done');",
+          "explain": "Four statements run in order, so by line 4 total is 120 and that gets printed. The block comment is skipped entirely, then Done prints. Output: 120, Done.",
+          "notes": [
+            {
+              "line": 1,
+              "text": "// starts a one-line comment"
+            },
+            {
+              "line": 3,
+              "text": "Uses values from the lines above"
+            },
+            {
+              "line": 6,
+              "text": "/* ... */ comments span many lines"
+            }
+          ]
+        },
+        {
+          "kind": "table",
+          "heading": "Grammar rules worth knowing",
+          "columns": [
+            "Rule",
+            "Example",
+            "Why"
+          ],
+          "rows": [
+            [
+              "Statements end with ;",
+              "let a = 1;",
+              "Marks where one instruction ends"
+            ],
+            [
+              "Case matters",
+              "total and Total are different",
+              "JavaScript reads letters exactly"
+            ],
+            [
+              "Names: letters, digits, _ and $",
+              "firstName, score2, _id",
+              "Cannot start with a digit; no spaces or dashes"
+            ],
+            [
+              "Text goes in quotes",
+              "'hi', \"hi\" or `hi`",
+              "Without quotes JavaScript thinks it is a name"
+            ],
+            [
+              "Spaces and new lines are free",
+              "let a=1; or let a = 1;",
+              "Use them to make code readable"
+            ],
+            [
+              "{ } groups statements",
+              "if (ok) { ... }",
+              "A block runs together"
+            ]
+          ]
+        },
+        {
+          "kind": "text",
+          "heading": "Semicolons and white space",
+          "body": "JavaScript can often guess where a semicolon belongs and add it for you. But guesses can go wrong, so beginners should write them every time. It's a good habit, like saying please.\n\nSpaces, tabs and blank lines don't change what the code does. They make it easier to read. Indent the inside of every `{ }` block by 2 spaces so you can see its shape at a glance.\n\nNames use camelCase: `firstName`, `totalPrice`, `isLoggedIn`. The first word is small, each new word starts with a capital, like the bumps on a camel."
+        },
+        {
+          "kind": "example",
+          "heading": "Comments to switch code off",
+          "js": "console.log('Line A');\n// console.log('Line B');\nconsole.log('Line C');",
+          "explain": "Only Line A and Line C print. Putting // in front of a line \"comments it out\", a quick way to switch code off while testing without deleting it.",
+          "notes": [
+            {
+              "line": 2,
+              "text": "Commented out: does not run"
+            }
+          ]
+        },
+        {
+          "kind": "compare",
+          "heading": "Useless comment vs useful comment",
+          "left": {
+            "label": "Says what (we can already see)",
+            "code": "// add 18 to price\nprice = price + 18;",
+            "note": "Repeats the code. Adds nothing."
+          },
+          "right": {
+            "label": "Says why",
+            "code": "// 18% GST is added at checkout\nprice = price + 18;",
+            "note": "Explains the reason. Future you will be grateful."
+          }
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "A program with one missing bracket can refuse to run at all. Computers are like a strict grammar teacher who won't read the essay because of one comma. Luckily the console tells you which line upset it."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "let first name = 'Priya';",
+          "right": "let firstName = 'Priya';",
+          "why": "Names cannot contain spaces. Join the words with camelCase."
+        },
+        {
+          "wrong": "console.log(Hello);",
+          "right": "console.log('Hello');",
+          "why": "Without quotes JavaScript looks for a variable called Hello and throws a ReferenceError. Text needs quotes."
+        },
+        {
+          "wrong": "Console.log('hi');",
+          "right": "console.log('hi');",
+          "why": "JavaScript is case sensitive. Console with a capital C does not exist."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "What does this print?",
+          "code": "// console.log('one');\nconsole.log('two');\n/* console.log('three'); */",
+          "options": [
+            "one two three",
+            "two",
+            "one",
+            "Nothing"
+          ],
+          "answer": 1,
+          "explain": "Lines 1 and 3 are comments, so only two prints."
+        },
+        {
+          "question": "Which is a valid variable name?",
+          "options": [
+            "2ndPlace",
+            "total-price",
+            "totalPrice",
+            "total price"
+          ],
+          "answer": 2,
+          "explain": "Names cannot start with a digit or contain dashes or spaces. totalPrice is perfect camelCase."
+        },
+        {
+          "question": "Are score and Score the same variable?",
+          "options": [
+            "Yes",
+            "No, case matters",
+            "Only inside functions"
+          ],
+          "answer": 1,
+          "explain": "JavaScript is case sensitive, so they are two different names."
+        }
+      ],
+      "tryIt": {
+        "task": "Add a comment explaining each line, then add a statement for a discount of 20 and print the new total.",
+        "js": "let price = 50;\nlet count = 2;\nlet total = price * count;\nconsole.log(total);"
+      },
+      "remember": "Statements run top to bottom, end with ;, and comments are notes the computer skips.",
+      "related": [
+        "js-introduction",
+        "js-variables",
+        "js-output"
+      ]
+    }
+  ]
+}

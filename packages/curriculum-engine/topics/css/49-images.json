@@ -1,0 +1,194 @@
+{
+  "subject": "css",
+  "id": "css-image-gallery-sprites-chapter",
+  "title": "CSS Image Gallery and Sprites",
+  "order": 49,
+  "blurb": "Lay photos out in a tidy gallery, and pack many icons into one image.",
+  "topics": [
+    {
+      "id": "css-image-gallery",
+      "title": "Building an image gallery",
+      "covers": ["CSS Image Gallery"],
+      "level": "beginner",
+      "minutes": 9,
+      "intro": "An image gallery is a set of pictures in neat rows, each with an optional caption. You'll combine things you know: figure and figcaption for each photo, a border and padding to frame it, and Flexbox or Grid to wrap the photos into rows that fit any screen.",
+      "analogy": {
+        "icon": "🖼️",
+        "title": "A photo wall at a wedding",
+        "text": "Every photo gets the same frame and a little name card underneath. The frames are hung in rows, and when the wall runs out of space, the next photo starts a new row."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "Anatomy of a gallery",
+          "html": "<div class='wall'><div class='fig'><div class='pic p1'>🏔️</div><div class='cap'>Manali</div></div><div class='fig'><div class='pic p2'>🏖️</div><div class='cap'>Goa</div></div><div class='fig hov'><div class='pic p3'>🌴</div><div class='cap'>Kerala</div></div><div class='fig'><div class='pic p4'>🏜️</div><div class='cap'>Jaisalmer</div></div><div class='lbls'><span>figure = frame</span><span>img</span><span>figcaption</span><span>:hover = lift</span></div></div>",
+          "css": "body{margin:0;font:12px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.wall{display:grid;grid-template-columns:repeat(4,95px);gap:12px;background:#fff;padding:14px;border-radius:14px;box-shadow:0 2px 10px #7c5cff22}.fig{border:1px solid #ddd;border-radius:10px;padding:6px;background:#fff}.hov{transform:translateY(-6px);box-shadow:0 8px 16px #0002;border-color:#7c5cff}.pic{height:70px;border-radius:6px;display:grid;place-items:center;font-size:30px}.p1{background:#d8ecff}.p2{background:#fff3d6}.p3{background:#d6f7ef}.p4{background:#ffe3ea}.cap{text-align:center;padding-top:6px;color:#444}.lbls{grid-column:1/-1;display:flex;justify-content:space-between;font:600 11px ui-monospace,monospace;color:#7c5cff}",
+          "caption": "Each photo is a figure: an image plus a caption, in a frame. The grid lines them up.",
+          "height": 200
+        },
+        {
+          "kind": "example",
+          "heading": "A responsive gallery with Grid",
+          "html": "<div class=\"gallery\">\n  <figure><div class=\"img\">🐘</div><figcaption>Elephant</figcaption></figure>\n  <figure><div class=\"img\">🐅</div><figcaption>Tiger</figcaption></figure>\n  <figure><div class=\"img\">🦚</div><figcaption>Peacock</figcaption></figure>\n  <figure><div class=\"img\">🐒</div><figcaption>Monkey</figcaption></figure>\n</div>",
+          "css": "body { font-family: system-ui; }\n.gallery {\n  display: grid;\n  grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));\n  gap: 12px;\n}\nfigure { margin: 0; border: 1px solid #ddd; border-radius: 10px; padding: 6px; }\n.img { font-size: 50px; text-align: center; background: #f3efff; border-radius: 6px; }\nfigcaption { text-align: center; padding-top: 6px; }",
+          "explain": "auto-fill with minmax(110px, 1fr) fits as many 110px columns as the space allows, then stretches them to fill. Resize the preview: the gallery rearranges itself. With real photos, put an img where the emoji div is.",
+          "notes": [
+            { "line": 1, "text": "the grid container" },
+            { "line": 2, "text": "one figure: picture + caption" }
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "Hover effects for the frames",
+          "html": "<div class=\"row\">\n  <figure>🍕<figcaption>Pizza</figcaption></figure>\n  <figure>🍜<figcaption>Noodles</figcaption></figure>\n  <figure>🍛<figcaption>Biryani</figcaption></figure>\n</div>",
+          "css": "body { font-family: system-ui; }\n.row { display: flex; flex-wrap: wrap; gap: 12px; }\nfigure {\n  margin: 0;\n  width: 100px;\n  font-size: 50px;\n  text-align: center;\n  border: 2px solid #eee;\n  border-radius: 12px;\n  transition: transform 0.2s, box-shadow 0.2s;\n}\nfigure:hover {\n  transform: translateY(-6px);\n  box-shadow: 0 8px 16px #0002;\n  border-color: #7c5cff;\n}\nfigcaption { font-size: 14px; padding: 4px; }",
+          "explain": "A Flexbox version with flex-wrap. Each frame lifts and gets a shadow on hover, a classic gallery touch."
+        },
+        {
+          "kind": "table",
+          "heading": "Gallery building blocks",
+          "columns": ["Piece", "CSS or HTML"],
+          "rows": [
+            ["each photo with caption", "<figure> + <img> + <figcaption>"],
+            ["frame", "border, padding, border-radius"],
+            ["rows that wrap", "display: grid with auto-fill, or flex-wrap: wrap"],
+            ["even spacing", "gap"],
+            ["photos the same shape", "aspect-ratio + object-fit: cover on img"],
+            ["hover lift", "transform + box-shadow + transition"]
+          ]
+        },
+        {
+          "kind": "note",
+          "tone": "tip",
+          "text": "Photos come in all shapes. Give every img width: 100%; aspect-ratio: 4 / 3; object-fit: cover; and they all crop neatly to the same shape without stretching."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "Your phone's photo app is a gallery with auto-fill columns. You just built the same layout in four lines of CSS."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "<img src=\"tiger.jpg\">",
+          "right": "<img src=\"tiger.jpg\" alt=\"A tiger resting in tall grass\">",
+          "why": "Every gallery image needs alt text, so people using screen readers know what's in the picture."
+        },
+        {
+          "wrong": ".gallery img { width: 200px; height: 150px; }\n/* faces look squashed */",
+          "right": ".gallery img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }",
+          "why": "Forcing width and height stretches photos. object-fit: cover crops instead of squashing."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Which tags group a picture with its caption?",
+          "options": ["<div> and <p>", "<figure> and <figcaption>", "<img> and <alt>", "<picture> and <label>"],
+          "answer": 1,
+          "explain": "figure wraps the image, figcaption is its caption."
+        },
+        {
+          "question": "What does repeat(auto-fill, minmax(120px, 1fr)) do?",
+          "options": ["Always 4 columns", "As many columns of at least 120px as fit", "One 120px column", "Hides overflow images"],
+          "answer": 1,
+          "explain": "It fits as many columns as possible, each at least 120px wide."
+        }
+      ],
+      "tryIt": {
+        "task": "Make this a responsive grid gallery with gap: 10px, give each figure a frame, and add a hover lift.",
+        "html": "<div class=\"gallery\">\n  <figure>🌻<figcaption>Sunflower</figcaption></figure>\n  <figure>🌹<figcaption>Rose</figcaption></figure>\n  <figure>🌷<figcaption>Tulip</figcaption></figure>\n  <figure>🌸<figcaption>Blossom</figcaption></figure>\n  <figure>🪷<figcaption>Lotus</figcaption></figure>\n</div>",
+        "css": "body { font-family: system-ui; }\nfigure { margin: 0; font-size: 48px; text-align: center; }\nfigcaption { font-size: 14px; }"
+      },
+      "remember": "A gallery is framed figures in a wrapping grid: figure, figcaption, gap, auto-fill.",
+      "related": ["css-image-sprites", "css-grid-intro", "css-rwd-images-videos"]
+    },
+    {
+      "id": "css-image-sprites",
+      "title": "Image sprites: many icons, one file",
+      "covers": ["CSS Image Sprites"],
+      "level": "intermediate",
+      "minutes": 9,
+      "intro": "An image sprite is one image file that holds lots of small pictures side by side. Each element shows only its own piece by moving the background around with background-position. One download instead of twenty means a faster page.",
+      "analogy": {
+        "icon": "📮",
+        "title": "A sheet of postage stamps",
+        "text": "The post office prints many stamps on one sheet. To use one, you look through a stamp-sized window at the right spot on the sheet. A sprite is the sheet, the element is the window, and background-position slides the sheet until the right stamp shows."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "A window over a sheet",
+          "html": "<div class='g'><div class='sheet'><div class='cell'><i class='c1'></i></div><div class='cell win'><i class='c2'></i></div><div class='cell'><i class='c3'></i></div><span class='l0'>0 0</span><span class='l1'>-40px 0</span><span class='l2'>-80px 0</span></div><div class='key'><p><b>The sheet</b>: one 120 × 40 image</p><p><b class='w'>The window</b>: a 40 × 40 element</p><p><code>background-position: -40px 0</code><br>slides the sheet 40px left, so the square shows</p></div></div>",
+          "css": "body{margin:0;font:13px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.g{display:flex;gap:24px;align-items:center}.sheet{position:relative;display:flex;background:#fff;border:2px dashed #aaa;border-radius:8px;padding-bottom:22px}.cell{width:60px;height:60px;display:grid;place-items:center;opacity:.35}.win{opacity:1;outline:4px solid #ffb547;border-radius:6px;background:#fffbe8}.c1{width:30px;height:30px;border-radius:50%;background:#7c5cff}.c2{width:32px;height:32px;border-radius:6px;background:#22c3a6}.c3{width:0;height:0;border-left:18px solid transparent;border-right:18px solid transparent;border-bottom:32px solid #ff6b8b}.sheet span{position:absolute;bottom:3px;font:600 10px ui-monospace,monospace;color:#7c5cff}.l0{left:14px}.l1{left:70px}.l2{left:128px}.key p{margin:6px 0;max-width:210px}.w{color:#d18a00}code{font:600 12px ui-monospace,monospace;color:#7c5cff}",
+          "caption": "Only the part under the amber window is shown; the rest of the sheet is hidden.",
+          "height": 200
+        },
+        {
+          "kind": "example",
+          "heading": "Three icons from one sprite",
+          "html": "<span class=\"icon circle\"></span>\n<span class=\"icon square\"></span>\n<span class=\"icon triangle\"></span>",
+          "css": ".icon {\n  display: inline-block;\n  width: 40px;\n  height: 40px;\n  background-image: url(\"data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='80'><rect width='120' height='40' fill='%23f3efff'/><rect y='40' width='120' height='40' fill='%23ffe7a8'/><circle cx='20' cy='20' r='12' fill='%237c5cff'/><rect x='48' y='8' width='24' height='24' rx='4' fill='%2322c3a6'/><polygon points='100,7 113,32 87,32' fill='%23ff6b8b'/><circle cx='20' cy='60' r='14' fill='%235a3de0'/><rect x='46' y='46' width='28' height='28' rx='4' fill='%23129b84'/><polygon points='100,45 115,73 85,73' fill='%23d63a5e'/></svg>\");\n}\n.circle { background-position: 0 0; }\n.square { background-position: -40px 0; }\n.triangle { background-position: -80px 0; }\n.icon:hover { background-position-y: -40px; }",
+          "explain": "All three spans share one image. Each moves it to show a different 40px piece. On hover, the sheet moves up 40px to the second row, which holds bigger, darker 'hover' versions. Hover the icons to see.",
+          "notes": [
+            { "line": 1, "text": "shows the 1st piece: 0 0" },
+            { "line": 2, "text": "shows the 2nd piece: -40px 0" },
+            { "line": 3, "text": "shows the 3rd piece: -80px 0" }
+          ]
+        },
+        {
+          "kind": "steps",
+          "heading": "Using a sprite",
+          "items": [
+            { "label": "Make the element the size of one icon", "detail": "display: inline-block; width: 40px; height: 40px." },
+            { "label": "Set the whole sheet as its background", "detail": "background-image: url(sprite.png)." },
+            { "label": "Slide the sheet with negative numbers", "detail": "background-position: -80px 0 moves the sheet 80px left, revealing the third icon." },
+            { "label": "Swap position on hover", "detail": "Move to another row for the hover version: no new download, no flicker." }
+          ]
+        },
+        {
+          "kind": "text",
+          "heading": "Why sprites, and are they still used?",
+          "body": "Every image is a separate request to the server. Twenty icons meant twenty trips. A sprite does it in one, and hover images are already loaded so there's no flicker.\n\nToday, SVG icons and icon fonts often do this job, and modern HTTP makes many small files cheaper. But sprites still appear in games, older sites and big icon sets, and the background-position trick is worth knowing."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "Old video games stored every frame of a running character on one sprite sheet, and the game slid the window along to animate them. Mario has been running on background-position since before CSS existed."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": ".star { background-position: 40px 0; }",
+          "right": ".star { background-position: -40px 0; }",
+          "why": "To show an icon further right on the sheet, slide the sheet LEFT, which means a negative number."
+        },
+        {
+          "wrong": "<span class=\"icon home\"></span>\n/* span has no size, nothing shows */",
+          "right": ".icon { display: inline-block; width: 40px; height: 40px; }",
+          "why": "An empty inline span has no width or height, so there's no window to see the background through."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Icons are 50px wide in a row. Which position shows the third icon?",
+          "options": ["100px 0", "-100px 0", "-150px 0", "0 -100px"],
+          "answer": 1,
+          "explain": "Skip two icons (2 × 50px) by sliding the sheet 100px left: -100px."
+        },
+        {
+          "question": "What's the main benefit of a sprite?",
+          "options": ["Sharper icons", "Fewer image downloads", "Automatic alt text", "Icons can be any colour"],
+          "answer": 1,
+          "explain": "One file instead of many means fewer requests and no hover flicker."
+        }
+      ],
+      "tryIt": {
+        "task": "The sheet has 3 icons, each 40px wide. Make .b show the square and .c show the triangle. Then add a hover that moves to the second row (y = -40px).",
+        "html": "<span class=\"icon a\"></span>\n<span class=\"icon b\"></span>\n<span class=\"icon c\"></span>",
+        "css": ".icon {\n  display: inline-block;\n  width: 40px;\n  height: 40px;\n  background-image: url(\"data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='80'><rect width='120' height='40' fill='%23f3efff'/><rect y='40' width='120' height='40' fill='%23ffe7a8'/><circle cx='20' cy='20' r='12' fill='%237c5cff'/><rect x='48' y='8' width='24' height='24' rx='4' fill='%2322c3a6'/><polygon points='100,7 113,32 87,32' fill='%23ff6b8b'/><circle cx='20' cy='60' r='14' fill='%235a3de0'/><rect x='46' y='46' width='28' height='28' rx='4' fill='%23129b84'/><polygon points='100,45 115,73 85,73' fill='%23d63a5e'/></svg>\");\n}\n.a { background-position: 0 0; }"
+      },
+      "remember": "A sprite is one sheet of icons; background-position slides it under a small window.",
+      "related": ["css-image-gallery", "css-navbar-horizontal"]
+    }
+  ]
+}

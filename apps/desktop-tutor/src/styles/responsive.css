@@ -19,7 +19,7 @@
   .shell { grid-template-columns: 284px 1fr; }
   .sidebar { padding: 20px 44px 20px 16px; }
   .sb-search kbd { display: none; }
-  .tree-link { white-space: nowrap; }
+  .nav-item { white-space: nowrap; }
   .topbar { padding: 16px 24px 12px; }
   .main-scroll { padding: 0 24px 32px; }
   .tr { grid-template-columns: 48px minmax(220px, 2.4fr) 1fr 1.2fr 120px; }
@@ -72,10 +72,11 @@
   .user div, .user > svg { display: none; }
   .main-scroll { padding: 0 20px calc(84px + env(safe-area-inset-bottom)); }
 
-  /* Bottom tab bar: the four places you go most, one thumb away. */
+  /* Bottom tab bar: the places you go most, one thumb away. */
   .mobile-tabs {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-auto-flow: column;
+    grid-auto-columns: 1fr;
     position: fixed;
     z-index: 50;
     left: 0;

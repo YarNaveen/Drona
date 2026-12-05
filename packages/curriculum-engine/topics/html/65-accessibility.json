@@ -1,0 +1,580 @@
+{
+  "subject": "html",
+  "id": "html-accessibility",
+  "title": "Web Accessibility",
+  "order": 65,
+  "blurb": "Pages that work for everyone: keyboards, screen readers, low vision, and a bright sunny day.",
+  "topics": [
+    {
+      "id": "html-accessibility-intro",
+      "title": "Accessibility: building for everyone",
+      "covers": ["Web Accessibility"],
+      "level": "beginner",
+      "minutes": 10,
+      "intro": "Accessibility (often written a11y: a, then 11 letters, then y) means making pages that everyone can use: people who are blind and use screen readers, people who can't use a mouse, people with low vision or colour blindness, and anyone holding a phone in bright sun with one hand. The good news: plain, well-chosen HTML does most of the work.",
+      "analogy": {
+        "icon": "♿",
+        "title": "A ramp next to the stairs",
+        "text": "A ramp at a building entrance is built for wheelchair users, but parents with prams, delivery workers with trolleys and travellers with suitcases all use it too. Accessible websites are the same: captions help people on a noisy train, big buttons help people with shaky hands, clear labels help everybody."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "Who uses the web differently?",
+          "html": "<div class='g'><div class='c'><span>🔊</span><b>Screen reader</b><small>reads the page aloud; needs labels, alt text, headings</small></div><div class='c'><span>⌨️</span><b>Keyboard only</b><small>Tab to move, Enter to press; needs focus styles</small></div><div class='c'><span>🔍</span><b>Low vision</b><small>zooms to 200%; needs good contrast</small></div><div class='c'><span>🎨</span><b>Colour blind</b><small>can't rely on red vs green alone</small></div><div class='c'><span>🦻</span><b>Deaf / hard of hearing</b><small>needs captions on video</small></div><div class='c'><span>☀️</span><b>Everyone, sometimes</b><small>broken arm, bright sun, noisy bus</small></div></div>",
+          "css": "body{margin:0;font:12px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.g{display:grid;grid-template-columns:repeat(3,160px);gap:10px}.c{background:#fff;border-radius:12px;padding:10px;display:grid;gap:4px;box-shadow:0 2px 6px #0001}.c span{font-size:24px}.c b{color:#7c5cff}.c small{color:#555}.c:nth-child(2n) b{color:#129b84}",
+          "caption": "About one in six people has a disability. And everyone has a bad day.",
+          "height": 260
+        },
+        {
+          "kind": "text",
+          "heading": "Four promises an accessible page makes",
+          "body": "The official guidelines (called WCAG) boil down to four words, POUR:\n\n**Perceivable**: everyone can sense the content. Images have alt text, videos have captions, text has enough contrast.\n\n**Operable**: everyone can use it. Everything works with a keyboard, nothing flashes, there's time to read.\n\n**Understandable**: it's clear. Labels on inputs, plain words, helpful error messages.\n\n**Robust**: it works with all kinds of tools, because it's built from real, correct HTML."
+        },
+        {
+          "kind": "compare",
+          "heading": "The biggest win: use the real element",
+          "left": { "label": "A div pretending", "code": "<div class=\"btn\" onclick=\"save()\">\n  Save\n</div>", "note": "Looks like a button, but can't be reached with Tab, doesn't work with Enter, and a screen reader just says \"Save\" with no hint it's clickable." },
+          "right": { "label": "A real button", "code": "<button type=\"button\" onclick=\"save()\">\n  Save\n</button>", "note": "Focusable, works with Enter and Space, announced as \"Save, button\". All for free, zero extra code." }
+        },
+        {
+          "kind": "example",
+          "heading": "Try it with your keyboard",
+          "html": "<p>Click here, then press Tab a few times, then Enter.</p>\n<div class=\"fake\" onclick=\"console.log('div clicked')\">Fake button (div)</div>\n<button onclick=\"console.log('button pressed')\">Real button</button>\n<a href=\"#top\" onclick=\"console.log('link followed')\">Real link</a>\n<span class=\"fake\" onclick=\"console.log('span clicked')\">Fake link (span)</span>",
+          "css": "body { font: 14px system-ui; display: grid; gap: 8px; justify-items: start; }\n.fake, button { background: #7c5cff; color: white; border: 0; padding: 8px 14px; border-radius: 8px; font: inherit; cursor: pointer; }\n:focus-visible { outline: 3px solid #ffb547; outline-offset: 3px; }",
+          "explain": "Tab skips straight over the fake div and span, so a keyboard user can never press them. The real button and link get a yellow ring when focused and respond to Enter. Same look, completely different experience.",
+          "notes": [
+            { "line": 2, "text": "Tab never stops here" },
+            { "line": 3, "text": "Tab stops here, Enter works" }
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "Small things that matter a lot",
+          "html": "<html lang=\"en\">\n<h1>Meera's Bakery</h1>\n<img src=\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 40'%3E%3Cellipse cx='30' cy='26' rx='26' ry='12' fill='%23d9a066'/%3E%3C/svg%3E\"\n     alt=\"A fresh loaf of sourdough bread\" width=\"120\">\n<img src=\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 4'%3E%3Crect width='60' height='4' fill='%23ffb547'/%3E%3C/svg%3E\"\n     alt=\"\" width=\"120\">\n<label for=\"q\">Search cakes</label>\n<input id=\"q\" type=\"search\">\n<p>Error: <strong>Please enter a PIN code</strong> (6 digits)</p>",
+          "css": "body { font: 14px system-ui; }\nimg { display: block; margin: 6px 0; }",
+          "explain": "lang tells screen readers which accent to use. A meaningful image gets alt text describing it; a purely decorative line gets alt=\"\" so it's skipped. Inputs have labels. Errors say what's wrong in words, not just with a red colour.",
+          "notes": [
+            { "line": 1, "text": "lang picks the right voice" },
+            { "line": 4, "text": "Describe what the picture shows" },
+            { "line": 6, "text": "Decorative: empty alt, skipped" },
+            { "line": 7, "text": "Every input needs a label" }
+          ]
+        },
+        {
+          "kind": "steps",
+          "heading": "A five-minute accessibility check",
+          "items": [
+            { "label": "Unplug your mouse", "detail": "Can you reach and use everything with Tab, Shift+Tab, Enter and Space? Can you always see where you are?" },
+            { "label": "Zoom to 200%", "detail": "Does everything still fit and read well?" },
+            { "label": "Check images", "detail": "Does every meaningful image have useful alt text?" },
+            { "label": "Check headings", "detail": "One h1, then h2s and h3s in order, like a table of contents." },
+            { "label": "Run a checker", "detail": "Lighthouse in Chrome DevTools has an Accessibility score with fixes." }
+          ]
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "Blind users often listen to screen readers at two or three times normal speed. To a beginner it sounds like a chipmunk on fast-forward. That's why short, clear labels matter so much: every extra word costs time."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "<img src=\"team.jpg\">",
+          "right": "<img src=\"team.jpg\" alt=\"Asha, Ravi and Priya holding the science fair trophy\">",
+          "why": "Without alt, screen readers may read the file name aloud: \"team dot jpg\". Describe what the picture shows."
+        },
+        {
+          "wrong": "<span onclick=\"openMenu()\">Menu</span>",
+          "right": "<button type=\"button\" onclick=\"openMenu()\">Menu</button>",
+          "why": "Only real interactive elements can be reached and pressed with a keyboard."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "What alt text should a purely decorative divider image have?",
+          "options": ["alt=\"divider\"", "alt=\"\" (empty)", "No alt attribute at all", "alt=\"image\""],
+          "answer": 1,
+          "explain": "An empty alt tells screen readers to skip it. A missing alt makes some read the file name."
+        },
+        {
+          "question": "Why is <button> better than a clickable <div>?",
+          "options": ["It's shorter to type", "It works with the keyboard and is announced as a button, for free", "Divs can't have onclick", "Buttons load faster"],
+          "answer": 1,
+          "explain": "Real buttons are focusable, respond to Enter and Space, and tell assistive tech what they are."
+        },
+        {
+          "question": "Who benefits from video captions?",
+          "options": ["Only deaf users", "Deaf users, people in noisy or quiet places, language learners: lots of people", "Nobody, they're legal decoration", "Only search engines"],
+          "answer": 1,
+          "explain": "Like a ramp, captions help far more people than the group they were designed for."
+        }
+      ],
+      "tryIt": {
+        "task": "Fix this page: add lang, give the photo real alt text, turn the clickable div into a button, and connect the label to the input.",
+        "html": "<html>\n<h1>Ravi's Cricket Club</h1>\n<img src=\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='18' fill='%23c0392b'/%3E%3C/svg%3E\" width=\"60\">\n<p>Email</p>\n<input type=\"email\">\n<div onclick=\"console.log('joined')\">Join the club</div>",
+        "css": "body { font: 14px system-ui; }"
+      },
+      "remember": "Real HTML elements, labels, alt text and keyboard testing get you most of the way.",
+      "related": ["html-aria", "html-focus-tabindex", "html-landmarks-skip-links", "html-color-contrast"]
+    },
+    {
+      "id": "html-aria",
+      "title": "ARIA attributes: extra hints for screen readers",
+      "covers": ["ARIA Attributes"],
+      "level": "intermediate",
+      "minutes": 12,
+      "intro": "ARIA is a set of attributes that tell screen readers things HTML alone can't: \"this icon button means Close\", \"this menu is open\", \"announce this message when it changes\". It changes only what assistive technology hears, never how the page looks or behaves.",
+      "analogy": {
+        "icon": "🏷️",
+        "title": "Labels on a medicine cabinet",
+        "text": "Bottles in a cabinet might look identical. Stick a label on each and anyone can find the right one, even in the dark. ARIA attributes are those labels. But a label doesn't change what's in the bottle: writing \"cough syrup\" on a water bottle doesn't make it cough syrup. Same with ARIA: role=\"button\" doesn't make a div work like a button."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "What the screen reader hears",
+          "html": "<div class='w'><div class='r'><code>&lt;button&gt;✕&lt;/button&gt;</code><span class='ar'>▶</span><span class='say bad'>🔊 \"times, button\"</span></div><div class='r'><code>&lt;button aria-label=\"Close\"&gt;✕&lt;/button&gt;</code><span class='ar'>▶</span><span class='say good'>🔊 \"Close, button\"</span></div><div class='r'><code>&lt;button aria-expanded=\"false\"&gt;Menu</code><span class='ar'>▶</span><span class='say good'>🔊 \"Menu, button, collapsed\"</span></div><div class='r'><code>&lt;p aria-live=\"polite\"&gt;Saved!</code><span class='ar'>▶</span><span class='say good'>🔊 \"Saved!\" (said when it appears)</span></div></div>",
+          "css": "body{margin:0;font:12px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.w{display:grid;gap:8px}.r{display:flex;align-items:center;gap:10px}code{background:#fff;border-radius:8px;padding:6px 10px;font:12px ui-monospace,monospace;min-width:260px;box-shadow:0 1px 3px #0001}.ar{color:#7c5cff}.say{border-radius:20px;padding:5px 12px;font-weight:600}.bad{background:#ffd6df}.good{background:#d6f7f0}",
+          "caption": "Same pixels on screen, very different words in the ear.",
+          "height": 220
+        },
+        {
+          "kind": "note",
+          "tone": "warn",
+          "text": "The first rule of ARIA: don't use ARIA if a real HTML element can do the job. <button> beats <div role=\"button\">, <nav> beats <div role=\"navigation\">. Bad ARIA is worse than no ARIA, because it confidently tells blind users something false."
+        },
+        {
+          "kind": "example",
+          "heading": "Naming things: aria-label, aria-labelledby, aria-describedby",
+          "html": "<button aria-label=\"Close\">✕</button>\n<button aria-label=\"Search\">🔍</button>\n\n<h2 id=\"news-title\">School news</h2>\n<section aria-labelledby=\"news-title\">...</section>\n\n<label for=\"pw\">Password</label>\n<input id=\"pw\" type=\"password\" aria-describedby=\"pw-help\">\n<small id=\"pw-help\">At least 8 characters, with one number.</small>",
+          "css": "body { font: 14px system-ui; }\nbutton { font-size: 18px; }",
+          "js": "for (const el of document.querySelectorAll('[aria-label], [aria-labelledby], [aria-describedby]')) {\n  const by = (attr) => el.getAttribute(attr) && document.getElementById(el.getAttribute(attr)).textContent;\n  console.log('<' + el.tagName.toLowerCase() + '> name: ' + (el.getAttribute('aria-label') || by('aria-labelledby') || '(its label)') + (el.hasAttribute('aria-describedby') ? ' | hint: ' + by('aria-describedby') : ''));\n}",
+          "explain": "aria-label gives a name directly, perfect for icon-only buttons. aria-labelledby borrows the name from other visible text by id. aria-describedby adds a longer hint read after the name. The console shows roughly what a screen reader would use.",
+          "notes": [
+            { "line": 1, "text": "Icon button gets a spoken name" },
+            { "line": 5, "text": "Name borrowed from the heading" },
+            { "line": 8, "text": "Extra hint read after \"Password\"" }
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "States: aria-expanded on a menu button",
+          "html": "<button id=\"toggle\" aria-expanded=\"false\" aria-controls=\"menu\">\n  ☰ Menu\n</button>\n<ul id=\"menu\" hidden>\n  <li><a href=\"#\">Home</a></li>\n  <li><a href=\"#\">Classes</a></li>\n  <li><a href=\"#\">Contact</a></li>\n</ul>",
+          "css": "body { font: 14px system-ui; }\nbutton { padding: 8px 12px; }\nbutton[aria-expanded=\"true\"] { background: #7c5cff; color: white; }",
+          "js": "const btn = document.querySelector('#toggle');\nconst menu = document.querySelector('#menu');\nbtn.addEventListener('click', () => {\n  const open = btn.getAttribute('aria-expanded') === 'true';\n  btn.setAttribute('aria-expanded', String(!open));\n  menu.hidden = open;\n  console.log('Screen reader hears: Menu, button, ' + (open ? 'collapsed' : 'expanded'));\n});",
+          "explain": "Sighted users see the menu appear. aria-expanded tells everyone else. Your JavaScript must keep it true or false in step with what's on screen. Bonus: the CSS styles the button by its ARIA state, so the look and the announcement can never disagree.",
+          "notes": [
+            { "line": 1, "text": "Starts closed; aria-controls points at the menu" }
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "Live regions: announcing changes",
+          "html": "<button id=\"add\">Add to cart</button>\n<p id=\"status\" aria-live=\"polite\"></p>\n\n<span aria-hidden=\"true\">🛒🛒🛒</span>",
+          "css": "body { font: 14px system-ui; }\n#status { color: #129b84; font-weight: 700; }",
+          "js": "let count = 0;\ndocument.querySelector('#add').addEventListener('click', () => {\n  count++;\n  document.querySelector('#status').textContent = count + ' item(s) in your cart';\n  console.log('Announced: \"' + count + ' item(s) in your cart\"');\n});",
+          "explain": "When text inside an aria-live region changes, screen readers read it out without moving the user's focus. polite waits for a pause; assertive interrupts (save that for real emergencies). aria-hidden=\"true\" hides decoration like the emoji row from screen readers completely.",
+          "notes": [
+            { "line": 2, "text": "Changes here are read aloud" },
+            { "line": 4, "text": "Decoration: hidden from screen readers" }
+          ]
+        },
+        {
+          "kind": "table",
+          "heading": "Most useful ARIA attributes",
+          "columns": ["Attribute", "What it says", "Example"],
+          "rows": [
+            ["aria-label", "the name, when there's no visible text", "<button aria-label=\"Close\">✕</button>"],
+            ["aria-labelledby", "the name comes from that element", "aria-labelledby=\"title\""],
+            ["aria-describedby", "extra description from that element", "aria-describedby=\"help\""],
+            ["aria-expanded", "is this thing open?", "aria-expanded=\"true\""],
+            ["aria-controls", "which element this button controls", "aria-controls=\"menu\""],
+            ["aria-current", "the current item in a set", "aria-current=\"page\""],
+            ["aria-pressed", "toggle button on or off", "aria-pressed=\"true\""],
+            ["aria-hidden", "skip this completely", "aria-hidden=\"true\""],
+            ["aria-live", "announce changes (polite / assertive)", "aria-live=\"polite\""],
+            ["aria-invalid", "this input has an error", "aria-invalid=\"true\""],
+            ["role", "what kind of thing this is", "role=\"alert\", role=\"tab\""]
+          ]
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "Developers joke that \"no ARIA is better than bad ARIA\" because studies of real websites found pages using ARIA had more accessibility errors on average, not fewer. Labels are powerful; wrong labels are powerfully confusing."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "<div role=\"button\" onclick=\"buy()\">Buy</div>",
+          "right": "<button type=\"button\" onclick=\"buy()\">Buy</button>",
+          "why": "role=\"button\" only changes what's announced. The div still can't be focused or pressed with Enter. The real element does it all."
+        },
+        {
+          "wrong": "<button aria-hidden=\"true\">Delete</button>",
+          "right": "<span aria-hidden=\"true\">🗑️</span> <button>Delete</button>",
+          "why": "Never hide something people can focus and click. aria-hidden is only for decoration."
+        },
+        {
+          "wrong": "menu.hidden = false; // aria-expanded still \"false\"",
+          "right": "menu.hidden = false;\nbtn.setAttribute('aria-expanded', 'true');",
+          "why": "ARIA states don't update themselves. If the screen changes, update the attribute too."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "A button shows only a ✕ icon. What should you add?",
+          "options": ["title=\"x\"", "aria-label=\"Close\"", "role=\"close\"", "aria-hidden=\"true\""],
+          "answer": 1,
+          "explain": "aria-label gives the icon button a spoken name."
+        },
+        {
+          "question": "What does adding role=\"button\" to a div do?",
+          "options": ["Makes it fully work like a button", "Only changes what screen readers announce", "Makes it focusable", "Adds button styles"],
+          "answer": 1,
+          "explain": "ARIA changes announcements only. You'd still need tabindex and keyboard code, which is why a real <button> is better."
+        },
+        {
+          "question": "Which attribute makes \"Message sent!\" be read out when it appears?",
+          "options": ["aria-label", "aria-live=\"polite\" on its container", "aria-expanded", "aria-describedby"],
+          "answer": 1,
+          "explain": "Changes inside a live region are announced automatically."
+        }
+      ],
+      "tryIt": {
+        "task": "Make this accordion accessible: give the button aria-expanded and aria-controls, keep aria-expanded in sync in the click handler, and give the heart button an aria-label of \"Like\".",
+        "html": "<button id=\"q\">What time does school start?</button>\n<p id=\"a\" hidden>At 8:30 every morning.</p>\n\n<button>❤️</button>",
+        "css": "body { font: 14px system-ui; }",
+        "js": "const q = document.querySelector('#q');\nconst a = document.querySelector('#a');\nq.addEventListener('click', () => {\n  a.hidden = !a.hidden;\n  // keep aria-expanded in step here\n});"
+      },
+      "remember": "Real HTML first; ARIA adds names, states and announcements, never behaviour.",
+      "related": ["html-accessibility-intro", "html-focus-tabindex", "html-landmarks-skip-links"]
+    },
+    {
+      "id": "html-focus-tabindex",
+      "title": "Keyboard focus and tabindex",
+      "covers": ["Keyboard Focus and tabindex"],
+      "level": "intermediate",
+      "minutes": 10,
+      "intro": "Focus is \"where the keyboard is pointing\" right now. Press Tab and focus jumps to the next link, button or input; Enter or Space presses it. Keyboard users need to always see where focus is, and reach everything in a sensible order. tabindex lets you adjust which elements can take focus.",
+      "analogy": {
+        "icon": "🔦",
+        "title": "A torch in a dark room",
+        "text": "Imagine finding your way round a room with only a torch. You can see one thing at a time, and you move the beam from object to object in order. A keyboard user's focus ring is that torch beam. Remove the ring with CSS and you've switched the torch off."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "Tab moves through the page in source order",
+          "html": "<div class='page'><div class='row'><span class='el'>Logo link<i>1</i></span><span class='el'>Home<i>2</i></span><span class='el'>Classes<i>3</i></span></div><p class='txt'>Just text: Tab skips it</p><div class='row'><span class='el in'>Email box<i>4</i></span><span class='el on'>Join button<i>5</i></span></div><small>Tab ▶ forward · Shift+Tab ◀ back · Enter/Space ▶ press</small></div>",
+          "css": "body{margin:0;font:13px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.page{background:#fff;border-radius:14px;padding:14px;display:grid;gap:10px;box-shadow:0 2px 6px #0001}.row{display:flex;gap:10px}.el{position:relative;background:#e9e2ff;border-radius:8px;padding:8px 12px}.el.in{background:#fff;border:2px solid #aaa}.el.on{background:#7c5cff;color:#fff;outline:3px solid #ffb547;outline-offset:3px}.el i{position:absolute;top:-9px;right:-9px;background:#ff6b8b;color:#fff;font:700 11px system-ui;width:18px;height:18px;border-radius:50%;display:grid;place-items:center;font-style:normal}.txt{margin:0;color:#999}small{color:#666}",
+          "caption": "Links, buttons and inputs are in the Tab order. The amber ring shows where focus is now.",
+          "height": 230
+        },
+        {
+          "kind": "example",
+          "heading": "Beautiful, visible focus styles",
+          "html": "<a href=\"#\">A link</a>\n<button>A button</button>\n<input placeholder=\"An input\">\n<button class=\"bad\">No focus style (don't!)</button>",
+          "css": "body { font: 14px system-ui; display: flex; gap: 12px; flex-wrap: wrap; align-items: center; padding: 10px; }\nbutton, input { padding: 8px 12px; border-radius: 8px; border: 1px solid #aaa; }\n:focus-visible {\n  outline: 3px solid #7c5cff;\n  outline-offset: 3px;\n}\n.bad:focus { outline: none; }",
+          "explain": "Click in the result, then press Tab. :focus-visible shows the ring when you use the keyboard, but not when you click with a mouse, so it looks neat for everyone. The last button removes the ring: Tab to it and see how lost you feel."
+        },
+        {
+          "kind": "table",
+          "heading": "The three tabindex values",
+          "columns": ["Value", "Meaning", "Use it for"],
+          "rows": [
+            ["tabindex=\"0\"", "joins the Tab order, in its normal place", "a custom widget that must be focusable (rare)"],
+            ["tabindex=\"-1\"", "not in the Tab order, but JavaScript can focus it", "moving focus to a heading, dialog or error message"],
+            ["tabindex=\"1\" or more", "jumps the queue, goes first", "nothing: avoid, it scrambles the order"]
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "Moving focus with tabindex=\"-1\"",
+          "html": "<form id=\"f\">\n  <h2 id=\"err\" tabindex=\"-1\" hidden>⚠️ Please fix 1 problem</h2>\n  <label>Name <input name=\"name\"></label>\n  <button>Send</button>\n</form>",
+          "css": "body { font: 14px system-ui; }\n#err { color: #c0264b; font-size: 16px; }\n#err:focus { outline: 3px solid #ff6b8b; }",
+          "js": "const f = document.querySelector('#f');\nconst err = document.querySelector('#err');\nf.addEventListener('submit', (e) => {\n  e.preventDefault();\n  if (!f.elements.name.value) {\n    err.hidden = false;\n    err.focus(); // jump the torch to the message\n    console.log('Focus is now on:', document.activeElement.textContent);\n  } else {\n    err.hidden = true;\n    console.log('Sent!');\n  }\n});",
+          "explain": "Press Send with the name empty. The heading isn't normally focusable, but tabindex=\"-1\" lets JavaScript move focus there, so a screen reader reads the error straight away. document.activeElement always tells you what has focus.",
+          "notes": [
+            { "line": 2, "text": "Focusable by script, skipped by Tab" }
+          ]
+        },
+        {
+          "kind": "compare",
+          "heading": "Don't fight the natural order",
+          "left": { "label": "Positive tabindex", "code": "<input tabindex=\"3\" placeholder=\"Name\">\n<input tabindex=\"1\" placeholder=\"Email\">\n<button tabindex=\"2\">Send</button>", "note": "Focus jumps Email, Send, Name, then everything else on the page. Confusing and fragile." },
+          "right": { "label": "Source order", "code": "<input placeholder=\"Name\">\n<input placeholder=\"Email\">\n<button>Send</button>", "note": "Want a different order? Move the HTML. The Tab order follows the code, top to bottom." }
+        },
+        {
+          "kind": "note",
+          "tone": "tip",
+          "text": "Use the inert attribute to take a whole area out of focus at once, for example the page behind an open drawer: <main inert>. Nothing inside can be focused or clicked until you remove it."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "Try using a website you love with only your keyboard for five minutes. Most people find at least one button they can't reach. Congratulations: you're now a better tester than many big companies."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "*:focus { outline: none; }",
+          "right": ":focus-visible { outline: 3px solid #7c5cff; outline-offset: 2px; }",
+          "why": "Removing focus rings makes keyboard users lost. :focus-visible shows them only for keyboard use, so nobody needs to remove them."
+        },
+        {
+          "wrong": "<button tabindex=\"1\">Buy now</button>",
+          "right": "<button>Buy now</button>",
+          "why": "Positive tabindex values make that element go first on the whole page, breaking the natural order."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Which tabindex makes an element focusable from JavaScript but skipped by Tab?",
+          "options": ["0", "-1", "1", "none"],
+          "answer": 1,
+          "explain": "tabindex=\"-1\" means focusable by focus(), not in the Tab order."
+        },
+        {
+          "question": "What's the advantage of :focus-visible over :focus?",
+          "options": ["It's faster", "It shows the ring for keyboard users but not on mouse clicks", "It works on divs", "It hides focus"],
+          "answer": 1,
+          "explain": "Browsers show :focus-visible when focus came from the keyboard, so mouse users don't see rings on every click."
+        },
+        {
+          "question": "The Tab order on your page is wrong. What's the best fix?",
+          "options": ["Add tabindex=\"1\", \"2\", \"3\"", "Reorder the HTML", "Use JavaScript to move focus on every Tab", "Remove the outline"],
+          "answer": 1,
+          "explain": "The Tab order follows the source order. Fix the HTML order."
+        }
+      ],
+      "tryIt": {
+        "task": "Give every button a clear :focus-visible style. Then make the Open dialog button move focus to the dialog's heading (it needs tabindex=\"-1\").",
+        "html": "<button id=\"open\">Open dialog</button>\n<div id=\"box\" hidden>\n  <h2 id=\"title\">Welcome, Arjun!</h2>\n  <button>OK</button>\n</div>",
+        "css": "body { font: 14px system-ui; }\nbutton:focus { outline: none; }",
+        "js": "document.querySelector('#open').addEventListener('click', () => {\n  document.querySelector('#box').hidden = false;\n  // move focus to the heading here\n});"
+      },
+      "remember": "Keep focus visible, keep the order natural, use tabindex 0 or -1, never positive.",
+      "related": ["html-accessibility-intro", "html-landmarks-skip-links", "html-aria"]
+    },
+    {
+      "id": "html-landmarks-skip-links",
+      "title": "Landmarks and skip links",
+      "covers": ["Landmarks", "Skip Links"],
+      "level": "beginner",
+      "minutes": 9,
+      "day": 5,
+      "intro": "Landmarks are the big regions of a page: header, navigation, main content, sidebar, footer. Screen reader users can jump straight between them, like using a table of contents. A skip link is a hidden \"Skip to main content\" link that appears when you press Tab, so keyboard users don't have to tab through the whole menu on every page.",
+      "analogy": {
+        "icon": "🏬",
+        "title": "Signboards in a shopping mall",
+        "text": "In a big mall, signs say Food Court, Cinema, Exit. You go straight where you need instead of walking past every shop. Landmarks are those signs for screen reader users. A skip link is the express lift that takes you right past the ground-floor shops to where you wanted to be."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "A page's landmarks",
+          "html": "<div class='p'><div class='sk'>Skip to main content ↓</div><div class='z hd'>&lt;header&gt; <small>banner</small></div><div class='z nv'>&lt;nav&gt; <small>navigation</small></div><div class='mid'><div class='z mn'>&lt;main&gt; <small>main · the skip link jumps here</small></div><div class='z as'>&lt;aside&gt; <small>complementary</small></div></div><div class='z ft'>&lt;footer&gt; <small>contentinfo</small></div></div>",
+          "css": "body{margin:0;font:12px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.p{width:360px;display:grid;gap:6px;background:#fff;padding:10px;border-radius:14px;box-shadow:0 2px 6px #0001}.sk{background:#333;color:#fff;border-radius:6px;padding:4px 8px;justify-self:start;outline:3px solid #ffb547}.z{border-radius:8px;padding:8px;font:600 12px ui-monospace,monospace}.z small{font:11px system-ui;color:#444}.hd{background:#e9e2ff}.nv{background:#d6f7f0}.mid{display:grid;grid-template-columns:2fr 1fr;gap:6px}.mn{background:#ffe7a8;height:60px}.as{background:#e8f0ff}.ft{background:#ffd6df}",
+          "caption": "Each semantic tag is a landmark a screen reader can jump to. The grey words are the role it announces.",
+          "height": 270
+        },
+        {
+          "kind": "example",
+          "heading": "A page with landmarks and a skip link",
+          "html": "<a class=\"skip\" href=\"#main\">Skip to main content</a>\n<header>\n  <strong>Kabir's Kitchen</strong>\n  <nav aria-label=\"Main\">\n    <a href=\"#\">Home</a> <a href=\"#\">Recipes</a>\n    <a href=\"#\">Videos</a> <a href=\"#\">About</a>\n  </nav>\n</header>\n<main id=\"main\" tabindex=\"-1\">\n  <h1>Today: Masala chai</h1>\n  <p>Boil water with ginger and cardamom...</p>\n</main>\n<footer>© Kabir's Kitchen</footer>",
+          "css": "body { font: 14px system-ui; margin: 0; }\nheader, main, footer { padding: 10px; }\nheader { background: #f3efff; }\nnav a { margin-right: 8px; }\n.skip { position: absolute; left: 8px; top: -40px; background: #333; color: #fff; padding: 8px 12px; border-radius: 6px; }\n.skip:focus { top: 8px; }\nmain:focus { outline: 3px dashed #ffb547; }",
+          "explain": "Click the result's background, then press Tab once: \"Skip to main content\" slides into view. Press Enter and focus jumps past the menu to main. Without it, a keyboard user presses Tab five times on every single page before reaching the recipe.",
+          "notes": [
+            { "line": 1, "text": "First thing on the page, hidden until focused" },
+            { "line": 4, "text": "aria-label names the nav (useful if there are two)" },
+            { "line": 9, "text": "The target; tabindex=\"-1\" lets it take focus" }
+          ]
+        },
+        {
+          "kind": "table",
+          "heading": "Landmark elements",
+          "columns": ["Element", "Landmark role", "Rule"],
+          "rows": [
+            ["<header>", "banner", "site header; only when not inside article or section"],
+            ["<nav>", "navigation", "main groups of links; label them if more than one"],
+            ["<main>", "main", "exactly one per page"],
+            ["<aside>", "complementary", "related extras: sidebar, tips"],
+            ["<footer>", "contentinfo", "site footer; only when not inside article or section"],
+            ["<section aria-label=\"...\">", "region", "only counts as a landmark when it has a name"],
+            ["<form aria-label=\"...\">", "form", "only counts when named"],
+            ["<search>", "search", "wraps a search form"]
+          ]
+        },
+        {
+          "kind": "compare",
+          "heading": "Hiding the skip link the right way",
+          "left": { "label": "Gone for everyone", "code": ".skip { display: none; }", "note": "Can't be focused, so it never appears and nobody can use it." },
+          "right": { "label": "Hidden until focused", "code": ".skip { position: absolute; top: -40px; }\n.skip:focus { top: 8px; }", "note": "Off-screen for mouse users, slides into view the moment a keyboard user presses Tab." }
+        },
+        {
+          "kind": "steps",
+          "heading": "How a screen reader user moves around",
+          "items": [
+            { "label": "Opens the landmarks list", "detail": "Hears: banner, navigation Main, main, contentinfo." },
+            { "label": "Picks \"main\"", "detail": "Jumps straight to the content." },
+            { "label": "Jumps by headings", "detail": "Hears the h1, then each h2, like flipping a book's chapters." },
+            { "label": "Reads the part they want", "detail": "No wading through menus." }
+          ]
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "A good page structure is a bit like a good tiffin box: separate compartments for rice, dal and sabzi. Nobody wants everything mixed in one big div-shaped compartment."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "<div class=\"header\">...</div>\n<div class=\"content\">...</div>",
+          "right": "<header>...</header>\n<main>...</main>",
+          "why": "Divs aren't landmarks. Semantic elements give screen reader users signposts for free."
+        },
+        {
+          "wrong": "<main>...</main>\n<main>...</main>",
+          "right": "<main>...</main>",
+          "why": "A page has exactly one main area. Use section or article for the parts inside it."
+        },
+        {
+          "wrong": "<a class=\"skip\" href=\"#content\">Skip</a> ... <main>",
+          "right": "<a class=\"skip\" href=\"#main\">Skip to main content</a> ... <main id=\"main\">",
+          "why": "The href must match an id that really exists, or the link goes nowhere."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "How many <main> elements should a page have?",
+          "options": ["None", "Exactly one", "One per section", "As many as you like"],
+          "answer": 1,
+          "explain": "main marks the page's one main content area."
+        },
+        {
+          "question": "Where should a skip link go?",
+          "options": ["At the very bottom", "As the first focusable thing on the page", "Inside the footer", "Inside main"],
+          "answer": 1,
+          "explain": "It must be the first Tab stop, so keyboard users meet it before the menu."
+        },
+        {
+          "question": "Why shouldn't a skip link use display: none?",
+          "options": ["It slows the page", "Hidden elements can't be focused, so it never appears", "Screen readers dislike CSS", "It breaks the href"],
+          "answer": 1,
+          "explain": "display: none removes it from the Tab order. Move it off-screen and bring it back on :focus."
+        }
+      ],
+      "tryIt": {
+        "task": "Turn these divs into landmarks (header, nav, main, footer), add a skip link that appears on focus, and give main an id it can jump to.",
+        "html": "<div class=\"top\">Priya's Plants</div>\n<div class=\"menu\"><a href=\"#\">Shop</a> <a href=\"#\">Care tips</a> <a href=\"#\">Contact</a></div>\n<div class=\"content\">\n  <h1>Watering your tulsi</h1>\n  <p>Water when the top soil feels dry.</p>\n</div>\n<div class=\"bottom\">© 2025</div>",
+        "css": "body { font: 14px system-ui; }"
+      },
+      "remember": "Semantic tags are signposts; a skip link is the express lift to <main>.",
+      "related": ["html-accessibility-intro", "html-focus-tabindex", "html-aria"]
+    },
+    {
+      "id": "html-color-contrast",
+      "title": "Colour contrast",
+      "covers": ["Color Contrast"],
+      "level": "beginner",
+      "minutes": 9,
+      "intro": "Contrast is how much text stands out from its background. Light grey on white looks elegant on a designer's big screen and is unreadable on a cheap phone in sunlight. Contrast is measured as a ratio from 1:1 (invisible) to 21:1 (black on white), and normal text needs at least 4.5:1.",
+      "analogy": {
+        "icon": "🖍️",
+        "title": "Chalk on a blackboard",
+        "text": "White chalk on a black board: everyone in the back row can read it. Yellow chalk on a white board: even the front row squints. Contrast is simply how different the chalk is from the board."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "The contrast scale",
+          "html": "<div class='w'><div class='s' style='color:#eee;background:#fff'>Aa<small>1.2:1 ✗</small></div><div class='s' style='color:#aaa;background:#fff'>Aa<small>2.3:1 ✗</small></div><div class='s' style='color:#888;background:#fff'>Aa<small>3.5:1 big text only</small></div><div class='s' style='color:#666;background:#fff'>Aa<small>5.7:1 ✓</small></div><div class='s' style='color:#222;background:#fff'>Aa<small>15.9:1 ✓✓</small></div></div><p class='k'>Normal text needs <b>4.5:1</b> · Large text (24px, or 19px bold) needs <b>3:1</b></p>",
+          "css": "body{margin:0;font:13px system-ui;display:grid;place-content:center;height:100vh;background:#faf8ff}.w{display:flex;gap:8px}.s{width:96px;height:90px;border-radius:12px;display:grid;place-items:center;font:700 30px system-ui;box-shadow:0 2px 6px #0001}.s small{font:600 11px system-ui;color:#555}.k{text-align:center;color:#444}.k b{color:#7c5cff}",
+          "caption": "Same white background, five greys. Only the last two pass for normal text.",
+          "height": 220
+        },
+        {
+          "kind": "table",
+          "heading": "The rules (WCAG level AA)",
+          "columns": ["What", "Minimum ratio"],
+          "rows": [
+            ["Normal text", "4.5 : 1"],
+            ["Large text (24px+, or 19px+ bold)", "3 : 1"],
+            ["Icons, input borders, focus rings", "3 : 1 against what's next to them"],
+            ["Logos and disabled controls", "no requirement"],
+            ["Stricter AAA level, normal text", "7 : 1"]
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "A contrast checker you can play with",
+          "html": "<label>Text <input id=\"fg\" type=\"color\" value=\"#999999\"></label>\n<label>Background <input id=\"bg\" type=\"color\" value=\"#ffffff\"></label>\n<p id=\"sample\">Asha's notes are easy to read.</p>\n<p id=\"result\"></p>",
+          "css": "body { font: 14px system-ui; }\n#sample { font-size: 18px; padding: 14px; border-radius: 8px; }\n#result { font-weight: 700; }",
+          "js": "// How bright a colour looks to the eye, from 0 (black) to 1 (white)\nfunction brightness(hex) {\n  const [r, g, b] = [1, 3, 5].map((i) => {\n    const c = parseInt(hex.slice(i, i + 2), 16) / 255;\n    return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;\n  });\n  return 0.2126 * r + 0.7152 * g + 0.0722 * b;\n}\nfunction update() {\n  const fg = document.querySelector('#fg').value;\n  const bg = document.querySelector('#bg').value;\n  const [hi, lo] = [brightness(fg), brightness(bg)].sort((a, b) => b - a);\n  const ratio = (hi + 0.05) / (lo + 0.05);\n  Object.assign(document.querySelector('#sample').style, { color: fg, background: bg });\n  document.querySelector('#result').textContent =\n    ratio.toFixed(2) + ' : 1  ' + (ratio >= 4.5 ? '✅ passes' : ratio >= 3 ? '⚠️ large text only' : '❌ too faint');\n}\ndocument.querySelectorAll('input').forEach((i) => i.addEventListener('input', update));\nupdate();",
+          "explain": "Pick colours and watch the ratio change. The formula works out how bright each colour looks to human eyes (we see green as much brighter than blue), then compares the two. Try darkening the grey until it passes."
+        },
+        {
+          "kind": "example",
+          "heading": "Don't use colour alone",
+          "html": "<p>Without icons:</p>\n<p><span class=\"ok\">Asha</span> · <span class=\"no\">Ravi</span> · <span class=\"ok\">Meera</span></p>\n\n<p>With icons and words:</p>\n<p><span class=\"ok\">✓ Asha (present)</span> · <span class=\"no\">✗ Ravi (absent)</span> · <span class=\"ok\">✓ Meera (present)</span></p>",
+          "css": "body { font: 15px system-ui; }\n.ok { color: #1a7f37; font-weight: 700; }\n.no { color: #c0264b; font-weight: 700; }",
+          "explain": "About 1 in 12 men can't easily tell red from green. In the first line, they'd have no idea who was absent. Adding a symbol and a word means the colour is a bonus, not the only clue.",
+          "notes": [
+            { "line": 2, "text": "Red/green only: unclear for many" },
+            { "line": 5, "text": "Symbol + word: clear for everyone" }
+          ]
+        },
+        {
+          "kind": "compare",
+          "heading": "Placeholder-grey vs readable grey",
+          "left": { "label": "Too faint (2.3:1)", "code": "p.hint { color: #aaaaaa; }", "note": "Looks soft and stylish, fails for normal text. Many people simply can't read it." },
+          "right": { "label": "Still soft, passes (5.7:1)", "code": "p.hint { color: #666666; }", "note": "Still clearly secondary, but readable in sunlight and for older eyes." }
+        },
+        {
+          "kind": "note",
+          "tone": "tip",
+          "text": "Chrome DevTools shows the contrast ratio when you click a colour swatch in the Styles panel, with ticks for AA and AAA. Lighthouse also lists every low-contrast piece of text on the page."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "Pure black on pure white (21:1) is the maximum, but a few people find it a bit glaring. Many sites use very dark grey on off-white, like #222 on #fafafa: still around 15:1, just a little softer on the eyes."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "button { background: #ffb547; color: white; }",
+          "right": "button { background: #ffb547; color: #222; }",
+          "why": "White on amber is only about 1.8:1. Dark text on light-coloured buttons reads far better."
+        },
+        {
+          "wrong": "<p style=\"color: red\">Required fields are in red</p>",
+          "right": "<p>Required fields are marked with *</p>",
+          "why": "Colour alone fails colour-blind users. Pair colour with a symbol or words."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "What's the minimum contrast ratio for normal body text (AA)?",
+          "options": ["2:1", "3:1", "4.5:1", "10:1"],
+          "answer": 2,
+          "explain": "Normal text needs 4.5:1. Large text can go down to 3:1."
+        },
+        {
+          "question": "A form marks errors only by turning the border red. What's the problem?",
+          "options": ["Red is too bright", "Colour-blind users may not notice; add an icon or message", "Borders can't be red", "Nothing"],
+          "answer": 1,
+          "explain": "Never rely on colour alone. Add a message like \"Please enter your email\"."
+        }
+      ],
+      "tryIt": {
+        "task": "These buttons look nice but fail contrast. Change the text or background colours until each would pass 4.5:1 (use the checker above, or DevTools).",
+        "html": "<button class=\"a\">Join now</button>\n<button class=\"b\">Learn more</button>\n<p class=\"hint\">We never share your email.</p>",
+        "css": "body { font: 15px system-ui; }\nbutton { border: 0; padding: 10px 16px; border-radius: 8px; font: inherit; }\n.a { background: #22c3a6; color: white; }\n.b { background: #e9e2ff; color: #b8a6ff; }\n.hint { color: #bbbbbb; }"
+      },
+      "remember": "4.5:1 for normal text, 3:1 for large, and never colour alone.",
+      "related": ["html-accessibility-intro", "html-focus-tabindex"]
+    }
+  ]
+}

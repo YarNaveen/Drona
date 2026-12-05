@@ -1,0 +1,211 @@
+{
+  "subject": "css",
+  "id": "css-overflow-float-chapter",
+  "title": "CSS Overflow and Float",
+  "order": 42,
+  "blurb": "What to do when content is too big for its box, and how to wrap text around a picture.",
+  "topics": [
+    {
+      "id": "css-overflow",
+      "title": "overflow: when content doesn't fit",
+      "covers": ["CSS Overflow", "Overflow X and Y"],
+      "level": "beginner",
+      "minutes": 8,
+      "intro": "If a box has a fixed height or width and the content is bigger, the content spills out. overflow tells the browser what to do with the extra: let it spill, cut it off, or add scrollbars. overflow-x and overflow-y control the sideways and up-down directions separately.",
+      "analogy": {
+        "icon": "🎒",
+        "title": "A school bag that's too full",
+        "text": "visible is books sticking out of the top of the bag. hidden is zipping it shut and squashing whatever doesn't fit out of sight. scroll is a bag with a window and a handle you can turn to see the rest. auto adds the handle only when the bag is actually too full."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "The four overflow values",
+          "html": "<div class='g'><div class='c'><code>visible</code><div class='b vis'>Lots of text that keeps going past the bottom of the box</div></div><div class='c'><code>hidden</code><div class='b hid'>Lots of text that keeps going past the bottom of the box</div></div><div class='c'><code>scroll</code><div class='b scr'>Lots of text that keeps going past the bottom of the box</div></div><div class='c'><code>auto</code><div class='b aut'>Short text</div></div></div>",
+          "css": "body{margin:0;font:12px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.g{display:flex;gap:14px}.c{width:110px}code{display:block;font:700 13px ui-monospace,monospace;color:#7c5cff;margin-bottom:6px}.b{height:60px;border:2px solid #7c5cff;border-radius:8px;padding:6px;background:#fff;line-height:1.5}.vis{overflow:visible;background:#fff}.hid{overflow:hidden}.scr{overflow:scroll}.aut{overflow:auto}",
+          "caption": "visible spills out, hidden cuts, scroll always shows bars, auto shows bars only when needed.",
+          "height": 200
+        },
+        {
+          "kind": "example",
+          "heading": "A scrolling message box",
+          "html": "<div class=\"chat\">\n  <p>Asha: Did you finish the CSS homework?</p>\n  <p>Ravi: Almost! Stuck on overflow.</p>\n  <p>Asha: Haha, that's today's topic.</p>\n  <p>Ravi: Of course it is.</p>\n  <p>Asha: Add overflow: auto and relax.</p>\n</div>",
+          "css": "body { font-family: system-ui; }\n.chat {\n  height: 110px;\n  overflow: auto;\n  border: 2px solid #22c3a6;\n  border-radius: 10px;\n  padding: 0 10px;\n}",
+          "explain": "The box is only 110px tall. overflow: auto adds a scrollbar because the messages don't fit.",
+          "notes": [
+            { "line": 1, "text": "fixed height in the CSS" }
+          ]
+        },
+        {
+          "kind": "table",
+          "heading": "overflow values",
+          "columns": ["Value", "What happens to extra content", "Scrollbars"],
+          "rows": [
+            ["visible", "spills out over other things (default)", "never"],
+            ["hidden", "clipped, invisible", "never"],
+            ["scroll", "clipped, reachable by scrolling", "always"],
+            ["auto", "clipped, reachable by scrolling", "only when needed"],
+            ["clip", "clipped like hidden, can't even be scrolled by code", "never"]
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "overflow-x and overflow-y",
+          "html": "<div class=\"strip\">\n  <span>🍎</span><span>🍌</span><span>🍇</span><span>🍉</span><span>🍍</span><span>🥭</span><span>🍓</span><span>🍒</span>\n</div>",
+          "css": ".strip {\n  width: 220px;\n  white-space: nowrap;\n  overflow-x: auto;\n  overflow-y: hidden;\n  border: 2px solid #ffb547;\n  padding: 8px;\n}\n.strip span { font-size: 40px; margin-right: 8px; }",
+          "explain": "overflow-x controls left-right, overflow-y controls up-down. This fruit strip scrolls sideways only, like a product carousel."
+        },
+        {
+          "kind": "note",
+          "tone": "tip",
+          "text": "Prefer auto over scroll. scroll shows empty scrollbars even when everything fits, which looks broken."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "overflow: hidden is the tidy friend who shoves everything into the cupboard before guests arrive. Looks great, until someone opens the cupboard and can't find the text they needed."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": ".card { height: 100px; overflow: hidden; }\n/* text gets cut off */",
+          "right": ".card { min-height: 100px; }",
+          "why": "Hiding overflow can hide important content. Often the real fix is to let the box grow with min-height instead of a fixed height."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Which value shows a scrollbar only when the content doesn't fit?",
+          "options": ["visible", "hidden", "scroll", "auto"],
+          "answer": 3,
+          "explain": "auto adds scrollbars only when needed."
+        },
+        {
+          "question": "You want a row that scrolls sideways but never up and down. Which pair?",
+          "options": ["overflow-x: auto; overflow-y: hidden", "overflow-x: hidden; overflow-y: auto", "overflow: visible", "overflow: clip"],
+          "answer": 0,
+          "explain": "x is the horizontal direction, y is vertical."
+        }
+      ],
+      "tryIt": {
+        "task": "The poem spills out. Try each value: visible, hidden, scroll and auto. Which feels best?",
+        "html": "<div class=\"poem\">Roses are red,<br>CSS is blue,<br>my box is too small,<br>and my text is too.<br>Overflow, overflow,<br>what will you do?</div>",
+        "css": ".poem {\n  width: 180px;\n  height: 80px;\n  border: 2px dashed #7c5cff;\n  padding: 8px;\n  font-family: system-ui;\n  overflow: visible;\n}"
+      },
+      "remember": "Too much stuff? visible spills, hidden hides, scroll and auto let you scroll.",
+      "related": ["css-max-width", "css-float"]
+    },
+    {
+      "id": "css-float",
+      "title": "float and clear: wrapping text around things",
+      "covers": ["CSS Float", "Clear / Clearfix", "Float Examples"],
+      "level": "intermediate",
+      "minutes": 10,
+      "intro": "float pushes a box to the left or right side of its container and lets text flow around it, like a photo in a newspaper. clear tells an element to stop wrapping and start below the floats. Today we use Flexbox and Grid for layouts, but float is still the right tool for wrapping text around an image.",
+      "analogy": {
+        "icon": "🪨",
+        "title": "A rock in a stream",
+        "text": "Put a rock at the edge of a stream and the water flows around it. The floated image is the rock, the text is the water. clear is a dam wall: the water after it starts again below the rock."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "Text flows around a float",
+          "html": "<div class='g'><div class='c'><code>float: left</code><div class='p'><i class='img l'>🖼️</i><s></s><s></s><s></s><s></s><s class='full'></s><s class='full'></s></div></div><div class='c'><code>float: right</code><div class='p'><i class='img r'>🖼️</i><s></s><s></s><s></s><s></s><s class='full'></s><s class='full'></s></div></div><div class='c'><code>clear: both</code><div class='p'><i class='img l'>🖼️</i><s></s><s></s><b class='clr'>cleared ▼ starts below</b></div></div></div>",
+          "css": "body{margin:0;font:12px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.g{display:flex;gap:14px}.c{width:170px}code{display:block;font:700 13px ui-monospace,monospace;color:#7c5cff;margin-bottom:6px}.p{background:#fff;border-radius:10px;padding:8px;box-shadow:0 2px 10px #7c5cff22;overflow:hidden}.img{font-style:normal;width:56px;height:56px;display:grid;place-items:center;background:#ffe7a8;border-radius:8px;font-size:26px}.l{float:left;margin-right:6px}.r{float:right;margin-left:6px}s{display:block;height:9px;background:#d8d8e8;border-radius:4px;margin:4px 0;text-decoration:none}.full{width:100%}.clr{clear:both;display:block;background:#d6f7ef;border:2px solid #22c3a6;border-radius:6px;padding:4px;margin-top:4px;color:#129b84}",
+          "caption": "Grey lines are text. clear: both makes an element start below any floats.",
+          "height": 200
+        },
+        {
+          "kind": "example",
+          "heading": "A photo in an article",
+          "html": "<p>\n  <span class=\"pic\">🐘</span>\n  Kabir visited Kerala and met an elephant called Lakshmi. She ate twelve bananas, splashed everyone in the river, and then fell asleep in the shade like a very large puppy. Kabir says it was the best day of his life.\n</p>",
+          "css": "body { font-family: system-ui; line-height: 1.5; }\n.pic {\n  float: left;\n  font-size: 60px;\n  background: #d6f7ef;\n  border-radius: 12px;\n  padding: 6px 12px;\n  margin: 0 12px 6px 0;\n}",
+          "explain": "The elephant floats left and the text wraps around its right side. The margin keeps the words from touching the picture.",
+          "notes": [
+            { "line": 2, "text": "floated to the left in the CSS" }
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "The collapsing parent and the clearfix",
+          "html": "<div class=\"box\">\n  <div class=\"f\">float</div>\n</div>\n<div class=\"box clearfix\">\n  <div class=\"f\">float</div>\n</div>",
+          "css": "body { font-family: system-ui; }\n.box { border: 3px solid #7c5cff; margin-bottom: 70px; }\n.f {\n  float: left;\n  width: 80px;\n  height: 50px;\n  background: #ffb547;\n}\n.clearfix::after {\n  content: \"\";\n  display: block;\n  clear: both;\n}",
+          "explain": "The first box collapses to a thin line because floats don't count towards their parent's height. The clearfix adds an invisible element after the float that clears it, so the second box wraps its float properly.",
+          "notes": [
+            { "line": 1, "text": "collapses: only a border line" },
+            { "line": 4, "text": "the clearfix makes it wrap the float" }
+          ],
+          "height": 200
+        },
+        {
+          "kind": "table",
+          "heading": "float and clear values",
+          "columns": ["Property", "Value", "Meaning"],
+          "rows": [
+            ["float", "left / right", "push the box to that side, let content wrap"],
+            ["float", "none", "don't float (default)"],
+            ["clear", "left / right", "start below left (or right) floats"],
+            ["clear", "both", "start below all floats"],
+            ["display", "flow-root", "modern fix: parent contains its floats"]
+          ]
+        },
+        {
+          "kind": "compare",
+          "heading": "Two ways to contain floats",
+          "left": { "label": "Classic clearfix", "code": ".row::after {\n  content: \"\";\n  display: block;\n  clear: both;\n}", "note": "Works everywhere, and you'll see it in older code." },
+          "right": { "label": "Modern flow-root", "code": ".row {\n  display: flow-root;\n}", "note": "One line, same effect. The parent grows to wrap its floats." }
+        },
+        {
+          "kind": "text",
+          "heading": "Float examples you'll still meet",
+          "body": "Wrapping text around an image or a pull quote is float's real job, and it does it well.\n\nYou'll also see old websites that built whole layouts from floats: three columns with `float: left; width: 33.33%`, or a navbar of floated links. It works, but needs clearfixes everywhere. For new layouts, use Flexbox or Grid instead."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "Floats were invented for magazine-style pictures. Developers spent fifteen years bending them into page layouts, like using a butter knife as a screwdriver. Flexbox finally brought the screwdriver."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": ".col { float: left; width: 50%; }\n/* footer jumps up beside the columns */",
+          "right": ".col { float: left; width: 50%; }\nfooter { clear: both; }",
+          "why": "Content after floats tries to wrap around them. clear: both pushes the footer below."
+        },
+        {
+          "wrong": ".img { float: center; }",
+          "right": ".img { display: block; margin: 0 auto; }",
+          "why": "There is no float: center. Use auto margins (or Flexbox) to centre a block."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "What does clear: both do?",
+          "options": ["Removes all floats", "Makes the element start below any floats", "Floats the element both ways", "Clears its background"],
+          "answer": 1,
+          "explain": "The element moves down until no float is beside it."
+        },
+        {
+          "question": "Why does a parent with only floated children collapse?",
+          "options": ["Floats are removed from normal flow height", "Floats have no width", "The parent has overflow: visible", "A browser bug"],
+          "answer": 0,
+          "explain": "Floats don't add to the parent's height. A clearfix or display: flow-root fixes it."
+        },
+        {
+          "question": "What is float still best for today?",
+          "options": ["Full page layouts", "Centring things", "Wrapping text around an image", "Sticky headers"],
+          "answer": 2,
+          "explain": "For layouts use Flexbox or Grid; float shines at text wrap."
+        }
+      ],
+      "tryIt": {
+        "task": "Float the cake to the right with a margin on its left. Then add clear: both to the last line so it starts below the cake.",
+        "html": "<p><span class=\"cake\">🎂</span>Priya baked a cake for Arjun's birthday. It had three layers, mango filling, and the letters A and J in chocolate.</p>\n<p class=\"after\">Happy birthday, Arjun!</p>",
+        "css": "body { font-family: system-ui; }\n.cake {\n  font-size: 70px;\n  background: #ffe3ea;\n  border-radius: 12px;\n  padding: 4px 10px;\n}"
+      },
+      "remember": "float lets text flow around a box; clear starts again below it.",
+      "related": ["css-overflow", "css-flexbox-intro", "css-website-layout"]
+    }
+  ]
+}

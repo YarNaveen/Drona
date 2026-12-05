@@ -8,6 +8,9 @@
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { createCuteBotRig, type Expression } from './cuteBot';
+
+export { createCuteBotRig, type Expression, type ExpressiveRig } from './cuteBot';
 
 export type LookDirection = 'center' | 'left' | 'right' | 'up' | 'down';
 
@@ -30,6 +33,8 @@ export interface BotRig extends BotControls {
 }
 
 export interface MentorBot extends BotControls {
+  /** Show a feeling (blink/smile/wow/sad/thinking/wink); only the glTF Drona has a face for it. */
+  setExpression(expression: Expression, seconds?: number): void;
   dispose(): void;
 }
 
@@ -38,6 +43,8 @@ export interface MentorBotOptions {
   reducedMotion?: boolean;
   /** Reflections for the glossy materials (see createBotEnvironment). */
   envMap?: THREE.Texture | null;
+  /** 'cute' (default): the floating robot with an animated face. 'classic': the older robot. */
+  style?: 'cute' | 'classic';
 }
 
 const LOOK: Record<LookDirection, { yaw: number; pitch: number; lean: number }> = {
@@ -331,8 +338,8 @@ export function createMentorBot(canvas: HTMLCanvasElement, options: MentorBotOpt
 
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 50);
-  camera.position.set(0, 1.65, 7);
-  camera.lookAt(0, 1.1, 0);
+  camera.position.set(0, 1.9, 7.2);
+  camera.lookAt(0, 1.5, 0);
 
   scene.add(new THREE.HemisphereLight('#ffffff', '#c4b5fd', 1.4));
   const key = new THREE.DirectionalLight('#ffffff', 2.2);
@@ -343,7 +350,10 @@ export function createMentorBot(canvas: HTMLCanvasElement, options: MentorBotOpt
   scene.add(rim);
 
   const env = createBotEnvironment(renderer);
-  const rig = createBotRig({ ...options, envMap: options.envMap ?? env.texture });
+  const opts = { ...options, envMap: options.envMap ?? env.texture };
+  // Drona: the floating robot with a face. style: 'classic' keeps the older robot.
+  const glb = options.style === 'classic' ? null : createCuteBotRig(opts);
+  const rig: BotRig = glb ?? createBotRig(opts);
   scene.add(rig.root);
 
   const ring = new THREE.Mesh(
@@ -375,11 +385,12 @@ export function createMentorBot(canvas: HTMLCanvasElement, options: MentorBotOpt
   render();
 
   return {
-    look: rig.look,
-    setTalking: rig.setTalking,
-    setWalking: rig.setWalking,
-    wave: rig.wave,
-    celebrate: rig.celebrate,
+    look: (d) => rig.look(d),
+    setTalking: (t) => rig.setTalking(t),
+    setWalking: (w) => rig.setWalking(w),
+    wave: () => rig.wave(),
+    celebrate: () => rig.celebrate(),
+    setExpression: (e, seconds) => glb?.setExpression(e, seconds),
     dispose() {
       cancelAnimationFrame(frame);
       rig.dispose();

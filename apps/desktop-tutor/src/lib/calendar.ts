@@ -5,7 +5,7 @@ import { lessonForDay, moduleForDay } from './courses';
 function describe(course: Course, s: Session): string {
   const lesson = lessonForDay(course, s.day);
   const topic = lesson?.title ?? moduleForDay(course, s.day)?.title ?? '';
-  return `Day ${s.day}: ${topic}\nOpen AI Mentor and join the classroom. Drona will be waiting at the board.`;
+  return `Day ${s.day}: ${topic}\nOpen Drona and join the classroom. Drona will be waiting at the board.`;
 }
 
 /**

@@ -1,0 +1,119 @@
+{
+  "subject": "css",
+  "id": "css-attribute-selectors-chapter",
+  "title": "CSS Attribute Selectors",
+  "order": 50,
+  "blurb": "Pick elements by their attributes: every PDF link, every email box, every required field.",
+  "topics": [
+    {
+      "id": "css-attribute-selectors",
+      "title": "Attribute selectors: [type], [href^=], [class*=] and more",
+      "covers": ["CSS Attribute Selectors", "Advanced Attr Selectors"],
+      "level": "intermediate",
+      "minutes": 10,
+      "intro": "Attribute selectors pick elements by their attributes and values, written in square brackets. input[type=\"email\"] finds email boxes. a[href$=\".pdf\"] finds links to PDF files. No extra classes needed, the HTML already says what you need.",
+      "analogy": {
+        "icon": "🏷️",
+        "title": "Sorting parcels by their labels",
+        "text": "At a post office, you don't open parcels to sort them. You read the labels: 'Fragile', 'To: Chennai', 'Starts with PIN 560'. Attribute selectors read the labels on HTML tags the same way."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "Reading the label: matching patterns",
+          "html": "<div class='g'><div class='val'>href=\"<b class='s'>https</b>://site.in/notes<b class='e'>.pdf</b>\"</div><div class='rows'><p><code>[href]</code><span>has the attribute at all</span></p><p><code>[href=\"…\"]</code><span>exactly equal</span></p><p><code class='s'>[href^=\"https\"]</code><span>starts with ▶</span></p><p><code class='e'>[href$=\".pdf\"]</code><span>◀ ends with</span></p><p><code class='m'>[href*=\"site\"]</code><span>contains, anywhere</span></p></div></div>",
+          "css": "body{margin:0;font:13px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.g{background:#fff;border-radius:14px;padding:16px;box-shadow:0 2px 10px #7c5cff22}.val{font:14px ui-monospace,monospace;padding:10px;background:#f6f6fb;border-radius:8px;margin-bottom:10px}.s{color:#129b84;background:#d6f7ef;border-radius:4px}.e{color:#d63a5e;background:#ffe3ea;border-radius:4px}.rows p{display:flex;gap:10px;margin:5px 0}.rows code{width:160px;font:700 12px ui-monospace,monospace;color:#7c5cff}code.s,code.e{background:none}code.m{color:#a86b00}.rows span{color:#555}",
+          "caption": "^ means starts with, $ means ends with, * means contains anywhere.",
+          "height": 230
+        },
+        {
+          "kind": "example",
+          "heading": "Style inputs by type",
+          "html": "<input type=\"text\" placeholder=\"Name\">\n<input type=\"email\" placeholder=\"Email\">\n<input type=\"password\" placeholder=\"Password\">",
+          "css": "body { font-family: system-ui; }\ninput { display: block; margin: 6px 0; padding: 8px; }\ninput[type=\"email\"] { border: 2px solid #22c3a6; }\ninput[type=\"password\"] { border: 2px solid #ff6b8b; }",
+          "explain": "All three are input tags, but the type attribute tells them apart, so no extra classes are needed.",
+          "notes": [
+            { "line": 2, "text": "matched by input[type=\"email\"]" }
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "Advanced: starts with, ends with, contains",
+          "html": "<a href=\"https://drona.app\">Secure site</a><br>\n<a href=\"homework.pdf\">Homework (PDF)</a><br>\n<a href=\"mailto:asha@school.in\">Email Asha</a><br>\n<a href=\"/blog/css-tips\">CSS tips</a>",
+          "css": "body { font-family: system-ui; line-height: 2; }\na[href^=\"https\"]::before { content: \"🔒 \"; }\na[href$=\".pdf\"]::after { content: \" 📄\"; }\na[href^=\"mailto:\"] { color: #22c3a6; }\na[href*=\"css\"] { font-weight: bold; }",
+          "explain": "Each link is styled by what its href looks like. Add a new PDF link later and it gets the icon automatically."
+        },
+        {
+          "kind": "table",
+          "heading": "All the attribute selectors",
+          "columns": ["Selector", "Matches when the attribute...", "Example"],
+          "rows": [
+            ["[attr]", "exists, any value", "[disabled]"],
+            ["[attr=\"v\"]", "equals v exactly", "[type=\"email\"]"],
+            ["[attr^=\"v\"]", "starts with v", "[href^=\"https\"]"],
+            ["[attr$=\"v\"]", "ends with v", "[href$=\".pdf\"]"],
+            ["[attr*=\"v\"]", "contains v anywhere", "[class*=\"btn\"]"],
+            ["[attr~=\"v\"]", "has v as one whole word in a space-separated list", "[class~=\"big\"]"],
+            ["[attr|=\"v\"]", "equals v or starts with v-", "[lang|=\"en\"] matches en and en-IN"],
+            ["[attr=\"v\" i]", "same as above, ignoring upper/lower case", "[href$=\".PDF\" i]"]
+          ]
+        },
+        {
+          "kind": "compare",
+          "heading": "~= vs *=",
+          "left": { "label": "[class~=\"top\"]", "code": "class=\"top card\"     ✓\nclass=\"card top\"     ✓\nclass=\"topping\"      ✗", "note": "Whole words only, in a space-separated list." },
+          "right": { "label": "[class*=\"top\"]", "code": "class=\"top card\"     ✓\nclass=\"card top\"     ✓\nclass=\"topping\"      ✓", "note": "Any piece of the text, even inside another word." }
+        },
+        {
+          "kind": "note",
+          "tone": "tip",
+          "text": "Attribute selectors have the same strength as a class (0-1-0). So input[type=\"text\"] beats a plain input rule."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "^ looks like a little arrow pointing at the start, and $ is where the money is at the end of a bill. That's how most people remember them."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "input[type=email ] { }\ninput[type = \"email\"] { }",
+          "right": "input[type=\"email\"] { }",
+          "why": "Keep it tidy: no stray spaces, and quote the value. Quotes are required when the value has spaces or special characters."
+        },
+        {
+          "wrong": "a[href=\".pdf\"] { }\n/* matches nothing */",
+          "right": "a[href$=\".pdf\"] { }",
+          "why": "= needs the whole value to match. To match the ending, use $=."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Which selects links whose href starts with \"https\"?",
+          "options": ["a[href$=\"https\"]", "a[href^=\"https\"]", "a[href*=\"https\"]", "a.https"],
+          "answer": 1,
+          "explain": "^= means 'starts with'."
+        },
+        {
+          "question": "What does img[alt] select?",
+          "options": ["Images with an empty alt", "Images that have an alt attribute", "Images without alt", "All images"],
+          "answer": 1,
+          "explain": "[attr] alone matches if the attribute exists."
+        },
+        {
+          "question": "Which selector matches lang=\"en\" and lang=\"en-IN\" but not lang=\"eng\"?",
+          "options": ["[lang^=\"en\"]", "[lang|=\"en\"]", "[lang*=\"en\"]", "[lang~=\"en\"]"],
+          "answer": 1,
+          "explain": "|= matches the exact value or the value followed by a hyphen."
+        }
+      ],
+      "tryIt": {
+        "task": "Give required inputs a pink left border with [required], and add ↗ after links to other sites with [href^=\"http\"].",
+        "html": "<input placeholder=\"Name\" required>\n<input placeholder=\"Nickname\">\n<p><a href=\"https://example.com\">Outside link</a> · <a href=\"/about\">About us</a></p>",
+        "css": "body { font-family: system-ui; }\ninput { display: block; margin: 6px 0; padding: 8px; border: 1px solid #ccc; }\n/* your attribute selectors */"
+      },
+      "remember": "[ ] reads the label: = exact, ^= starts, $= ends, *= contains.",
+      "related": ["css-combinators", "css-forms-inputs", "css-specificity"]
+    }
+  ]
+}

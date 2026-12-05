@@ -482,5 +482,120 @@
     "index.html": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <meta name=\"description\" content=\"Asha's portfolio: projects, skills and how to say hello.\">\n  <meta name=\"author\" content=\"Asha\">\n  <title>Asha | Portfolio</title>\n  <link rel=\"stylesheet\" href=\"styles.css\">\n</head>\n<body>\n  <nav>\n    <a href=\"#\">Home</a>\n    <a href=\"#about\">About</a>\n    <a href=\"#projects\">Projects</a>\n    <a href=\"#contact\">Contact</a>\n  </nav>\n  <h1>Hi, I'm Asha</h1>\n  <img src=\"https://picsum.photos/seed/portrait/400/400\" alt=\"Asha smiling at the camera\" width=\"200\">\n  <p>I'm a <strong>beginner web developer</strong> who loves turning ideas into pages. I learn <em>one small step at a time</em>. Peek at my <a href=\"#skills\">skills</a> or <a href=\"#contact\">say hello</a>.</p>\n  <a href=\"about.html\">More about me</a>\n  <h2 id=\"skills\">Skills I'm learning</h2>\n  <ul>\n    <li><a href=\"https://developer.mozilla.org/en-US/docs/Web/HTML\" target=\"_blank\" rel=\"noopener\">HTML</a></li>\n    <li>CSS</li>\n    <li>Git and GitHub</li>\n    <li>JavaScript</li>\n  </ul>\n  <h3>My learning plan</h3>\n  <ol>\n    <li>Build pages with HTML</li>\n    <li>Style them with CSS</li>\n    <li>Make them interactive with JavaScript</li>\n  </ol>\n  <section id=\"contact\">\n    <h2>Say hello</h2>\n    <p>Email me at <a href=\"mailto:asha@example.com\">asha@example.com</a></p>\n    <p>Or call me: <a href=\"tel:+15551234567\">+1 555 123 4567</a></p>\n    <p><a href=\"https://github.com\" target=\"_blank\" rel=\"noopener\">Find me on GitHub</a></p>\n  </section>\n</body>\n</html>\n",
     "styles.css": "nav {\n  display: flex;\n  justify-content: space-between;\n  padding: 16px 24px;\n  background: #f6f3ff;\n}\n\na {\n  color: #6d28d9;\n}\n",
     "about.html": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <meta name=\"description\" content=\"A little about Asha, a new web developer.\">\n  <title>About | Asha</title>\n  <link rel=\"stylesheet\" href=\"styles.css\">\n</head>\n<body>\n  <nav>\n    <a href=\"index.html\">Home</a>\n    <a href=\"index.html#projects\">Projects</a>\n    <a href=\"index.html#contact\">Contact</a>\n  </nav>\n  <h1>About me</h1>\n  <img src=\"https://picsum.photos/seed/desk/600/400\" alt=\"My desk with a laptop and a cup of chai\" width=\"300\">\n  <p>Hi! I'm learning to build websites, one day at a time.</p>\n  <h2>Fun facts</h2>\n  <ul>\n    <li>I drink too much chai</li>\n    <li>I name my plants</li>\n  </ul>\n</body>\n</html>\n"
-  }
+  },
+  "practice": [
+    {
+      "id": "mailto",
+      "question": "Which `href` opens a new email to you?",
+      "options": [
+        "mailto:asha@example.com",
+        "email:asha@example.com",
+        "#mail",
+        "send:asha@example.com"
+      ],
+      "answer": 0,
+      "explain": "mailto, then the address, opens the visitor's email app with your address filled in. There's no email or send prefix, and a hash link only jumps around the page.",
+      "level": "easy",
+      "ask": "recap"
+    },
+    {
+      "id": "img-no-closing",
+      "question": "Why doesn't the `img` tag have a closing tag?",
+      "options": [
+        "It's an old mistake in HTML",
+        "All closing tags are optional",
+        "It wraps nothing; the picture itself is the content",
+        "It closes at the end of the body"
+      ],
+      "answer": 2,
+      "explain": "An img doesn't wrap any text, it IS the content. Tags like this are called void elements. Most other tags, like p and a, still need their closing tag.",
+      "level": "easy",
+      "ask": "during"
+    },
+    {
+      "id": "best-alt",
+      "question": "Which alt text is best for your profile photo?",
+      "options": [
+        "portrait.jpg",
+        "Asha smiling at the camera",
+        "Image of a photo",
+        "Click here"
+      ],
+      "answer": 1,
+      "explain": "Good alt text describes the picture like you're telling a friend on the phone. A file name or click here tells a screen reader user nothing.",
+      "level": "easy"
+    },
+    {
+      "id": "hash-link",
+      "question": "What happens when someone clicks this link?",
+      "code": "<a href=\"#contact\">Say hello</a>",
+      "options": [
+        "Opens a file called contact.html",
+        "Opens the visitor's email app",
+        "Opens a new tab",
+        "Scrolls to the element with id=\"contact\" on this page"
+      ],
+      "answer": 3,
+      "explain": "The hash means a spot on this page. The browser finds the element with id contact and scrolls straight to it, no new page and no email.",
+      "level": "medium",
+      "ask": "recap"
+    },
+    {
+      "id": "img-width",
+      "question": "The photo is 400 pixels wide. What does `width=\"200\"` do here?",
+      "code": "<img src=\"me.jpg\"\n     alt=\"Asha smiling\"\n     width=\"200\">",
+      "options": [
+        "Shows it 200px wide and keeps the proportions",
+        "Crops it into a 200px square",
+        "Makes it 200px tall",
+        "Shows the first 200 pixels and hides the rest"
+      ],
+      "answer": 0,
+      "explain": "width shrinks the picture to 200 pixels wide, and the browser keeps the proportions, so your face isn't squashed or cut off.",
+      "level": "medium",
+      "ask": "during"
+    },
+    {
+      "id": "duplicate-id",
+      "question": "Two elements on your page both have `id=\"contact\"`. What's the problem?",
+      "options": [
+        "Nothing, ids can repeat freely",
+        "The second one turns into a class",
+        "ids must be unique; #contact only ever finds the first",
+        "The page refuses to load"
+      ],
+      "answer": 2,
+      "explain": "An id is a unique name tag for one element. With two, the hash link just lands on the first, and your code lies about the page. Use a class when many things share a name.",
+      "level": "medium"
+    },
+    {
+      "id": "noopener",
+      "question": "What's missing from this new-tab link?",
+      "code": "<a href=\"https://github.com\"\n   target=\"_blank\">GitHub</a>",
+      "options": [
+        "rel=\"noopener\", so the new page can't control your tab",
+        "An alt attribute",
+        "An id attribute",
+        "Nothing, target alone is safe"
+      ],
+      "answer": 0,
+      "explain": "target blank opens a new tab, and rel noopener stops that other site from reaching back to control your page. alt is for images, not links.",
+      "level": "hard",
+      "ask": "during"
+    },
+    {
+      "id": "no-image-of",
+      "question": "Why shouldn't alt text start with \"image of\"?",
+      "options": [
+        "It makes the image load slower",
+        "Screen readers already say image, so it just repeats",
+        "Browsers hide alt text that starts that way",
+        "HTML forbids those words"
+      ],
+      "answer": 1,
+      "explain": "A screen reader announces image before reading your alt, so image of turns into image, image of. Just describe what's in the picture.",
+      "level": "hard",
+      "ask": "recap"
+    }
+  ]
 }

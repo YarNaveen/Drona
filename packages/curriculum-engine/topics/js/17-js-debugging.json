@@ -1,0 +1,417 @@
+{
+  "subject": "js",
+  "id": "js-debugging-chapter",
+  "title": "JS Debugging",
+  "order": 17,
+  "blurb": "Be a detective: use the console, breakpoints and error messages to find out exactly why your code misbehaves.",
+  "topics": [
+    {
+      "id": "js-debugging",
+      "title": "Debugging with the console and breakpoints",
+      "covers": [
+        "JS Debugging",
+        "Debug Console",
+        "Debug Breakpoints"
+      ],
+      "level": "beginner",
+      "minutes": 12,
+      "day": 15,
+      "intro": "Debugging means finding out why your code doesn't do what you expected, and fixing it. Your two best tools are already in every browser: the console, where you print values to see what is going on, and breakpoints, which pause your code mid-run so you can look around like a detective at a crime scene.",
+      "analogy": {
+        "icon": "🕵️",
+        "title": "A detective with a pause button",
+        "text": "console.log is leaving notes at each room: \"Ravi was here at 3pm with ₹50\". Breakpoints are better: you freeze time itself, walk around the room, check every pocket (variable), then press play and step forward one second at a time."
+      },
+      "sections": [
+        {
+          "kind": "steps",
+          "heading": "The debugging loop",
+          "items": [
+            {
+              "label": "Reproduce it",
+              "detail": "Make the bug happen on purpose, every time. Note exactly what you did."
+            },
+            {
+              "label": "Read the message",
+              "detail": "If there is a red error, it names the problem and the line. Start there."
+            },
+            {
+              "label": "Guess where it goes wrong",
+              "detail": "Which value do you think is wrong, and where?"
+            },
+            {
+              "label": "Look, don't guess",
+              "detail": "console.log or a breakpoint to see the real values."
+            },
+            {
+              "label": "Fix one thing and test again",
+              "detail": "Change one thing at a time, or you won't know what fixed it."
+            }
+          ]
+        },
+        {
+          "kind": "visual",
+          "heading": "Your detective toolbox in DevTools",
+          "html": "<div class='win'><div class='bar'><i></i><i></i><i></i><span>DevTools (F12)</span></div><div class='tabs'><b class='on'>Console</b><b>Sources</b><b>Elements</b><b>Network</b></div><div class='body'><div class='src'><div class='ln'><em>4</em>let total = 0;</div><div class='ln bp'><em>5</em>for (const p of prices) {</div><div class='ln cur'><em>6</em>  total += p;</div><div class='ln'><em>7</em>}</div><div class='tag'>● breakpoint: pause here</div></div><div class='side'><h5>Scope</h5><p>p: <code>'40'</code></p><p>total: <code>'0120'</code></p><div class='btns'><span>▶ resume</span><span>⤼ step over</span><span>↓ step into</span></div></div></div></div>",
+          "css": "body{margin:0;font:14px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.win{width:520px;background:#fff;border-radius:12px;border:2px solid #d9d4ee;overflow:hidden}.bar{background:#ece9f6;padding:6px 10px;display:flex;gap:5px;align-items:center}.bar i{width:10px;height:10px;border-radius:50%;background:#ff6b8b}.bar i:nth-child(2){background:#ffb547}.bar i:nth-child(3){background:#22c3a6}.bar span{margin-left:8px;font-size:12px;color:#555}.tabs{display:flex;gap:2px;padding:4px 8px;border-bottom:1px solid #eee}.tabs b{font-size:12px;font-weight:500;padding:4px 10px;border-radius:6px;color:#666}.tabs .on{background:#f3efff;color:#7c5cff;font-weight:700}.body{display:flex}.src{flex:1;padding:8px;font:12px ui-monospace,monospace;position:relative}.ln{padding:3px 6px;white-space:pre;border-radius:4px}.ln em{color:#aaa;font-style:normal;margin-right:10px}.bp em{background:#7c5cff;color:#fff;border-radius:4px;padding:0 4px}.cur{background:#fff3d6}.tag{margin-top:8px;color:#7c5cff;font:600 11px system-ui}.side{width:170px;background:#faf8ff;padding:8px 10px;border-left:1px solid #eee}h5{margin:0 0 6px;font-size:12px}.side p{margin:3px 0;font:12px ui-monospace,monospace}code{background:#ffe3ea;padding:1px 4px;border-radius:4px}.btns{display:grid;gap:4px;margin-top:10px}.btns span{font-size:11px;background:#fff;border:1px solid #ddd;border-radius:6px;padding:3px 6px}",
+          "caption": "Paused on a breakpoint, the Scope panel shows the bug: the prices are strings, so total becomes '0120'.",
+          "height": 280
+        },
+        {
+          "kind": "example",
+          "heading": "More than console.log",
+          "js": "const students = [\n  { name: 'Asha', marks: 91 },\n  { name: 'Ravi', marks: 78 }\n];\n\nconsole.log('Plain log:', students.length);\nconsole.log({ students }); // label for free\nconsole.table(students);\nconsole.warn('Marks below 80 found');\nconsole.error('Ravi needs help with fractions');\n\nconsole.group('Asha');\nconsole.log('marks:', 91);\nconsole.groupEnd();\n\nfor (const s of students) console.count('student');\nconsole.assert(students.length === 3, 'Expected 3 students');",
+          "explain": "Open the browser console (F12) to see the full effect: a real table, yellow warning, red error, an indented group, counters \"student: 1\" and \"student: 2\", and an assertion failure \"Expected 3 students\" because there are only 2.\n\nconsole.assert only prints when the condition is false, so it stays quiet until something breaks.",
+          "notes": [
+            {
+              "line": 7,
+              "text": "wrap in { } to see the name too"
+            },
+            {
+              "line": 8,
+              "text": "objects as rows and columns"
+            },
+            {
+              "line": 17,
+              "text": "prints only if false"
+            }
+          ]
+        },
+        {
+          "kind": "table",
+          "heading": "Console methods worth knowing",
+          "columns": [
+            "Method",
+            "What it does"
+          ],
+          "rows": [
+            [
+              "console.log(a, b)",
+              "prints values, separated by spaces"
+            ],
+            [
+              "console.table(arr)",
+              "shows an array of objects as a table"
+            ],
+            [
+              "console.warn / console.error",
+              "yellow / red messages, easy to spot"
+            ],
+            [
+              "console.group / groupEnd",
+              "indents related logs together"
+            ],
+            [
+              "console.count(label)",
+              "counts how many times this line ran"
+            ],
+            [
+              "console.time / timeEnd",
+              "measures how long code between them takes"
+            ],
+            [
+              "console.assert(cond, msg)",
+              "prints msg only when cond is false"
+            ]
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "The debugger statement: a breakpoint in code",
+          "js": "function addPrices(prices) {\n  let total = 0;\n  for (const p of prices) {\n    debugger; // pauses here if DevTools is open\n    total += p;\n  }\n  return total;\n}\n\nconsole.log(addPrices(['40', '80']));\nconsole.log(addPrices(['40', '80'].map(Number)));",
+          "explain": "It prints:\n\n04080\n120\n\nWith DevTools open, the debugger line pauses the code on each loop, and you can see p is '40' (a string) and total becoming '040'. That shows the fix: convert with Number first. With DevTools closed, debugger does nothing at all.",
+          "notes": [
+            {
+              "line": 4,
+              "text": "remove before you ship"
+            }
+          ]
+        },
+        {
+          "kind": "steps",
+          "heading": "Setting a breakpoint by clicking",
+          "items": [
+            {
+              "label": "Open DevTools",
+              "detail": "F12, or right-click the page and choose Inspect."
+            },
+            {
+              "label": "Go to the Sources tab",
+              "detail": "Find your .js file in the file list on the left."
+            },
+            {
+              "label": "Click a line number",
+              "detail": "A blue marker appears. That is your breakpoint."
+            },
+            {
+              "label": "Make the code run",
+              "detail": "Reload or click the button. Execution freezes on that line."
+            },
+            {
+              "label": "Inspect and step",
+              "detail": "Hover variables, read the Scope panel, then step over (next line), step into (go inside a function) or resume."
+            }
+          ]
+        },
+        {
+          "kind": "note",
+          "tone": "tip",
+          "text": "Explain your code out loud, line by line, to a friend or a rubber duck. Halfway through you'll often hear yourself say \"...and then it adds the string, oh.\" Programmers really call this rubber duck debugging."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "The word \"bug\" got famous in 1947 when engineers found a real moth stuck in a computer relay. They taped it into their logbook as the \"first actual case of bug being found\"."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "console.log(total);\nconsole.log(count);\nconsole.log(name);",
+          "right": "console.log({ total, count, name });",
+          "why": "Bare numbers in the console are hard to tell apart. Wrapping in { } labels each value with its name."
+        },
+        {
+          "wrong": "// change five things, then test",
+          "right": "// change one thing, test, repeat",
+          "why": "If you change many things at once you won't know which change fixed the bug, or which one made a new one."
+        },
+        {
+          "wrong": "function save() {\n  debugger;\n  ...\n}  // left in the final code",
+          "right": "function save() {\n  ...\n}",
+          "why": "debugger and noisy console.logs are scaffolding. Remove them before you publish."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "What does a breakpoint do?",
+          "options": [
+            "Deletes a line",
+            "Pauses the code at that line so you can inspect it",
+            "Catches errors like try/catch",
+            "Speeds the code up"
+          ],
+          "answer": 1,
+          "explain": "Execution freezes there, and you can look at every variable before stepping on."
+        },
+        {
+          "question": "Which console method only prints when something is wrong?",
+          "options": [
+            "console.log",
+            "console.table",
+            "console.assert",
+            "console.count"
+          ],
+          "answer": 2,
+          "explain": "console.assert(condition, message) prints the message only when the condition is false."
+        },
+        {
+          "question": "What happens to a debugger statement when DevTools is closed?",
+          "options": [
+            "It throws an error",
+            "Nothing, it is ignored",
+            "It stops the page forever",
+            "It prints \"debugger\""
+          ],
+          "answer": 1,
+          "explain": "debugger only pauses when developer tools are open."
+        }
+      ],
+      "tryIt": {
+        "task": "The average comes out wrong. Add console.log or console.table calls to find the bug, then fix it so the average is 80.",
+        "js": "const marks = [70, 90, 80];\n\nlet sum = 0;\nfor (let i = 1; i < marks.length; i++) {\n  sum += marks[i];\n}\nconst average = sum / marks.length;\nconsole.log('Average:', average);"
+      },
+      "remember": "Don't guess, look: log the values or pause on a breakpoint and check.",
+      "related": [
+        "js-debug-errors",
+        "js-errors",
+        "js-output"
+      ]
+    },
+    {
+      "id": "js-debug-errors",
+      "title": "Reading error messages and debugging async code",
+      "covers": [
+        "Debug Errors",
+        "Debug Async"
+      ],
+      "level": "intermediate",
+      "minutes": 11,
+      "intro": "A red error message isn't JavaScript being rude. It is a note telling you what went wrong, where, and how the code got there. Learn to read it in three seconds and most bugs are fixed in thirty. Async code (timers, promises, fetch) needs extra care, because its errors happen later and in a different place than you might look.",
+      "analogy": {
+        "icon": "📮",
+        "title": "The returned parcel slip",
+        "text": "When a parcel bounces back, the slip says what (address not found), where (Flat 4B, MG Road) and the route it took (Pune ▶ Mumbai ▶ back to you). An error message is that slip. Async errors are parcels sent by a courier who leaves later: if you wait at the door now, you'll miss the slip that arrives tomorrow."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "Anatomy of an error message",
+          "html": "<div class='e'><div class='l1'><span class='n'>Uncaught TypeError</span>: <span class='m'>Cannot read properties of undefined (reading 'name')</span></div><div class='st'>at <b>showUser</b> (<u>app.js:12:24</u>)</div><div class='st'>at <b>loadPage</b> (<u>app.js:20:3</u>)</div><div class='st'>at <u>app.js:23:1</u></div></div><div class='keys'><span class='kn'>① kind of error</span><span class='km'>② what went wrong</span><span class='ks'>③ where: file : line : column, newest call first</span></div>",
+          "css": "body{margin:0;font:14px system-ui;display:grid;place-content:center;gap:12px;height:100vh;background:#faf8ff}.e{background:#fff0f2;border-left:5px solid #ff6b8b;border-radius:8px;padding:10px 14px;font:13px ui-monospace,monospace;color:#7a1b31;width:520px}.n{background:#ffd3dc;padding:1px 4px;border-radius:4px;font-weight:700}.m{background:#ffe9b8;padding:1px 4px;border-radius:4px}.st{margin:4px 0 0 18px}.st u{background:#d6f5ee;text-decoration:none;padding:0 4px;border-radius:4px}.keys{display:flex;gap:8px;justify-content:center}.keys span{font-size:12px;font-weight:600;padding:5px 10px;border-radius:8px}.kn{background:#ffd3dc}.km{background:#ffe9b8}.ks{background:#d6f5ee}",
+          "caption": "Read the type, then the message, then the top line of the stack: that is the line to open.",
+          "height": 230
+        },
+        {
+          "kind": "table",
+          "heading": "Common messages and what they really mean",
+          "columns": [
+            "Message",
+            "Usually means",
+            "Look for"
+          ],
+          "rows": [
+            [
+              "x is not defined",
+              "a name that was never declared",
+              "a typo or missing let/const"
+            ],
+            [
+              "Cannot read properties of undefined (reading 'y')",
+              "the thing before .y is undefined",
+              "a wrong property name or data that hasn't loaded"
+            ],
+            [
+              "x is not a function",
+              "you called something that isn't a function",
+              "a typo in a method name, or a missing ()"
+            ],
+            [
+              "Assignment to constant variable",
+              "you reassigned a const",
+              "use let if it must change"
+            ],
+            [
+              "Unexpected token",
+              "the code itself is broken",
+              "a missing bracket, quote or comma"
+            ],
+            [
+              "Uncaught (in promise)",
+              "a promise failed and nobody caught it",
+              "a missing .catch() or try/catch around await"
+            ]
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "Reading the stack",
+          "js": "function getCity(user) {\n  return user.address.city;\n}\nfunction showUser(user) {\n  console.log('City:', getCity(user));\n}\n\ntry {\n  showUser({ name: 'Priya' });\n} catch (err) {\n  console.log(err.name + ': ' + err.message);\n  console.log(err.stack.split('\\n')[1].trim());\n}",
+          "explain": "It prints:\n\nTypeError: Cannot read properties of undefined (reading 'city')\nat getCity (...)\n\nThe message says the thing before .city is undefined, so user.address is missing. The first stack line points at getCity, line 2: the exact spot. (This is how Chrome and Edge write it; other browsers format the stack a little differently.)",
+          "notes": [
+            {
+              "line": 2,
+              "text": "user.address is undefined here"
+            },
+            {
+              "line": 12,
+              "text": "first line of the stack = where it broke"
+            }
+          ]
+        },
+        {
+          "kind": "text",
+          "heading": "Why async code is trickier",
+          "body": "Normal code runs top to bottom. Async code says \"do this later\": after a timer, after a download, after a promise settles. By the time the later part runs, your try/catch block has long finished.\n\nSo with async code: catch errors where the later code runs. For promises use `.catch()`, and with `async`/`await` wrap the await in try/catch. And when logs seem to come out in the \"wrong\" order, that is just the later code running later."
+        },
+        {
+          "kind": "example",
+          "heading": "Order of logs and catching promise errors",
+          "js": "function fakeFetch(ok) {\n  return new Promise((resolve, reject) => {\n    setTimeout(() => ok ? resolve({ score: 42 }) : reject(new Error('Server is down')), 50);\n  });\n}\n\nconsole.log('1. before');\nfakeFetch(true).then((d) => console.log('3. got score', d.score));\nconsole.log('2. after (runs before the data arrives!)');\n\nasync function load() {\n  try {\n    const data = await fakeFetch(false);\n    console.log(data);\n  } catch (err) {\n    console.log('4. caught:', err.message);\n  }\n}\nload();",
+          "explain": "It prints:\n\n1. before\n2. after (runs before the data arrives!)\n3. got score 42\n4. caught: Server is down\n\nfakeFetch is a pretend server using a timer, so it works offline. Line 9 runs before the data comes back. The failed request is caught because the try/catch wraps the await.",
+          "notes": [
+            {
+              "line": 3,
+              "text": "pretend network delay"
+            },
+            {
+              "line": 13,
+              "text": "await inside try: errors land in catch"
+            }
+          ]
+        },
+        {
+          "kind": "compare",
+          "heading": "Catching async errors: wrong vs right",
+          "left": {
+            "label": "Misses the error",
+            "code": "try {\n  fakeFetch(false)\n    .then(d => console.log(d));\n} catch (err) {\n  // never runs\n}",
+            "note": "try finishes before the promise fails. Result: \"Uncaught (in promise)\"."
+          },
+          "right": {
+            "label": "Catches it",
+            "code": "fakeFetch(false)\n  .then(d => console.log(d))\n  .catch(err => console.log(err.message));",
+            "note": ".catch() is attached to the promise, so it is there when the failure arrives."
+          }
+        },
+        {
+          "kind": "note",
+          "tone": "tip",
+          "text": "Breakpoints work in async code too. Put one inside the .then() callback or after the await line, and DevTools pauses when the data actually arrives. The Network tab shows whether a fetch request even succeeded."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "Async debugging is like asking your mum \"is dinner ready?\" before she has started cooking. The answer isn't wrong, you just asked too early."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "const data = fetchScores();\nconsole.log(data.score); // undefined",
+          "right": "const data = await fetchScores();\nconsole.log(data.score);",
+          "why": "Without await you get the promise, not the result. The data hasn't arrived yet."
+        },
+        {
+          "wrong": "Ignoring the stack and staring at the whole file",
+          "right": "Open the top stack line (file:line) first",
+          "why": "The first stack line points at the exact line that failed. Start there, then follow the calls down if needed."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "An error says \"Cannot read properties of undefined (reading 'price')\". What is undefined?",
+          "options": [
+            "price",
+            "the thing before .price",
+            "the whole program",
+            "the error itself"
+          ],
+          "answer": 1,
+          "explain": "Something like item.price failed because item is undefined."
+        },
+        {
+          "question": "What order prints?",
+          "code": "console.log('A');\nsetTimeout(() => console.log('B'), 0);\nconsole.log('C');",
+          "options": [
+            "A B C",
+            "A C B",
+            "B A C",
+            "C A B"
+          ],
+          "answer": 1,
+          "explain": "Even with 0 ms, the timer's callback runs after the current code finishes. So A, C, then B."
+        },
+        {
+          "question": "Where should try/catch go to catch an error from await getData()?",
+          "options": [
+            "Around the whole file",
+            "Around the await line, inside the async function",
+            "After the function",
+            "try/catch can't catch async errors"
+          ],
+          "answer": 1,
+          "explain": "Inside an async function, try/catch around await catches the rejection."
+        }
+      ],
+      "tryIt": {
+        "task": "The failed request causes an \"Uncaught (in promise)\" error. Add a .catch() that logs \"Could not load: \" plus the message, then try the async/await version with try/catch too.",
+        "js": "function getMenu() {\n  return new Promise((resolve, reject) => {\n    setTimeout(() => reject(new Error('Kitchen closed')), 50);\n  });\n}\n\ngetMenu().then((menu) => console.log(menu));\nconsole.log('Waiting for menu...');"
+      },
+      "remember": "Read type, message, then the top stack line; catch async errors where the later code runs.",
+      "related": [
+        "js-debugging",
+        "js-errors",
+        "js-callbacks-timers"
+      ]
+    }
+  ]
+}

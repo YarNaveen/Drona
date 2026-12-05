@@ -1,0 +1,665 @@
+{
+  "subject": "js",
+  "id": "js-old",
+  "title": "Old Technologies",
+  "order": 70,
+  "blurb": "AJAX, XMLHttpRequest, jQuery and JSONP: what they were, why they mattered, and what we use today.",
+  "topics": [
+    {
+      "id": "js-ajax-intro",
+      "title": "AJAX and XMLHttpRequest",
+      "covers": [
+        "AJAX Intro",
+        "AJAX XMLHttp"
+      ],
+      "level": "intermediate",
+      "minutes": 10,
+      "intro": "AJAX is the idea of a page talking to a server in the background and updating just one part of itself, without reloading. It started around 2005 using an object called `XMLHttpRequest` (XHR). Today we do the same thing with `fetch`, but you will still meet XHR in older code.",
+      "analogy": {
+        "icon": "📮",
+        "title": "Sending a letter without leaving class",
+        "text": "Before AJAX, getting new information meant the whole class walking to the library and back: a full page reload. With AJAX you pass a note to a messenger, keep working, and when the reply comes back you update just one line in your notebook."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "Before and after AJAX",
+          "html": "<div class='g'><div class='col old'><h4>Before: full reload</h4><div class='pg'>🔄 whole page<br>goes blank</div><p>Click ▶ white screen ▶ brand-new page</p></div><div class='col new'><h4>With AJAX</h4><div class='pg'><div class='part'>header stays</div><div class='part hot'>📦 only this box updates</div><div class='part'>footer stays</div></div><p>Click ▶ request in background ▶ one part changes</p></div></div>",
+          "css": "body{margin:0;font:14px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff;color:#2a2440}.g{display:flex;gap:16px}.col{width:230px;background:#fff;border-radius:14px;padding:12px;border:2px solid}.old{border-color:#ff6b8b}.new{border-color:#22c3a6}h4{margin:0 0 8px}.pg{height:110px;border-radius:10px;background:#f4f2fa;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6px;text-align:center;font-size:13px}.part{width:85%;padding:6px;border-radius:8px;background:#e8e2ff;font-size:12px}.hot{background:#d9f7ef;font-weight:700}p{font-size:12px;color:#665;margin:8px 0 0}",
+          "caption": "AJAX made web pages feel like apps: Gmail and Google Maps were early famous examples.",
+          "height": 240
+        },
+        {
+          "kind": "text",
+          "heading": "What the letters mean",
+          "body": "AJAX stands for Asynchronous JavaScript And XML.\n\n- Asynchronous: the request runs in the background; the page keeps working.\n- JavaScript: your code sends the request and handles the answer.\n- XML: the data format people used back then. Today it's almost always JSON, but the name stuck.\n\nAJAX is not a library or a language. It's a technique. XMLHttpRequest was the first tool for it; fetch is the modern tool."
+        },
+        {
+          "kind": "example",
+          "heading": "XMLHttpRequest, step by step",
+          "html": "<button id=\"load\">Load student with XHR</button>\n<p id=\"out\">Nothing loaded.</p>",
+          "css": "body { font-family: system-ui; padding: 10px; }\nbutton { font: inherit; padding: 6px 14px; border-radius: 8px; border: 0; background: #7c5cff; color: white; cursor: pointer; margin: 4px 4px 4px 0; }",
+          "js": "document.getElementById('load').onclick = () => {\n  const xhr = new XMLHttpRequest();                // 1. make the object\n  const data = '{\"name\":\"Asha\",\"class\":8}';\n  xhr.open('GET', 'data:application/json,' + encodeURIComponent(data)); // 2. set up\n\n  xhr.onload = () => {                             // 4. reply arrived\n    console.log('status:', xhr.status);\n    const student = JSON.parse(xhr.responseText);\n    document.getElementById('out').textContent =\n      student.name + ' is in class ' + student.class;\n  };\n  xhr.onerror = () => console.log('Request failed');\n\n  xhr.send();                                      // 3. send it\n};",
+          "explain": "The data comes from a data: URL, so this works offline. With a real server you would write xhr.open('GET', '/api/student'). Notice the order: you set up the onload handler before sending.",
+          "notes": [
+            {
+              "line": 1,
+              "text": "Click to send the request"
+            },
+            {
+              "line": 2,
+              "text": "Only this paragraph changes, no reload"
+            }
+          ]
+        },
+        {
+          "kind": "compare",
+          "heading": "Old XHR vs modern fetch",
+          "left": {
+            "label": "XMLHttpRequest (2005)",
+            "code": "const xhr = new XMLHttpRequest();\nxhr.open('GET', '/api/student');\nxhr.onload = () => {\n  if (xhr.status === 200) {\n    const s = JSON.parse(xhr.responseText);\n    show(s);\n  }\n};\nxhr.onerror = () => showError();\nxhr.send();",
+            "note": "Events and callbacks. Wordy, and nesting several requests gets messy."
+          },
+          "right": {
+            "label": "fetch with async/await (today)",
+            "code": "try {\n  const res = await fetch('/api/student');\n  const s = await res.json();\n  show(s);\n} catch (e) {\n  showError();\n}",
+            "note": "Promise based, short, reads top to bottom. Use this in new code."
+          }
+        },
+        {
+          "kind": "table",
+          "heading": "XMLHttpRequest parts",
+          "columns": [
+            "Part",
+            "What it does"
+          ],
+          "rows": [
+            [
+              "new XMLHttpRequest()",
+              "create a request object"
+            ],
+            [
+              "open(method, url)",
+              "choose GET/POST and the address"
+            ],
+            [
+              "setRequestHeader(name, value)",
+              "add a header, after open()"
+            ],
+            [
+              "send(body)",
+              "send it (body only for POST/PUT)"
+            ],
+            [
+              "onload",
+              "runs when the reply arrives"
+            ],
+            [
+              "onerror",
+              "runs if the network fails"
+            ],
+            [
+              "status",
+              "HTTP code: 200 OK, 404 Not Found..."
+            ],
+            [
+              "responseText",
+              "the reply as a string"
+            ],
+            [
+              "readyState / onreadystatechange",
+              "the oldest style: check readyState === 4 for \"done\""
+            ]
+          ]
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "XMLHttpRequest was invented by Microsoft for Outlook's web version around 1999. Its name mentions XML and HTTP, yet it handles JSON and HTTPS just fine. Names in tech age badly."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "xhr.open('GET', url);\nxhr.send();\nconst data = xhr.responseText; // empty!",
+          "right": "xhr.onload = () => {\n  const data = xhr.responseText;\n};\nxhr.open('GET', url);\nxhr.send();",
+          "why": "The request is asynchronous. Right after send() the reply hasn't arrived yet. Read it inside onload."
+        },
+        {
+          "wrong": "xhr.open('GET', url, false); // synchronous",
+          "right": "xhr.open('GET', url); // async (the default)",
+          "why": "Synchronous XHR freezes the whole page until the server answers. Browsers warn about it and may block it."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "What does the A in AJAX stand for?",
+          "options": [
+            "Advanced",
+            "Asynchronous",
+            "Automatic",
+            "Application"
+          ],
+          "answer": 1,
+          "explain": "Asynchronous: the request happens in the background while the page stays usable."
+        },
+        {
+          "question": "Which is the modern replacement for XMLHttpRequest?",
+          "options": [
+            "jQuery",
+            "JSONP",
+            "fetch",
+            "document.write"
+          ],
+          "answer": 2,
+          "explain": "fetch does the same job with promises and much less code."
+        }
+      ],
+      "tryIt": {
+        "task": "Rewrite this XHR request with fetch and async/await. Keep the same data: URL and print the same message.",
+        "html": "<button id=\"load\">Load</button>\n<p id=\"out\"></p>",
+        "css": "body { font-family: system-ui; padding: 10px; }\nbutton { font: inherit; padding: 6px 14px; border-radius: 8px; border: 0; background: #7c5cff; color: white; cursor: pointer; margin: 4px 4px 4px 0; }",
+        "js": "const url = 'data:application/json,' + encodeURIComponent('{\"name\":\"Ravi\",\"class\":9}');\n\ndocument.getElementById('load').onclick = () => {\n  const xhr = new XMLHttpRequest();\n  xhr.open('GET', url);\n  xhr.onload = () => {\n    const s = JSON.parse(xhr.responseText);\n    document.getElementById('out').textContent = s.name + ' is in class ' + s.class;\n  };\n  xhr.send();\n};"
+      },
+      "remember": "AJAX is the idea (update part of a page in the background); XHR was the old tool, fetch is the new one.",
+      "related": [
+        "js-ajax-request-response",
+        "js-json-fetch",
+        "js-async-await"
+      ]
+    },
+    {
+      "id": "js-ajax-request-response",
+      "title": "AJAX requests, responses and XML files",
+      "covers": [
+        "AJAX Request",
+        "AJAX Response",
+        "AJAX XML File"
+      ],
+      "level": "intermediate",
+      "minutes": 11,
+      "intro": "Every AJAX conversation has two halves: the request you send (method, address, maybe some data) and the response you get back (a status code and a body). In the early days that body was often an XML file, which you read like a mini HTML document.",
+      "analogy": {
+        "icon": "🍽️",
+        "title": "Ordering at a restaurant counter",
+        "text": "The request is your order slip: what you want (GET a menu, POST a new order) and any details. The response is what comes back over the counter: a status (\"here you go\" or \"sorry, sold out\") plus the food itself, the body."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "One round trip",
+          "html": "<div class='w'><div class='box b1'><b>📝 Request</b><code>POST /api/orders</code><code>Content-Type: application/json</code><code>{\"item\":\"dosa\",\"qty\":2}</code></div><div class='mid'><span>send() ▶</span><span>◀ onload</span></div><div class='box b2'><b>📦 Response</b><code>status: 201 Created</code><code>Content-Type: application/json</code><code>{\"orderId\":42}</code></div></div>",
+          "css": "body{margin:0;font:14px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff;color:#2a2440}.w{display:flex;align-items:center;gap:12px}.box{background:#fff;border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:6px;border:2px solid;width:220px}.b1{border-color:#7c5cff}.b2{border-color:#22c3a6}code{font:11px ui-monospace,monospace;background:#f4f2fa;padding:5px 7px;border-radius:7px}.mid{display:flex;flex-direction:column;gap:20px;font:600 12px system-ui;color:#ffb547}",
+          "caption": "Request: method + URL + headers + body. Response: status + headers + body.",
+          "height": 230
+        },
+        {
+          "kind": "example",
+          "heading": "Sending a request: GET vs POST",
+          "js": "// GET: ask for something. Extra info goes in the URL.\nconst xhr1 = new XMLHttpRequest();\nxhr1.open('GET', 'data:text/plain,Menu: idli, dosa, vada');\nxhr1.onload = () => console.log('GET reply:', xhr1.responseText);\nxhr1.send();\n\n// POST: send something. Data goes in the body.\n// (data: URLs can only be read, so we just show the shape here.)\nconst order = JSON.stringify({ item: 'dosa', qty: 2 });\nconsole.log('A POST would look like:');\nconsole.log(\"xhr.open('POST', '/api/orders');\");\nconsole.log(\"xhr.setRequestHeader('Content-Type', 'application/json');\");\nconsole.log('xhr.send(' + order + ');');",
+          "explain": "GET reads; POST sends new data in the body with a Content-Type header so the server knows the format. A real POST needs a real server, so this example only prints its shape."
+        },
+        {
+          "kind": "table",
+          "heading": "Reading the response",
+          "columns": [
+            "Property",
+            "Gives you"
+          ],
+          "rows": [
+            [
+              "xhr.status",
+              "a number: 200 OK, 201 Created, 404 Not Found, 500 Server Error"
+            ],
+            [
+              "xhr.statusText",
+              "the words: 'OK', 'Not Found'"
+            ],
+            [
+              "xhr.responseText",
+              "the body as a string"
+            ],
+            [
+              "xhr.responseXML",
+              "the body as an XML document (if it was XML)"
+            ],
+            [
+              "xhr.response",
+              "the body in the type set by responseType (json, blob...)"
+            ],
+            [
+              "xhr.getResponseHeader(name)",
+              "one response header"
+            ],
+            [
+              "xhr.getAllResponseHeaders()",
+              "all headers as one string"
+            ]
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "An XML file, read like a tiny HTML page",
+          "html": "<button id=\"load\">Load students.xml</button>\n<ul id=\"list\"></ul>",
+          "css": "body { font-family: system-ui; padding: 10px; }\nbutton { font: inherit; padding: 6px 14px; border-radius: 8px; border: 0; background: #7c5cff; color: white; cursor: pointer; margin: 4px 4px 4px 0; }",
+          "js": "const xmlFile = `<students>\n  <student><name>Asha</name><marks>92</marks></student>\n  <student><name>Ravi</name><marks>75</marks></student>\n  <student><name>Priya</name><marks>88</marks></student>\n</students>`;\n\ndocument.getElementById('load').onclick = () => {\n  const xhr = new XMLHttpRequest();\n  xhr.open('GET', 'data:text/xml,' + encodeURIComponent(xmlFile));\n  xhr.onload = () => {\n    // responseXML may be null in some sandboxes, so parse it ourselves\n    const doc = new DOMParser().parseFromString(xhr.responseText, 'text/xml');\n    const list = document.getElementById('list');\n    list.innerHTML = '';\n    for (const s of doc.querySelectorAll('student')) {\n      const li = document.createElement('li');\n      li.textContent = s.querySelector('name').textContent + ': ' + s.querySelector('marks').textContent;\n      list.append(li);\n    }\n  };\n  xhr.send();\n};",
+          "explain": "The \"file\" is a data: URL so it works offline. XML is read with the same querySelector you use on HTML. Compare that with JSON, where JSON.parse hands you a ready object."
+        },
+        {
+          "kind": "compare",
+          "heading": "The same data: XML then, JSON now",
+          "left": {
+            "label": "students.xml",
+            "code": "<students>\n  <student>\n    <name>Asha</name>\n    <marks>92</marks>\n  </student>\n</students>",
+            "note": "Every value wrapped in tags. Numbers arrive as text. You walk the tree to read it."
+          },
+          "right": {
+            "label": "students.json",
+            "code": "[\n  { \"name\": \"Asha\", \"marks\": 92 }\n]",
+            "note": "Shorter, numbers stay numbers, and JSON.parse gives you an array straight away."
+          }
+        },
+        {
+          "kind": "steps",
+          "heading": "The full XHR recipe",
+          "items": [
+            {
+              "label": "Create",
+              "detail": "const xhr = new XMLHttpRequest();"
+            },
+            {
+              "label": "Open",
+              "detail": "xhr.open('GET', url) or xhr.open('POST', url)"
+            },
+            {
+              "label": "Headers (optional)",
+              "detail": "xhr.setRequestHeader('Content-Type', 'application/json')"
+            },
+            {
+              "label": "Handle the reply",
+              "detail": "xhr.onload: check xhr.status, then read responseText or responseXML"
+            },
+            {
+              "label": "Handle failure",
+              "detail": "xhr.onerror for network problems"
+            },
+            {
+              "label": "Send",
+              "detail": "xhr.send() or xhr.send(body)"
+            }
+          ]
+        },
+        {
+          "kind": "note",
+          "tone": "warn",
+          "text": "onload runs even for 404 and 500 replies: the server did answer, just with bad news. Always check xhr.status (fetch has the same trap: check res.ok)."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "xhr.onload = () => show(JSON.parse(xhr.responseText));",
+          "right": "xhr.onload = () => {\n  if (xhr.status >= 200 && xhr.status < 300) show(JSON.parse(xhr.responseText));\n  else showError(xhr.status);\n};",
+          "why": "A 404 page still triggers onload, and JSON.parse on an HTML error page throws. Check the status first."
+        },
+        {
+          "wrong": "xhr.setRequestHeader('Content-Type', 'application/json');\nxhr.open('POST', url);",
+          "right": "xhr.open('POST', url);\nxhr.setRequestHeader('Content-Type', 'application/json');",
+          "why": "Headers can only be set after open(). Before it, the browser throws an InvalidStateError."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Which status code means \"not found\"?",
+          "options": [
+            "200",
+            "201",
+            "404",
+            "500"
+          ],
+          "answer": 2,
+          "explain": "404 means the server has nothing at that address. 200 is OK, 201 is Created, 500 is a server error."
+        },
+        {
+          "question": "Where does POST data usually go?",
+          "options": [
+            "In the URL",
+            "In the request body",
+            "In the status code",
+            "In responseText"
+          ],
+          "answer": 1,
+          "explain": "POST sends data in the body, passed to send(), with a Content-Type header describing it."
+        },
+        {
+          "question": "How do you read an XML reply?",
+          "options": [
+            "JSON.parse(xhr.responseText)",
+            "Treat it as a document: querySelector on responseXML or a DOMParser result",
+            "xhr.status",
+            "It can't be read in JavaScript"
+          ],
+          "answer": 1,
+          "explain": "XML is a document tree, so you search it with querySelector and read textContent, just like HTML."
+        }
+      ],
+      "tryIt": {
+        "task": "Add a <class> tag to each student in the XML and show it in the list, like \"Asha (class 8): 92\".",
+        "html": "<button id=\"load\">Load</button>\n<ul id=\"list\"></ul>",
+        "css": "body { font-family: system-ui; padding: 10px; }\nbutton { font: inherit; padding: 6px 14px; border-radius: 8px; border: 0; background: #7c5cff; color: white; cursor: pointer; margin: 4px 4px 4px 0; }",
+        "js": "const xmlFile = `<students>\n  <student><name>Asha</name><marks>92</marks></student>\n  <student><name>Ravi</name><marks>75</marks></student>\n</students>`;\n\ndocument.getElementById('load').onclick = () => {\n  const doc = new DOMParser().parseFromString(xmlFile, 'text/xml');\n  const list = document.getElementById('list');\n  list.innerHTML = '';\n  for (const s of doc.querySelectorAll('student')) {\n    const li = document.createElement('li');\n    li.textContent = s.querySelector('name').textContent + ': ' + s.querySelector('marks').textContent;\n    list.append(li);\n  }\n};"
+      },
+      "remember": "A request is method + URL + body; a response is status + body. Always check the status before trusting the body.",
+      "related": [
+        "js-ajax-intro",
+        "js-json-vs-xml",
+        "js-json-fetch"
+      ]
+    },
+    {
+      "id": "js-jquery",
+      "title": "jQuery: the library that tamed old browsers",
+      "covers": [
+        "JS jQuery"
+      ],
+      "level": "beginner",
+      "minutes": 9,
+      "intro": "jQuery is a JavaScript library from 2006 that made selecting elements, handling events, animating and doing AJAX short and the same in every browser. For about ten years it ran on most websites. Modern JavaScript now does all of it built in, so new projects rarely need it, but you will meet `$(...)` in older code.",
+      "analogy": {
+        "icon": "🛺",
+        "title": "The auto-rickshaw before the metro",
+        "text": "When roads were rough, the auto-rickshaw got you everywhere, fast and cheap. Then the city built a metro. Autos still run, and you should know how to ride one, but for the main journey you now take the metro: plain modern JavaScript."
+      },
+      "sections": [
+        {
+          "kind": "text",
+          "heading": "Why everyone used it",
+          "body": "Around 2006, every browser had its own quirks. Internet Explorer wanted `attachEvent`, others wanted `addEventListener`. Selecting by class was slow and clumsy. AJAX code was different per browser.\n\njQuery hid all of that behind one function, `$`. You wrote `$('.card').hide()` and it worked everywhere. It was a huge relief, and it inspired features that later became standard JavaScript, like `querySelectorAll`."
+        },
+        {
+          "kind": "compare",
+          "heading": "Select and change",
+          "left": {
+            "label": "jQuery",
+            "code": "$('#title').text('Hello, Meera');\n$('.card').addClass('active');\n$('.card').css('color', 'teal');",
+            "note": "$ selects, and the change applies to every match automatically."
+          },
+          "right": {
+            "label": "Modern JavaScript",
+            "code": "document.querySelector('#title').textContent = 'Hello, Meera';\ndocument.querySelectorAll('.card').forEach(c => {\n  c.classList.add('active');\n  c.style.color = 'teal';\n});",
+            "note": "A little longer, but built in: nothing to download."
+          }
+        },
+        {
+          "kind": "compare",
+          "heading": "Events and AJAX",
+          "left": {
+            "label": "jQuery",
+            "code": "$('#btn').on('click', () => {\n  $.getJSON('/api/marks', data => {\n    $('#out').text(data.total);\n  });\n});\n\n$(document).ready(() => { /* ... */ });",
+            "note": "$.ajax and $.getJSON were the easy way to do AJAX."
+          },
+          "right": {
+            "label": "Modern JavaScript",
+            "code": "btn.addEventListener('click', async () => {\n  const res = await fetch('/api/marks');\n  const data = await res.json();\n  out.textContent = data.total;\n});\n\ndocument.addEventListener('DOMContentLoaded', () => { /* ... */ });",
+            "note": "fetch and addEventListener do the same, in every modern browser."
+          }
+        },
+        {
+          "kind": "example",
+          "heading": "A tiny \"mini jQuery\" so you can feel how $ works",
+          "html": "<p class=\"card\">Asha</p>\n<p class=\"card\">Ravi</p>\n<p class=\"card\">Kabir</p>\n<button id=\"hl\">Highlight all</button>\n<button id=\"hide\">Hide all</button>",
+          "css": "body { font-family: system-ui; padding: 10px; }\nbutton { font: inherit; padding: 6px 14px; border-radius: 8px; border: 0; background: #7c5cff; color: white; cursor: pointer; margin: 4px 4px 4px 0; }\n.card { padding: 6px 10px; border-radius: 8px; background: #f3efff; }\n.on { background: #ffe7a8; font-weight: bold; }",
+          "js": "// Not the real jQuery: a 10-line copy of its idea, so it runs offline.\nfunction $(selector) {\n  const els = [...document.querySelectorAll(selector)];\n  return {\n    addClass(name) { els.forEach(e => e.classList.add(name)); return this; },\n    hide() { els.forEach(e => e.style.display = 'none'); return this; },\n    text(t) { els.forEach(e => e.textContent = t); return this; },\n    on(type, fn) { els.forEach(e => e.addEventListener(type, fn)); return this; }\n  };\n}\n\n$('#hl').on('click', () => $('.card').addClass('on'));\n$('#hide').on('click', () => $('.card').hide());\nconsole.log('Methods return this, so you can chain: $(\".card\").addClass(\"on\").text(\"Hi\")');",
+          "explain": "Real jQuery is much bigger, but this is its heart: $ finds elements, wraps them, and gives methods that act on all of them and return the wrapper so calls can be chained.",
+          "notes": [
+            {
+              "line": 1,
+              "text": "Three elements with the same class"
+            },
+            {
+              "line": 4,
+              "text": "One click acts on all three"
+            }
+          ]
+        },
+        {
+          "kind": "table",
+          "heading": "jQuery to modern JavaScript, cheat sheet",
+          "columns": [
+            "jQuery",
+            "Modern JavaScript"
+          ],
+          "rows": [
+            [
+              "$('.x')",
+              "document.querySelectorAll('.x')"
+            ],
+            [
+              "$(el).text('Hi')",
+              "el.textContent = 'Hi'"
+            ],
+            [
+              "$(el).html('<b>Hi</b>')",
+              "el.innerHTML = '<b>Hi</b>'"
+            ],
+            [
+              "$(el).addClass('on')",
+              "el.classList.add('on')"
+            ],
+            [
+              "$(el).toggleClass('on')",
+              "el.classList.toggle('on')"
+            ],
+            [
+              "$(el).hide() / .show()",
+              "el.hidden = true / false"
+            ],
+            [
+              "$(el).on('click', fn)",
+              "el.addEventListener('click', fn)"
+            ],
+            [
+              "$(el).fadeIn()",
+              "a CSS transition or el.animate(...)"
+            ],
+            [
+              "$.ajax / $.getJSON",
+              "fetch(url).then(r => r.json())"
+            ],
+            [
+              "$(document).ready(fn)",
+              "document.addEventListener('DOMContentLoaded', fn)"
+            ]
+          ]
+        },
+        {
+          "kind": "note",
+          "tone": "tip",
+          "text": "Working on an old site that already uses jQuery? It's fine to keep using it there; mixing two styles in one project is more confusing. For new projects, skip it: the browser already has everything."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "jQuery's motto was \"write less, do more\". It was so popular that many beginners in 2010 thought jQuery and JavaScript were the same thing."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "$('#btn').on('click', ...); // in a page that never loaded jQuery",
+          "right": "document.querySelector('#btn').addEventListener('click', ...);",
+          "why": "Without the jQuery script tag, $ is not defined (or it's the browser console's helper, which behaves differently). Use plain JavaScript in new code."
+        },
+        {
+          "wrong": "const el = $('#title');\nel.textContent = 'Hi'; // nothing happens",
+          "right": "$('#title').text('Hi');\n// or\ndocument.querySelector('#title').textContent = 'Hi';",
+          "why": "A jQuery object is a wrapper, not the element itself. Use jQuery methods on it, or use the real element."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "What is the modern equivalent of $('.item').addClass('done')?",
+          "options": [
+            "document.querySelectorAll('.item').forEach(e => e.classList.add('done'))",
+            "document.addClass('.item', 'done')",
+            "$('.item').classList.add('done')",
+            "document.querySelector('.item').class = 'done'"
+          ],
+          "answer": 0,
+          "explain": "querySelectorAll finds every match; classList.add adds the class to each one."
+        },
+        {
+          "question": "Why is jQuery used less today?",
+          "options": [
+            "It stopped working",
+            "Modern browsers now have the same features built in and behave consistently",
+            "It was banned",
+            "It only works on phones"
+          ],
+          "answer": 1,
+          "explain": "querySelector, classList, fetch and addEventListener cover what jQuery did, with no extra download."
+        }
+      ],
+      "tryIt": {
+        "task": "This code is written in jQuery style using the mini $. Rewrite both click handlers in plain modern JavaScript (querySelectorAll, classList, addEventListener).",
+        "html": "<p class=\"card\">Meera</p>\n<p class=\"card\">Arjun</p>\n<button id=\"hl\">Highlight</button>",
+        "css": ".card { padding: 6px; background: #f3efff; }\n.on { background: #ffe7a8; }",
+        "js": "function $(s) {\n  const els = [...document.querySelectorAll(s)];\n  return {\n    addClass(n) { els.forEach(e => e.classList.add(n)); return this; },\n    on(t, f) { els.forEach(e => e.addEventListener(t, f)); return this; }\n  };\n}\n\n$('#hl').on('click', () => $('.card').addClass('on'));"
+      },
+      "remember": "jQuery made the old web bearable; today querySelector, classList and fetch do its job built in.",
+      "related": [
+        "js-dom-selecting",
+        "js-events-listener",
+        "js-ajax-intro"
+      ]
+    },
+    {
+      "id": "js-jsonp",
+      "title": "JSONP: the old trick for cross-site data",
+      "covers": [
+        "JS JSONP"
+      ],
+      "level": "advanced",
+      "minutes": 8,
+      "intro": "JSONP was a clever workaround from the 2000s for loading data from another website. Browsers blocked AJAX across sites, but they happily loaded `<script>` tags from anywhere. So the server wrapped its JSON in a function call, and the page loaded it as a script. Today CORS and fetch replace it, and JSONP is considered unsafe.",
+      "analogy": {
+        "icon": "🎁",
+        "title": "Sneaking a note inside a gift box",
+        "text": "The school gate only let in parcels, not letters. So Ravi's friend put the letter inside a gift box addressed \"open me, then call Ravi\". The gate let the parcel through and the letter got read. Clever, but anyone could put anything in that box."
+      },
+      "sections": [
+        {
+          "kind": "steps",
+          "heading": "How JSONP worked",
+          "items": [
+            {
+              "label": "Your page defines a function",
+              "detail": "function showWeather(data) { ... }"
+            },
+            {
+              "label": "It adds a script tag pointing at the other site",
+              "detail": "<script src=\"https://weather.example/api?callback=showWeather\">"
+            },
+            {
+              "label": "The server wraps the JSON in that name",
+              "detail": "It replies with JavaScript: showWeather({\"city\":\"Pune\",\"temp\":31})"
+            },
+            {
+              "label": "The browser runs it as a script",
+              "detail": "which calls your function with the data. Done!"
+            }
+          ]
+        },
+        {
+          "kind": "visual",
+          "heading": "Plain JSON vs JSONP reply",
+          "html": "<div class='g'><div class='c a'><h4>JSON reply</h4><code>{\"city\":\"Pune\",\"temp\":31}</code><p>Just data. Needs fetch, which needs permission (CORS).</p></div><div class='c b'><h4>JSONP reply</h4><code><span class='fn'>showWeather(</span>{\"city\":\"Pune\",\"temp\":31}<span class='fn'>)</span></code><p>Data wrapped in a function call: it's runnable JavaScript.</p></div></div>",
+          "css": "body{margin:0;font:14px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff;color:#2a2440}.g{display:flex;gap:16px}.c{width:240px;background:#fff;border-radius:14px;padding:12px;border:2px solid}.a{border-color:#22c3a6}.b{border-color:#ffb547}h4{margin:0 0 8px}code{display:block;font:12px ui-monospace,monospace;background:#f4f2fa;padding:8px;border-radius:8px;word-break:break-all}.fn{color:#ff6b8b;font-weight:700}p{font-size:12px;color:#665;margin:8px 0 0}",
+          "caption": "The only difference is the function name wrapped around the data."
+        },
+        {
+          "kind": "example",
+          "heading": "JSONP, simulated offline",
+          "html": "<button id=\"load\">Load weather (JSONP style)</button>\n<p id=\"out\">No weather yet.</p>",
+          "css": "body { font-family: system-ui; padding: 10px; }\nbutton { font: inherit; padding: 6px 14px; border-radius: 8px; border: 0; background: #7c5cff; color: white; cursor: pointer; margin: 4px 4px 4px 0; }",
+          "js": "// 1. The function the server will call\nfunction showWeather(data) {\n  document.getElementById('out').textContent =\n    data.city + ': ' + data.temp + '°C';\n  console.log('callback ran with', data);\n}\n\ndocument.getElementById('load').onclick = () => {\n  // 2. Pretend server reply: JavaScript, not plain JSON\n  const reply = 'showWeather({\"city\":\"Pune\",\"temp\":31})';\n  // 3. Load it as a script (normally src = the other site's URL)\n  const script = document.createElement('script');\n  script.src = 'data:text/javascript,' + encodeURIComponent(reply);\n  document.body.append(script);\n};",
+          "explain": "A data: URL stands in for the other website, so this works offline. In real JSONP the src would be something like https://other.site/api?callback=showWeather.",
+          "notes": [
+            {
+              "line": 1,
+              "text": "Click to add the script tag"
+            }
+          ]
+        },
+        {
+          "kind": "compare",
+          "heading": "Old JSONP vs modern fetch with CORS",
+          "left": {
+            "label": "JSONP",
+            "code": "function show(d) { /* ... */ }\nconst s = document.createElement('script');\ns.src = 'https://api.example/w?callback=show';\ndocument.body.append(s);",
+            "note": "GET only, no error handling, and the other site can run any code on your page."
+          },
+          "right": {
+            "label": "fetch + CORS",
+            "code": "const res = await fetch('https://api.example/w');\nconst data = await res.json();\nshow(data);",
+            "note": "The server says \"this site may read me\" with a CORS header. Safe, any method, real errors."
+          }
+        },
+        {
+          "kind": "text",
+          "heading": "Why JSONP is retired",
+          "body": "Loading a script from another site means trusting it completely. If that site is hacked, or simply sends something unexpected, the code runs on your page with full power: it can read what users type, change the page, anything.\n\nJSONP also only does GET requests, and if something goes wrong you get no clear error.\n\nCORS (Cross-Origin Resource Sharing) fixed the real problem: a server can now say, with a response header, which sites are allowed to read its data. fetch respects that, and the data arrives as data, never as code."
+        },
+        {
+          "kind": "note",
+          "tone": "warn",
+          "text": "Never add JSONP to a new project. If an API only offers JSONP, it's a sign the API is very old. Look for a newer version or a server-side way to call it."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "The P in JSONP stands for \"Padding\": the function call is the padding around the JSON. Possibly the least delicious padding ever invented."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "// Server replies JSONP, page uses fetch\nconst data = await (await fetch(url)).json();",
+          "right": "// Use the API's plain JSON endpoint with CORS\nconst data = await (await fetch(plainJsonUrl)).json();",
+          "why": "A JSONP reply is JavaScript like show({...}), not valid JSON, so res.json() throws. Ask for the plain JSON version instead."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "What does a JSONP server reply look like?",
+          "options": [
+            "{\"temp\":31}",
+            "show({\"temp\":31})",
+            "<temp>31</temp>",
+            "temp=31"
+          ],
+          "answer": 1,
+          "explain": "The JSON is wrapped in a call to the function name you sent as the callback."
+        },
+        {
+          "question": "What replaced JSONP for reading data from another site?",
+          "options": [
+            "jQuery",
+            "iframes",
+            "fetch with CORS headers",
+            "Cookies"
+          ],
+          "answer": 2,
+          "explain": "With CORS the server allows your site to read its data, and fetch gets it safely as data."
+        }
+      ],
+      "tryIt": {
+        "task": "Change the pretend reply so the server calls a different function, showScore, with { \"team\": \"India\", \"runs\": 287 }. Write showScore so it shows the score on the page.",
+        "html": "<button id=\"load\">Load</button>\n<p id=\"out\"></p>",
+        "css": "body { font-family: system-ui; padding: 10px; }\nbutton { font: inherit; padding: 6px 14px; border-radius: 8px; border: 0; background: #7c5cff; color: white; cursor: pointer; margin: 4px 4px 4px 0; }",
+        "js": "function showWeather(data) {\n  document.getElementById('out').textContent = data.city + ': ' + data.temp + '°C';\n}\n\ndocument.getElementById('load').onclick = () => {\n  const reply = 'showWeather({\"city\":\"Pune\",\"temp\":31})';\n  const script = document.createElement('script');\n  script.src = 'data:text/javascript,' + encodeURIComponent(reply);\n  document.body.append(script);\n};"
+      },
+      "remember": "JSONP hid data inside a script call; today fetch plus CORS brings data in safely as data.",
+      "related": [
+        "js-ajax-intro",
+        "js-json-fetch"
+      ]
+    }
+  ]
+}

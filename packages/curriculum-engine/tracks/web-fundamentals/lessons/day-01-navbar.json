@@ -378,5 +378,122 @@
   "solution": {
     "index.html": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <title>Asha | Portfolio</title>\n  <link rel=\"stylesheet\" href=\"styles.css\">\n</head>\n<body>\n  <nav>\n    <a href=\"#\">Home</a>\n    <a href=\"#about\">About</a>\n    <a href=\"#projects\">Projects</a>\n    <a href=\"#contact\">Contact</a>\n  </nav>\n</body>\n</html>\n",
     "styles.css": "nav {\n  display: flex;\n  justify-content: space-between;\n  padding: 16px 24px;\n  background: #f6f3ff;\n}\n\na {\n  color: #6d28d9;\n}\n"
-  }
+  },
+  "practice": [
+    {
+      "id": "three-languages",
+      "question": "Which language gives a web page its structure, like the walls and rooms of a house?",
+      "options": [
+        "CSS",
+        "JavaScript",
+        "HTML",
+        "HTTP"
+      ],
+      "answer": 2,
+      "explain": "HTML is the structure. CSS is the paint and furniture, and JavaScript is the electricity that makes things react. HTTP is how files travel, not a page language.",
+      "level": "easy",
+      "ask": "during"
+    },
+    {
+      "id": "href-meaning",
+      "question": "What does the `href` attribute on a link tell the browser?",
+      "options": [
+        "Where the link goes",
+        "What colour the link is",
+        "How big the link text is",
+        "Which font the link uses"
+      ],
+      "answer": 0,
+      "explain": "href is the destination, the address written on the door. Colours, sizes and fonts are a job for CSS, not for href.",
+      "level": "easy",
+      "ask": "recap"
+    },
+    {
+      "id": "spot-the-attribute",
+      "question": "Which part of this tag is the attribute?",
+      "code": "<a href=\"#about\">About</a>",
+      "options": [
+        "<a",
+        "href=\"#about\"",
+        "About",
+        "</a>"
+      ],
+      "answer": 1,
+      "explain": "An attribute lives inside the opening tag and adds extra information, here where the link goes. About is the clickable text, and the slash version is the closing tag.",
+      "level": "easy",
+      "ask": "during"
+    },
+    {
+      "id": "why-nav",
+      "question": "Your links look the same inside a `div` or a `nav`. Why do pros pick `nav`?",
+      "options": [
+        "nav makes the links bigger",
+        "A div can't hold links",
+        "nav lines links up in a row by itself",
+        "It tells browsers and screen readers these are the main links"
+      ],
+      "answer": 3,
+      "explain": "nav is semantic: it describes what the content is. Screen reader users can jump straight to it. It doesn't change the look at all, that's still CSS.",
+      "level": "medium",
+      "ask": "recap"
+    },
+    {
+      "id": "flex-row",
+      "question": "What does this rule do to the links inside the nav?",
+      "code": "nav {\n  display: flex;\n}",
+      "options": [
+        "Lines them up side by side in a row",
+        "Stacks them on top of each other",
+        "Hides them until you hover",
+        "Centres the text inside each link"
+      ],
+      "answer": 0,
+      "explain": "display flex turns the nav into a flex container, and its children line up in a row. Stacking is what happens without it, that's the default.",
+      "level": "medium",
+      "ask": "during"
+    },
+    {
+      "id": "padding-two-values",
+      "question": "With this rule, how much padding is on the left and right of the nav?",
+      "code": "nav {\n  padding: 16px 24px;\n}",
+      "options": [
+        "16px",
+        "40px",
+        "24px",
+        "0px"
+      ],
+      "answer": 2,
+      "explain": "With two values, the first is top and bottom, the second is left and right. So 24 pixels on the sides. They don't add up to 40, each value has its own job.",
+      "level": "medium"
+    },
+    {
+      "id": "unstyled-page",
+      "question": "Your file is called `styles.css`, but the page shows no styles at all. What's the bug?",
+      "code": "<head>\n  <link rel=\"stylesheet\" href=\"style.css\">\n</head>",
+      "options": [
+        "The href says style.css, missing the s",
+        "rel should say styles",
+        "The link tag belongs in the body",
+        "CSS files must be called index.css"
+      ],
+      "answer": 0,
+      "explain": "Browsers are very literal. They look for exactly style dot css, can't find it, and silently give up. The link tag is in the right place, the name is just one letter off.",
+      "level": "hard",
+      "ask": "recap"
+    },
+    {
+      "id": "space-between",
+      "question": "In a flex row, what does `justify-content: space-between` do?",
+      "options": [
+        "Puts equal gaps around every item, edges included",
+        "Packs every item to the left",
+        "First item at the left edge, last at the right, rest spread evenly",
+        "Puts every item in the middle"
+      ],
+      "answer": 2,
+      "explain": "space between shares the leftover space only between items, so the first hugs the left edge and the last hugs the right. That's the classic navbar look.",
+      "level": "hard",
+      "ask": "during"
+    }
+  ]
 }

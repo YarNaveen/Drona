@@ -503,5 +503,120 @@
     "index.html": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <meta name=\"description\" content=\"Asha's portfolio: projects, skills and how to say hello.\">\n  <meta name=\"author\" content=\"Asha\">\n  <title>Asha | Portfolio</title>\n  <link rel=\"stylesheet\" href=\"styles.css\">\n</head>\n<body>\n  <header>\n    <nav aria-label=\"Main\">\n      <a href=\"#\">Home</a>\n      <a href=\"#about\">About</a>\n      <a href=\"#projects\">Projects</a>\n      <a href=\"#contact\">Contact</a>\n    </nav>\n  </header>\n  <main>\n    <section id=\"about\">\n      <h1>Hi, I'm Asha</h1>\n      <img src=\"https://picsum.photos/seed/portrait/400/400\" alt=\"Asha smiling at the camera\" width=\"200\">\n      <p>I'm a <strong>beginner web developer</strong> who loves turning ideas into pages. I learn <em>one small step at a time</em>. Peek at my <a href=\"#skills\">skills</a> or <a href=\"#contact\">say hello</a>.</p>\n      <a href=\"about.html\">More about me</a>\n      <h2 id=\"skills\">Skills I'm learning</h2>\n      <ul>\n        <li><a href=\"https://developer.mozilla.org/en-US/docs/Web/HTML\" target=\"_blank\" rel=\"noopener\">HTML</a></li>\n        <li>CSS</li>\n        <li>Git and GitHub</li>\n        <li>JavaScript</li>\n      </ul>\n      <h3>My learning plan</h3>\n      <ol>\n        <li>Build pages with HTML</li>\n        <li>Style them with CSS</li>\n        <li>Make them interactive with JavaScript</li>\n      </ol>\n    </section>\n    <section id=\"projects\">\n      <h2>Projects</h2>\n      <article>\n        <h3>Task list app</h3>\n        <p>A to-do list that remembers your tasks. Coming later in this course!</p>\n        <a href=\"#\">View project</a>\n      </article>\n      <article>\n        <h3>This portfolio</h3>\n        <p>The site you are looking at, built line by line from scratch.</p>\n        <a href=\"#\">View project</a>\n      </article>\n      <article>\n        <h3>Recipe page</h3>\n        <p>My favourite chai recipe as a tidy, printable web page.</p>\n        <a href=\"#\">View project</a>\n      </article>\n    </section>\n    <section id=\"contact\">\n      <h2>Say hello</h2>\n      <p>Email me at <a href=\"mailto:asha@example.com\">asha@example.com</a></p>\n      <p>Or call me: <a href=\"tel:+15551234567\">+1 555 123 4567</a></p>\n      <p><a href=\"https://github.com\" target=\"_blank\" rel=\"noopener\">Find me on GitHub</a></p>\n    </section>\n  </main>\n  <footer>\n    <p>© 2026 Asha. Built from scratch. <a href=\"#\">Back to top</a></p>\n  </footer>\n</body>\n</html>\n",
     "styles.css": "nav {\n  display: flex;\n  justify-content: space-between;\n  padding: 16px 24px;\n  background: #f6f3ff;\n}\n\na {\n  color: #6d28d9;\n}\n",
     "about.html": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <meta name=\"description\" content=\"A little about Asha, a new web developer.\">\n  <title>About | Asha</title>\n  <link rel=\"stylesheet\" href=\"styles.css\">\n</head>\n<body>\n  <header>\n    <nav>\n      <a href=\"index.html\">Home</a>\n      <a href=\"index.html#projects\">Projects</a>\n      <a href=\"index.html#contact\">Contact</a>\n    </nav>\n  </header>\n  <main>\n    <h1>About me</h1>\n    <img src=\"https://picsum.photos/seed/desk/600/400\" alt=\"My desk with a laptop and a cup of chai\" width=\"300\">\n    <p>Hi! I'm learning to build websites, one day at a time.</p>\n    <h2>Fun facts</h2>\n    <ul>\n      <li>I drink too much chai</li>\n      <li>I name my plants</li>\n    </ul>\n  </main>\n  <footer>\n    <p>© 2026 Asha</p>\n  </footer>\n</body>\n</html>\n"
-  }
+  },
+  "practice": [
+    {
+      "id": "masthead",
+      "question": "In the newspaper analogy, which tag is the masthead with the site name and the nav?",
+      "options": [
+        "footer",
+        "main",
+        "header",
+        "article"
+      ],
+      "answer": 2,
+      "explain": "The header is the top bar: site name and main navigation. main holds the stories, articles are cut-out pieces, and the footer is the small print.",
+      "level": "easy",
+      "ask": "during"
+    },
+    {
+      "id": "footer-copyright",
+      "question": "Where does the copyright line usually go?",
+      "options": [
+        "header",
+        "footer",
+        "nav",
+        "main"
+      ],
+      "answer": 1,
+      "explain": "The footer is for small print, like copyright and a back to top link. Visitors scroll to the bottom expecting it.",
+      "level": "easy",
+      "ask": "recap"
+    },
+    {
+      "id": "main-unique",
+      "question": "Which tag holds the content that makes THIS page unique?",
+      "options": [
+        "main",
+        "header",
+        "footer",
+        "nav"
+      ],
+      "answer": 0,
+      "explain": "main is the content this page is really about. Screen readers offer a skip to main content jump that lands right there.",
+      "level": "easy",
+      "ask": "during"
+    },
+    {
+      "id": "div-soup",
+      "question": "This looks fine in the browser. What's the problem?",
+      "code": "<div class=\"top\">\n  <div class=\"links\">…</div>\n</div>\n<div class=\"content\">…</div>\n<div class=\"bottom\">…</div>",
+      "options": [
+        "Divs load more slowly",
+        "Divs can't be styled with CSS",
+        "Nothing, it's perfect",
+        "No box says what it is, so tools and teammates can't tell"
+      ],
+      "answer": 3,
+      "explain": "This is div soup. Divs work and can be styled, but they mean nothing. header, nav, main and footer say what each part is, for screen readers, search engines and teammates.",
+      "level": "medium",
+      "ask": "recap"
+    },
+    {
+      "id": "section-vs-article",
+      "question": "What's the difference between `section` and `article`?",
+      "options": [
+        "They are exactly the same",
+        "article is only for news websites",
+        "section is a chapter of the page; article stands on its own",
+        "section must contain an image"
+      ],
+      "answer": 2,
+      "explain": "A section is a chapter of this page, like Projects. An article makes sense on its own, like one project card you could share alone.",
+      "level": "medium"
+    },
+    {
+      "id": "card-heading-level",
+      "question": "Each card sits under the Projects `h2`. Which heading should the project name use?",
+      "code": "<section id=\"projects\">\n  <h2>Projects</h2>\n  <article>\n    <h?>Task list app</h?>\n  </article>\n</section>",
+      "options": [
+        "h1",
+        "h3",
+        "h5",
+        "h2"
+      ],
+      "answer": 1,
+      "explain": "The cards live one level below the Projects h2, so their titles are h3. Another h2 would make each card look like a new chapter, and h5 skips levels.",
+      "level": "medium",
+      "ask": "during"
+    },
+    {
+      "id": "one-main",
+      "question": "How many `main` elements should one page have?",
+      "options": [
+        "Exactly one",
+        "One per section",
+        "As many as you like",
+        "None, main is optional decoration"
+      ],
+      "answer": 0,
+      "explain": "main is the one area that makes this page unique. The skip to main content jump only works if there is exactly one.",
+      "level": "hard",
+      "ask": "recap"
+    },
+    {
+      "id": "contact-outside-main",
+      "question": "Which line is in the wrong place?",
+      "code": "<header>\n  <nav>…</nav>\n</header>\n<main>…</main>\n<section id=\"contact\">…</section>\n<footer>…</footer>",
+      "options": [
+        "Line 1",
+        "Line 2",
+        "Line 4",
+        "Line 5"
+      ],
+      "answer": 3,
+      "explain": "On a portfolio, contact is a main reason people visit, so its section belongs inside main. Here main closes on line 4, leaving contact stranded outside.",
+      "level": "hard"
+    }
+  ]
 }

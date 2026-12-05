@@ -1,0 +1,134 @@
+{
+  "subject": "css",
+  "id": "css-selectors-chapter",
+  "title": "CSS Selectors",
+  "order": 2,
+  "blurb": "How CSS points at exactly the elements you want to style.",
+  "topics": [
+    {
+      "id": "css-selectors-basics",
+      "title": "Selectors: element, class, id, universal and groups",
+      "covers": ["CSS Selectors", "Grouping Selectors"],
+      "level": "beginner",
+      "minutes": 10,
+      "day": 6,
+      "intro": "A selector is the part of a rule that says which elements to style. You can pick every paragraph, only elements with a certain class, one element with a unique id, or absolutely everything. And when several selectors need the same style, you can group them with commas.",
+      "analogy": {
+        "icon": "📣",
+        "title": "Announcements in the school hall",
+        "text": "\"Everyone, stand up!\" is the universal selector. \"All Class 7 students, stand up\" picks by type. \"Everyone in the cricket team\" is a class: any student can be in it, from any class. \"Roll number 23, stand up\" is an id: exactly one person. \"Cricket team and football team, come to the ground\" is a group."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "Who does each selector pick?",
+          "html": "<div class='g'><div class='row'><code class='s'>p</code><span class='a'>▶</span><span class='el on'>p</span><span class='el on'>p.note</span><span class='el'>h2</span><span class='el on'>p#top</span></div><div class='row'><code class='s'>.note</code><span class='a'>▶</span><span class='el'>p</span><span class='el on'>p.note</span><span class='el on'>h2.note</span><span class='el'>p#top</span></div><div class='row'><code class='s'>#top</code><span class='a'>▶</span><span class='el'>p</span><span class='el'>p.note</span><span class='el'>h2</span><span class='el on'>p#top</span></div><div class='row'><code class='s'>*</code><span class='a'>▶</span><span class='el on'>p</span><span class='el on'>p.note</span><span class='el on'>h2</span><span class='el on'>p#top</span></div><div class='row'><code class='s'>h1, h2</code><span class='a'>▶</span><span class='el on'>h1</span><span class='el on'>h2</span><span class='el'>p</span><span class='el'>li</span></div></div>",
+          "css": "body{margin:0;font:14px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.g{background:#fff;border-radius:16px;padding:14px 18px;box-shadow:0 4px 14px #7c5cff22}.row{display:flex;align-items:center;gap:8px;margin:7px 0}.s{width:70px;font:700 15px ui-monospace,monospace;color:#5b3fd6;background:#efe9ff;border-radius:8px;padding:4px 8px;text-align:center}.a{color:#ffb547}.el{font:12px ui-monospace,monospace;padding:5px 10px;border-radius:8px;border:2px dashed #ddd;color:#aaa;min-width:54px;text-align:center}.el.on{border:2px solid #22c3a6;background:#d6f7f0;color:#0f7f6b;font-weight:700}",
+          "caption": "Teal boxes are the elements each selector styles.",
+          "height": 260
+        },
+        {
+          "kind": "table",
+          "heading": "The five basic selectors",
+          "columns": ["Selector", "Example", "Picks"],
+          "rows": [
+            ["Element (type)", "p", "every <p> on the page"],
+            ["Class", ".note", "every element with class=\"note\""],
+            ["Id", "#top", "the one element with id=\"top\""],
+            ["Universal", "*", "every element"],
+            ["Group", "h1, h2, h3", "all h1s, h2s and h3s"]
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "Element, class and id together",
+          "html": "<h2 id=\"title\">Class 7 results</h2>\n<p>Asha: 92</p>\n<p class=\"star\">Ravi: 99</p>\n<p>Meera: 88</p>\n<p class=\"star\">Kabir: 97</p>",
+          "css": "p {\n  font-family: system-ui;\n}\n\n.star {\n  color: #c2410c;\n  font-weight: bold;\n}\n\n#title {\n  color: #7c5cff;\n}",
+          "explain": "p styles all four paragraphs. .star (dot = class) adds orange bold to the two toppers. #title (hash = id) targets the one heading.",
+          "notes": [
+            { "line": 1, "text": "id=\"title\" matches #title" },
+            { "line": 3, "text": "class=\"star\" matches .star" }
+          ]
+        },
+        {
+          "kind": "text",
+          "heading": "Class or id?",
+          "body": "A class is a label you can stick on as many elements as you like, and one element can wear several: `class=\"star big\"`. Use classes for nearly all your styling.\n\nAn id must be unique: only one element per page can have `id=\"title\"`. It's great for links that jump to a spot (`href=\"#title\"`) and for JavaScript, but too strong and too single-use for everyday styling."
+        },
+        {
+          "kind": "example",
+          "heading": "Grouping: one style, many selectors",
+          "html": "<h1>Priya's Blog</h1>\n<h2>My trip to Goa</h2>\n<h3>Day one</h3>\n<p>Beach, then more beach.</p>",
+          "css": "h1, h2, h3 {\n  font-family: system-ui;\n  color: #0f7f6b;\n  margin: 6px 0;\n}\n\np {\n  font-family: Georgia, serif;\n}",
+          "explain": "The comma means \"and\". Instead of writing the same three declarations three times, one grouped rule styles all the headings.",
+          "notes": [
+            { "line": 1, "text": "All three headings get the group style" }
+          ]
+        },
+        {
+          "kind": "compare",
+          "heading": "Repeating vs grouping",
+          "left": { "label": "Repeated", "code": "h1 { color: teal; }\nh2 { color: teal; }\nh3 { color: teal; }", "note": "Change the colour and you edit three places." },
+          "right": { "label": "Grouped", "code": "h1, h2, h3 {\n  color: teal;\n}", "note": "One place to change. Shorter and safer." }
+        },
+        {
+          "kind": "example",
+          "heading": "The universal selector",
+          "html": "<h2>Arjun's list</h2>\n<ul>\n  <li>Bat</li>\n  <li>Ball</li>\n</ul>",
+          "css": "* {\n  font-family: system-ui;\n  color: #5b3fd6;\n}",
+          "explain": "* matches everything: the heading, the list and each item. It's often used for page-wide resets like `* { box-sizing: border-box; }`."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "Ids are like roll numbers: give two students the same one and the attendance register gets very confused. The browser won't stop you, but your JavaScript will pick the wrong kid."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "star {\n  color: orange;\n}",
+          "right": ".star {\n  color: orange;\n}",
+          "why": "Without the dot, CSS looks for a <star> tag, which doesn't exist. Classes need a dot, ids need a hash."
+        },
+        {
+          "wrong": "<p class=\".star\">Ravi</p>",
+          "right": "<p class=\"star\">Ravi</p>",
+          "why": "The dot belongs only in the CSS selector. In the HTML attribute you write the plain name."
+        },
+        {
+          "wrong": "h1 h2 {\n  color: teal;\n}",
+          "right": "h1, h2 {\n  color: teal;\n}",
+          "why": "Without the comma it means \"an h2 inside an h1\", a completely different selector that matches nothing here."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Which selector targets every element with class=\"menu\"?",
+          "options": ["menu", "#menu", ".menu", "*menu"],
+          "answer": 2,
+          "explain": "A dot means class. A hash would mean id."
+        },
+        {
+          "question": "What does this rule style?",
+          "code": "h2, .intro, #footer {\n  color: gray;\n}",
+          "options": ["Only h2 elements inside .intro", "All h2s, everything with class intro, and the element with id footer", "Nothing, commas aren't allowed", "Only the footer"],
+          "answer": 1,
+          "explain": "Commas group selectors, so the style applies to each of them separately."
+        },
+        {
+          "question": "How many elements on a page should share one id?",
+          "options": ["As many as you like", "Exactly one", "Two at most", "Only headings"],
+          "answer": 1,
+          "explain": "An id is unique. For styling many elements, use a class."
+        }
+      ],
+      "tryIt": {
+        "task": "Give the two veg dishes class=\"veg\" and colour .veg green. Then group h1 and h2 in one rule so both use the purple colour.",
+        "html": "<h1>Kabir's Menu</h1>\n<h2>Mains</h2>\n<p>Paneer tikka</p>\n<p>Chicken curry</p>\n<p>Dal makhani</p>",
+        "css": "h1 {\n  color: #7c5cff;\n}\n\np {\n  font-family: system-ui;\n}"
+      },
+      "remember": "tag for all, .class for a group, #id for one, * for everyone, commas to share.",
+      "related": ["css-syntax", "css-add-css"]
+    }
+  ]
+}

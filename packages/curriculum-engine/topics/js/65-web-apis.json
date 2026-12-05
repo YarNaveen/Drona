@@ -1,0 +1,437 @@
+{
+  "subject": "js",
+  "id": "js-web-apis",
+  "title": "JS Web APIs",
+  "order": 65,
+  "blurb": "Superpowers the browser lends your code: location, storage, background workers and more.",
+  "topics": [
+    {
+      "id": "js-api-intro",
+      "title": "What is a Web API?",
+      "covers": ["APIs Intro"],
+      "level": "beginner",
+      "minutes": 6,
+      "intro": "JavaScript on its own can do maths, text and logic. Everything else, like finding where you are, saving data or drawing pictures, comes from tools the browser hands you. Those tools are called Web APIs, and you use them by calling ready-made objects like navigator, localStorage and fetch.",
+      "analogy": {
+        "icon": "🧰",
+        "title": "A hotel front desk",
+        "text": "You are a guest (your code). You can't walk into the kitchen or the locker room yourself. But you can ask the front desk: \"Store my bag\", \"Call a taxi\", \"What's the Wi-Fi?\" The desk is the API: a set of polite requests the hotel promises to handle for you."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "Your code asks, the browser does",
+          "html": "<div class='w'><div class='me'>🧑‍💻 Your JavaScript</div><div class='arr'>asks ▶</div><div class='br'><div class='bt'>🌐 The browser's toolbox (Web APIs)</div><div class='g'><span class='a'>📍 Geolocation</span><span class='b'>💾 Web Storage</span><span class='c'>📡 Fetch</span><span class='d'>👷 Web Workers</span><span class='a'>🎨 Canvas</span><span class='b'>🔊 Audio</span><span class='c'>📋 Clipboard</span><span class='d'>🖱️ Pointer</span></div></div></div>",
+          "css": "body{margin:0;font:14px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.w{display:flex;align-items:center;gap:12px}.me{background:#7c5cff;color:#fff;padding:14px 16px;border-radius:14px;font-weight:700}.arr{font-weight:700;color:#7c5cff}.br{background:#fff;border:3px dashed #22c3a6;border-radius:14px;padding:12px}.bt{font-weight:700;color:#129b84;margin-bottom:8px}.g{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}.g span{padding:6px 10px;border-radius:8px;font-size:13px}.a{background:#e8f0ff}.b{background:#ffe7a8}.c{background:#d8f7ef}.d{background:#ffe0e7}",
+          "caption": "JavaScript is the language. Web APIs are the extra tools the browser gives it.",
+          "height": 240
+        },
+        {
+          "kind": "text",
+          "heading": "API means a menu of requests",
+          "body": "API stands for Application Programming Interface. Scary name, simple idea: a list of things you are allowed to ask for, and how to ask.\n\nWeb APIs are built into the browser, so you don't install anything. Some live on `window` (like `localStorage`), some on `navigator` (like `navigator.geolocation`), and some are plain functions (like `fetch`).\n\nThere are also third-party APIs on the internet, like a weather service you call with fetch. Same idea, but the front desk is on someone else's server."
+        },
+        {
+          "kind": "example",
+          "heading": "Ask the browser what it can do",
+          "js": "// Feature detection: check before you use\nconsole.log('Geolocation?', 'geolocation' in navigator);\nconsole.log('Fetch?', typeof fetch === 'function');\nconsole.log('Workers?', typeof Worker === 'function');\nconsole.log('Clipboard?', 'clipboard' in navigator);\nconsole.log('Language:', navigator.language);",
+          "explain": "Each line checks whether a tool exists before using it. Old or unusual browsers might lack one, and checking first lets you show a friendly message instead of crashing.",
+          "notes": [
+            { "line": 2, "text": "'x' in obj checks if obj has x" },
+            { "line": 6, "text": "Some APIs just give information" }
+          ]
+        },
+        {
+          "kind": "table",
+          "heading": "Popular Web APIs",
+          "columns": ["API", "Where you find it", "What it does"],
+          "rows": [
+            ["Geolocation", "navigator.geolocation", "finds the user's position (with permission)"],
+            ["Web Storage", "localStorage, sessionStorage", "saves small text data in the browser"],
+            ["Fetch", "fetch()", "gets data from a server"],
+            ["Web Workers", "new Worker()", "runs heavy code in the background"],
+            ["Canvas", "canvas.getContext('2d')", "draws shapes and pictures"],
+            ["Pointer / Mouse", "addEventListener('pointerdown')", "reacts to mouse, pen and touch"],
+            ["Constraint Validation", "input.checkValidity()", "checks form inputs"]
+          ]
+        },
+        {
+          "kind": "note",
+          "tone": "tip",
+          "text": "Some APIs need the user's permission (location, camera, notifications) and only work on https pages. The browser shows a pop-up and the user decides. Always plan for \"no\"."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "document, console and setTimeout are Web APIs too. You have been using APIs since your very first console.log, you just didn't know it had a fancy name."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "navigator.geolocation.getCurrentPosition(show);",
+          "right": "if ('geolocation' in navigator) {\n  navigator.geolocation.getCurrentPosition(show, oops);\n} else {\n  console.log('No location support');\n}",
+          "why": "Not every browser has every API, and users can say no. Check first and handle the failure."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "What is a Web API?",
+          "options": ["A new programming language", "A tool built into the browser that your JavaScript can call", "A type of HTML tag", "A paid online service only"],
+          "answer": 1,
+          "explain": "Web APIs like fetch, localStorage and geolocation come with the browser. JavaScript uses them."
+        },
+        {
+          "question": "How do you check whether the browser supports geolocation?",
+          "options": ["'geolocation' in navigator", "navigator.has(geolocation)", "geolocation.exists()", "You can't check"],
+          "answer": 0,
+          "explain": "The in operator tells you if navigator has a geolocation property."
+        }
+      ],
+      "tryIt": {
+        "task": "Add two more checks: is 'serviceWorker' in navigator, and does window have 'indexedDB'? Print the screen width too (screen.width).",
+        "js": "console.log('Geolocation?', 'geolocation' in navigator);\nconsole.log('Fetch?', typeof fetch === 'function');\n// add your checks here\n"
+      },
+      "remember": "JavaScript is the language; Web APIs are the browser's toolbox it can borrow from.",
+      "related": ["js-api-geolocation", "js-api-storage", "js-api-worker"]
+    },
+    {
+      "id": "js-api-geolocation",
+      "title": "Geolocation: where am I?",
+      "covers": ["API Geolocation"],
+      "level": "intermediate",
+      "minutes": 8,
+      "intro": "The Geolocation API tells your page the user's latitude and longitude, so a map can centre on them or a shop finder can show the nearest store. Because location is private, the browser always asks the user first, and your code must handle a \"no\".",
+      "analogy": {
+        "icon": "🛺",
+        "title": "Telling the auto driver where you are",
+        "text": "An app asks \"Where should the auto pick you up?\" You can share your location or refuse. If you share, it gets two numbers (latitude and longitude). If you refuse, it has to ask you to type the address instead. Your code needs both paths."
+      },
+      "sections": [
+        {
+          "kind": "steps",
+          "heading": "What happens when you ask",
+          "items": [
+            { "label": "Your code calls getCurrentPosition(success, error)", "detail": "Two callbacks: one for yes, one for trouble." },
+            { "label": "The browser shows a permission pop-up", "detail": "\"This site wants to know your location. Allow / Block\"" },
+            { "label": "The device works out the position", "detail": "GPS, Wi-Fi or the network. This can take a few seconds." },
+            { "label": "success(position) runs", "detail": "position.coords.latitude and longitude hold the answer." },
+            { "label": "Or error(err) runs", "detail": "The user said no, or the position wasn't available." }
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "Find me (with a backup)",
+          "html": "<button id=\"find\">📍 Find me</button>\n<p id=\"out\">Press the button.</p>",
+          "js": "const out = document.querySelector('#out');\n\nfunction show(lat, lon, note) {\n  out.textContent = `Lat ${lat.toFixed(2)}, Lon ${lon.toFixed(2)} ${note}`;\n}\n\ndocument.querySelector('#find').onclick = () => {\n  out.textContent = 'Asking the browser...';\n  if (!('geolocation' in navigator)) {\n    show(18.52, 73.86, '(pretend: Pune)');\n    return;\n  }\n  navigator.geolocation.getCurrentPosition(\n    (pos) => show(pos.coords.latitude, pos.coords.longitude, '(real!)'),\n    (err) => {\n      console.log('Location failed:', err.message);\n      show(18.52, 73.86, '(pretend: Pune)');\n    },\n    { timeout: 5000 }\n  );\n};",
+          "explain": "This preview runs in a locked-down frame, so the browser will most likely refuse. That's a perfect demo: the error callback runs and we fall back to a pretend position in Pune. On a real https page the user would see a permission pop-up.",
+          "notes": [
+            { "line": 1, "text": "One button starts the request" },
+            { "line": 2, "text": "The result appears here" }
+          ]
+        },
+        {
+          "kind": "table",
+          "heading": "What's inside position.coords",
+          "columns": ["Property", "Meaning"],
+          "rows": [
+            ["latitude", "north/south position in degrees"],
+            ["longitude", "east/west position in degrees"],
+            ["accuracy", "how sure it is, in metres"],
+            ["altitude", "height above sea level (often null)"],
+            ["speed", "metres per second if moving (often null)"]
+          ]
+        },
+        {
+          "kind": "table",
+          "heading": "The three methods",
+          "columns": ["Method", "Does"],
+          "rows": [
+            ["getCurrentPosition(ok, err, options)", "asks once"],
+            ["watchPosition(ok, err, options)", "keeps reporting as the user moves; returns an id"],
+            ["clearWatch(id)", "stops watching"]
+          ]
+        },
+        {
+          "kind": "visual",
+          "heading": "Two numbers pin you on the globe",
+          "html": "<div class='m'><div class='lat'>latitude ▲▼ north / south</div><div class='lon'>longitude ◀▶ east / west</div><div class='pin'>📍<b>18.52, 73.86</b><i>Pune</i></div></div>",
+          "css": "body{margin:0;font:14px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.m{position:relative;width:320px;height:180px;border-radius:16px;background:repeating-linear-gradient(0deg,#e8f0ff 0 29px,#cfdcff 29px 30px),#e8f0ff;overflow:hidden;border:2px solid #7c5cff}.m:after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 39px,#cfdcff 39px 40px)}.lat,.lon{position:absolute;z-index:2;font:600 12px system-ui;padding:4px 8px;border-radius:8px}.lat{left:8px;top:8px;background:#ffe7a8}.lon{right:8px;bottom:8px;background:#d8f7ef}.pin{position:absolute;z-index:2;left:150px;top:60px;font-size:28px;display:flex;flex-direction:column;align-items:center}.pin b{font-size:12px;background:#ff6b8b;color:#fff;padding:2px 6px;border-radius:6px}.pin i{font-size:12px;color:#555}",
+          "caption": "Latitude says how far north, longitude says how far east."
+        },
+        {
+          "kind": "note",
+          "tone": "warn",
+          "text": "Geolocation only works on secure pages (https or localhost) and only after the user allows it. Never assume you'll get a position. Always write the error callback."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "Your laptop has no GPS chip, yet it often knows your street. It guesses from nearby Wi-Fi networks, like recognising a neighbourhood by the shop names."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "const pos = navigator.geolocation.getCurrentPosition();\nconsole.log(pos.coords.latitude);",
+          "right": "navigator.geolocation.getCurrentPosition((pos) => {\n  console.log(pos.coords.latitude);\n}, (err) => console.log(err.message));",
+          "why": "Finding the position takes time, so the method doesn't return it. It calls your function later with the answer."
+        },
+        {
+          "wrong": "getCurrentPosition(show);",
+          "right": "getCurrentPosition(show, showError);",
+          "why": "If the user blocks location and there's no error callback, nothing happens at all and the page looks broken."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Where is the latitude found?",
+          "options": ["position.latitude", "position.coords.latitude", "navigator.latitude", "coords.lat"],
+          "answer": 1,
+          "explain": "The success callback gets a position object; the numbers live in position.coords."
+        },
+        {
+          "question": "Which method keeps updating as the user walks?",
+          "options": ["getCurrentPosition", "watchPosition", "trackPosition", "setInterval"],
+          "answer": 1,
+          "explain": "watchPosition calls your function every time the position changes. Stop it with clearWatch(id)."
+        },
+        {
+          "question": "Why pass a second callback?",
+          "options": ["It's required for syntax", "To handle the user saying no or the position failing", "To make it faster", "To get altitude"],
+          "answer": 1,
+          "explain": "The error callback runs when permission is denied, it times out, or the position is unavailable."
+        }
+      ],
+      "tryIt": {
+        "task": "Also show pos.coords.accuracy in metres when it works. In the error callback, print err.code too (1 = denied, 2 = unavailable, 3 = timeout).",
+        "html": "<button id=\"find\">📍 Find me</button>\n<p id=\"out\"></p>",
+        "js": "const out = document.querySelector('#out');\ndocument.querySelector('#find').onclick = () => {\n  navigator.geolocation.getCurrentPosition(\n    (pos) => { out.textContent = pos.coords.latitude + ', ' + pos.coords.longitude; },\n    (err) => { out.textContent = 'No luck: ' + err.message; }\n  );\n};"
+      },
+      "remember": "Ask with getCurrentPosition(success, error), and always be ready for a \"no\".",
+      "related": ["js-api-intro", "js-async-callbacks"]
+    },
+    {
+      "id": "js-api-storage",
+      "title": "Web Storage: localStorage and sessionStorage",
+      "covers": ["API Web Storage"],
+      "level": "beginner",
+      "minutes": 10,
+      "day": 25,
+      "intro": "Web Storage lets your page remember things after a refresh: a name, a theme choice, a to-do list. localStorage keeps data until you delete it; sessionStorage forgets when the tab closes. Both store text only, as key and value pairs.",
+      "analogy": {
+        "icon": "🔐",
+        "title": "Lockers at the station",
+        "text": "localStorage is a locker you rent forever: put your bag in, come back next week, it's still there. sessionStorage is the cloakroom at a wedding: you get your stuff back while the event lasts, but once you leave, it's cleared. Each locker has a label (the key) and holds one bag (the value)."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "Two kinds of lockers",
+          "html": "<div class='w'><div class='box l'><b>localStorage</b><div class='k'><span>theme</span><span>\"dark\"</span></div><div class='k'><span>name</span><span>\"Asha\"</span></div><i>Stays after closing the browser</i></div><div class='box s'><b>sessionStorage</b><div class='k'><span>step</span><span>\"2\"</span></div><i>Gone when the tab closes</i></div></div>",
+          "css": "body{margin:0;font:14px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.w{display:flex;gap:16px}.box{background:#fff;border-radius:14px;padding:12px;width:190px;border:3px solid}.l{border-color:#7c5cff}.s{border-color:#ffb547}.box b{display:block;font:700 14px ui-monospace,monospace;margin-bottom:8px}.k{display:flex;justify-content:space-between;font:13px ui-monospace,monospace;background:#f3efff;border-radius:8px;padding:6px 8px;margin-bottom:6px}.s .k{background:#fff3d6}.k span:first-child{color:#7c5cff;font-weight:700}.s .k span:first-child{color:#b07400}.box i{font-size:12px;color:#555}",
+          "caption": "Same methods, different lifetime. Keys and values are always strings."
+        },
+        {
+          "kind": "table",
+          "heading": "The whole API is five methods",
+          "columns": ["Method", "Does", "Example"],
+          "rows": [
+            ["setItem(key, value)", "saves a value", "localStorage.setItem('name', 'Asha')"],
+            ["getItem(key)", "reads it (null if missing)", "localStorage.getItem('name')"],
+            ["removeItem(key)", "deletes one", "localStorage.removeItem('name')"],
+            ["clear()", "deletes everything for this site", "localStorage.clear()"],
+            ["length", "how many items", "localStorage.length"]
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "Save, load and clear a name",
+          "html": "<input id=\"name\" placeholder=\"Your name\">\n<button id=\"save\">Save</button>\n<button id=\"load\">Load</button>\n<button id=\"clear\">Clear</button>\n<p id=\"out\">Nothing loaded yet.</p>",
+          "js": "// This preview blocks real storage, so we fall back to a pretend one\nlet store;\ntry {\n  localStorage.setItem('test', '1');\n  store = localStorage;\n} catch (e) {\n  const box = {};\n  store = {\n    setItem: (k, v) => { box[k] = String(v); },\n    getItem: (k) => (k in box ? box[k] : null),\n    removeItem: (k) => { delete box[k]; }\n  };\n  console.log('Real storage is blocked here, using a pretend locker.');\n}\nconst $ = (s) => document.querySelector(s);\n$('#save').onclick = () => {\n  store.setItem('name', $('#name').value);\n  $('#out').textContent = 'Saved!';\n};\n$('#load').onclick = () => {\n  $('#out').textContent = 'Loaded: ' + store.getItem('name');\n};\n$('#clear').onclick = () => {\n  store.removeItem('name');\n  $('#out').textContent = 'Cleared.';\n};",
+          "explain": "The preview frame is sandboxed, so the browser refuses real localStorage. The try/catch notices and swaps in a tiny pretend locker with the same methods, so the buttons still work (until you reload). On your own page, real localStorage keeps the name even after closing the browser.",
+          "notes": [
+            { "line": 1, "text": "Type a name here" },
+            { "line": 2, "text": "setItem saves it" },
+            { "line": 3, "text": "getItem reads it back" },
+            { "line": 4, "text": "removeItem deletes it" }
+          ]
+        },
+        {
+          "kind": "compare",
+          "heading": "Objects and arrays need JSON",
+          "left": {
+            "label": "Wrong",
+            "code": "const tasks = ['Buy milk', 'Study'];\nlocalStorage.setItem('tasks', tasks);\n// stored: \"Buy milk,Study\"\nlocalStorage.getItem('tasks').length; // 13, a string!",
+            "note": "Storage turns everything into a string. Arrays get squashed and objects become \"[object Object]\"."
+          },
+          "right": {
+            "label": "Right",
+            "code": "const tasks = ['Buy milk', 'Study'];\nlocalStorage.setItem('tasks', JSON.stringify(tasks));\n\nconst back = JSON.parse(localStorage.getItem('tasks'));\nback.length; // 2",
+            "note": "JSON.stringify packs it into text; JSON.parse unpacks it into a real array again."
+          }
+        },
+        {
+          "kind": "example",
+          "heading": "Saving a list with JSON",
+          "js": "// A pretend locker (real storage is blocked in this preview)\nconst box = {};\nconst store = {\n  setItem: (k, v) => { box[k] = String(v); },\n  getItem: (k) => (k in box ? box[k] : null)\n};\n\nconst tasks = [{ text: 'Revise maths', done: false }];\nstore.setItem('tasks', JSON.stringify(tasks));\nconsole.log('Stored text:', store.getItem('tasks'));\n\nconst loaded = JSON.parse(store.getItem('tasks')) || [];\nloaded.push({ text: 'Call Ravi', done: true });\nconsole.log('Now we have', loaded.length, 'tasks');",
+          "explain": "This is exactly how the day 25 task list remembers tasks. The `|| []` gives an empty list the very first time, when nothing is saved yet."
+        },
+        {
+          "kind": "note",
+          "tone": "warn",
+          "text": "Never store passwords or secret tokens in localStorage. Any script on the page can read it. It's for preferences and small app data, about 5 MB per site."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "Open DevTools, go to Application, then Local Storage, and you can peek inside any site's lockers. Some sites keep surprisingly funny things in there."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "localStorage.setItem('user', { name: 'Asha' });",
+          "right": "localStorage.setItem('user', JSON.stringify({ name: 'Asha' }));",
+          "why": "Without JSON.stringify you save the useless text \"[object Object]\"."
+        },
+        {
+          "wrong": "const count = localStorage.getItem('count') + 1; // \"51\"",
+          "right": "const count = Number(localStorage.getItem('count')) + 1; // 6",
+          "why": "Values come back as strings, so + glues text. Convert with Number() first."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Which storage is cleared when the tab closes?",
+          "options": ["localStorage", "sessionStorage", "Both", "Neither"],
+          "answer": 1,
+          "explain": "sessionStorage lasts for one tab session. localStorage stays until removed."
+        },
+        {
+          "question": "What does getItem return for a key that was never saved?",
+          "options": ["undefined", "\"\"", "null", "It throws an error"],
+          "answer": 2,
+          "explain": "A missing key gives null. That's why code often writes getItem('x') || defaultValue."
+        },
+        {
+          "question": "How do you save an array so it comes back as an array?",
+          "code": "const scores = [92, 85];",
+          "options": ["setItem('s', scores)", "setItem('s', JSON.stringify(scores))", "setItem('s', scores.toString())", "setItem('s', [scores])"],
+          "answer": 1,
+          "explain": "Stringify on the way in, JSON.parse on the way out."
+        }
+      ],
+      "tryIt": {
+        "task": "Make a visit counter: read 'visits', turn it into a number (start at 0), add 1, save it and print it. Click Run several times.",
+        "js": "const box = {};\nconst store = {\n  setItem: (k, v) => { box[k] = String(v); },\n  getItem: (k) => (k in box ? box[k] : null)\n};\n// read, add one, save, print\n"
+      },
+      "remember": "Storage keeps strings only: stringify going in, parse coming out.",
+      "related": ["js-json-parse-stringify", "js-project-todo", "js-bom-cookies"]
+    },
+    {
+      "id": "js-api-worker",
+      "title": "Web Workers: a helper in the back room",
+      "covers": ["API Web Worker"],
+      "level": "advanced",
+      "minutes": 10,
+      "intro": "JavaScript does one thing at a time on the page. A huge calculation freezes buttons and scrolling until it finishes. A Web Worker runs that heavy code on a separate thread, so the page stays smooth, and the two talk by sending messages.",
+      "analogy": {
+        "icon": "👨‍🍳",
+        "title": "The cashier and the cook",
+        "text": "A small tea stall has one person doing everything. While they fry 100 samosas, nobody can pay. Hire a cook for the back room and the cashier keeps serving customers. They pass notes through the window: \"100 samosas please\" and later \"done!\". The cook can't touch the counter, only send notes."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "Two threads, talking with messages",
+          "html": "<div class='w'><div class='t main'><b>Main thread</b><span>buttons, clicks, DOM</span><span>stays responsive 😀</span></div><div class='msgs'><div class='m1'>postMessage(5e7) ▶</div><div class='m2'>◀ postMessage(sum)</div></div><div class='t wk'><b>Worker thread</b><span>heavy maths</span><span>no DOM access 🚫</span></div></div>",
+          "css": "body{margin:0;font:14px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.w{display:flex;align-items:center;gap:10px}.t{display:flex;flex-direction:column;gap:6px;padding:14px;border-radius:14px;width:150px;background:#fff;border:3px solid}.t b{font-size:15px}.t span{font-size:12px;background:#f3efff;border-radius:6px;padding:4px 6px}.main{border-color:#7c5cff}.wk{border-color:#22c3a6}.wk span{background:#d8f7ef}.msgs{display:flex;flex-direction:column;gap:14px;font:600 12px ui-monospace,monospace}.m1{color:#7c5cff}.m2{color:#129b84}",
+          "caption": "The worker does the hard part and sends back only the answer."
+        },
+        {
+          "kind": "steps",
+          "heading": "Using a worker",
+          "items": [
+            { "label": "Create it: new Worker('worker.js')", "detail": "Its code lives in its own file (or a Blob URL)." },
+            { "label": "Send a job: worker.postMessage(data)", "detail": "Data is copied over, not shared." },
+            { "label": "Inside the worker: onmessage = (e) => { ... }", "detail": "e.data is what you sent." },
+            { "label": "Worker replies: postMessage(result)", "detail": "Sends the answer back." },
+            { "label": "Page listens: worker.onmessage = (e) => ...", "detail": "Update the screen with e.data." },
+            { "label": "Done for good? worker.terminate()", "detail": "Frees the thread." }
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "Add up 50 million numbers without freezing",
+          "html": "<button id=\"go\">Start big sum</button>\n<button id=\"ping\">Am I frozen?</button>\n<p id=\"out\">Ready.</p>\n<p id=\"clicks\">Clicks: 0</p>",
+          "js": "const workerCode = `\n  onmessage = (e) => {\n    let sum = 0;\n    for (let i = 1; i <= e.data; i++) sum += i;\n    postMessage(sum);\n  };\n`;\nconst out = document.querySelector('#out');\nlet clicks = 0;\ndocument.querySelector('#ping').onclick = () => {\n  document.querySelector('#clicks').textContent = 'Clicks: ' + ++clicks;\n};\ndocument.querySelector('#go').onclick = () => {\n  try {\n    const blob = new Blob([workerCode], { type: 'text/javascript' });\n    const worker = new Worker(URL.createObjectURL(blob));\n    out.textContent = 'Worker is counting... try the other button!';\n    worker.onmessage = (e) => {\n      out.textContent = 'Worker says: ' + e.data.toLocaleString();\n      worker.terminate();\n    };\n    worker.onerror = () => { out.textContent = 'This preview blocked the worker.'; };\n    worker.postMessage(50000000);\n  } catch (err) {\n    out.textContent = 'Workers are blocked in this preview: ' + err.message;\n  }\n};",
+          "explain": "Normally the worker code sits in its own file. Here we build that file in memory with a Blob so the example fits on one page. Click Start, then click \"Am I frozen?\" quickly: the counter keeps going because the sum runs in the back room. If this preview frame refuses workers, you'll see a message instead.",
+          "notes": [
+            { "line": 1, "text": "Hands the job to the worker" },
+            { "line": 2, "text": "Proves the page isn't frozen" }
+          ]
+        },
+        {
+          "kind": "table",
+          "heading": "Worker cheat sheet",
+          "columns": ["Code", "Where", "Does"],
+          "rows": [
+            ["new Worker(url)", "page", "starts a worker"],
+            ["worker.postMessage(x)", "page", "sends x to the worker"],
+            ["worker.onmessage", "page", "receives the worker's replies"],
+            ["onmessage / self.onmessage", "worker", "receives jobs"],
+            ["postMessage(x)", "worker", "sends x back"],
+            ["worker.terminate()", "page", "stops it immediately"]
+          ]
+        },
+        {
+          "kind": "note",
+          "tone": "warn",
+          "text": "Workers cannot touch the page: no document, no querySelector, no alert. They compute and send results back; the main thread updates the screen."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "Photo editors, chess engines and spreadsheet apps on the web all use workers. Next time a site stays smooth while doing heavy work, there's probably a cook in the back room."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "// inside worker.js\ndocument.querySelector('#out').textContent = sum;",
+          "right": "// inside worker.js\npostMessage(sum);\n// on the page\nworker.onmessage = (e) => { out.textContent = e.data; };",
+          "why": "There is no document inside a worker. Send the result back and let the page show it."
+        },
+        {
+          "wrong": "const result = worker.postMessage(10);",
+          "right": "worker.onmessage = (e) => console.log(e.data);\nworker.postMessage(10);",
+          "why": "postMessage returns nothing. The answer arrives later as a message event."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Why use a Web Worker?",
+          "options": ["To style the page", "To run heavy code without freezing the page", "To store data", "To make fetch faster"],
+          "answer": 1,
+          "explain": "A worker runs on a separate thread, so the main thread stays free for clicks and drawing."
+        },
+        {
+          "question": "How does a worker send a result back?",
+          "options": ["return result", "postMessage(result)", "document.write(result)", "worker.send(result)"],
+          "answer": 1,
+          "explain": "Workers and pages talk only through postMessage and onmessage."
+        },
+        {
+          "question": "Which of these can a worker NOT use?",
+          "options": ["Loops", "Maths", "document.querySelector", "postMessage"],
+          "answer": 2,
+          "explain": "Workers have no access to the DOM."
+        }
+      ],
+      "tryIt": {
+        "task": "Change the worker so it counts how many numbers from 1 to e.data are divisible by 7, and send that back instead.",
+        "html": "<button id=\"go\">Count</button>\n<p id=\"out\"></p>",
+        "js": "const code = `onmessage = (e) => {\n  let sum = 0;\n  for (let i = 1; i <= e.data; i++) sum += i;\n  postMessage(sum);\n};`;\ndocument.querySelector('#go').onclick = () => {\n  try {\n    const w = new Worker(URL.createObjectURL(new Blob([code])));\n    w.onmessage = (e) => { document.querySelector('#out').textContent = e.data; };\n    w.postMessage(1000000);\n  } catch (err) {\n    document.querySelector('#out').textContent = 'Blocked here: ' + err.message;\n  }\n};"
+      },
+      "remember": "Heavy work goes to a worker; the page and worker only pass notes with postMessage.",
+      "related": ["js-async-intro", "js-api-intro"]
+    }
+  ]
+}

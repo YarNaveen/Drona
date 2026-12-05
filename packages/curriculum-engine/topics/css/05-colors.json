@@ -1,0 +1,349 @@
+{
+  "subject": "css",
+  "id": "css-colors-chapter",
+  "title": "CSS Colors",
+  "order": 5,
+  "blurb": "Names, RGB, HEX and HSL: four ways to say exactly which colour you mean.",
+  "topics": [
+    {
+      "id": "css-colors",
+      "title": "Colours in CSS: where they go and how to write them",
+      "covers": ["CSS Colors"],
+      "level": "beginner",
+      "minutes": 7,
+      "day": 9,
+      "intro": "Colour is the fastest way to give a page personality. In CSS you can colour text, backgrounds and borders, and you can write the colour itself in several ways: a name like tomato, or a precise code in RGB, HEX or HSL.",
+      "analogy": {
+        "icon": "🎨",
+        "title": "Asking for paint at the hardware shop",
+        "text": "You can say \"sky blue please\" and get something close. Or you can read out the exact code from the colour card, and get the same shade every single time. CSS colour names are the \"sky blue please\"; RGB, HEX and HSL are the exact codes on the card."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "One colour, four ways to write it",
+          "html": "<div class='w'><div class='sw'></div><div class='list'><div class='r'><b>name</b><code>tomato</code></div><div class='r'><b>RGB</b><code>rgb(255, 99, 71)</code></div><div class='r'><b>HEX</b><code>#ff6347</code></div><div class='r'><b>HSL</b><code>hsl(9, 100%, 64%)</code></div></div></div>",
+          "css": "body{margin:0;font:14px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.w{display:flex;align-items:center;gap:18px;background:#fff;padding:16px 20px;border-radius:18px;box-shadow:0 4px 14px #7c5cff22}.sw{width:110px;height:110px;border-radius:20px;background:tomato;box-shadow:inset 0 0 0 4px #fff8}.r{display:flex;gap:10px;align-items:center;margin:6px 0}.r b{width:46px;font-size:12px;color:#5b3fd6;text-transform:uppercase}.r code{font:14px ui-monospace,monospace;background:#fff0ec;color:#b8321b;padding:4px 10px;border-radius:8px}",
+          "caption": "All four lines produce exactly the same tomato red.",
+          "height": 220
+        },
+        {
+          "kind": "example",
+          "heading": "Text, background and border colours",
+          "html": "<div class=\"card\">\n  <h2>Asha's Sweet Shop</h2>\n  <p>Ladoos, jalebis and barfi.</p>\n</div>",
+          "css": ".card {\n  background-color: lightyellow;\n  border: 4px solid orange;\n  padding: 12px 16px;\n  font-family: system-ui;\n}\n\nh2 {\n  color: crimson;\n}\n\np {\n  color: saddlebrown;\n}",
+          "explain": "color is for text, background-color fills the box, and a colour inside border paints the edge. Every one takes the same kinds of colour values.",
+          "notes": [
+            { "line": 1, "text": "The card's background and border are set in .card" }
+          ]
+        },
+        {
+          "kind": "visual",
+          "heading": "A few of the 140+ colour names",
+          "html": "<div class='grid'><span style='background:tomato'>tomato</span><span style='background:gold;color:#333'>gold</span><span style='background:orchid'>orchid</span><span style='background:teal'>teal</span><span style='background:slateblue'>slateblue</span><span style='background:coral'>coral</span><span style='background:seagreen'>seagreen</span><span style='background:hotpink'>hotpink</span><span style='background:skyblue;color:#333'>skyblue</span><span style='background:chocolate'>chocolate</span><span style='background:indigo'>indigo</span><span style='background:khaki;color:#333'>khaki</span></div>",
+          "css": "body{margin:0;font:600 13px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.grid{display:grid;grid-template-columns:repeat(4,110px);gap:8px}.grid span{color:#fff;padding:16px 6px;border-radius:12px;text-align:center;box-shadow:0 3px 8px #0001}",
+          "caption": "Names are easy to remember but you only get the shades on the list.",
+          "height": 230
+        },
+        {
+          "kind": "table",
+          "heading": "The ways to write a colour",
+          "columns": ["Format", "Example", "Good for"],
+          "rows": [
+            ["Name", "teal, tomato, white", "quick tests, simple colours"],
+            ["HEX", "#22c3a6", "copying from design tools; the most common"],
+            ["RGB / RGBA", "rgb(34 195 166) / rgba(34,195,166,0.5)", "mixing red, green, blue; adding transparency"],
+            ["HSL / HSLA", "hsl(170 70% 45%)", "making lighter, darker or matching shades by hand"],
+            ["transparent", "transparent", "no colour at all (fully see-through)"],
+            ["currentColor", "border-color: currentColor", "reusing the element's own text colour"]
+          ]
+        },
+        {
+          "kind": "text",
+          "heading": "Choosing colours that work",
+          "body": "Pick one main colour (your brand), one accent for buttons and highlights, and a few greys for text and backgrounds. That's plenty for most sites.\n\nAlways check contrast: light grey text on a white background looks stylish but is hard to read, especially on a phone in sunlight. Dark text on light backgrounds, or white text on strong colours, is the safe choice."
+        },
+        {
+          "kind": "compare",
+          "heading": "Hard to read vs easy to read",
+          "left": { "label": "Low contrast", "code": "p {\n  color: #cccccc;\n  background: white;\n}", "note": "Pale grey on white. Many people can't read it comfortably." },
+          "right": { "label": "Good contrast", "code": "p {\n  color: #333333;\n  background: white;\n}", "note": "Near-black on white. Clear for everyone." }
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "Yes, `rebeccapurple` is a real CSS colour name. It was added in honour of Rebecca Meyer, daughter of CSS expert Eric Meyer. A colour with a story."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "h1 {\n  font-color: red;\n}",
+          "right": "h1 {\n  color: red;\n}",
+          "why": "The text colour property is just color. There's no font-color or text-color."
+        },
+        {
+          "wrong": "p {\n  color: light blue;\n}",
+          "right": "p {\n  color: lightblue;\n}",
+          "why": "Colour names are one word with no spaces. With a space the value is invalid and ignored."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Which property sets the colour of text?",
+          "options": ["text-color", "font-color", "color", "foreground"],
+          "answer": 2,
+          "explain": "color (American spelling) sets the text colour."
+        },
+        {
+          "question": "Which of these is NOT a valid way to write a colour?",
+          "options": ["#ff6347", "rgb(255, 99, 71)", "tomato", "red-ish"],
+          "answer": 3,
+          "explain": "Only listed names and proper codes work. CSS doesn't do guesses."
+        }
+      ],
+      "tryIt": {
+        "task": "Give the card a light background colour, a 3px solid border in your favourite colour name, and make the heading the same colour as the border.",
+        "html": "<div class=\"card\">\n  <h2>Ravi's Kite Stall</h2>\n  <p>Kites in every colour for Sankranti.</p>\n</div>",
+        "css": ".card {\n  padding: 12px 16px;\n  font-family: system-ui;\n}\n\nh2 {\n  color: black;\n}"
+      },
+      "remember": "color for text, background-color for fill; write the colour as a name, HEX, RGB or HSL.",
+      "related": ["css-rgb-hex", "css-hsl", "css-background-color"]
+    },
+    {
+      "id": "css-rgb-hex",
+      "title": "RGB and HEX colours (plus transparency)",
+      "covers": ["RGB / RGBA", "HEX / HEXA"],
+      "level": "beginner",
+      "minutes": 10,
+      "day": 9,
+      "intro": "Screens make every colour by mixing three lights: red, green and blue. RGB writes those three amounts as numbers from 0 to 255. HEX writes the very same three numbers in a shorter code like #ff6347. Add a fourth number and you control transparency too.",
+      "analogy": {
+        "icon": "🔦",
+        "title": "Three torches on a wall",
+        "text": "Shine a red, a green and a blue torch at the same spot in a dark room. All three at full power make white. All off is black. Red and green together make yellow. RGB is just telling the screen how bright to turn each torch."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "Mixing light: red, green and blue",
+          "html": "<div class='w'><div class='mix'><div class='c r'></div><div class='c g'></div><div class='c b'></div></div><div class='keys'><div><i style='background:#f00'></i>rgb(255, 0, 0)</div><div><i style='background:#0f0'></i>rgb(0, 255, 0)</div><div><i style='background:#00f'></i>rgb(0, 0, 255)</div><div><i style='background:#ff0'></i>red + green = yellow</div><div><i style='background:#fff;border:1px solid #ccc'></i>all three = white</div><div><i style='background:#000'></i>none = black</div></div></div>",
+          "css": "body{margin:0;font:13px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.w{display:flex;align-items:center;gap:24px}.mix{position:relative;width:170px;height:160px;background:#000;border-radius:16px;isolation:isolate}.c{position:absolute;width:90px;height:90px;border-radius:50%;mix-blend-mode:screen}.r{background:#f00;left:22px;top:14px}.g{background:#0f0;left:58px;top:14px}.b{background:#00f;left:40px;top:52px}.keys div{display:flex;align-items:center;gap:8px;margin:5px 0;font-family:ui-monospace,monospace;font-size:12px}.keys i{width:16px;height:16px;border-radius:4px;display:inline-block}",
+          "caption": "Light adds up: more light, brighter colour. 255 is full power, 0 is off.",
+          "height": 220
+        },
+        {
+          "kind": "example",
+          "heading": "RGB: three numbers from 0 to 255",
+          "html": "<div class=\"chip\" style=\"background: rgb(255, 0, 0);\">rgb(255, 0, 0)</div>\n<div class=\"chip\" style=\"background: rgb(255, 165, 0);\">rgb(255, 165, 0)</div>\n<div class=\"chip\" style=\"background: rgb(34, 195, 166);\">rgb(34, 195, 166)</div>\n<div class=\"chip\" style=\"background: rgb(124, 92, 255);\">rgb(124, 92, 255)</div>\n<div class=\"chip\" style=\"background: rgb(60, 60, 60);\">rgb(60, 60, 60)</div>",
+          "css": ".chip {\n  font: 14px ui-monospace, monospace;\n  color: white;\n  padding: 8px 12px;\n  margin: 4px 0;\n  border-radius: 8px;\n}",
+          "explain": "The order is always red, green, blue. When all three numbers are equal, you get a grey: low numbers are dark, high numbers are light.",
+          "notes": [
+            { "line": 2, "text": "full red + some green = orange" },
+            { "line": 5, "text": "equal numbers = grey" }
+          ]
+        },
+        {
+          "kind": "visual",
+          "heading": "How a HEX code is built",
+          "html": "<div class='w'><div class='code'><span class='h'>#</span><span class='r'>ff</span><span class='g'>63</span><span class='b'>47</span></div><div class='parts'><div class='p r'>ff = 255 red</div><div class='p g'>63 = 99 green</div><div class='p b'>47 = 71 blue</div></div><div class='sw'>= tomato</div></div>",
+          "css": "body{margin:0;font:14px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.w{display:flex;flex-direction:column;align-items:center;gap:12px}.code{font:700 44px ui-monospace,monospace;letter-spacing:2px}.code span{padding:0 4px;border-radius:8px}.h{color:#888}.code .r{background:#ffe1e1;color:#d11}.code .g{background:#dcf7df;color:#178a2b}.code .b{background:#e0e6ff;color:#2442d6}.parts{display:flex;gap:8px}.p{font:600 12px ui-monospace,monospace;padding:5px 10px;border-radius:99px}.p.r{background:#ffe1e1;color:#d11}.p.g{background:#dcf7df;color:#178a2b}.p.b{background:#e0e6ff;color:#2442d6}.sw{background:#ff6347;color:#fff;font-weight:700;padding:8px 20px;border-radius:12px}",
+          "caption": "Two characters each for red, green and blue. Digits go 0-9 then a-f, so ff is the biggest (255).",
+          "height": 230
+        },
+        {
+          "kind": "text",
+          "heading": "Reading HEX without maths",
+          "body": "HEX counts in sixteens using 0-9 and then a-f. You don't need to convert it in your head. Just know: `00` is none, `ff` is full, `80` is about half.\n\nSo `#ff0000` is full red, `#000000` is black, `#ffffff` is white, and `#808080` is middle grey. When each pair is a doubled letter you can shorten it: `#ffcc00` becomes `#fc0`."
+        },
+        {
+          "kind": "example",
+          "heading": "Transparency: RGBA and HEXA",
+          "html": "<div class=\"stage\">\n  <div class=\"box a\">rgba(124, 92, 255, 1)</div>\n  <div class=\"box b\">rgba(124, 92, 255, 0.5)</div>\n  <div class=\"box c\">#7c5cff40</div>\n</div>",
+          "css": ".stage {\n  background: repeating-linear-gradient(45deg, #ffb547 0 12px, #fff 12px 24px);\n  padding: 12px;\n  font: 13px ui-monospace, monospace;\n}\n.box { padding: 12px; margin: 6px 0; color: #111; }\n.a { background: rgba(124, 92, 255, 1); color: white; }\n.b { background: rgba(124, 92, 255, 0.5); }\n.c { background: #7c5cff40; }",
+          "explain": "The fourth value is alpha: how solid the colour is. In rgba it goes from 0 (invisible) to 1 (solid). In HEX you add two more characters: ff is solid, 80 is about half, 40 about a quarter. See the stripes showing through?",
+          "notes": [
+            { "line": 2, "text": "alpha 1 = fully solid" },
+            { "line": 3, "text": "alpha 0.5 = half see-through" },
+            { "line": 4, "text": "8-digit HEX: last two = alpha" }
+          ]
+        },
+        {
+          "kind": "table",
+          "heading": "Handy codes to know",
+          "columns": ["Colour", "RGB", "HEX"],
+          "rows": [
+            ["black", "rgb(0, 0, 0)", "#000000 or #000"],
+            ["white", "rgb(255, 255, 255)", "#ffffff or #fff"],
+            ["red", "rgb(255, 0, 0)", "#ff0000 or #f00"],
+            ["middle grey", "rgb(128, 128, 128)", "#808080"],
+            ["half-see-through black", "rgba(0, 0, 0, 0.5)", "#00000080"]
+          ]
+        },
+        {
+          "kind": "note",
+          "tone": "tip",
+          "text": "Modern CSS also accepts spaces instead of commas, with a slash before alpha: `rgb(124 92 255 / 50%)`. And plain `rgb()` now takes an alpha too, so rgba is just the older name. Both styles work everywhere today."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "3 channels × 256 levels each gives 16,777,216 colours. That's more shades than there are people in Mumbai, and then some."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "color: ff6347;",
+          "right": "color: #ff6347;",
+          "why": "A HEX code needs the # in front, otherwise the browser doesn't recognise it as a colour."
+        },
+        {
+          "wrong": "background: rgb(300, 0, 0);",
+          "right": "background: rgb(255, 0, 0);",
+          "why": "Each channel tops out at 255. Higher numbers get clipped to 255, which hides what you meant; keep values in range."
+        },
+        {
+          "wrong": "background: rgba(0, 0, 0, 50);",
+          "right": "background: rgba(0, 0, 0, 0.5);",
+          "why": "Alpha is 0 to 1 (or a percentage like 50%). 50 means fully solid, not half."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "What colour is rgb(0, 0, 255)?",
+          "options": ["Red", "Green", "Blue", "Black"],
+          "answer": 2,
+          "explain": "Order is red, green, blue. Only blue is on, at full power."
+        },
+        {
+          "question": "Which HEX code is white?",
+          "options": ["#000000", "#ffffff", "#ff0000", "#808080"],
+          "answer": 1,
+          "explain": "ff is full for every channel: all lights on makes white."
+        },
+        {
+          "question": "What does the 0.3 do in rgba(255, 0, 0, 0.3)?",
+          "options": ["Makes it 30% brighter", "Makes it 30% solid, mostly see-through", "Adds 0.3 green", "Nothing"],
+          "answer": 1,
+          "explain": "The fourth value is alpha (opacity): 0.3 is quite see-through."
+        }
+      ],
+      "tryIt": {
+        "task": "Make the first box pure green using rgb(), the second the same green in HEX, and the third a half-transparent version of it so the stripes show through.",
+        "html": "<div class=\"stage\">\n  <div class=\"box one\">rgb</div>\n  <div class=\"box two\">hex</div>\n  <div class=\"box three\">half see-through</div>\n</div>",
+        "css": ".stage {\n  background: repeating-linear-gradient(45deg, #ddd 0 10px, #fff 10px 20px);\n  padding: 10px;\n  font-family: system-ui;\n}\n.box { padding: 12px; margin: 6px 0; }\n.one { background: gray; }\n.two { background: gray; }\n.three { background: gray; }"
+      },
+      "remember": "RGB is red, green, blue from 0 to 255; HEX is the same in pairs; a fourth value means see-through.",
+      "related": ["css-colors", "css-hsl"]
+    },
+    {
+      "id": "css-hsl",
+      "title": "HSL colours: hue, saturation, lightness",
+      "covers": ["HSL / HSLA"],
+      "level": "beginner",
+      "minutes": 8,
+      "day": 9,
+      "intro": "HSL describes a colour the way people think about it: which colour (hue), how vivid it is (saturation), and how light or dark (lightness). It makes building a family of matching shades really easy: keep the hue, change the lightness.",
+      "analogy": {
+        "icon": "🎚️",
+        "title": "Three knobs on a paint mixer",
+        "text": "Knob one spins around the rainbow to pick the colour. Knob two goes from dull grey to bold and bright. Knob three goes from black, through the pure colour, up to white. Turn just one knob and the others stay put."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "The colour wheel: hue is an angle",
+          "html": "<div class='w'><div class='wheel'><div class='hole'>hue<br><b>0–360°</b></div><span class='m' style='--a:0deg'>0° red</span><span class='m' style='--a:120deg'>120° green</span><span class='m' style='--a:240deg'>240° blue</span></div><div class='list'><div><i style='background:hsl(0 90% 55%)'></i>0° red</div><div><i style='background:hsl(30 90% 55%)'></i>30° orange</div><div><i style='background:hsl(60 90% 50%)'></i>60° yellow</div><div><i style='background:hsl(120 70% 45%)'></i>120° green</div><div><i style='background:hsl(180 70% 45%)'></i>180° cyan</div><div><i style='background:hsl(240 80% 60%)'></i>240° blue</div><div><i style='background:hsl(300 70% 55%)'></i>300° magenta</div></div></div>",
+          "css": "body{margin:0;font:13px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.w{display:flex;align-items:center;gap:30px}.wheel{position:relative;width:170px;height:170px;border-radius:50%;background:conic-gradient(from 90deg,hsl(0 90% 55%),hsl(60 90% 55%),hsl(120 90% 50%),hsl(180 90% 50%),hsl(240 90% 60%),hsl(300 90% 55%),hsl(360 90% 55%));display:grid;place-items:center}.hole{width:84px;height:84px;border-radius:50%;background:#fff;display:grid;place-items:center;text-align:center;font-size:12px;color:#555}.m{display:none}.list div{display:flex;align-items:center;gap:8px;margin:3px 0;font-family:ui-monospace,monospace;font-size:12px}.list i{width:18px;height:18px;border-radius:50%;display:inline-block}",
+          "caption": "Hue is a position on the wheel in degrees: 0 is red, 120 green, 240 blue, and 360 is red again.",
+          "height": 240
+        },
+        {
+          "kind": "visual",
+          "heading": "Saturation and lightness as sliders",
+          "html": "<div class='w'><div class='row'><b>saturation</b><div class='bar sat'></div><span>0% grey ▶ 100% vivid</span></div><div class='row'><b>lightness</b><div class='bar lig'></div><span>0% black ▶ 50% pure ▶ 100% white</span></div><div class='chips'><i style='background:hsl(260 100% 20%)'>20%</i><i style='background:hsl(260 100% 35%)'>35%</i><i style='background:hsl(260 100% 50%)'>50%</i><i style='background:hsl(260 100% 70%)'>70%</i><i style='background:hsl(260 100% 85%);color:#333'>85%</i><i style='background:hsl(260 100% 95%);color:#333'>95%</i></div><div class='cap'>hsl(260, 100%, <b>?</b>) — same hue, different lightness</div></div>",
+          "css": "body{margin:0;font:13px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.w{background:#fff;border-radius:16px;padding:16px 20px;box-shadow:0 4px 14px #7c5cff22}.row{display:flex;align-items:center;gap:10px;margin:8px 0}.row b{width:80px;font-size:12px;color:#5b3fd6}.row span{font-size:11px;color:#777}.bar{width:200px;height:18px;border-radius:99px}.sat{background:linear-gradient(90deg,hsl(260 0% 55%),hsl(260 100% 55%))}.lig{background:linear-gradient(90deg,#000,hsl(260 100% 50%),#fff);border:1px solid #ddd}.chips{display:flex;gap:6px;margin-top:12px}.chips i{font-style:normal;color:#fff;font:600 11px ui-monospace,monospace;padding:12px 8px;border-radius:10px;min-width:34px;text-align:center}.cap{margin-top:8px;font-size:12px;color:#555;text-align:center}",
+          "caption": "Keep hue and saturation, slide lightness: an instant palette of matching purples.",
+          "height": 240
+        },
+        {
+          "kind": "example",
+          "heading": "A matching palette from one hue",
+          "html": "<div class=\"card\">\n  <h3>Meera's Yoga Class</h3>\n  <p>Every morning at 6, by the lake.</p>\n  <a class=\"btn\" href=\"#\">Join</a>\n</div>",
+          "css": ".card {\n  background: hsl(170, 60%, 95%);\n  border: 2px solid hsl(170, 60%, 80%);\n  padding: 14px 18px;\n  font-family: system-ui;\n  border-radius: 12px;\n}\nh3 { color: hsl(170, 70%, 25%); margin: 0; }\np { color: hsl(170, 20%, 35%); }\n.btn {\n  background: hsl(170, 70%, 40%);\n  color: white;\n  padding: 6px 14px;\n  border-radius: 8px;\n  text-decoration: none;\n}",
+          "explain": "Every colour uses hue 170 (teal). Only saturation and lightness change, so the whole card matches without picking five unrelated codes.",
+          "notes": [
+            { "line": 1, "text": "All the colours come from the CSS below" }
+          ]
+        },
+        {
+          "kind": "table",
+          "heading": "The three parts of HSL",
+          "columns": ["Part", "Range", "0 means", "Max means"],
+          "rows": [
+            ["Hue", "0 to 360 (degrees)", "red", "red again (full circle)"],
+            ["Saturation", "0% to 100%", "grey, no colour", "full, vivid colour"],
+            ["Lightness", "0% to 100%", "black", "white (50% is the pure colour)"],
+            ["Alpha (HSLA)", "0 to 1, or 0% to 100%", "invisible", "solid"]
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "HSLA: adding transparency",
+          "html": "<div class=\"sky\">\n  <div class=\"cloud\">hsla(0, 0%, 100%, 0.7)</div>\n  <div class=\"badge\">hsla(340, 90%, 60%, 0.5)</div>\n</div>",
+          "css": ".sky {\n  background: hsl(210, 80%, 60%);\n  padding: 16px;\n  font: 13px ui-monospace, monospace;\n}\n.cloud {\n  background: hsla(0, 0%, 100%, 0.7);\n  padding: 12px;\n  border-radius: 20px;\n}\n.badge {\n  background: hsla(340, 90%, 60%, 0.5);\n  margin-top: 10px;\n  padding: 8px;\n  border-radius: 8px;\n  color: white;\n}",
+          "explain": "Like RGBA, the fourth value is alpha. The white cloud lets a little blue sky through. Modern CSS also writes it as hsl(0 0% 100% / 0.7)."
+        },
+        {
+          "kind": "compare",
+          "heading": "Making a darker shade",
+          "left": { "label": "HEX: guess the digits", "code": ".btn { background: #22c3a6; }\n.btn:hover { background: #1a9a83; }", "note": "Which digits to change? You need a colour picker." },
+          "right": { "label": "HSL: turn one knob", "code": ".btn { background: hsl(169, 70%, 45%); }\n.btn:hover { background: hsl(169, 70%, 35%); }", "note": "Same hue and saturation, lightness down 10%. Obviously darker." }
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "Hue is measured in degrees because colours really do sit in a circle: keep walking past purple and you're back at red. It's the only time in CSS you need a protractor."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "color: hsl(200, 50, 40);",
+          "right": "color: hsl(200, 50%, 40%);",
+          "why": "Saturation and lightness are percentages. In the classic comma syntax the % signs are required."
+        },
+        {
+          "wrong": "/* wanted bright red */\ncolor: hsl(0, 100%, 100%);",
+          "right": "color: hsl(0, 100%, 50%);",
+          "why": "Lightness 100% is always white whatever the hue. The pure, brightest colour is at 50%."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "In hsl(120, 100%, 50%), what does 120 choose?",
+          "options": ["How light it is", "Which colour on the wheel (green)", "How see-through it is", "The saturation"],
+          "answer": 1,
+          "explain": "The first value is hue, an angle on the colour wheel. 120° is green."
+        },
+        {
+          "question": "What do you get with saturation 0%?",
+          "options": ["Black", "A shade of grey", "Pure red", "White always"],
+          "answer": 1,
+          "explain": "No saturation means no colour, so you get a grey whose darkness depends on lightness."
+        },
+        {
+          "question": "How do you make a lighter version of hsl(260, 80%, 50%)?",
+          "options": ["hsl(300, 80%, 50%)", "hsl(260, 80%, 70%)", "hsl(260, 20%, 50%)", "hsl(260, 80%, 10%)"],
+          "answer": 1,
+          "explain": "Raise the lightness and keep the rest: same colour, lighter."
+        }
+      ],
+      "tryIt": {
+        "task": "Pick any hue (try 25 for orange). Use it for all four colours: a very light background (95%), a mid border (80%), dark heading text (25%) and a strong button (45%).",
+        "html": "<div class=\"card\">\n  <h3>Kabir's Pottery</h3>\n  <p>Clay pots, handmade in Khurja.</p>\n  <a class=\"btn\" href=\"#\">Shop</a>\n</div>",
+        "css": ".card {\n  background: white;\n  border: 2px solid gray;\n  padding: 14px 18px;\n  font-family: system-ui;\n  border-radius: 12px;\n}\nh3 { color: black; margin: 0; }\n.btn {\n  background: gray;\n  color: white;\n  padding: 6px 14px;\n  border-radius: 8px;\n  text-decoration: none;\n}"
+      },
+      "remember": "HSL = which colour, how vivid, how light; keep the hue, slide the lightness for perfect matches.",
+      "related": ["css-colors", "css-rgb-hex"]
+    }
+  ]
+}

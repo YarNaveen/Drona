@@ -1,0 +1,117 @@
+{
+  "subject": "css",
+  "id": "css-counters-chapter",
+  "title": "CSS Counters",
+  "order": 52,
+  "blurb": "Let CSS number your sections, steps and chapters for you, even 1.1, 1.2, 2.1.",
+  "topics": [
+    {
+      "id": "css-counters",
+      "title": "Counters and nested counters",
+      "covers": ["CSS Counters", "Nested Counters"],
+      "level": "intermediate",
+      "minutes": 10,
+      "intro": "CSS counters are variables that CSS counts up for you. You reset a counter, increment it on each element, and print it with ::before. Great for numbered headings, step cards and quiz questions. Nest them and you get 1.1, 1.2, 2.1 automatically.",
+      "analogy": {
+        "icon": "🎟️",
+        "title": "A token machine at a bank",
+        "text": "Every new customer pulls a token and the number goes up by one. counter-reset is the morning, when the machine starts back at zero. counter-increment is each customer pulling a token. counter() is the number printed on the token."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "Reset, increment, display",
+          "html": "<div class='g'><div class='steps'><div class='s'><b>counter-reset: step</b><span>on the parent, starts at 0</span></div><span class='arr'>▼</span><div class='s'><b>counter-increment: step</b><span>on each item, +1</span></div><span class='arr'>▼</span><div class='s'><b>content: counter(step)</b><span>in ::before, prints it</span></div></div><div class='out'><p><i>1</i>Wash rice</p><p><i>2</i>Add water</p><p><i>3</i>Cook 15 min</p></div></div>",
+          "css": "body{margin:0;font:13px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.g{display:flex;gap:26px;align-items:center}.steps{display:grid;justify-items:center;gap:2px}.s{background:#fff;border-radius:10px;padding:8px 12px;width:200px;box-shadow:0 2px 8px #7c5cff22;border-left:5px solid #7c5cff}.s b{display:block;font:700 12px ui-monospace,monospace;color:#7c5cff}.s span{color:#666;font-size:12px}.arr{color:#ffb547}.out{background:#fff;border-radius:14px;padding:10px 14px;box-shadow:0 2px 10px #7c5cff22}.out p{margin:8px 0;display:flex;gap:8px;align-items:center}.out i{font-style:normal;width:24px;height:24px;border-radius:50%;background:#22c3a6;color:#fff;display:grid;place-items:center;font-weight:700}",
+          "caption": "Three properties: start the count, add one per item, print the number.",
+          "height": 230
+        },
+        {
+          "kind": "example",
+          "heading": "Numbered recipe steps",
+          "html": "<div class=\"recipe\">\n  <p>Wash the rice</p>\n  <p>Add two cups of water</p>\n  <p>Cook for 15 minutes</p>\n</div>",
+          "css": "body { font-family: system-ui; }\n.recipe { counter-reset: step; }\n.recipe p { counter-increment: step; }\n.recipe p::before {\n  content: \"Step \" counter(step) \": \";\n  font-weight: bold;\n  color: #7c5cff;\n}",
+          "explain": "No numbers in the HTML at all. Add a new paragraph in the middle and everything renumbers itself.",
+          "notes": [
+            { "line": 1, "text": "counter-reset happens here" },
+            { "line": 2, "text": "each p adds 1 and prints 'Step N:'" }
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "Nested counters: 1.1, 1.2, 2.1",
+          "html": "<h2>HTML</h2>\n<h3>Tags</h3>\n<h3>Attributes</h3>\n<h2>CSS</h2>\n<h3>Selectors</h3>\n<h3>Colours</h3>",
+          "css": "body { font-family: system-ui; counter-reset: chapter; }\nh2 { counter-increment: chapter; counter-reset: section; }\nh3 { counter-increment: section; font-weight: normal; margin-left: 16px; }\nh2::before { content: counter(chapter) \". \"; }\nh3::before { content: counter(chapter) \".\" counter(section) \" \"; color: #22c3a6; }",
+          "explain": "Each h2 bumps the chapter and resets the section to zero. Each h3 bumps the section. Printing both gives 1.1, 1.2, 2.1, 2.2.",
+          "notes": [
+            { "line": 1, "text": "chapter 1, resets sections" },
+            { "line": 2, "text": "becomes 1.1" },
+            { "line": 4, "text": "chapter 2, sections start again" }
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "Nested lists with counters()",
+          "html": "<ol class=\"toc\">\n  <li>Basics\n    <ol>\n      <li>Setup</li>\n      <li>First page</li>\n    </ol>\n  </li>\n  <li>Styling</li>\n</ol>",
+          "css": "body { font-family: system-ui; }\n.toc, .toc ol { counter-reset: item; list-style: none; }\n.toc li { counter-increment: item; }\n.toc li::before {\n  content: counters(item, \".\") \" \";\n  color: #ff6b8b;\n  font-weight: bold;\n}",
+          "explain": "counters() with an s joins every level of the same counter with the separator you give. Each nested ol gets its own fresh copy, so you get 1, 1.1, 1.2, 2 at any depth."
+        },
+        {
+          "kind": "table",
+          "heading": "Counter properties and functions",
+          "columns": ["Name", "Goes on", "Does"],
+          "rows": [
+            ["counter-reset: name", "the parent", "creates the counter at 0 (or a number you give)"],
+            ["counter-increment: name", "each item", "adds 1 (or a number you give)"],
+            ["counter(name)", "content in ::before/::after", "prints the current value"],
+            ["counters(name, \".\")", "content", "prints all nested levels joined by the separator"],
+            ["counter(name, upper-roman)", "content", "prints in a style: I, II, III or a, b, c"]
+          ]
+        },
+        {
+          "kind": "note",
+          "tone": "tip",
+          "text": "For simple lists, <ol> already numbers things. Reach for counters when you want numbers on headings or cards, custom styles like 'Q3:', or numbering that skips some items."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "counter(chapter, upper-roman) turns your chapters into I, II, III, IV. Instantly your homework looks like an ancient scroll."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "p { counter-increment: step; }\np::before { content: counter(steps); }",
+          "right": "p { counter-increment: step; }\np::before { content: counter(step); }",
+          "why": "The counter name must match everywhere. A typo creates a new counter that always shows 0 or 1."
+        },
+        {
+          "wrong": "p { counter-reset: step; counter-increment: step; }",
+          "right": ".list { counter-reset: step; }\n.list p { counter-increment: step; }",
+          "why": "Resetting on every item starts the count over each time, so everything shows 1. Reset on the parent."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Where should counter-reset usually go?",
+          "options": ["On each item", "On the parent that holds the items", "On the body only", "In ::after"],
+          "answer": 1,
+          "explain": "Reset once on the container, increment on each item."
+        },
+        {
+          "question": "What prints 2.3 style numbers for nested lists?",
+          "options": ["counter(item)", "counters(item, \".\")", "counter-reset(item)", "list-style: decimal"],
+          "answer": 1,
+          "explain": "counters() joins every nested level with the separator."
+        }
+      ],
+      "tryIt": {
+        "task": "Number the quiz questions as 'Q1.', 'Q2.', 'Q3.' with a counter. Bonus: switch to roman numerals with counter(q, upper-roman).",
+        "html": "<div class=\"quiz\">\n  <p>What does CSS stand for?</p>\n  <p>Which tag makes a link?</p>\n  <p>What is 7 × 8?</p>\n</div>",
+        "css": "body { font-family: system-ui; }\n/* counter-reset, counter-increment, ::before */"
+      },
+      "remember": "Reset on the parent, increment on each item, print with counter() in ::before.",
+      "related": ["css-pseudo-elements", "css-structural-pseudo-classes"]
+    }
+  ]
+}

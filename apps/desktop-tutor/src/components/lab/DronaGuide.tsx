@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import { ChevronLeft, ChevronRight, Lightbulb, Wrench, X } from 'lucide-react';
-import type { LookDirection } from '@mentor/mentor-bot';
+import type { Expression, LookDirection } from '@mentor/mentor-bot';
 import { MentorBot } from '../MentorBot';
 
 export interface Rect {
@@ -42,6 +42,9 @@ interface Props {
   onClose: () => void;
 }
 
+/** Drona's face matches what it is saying. */
+const TONE_MOOD: Partial<Record<GuideTone, Expression>> = { error: 'sad', warning: 'thinking', success: 'wow', step: 'happy', tour: 'happy' };
+
 const BOT_FULL = 112;
 const BOT_COMPACT = 72;
 const BUBBLE_W = 330;
@@ -82,6 +85,8 @@ function useTrackedRect(target: GuideTarget | null): Rect | null {
  */
 export function DronaGuide({ message, homeId, talking, celebrateKey, onClose }: Props) {
   const home = useTrackedRect(homeId);
+  const toneMood = message ? TONE_MOOD[message.tone] : undefined;
+  const mood = toneMood ? { expression: toneMood, key: message!.key, seconds: message!.tone === 'error' ? 4 : 3 } : celebrateKey ? { expression: 'wow' as const, key: String(celebrateKey), seconds: 3.5 } : null;
   const target = useTrackedRect(message?.target ?? null);
   const [flying, setFlying] = useState(false);
   const lastPos = useRef<{ x: number; y: number } | null>(null);
@@ -209,7 +214,7 @@ export function DronaGuide({ message, homeId, talking, celebrateKey, onClose }: 
         style={{ transform: `translate(${x}px, ${y}px)`, width: BOT, height: BOT }}
         aria-hidden
       >
-        <MentorBot className="pg-canvas" look={look} talking={talking} celebrateKey={celebrateKey} label="Drona" />
+        <MentorBot className="pg-canvas" look={look} talking={talking} celebrateKey={celebrateKey} mood={mood} label="Drona" />
         <span className="pg-shadow" />
       </div>
 

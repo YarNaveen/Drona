@@ -1,0 +1,630 @@
+{
+  "subject": "js",
+  "id": "js-binary-data",
+  "title": "JS Binary Data",
+  "order": 35,
+  "blurb": "Raw bytes for images, sound, files and games: ArrayBuffer, typed arrays, DataView and Atomics.",
+  "topics": [
+    {
+      "id": "js-typed-arrays",
+      "title": "Typed arrays and ArrayBuffers",
+      "covers": [
+        "Typed Arrays",
+        "Array Buffers"
+      ],
+      "level": "advanced",
+      "minutes": 12,
+      "intro": "Normal arrays can hold anything, which makes them flexible but heavy. When you work with pictures, sound, files or 3D graphics, you need millions of plain numbers packed tightly in memory. An ArrayBuffer is that block of raw bytes, and a typed array (like Uint8Array) is a window that reads and writes those bytes as numbers of one fixed kind.",
+      "analogy": {
+        "icon": "🥚",
+        "title": "An egg tray and the way you count it",
+        "text": "An ArrayBuffer is an empty egg tray with a fixed number of tiny cups (bytes). It cannot do anything by itself. A typed array is how you decide to use the tray: one egg per cup (Uint8Array), or treat every two cups as one big slot (Uint16Array). Same tray, different way of counting."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "One buffer, two different views",
+          "html": "<div class='w'><div class='lbl'>new ArrayBuffer(8) : 8 raw bytes</div><div class='bytes'><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span></div><div class='view v8'><b>Uint8Array</b><div class='cells'><i>[0]</i><i>[1]</i><i>[2]</i><i>[3]</i><i>[4]</i><i>[5]</i><i>[6]</i><i>[7]</i></div><small>8 slots of 1 byte (0 to 255)</small></div><div class='view v32'><b>Int32Array</b><div class='cells big'><i>[0]</i><i>[1]</i></div><small>2 slots of 4 bytes</small></div></div>",
+          "css": "body{margin:0;font:14px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.w{display:flex;flex-direction:column;gap:8px;align-items:center}.lbl{font:600 13px ui-monospace,monospace;color:#555}.bytes,.cells{display:grid;grid-template-columns:repeat(8,46px);gap:4px}.bytes span{background:#fff4d6;border:2px solid #ffb547;border-radius:6px;text-align:center;font:12px ui-monospace,monospace;padding:6px 0}.view{display:flex;flex-direction:column;align-items:center;gap:4px}.view b{font:700 13px ui-monospace,monospace}.cells i{font-style:normal;text-align:center;font:12px ui-monospace,monospace;border-radius:6px;padding:6px 0}.v8 b{color:#7c5cff}.v8 i{background:#efe9ff;border:2px solid #7c5cff}.big{grid-template-columns:repeat(2,196px)}.v32 b{color:#129b84}.v32 i{background:#e6fbf6;border:2px solid #22c3a6}small{font-size:11px;color:#777}",
+          "caption": "The buffer is just bytes. Each typed array decides how many bytes make one number.",
+          "height": 270
+        },
+        {
+          "kind": "example",
+          "heading": "Make a buffer and look at it",
+          "js": "const buffer = new ArrayBuffer(8);\nconsole.log('Bytes:', buffer.byteLength);\n\nconst bytes = new Uint8Array(buffer);\nbytes[0] = 255;\nbytes[1] = 256;   // too big for one byte\nbytes[2] = -1;    // negative not allowed\nconsole.log([...bytes]); // spread to print the numbers\n\nconst ints = new Int32Array(buffer); // same memory, 4 bytes each\nconsole.log('Int32 view length:', ints.length);",
+          "explain": "An ArrayBuffer has a fixed size in bytes and starts full of zeros. You cannot read it directly; you make a typed array over it. A Uint8Array slot holds 0 to 255, so 256 wraps round to 0 and -1 wraps to 255. Two views can share one buffer.",
+          "notes": [
+            {
+              "line": 1,
+              "text": "8 bytes of raw memory, all zero"
+            },
+            {
+              "line": 6,
+              "text": "Wraps around to 0"
+            },
+            {
+              "line": 7,
+              "text": "Wraps around to 255"
+            },
+            {
+              "line": 10,
+              "text": "Same 8 bytes, read as 2 numbers"
+            }
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "Typed arrays on their own, and their array-like powers",
+          "js": "const scores = new Uint8Array([40, 75, 90, 300]);\nconsole.log([...scores]);               // 300 does not fit in a byte\n\nconst prices = new Float64Array([9.99, 19.5, 4.25]);\nconsole.log([...prices.map((p) => p * 2)]);\nconsole.log(prices.reduce((a, b) => a + b, 0));\n\nconst pixels = new Uint8ClampedArray([-20, 128, 400]);\nconsole.log([...pixels]);               // clamped, not wrapped\n\nconsole.log(Array.isArray(scores), scores.length);\nconsole.log(Array.from(scores));        // back to a normal array",
+          "explain": "You can make a typed array directly from a length or a list; it creates its own buffer behind the scenes. Typed arrays have most array methods (map, filter, reduce, sort, slice). They have a fixed length, though: no push or pop. Uint8ClampedArray caps values at 0 and 255 instead of wrapping, which is what you want for colours.",
+          "notes": [
+            {
+              "line": 1,
+              "text": "300 wraps to 44 (300 - 256)"
+            },
+            {
+              "line": 4,
+              "text": "Decimals, like normal JS numbers"
+            },
+            {
+              "line": 8,
+              "text": "Too small becomes 0, too big becomes 255"
+            },
+            {
+              "line": 11,
+              "text": "false: it is array-like, not an Array"
+            }
+          ]
+        },
+        {
+          "kind": "table",
+          "heading": "The typed array family",
+          "columns": [
+            "Type",
+            "Bytes each",
+            "Holds"
+          ],
+          "rows": [
+            [
+              "Int8Array / Uint8Array",
+              "1",
+              "-128 to 127 / 0 to 255"
+            ],
+            [
+              "Uint8ClampedArray",
+              "1",
+              "0 to 255, clamped (canvas pixels)"
+            ],
+            [
+              "Int16Array / Uint16Array",
+              "2",
+              "-32,768 to 32,767 / 0 to 65,535"
+            ],
+            [
+              "Int32Array / Uint32Array",
+              "4",
+              "about ±2.1 billion / 0 to 4.29 billion"
+            ],
+            [
+              "Float32Array",
+              "4",
+              "decimals, less precise (3D graphics)"
+            ],
+            [
+              "Float64Array",
+              "8",
+              "decimals, same as a normal JS number"
+            ],
+            [
+              "BigInt64Array / BigUint64Array",
+              "8",
+              "huge whole numbers as BigInt"
+            ]
+          ]
+        },
+        {
+          "kind": "compare",
+          "heading": "Normal array or typed array?",
+          "left": {
+            "label": "Array",
+            "code": "const list = [1, 'two', { three: 3 }];\nlist.push(4);\n// any type, any length",
+            "note": "Flexible: mixed values, grows and shrinks. Use it for almost all everyday data."
+          },
+          "right": {
+            "label": "Typed array",
+            "code": "const samples = new Float32Array(44100);\n// one second of audio, all numbers\n// fixed length, one number type",
+            "note": "Compact and fast for big blocks of numbers. Used by canvas, WebGL, audio, files and WebSockets."
+          }
+        },
+        {
+          "kind": "steps",
+          "heading": "Where you meet ArrayBuffers in real code",
+          "items": [
+            {
+              "label": "Reading a file",
+              "detail": "await file.arrayBuffer() gives the raw bytes of an uploaded file."
+            },
+            {
+              "label": "Fetching binary data",
+              "detail": "await response.arrayBuffer() for images, audio or other non-text downloads."
+            },
+            {
+              "label": "Drawing pixels",
+              "detail": "canvas getImageData().data is a Uint8ClampedArray of red, green, blue, alpha values."
+            },
+            {
+              "label": "Text to bytes",
+              "detail": "new TextEncoder().encode(\"hi\") gives a Uint8Array of UTF-8 bytes."
+            }
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "Text and bytes",
+          "js": "const bytes = new TextEncoder().encode('Hi ₹');\nconsole.log([...bytes]);\nconsole.log('Letters: 4, bytes:', bytes.length);\n\nconst text = new TextDecoder().decode(bytes);\nconsole.log(text);\n\nconst copy = bytes.slice(0, 2);  // its own new buffer\nconst part = bytes.subarray(0, 2); // shares the same buffer\npart[0] = 104;                   // 'h'\nconsole.log(new TextDecoder().decode(bytes), new TextDecoder().decode(copy));",
+          "explain": "TextEncoder turns a string into UTF-8 bytes. The rupee sign takes three bytes, so 4 characters become 6 bytes. slice copies into a new buffer, while subarray is another window onto the same bytes, so changing it changes the original.",
+          "notes": [
+            {
+              "line": 1,
+              "text": "String → Uint8Array of bytes"
+            },
+            {
+              "line": 9,
+              "text": "A view, not a copy"
+            },
+            {
+              "line": 10,
+              "text": "Changes bytes too, since they share memory"
+            }
+          ]
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "Uint8Array sounds scary but just means \"unsigned (no minus sign) integers, 8 bits each\". Unsigned, 8, array. Programmers love names that are a full sentence squashed into one word."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "const data = new Uint8Array(3);\ndata.push(10); // TypeError",
+          "right": "const data = new Uint8Array(4);\ndata[3] = 10;",
+          "why": "Typed arrays have a fixed length. Make them the right size up front, or create a new bigger one and copy with set()."
+        },
+        {
+          "wrong": "const temps = new Uint8Array([-5, 36.6]);\n// [251, 36]",
+          "right": "const temps = new Float32Array([-5, 36.6]);",
+          "why": "Pick a type that fits your numbers. Uint8 only holds whole numbers from 0 to 255."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "What does this print?",
+          "code": "console.log(new Uint8Array([300]));",
+          "options": [
+            "[300]",
+            "[255]",
+            "[44]",
+            "An error"
+          ],
+          "answer": 2,
+          "explain": "Uint8 slots wrap around after 255: 300 - 256 = 44."
+        },
+        {
+          "question": "What is an ArrayBuffer?",
+          "options": [
+            "An array of strings",
+            "A fixed block of raw bytes",
+            "A faster normal array",
+            "A list of buffers"
+          ],
+          "answer": 1,
+          "explain": "An ArrayBuffer is raw memory. You read and write it through a typed array or DataView."
+        },
+        {
+          "question": "How many elements does an Int32Array over an 8-byte buffer have?",
+          "options": [
+            "8",
+            "4",
+            "2",
+            "32"
+          ],
+          "answer": 2,
+          "explain": "Each Int32 uses 4 bytes, so 8 bytes hold 2 of them."
+        }
+      ],
+      "tryIt": {
+        "task": "Make a Uint8ClampedArray for one pixel: [red, green, blue, alpha]. Try values above 255 and below 0, and see them clamp.",
+        "js": "const pixel = new Uint8ClampedArray(4);\npixel[0] = 124; // red\npixel[1] = 92;  // green\npixel[2] = 255; // blue\npixel[3] = 255; // alpha (opacity)\n\nconsole.log([...pixel]);"
+      },
+      "remember": "ArrayBuffer is the raw bytes; a typed array is the window that reads them as one kind of number.",
+      "related": [
+        "js-dataview",
+        "js-atomics"
+      ]
+    },
+    {
+      "id": "js-dataview",
+      "title": "DataView: reading mixed binary data",
+      "covers": [
+        "DataViews"
+      ],
+      "level": "advanced",
+      "minutes": 9,
+      "intro": "A typed array reads a buffer as one kind of number all the way along. Real files are messier: a 2-byte width, then a 4-byte size, then a decimal. A DataView lets you read and write any number type at any byte position in the same buffer, and choose the byte order too.",
+      "analogy": {
+        "icon": "📦",
+        "title": "Unpacking a delivery box with a packing list",
+        "text": "The box (the buffer) is full of things of different sizes. The packing list says: \"bytes 0 to 1: the item count, bytes 2 to 5: the weight\". A DataView is you following that list, picking up exactly the right number of bytes at each spot."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "A DataView reads different sizes at different positions",
+          "html": "<div class='w'><div class='bytes'><span class='a'>0</span><span class='a'>1</span><span class='b'>2</span><span class='b'>3</span><span class='b'>4</span><span class='b'>5</span><span class='c'>6</span><span class='c'>7</span></div><div class='labels'><div class='a'>getUint16(0)<br><small>2 bytes: count</small></div><div class='b'>getFloat32(2)<br><small>4 bytes: weight</small></div><div class='c'>getInt16(6)<br><small>2 bytes: temp</small></div></div></div>",
+          "css": "body{margin:0;font:14px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.w{display:flex;flex-direction:column;align-items:center;gap:8px}.bytes{display:grid;grid-template-columns:repeat(8,48px);gap:4px}.bytes span{text-align:center;font:12px ui-monospace,monospace;padding:8px 0;border-radius:6px;border:2px solid}.labels{display:grid;grid-template-columns:100px 204px 100px;gap:4px;text-align:center;font:600 12px ui-monospace,monospace}.labels div{border-radius:8px;padding:6px 2px}.labels small{font-weight:400;font-family:system-ui;color:#555}span.a,div.a{background:#efe9ff;border-color:#7c5cff}span.b,div.b{background:#e6fbf6;border-color:#22c3a6}span.c,div.c{background:#fff4d6;border-color:#ffb547}",
+          "caption": "You choose the type and the byte offset for every read and write.",
+          "height": 200
+        },
+        {
+          "kind": "example",
+          "heading": "Writing and reading mixed values",
+          "js": "const buffer = new ArrayBuffer(8);\nconst view = new DataView(buffer);\n\nview.setUint16(0, 42);        // item count at byte 0\nview.setFloat32(2, 3.75);     // weight at byte 2\nview.setInt16(6, -12);        // temperature at byte 6\n\nconsole.log('Count:', view.getUint16(0));\nconsole.log('Weight:', view.getFloat32(2));\nconsole.log('Temp:', view.getInt16(6));\nconsole.log('Raw bytes:', [...new Uint8Array(buffer)]);",
+          "explain": "Every set method takes a byte offset and a value; every get method takes the offset and gives the value back. Unlike a typed array, positions are in bytes, not slots, so you must keep track of how big each value is.",
+          "notes": [
+            {
+              "line": 2,
+              "text": "A flexible window on the bytes"
+            },
+            {
+              "line": 5,
+              "text": "Starts at byte 2, uses 4 bytes"
+            },
+            {
+              "line": 10,
+              "text": "Read 2 bytes at offset 6 as a signed number"
+            }
+          ]
+        },
+        {
+          "kind": "text",
+          "heading": "Byte order: big-endian and little-endian",
+          "body": "A number that needs 2 bytes can be stored biggest byte first (**big-endian**) or smallest byte first (**little-endian**). It is like writing a date as 2026-03-15 or 15-03-2026: same information, different order.\n\nDataView uses big-endian unless you pass `true` as the last argument, which means little-endian. Most computers, and many file formats like WAV and BMP, are little-endian. Network protocols are usually big-endian.\n\nTyped arrays always use your computer's own order, which is usually little-endian. When reading a file format, follow its specification and use DataView."
+        },
+        {
+          "kind": "example",
+          "heading": "Same number, two byte orders",
+          "js": "const view = new DataView(new ArrayBuffer(4));\n\nview.setUint16(0, 258);           // big-endian (default)\nview.setUint16(2, 258, true);     // little-endian\nconsole.log([...new Uint8Array(view.buffer)]);\n\nconsole.log(view.getUint16(0));        // read big-endian: 258\nconsole.log(view.getUint16(2, true));  // read little-endian: 258\nconsole.log(view.getUint16(2));        // wrong order: 513",
+          "explain": "258 is 1 × 256 + 2, so its two bytes are 1 and 2. Big-endian stores [1, 2], little-endian stores [2, 1]. Read with the wrong order and you get a completely different number.",
+          "notes": [
+            {
+              "line": 3,
+              "text": "Bytes: 1, 2"
+            },
+            {
+              "line": 4,
+              "text": "true = little-endian: 2, 1"
+            },
+            {
+              "line": 9,
+              "text": "Mixing orders gives 513"
+            }
+          ]
+        },
+        {
+          "kind": "table",
+          "heading": "DataView methods",
+          "columns": [
+            "Read",
+            "Write",
+            "Size"
+          ],
+          "rows": [
+            [
+              "getInt8 / getUint8",
+              "setInt8 / setUint8",
+              "1 byte"
+            ],
+            [
+              "getInt16 / getUint16",
+              "setInt16 / setUint16",
+              "2 bytes"
+            ],
+            [
+              "getInt32 / getUint32",
+              "setInt32 / setUint32",
+              "4 bytes"
+            ],
+            [
+              "getFloat32",
+              "setFloat32",
+              "4 bytes"
+            ],
+            [
+              "getFloat64",
+              "setFloat64",
+              "8 bytes"
+            ],
+            [
+              "getBigInt64 / getBigUint64",
+              "setBigInt64 / setBigUint64",
+              "8 bytes"
+            ],
+            [
+              "(offset, littleEndian?)",
+              "(offset, value, littleEndian?)",
+              "arguments"
+            ]
+          ]
+        },
+        {
+          "kind": "compare",
+          "heading": "Typed array vs DataView",
+          "left": {
+            "label": "Typed array",
+            "code": "const samples = new Int16Array(buffer);\nsamples[10]; // slot 10 = bytes 20-21",
+            "note": "Best when the whole buffer is one type, like audio samples or pixels. Fast and simple."
+          },
+          "right": {
+            "label": "DataView",
+            "code": "const v = new DataView(buffer);\nv.getUint32(0, true); // file size\nv.getUint16(4, true); // format",
+            "note": "Best for headers and file formats with mixed types and a fixed byte order."
+          }
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "The words big-endian and little-endian come from Gulliver's Travels, where two nations go to war over which end of a boiled egg you should crack first. Computer scientists borrowed the joke and never gave it back."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "view.setUint16(1, 500);\nview.setUint16(2, 7);\n// overwrote half of the first number",
+          "right": "view.setUint16(0, 500);\nview.setUint16(2, 7);",
+          "why": "Offsets are in bytes. A Uint16 at offset 0 uses bytes 0 and 1, so the next value starts at 2."
+        },
+        {
+          "wrong": "view.getUint32(0); // file says little-endian",
+          "right": "view.getUint32(0, true);",
+          "why": "DataView defaults to big-endian. Pass true for little-endian formats, or the number comes out wrong."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "What does the last argument true mean in view.getUint16(0, true)?",
+          "options": [
+            "Signed number",
+            "Little-endian byte order",
+            "Read twice",
+            "Round the result"
+          ],
+          "answer": 1,
+          "explain": "true selects little-endian. Without it, DataView reads big-endian."
+        },
+        {
+          "question": "After setUint32 at offset 4, which offset is free for the next value?",
+          "options": [
+            "5",
+            "6",
+            "8",
+            "32"
+          ],
+          "answer": 2,
+          "explain": "A Uint32 is 4 bytes: offsets 4, 5, 6 and 7. The next free byte is 8."
+        },
+        {
+          "question": "When is DataView better than a typed array?",
+          "options": [
+            "Always",
+            "When the buffer mixes different number types",
+            "For strings",
+            "For normal arrays"
+          ],
+          "answer": 1,
+          "explain": "DataView reads any type at any byte position, ideal for mixed binary formats."
+        }
+      ],
+      "tryIt": {
+        "task": "Pack a tiny \"player record\" into 8 bytes: level (Uint8 at 0), lives (Uint8 at 1), score (Uint32 at 2, little-endian), health (Uint16 at 6). Then read every value back.",
+        "js": "const view = new DataView(new ArrayBuffer(8));\n\nview.setUint8(0, 7);   // level\nview.setUint8(1, 3);   // lives\n\nconsole.log('Level:', view.getUint8(0), 'Lives:', view.getUint8(1));"
+      },
+      "remember": "DataView = any type, any byte offset, your choice of byte order.",
+      "related": [
+        "js-typed-arrays",
+        "js-atomics"
+      ]
+    },
+    {
+      "id": "js-atomics",
+      "title": "Atomics: safe teamwork on shared memory",
+      "covers": [
+        "JS Atomics"
+      ],
+      "level": "advanced",
+      "minutes": 9,
+      "intro": "Web workers let JavaScript do heavy work on other threads, side by side. Normally each thread has its own memory, but a SharedArrayBuffer lets them share one. Sharing is risky: two threads changing the same number at the same instant can lose updates. Atomics are operations that happen in one unbreakable step, so shared numbers stay correct.",
+      "analogy": {
+        "icon": "🏏",
+        "title": "Two scorers, one scoreboard",
+        "text": "Two scorers update the same scoreboard. Both read \"100\", both add 4 for a boundary, both write \"104\". Two boundaries were hit, but the board only went up by 4. An atomic add is like a rule that only one scorer may hold the chalk at a time: read, add and write happen as one step, so no runs are lost."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "Why \"read, add, write\" can lose updates",
+          "html": "<div class='w'><div class='col bad'><div class='h'>Without Atomics</div><div class='r'><b>Worker A</b> reads 100</div><div class='r'><b>Worker B</b> reads 100</div><div class='r'><b>A</b> writes 104</div><div class='r'><b>B</b> writes 104</div><div class='res'>Board: 104 ✗ (should be 108)</div></div><div class='col good'><div class='h'>With Atomics.add</div><div class='r'><b>A</b> adds 4 in one step: 104</div><div class='r'><b>B</b> waits, then adds 4: 108</div><div class='res'>Board: 108 ✓</div></div></div>",
+          "css": "body{margin:0;font:14px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.w{display:flex;gap:20px}.col{background:#fff;border-radius:14px;padding:12px 14px;width:230px;display:flex;flex-direction:column;gap:6px;border-top:6px solid}.bad{border-color:#ff6b8b}.good{border-color:#22c3a6}.h{font-weight:700}.r{font-size:13px;background:#f6f4fb;border-radius:8px;padding:5px 8px}.res{font-weight:700;font-size:13px;margin-top:4px}.bad .res{color:#e04a6c}.good .res{color:#129b84}",
+          "caption": "An atomic operation cannot be interrupted halfway by another thread.",
+          "height": 230
+        },
+        {
+          "kind": "example",
+          "heading": "Atomic operations on a shared counter",
+          "js": "const canShare = typeof SharedArrayBuffer !== 'undefined';\nconst buffer = canShare ? new SharedArrayBuffer(8) : new ArrayBuffer(8);\nconsole.log(canShare ? 'Using shared memory' : 'No shared memory here, using a normal buffer');\n\nconst board = new Int32Array(buffer);\n\nAtomics.store(board, 0, 100);       // write\nAtomics.add(board, 0, 4);           // +4 in one unbreakable step\nAtomics.add(board, 0, 4);\nconsole.log('Score:', Atomics.load(board, 0));\n\nconst old = Atomics.sub(board, 0, 8);\nconsole.log('Before sub:', old, '| now:', Atomics.load(board, 0));\n\nconst swapped = Atomics.compareExchange(board, 0, 100, 200);\nconsole.log('compareExchange saw', swapped, '| now:', board[0]);",
+          "explain": "Atomics functions take an integer typed array, an index and a value. add, sub and the others return the old value. compareExchange only writes the new value if the current one matches what you expected, the building block for locks. SharedArrayBuffer needs special server headers (cross-origin isolation), so this example falls back to a normal buffer when it is not available; Atomics still works on it.",
+          "notes": [
+            {
+              "line": 1,
+              "text": "Only available on cross-origin-isolated pages"
+            },
+            {
+              "line": 8,
+              "text": "Read, add and write as one step"
+            },
+            {
+              "line": 10,
+              "text": "A safe read"
+            },
+            {
+              "line": 15,
+              "text": "If it is 100, make it 200"
+            }
+          ]
+        },
+        {
+          "kind": "steps",
+          "heading": "How shared memory is used with workers",
+          "items": [
+            {
+              "label": "Make shared memory",
+              "detail": "const shared = new SharedArrayBuffer(1024) on the main page."
+            },
+            {
+              "label": "Send it to a worker",
+              "detail": "worker.postMessage(shared). Unlike normal data it is not copied: both now see the same bytes."
+            },
+            {
+              "label": "Both wrap it in a view",
+              "detail": "new Int32Array(shared) on each side."
+            },
+            {
+              "label": "Update with Atomics",
+              "detail": "Atomics.add, Atomics.store and friends keep every change safe."
+            },
+            {
+              "label": "Coordinate",
+              "detail": "A worker can Atomics.wait() until another thread calls Atomics.notify() (waiting is not allowed on the main thread)."
+            }
+          ]
+        },
+        {
+          "kind": "table",
+          "heading": "Atomics at a glance",
+          "columns": [
+            "Function",
+            "What it does",
+            "Returns"
+          ],
+          "rows": [
+            [
+              "Atomics.load(arr, i)",
+              "read safely",
+              "the value"
+            ],
+            [
+              "Atomics.store(arr, i, v)",
+              "write safely",
+              "v"
+            ],
+            [
+              "Atomics.add / sub(arr, i, v)",
+              "add or subtract in one step",
+              "the old value"
+            ],
+            [
+              "Atomics.and / or / xor(arr, i, v)",
+              "bitwise change in one step",
+              "the old value"
+            ],
+            [
+              "Atomics.exchange(arr, i, v)",
+              "swap in a new value",
+              "the old value"
+            ],
+            [
+              "Atomics.compareExchange(arr, i, expected, v)",
+              "write v only if the value equals expected",
+              "the old value"
+            ],
+            [
+              "Atomics.wait(arr, i, v) / notify(arr, i, count)",
+              "sleep until woken / wake sleepers (workers only, shared memory only)",
+              "a status string / how many woke"
+            ]
+          ]
+        },
+        {
+          "kind": "note",
+          "tone": "warn",
+          "text": "SharedArrayBuffer only exists on pages served with two security headers (Cross-Origin-Opener-Policy and Cross-Origin-Embedder-Policy). This protects against attacks that read memory through timing. Always feature-check before using it."
+        },
+        {
+          "kind": "note",
+          "tone": "tip",
+          "text": "As a beginner you can skip Atomics entirely. It matters only when several workers share one SharedArrayBuffer. For normal worker messaging, postMessage is simpler and safer."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "\"Atomic\" comes from the Greek for \"cannot be cut\". Scientists later found that atoms can be split, but in JavaScript an atomic operation really cannot be cut in half."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "const shared = new Int32Array(new SharedArrayBuffer(4));\nshared[0] = shared[0] + 1; // from two workers",
+          "right": "Atomics.add(shared, 0, 1);",
+          "why": "A normal read-then-write can be interrupted by another thread between the two steps. Atomics.add does it as one."
+        },
+        {
+          "wrong": "Atomics.add(new Float64Array(sab), 0, 1);\n// TypeError",
+          "right": "Atomics.add(new Int32Array(sab), 0, 1);",
+          "why": "Atomics only works with integer typed arrays (Int8 to Int32, Uint8 to Uint32, BigInt64, BigUint64)."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "What problem do Atomics solve?",
+          "options": [
+            "Slow loops",
+            "Lost updates when threads share memory",
+            "Big file sizes",
+            "Rounding errors"
+          ],
+          "answer": 1,
+          "explain": "They make read-modify-write steps unbreakable, so threads cannot overwrite each other's changes."
+        },
+        {
+          "question": "What does Atomics.add return?",
+          "options": [
+            "The new value",
+            "The old value",
+            "true",
+            "Nothing"
+          ],
+          "answer": 1,
+          "explain": "Like most Atomics operations, add returns the value from before the change."
+        },
+        {
+          "question": "Which kind of buffer lets two workers see the same memory?",
+          "options": [
+            "ArrayBuffer",
+            "SharedArrayBuffer",
+            "DataView",
+            "Uint8Array"
+          ],
+          "answer": 1,
+          "explain": "A SharedArrayBuffer is shared rather than copied when sent to a worker."
+        }
+      ],
+      "tryIt": {
+        "task": "Use Atomics.exchange to swap in a new value and print what the old one was. Then try compareExchange with a wrong expected value and see that nothing changes.",
+        "js": "const counter = new Int32Array(new ArrayBuffer(4));\n\nAtomics.store(counter, 0, 10);\nAtomics.add(counter, 0, 5);\nconsole.log('Counter:', Atomics.load(counter, 0));"
+      },
+      "remember": "Shared memory + many threads = use Atomics, so every change happens in one unbreakable step.",
+      "related": [
+        "js-typed-arrays",
+        "js-dataview"
+      ]
+    }
+  ]
+}

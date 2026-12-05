@@ -6,7 +6,8 @@ declare function acquireVsCodeApi(): { postMessage(msg: FromPanel): void };
 const vscode = acquireVsCodeApi();
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
-const bot = createMentorBot($<HTMLCanvasElement>('bot'));
+const canvas = $<HTMLCanvasElement>('bot');
+const bot = createMentorBot(canvas);
 const ui = {
   mode: $('mode'),
   counter: $('counter'),

@@ -1,0 +1,1207 @@
+{
+  "subject": "js",
+  "id": "js-good-code",
+  "title": "JS Good Code",
+  "order": 37,
+  "blurb": "Write code that is easy to read, hard to break and quick to run, and dodge the classic traps.",
+  "topics": [
+    {
+      "id": "js-style-guide",
+      "title": "Style guide: code that is easy to read",
+      "covers": [
+        "JS Style Guide"
+      ],
+      "level": "beginner",
+      "minutes": 9,
+      "intro": "A style guide is a set of house rules for how code looks: how to name things, where spaces go, how long lines can be. The computer does not care, but people do. Code is read far more often than it is written, by your teammates and by future you, so tidy, consistent code saves hours.",
+      "analogy": {
+        "icon": "✍️",
+        "title": "Neat handwriting in your notebook",
+        "text": "Your teacher can grade messy handwriting, but it takes longer and mistakes slip through. Neat writing, clear headings and margins make a notebook easy to revise from. A style guide is neat handwriting for code."
+      },
+      "sections": [
+        {
+          "kind": "compare",
+          "heading": "Same code, two styles",
+          "left": {
+            "label": "Messy",
+            "code": "function f(a,b){let x=a*b\nif(x>100){return 'big'}else{return 'small'}}\nlet R=f(12,10);console.log(R)",
+            "note": "It runs, but you have to decode it: what is f? what is x? where does each block end?"
+          },
+          "right": {
+            "label": "Tidy",
+            "code": "function sizeOfOrder(price, quantity) {\n  const total = price * quantity;\n  return total > 100 ? 'big' : 'small';\n}\n\nconst result = sizeOfOrder(12, 10);\nconsole.log(result);",
+            "note": "Clear names, 2-space indents, spaces around operators, one statement per line."
+          }
+        },
+        {
+          "kind": "visual",
+          "heading": "How we name things in JavaScript",
+          "html": "<div class='g'><div class='c a'><b>camelCase</b><code>totalPrice</code><code>getUserName()</code><span>variables and functions</span></div><div class='c b'><b>PascalCase</b><code>ShoppingCart</code><code>class Student</code><span>classes and components</span></div><div class='c d'><b>UPPER_SNAKE</b><code>MAX_PLAYERS</code><code>API_URL</code><span>fixed settings that never change</span></div><div class='c e'><b>kebab-case</b><code>main-menu.js</code><code>.nav-link</code><span>file names and CSS classes</span></div></div>",
+          "css": "body{margin:0;font:14px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.g{display:grid;grid-template-columns:repeat(4,150px);gap:10px}.c{background:#fff;border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:6px;border-top:6px solid}.c b{font-size:14px}.c code{font:12px ui-monospace,monospace;background:#f4f1ff;border-radius:6px;padding:3px 6px}.c span{font-size:11px;color:#666}.a{border-color:#7c5cff}.b{border-color:#22c3a6}.d{border-color:#ffb547}.e{border-color:#ff6b8b}",
+          "caption": "Pick the right case for the right thing, and use it every time.",
+          "height": 200
+        },
+        {
+          "kind": "table",
+          "heading": "House rules most teams follow",
+          "columns": [
+            "Rule",
+            "Example"
+          ],
+          "rows": [
+            [
+              "Indent with 2 spaces, one level per block",
+              "the body of an if, loop or function moves in 2 spaces"
+            ],
+            [
+              "Spaces around operators and after commas",
+              "const sum = a + b; f(x, y);"
+            ],
+            [
+              "Opening brace on the same line",
+              "function go() {"
+            ],
+            [
+              "End statements with semicolons",
+              "const name = 'Asha';"
+            ],
+            [
+              "Use single or double quotes, but be consistent",
+              "'chai' everywhere, or \"chai\" everywhere"
+            ],
+            [
+              "Keep lines under about 80 to 100 characters",
+              "break long ones over several lines"
+            ],
+            [
+              "Names say what things are",
+              "studentCount, not sc or x"
+            ],
+            [
+              "Booleans read like a question",
+              "isLoggedIn, hasPaid, canEdit"
+            ]
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "Readable code in practice",
+          "js": "const MAX_SEATS = 40;\n\nconst students = ['Asha', 'Ravi', 'Meera'];\nconst isFull = students.length >= MAX_SEATS;\n\nfunction welcomeMessage(name, isNew) {\n  const greeting = isNew ? 'Welcome' : 'Welcome back';\n  return `${greeting}, ${name}!`;\n}\n\nfor (const student of students) {\n  console.log(welcomeMessage(student, student === 'Meera'));\n}\nconsole.log('Class full?', isFull);",
+          "explain": "An UPPER_SNAKE constant for a fixed setting, camelCase for everything else, a boolean named like a question, a function named as an action, and a blank line between ideas. You can understand it without a single comment.",
+          "notes": [
+            {
+              "line": 1,
+              "text": "A setting that never changes"
+            },
+            {
+              "line": 4,
+              "text": "Booleans read like yes/no questions"
+            },
+            {
+              "line": 6,
+              "text": "Functions are named after what they do"
+            }
+          ]
+        },
+        {
+          "kind": "text",
+          "heading": "Comments: explain why, not what",
+          "body": "Good names make most comments unnecessary. `// add 1 to i` above `i++` just repeats the code.\n\nWrite comments for the things the code cannot say: **why** you chose this approach, a warning, or a link to the rule you are following. For example: `// PIN codes never start with 0, so the first digit is 1-9`."
+        },
+        {
+          "kind": "note",
+          "tone": "tip",
+          "text": "Let tools keep your style for you. Prettier reformats your code automatically every time you save, and ESLint warns about risky patterns. Most teams turn both on and never argue about spaces again."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "Tabs versus spaces is one of programming's oldest arguments. Whole friendships have been tested by it. JavaScript's answer, mostly: 2 spaces, and let Prettier decide."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "let d = 7; // days\nlet t = d * 24;",
+          "right": "const daysLeft = 7;\nconst hoursLeft = daysLeft * 24;",
+          "why": "Short mystery names need comments to explain them. A clear name explains itself everywhere it is used."
+        },
+        {
+          "wrong": "function Total_price(){\nreturn 5}",
+          "right": "function totalPrice() {\n  return 5;\n}",
+          "why": "Functions use camelCase, the body is indented, and braces and semicolons follow the house style."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Which name follows JavaScript style for a variable?",
+          "options": [
+            "Total_Score",
+            "totalscore",
+            "totalScore",
+            "TOTAL-SCORE"
+          ],
+          "answer": 2,
+          "explain": "Variables and functions use camelCase."
+        },
+        {
+          "question": "Which is the best name for a true/false value?",
+          "options": [
+            "flag",
+            "paid",
+            "hasPaid",
+            "p"
+          ],
+          "answer": 2,
+          "explain": "Booleans read best as questions: hasPaid, isOpen, canEdit."
+        },
+        {
+          "question": "What should a comment usually explain?",
+          "options": [
+            "What each line does",
+            "Why the code does something",
+            "The date it was written",
+            "Nothing, ever"
+          ],
+          "answer": 1,
+          "explain": "Good names show what; comments add why."
+        }
+      ],
+      "tryIt": {
+        "task": "Tidy this code: give everything clear names, indent it properly, add spaces around operators, and use a constant for the discount.",
+        "js": "function c(p,q){let t=p*q\nif(t>500){t=t-t*0.1}\nreturn t}\nconsole.log(c(120,5))"
+      },
+      "remember": "Clear names, consistent spacing, and comments that say why.",
+      "related": [
+        "js-best-practices",
+        "js-keywords"
+      ]
+    },
+    {
+      "id": "js-best-practices",
+      "title": "Best practices: habits that prevent bugs",
+      "covers": [
+        "JS Best Practices"
+      ],
+      "level": "beginner",
+      "minutes": 10,
+      "intro": "Best practices are habits that experienced developers follow because they stop whole families of bugs before they happen. None of them are hard. Use const by default, compare with ===, keep functions small, avoid global variables, and always give things sensible defaults.",
+      "analogy": {
+        "icon": "🦺",
+        "title": "Wearing a helmet on your bike",
+        "text": "A helmet does not make you ride better, and most days you do not need it. But on the one day something goes wrong, it saves you. Best practices are the helmets of coding: tiny habits that quietly prevent the big crashes."
+      },
+      "sections": [
+        {
+          "kind": "steps",
+          "heading": "Ten habits worth building",
+          "items": [
+            {
+              "label": "Use const by default, let when it must change",
+              "detail": "Never var. It has confusing scope rules."
+            },
+            {
+              "label": "Compare with === and !==",
+              "detail": "== converts types first, so 0 == \"\" is true."
+            },
+            {
+              "label": "Avoid global variables",
+              "detail": "Keep variables inside functions or modules so parts of your code cannot clash."
+            },
+            {
+              "label": "Give parameters defaults",
+              "detail": "function greet(name = \"friend\") never prints \"Hello undefined\"."
+            },
+            {
+              "label": "Keep functions small and focused",
+              "detail": "One function, one job. Easier to name, test and reuse."
+            },
+            {
+              "label": "Do not change what you were given",
+              "detail": "Return a new array or object instead of modifying arguments."
+            },
+            {
+              "label": "Handle errors on purpose",
+              "detail": "try...catch around things that can fail, like JSON.parse or fetch."
+            },
+            {
+              "label": "Use ?. and ?? for missing data",
+              "detail": "user?.address?.city ?? \"Unknown\" never crashes."
+            },
+            {
+              "label": "Prefer modern, clear syntax",
+              "detail": "Template strings, for...of, destructuring, arrow functions."
+            },
+            {
+              "label": "Use strict mode or modules",
+              "detail": "Modules are strict automatically and catch silent mistakes."
+            }
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "Defaults, === and safe access",
+          "js": "function greet(name = 'friend') {\n  return `Hello, ${name}!`;\n}\nconsole.log(greet('Priya'));\nconsole.log(greet());\n\nconsole.log(0 == '', 0 === '');        // loose vs strict\nconsole.log(null == undefined, null === undefined);\n\nconst user = { name: 'Arjun', address: null };\nconsole.log(user.address?.city ?? 'City not given');",
+          "explain": "A default parameter fills in when nothing is passed. === never converts types, so its answers are never surprising. Optional chaining ?. stops safely at null, and ?? supplies a fallback.",
+          "notes": [
+            {
+              "line": 1,
+              "text": "Default when no argument is given"
+            },
+            {
+              "line": 7,
+              "text": "true with ==, false with ==="
+            },
+            {
+              "line": 11,
+              "text": "No crash, sensible fallback"
+            }
+          ]
+        },
+        {
+          "kind": "compare",
+          "heading": "Changing the input vs returning something new",
+          "left": {
+            "label": "Risky",
+            "code": "function addBonus(scores) {\n  for (let i = 0; i < scores.length; i++) {\n    scores[i] += 5;\n  }\n  return scores;\n}\n// the caller's array changed!",
+            "note": "Whoever passed the array is surprised to find it modified."
+          },
+          "right": {
+            "label": "Safe",
+            "code": "function addBonus(scores) {\n  return scores.map((s) => s + 5);\n}\n// original untouched",
+            "note": "Returning a new array means no side effects. Easier to test and trust."
+          }
+        },
+        {
+          "kind": "example",
+          "heading": "Expect failure and handle it",
+          "js": "function readSettings(text) {\n  try {\n    return JSON.parse(text);\n  } catch (error) {\n    console.log('Bad settings, using defaults:', error.name);\n    return { theme: 'light', fontSize: 16 };\n  }\n}\n\nconsole.log(readSettings('{\"theme\":\"dark\",\"fontSize\":18}'));\nconsole.log(readSettings('{oops'));",
+          "explain": "Anything that reads outside data (saved settings, user input, network responses) can fail. Catch the error, tell yourself what happened, and carry on with a safe default instead of a broken page.",
+          "notes": [
+            {
+              "line": 3,
+              "text": "Throws if the text is not valid JSON"
+            },
+            {
+              "line": 4,
+              "text": "Recover with sensible defaults"
+            }
+          ]
+        },
+        {
+          "kind": "table",
+          "heading": "Swap the old habit for the new one",
+          "columns": [
+            "Instead of",
+            "Prefer",
+            "Because"
+          ],
+          "rows": [
+            [
+              "var x = 1",
+              "const x = 1 / let x = 1",
+              "block scope, no surprise hoisting"
+            ],
+            [
+              "a == b",
+              "a === b",
+              "no hidden type conversion"
+            ],
+            [
+              "'Hi ' + name + '!'",
+              "`Hi ${name}!`",
+              "easier to read"
+            ],
+            [
+              "for (var i = 0; ...)",
+              "for (const item of list)",
+              "no index bookkeeping"
+            ],
+            [
+              "obj && obj.a && obj.a.b",
+              "obj?.a?.b",
+              "shorter and safe"
+            ],
+            [
+              "x || 10 (when 0 is valid)",
+              "x ?? 10",
+              "?? only replaces null and undefined"
+            ],
+            [
+              "new Array(), new Object()",
+              "[] and {}",
+              "shorter, no constructor traps"
+            ]
+          ]
+        },
+        {
+          "kind": "note",
+          "tone": "warn",
+          "text": "Never use eval() on text that came from a user or the network. It runs that text as code, which lets an attacker run anything in your page."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "Most bugs are not clever. They are a == where you meant ===, a missing default, or a variable two parts of the program both called \"data\". Good habits catch the boring bugs so you can enjoy the interesting ones."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "var count = 0;\nif (input == 0) { }",
+          "right": "let count = 0;\nif (input === 0) { }",
+          "why": "var leaks out of blocks and == converts types. let/const and === behave the way you expect."
+        },
+        {
+          "wrong": "const size = settings.size || 16;\n// size 0 becomes 16!",
+          "right": "const size = settings.size ?? 16;",
+          "why": "|| treats 0 and empty strings as missing. ?? only falls back for null or undefined."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "What does this print?",
+          "code": "console.log(0 == '');",
+          "options": [
+            "true",
+            "false",
+            "undefined",
+            "An error"
+          ],
+          "answer": 0,
+          "explain": "== converts both sides first: \"\" becomes 0, so they are loosely equal. That surprise is why we use ===."
+        },
+        {
+          "question": "Which declaration should be your default?",
+          "options": [
+            "var",
+            "let",
+            "const",
+            "none"
+          ],
+          "answer": 2,
+          "explain": "Use const unless the variable really needs to be reassigned."
+        },
+        {
+          "question": "What does this print?",
+          "code": "function hi(n = 'guest') { return 'Hello, ' + n; }\nconsole.log(hi());",
+          "options": [
+            "'Hello, undefined'",
+            "'Hello, guest'",
+            "'Hello, '",
+            "An error"
+          ],
+          "answer": 1,
+          "explain": "The default parameter fills in when no argument is passed."
+        }
+      ],
+      "tryIt": {
+        "task": "Fix the bad habits: use const/let instead of var, === instead of ==, a default value for discount, and return a new array instead of changing prices.",
+        "js": "var prices = [100, 200, 300];\n\nfunction applyDiscount(list, discount) {\n  for (var i = 0; i < list.length; i++) {\n    if (discount == undefined) discount = 0;\n    list[i] = list[i] - discount;\n  }\n  return list;\n}\n\nvar cheaper = applyDiscount(prices);\nconsole.log(cheaper, prices);"
+      },
+      "remember": "const by default, === always, small functions, sensible defaults, catch what can fail.",
+      "related": [
+        "js-style-guide",
+        "js-mistakes"
+      ]
+    },
+    {
+      "id": "js-mistakes",
+      "title": "Common JavaScript mistakes",
+      "covers": [
+        "JS Mistakes"
+      ],
+      "level": "beginner",
+      "minutes": 12,
+      "intro": "Every JavaScript learner falls into the same handful of holes: = instead of ===, adding strings and numbers, 0.1 + 0.2 not being 0.3, a return on its own line, a forgotten break. Knowing them in advance means you will spot them in seconds instead of hours.",
+      "analogy": {
+        "icon": "🕳️",
+        "title": "The potholes on the road to school",
+        "text": "After a few weeks of cycling to school you know exactly where the potholes are, and you swerve without thinking. This page is a map of JavaScript's potholes, so you can swerve from day one."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "The pothole map",
+          "html": "<div class='g'><div class='h'><b>= vs ===</b><code>if (x = 5)</code><span>assigns, always true</span></div><div class='h'><b>\"5\" + 1</b><code>'51'</code><span>+ joins strings</span></div><div class='h'><b>0.1 + 0.2</b><code>0.30000000000000004</code><span>decimals are approximate</span></div><div class='h'><b>return ⏎</b><code>undefined</code><span>a line break ends return</span></div><div class='h'><b>no break</b><code>case 1: case 2:</code><span>falls through to the next case</span></div><div class='h'><b>off by one</b><code>i &lt;= arr.length</code><span>one step too far</span></div></div>",
+          "css": "body{margin:0;font:14px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.g{display:grid;grid-template-columns:repeat(3,180px);gap:10px}.h{background:#fff;border-radius:50% 50% 14px 14px/30% 30% 14px 14px;padding:14px 10px;display:flex;flex-direction:column;align-items:center;gap:4px;border:2px dashed #ff6b8b;text-align:center}.h b{font:700 14px ui-monospace,monospace;color:#e04a6c}.h code{font:11px ui-monospace,monospace;background:#fff4d6;border-radius:6px;padding:2px 6px}.h span{font-size:11px;color:#666}",
+          "caption": "Six classic traps. Each one has a simple fix below.",
+          "height": 240
+        },
+        {
+          "kind": "example",
+          "heading": "Assignment vs comparison, and strings vs numbers",
+          "js": "let score = 10;\nif (score = 50) {               // oops: assigns 50!\n  console.log('Always runs, score is now', score);\n}\nif (score === 10) console.log('This is how to compare');\n\nconsole.log('5' + 1);           // + with a string joins\nconsole.log('5' - 1);           // - always does maths\nconst input = '25';             // form inputs are strings\nconsole.log(input + 5, Number(input) + 5);",
+          "explain": "A single = assigns a value and the result counts as truthy, so the if always runs. Use === to compare. When one side of + is a string, JavaScript joins instead of adding. Values from form fields are always strings, so convert with Number() first.",
+          "notes": [
+            {
+              "line": 2,
+              "text": "One = assigns. Use === to compare"
+            },
+            {
+              "line": 7,
+              "text": "Joins: '51'"
+            },
+            {
+              "line": 8,
+              "text": "Subtracts: 4"
+            },
+            {
+              "line": 10,
+              "text": "Convert before adding"
+            }
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "Decimals, and the lonely return",
+          "js": "console.log(0.1 + 0.2);\nconsole.log(0.1 + 0.2 === 0.3);\nconsole.log(Math.abs(0.1 + 0.2 - 0.3) < Number.EPSILON);\nconsole.log((0.1 + 0.2).toFixed(2));\n\nfunction getUser() {\n  return\n    { name: 'Asha' };\n}\nconsole.log(`getUser() gives ${getUser()}`);",
+          "explain": "Computers store decimals in binary, so some are tiny bit off, like 1/3 in decimal. Compare with a small tolerance or round for display. And JavaScript adds an invisible semicolon after a bare return, so the object on the next line is never returned.",
+          "notes": [
+            {
+              "line": 1,
+              "text": "0.30000000000000004"
+            },
+            {
+              "line": 3,
+              "text": "Compare with a tiny tolerance"
+            },
+            {
+              "line": 7,
+              "text": "A bare return ends right here: undefined"
+            }
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "Forgotten break and off-by-one",
+          "js": "const day = 'Sat';\nswitch (day) {\n  case 'Sat':\n    console.log('Weekend!');\n  case 'Mon':\n    console.log('Back to school'); // runs too: no break above\n    break;\n}\n\nconst toppings = ['cheese', 'corn', 'onion'];\nfor (let i = 0; i <= toppings.length; i++) {\n  console.log(i, toppings[i]);      // last one is undefined\n}",
+          "explain": "Without break, a switch keeps running into the next case (\"fall-through\"). And arrays end at length - 1, so <= goes one step too far. Use < in the loop, or skip index juggling entirely with for...of.",
+          "notes": [
+            {
+              "line": 4,
+              "text": "Missing break after this line"
+            },
+            {
+              "line": 11,
+              "text": "Should be <"
+            }
+          ]
+        },
+        {
+          "kind": "table",
+          "heading": "More classic mistakes",
+          "columns": [
+            "Mistake",
+            "What happens",
+            "Fix"
+          ],
+          "rows": [
+            [
+              "Forgetting await on a promise",
+              "you get a Promise, not the data",
+              "await it inside an async function"
+            ],
+            [
+              "Using a variable before let/const",
+              "ReferenceError (the \"temporal dead zone\")",
+              "declare it first"
+            ],
+            [
+              "Comparing objects or arrays with ===",
+              "false even if they look the same",
+              "compare their contents"
+            ],
+            [
+              "typeof null",
+              "'object' (an old bug kept forever)",
+              "check value === null"
+            ],
+            [
+              "NaN === NaN",
+              "false",
+              "Number.isNaN(value)"
+            ],
+            [
+              "Misspelled names",
+              "ReferenceError or undefined",
+              "read the error message; use an editor with autocomplete"
+            ],
+            [
+              "Forgetting that sort() sorts as text",
+              "[1, 10, 2]",
+              "sort((a, b) => a - b)"
+            ]
+          ]
+        },
+        {
+          "kind": "steps",
+          "heading": "When something goes wrong",
+          "items": [
+            {
+              "label": "Read the error message",
+              "detail": "It names the problem and the line number. Click it in the console."
+            },
+            {
+              "label": "console.log the values",
+              "detail": "Print what you think a variable holds. Often it is not what you expect."
+            },
+            {
+              "label": "Check the types",
+              "detail": "typeof value: is that '25' a string?"
+            },
+            {
+              "label": "Shrink the problem",
+              "detail": "Comment out code until the bug disappears; the last thing you removed is the suspect."
+            }
+          ]
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "0.1 + 0.2 = 0.30000000000000004 happens in almost every programming language, not just JavaScript. There is even a website named after that number. JavaScript just gets blamed the most."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "if (age = 18) { }",
+          "right": "if (age === 18) { }",
+          "why": "One = assigns; three compare."
+        },
+        {
+          "wrong": "const total = price + tax; // '100' + 18 = '10018'",
+          "right": "const total = Number(price) + Number(tax);",
+          "why": "Values from inputs are strings. Convert to numbers before adding."
+        },
+        {
+          "wrong": "return\n  total;",
+          "right": "return total;",
+          "why": "A line break right after return ends the statement, so the function returns undefined."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "What does this print?",
+          "code": "console.log('5' + 3);",
+          "options": [
+            "8",
+            "'53'",
+            "'8'",
+            "NaN"
+          ],
+          "answer": 1,
+          "explain": "One side is a string, so + joins them."
+        },
+        {
+          "question": "What does this print?",
+          "code": "console.log(0.1 + 0.2 === 0.3);",
+          "options": [
+            "true",
+            "false",
+            "0.3",
+            "An error"
+          ],
+          "answer": 1,
+          "explain": "0.1 + 0.2 is 0.30000000000000004, which is not exactly 0.3."
+        },
+        {
+          "question": "What does getTotal() return?",
+          "code": "function getTotal() {\n  return\n    100;\n}",
+          "options": [
+            "100",
+            "undefined",
+            "'100'",
+            "An error"
+          ],
+          "answer": 1,
+          "explain": "JavaScript inserts a semicolon right after return, so nothing is returned."
+        }
+      ],
+      "tryIt": {
+        "task": "This code has three classic mistakes. Find and fix them all so it prints \"Total: 75\" and \"Discount applied\".",
+        "js": "const price = '50';\nconst extra = 25;\nlet total = price + extra;\nconsole.log('Total: ' + total);\n\nif (total = 0) {\n  console.log('Free!');\n} else if (total > 60) {\n  console.log('Discount applied');\n}"
+      },
+      "remember": "=== to compare, Number() before adding, round decimals, keep return values on the same line.",
+      "related": [
+        "js-best-practices",
+        "js-precedence"
+      ]
+    },
+    {
+      "id": "js-performance",
+      "title": "Performance: making code fast",
+      "covers": [
+        "JS Performance"
+      ],
+      "level": "intermediate",
+      "minutes": 10,
+      "intro": "Performance is how quickly your code runs and how smooth your page feels. Most beginner code is fast enough, so first make it correct and clear. When something is slow, the fixes are usually simple: do less work inside loops, touch the page (the DOM) less often, choose the right data structure, and do not load scripts that block the page.",
+      "analogy": {
+        "icon": "🛒",
+        "title": "Shopping with a list",
+        "text": "If you walk to the shop once for every item on your list, you will be there all day. Make one trip and carry everything. Fast code works the same way: gather the work, then do it in one go, especially when \"the shop\" is the web page itself."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "Where the time usually goes",
+          "html": "<div class='w'><div class='bar'><span class='l'>Touching the DOM many times</span><i style='width:300px;background:#ff6b8b'></i></div><div class='bar'><span class='l'>Big loops doing repeated work</span><i style='width:220px;background:#ffb547'></i></div><div class='bar'><span class='l'>Wrong data structure (searching big arrays)</span><i style='width:170px;background:#7c5cff'></i></div><div class='bar'><span class='l'>Scripts that block page loading</span><i style='width:140px;background:#22c3a6'></i></div><div class='bar'><span class='l'>Your actual maths</span><i style='width:24px;background:#bbb'></i></div><small>(an illustration, not a measurement)</small></div>",
+          "css": "body{margin:0;font:14px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.w{display:flex;flex-direction:column;gap:8px}.bar{display:flex;align-items:center;gap:10px}.l{width:280px;font-size:13px;text-align:right}.bar i{height:20px;border-radius:6px;display:block}small{font-size:11px;color:#999;text-align:center}",
+          "caption": "Plain calculations are rarely the problem. Repeated page updates and repeated work usually are.",
+          "height": 230
+        },
+        {
+          "kind": "example",
+          "heading": "Measure before you optimise",
+          "js": "const ids = Array.from({ length: 50000 }, (_, i) => 'STU' + i);\nconst idSet = new Set(ids);\n\nlet t = performance.now();\nfor (let i = 0; i < 200; i++) ids.includes('STU49999');\nconsole.log('Array includes:', (performance.now() - t).toFixed(1), 'ms');\n\nt = performance.now();\nfor (let i = 0; i < 200; i++) idSet.has('STU49999');\nconsole.log('Set has:', (performance.now() - t).toFixed(1), 'ms');",
+          "explain": "performance.now() gives a precise timestamp, so you can measure how long code takes. Here 200 searches in an array of 50,000 items are compared with a Set. includes checks items one by one; a Set jumps straight to the answer. Your numbers will differ, but the gap is huge.",
+          "notes": [
+            {
+              "line": 2,
+              "text": "Built once, reused many times"
+            },
+            {
+              "line": 4,
+              "text": "A stopwatch in milliseconds"
+            },
+            {
+              "line": 9,
+              "text": "Near-instant lookup"
+            }
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "Do less work inside loops",
+          "js": "const prices = Array.from({ length: 100000 }, (_, i) => i % 500);\n\n// Slow: recalculates the same thing on every turn\nlet t = performance.now();\nlet slow = 0;\nfor (const p of prices) {\n  const rate = Math.pow(1.18, 1) * 100 / 100; // same every time!\n  slow += p * rate;\n}\nconsole.log('Inside loop:', (performance.now() - t).toFixed(1), 'ms');\n\n// Better: work out the constant once\nt = performance.now();\nconst RATE = 1.18;\nlet fast = 0;\nfor (const p of prices) fast += p * RATE;\nconsole.log('Outside loop:', (performance.now() - t).toFixed(1), 'ms');\nconsole.log('Same answer?', Math.round(slow) === Math.round(fast));",
+          "explain": "Anything that gives the same result on every turn of a loop should move out of the loop and be calculated once. In a loop that runs 100,000 times, small savings add up.",
+          "notes": [
+            {
+              "line": 7,
+              "text": "Wasted work, repeated 100,000 times"
+            },
+            {
+              "line": 14,
+              "text": "Calculated once"
+            }
+          ]
+        },
+        {
+          "kind": "compare",
+          "heading": "Updating the page: many trips vs one trip",
+          "left": {
+            "label": "Slow",
+            "code": "for (const name of names) {\n  list.innerHTML += `<li>${name}</li>`;\n}\n// the page is rebuilt on every turn",
+            "note": "Each += makes the browser re-read and re-draw the list. With 1000 names, that is 1000 redraws."
+          },
+          "right": {
+            "label": "Fast",
+            "code": "list.innerHTML = names\n  .map((name) => `<li>${name}</li>`)\n  .join('');\n// one update",
+            "note": "Build the whole thing as a string (or a DocumentFragment) and touch the page once."
+          }
+        },
+        {
+          "kind": "table",
+          "heading": "Quick performance wins",
+          "columns": [
+            "Tip",
+            "Why it helps"
+          ],
+          "rows": [
+            [
+              "Put <script> at the end of body, or use defer",
+              "the page can show before your script loads"
+            ],
+            [
+              "Look elements up once and keep them in a variable",
+              "querySelector inside a loop repeats the search"
+            ],
+            [
+              "Batch DOM changes into one update",
+              "every change can trigger a re-layout"
+            ],
+            [
+              "Use a Set or Map for lookups in big collections",
+              "instant has/get instead of scanning"
+            ],
+            [
+              "Debounce input and scroll handlers",
+              "run once after the user pauses, not 60 times a second"
+            ],
+            [
+              "Compress and resize images",
+              "images are usually the heaviest part of a page"
+            ],
+            [
+              "Load less code",
+              "every library you add must be downloaded and parsed"
+            ],
+            [
+              "Animate transform and opacity",
+              "the browser can do these without re-laying-out the page"
+            ]
+          ]
+        },
+        {
+          "kind": "note",
+          "tone": "tip",
+          "text": "Do not optimise blindly. Make it work, make it clear, then measure with performance.now() or the browser's Performance panel. Fix the slowest thing first; it is often not where you guessed."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "A famous saying in programming: \"premature optimisation is the root of all evil\". It means: do not spend a day making code 1 millisecond faster when nobody will ever notice."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "for (let i = 0; i < 1000; i++) {\n  document.querySelector('#total').textContent = i;\n}",
+          "right": "const total = document.querySelector('#total');\nlet value = 0;\nfor (let i = 0; i < 1000; i++) value = i;\ntotal.textContent = value;",
+          "why": "Find the element once, do the work in plain variables, then update the page once at the end."
+        },
+        {
+          "wrong": "<head>\n  <script src=\"app.js\"></script>\n</head>",
+          "right": "<head>\n  <script src=\"app.js\" defer></script>\n</head>",
+          "why": "A normal script in the head stops the page from loading until it has downloaded and run. defer lets the page carry on."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "What should you do before optimising code?",
+          "options": [
+            "Rewrite it all",
+            "Measure where the time goes",
+            "Remove all comments",
+            "Use var"
+          ],
+          "answer": 1,
+          "explain": "Measure first, so you fix the part that is really slow."
+        },
+        {
+          "question": "Which is faster for checking membership in a huge collection?",
+          "options": [
+            "array.includes(x)",
+            "set.has(x)",
+            "They are always the same",
+            "array.indexOf(x)"
+          ],
+          "answer": 1,
+          "explain": "A Set finds values without scanning every item."
+        },
+        {
+          "question": "Why is innerHTML += inside a loop slow?",
+          "options": [
+            "It uses too much memory",
+            "The page is re-parsed and redrawn on every turn",
+            "innerHTML is deprecated",
+            "It is not slow"
+          ],
+          "answer": 1,
+          "explain": "Each += rebuilds the element's content. Build a string first and set it once."
+        }
+      ],
+      "tryIt": {
+        "task": "Time both versions with performance.now(). Then move the repeated work out of the loop and see the time drop.",
+        "js": "const names = Array.from({ length: 20000 }, (_, i) => 'student' + i);\n\nconst t = performance.now();\nconst shouted = [];\nfor (const name of names) {\n  const suffix = ['!', '!', '!'].join('');\n  shouted.push(name.toUpperCase() + suffix);\n}\nconsole.log(shouted.length, 'done in', (performance.now() - t).toFixed(1), 'ms');"
+      },
+      "remember": "Make it right, then measure; do less in loops, touch the DOM once, use the right collection.",
+      "related": [
+        "js-best-practices",
+        "js-sets"
+      ]
+    },
+    {
+      "id": "js-precedence",
+      "title": "Operator precedence: who goes first",
+      "covers": [
+        "JS Precedence"
+      ],
+      "level": "intermediate",
+      "minutes": 9,
+      "intro": "When an expression has several operators, like 2 + 3 * 4, JavaScript needs to know which to do first. Operator precedence is that ranking. It matches school maths (multiply before add) and extends it to every operator in the language. When in doubt, brackets make your intention clear to the computer and to people.",
+      "analogy": {
+        "icon": "🧮",
+        "title": "BODMAS from maths class",
+        "text": "You learnt BODMAS (or PEMDAS): Brackets, Orders, Division and Multiplication, Addition and Subtraction. JavaScript has the same idea with a longer list. Brackets still beat everything."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "Higher on the ladder runs first",
+          "html": "<div class='w'><div class='step s1'><b>( )</b><span>grouping</span></div><div class='step s2'><b>. [] () ?.</b><span>member access, calls</span></div><div class='step s3'><b>! typeof ++ --</b><span>unary</span></div><div class='step s4'><b>**</b><span>power</span></div><div class='step s5'><b>* / %</b><span>multiply, divide</span></div><div class='step s6'><b>+ -</b><span>add, subtract</span></div><div class='step s7'><b>&lt; &gt; &lt;= &gt;=</b><span>compare</span></div><div class='step s8'><b>=== !==</b><span>equality</span></div><div class='step s9'><b>&amp;&amp;</b><span>and</span></div><div class='step s10'><b>|| ??</b><span>or, nullish</span></div><div class='step s11'><b>? :</b><span>ternary</span></div><div class='step s12'><b>= += -=</b><span>assignment (last)</span></div></div>",
+          "css": "body{margin:0;font:14px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.w{display:flex;flex-direction:column;gap:3px;align-items:center}.step{display:flex;align-items:center;gap:10px;border-radius:8px;padding:3px 12px;color:#fff}.step b{font:700 13px ui-monospace,monospace;min-width:110px}.step span{font-size:12px;opacity:.95}.s1{width:200px;background:#5b3fd6}.s2{width:230px;background:#6a4ee6}.s3{width:260px;background:#7c5cff}.s4{width:290px;background:#8f74ff}.s5{width:320px;background:#22c3a6}.s6{width:350px;background:#1fb497}.s7{width:380px;background:#ffb547;color:#333}.s8{width:410px;background:#ffa526;color:#333}.s9{width:440px;background:#ff6b8b}.s10{width:470px;background:#f2557a}.s11{width:500px;background:#9a93ad}.s12{width:530px;background:#7d7690}",
+          "caption": "From the top (done first) to the bottom (done last). Assignment always waits until the end.",
+          "height": 360
+        },
+        {
+          "kind": "example",
+          "heading": "Precedence in action",
+          "js": "console.log(2 + 3 * 4);       // * first\nconsole.log((2 + 3) * 4);     // brackets first\nconsole.log(10 - 4 - 3);      // left to right\nconsole.log(2 ** 3 ** 2);     // right to left!\nconsole.log(10 % 3 * 2);      // same level: left to right\n\nconst age = 15;\nconsole.log(age >= 13 && age <= 19);   // compare, then &&\nconsole.log(true || false && false);   // && before ||\nconsole.log(typeof 5 + 5);             // typeof first: 'number5'",
+          "explain": "Operators on the same level are worked out left to right (\"associativity\"), except ** and assignment, which go right to left: 2 ** 3 ** 2 is 2 ** 9 = 512. && binds tighter than ||, and typeof grabs only the value right next to it.",
+          "notes": [
+            {
+              "line": 1,
+              "text": "14, not 20"
+            },
+            {
+              "line": 3,
+              "text": "(10 - 4) - 3 = 3"
+            },
+            {
+              "line": 4,
+              "text": "2 ** (3 ** 2) = 512"
+            },
+            {
+              "line": 9,
+              "text": "true || (false && false) = true"
+            },
+            {
+              "line": 10,
+              "text": "(typeof 5) + 5 = 'number5'"
+            }
+          ]
+        },
+        {
+          "kind": "table",
+          "heading": "Precedence quick reference (high to low)",
+          "columns": [
+            "Level",
+            "Operators",
+            "Direction"
+          ],
+          "rows": [
+            [
+              "Grouping",
+              "( )",
+              "n/a"
+            ],
+            [
+              "Member / call",
+              "obj.prop  obj[key]  fn()  ?.  new",
+              "left to right"
+            ],
+            [
+              "Postfix",
+              "x++  x--",
+              "n/a"
+            ],
+            [
+              "Unary",
+              "!  -x  +x  typeof  await  ++x",
+              "right to left"
+            ],
+            [
+              "Power",
+              "**",
+              "right to left"
+            ],
+            [
+              "Multiply",
+              "*  /  %",
+              "left to right"
+            ],
+            [
+              "Add",
+              "+  -",
+              "left to right"
+            ],
+            [
+              "Relational",
+              "<  <=  >  >=  in  instanceof",
+              "left to right"
+            ],
+            [
+              "Equality",
+              "===  !==  ==  !=",
+              "left to right"
+            ],
+            [
+              "Logical AND",
+              "&&",
+              "left to right"
+            ],
+            [
+              "Logical OR / nullish",
+              "||  ??",
+              "left to right"
+            ],
+            [
+              "Conditional",
+              "? :",
+              "right to left"
+            ],
+            [
+              "Assignment",
+              "=  +=  -=  ??=  ...",
+              "right to left"
+            ],
+            [
+              "Comma",
+              ",",
+              "left to right"
+            ]
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "Traps where brackets save you",
+          "js": "const price = 100;\nconst member = false;\n\nconsole.log('Total: ' + price + 18);    // joins left to right\nconsole.log('Total: ' + (price + 18));  // adds first\n\nconsole.log(!member === true);          // ! first: (!member) === true\n\nconst qty = null;\nconsole.log((qty ?? 0) + 1);\nconsole.log(member ? 'Member price' : 'Normal price');",
+          "explain": "String + number goes left to right, so \"Total: 100\" gets 18 stuck on the end. ! binds tighter than ===. And some combinations are not allowed at all: -2 ** 2 and mixing ?? with || or && without brackets are syntax errors, because people would read them differently.",
+          "notes": [
+            {
+              "line": 4,
+              "text": "'Total: 10018'"
+            },
+            {
+              "line": 5,
+              "text": "'Total: 118'"
+            },
+            {
+              "line": 7,
+              "text": "Means (!member) === true"
+            },
+            {
+              "line": 10,
+              "text": "Brackets needed for the meaning you want"
+            }
+          ]
+        },
+        {
+          "kind": "note",
+          "tone": "warn",
+          "text": "Some mixes are syntax errors on purpose: -2 ** 2 (write (-2) ** 2 or -(2 ** 2)) and a || b ?? c (write (a || b) ?? c). JavaScript refuses to guess what you meant."
+        },
+        {
+          "kind": "note",
+          "tone": "tip",
+          "text": "You never lose marks for brackets. If you had to think about precedence for more than a second, add brackets so the next reader does not have to."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "The full precedence table has over 20 levels. Nobody memorises it all, not even people who write JavaScript engines. They just use brackets too."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "console.log('Sum: ' + 2 + 3); // 'Sum: 23'",
+          "right": "console.log('Sum: ' + (2 + 3)); // 'Sum: 5'",
+          "why": "Once the left side is a string, every + after it joins text. Bracket the maths."
+        },
+        {
+          "wrong": "if (!user.age > 18) { }",
+          "right": "if (!(user.age > 18)) { }\n// or: if (user.age <= 18)",
+          "why": "! runs first, turning the age into true/false before the comparison. Bracket the whole condition."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "What does this print?",
+          "code": "console.log(2 + 3 * 4);",
+          "options": [
+            "20",
+            "14",
+            "24",
+            "9"
+          ],
+          "answer": 1,
+          "explain": "Multiplication first: 3 * 4 = 12, then 2 + 12."
+        },
+        {
+          "question": "What does this print?",
+          "code": "console.log(2 ** 3 ** 2);",
+          "options": [
+            "64",
+            "512",
+            "36",
+            "An error"
+          ],
+          "answer": 1,
+          "explain": "** goes right to left: 3 ** 2 = 9, then 2 ** 9 = 512."
+        },
+        {
+          "question": "Which runs first in a || b && c?",
+          "options": [
+            "a || b",
+            "b && c",
+            "They run at the same time",
+            "It is an error"
+          ],
+          "answer": 1,
+          "explain": "&& has higher precedence than ||."
+        }
+      ],
+      "tryIt": {
+        "task": "Predict each line's output before running it. Then add brackets to the first line so it prints \"Total: 150\".",
+        "js": "const price = 100;\nconst shipping = 50;\n\nconsole.log('Total: ' + price + shipping);\nconsole.log(10 + 20 / 5);\nconsole.log(5 > 3 && 2 > 4 || 1 === 1);"
+      },
+      "remember": "Brackets first, then maths in BODMAS order, then comparisons, then && before ||, assignment last.",
+      "related": [
+        "js-mistakes",
+        "js-keywords"
+      ]
+    },
+    {
+      "id": "js-keywords",
+      "title": "Reserved keywords",
+      "covers": [
+        "JS Keywords"
+      ],
+      "level": "beginner",
+      "minutes": 7,
+      "intro": "Keywords are words that JavaScript keeps for itself, like if, for, function, class and return. Each has a special job in the language, so you cannot use them as names for your variables or functions. Knowing the list saves you from confusing syntax errors.",
+      "analogy": {
+        "icon": "🚌",
+        "title": "Reserved seats on the bus",
+        "text": "Some bus seats are marked \"Reserved for seniors\". Anyone can see them, but you cannot just sit there. Keywords are reserved seats in the language: they are visible everywhere in code, but only JavaScript gets to use them for their special purpose."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "Reserved seats in the language",
+          "html": "<div class='bus'><div class='seat r'>if</div><div class='seat r'>else</div><div class='seat r'>for</div><div class='seat r'>while</div><div class='seat r'>function</div><div class='seat r'>return</div><div class='seat r'>class</div><div class='seat r'>const</div><div class='seat r'>let</div><div class='seat r'>new</div><div class='seat r'>this</div><div class='seat r'>typeof</div><div class='seat f'>score</div><div class='seat f'>userName</div><div class='seat f'>total</div><div class='seat f'>myClass</div></div><div class='key'><span class='r'>reserved</span> taken by JavaScript &nbsp; <span class='f'>free</span> yours to use</div>",
+          "css": "body{margin:0;font:14px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}body{flex-direction:column}.bus{display:grid;grid-template-columns:repeat(8,82px);gap:8px;background:#fff;border:3px solid #ffb547;border-radius:20px;padding:14px}.seat{border-radius:10px 10px 4px 4px;padding:10px 0;text-align:center;font:600 12px ui-monospace,monospace}.r{background:#ffe0e8;color:#e04a6c;border:2px solid #ff6b8b}.f{background:#e6fbf6;color:#129b84;border:2px solid #22c3a6}.key{margin-top:10px;font-size:12px;color:#555}.key span{border-radius:6px;padding:2px 6px}",
+          "caption": "Keywords are taken. Make your own names, or add a word: myClass, newItem.",
+          "height": 230
+        },
+        {
+          "kind": "table",
+          "heading": "JavaScript reserved words",
+          "columns": [
+            "Group",
+            "Words"
+          ],
+          "rows": [
+            [
+              "Declaring things",
+              "var, let, const, function, class, import, export"
+            ],
+            [
+              "Making decisions",
+              "if, else, switch, case, default"
+            ],
+            [
+              "Loops",
+              "for, while, do, break, continue"
+            ],
+            [
+              "Functions and objects",
+              "return, new, this, super, extends, delete, in, instanceof, typeof, void"
+            ],
+            [
+              "Errors",
+              "try, catch, finally, throw"
+            ],
+            [
+              "Async and generators",
+              "async, await, yield"
+            ],
+            [
+              "Values",
+              "true, false, null"
+            ],
+            [
+              "Other",
+              "debugger, with, enum"
+            ],
+            [
+              "Reserved in strict mode and modules",
+              "implements, interface, package, private, protected, public, static"
+            ]
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "Testing which names are allowed",
+          "js": "const words = ['score', 'class', 'myClass', 'return', 'undefined', 'let', 'total2'];\n\nfor (const word of words) {\n  try {\n    new Function(`'use strict'; let ${word} = 1;`);\n    console.log(word.padEnd(10), '✓ fine as a name');\n  } catch (e) {\n    console.log(word.padEnd(10), '✗ reserved:', e.name);\n  }\n}\n\nconst shop = { class: 'A', new: true, return: 5 };\nconsole.log('As property names they are fine:', shop.class, shop.new);",
+          "explain": "We ask JavaScript to compile a tiny piece of code for each word and catch the error if it refuses. class, return and let are reserved, so they fail. Inside an object, keywords are allowed as property names, because obj.class can never be confused with the class keyword.",
+          "notes": [
+            {
+              "line": 5,
+              "text": "Compiles a string of code (for this demo only)"
+            },
+            {
+              "line": 7,
+              "text": "A SyntaxError means the word is reserved"
+            },
+            {
+              "line": 12,
+              "text": "Property names may be keywords"
+            }
+          ]
+        },
+        {
+          "kind": "text",
+          "heading": "Names that are not reserved, but best avoided",
+          "body": "Some names are allowed but cause confusion because they already mean something: `undefined`, `NaN`, `Infinity`, `eval`, `arguments`, and built-ins like `Array`, `Object`, `String`, `name` and `event`.\n\nIf you call a variable `Array` or `String`, you hide the built-in one and odd bugs follow. Choose a more specific name: `studentList`, `labelText`."
+        },
+        {
+          "kind": "note",
+          "tone": "tip",
+          "text": "If your editor shows a word in a different colour from your other variable names, it is probably a keyword. That colour is a free warning."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "Some words are reserved \"just in case\". enum has been reserved since the 1990s and still does nothing in JavaScript. It is the seat that has been reserved for decades for a passenger who never boards."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "const class = 'Grade 8';\n// SyntaxError",
+          "right": "const className = 'Grade 8';",
+          "why": "class is a keyword. Add a word to make your own name."
+        },
+        {
+          "wrong": "function new() { }\n// SyntaxError",
+          "right": "function createItem() { }",
+          "why": "new is reserved. Function names should describe the action anyway."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Which of these can be a variable name?",
+          "options": [
+            "for",
+            "return",
+            "forecast",
+            "class"
+          ],
+          "answer": 2,
+          "explain": "forecast just starts with \"for\"; it is not itself a keyword."
+        },
+        {
+          "question": "Is this allowed?",
+          "code": "const box = { new: true };\nconsole.log(box.new);",
+          "options": [
+            "Yes, keywords can be property names",
+            "No, it is a syntax error",
+            "Only in strict mode",
+            "Only with quotes"
+          ],
+          "answer": 0,
+          "explain": "Property names may be keywords, because they are always written after a dot or inside an object."
+        },
+        {
+          "question": "Why avoid naming a variable String?",
+          "options": [
+            "It is a keyword",
+            "It hides the built-in String function",
+            "It is too long",
+            "Capital letters are not allowed"
+          ],
+          "answer": 1,
+          "explain": "It is allowed, but it shadows the built-in String, which causes confusing bugs."
+        }
+      ],
+      "tryIt": {
+        "task": "Add your own words to the list (try \"await\", \"yield\", \"price\", \"static\") and see which are reserved.",
+        "js": "const words = ['if', 'iffy', 'const', 'constant'];\n\nfor (const word of words) {\n  try {\n    new Function(`'use strict'; let ${word} = 1;`);\n    console.log(word, '✓ allowed');\n  } catch (e) {\n    console.log(word, '✗ reserved');\n  }\n}"
+      },
+      "remember": "Keywords are reserved seats: use them for their job, never as your own names.",
+      "related": [
+        "js-style-guide",
+        "js-precedence"
+      ]
+    }
+  ]
+}

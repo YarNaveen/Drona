@@ -1,7 +1,7 @@
 /** App mark: a cursor inside two orbit rings. */
 export function Logo({ size = 34 }: { size?: number }) {
   return (
-    <svg width={size} height={size} viewBox="0 0 40 40" fill="none" aria-label="AI Mentor">
+    <svg width={size} height={size} viewBox="0 0 40 40" fill="none" aria-label="Drona">
       <defs>
         <linearGradient id="logo-g" x1="4" y1="4" x2="36" y2="36" gradientUnits="userSpaceOnUse">
           <stop stopColor="#a78bfa" />

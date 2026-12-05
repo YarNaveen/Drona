@@ -1,0 +1,401 @@
+{
+  "subject": "css",
+  "id": "css-sass",
+  "title": "CSS SASS",
+  "order": 93,
+  "blurb": "CSS with superpowers: variables, nesting, mixins and loops, turned into plain CSS before the browser sees it.",
+  "topics": [
+    {
+      "id": "css-sass-intro",
+      "title": "Sass: what it is, variables and nesting",
+      "covers": ["SASS Tutorial"],
+      "level": "intermediate",
+      "minutes": 12,
+      "intro": "Sass is a language that sits on top of CSS. You write a .scss file with extra powers like variables, nesting and reusable chunks, and a small program called the Sass compiler turns it into a normal .css file. The browser never sees your Sass, only the CSS it becomes.",
+      "analogy": {
+        "icon": "📝",
+        "title": "Rough notes and the fair copy",
+        "text": "In class you scribble shortcuts in your rough notebook: arrows, \"same as above\", little symbols only you understand. At home you write the fair copy, spelled out in full for the teacher. SCSS is your rough notebook, full of handy shortcuts. The compiler writes the fair copy, the plain CSS the browser (your teacher) can read."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "From .scss to the browser",
+          "html": "<div class='w'><div class='f scss'><b>style.scss</b><code>$brand: #7c5cff;<br>.card {<br>&nbsp;&nbsp;h2 { color: $brand; }<br>}</code><small>you write this</small></div><div class='arr'>▶</div><div class='machine'>⚙️<b>Sass compiler</b><small>sass style.scss style.css</small></div><div class='arr'>▶</div><div class='f css'><b>style.css</b><code>.card h2 {<br>&nbsp;&nbsp;color: #7c5cff;<br>}</code><small>browser reads this</small></div></div>",
+          "css": "body{margin:0;font:13px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.w{display:flex;align-items:center;gap:10px}.f{display:flex;flex-direction:column;gap:6px;background:#fff;border-radius:14px;padding:12px;border:3px solid;width:150px}.f code{font:11.5px/1.5 ui-monospace,monospace;background:#f7f5ff;padding:8px;border-radius:8px}.f small,.machine small{color:#777;font-size:11px}.scss{border-color:#ff6b8b}.scss b{color:#e04a6c}.css{border-color:#22c3a6}.css b{color:#129b84}.machine{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:30px;background:#ffe7a8;border-radius:14px;padding:12px}.machine b{font-size:13px}.arr{font-size:22px;color:#aaa}",
+          "caption": "Sass works before the page loads. Only the compiled CSS goes to the browser.",
+          "height": 230
+        },
+        {
+          "kind": "steps",
+          "heading": "Getting Sass running",
+          "items": [
+            { "label": "Install Node.js", "detail": "Sass is installed through npm, which comes with Node." },
+            { "label": "Install Sass", "detail": "Run npm install -g sass in your terminal." },
+            { "label": "Write style.scss", "detail": "Any normal CSS is already valid SCSS, so you can start by renaming a .css file." },
+            { "label": "Compile it", "detail": "Run sass style.scss style.css. Add --watch to recompile every time you save." },
+            { "label": "Link the CSS, not the SCSS", "detail": "Your HTML keeps <link rel=\"stylesheet\" href=\"style.css\">." }
+          ]
+        },
+        {
+          "kind": "compare",
+          "heading": "Sass variables",
+          "left": {
+            "label": "You write (SCSS)",
+            "code": "$brand: #7c5cff;\n$radius: 14px;\n\n.card {\n  border: 2px solid $brand;\n  border-radius: $radius;\n}\nbutton {\n  background: $brand;\n  border-radius: $radius;\n}",
+            "note": "A Sass variable starts with $. It exists only while compiling."
+          },
+          "right": {
+            "label": "Sass gives you (CSS)",
+            "code": ".card {\n  border: 2px solid #7c5cff;\n  border-radius: 14px;\n}\nbutton {\n  background: #7c5cff;\n  border-radius: 14px;\n}",
+            "note": "The variables are gone. The real values are pasted in."
+          }
+        },
+        {
+          "kind": "compare",
+          "heading": "Nesting and the & symbol",
+          "left": {
+            "label": "You write (SCSS)",
+            "code": ".card {\n  padding: 16px;\n\n  h2 {\n    margin: 0;\n  }\n  &:hover {\n    transform: translateY(-4px);\n  }\n  &.featured {\n    border-color: gold;\n  }\n}",
+            "note": "Child rules sit inside the parent, like folders in folders. & means \"the parent itself\"."
+          },
+          "right": {
+            "label": "Sass gives you (CSS)",
+            "code": ".card {\n  padding: 16px;\n}\n.card h2 {\n  margin: 0;\n}\n.card:hover {\n  transform: translateY(-4px);\n}\n.card.featured {\n  border-color: gold;\n}",
+            "note": "Every nested selector is written out in full."
+          }
+        },
+        {
+          "kind": "example",
+          "heading": "The compiled CSS, running live",
+          "html": "<div class=\"card\">\n  <h2>Priya's Pottery</h2>\n  <p>Hand-made clay cups.</p>\n</div>\n<div class=\"card featured\">\n  <h2>Featured: Diwali diyas ✨</h2>\n  <p>Hover me.</p>\n</div>",
+          "css": ".card {\n  border: 2px solid #7c5cff;\n  border-radius: 14px;\n  padding: 16px;\n  margin: 8px 0;\n  font-family: system-ui;\n  transition: transform 0.2s, box-shadow 0.2s;\n}\n.card h2 {\n  margin: 0 0 4px;\n  color: #7c5cff;\n}\n.card:hover {\n  transform: translateY(-4px);\n  box-shadow: 0 10px 20px #7c5cff33;\n}\n.card.featured {\n  border-color: #ffb547;\n  background: #fff8ec;\n}",
+          "explain": "Browsers can't read SCSS, so this is the CSS that the SCSS above compiles to (with a little extra polish). It's exactly what your page would load.",
+          "notes": [
+            { "line": 5, "text": "Gets .card.featured, the &.featured rule" }
+          ]
+        },
+        {
+          "kind": "text",
+          "heading": "Sass variables vs CSS variables",
+          "body": "Both store values, but at different times.\n\nA Sass variable (`$brand`) is replaced while compiling. In the final CSS it's gone, so JavaScript can't change it and a media query can't redefine it.\n\nA CSS variable (`--brand`) stays in the CSS and lives in the browser, so it can change at runtime: dark mode, theme pickers, per-element overrides.\n\nMany teams use both: Sass for things fixed at build time, CSS variables for anything that should change while the page is open.\n\nOne more thing: Sass has two spellings. SCSS (`.scss`) uses braces and semicolons like CSS, and is what almost everyone uses. The older indented syntax (`.sass`) drops them and uses indentation instead."
+        },
+        {
+          "kind": "table",
+          "heading": "What Sass adds",
+          "columns": ["Feature", "Looks like", "Good for"],
+          "rows": [
+            ["Variables", "$brand: #7c5cff;", "values reused everywhere"],
+            ["Nesting", ".nav { a { ... } }", "keeping related rules together"],
+            ["Partials and @use", "@use 'buttons';", "splitting CSS into small files"],
+            ["Mixins", "@mixin center { ... }", "reusable groups of properties"],
+            ["Functions", "color.adjust($c, $lightness: -10%)", "calculating colours and sizes"],
+            ["Loops and @if", "@each, @for, @if", "generating many similar classes"]
+          ]
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "Sass stands for \"Syntactically Awesome Style Sheets\". Yes, really. Programmers name things like proud parents."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "<link rel=\"stylesheet\" href=\"style.scss\">",
+          "right": "<link rel=\"stylesheet\" href=\"style.css\">",
+          "why": "Browsers don't understand SCSS. Compile it first and link the .css file it produces."
+        },
+        {
+          "wrong": "body {\n  .page {\n    main {\n      .card {\n        .title {\n          span { color: red; }\n        }\n      }\n    }\n  }\n}",
+          "right": ".card-title span { color: red; }",
+          "why": "Deep nesting creates long, over-specific selectors that are hard to override. Keep nesting to two or three levels."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "What does the browser receive when you use Sass?",
+          "options": ["The .scss file", "Plain CSS that Sass compiled", "Both files, merged", "JavaScript"],
+          "answer": 1,
+          "explain": "Sass runs before the page is served. The browser only ever gets ordinary CSS."
+        },
+        {
+          "question": "What does this compile to?",
+          "code": ".btn {\n  &:hover { color: red; }\n}",
+          "options": [".btn &:hover { color: red; }", ".btn :hover { color: red; }", ".btn:hover { color: red; }", "&:hover { color: red; }"],
+          "answer": 2,
+          "explain": "& is replaced by the parent selector with no space, giving .btn:hover."
+        },
+        {
+          "question": "Which can JavaScript change while the page is open?",
+          "options": ["$brand", "--brand", "Both", "Neither"],
+          "answer": 1,
+          "explain": "Sass $variables vanish at compile time. CSS --variables live in the browser."
+        }
+      ],
+      "tryIt": {
+        "task": "Here's compiled CSS from some SCSS. Pretend you're the compiler: the SCSS had $brand: #22c3a6 and a nested a:hover rule inside .nav. Add the .nav a:hover rule it would produce (colour the link white on a teal background).",
+        "html": "<nav class=\"nav\">\n  <a href=\"#\">Home</a>\n  <a href=\"#\">Lessons</a>\n  <a href=\"#\">About</a>\n</nav>",
+        "css": ".nav {\n  display: flex;\n  gap: 8px;\n  font: 600 15px system-ui;\n}\n.nav a {\n  color: #22c3a6;\n  text-decoration: none;\n  padding: 8px 12px;\n  border-radius: 999px;\n}"
+      },
+      "remember": "Write SCSS with $variables and nesting, compile it, and link the CSS it makes.",
+      "related": ["css-sass-mixins", "css-sass-functions-loops", "css-variables"]
+    },
+    {
+      "id": "css-sass-mixins",
+      "title": "Sass partials, mixins and @extend",
+      "covers": [],
+      "level": "intermediate",
+      "minutes": 11,
+      "intro": "As your styles grow, Sass helps you split them into small files (partials) and reuse chunks of CSS. A mixin is a reusable recipe of properties you can include anywhere, even with ingredients you pass in. @extend lets one selector borrow another's styles.",
+      "analogy": {
+        "icon": "🍱",
+        "title": "A tiffin service",
+        "text": "The kitchen doesn't invent each tiffin from scratch. It has a standard recipe, \"dal, rice, sabzi\", and changes one ingredient per order: paneer for Ravi, extra rice for Arjun. A mixin is that standard recipe. @include orders it, and the arguments are the special requests."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "Partials come together into one CSS file",
+          "html": "<div class='w'><div class='files'><div class='f'>_variables.scss</div><div class='f'>_mixins.scss</div><div class='f'>_buttons.scss</div><div class='f'>_cards.scss</div></div><div class='arr'>▶</div><div class='main'><b>main.scss</b><code>@use 'variables';<br>@use 'buttons';<br>@use 'cards';</code></div><div class='arr'>▶</div><div class='out'><b>main.css</b><small>one file for the browser</small></div></div>",
+          "css": "body{margin:0;font:13px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.w{display:flex;align-items:center;gap:12px}.files{display:flex;flex-direction:column;gap:6px}.f{font:12px ui-monospace,monospace;background:#fff;border:2px solid #ffc2cf;border-radius:10px;padding:6px 10px;color:#e04a6c}.main{display:flex;flex-direction:column;gap:6px;background:#fff;border:3px solid #7c5cff;border-radius:14px;padding:12px}.main b{color:#7c5cff}.main code{font:11.5px/1.6 ui-monospace,monospace}.out{display:flex;flex-direction:column;gap:4px;align-items:center;background:#d9f7ef;border:3px solid #22c3a6;border-radius:14px;padding:16px}.out b{color:#129b84}.out small{color:#555}.arr{font-size:22px;color:#aaa}",
+          "caption": "Files starting with _ are partials: pieces that are only used, never compiled on their own."
+        },
+        {
+          "kind": "text",
+          "heading": "Partials and @use",
+          "body": "A partial is an SCSS file whose name starts with an underscore, like `_buttons.scss`. The underscore tells Sass: \"don't make a separate CSS file from me, I'm a piece of something bigger\".\n\nIn your main file you write `@use 'buttons';` (no underscore, no .scss) and Sass pulls it in. Members of a used file are reached through its name: `variables.$brand`. You can shorten it with `@use 'variables' as v;` and write `v.$brand`.\n\nYou may see the older `@import` in tutorials. It still works for now, but Sass has replaced it with @use, so use @use in new code."
+        },
+        {
+          "kind": "compare",
+          "heading": "A mixin with arguments",
+          "left": {
+            "label": "You write (SCSS)",
+            "code": "@mixin pill($bg, $text: white) {\n  background: $bg;\n  color: $text;\n  border: 0;\n  border-radius: 999px;\n  padding: 10px 20px;\n}\n\n.btn-save { @include pill(#7c5cff); }\n.btn-warn { @include pill(#ffb547, #2b2440); }",
+            "note": "@mixin defines the recipe. @include uses it. $text has a default, so it's optional."
+          },
+          "right": {
+            "label": "Sass gives you (CSS)",
+            "code": ".btn-save {\n  background: #7c5cff;\n  color: white;\n  border: 0;\n  border-radius: 999px;\n  padding: 10px 20px;\n}\n.btn-warn {\n  background: #ffb547;\n  color: #2b2440;\n  border: 0;\n  border-radius: 999px;\n  padding: 10px 20px;\n}",
+            "note": "The recipe is copied into each rule, with the ingredients filled in."
+          }
+        },
+        {
+          "kind": "compare",
+          "heading": "@extend and a %placeholder",
+          "left": {
+            "label": "You write (SCSS)",
+            "code": "%badge {\n  font: 600 13px system-ui;\n  padding: 4px 10px;\n  border-radius: 8px;\n}\n.badge-new {\n  @extend %badge;\n  background: #d9f7ef;\n}\n.badge-hot {\n  @extend %badge;\n  background: #ffd9e1;\n}",
+            "note": "%badge is a placeholder: it never appears in the CSS by itself, it only exists to be extended."
+          },
+          "right": {
+            "label": "Sass gives you (CSS)",
+            "code": ".badge-new, .badge-hot {\n  font: 600 13px system-ui;\n  padding: 4px 10px;\n  border-radius: 8px;\n}\n.badge-new {\n  background: #d9f7ef;\n}\n.badge-hot {\n  background: #ffd9e1;\n}",
+            "note": "Instead of copying, Sass groups the selectors into one shared rule."
+          }
+        },
+        {
+          "kind": "example",
+          "heading": "The compiled CSS, running live",
+          "html": "<button class=\"btn-save\">Save notes</button>\n<button class=\"btn-warn\">Clear all</button>\n<p>\n  <span class=\"badge-new\">New</span>\n  <span class=\"badge-hot\">Hot 🔥</span>\n</p>",
+          "css": ".btn-save, .btn-warn {\n  border: 0;\n  border-radius: 999px;\n  padding: 10px 20px;\n  font: 600 15px system-ui;\n  cursor: pointer;\n}\n.btn-save { background: #7c5cff; color: white; }\n.btn-warn { background: #ffb547; color: #2b2440; }\n.badge-new, .badge-hot {\n  font: 600 13px system-ui;\n  padding: 4px 10px;\n  border-radius: 8px;\n}\n.badge-new { background: #d9f7ef; }\n.badge-hot { background: #ffd9e1; }",
+          "explain": "This is the CSS the mixin and @extend examples produce (tidied up a little). Two button styles and two badges, and you only wrote each recipe once in SCSS.",
+          "notes": [
+            { "line": 1, "text": "Made by @include pill(#7c5cff)" },
+            { "line": 4, "text": "Made by @extend %badge" }
+          ]
+        },
+        {
+          "kind": "table",
+          "heading": "Mixin or @extend?",
+          "columns": ["", "@mixin / @include", "@extend"],
+          "rows": [
+            ["How it works", "copies the properties into each rule", "groups selectors into one shared rule"],
+            ["Takes arguments?", "yes", "no"],
+            ["Use it when", "the styles vary a little each time", "several things share exactly the same styles"]
+          ]
+        },
+        {
+          "kind": "note",
+          "tone": "tip",
+          "text": "When in doubt, use a mixin. It's predictable. @extend can produce surprising selector groups in big projects, which is why many teams use it rarely."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": ".btn { pill(#7c5cff); }",
+          "right": ".btn { @include pill(#7c5cff); }",
+          "why": "A mixin is used with @include. On its own the name means nothing to Sass."
+        },
+        {
+          "wrong": "@use '_buttons.scss';",
+          "right": "@use 'buttons';",
+          "why": "Leave out the underscore and the extension; Sass finds _buttons.scss for you."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "What does the underscore in _cards.scss mean?",
+          "options": ["The file is private to one developer", "It's a partial: used by other files, not compiled on its own", "It's a broken file", "It's written in the old .sass syntax"],
+          "answer": 1,
+          "explain": "Partials are pieces. Sass only outputs CSS from files that use them."
+        },
+        {
+          "question": "How many times do the mixin's properties appear in the CSS here?",
+          "code": "@mixin round { border-radius: 12px; }\n.a { @include round; }\n.b { @include round; }\n.c { @include round; }",
+          "options": ["Once", "Three times", "Zero times", "Four times"],
+          "answer": 1,
+          "explain": "A mixin's properties are copied into every rule that includes it: three rules, three copies."
+        }
+      ],
+      "tryIt": {
+        "task": "Imagine the SCSS had @include pill(#ff6b8b) for a .btn-delete class. Write the CSS it would compile to and add a Delete button to the HTML.",
+        "html": "<button class=\"btn-save\">Save</button>\n<button class=\"btn-warn\">Warn</button>",
+        "css": ".btn-save, .btn-warn {\n  border: 0;\n  border-radius: 999px;\n  padding: 10px 20px;\n  font: 600 15px system-ui;\n}\n.btn-save { background: #7c5cff; color: white; }\n.btn-warn { background: #ffb547; color: #2b2440; }"
+      },
+      "remember": "Partials split it up, @use brings it in, @mixin is a recipe you @include.",
+      "related": ["css-sass-intro", "css-sass-functions-loops", "css-buttons"]
+    },
+    {
+      "id": "css-sass-functions-loops",
+      "title": "Sass functions, @if and loops",
+      "covers": [],
+      "level": "advanced",
+      "minutes": 12,
+      "intro": "Sass can think a little. Built-in functions calculate colours and maths, @if makes decisions, and loops like @each and @for write dozens of similar classes for you. You write the pattern once and Sass prints out every version.",
+      "analogy": {
+        "icon": "🖨️",
+        "title": "The ID card printer",
+        "text": "The school office doesn't design 500 ID cards. It designs one template and feeds in a list of names: Asha, Ravi, Meera... The printer makes a card for each. An @each loop is that printer: one template, one list, many classes."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "One loop, many classes",
+          "html": "<div class='w'><div class='tpl'><b>@each $name, $c in $colors</b><code>.tag-#{$name} { background: $c; }</code></div><div class='arr'>▶</div><div class='outs'><div class='o' style='background:#d9f7ef'>.tag-mint</div><div class='o' style='background:#ffe7a8'>.tag-mango</div><div class='o' style='background:#ffd9e1'>.tag-rose</div><div class='o' style='background:#ece6ff'>.tag-grape</div></div></div>",
+          "css": "body{margin:0;font:13px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.w{display:flex;align-items:center;gap:14px}.tpl{display:flex;flex-direction:column;gap:8px;background:#fff;border:3px solid #7c5cff;border-radius:14px;padding:14px}.tpl b{font:600 12px ui-monospace,monospace;color:#7c5cff}.tpl code{font:12px ui-monospace,monospace;background:#f7f5ff;padding:6px 8px;border-radius:8px}.arr{font-size:24px;color:#aaa}.outs{display:flex;flex-direction:column;gap:6px}.o{font:600 12px ui-monospace,monospace;padding:7px 12px;border-radius:999px}",
+          "caption": "#{$name} drops the loop value into the class name. Four colours in the list, four classes out."
+        },
+        {
+          "kind": "compare",
+          "heading": "Built-in colour functions",
+          "left": {
+            "label": "You write (SCSS)",
+            "code": "@use 'sass:color';\n\n$brand: #7c5cff;\n\n.btn {\n  background: $brand;\n  border-bottom: 4px solid color.adjust($brand, $lightness: -15%);\n}\n.btn:hover {\n  background: color.adjust($brand, $lightness: 8%);\n}",
+            "note": "color.adjust makes a darker edge and a lighter hover from one brand colour."
+          },
+          "right": {
+            "label": "Sass gives you (CSS)",
+            "code": ".btn {\n  background: #7c5cff;\n  border-bottom: 4px solid #4210ff;\n}\n.btn:hover {\n  background: #9a82ff;\n}",
+            "note": "Sass did the colour maths and wrote down the results."
+          }
+        },
+        {
+          "kind": "compare",
+          "heading": "@each over a map of colours",
+          "left": {
+            "label": "You write (SCSS)",
+            "code": "$colors: (\n  mint: #d9f7ef,\n  mango: #ffe7a8,\n  rose: #ffd9e1,\n  grape: #ece6ff,\n);\n\n@each $name, $c in $colors {\n  .tag-#{$name} {\n    background: $c;\n  }\n}",
+            "note": "A map is a list of name: value pairs. #{ } puts a value into a selector."
+          },
+          "right": {
+            "label": "Sass gives you (CSS)",
+            "code": ".tag-mint { background: #d9f7ef; }\n.tag-mango { background: #ffe7a8; }\n.tag-rose { background: #ffd9e1; }\n.tag-grape { background: #ece6ff; }",
+            "note": "Add a fifth colour to the map and a fifth class appears."
+          }
+        },
+        {
+          "kind": "compare",
+          "heading": "@for and a custom @function",
+          "left": {
+            "label": "You write (SCSS)",
+            "code": "@function space($n) {\n  @return $n * 4px;\n}\n\n@for $i from 1 through 4 {\n  .mt-#{$i} {\n    margin-top: space($i);\n  }\n}",
+            "note": "@for counts from 1 to 4. space() is our own function that returns a value."
+          },
+          "right": {
+            "label": "Sass gives you (CSS)",
+            "code": ".mt-1 { margin-top: 4px; }\n.mt-2 { margin-top: 8px; }\n.mt-3 { margin-top: 12px; }\n.mt-4 { margin-top: 16px; }",
+            "note": "This is how utility frameworks generate hundreds of spacing classes."
+          }
+        },
+        {
+          "kind": "compare",
+          "heading": "@if: making a decision",
+          "left": {
+            "label": "You write (SCSS)",
+            "code": "@use 'sass:color';\n\n@mixin chip($bg) {\n  background: $bg;\n  @if color.channel($bg, 'lightness', $space: hsl) > 60% {\n    color: #2b2440;\n  } @else {\n    color: white;\n  }\n}\n.chip-sun { @include chip(#ffe7a8); }\n.chip-night { @include chip(#2b2440); }",
+            "note": "Light background? Dark text. Dark background? White text. Sass picks."
+          },
+          "right": {
+            "label": "Sass gives you (CSS)",
+            "code": ".chip-sun {\n  background: #ffe7a8;\n  color: #2b2440;\n}\n.chip-night {\n  background: #2b2440;\n  color: white;\n}",
+            "note": "Only the branch that was true ends up in the CSS."
+          }
+        },
+        {
+          "kind": "example",
+          "heading": "The compiled CSS, running live",
+          "html": "<p>\n  <span class=\"tag tag-mint\">HTML</span>\n  <span class=\"tag tag-mango\">CSS</span>\n  <span class=\"tag tag-rose\">JavaScript</span>\n  <span class=\"tag tag-grape\">Sass</span>\n</p>\n<div class=\"tag tag-grape mt-4\">Spaced with .mt-4</div>\n<span class=\"chip-sun\">☀️ Day class</span>\n<span class=\"chip-night\">🌙 Night class</span>",
+          "css": ".tag {\n  display: inline-block;\n  font: 600 14px system-ui;\n  padding: 6px 14px;\n  border-radius: 999px;\n  margin: 2px;\n}\n.tag-mint { background: #d9f7ef; }\n.tag-mango { background: #ffe7a8; }\n.tag-rose { background: #ffd9e1; }\n.tag-grape { background: #ece6ff; }\n.mt-4 { margin-top: 16px; margin-bottom: 16px; }\n.chip-sun, .chip-night {\n  font: 600 14px system-ui;\n  padding: 8px 14px;\n  border-radius: 10px;\n}\n.chip-sun { background: #ffe7a8; color: #2b2440; }\n.chip-night { background: #2b2440; color: white; }",
+          "explain": "These are the classes the @each, @for and @if examples generate (plus a shared .tag base). Ten lines of SCSS became all of them.",
+          "notes": [
+            { "line": 2, "text": "Classes made by the @each loop" },
+            { "line": 7, "text": "Made by @for" },
+            { "line": 8, "text": "@if chose dark text here and white text on the next line" }
+          ]
+        },
+        {
+          "kind": "table",
+          "heading": "Logic and helpers at a glance",
+          "columns": ["Sass", "What it does"],
+          "rows": [
+            ["#{$value}", "interpolation: puts a value into a selector, property name or string"],
+            ["@if / @else if / @else", "only outputs the branch whose condition is true"],
+            ["@each $item in $list", "repeats for every item in a list or map"],
+            ["@for $i from 1 through 5", "repeats with a counter, 1 to 5 (to 5 would stop at 4)"],
+            ["@function / @return", "your own function that returns a value"],
+            ["color.adjust(), color.mix(), math.div()", "built-in helpers from sass:color and sass:math"]
+          ]
+        },
+        {
+          "kind": "note",
+          "tone": "warn",
+          "text": "Older tutorials use darken($c, 10%) and lighten(). They still compile but are deprecated; the modern way is @use 'sass:color' and color.adjust($c, $lightness: -10%) or color.scale()."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "@each $name in $names {\n  .icon-$name { ... }\n}",
+          "right": "@each $name in $names {\n  .icon-#{$name} { ... }\n}",
+          "why": "In a selector, a variable must be wrapped in #{ } to be swapped in. Otherwise Sass leaves the text $name or throws an error."
+        },
+        {
+          "wrong": "width: 600px / 2;",
+          "right": "@use 'sass:math';\nwidth: math.div(600px, 2);",
+          "why": "In modern Sass the slash is not division (CSS uses / as a separator). Use math.div() for dividing."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "How many classes does this create?",
+          "code": "@for $i from 1 through 3 {\n  .p-#{$i} { padding: $i * 8px; }\n}",
+          "options": ["1", "2", "3", "8"],
+          "answer": 2,
+          "explain": "through includes the last number: .p-1, .p-2 and .p-3."
+        },
+        {
+          "question": "What is #{ } for?",
+          "options": ["Writing comments", "Putting a variable's value into a selector or string", "Making a map", "Importing a file"],
+          "answer": 1,
+          "explain": "Interpolation turns .tag-#{$name} into .tag-mint, .tag-rose and so on."
+        }
+      ],
+      "tryIt": {
+        "task": "Pretend an @each loop had one more colour, sky: #d6ecff. Add the .tag-sky class it would generate and use it on a new tag for \"Git\".",
+        "html": "<span class=\"tag tag-mint\">HTML</span>\n<span class=\"tag tag-rose\">JavaScript</span>",
+        "css": ".tag {\n  display: inline-block;\n  font: 600 14px system-ui;\n  padding: 6px 14px;\n  border-radius: 999px;\n}\n.tag-mint { background: #d9f7ef; }\n.tag-rose { background: #ffd9e1; }"
+      },
+      "remember": "Write the pattern once; let @each, @for and @if print the repeats.",
+      "related": ["css-sass-intro", "css-sass-mixins"]
+    }
+  ]
+}

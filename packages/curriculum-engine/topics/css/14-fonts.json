@@ -1,0 +1,394 @@
+{
+  "subject": "css",
+  "id": "css-fonts-chapter",
+  "title": "CSS Fonts",
+  "order": 14,
+  "blurb": "Choose the voice of your page: which typeface, how big, how bold, and what to fall back on.",
+  "topics": [
+    {
+      "id": "css-font-family",
+      "title": "Font families, web safe fonts and fallbacks",
+      "covers": ["CSS Fonts", "Font Family", "Font Web Safe", "Font Fallbacks"],
+      "level": "beginner",
+      "minutes": 10,
+      "day": 9,
+      "intro": "A font is the shape of your letters, and it changes how a page feels: friendly, serious, playful or techy. `font-family` picks it. Because you can't be sure every visitor has your favourite font installed, you list backups, ending with a generic family the browser always has.",
+      "analogy": {
+        "icon": "🍛",
+        "title": "Ordering at a canteen",
+        "text": "\"Masala dosa please. If that's finished, idli. If that's gone too, anything South Indian.\" You never leave hungry. font-family works the same way: your first choice, a backup, and finally a whole category like sans-serif that is always on the menu."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "The five generic families",
+          "html": "<div class='g'><div class='c'><p style='font-family:Georgia,\"Times New Roman\",serif'>Aa Learn</p><b>serif</b><i>little feet on letters, bookish</i></div><div class='c'><p style='font-family:Arial,Helvetica,sans-serif'>Aa Learn</p><b>sans-serif</b><i>clean, no feet, screen friendly</i></div><div class='c'><p style='font-family:\"Courier New\",monospace'>Aa Learn</p><b>monospace</b><i>every letter same width, for code</i></div><div class='c'><p style='font-family:\"Comic Sans MS\",\"Segoe Print\",cursive'>Aa Learn</p><b>cursive</b><i>handwriting style</i></div><div class='c'><p style='font-family:Impact,\"Arial Black\",fantasy'>Aa Learn</p><b>fantasy</b><i>decorative, for fun titles</i></div></div>",
+          "css": "body{margin:0;font:13px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.g{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;width:560px}.c{background:#fff;border:2px solid #e3dcff;border-radius:14px;padding:10px;width:96px;text-align:center}.c p{font-size:24px;margin:2px 0 6px;color:#2a2340}.c b{display:block;font:600 12px ui-monospace,monospace;color:#7c5cff}.c i{display:block;font-style:normal;color:#777;font-size:11px;margin-top:4px}",
+          "caption": "Every browser has something for each of these, so they make the perfect last fallback.",
+          "height": 240
+        },
+        {
+          "kind": "example",
+          "heading": "A font stack with fallbacks",
+          "html": "<h1>Priya's Bakery</h1>\n<p>Fresh bread every morning.</p>\n<code>let cakes = 12;</code>",
+          "css": "h1 { font-family: Georgia, \"Times New Roman\", serif; }\np { font-family: Verdana, Arial, sans-serif; }\ncode { font-family: \"Courier New\", Consolas, monospace; }",
+          "explain": "The browser reads each list left to right and uses the first font it has. Names with spaces go in quotes. The generic family at the end is the safety net.",
+          "notes": [
+            { "line": 1, "text": "Georgia, else Times, else any serif" },
+            { "line": 3, "text": "code looks best in monospace" }
+          ]
+        },
+        {
+          "kind": "steps",
+          "heading": "How the browser picks a font",
+          "items": [
+            { "label": "Read the first name in the list", "detail": "font-family: \"Segoe UI\", Arial, sans-serif" },
+            { "label": "Is it installed (or downloaded)?", "detail": "Yes: use it and stop." },
+            { "label": "No: move to the next name", "detail": "Arial is checked next." },
+            { "label": "Reach the generic family", "detail": "sans-serif always exists, so text never goes missing." }
+          ]
+        },
+        {
+          "kind": "table",
+          "heading": "Web safe fonts (on almost every computer)",
+          "columns": ["Font", "Family", "Feels"],
+          "rows": [
+            ["Arial", "sans-serif", "plain and clear"],
+            ["Verdana", "sans-serif", "wide, very readable on small screens"],
+            ["Tahoma", "sans-serif", "compact and tidy"],
+            ["Trebuchet MS", "sans-serif", "friendly"],
+            ["Georgia", "serif", "warm, bookish"],
+            ["Times New Roman", "serif", "formal, newspaper-like"],
+            ["Courier New", "monospace", "typewriter"]
+          ]
+        },
+        {
+          "kind": "text",
+          "heading": "Why \"web safe\" still matters",
+          "body": "A web safe font is one that is already installed on nearly every computer and phone, so it shows up instantly with no download.\n\nEven if you use a fancy downloaded font, put a web safe font and a generic family after it. If the download is slow or blocked, readers still see neat text instead of a blank page."
+        },
+        {
+          "kind": "note",
+          "tone": "tip",
+          "text": "Want the phone's own font? font-family: system-ui, sans-serif; gives San Francisco on iPhone, Roboto on Android and Segoe UI on Windows. It's fast and looks at home everywhere."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "Comic Sans is the most teased font on the internet. It's actually easy to read for many people with dyslexia, so the joke is on the jokers."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "p { font-family: Times New Roman; }",
+          "right": "p { font-family: \"Times New Roman\", serif; }",
+          "why": "Quote names that have spaces, and always end with a generic family as a backup."
+        },
+        {
+          "wrong": "p { font-family: \"sans-serif\"; }",
+          "right": "p { font-family: sans-serif; }",
+          "why": "Generic families are keywords. In quotes, the browser hunts for a font literally named sans-serif and finds nothing."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Why end a font stack with serif or sans-serif?",
+          "options": ["It makes the text bigger", "It's a backup that always exists", "It's required or CSS breaks", "It loads the font faster"],
+          "answer": 1,
+          "explain": "Generic families always exist, so the text never falls back to something random."
+        },
+        {
+          "question": "Which family has every letter the same width?",
+          "options": ["serif", "cursive", "monospace", "fantasy"],
+          "answer": 2,
+          "explain": "monospace. That's why code editors use it: columns line up neatly."
+        }
+      ],
+      "tryIt": {
+        "task": "Give the heading a serif stack, the paragraph a sans-serif stack, and the code line a monospace stack. Each must end with a generic family.",
+        "html": "<h1>Arjun's Diary</h1>\n<p>Today I wrote my first line of code.</p>\n<code>console.log(\"hi\");</code>",
+        "css": "h1 { }\np { }\ncode { }"
+      },
+      "remember": "List your favourite first, a web safe backup next, and a generic family last.",
+      "related": ["css-font-style-size", "css-google-fonts", "css-font-shorthand"]
+    },
+    {
+      "id": "css-font-style-size",
+      "title": "Font style, weight and size",
+      "covers": ["Font Style", "Font Size"],
+      "level": "beginner",
+      "minutes": 9,
+      "day": 9,
+      "intro": "Once you've picked a font, you can tilt it with `font-style`, thicken it with `font-weight`, and grow or shrink it with `font-size`. Sizes can be fixed (px) or relative (em, rem, %), and relative sizes respect the reader's own settings.",
+      "analogy": {
+        "icon": "🔊",
+        "title": "Your voice in class",
+        "text": "Same voice, different delivery: a whisper or a shout (size), a firm voice for rules (weight), a sing-song tone for a story (italic). The words don't change, only how they come out."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "Weights and styles side by side",
+          "html": "<div class='w'><div class='row'><span style='font-weight:300'>300 light</span><span style='font-weight:400'>400 normal</span><span style='font-weight:600'>600 semi</span><span style='font-weight:700'>700 bold</span><span style='font-weight:900'>900 black</span></div><div class='row'><span style='font-style:normal'>normal</span><span style='font-style:italic'>italic</span><span style='font-style:oblique'>oblique</span><span style='font-variant:small-caps'>Small Caps</span></div><div class='row sz'><span style='font-size:12px'>12px</span><span style='font-size:16px'>16px</span><span style='font-size:24px'>24px</span><span style='font-size:36px'>36px</span></div></div>",
+          "css": "body{margin:0;font:16px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.w{background:#fff;border:2px solid #e3dcff;border-radius:14px;padding:10px 16px}.row{display:flex;gap:10px;align-items:baseline;margin:8px 0}.row span{background:#efe9ff;padding:4px 10px;border-radius:8px;color:#2a2340}.row:nth-child(2) span{background:#dff7f2}.sz span{background:#fff1d6}",
+          "caption": "font-weight (purple), font-style and variant (teal), font-size (amber).",
+          "height": 230
+        },
+        {
+          "kind": "example",
+          "heading": "Style and weight",
+          "html": "<p class=\"book\">The Jungle Book</p>\n<p class=\"rule\">No phones in the exam hall.</p>\n<p class=\"name\">Ravi Kumar</p>",
+          "css": "body { font-family: Georgia, serif; font-size: 18px; }\n.book { font-style: italic; }\n.rule { font-weight: bold; }\n.name { font-variant: small-caps; }",
+          "explain": "Italic is the classic way to show a book title. bold is the same as 700, normal is 400."
+        },
+        {
+          "kind": "example",
+          "heading": "px vs em vs rem",
+          "html": "<div class=\"card\">\n  <h2>Exam timetable</h2>\n  <p>Maths on Monday</p>\n  <small>Bring two pencils</small>\n</div>",
+          "css": "html { font-size: 16px; }\n.card { font-family: system-ui; font-size: 1.1rem; }\nh2 { font-size: 2em; }\np { font-size: 1rem; }\nsmall { font-size: 14px; }",
+          "explain": "rem is relative to the root (html) size. em is relative to the parent, so h2 is 2 times the card's size. px stays fixed whatever happens.",
+          "notes": [
+            { "line": 2, "text": "h2: 2em = twice its parent" },
+            { "line": 3, "text": "p: 1rem = the root size, 16px" },
+            { "line": 4, "text": "small: a fixed 14px" }
+          ]
+        },
+        {
+          "kind": "table",
+          "heading": "Size units at a glance",
+          "columns": ["Unit", "Relative to", "Use it for"],
+          "rows": [
+            ["px", "nothing, fixed", "borders, tiny details"],
+            ["rem", "the html font size", "most text sizes"],
+            ["em", "the parent's font size", "things that should grow with their parent"],
+            ["%", "the parent's font size", "same as em, 150% = 1.5em"],
+            ["vw", "1% of the window width", "giant hero titles"]
+          ]
+        },
+        {
+          "kind": "note",
+          "tone": "tip",
+          "text": "Use rem for text. If a reader sets their phone to large text, rem sizes grow with it. px sizes stubbornly stay small."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "em sizes compound: 1.2em inside 1.2em inside 1.2em is already 1.73 times bigger. Nest enough and your bullet points become billboards."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "h1 { font-style: bold; }",
+          "right": "h1 { font-weight: bold; }",
+          "why": "Bold is a weight. font-style only does normal, italic and oblique."
+        },
+        {
+          "wrong": "p { font-size: 16; }",
+          "right": "p { font-size: 1rem; }",
+          "why": "Font sizes need a unit. A bare number is ignored."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Which property makes text italic?",
+          "options": ["font-weight", "font-style", "text-style", "font-variant"],
+          "answer": 1,
+          "explain": "font-style: italic."
+        },
+        {
+          "question": "The html font size is 16px. How big is 1.5rem?",
+          "options": ["15px", "24px", "16px", "1.5px"],
+          "answer": 1,
+          "explain": "1.5 x 16 = 24px. rem always looks at the html element."
+        },
+        {
+          "question": "Which font-weight number equals bold?",
+          "options": ["400", "500", "700", "1000"],
+          "answer": 2,
+          "explain": "400 is normal and 700 is bold."
+        }
+      ],
+      "tryIt": {
+        "task": "Make the title 2.5rem and 900 weight, put the author in italic, and shrink the footnote to 0.8rem.",
+        "html": "<h1>Meera's Poems</h1>\n<p class=\"author\">by Meera Iyer</p>\n<p class=\"foot\">All poems written in class 7.</p>",
+        "css": "body { font-family: Georgia, serif; }\nh1 { }\n.author { }\n.foot { }"
+      },
+      "remember": "Style tilts, weight thickens, size grows; prefer rem for text.",
+      "related": ["css-font-family", "css-font-shorthand"]
+    },
+    {
+      "id": "css-google-fonts",
+      "title": "Google Fonts and font pairings",
+      "covers": ["Font Google", "Font Pairings"],
+      "level": "beginner",
+      "minutes": 10,
+      "day": 9,
+      "intro": "Google Fonts is a free library of over a thousand fonts you can use on any website. You add one `<link>` to your page and then use the font's name in `font-family`. Picking two fonts that look good together, one for headings and one for body text, is called font pairing.",
+      "analogy": {
+        "icon": "👗",
+        "title": "Dressing for a function",
+        "text": "A bright kurta with plain trousers looks great. A bright kurta with bright trousers is a lot. Fonts are the same: one font with personality for headings, paired with a calm, easy one for reading."
+      },
+      "sections": [
+        {
+          "kind": "steps",
+          "heading": "Using a Google Font in three steps",
+          "items": [
+            { "label": "Pick a font at fonts.google.com", "detail": "Choose the weights you need, for example 400 and 700." },
+            { "label": "Copy the <link> tags into your <head>", "detail": "They download the font when the page loads." },
+            { "label": "Use it in CSS with a fallback", "detail": "font-family: \"Poppins\", sans-serif;" }
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "Loading Poppins and Lora",
+          "html": "<link rel=\"preconnect\" href=\"https://fonts.googleapis.com\">\n<link href=\"https://fonts.googleapis.com/css2?family=Lora&family=Poppins:wght@700&display=swap\" rel=\"stylesheet\">\n\n<h1>Kabir's Travel Blog</h1>\n<p>Last summer we took the toy train up to Shimla. The tunnels were dark and the mountains were green.</p>",
+          "css": "h1 { font-family: \"Poppins\", Arial, sans-serif; font-weight: 700; }\np { font-family: \"Lora\", Georgia, serif; line-height: 1.6; }",
+          "explain": "The link goes in the head on a real site. If you're offline, the fallbacks (Arial and Georgia) take over, so the page still reads well.",
+          "notes": [
+            { "line": 2, "text": "One link can load several fonts" },
+            { "line": 2, "text": "display=swap shows fallback text while the font loads" },
+            { "line": 4, "text": "Heading in Poppins, body in Lora" }
+          ]
+        },
+        {
+          "kind": "visual",
+          "heading": "Pairings that work",
+          "html": "<div class='g'><div class='c'><h3 style='font-family:Georgia,serif'>Serif heading</h3><p style='font-family:Arial,sans-serif'>with sans-serif body text that is calm and clear.</p><b>classic</b></div><div class='c'><h3 style='font-family:\"Arial Black\",Impact,sans-serif'>Bold sans</h3><p style='font-family:Georgia,serif'>with a serif body for long, cosy reading.</p><b>magazine</b></div><div class='c'><h3 style='font-family:system-ui;font-weight:800'>One family</h3><p style='font-family:system-ui;font-weight:400'>heavy weight for titles, light for text.</p><b>safe and modern</b></div></div>",
+          "css": "body{margin:0;font:13px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.g{display:flex;gap:12px}.c{background:#fff;border:2px solid #e3dcff;border-radius:14px;padding:12px;width:150px}.c h3{margin:0 0 6px;font-size:18px;color:#2a2340}.c p{margin:0 0 8px;color:#555;line-height:1.4}.c b{font:600 11px ui-monospace,monospace;color:#fff;background:#7c5cff;padding:3px 8px;border-radius:999px}.c:nth-child(2) b{background:#22c3a6}.c:nth-child(3) b{background:#ffb547}",
+          "caption": "Contrast is the trick: different styles, or one family in different weights.",
+          "height": 230
+        },
+        {
+          "kind": "table",
+          "heading": "Popular Google Font pairings",
+          "columns": ["Headings", "Body", "Mood"],
+          "rows": [
+            ["Poppins", "Lora", "modern and friendly"],
+            ["Playfair Display", "Source Sans 3", "elegant, like a magazine"],
+            ["Montserrat", "Open Sans", "clean business site"],
+            ["Merriweather", "Roboto", "news and blogs"],
+            ["Baloo 2", "Nunito", "playful, great for kids' sites"]
+          ]
+        },
+        {
+          "kind": "note",
+          "tone": "tip",
+          "text": "Two fonts is plenty, three at most. Each font and each weight is another download, so load only the weights you actually use."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "Google Fonts has fonts for Hindi, Tamil, Bengali and many more scripts. Try \"Mukta\" or \"Hind\" and your site can say namaste properly."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "h1 { font-family: \"Poppins\"; }  /* with no <link> */",
+          "right": "<link href=\"https://fonts.googleapis.com/css2?family=Poppins&display=swap\" rel=\"stylesheet\">\nh1 { font-family: \"Poppins\", sans-serif; }",
+          "why": "Naming a font doesn't download it. You need the link, and a fallback in case it doesn't load."
+        },
+        {
+          "wrong": "h1 { font-family: \"Pacifico\"; }\np { font-family: \"Lobster\"; }",
+          "right": "h1 { font-family: \"Pacifico\", cursive; }\np { font-family: \"Open Sans\", sans-serif; }",
+          "why": "Two loud fonts fight. Pair a fancy heading font with a calm body font."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "What must you add to use a Google Font?",
+          "options": ["Nothing, all fonts just work", "A <link> to the font's stylesheet", "A JavaScript file", "An <img> of the letters"],
+          "answer": 1,
+          "explain": "The link downloads the font. Then you can name it in font-family."
+        },
+        {
+          "question": "Which is a good pairing idea?",
+          "options": ["Two different handwriting fonts", "A bold heading font with a calm body font", "Five fonts for variety", "All text in a decorative font"],
+          "answer": 1,
+          "explain": "Contrast with calm: personality on top, readability below."
+        }
+      ],
+      "tryIt": {
+        "task": "Change the pairing: load Playfair Display for the heading and Source Sans 3 for the paragraph, and keep a fallback on each.",
+        "html": "<link href=\"https://fonts.googleapis.com/css2?family=Poppins:wght@700&family=Lora&display=swap\" rel=\"stylesheet\">\n<h1>Asha's Recipes</h1>\n<p>Grandma's lemon rice, ready in fifteen minutes.</p>",
+        "css": "h1 { font-family: \"Poppins\", sans-serif; }\np { font-family: \"Lora\", serif; }"
+      },
+      "remember": "Link the font, name it, add a fallback; pair one bold font with one calm one.",
+      "related": ["css-font-family", "css-icons"]
+    },
+    {
+      "id": "css-font-shorthand",
+      "title": "The font shorthand",
+      "covers": ["Font Shorthand"],
+      "level": "intermediate",
+      "minutes": 6,
+      "intro": "The `font` property sets style, weight, size, line height and family in one line. It's quick to write, but it has a strict order, and it quietly resets anything you leave out.",
+      "analogy": {
+        "icon": "🎫",
+        "title": "A train ticket",
+        "text": "One small ticket holds the class, coach, seat, date and destination, always in the same places. The font shorthand packs five settings into one line the same way. Put them in the wrong slots and the ticket checker (the browser) won't accept it."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "The slots, in order",
+          "html": "<div class='w'><div class='line'><span class='o'>italic</span><span class='o'>bold</span><span class='r'>20px</span><span class='o'>/1.5</span><span class='r'>Georgia, serif</span></div><div class='line lbl'><span>style</span><span>weight</span><span>size</span><span>line-height</span><span>family</span></div><p class='key'><i class='ko'></i> optional &nbsp; <i class='kr'></i> required, always last two</p></div>",
+          "css": "body{margin:0;font:14px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.w{background:#fff;border:2px solid #e3dcff;border-radius:14px;padding:14px 18px}.line{display:flex;gap:8px}.line span{font:600 14px ui-monospace,monospace;padding:8px 10px;border-radius:8px;min-width:70px;text-align:center}.o{background:#efe9ff;color:#7c5cff}.r{background:#ffe3ea;color:#d43d63}.lbl span{font:12px system-ui;color:#777;padding:4px 10px}.key{margin:8px 0 0;font-size:12px;color:#555}.key i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:middle}.ko{background:#efe9ff}.kr{background:#ffe3ea}",
+          "caption": "font: italic bold 20px/1.5 Georgia, serif;",
+          "height": 200
+        },
+        {
+          "kind": "example",
+          "heading": "One line instead of five",
+          "html": "<p class=\"long\">Written the long way</p>\n<p class=\"short\">Written with font</p>",
+          "css": ".long {\n  font-style: italic;\n  font-weight: bold;\n  font-size: 20px;\n  line-height: 1.5;\n  font-family: Georgia, serif;\n}\n.short { font: italic bold 20px/1.5 Georgia, serif; }",
+          "explain": "Both paragraphs look exactly the same. The slash puts line-height right after the size."
+        },
+        {
+          "kind": "compare",
+          "heading": "Minimum valid shorthand",
+          "left": { "label": "Broken", "code": "p { font: Arial 16px; }", "note": "Family before size: the whole line is ignored." },
+          "right": { "label": "Works", "code": "p { font: 16px Arial, sans-serif; }", "note": "Size and family are required, and in that order at the end." }
+        },
+        {
+          "kind": "note",
+          "tone": "warn",
+          "text": "Anything you leave out is reset to normal. If an earlier rule made the text bold, font: 16px Arial; switches it back to normal weight."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "font: 16px system-ui; is the world's shortest way to make a page look modern. Six words, instant glow-up."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "h2 { font: Georgia 24px bold; }",
+          "right": "h2 { font: bold 24px Georgia, serif; }",
+          "why": "Style and weight first, then size, family last."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Which two values are required in the font shorthand?",
+          "options": ["style and weight", "size and family", "weight and size", "family and line-height"],
+          "answer": 1,
+          "explain": "Size and family are required, and they come last in that order."
+        },
+        {
+          "question": "In font: 18px/1.6 Verdana, sans-serif, what is 1.6?",
+          "options": ["the weight", "the line-height", "letter-spacing", "the size"],
+          "answer": 1,
+          "explain": "A value after the slash is the line-height."
+        }
+      ],
+      "tryIt": {
+        "task": "Replace the four separate font lines with a single font shorthand that looks the same.",
+        "css": "p {\n  font-weight: 600;\n  font-size: 18px;\n  line-height: 1.6;\n  font-family: Verdana, sans-serif;\n}",
+        "html": "<p>Priya reads two chapters every night before bed.</p>"
+      },
+      "remember": "font: style weight size/line-height family; size and family are a must.",
+      "related": ["css-font-style-size", "css-font-family"]
+    }
+  ]
+}

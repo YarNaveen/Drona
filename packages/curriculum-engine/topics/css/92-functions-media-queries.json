@@ -1,0 +1,259 @@
+{
+  "subject": "css",
+  "id": "css-advanced-functions-mq",
+  "title": "CSS Functions and Media Queries",
+  "order": 92,
+  "blurb": "Little helpers that calculate values for you, and rules that change your page for every screen.",
+  "topics": [
+    {
+      "id": "css-functions",
+      "title": "CSS functions: the helpers inside your values",
+      "covers": ["CSS Functions"],
+      "level": "intermediate",
+      "minutes": 10,
+      "intro": "A CSS function is a small helper you call inside a value: it takes some inputs in brackets and hands back a value. You've already met some, like rgb() and url(). There are functions for colours, maths, gradients, movement and more, and knowing the families makes CSS feel much less like magic words.",
+      "analogy": {
+        "icon": "🧃",
+        "title": "The juice machine",
+        "text": "You put mango and ice into the machine, press the button, and a glass of shake comes out. You don't care how it's blended inside. A CSS function is a juice machine: put in clamp(16px, 4vw, 32px) and out comes the right font size for this screen."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "Anatomy of a function",
+          "html": "<div class='w'><div class='fn'><span class='name'>clamp</span><span class='p'>(</span><span class='arg a1'>16px</span><span class='c'>,</span><span class='arg a2'>4vw</span><span class='c'>,</span><span class='arg a3'>32px</span><span class='p'>)</span></div><div class='labels'><span class='l name'>name</span><span class='l a1'>smallest</span><span class='l a2'>ideal</span><span class='l a3'>largest</span></div><div class='out'>▼ hands back one value, e.g. <b>24px</b></div></div>",
+          "css": "body{margin:0;font:14px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.w{display:flex;flex-direction:column;align-items:center;gap:10px}.fn{font:600 26px ui-monospace,monospace;display:flex;align-items:center;gap:4px;background:#fff;border-radius:16px;padding:14px 20px;border:2px solid #e4dcff}.name{color:#7c5cff}.p,.c{color:#999}.arg{padding:2px 8px;border-radius:8px}.a1{background:#d9f7ef}.a2{background:#ffe7a8}.a3{background:#ffd9e1}.labels{display:flex;gap:10px}.l{font:600 12px system-ui;padding:4px 10px;border-radius:999px}.l.name{background:#ece6ff;color:#7c5cff}.out{color:#555}.out b{color:#129b84}",
+          "caption": "Name, brackets, inputs separated by commas. No space between the name and the bracket."
+        },
+        {
+          "kind": "example",
+          "heading": "Six functions in one card",
+          "html": "<div class=\"card\">\n  <h2>Arjun's Kite Shop</h2>\n  <p>Kites from Rs 40. Sky not included.</p>\n  <span class=\"kite\">🪁</span>\n</div>",
+          "css": ".card {\n  width: calc(100% - 40px);\n  margin: 10px auto;\n  padding: 18px;\n  border-radius: 18px;\n  font-family: system-ui;\n  color: white;\n  background: linear-gradient(135deg, hsl(260 80% 62%), rgb(34 195 166));\n  box-shadow: 0 10px 24px color-mix(in srgb, #7c5cff, transparent 60%);\n}\nh2 { margin: 0; font-size: clamp(20px, 6vw, 34px); }\n.kite {\n  display: inline-block;\n  font-size: 40px;\n  transform: rotate(-20deg) scale(1.2);\n}",
+          "explain": "calc() does maths, hsl() and rgb() make colours, linear-gradient() paints an image, color-mix() blends two colours, clamp() picks a size within limits, and rotate() and scale() move the kite. Every one is name(inputs) giving back a value.",
+          "notes": [
+            { "line": 2, "text": "Its size comes from clamp(): grows with the screen, within limits" },
+            { "line": 4, "text": "rotate() and scale() are transform functions" }
+          ]
+        },
+        {
+          "kind": "table",
+          "heading": "The function families",
+          "columns": ["Family", "Examples", "Gives back"],
+          "rows": [
+            ["Colour", "rgb(), hsl(), color-mix()", "a colour"],
+            ["Maths", "calc(), min(), max(), clamp()", "a number or length"],
+            ["Images", "url(), linear-gradient(), radial-gradient(), conic-gradient()", "an image"],
+            ["Transform", "translate(), rotate(), scale(), skew()", "a movement or shape change"],
+            ["Filter", "blur(), grayscale(), brightness()", "a visual effect"],
+            ["Reference", "var(), attr(), counter()", "a value from somewhere else"],
+            ["Timing", "cubic-bezier(), steps()", "an animation speed curve"]
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "min(), max() and clamp() for sizes that adapt",
+          "html": "<div class=\"box a\">width: min(100%, 300px)</div>\n<div class=\"box b\">width: max(50%, 180px)</div>\n<p class=\"c\">clamp() title: resize me</p>",
+          "css": "body { font-family: system-ui; }\n.box {\n  padding: 12px;\n  margin: 8px 0;\n  border-radius: 12px;\n  font: 600 13px ui-monospace, monospace;\n}\n.a { width: min(100%, 300px); background: #d9f7ef; }\n.b { width: max(50%, 180px); background: #ffe7a8; }\n.c {\n  font-weight: 800;\n  color: #7c5cff;\n  font-size: clamp(18px, 7vw, 40px);\n}",
+          "explain": "min() picks the smaller value: the teal box is never wider than 300px but shrinks on small screens. max() picks the bigger: the amber box is never thinner than 180px. clamp(min, ideal, max) keeps the ideal inside both limits. Resize the window to see them react.",
+          "notes": [
+            { "line": 1, "text": "min(): never more than 300px" },
+            { "line": 2, "text": "max(): never less than 180px" },
+            { "line": 3, "text": "clamp(): between 18px and 40px" }
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "Reference functions: attr() and counter()",
+          "html": "<ol class=\"steps\">\n  <li data-emoji=\"🛒\">Buy flour</li>\n  <li data-emoji=\"🥣\">Mix the dough</li>\n  <li data-emoji=\"🔥\">Bake the rotis</li>\n</ol>",
+          "css": ".steps {\n  list-style: none;\n  counter-reset: step;\n  padding: 0;\n  font: 16px system-ui;\n}\n.steps li {\n  counter-increment: step;\n  background: #f3efff;\n  margin: 6px 0;\n  padding: 10px 14px;\n  border-radius: 12px;\n}\n.steps li::before {\n  content: \"Step \" counter(step) \" \" attr(data-emoji) \"  \";\n  font-weight: 700;\n  color: #7c5cff;\n}",
+          "explain": "counter(step) prints the number the browser is counting, and attr(data-emoji) copies the emoji out of each item's HTML attribute. Both fetch a value from somewhere else and drop it into content.",
+          "notes": [
+            { "line": 2, "text": "attr(data-emoji) reads this attribute" }
+          ]
+        },
+        {
+          "kind": "text",
+          "heading": "Functions can nest",
+          "body": "The output of one function can be the input of another, just like Russian dolls: `calc(var(--gap) * 2)`, `hsl(var(--hue) 80% 60%)`, `clamp(16px, calc(1rem + 2vw), 28px)`.\n\nRead nested functions from the inside out. First the innermost one gives back a value, then the next one uses it, and so on."
+        },
+        {
+          "kind": "note",
+          "tone": "warn",
+          "text": "In calc(), + and - need spaces around them. calc(100% - 20px) works; calc(100%-20px) is silently ignored, because -20px looks like a negative number glued to 100%."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "CSS has well over a hundred functions now. Nobody remembers them all; the trick is knowing the families, then looking up the exact one, like knowing \"there's a dal section\" on the menu without memorising every dal."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "background: rgb (124, 92, 255);",
+          "right": "background: rgb(124, 92, 255);",
+          "why": "No space is allowed between a function's name and its opening bracket. With a space, the whole value is invalid."
+        },
+        {
+          "wrong": "width: calc(100%-20px);",
+          "right": "width: calc(100% - 20px);",
+          "why": "Plus and minus inside calc() need a space on both sides."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "What does min(100%, 400px) give on a 1000px-wide screen?",
+          "options": ["1000px", "400px", "100px", "1400px"],
+          "answer": 1,
+          "explain": "100% is 1000px here, and min() picks the smaller of 1000px and 400px."
+        },
+        {
+          "question": "Which family does rotate() belong to?",
+          "options": ["Colour", "Maths", "Transform", "Filter"],
+          "answer": 2,
+          "explain": "rotate() is used inside transform to turn an element."
+        },
+        {
+          "question": "Which line is valid?",
+          "options": ["calc(50%+10px)", "calc (50% + 10px)", "calc(50% + 10px)", "calc[50% + 10px]"],
+          "answer": 2,
+          "explain": "Name touching the round bracket, and spaces around the +."
+        }
+      ],
+      "tryIt": {
+        "task": "Use clamp() so the heading is never smaller than 18px or bigger than 36px. Then change the card background to a linear-gradient() using two hsl() colours of your choice.",
+        "html": "<div class=\"card\">\n  <h2>Meera's Plant Corner 🌿</h2>\n  <p>Money plants, Rs 120.</p>\n</div>",
+        "css": ".card {\n  width: calc(100% - 40px);\n  margin: 10px auto;\n  padding: 18px;\n  border-radius: 18px;\n  font-family: system-ui;\n  background: #d9f7ef;\n}\nh2 { margin: 0; font-size: 24px; }"
+      },
+      "remember": "A function is name(inputs) that hands back a value: no space before the bracket.",
+      "related": ["css-variables", "css-linear-gradients", "css-translate-rotate", "css-image-filters"]
+    },
+    {
+      "id": "css-media-queries",
+      "title": "Media queries: one page, every screen",
+      "covers": ["CSS Media Queries", "MQ Examples"],
+      "level": "beginner",
+      "minutes": 12,
+      "day": 11,
+      "intro": "A media query is a rule that says \"only use these styles when...\": when the screen is at least 600px wide, when the phone is in dark mode, when the page is being printed. It's how one page can be a single column on a phone and three columns on a laptop.",
+      "analogy": {
+        "icon": "👕",
+        "title": "Dressing for the weather",
+        "text": "You don't own a different body for every season, you just change clothes. If it's cold, a sweater. If it's raining, an umbrella. Your page is the same HTML everywhere; media queries are the \"if it's a phone, wear this\" rules."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "Breakpoints along the width",
+          "html": "<div class='w'><div class='ruler'><span style='left:0'>0px</span><span style='left:40%'>600px</span><span style='left:75%'>900px</span></div><div class='zones'><div class='z z1'><b>📱 phone</b><div class='g g1'><i></i><i></i></div><small>1 column</small></div><div class='z z2'><b>📟 tablet</b><div class='g g2'><i></i><i></i><i></i><i></i></div><small>2 columns</small></div><div class='z z3'><b>💻 laptop</b><div class='g g3'><i></i><i></i><i></i></div><small>3 columns</small></div></div><code>@media (min-width: 600px) { ... } &nbsp; @media (min-width: 900px) { ... }</code></div>",
+          "css": "body{margin:0;font:13px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.w{width:460px;display:flex;flex-direction:column;gap:8px}.ruler{position:relative;height:18px;border-bottom:2px solid #bbb}.ruler span{position:absolute;font:600 11px ui-monospace,monospace;color:#7c5cff}.zones{display:grid;grid-template-columns:40% 35% 25%}.z{display:flex;flex-direction:column;gap:6px;align-items:center;padding:10px 6px;border-radius:12px;margin:0 3px}.z1{background:#d9f7ef}.z2{background:#ffe7a8}.z3{background:#ece6ff}.g{display:grid;gap:4px;width:80%}.g i{height:14px;border-radius:4px;background:#fff}.g1{grid-template-columns:1fr}.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:1fr 1fr 1fr}small{color:#555}code{font:11px ui-monospace,monospace;color:#555;text-align:center}",
+          "caption": "Each breakpoint is a width where the layout switches to something that fits better.",
+          "height": 240
+        },
+        {
+          "kind": "example",
+          "heading": "Your first media query",
+          "html": "<div class=\"badge\">Resize the window!</div>",
+          "css": ".badge {\n  font: 700 20px system-ui;\n  padding: 24px;\n  border-radius: 16px;\n  text-align: center;\n  background: #ffd9e1;\n}\n.badge::after { content: \" 📱 Small screen\"; }\n\n@media (min-width: 420px) {\n  .badge { background: #ffe7a8; }\n  .badge::after { content: \" 📟 Medium screen\"; }\n}\n@media (min-width: 640px) {\n  .badge { background: #d9f7ef; }\n  .badge::after { content: \" 💻 Big screen\"; }\n}",
+          "explain": "The first rule is for every screen. At 420px wide or more, the first media query kicks in and overrides it. At 640px or more, the second one wins too. Drag your window narrower and wider (or open the preview full screen) to see all three.",
+          "height": 140
+        },
+        {
+          "kind": "text",
+          "heading": "Reading a media query",
+          "body": "`@media screen and (min-width: 600px) { ... }` reads like a sentence: \"for screens that are at least 600px wide, use these rules\".\n\n`min-width: 600px` means 600px or wider. `max-width: 600px` means 600px or narrower. Most people write small-screen styles first, then add `min-width` queries for bigger screens. That's called mobile-first.\n\nCombine conditions with `and`. A comma means \"or\": `@media (max-width: 400px), print` applies to tiny screens or when printing. Newer browsers also let you write ranges like maths: `@media (width >= 600px)`.\n\nThe media query adds rules; it doesn't delete the old ones. Inside it, write only what changes."
+        },
+        {
+          "kind": "example",
+          "heading": "Example: a card grid from 1 to 3 columns",
+          "html": "<div class=\"grid\">\n  <div class=\"c\">🍕 Pizza</div>\n  <div class=\"c\">🍜 Noodles</div>\n  <div class=\"c\">🥗 Salad</div>\n  <div class=\"c\">🍛 Biryani</div>\n  <div class=\"c\">🌮 Tacos</div>\n  <div class=\"c\">🍩 Donut</div>\n</div>",
+          "css": ".grid {\n  display: grid;\n  grid-template-columns: 1fr;\n  gap: 10px;\n  font: 600 16px system-ui;\n}\n.c {\n  background: #f3efff;\n  border-radius: 12px;\n  padding: 16px;\n  text-align: center;\n}\n@media (min-width: 380px) {\n  .grid { grid-template-columns: 1fr 1fr; }\n}\n@media (min-width: 600px) {\n  .grid { grid-template-columns: 1fr 1fr 1fr; }\n}",
+          "explain": "Mobile-first: one column by default, two from 380px, three from 600px. Only grid-template-columns changes inside each query.",
+          "notes": [
+            { "line": 1, "text": "Same HTML at every size; only the CSS columns change" }
+          ],
+          "height": 260
+        },
+        {
+          "kind": "example",
+          "heading": "Example: dark mode, reduced motion and orientation",
+          "html": "<div class=\"panel\">\n  <span class=\"ball\"></span>\n  <p>I follow your device settings.</p>\n</div>",
+          "css": ".panel {\n  font: 16px system-ui;\n  background: #fff8ec;\n  color: #2b2440;\n  border-radius: 16px;\n  padding: 16px;\n}\n.ball {\n  display: inline-block;\n  width: 26px;\n  height: 26px;\n  border-radius: 50%;\n  background: #ffb547;\n  animation: bounce 0.8s ease-in-out infinite alternate;\n}\n@keyframes bounce { to { transform: translateY(-14px); } }\n@media (prefers-color-scheme: dark) {\n  .panel { background: #1d1830; color: #f3efff; }\n  .ball { background: #7c5cff; }\n}\n@media (prefers-reduced-motion: reduce) {\n  .ball { animation: none; }\n}\n@media (orientation: portrait) {\n  .panel { text-align: center; }\n}",
+          "explain": "These don't care about width. If your computer or phone is in dark mode, the panel turns dark and the ball purple. If you've asked your system to reduce motion, the ball stops bouncing. When the window is taller than it is wide, the text centres. Flip your phone or your theme setting to test.",
+          "height": 150
+        },
+        {
+          "kind": "example",
+          "heading": "Example: a sidebar that tucks away, and print styles",
+          "html": "<div class=\"page\">\n  <nav>📚 Menu<br>Home<br>Lessons</nav>\n  <main>Kabir's lesson notes go here.</main>\n</div>",
+          "css": ".page { display: flex; gap: 10px; font: 15px system-ui; }\nnav {\n  display: none;\n  background: #ece6ff;\n  padding: 12px;\n  border-radius: 12px;\n}\nmain {\n  flex: 1;\n  background: #d9f7ef;\n  padding: 12px;\n  border-radius: 12px;\n}\n@media (min-width: 520px) {\n  nav { display: block; width: 120px; }\n}\n@media print {\n  nav { display: none; }\n  main { background: none; }\n}",
+          "explain": "On narrow screens the sidebar is hidden so the notes get all the room. From 520px it appears. And when someone prints the page, the menu disappears and the coloured background is dropped to save ink."
+        },
+        {
+          "kind": "table",
+          "heading": "Media features you'll actually use",
+          "columns": ["Feature", "Example", "True when"],
+          "rows": [
+            ["min-width", "(min-width: 600px)", "the viewport is 600px wide or more"],
+            ["max-width", "(max-width: 599px)", "the viewport is 599px wide or less"],
+            ["orientation", "(orientation: landscape)", "wider than tall"],
+            ["prefers-color-scheme", "(prefers-color-scheme: dark)", "the user chose dark mode"],
+            ["prefers-reduced-motion", "(prefers-reduced-motion: reduce)", "the user wants less animation"],
+            ["hover", "(hover: hover)", "the device has a mouse that can hover"],
+            ["print", "@media print", "the page is being printed"]
+          ]
+        },
+        {
+          "kind": "note",
+          "tone": "tip",
+          "text": "Media queries need this line in your HTML head to work properly on phones: <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">. Without it, phones pretend to be 980px wide and your small-screen styles never kick in."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "@media (min-width: 600px) {\n  .grid { grid-template-columns: 1fr 1fr; }\n}\n.grid { grid-template-columns: 1fr; }",
+          "right": ".grid { grid-template-columns: 1fr; }\n@media (min-width: 600px) {\n  .grid { grid-template-columns: 1fr 1fr; }\n}",
+          "why": "A media query doesn't win by magic. Same selector, later rule wins, so put media queries after the normal rules."
+        },
+        {
+          "wrong": "@media screen and(min-width:600px) { ... }",
+          "right": "@media screen and (min-width: 600px) { ... }",
+          "why": "There must be a space between and and the bracket, or the whole query is ignored."
+        },
+        {
+          "wrong": "@media (min-width: 600) { ... }",
+          "right": "@media (min-width: 600px) { ... }",
+          "why": "Widths need a unit. 600 on its own doesn't mean anything to the browser."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "When does @media (min-width: 700px) apply?",
+          "options": ["Only at exactly 700px", "When the viewport is 700px wide or more", "When the viewport is 700px or less", "Only on phones"],
+          "answer": 1,
+          "explain": "min-width means \"at least\": 700px and wider."
+        },
+        {
+          "question": "What background does the body get on an 800px-wide screen?",
+          "code": "body { background: pink; }\n@media (min-width: 500px) { body { background: gold; } }\n@media (min-width: 750px) { body { background: teal; } }",
+          "options": ["Pink", "Gold", "Teal", "A mix of all three"],
+          "answer": 2,
+          "explain": "At 800px both queries match. They have the same selector, so the later one, teal, wins."
+        },
+        {
+          "question": "Which query reacts to the phone's dark theme?",
+          "options": ["@media (dark: true)", "@media (prefers-color-scheme: dark)", "@media (theme: night)", "@media dark"],
+          "answer": 1,
+          "explain": "prefers-color-scheme tells you whether the user picked a light or dark theme."
+        }
+      ],
+      "tryIt": {
+        "task": "Make the cards show 2 per row from 400px and 4 per row from 700px. Then add a prefers-color-scheme: dark query that makes the cards dark purple with white text.",
+        "html": "<div class=\"grid\">\n  <div class=\"c\">🏏 Cricket</div>\n  <div class=\"c\">⚽ Football</div>\n  <div class=\"c\">🏸 Badminton</div>\n  <div class=\"c\">♟️ Chess</div>\n</div>",
+        "css": ".grid {\n  display: grid;\n  grid-template-columns: 1fr;\n  gap: 10px;\n  font: 600 16px system-ui;\n}\n.c {\n  background: #ffe7a8;\n  border-radius: 12px;\n  padding: 16px;\n  text-align: center;\n}"
+      },
+      "remember": "Start small, then add @media (min-width: ...) rules for bigger screens, written after the normal rules.",
+      "related": ["css-overriding-variables", "css-functions", "css-variables"]
+    }
+  ]
+}

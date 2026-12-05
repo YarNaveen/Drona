@@ -1,0 +1,493 @@
+{
+  "subject": "js",
+  "id": "js-strings-chapter",
+  "title": "JS Strings",
+  "order": 6,
+  "blurb": "Working with text: quotes, template literals, and the methods that slice, search and clean it.",
+  "topics": [
+    {
+      "id": "js-strings",
+      "title": "Strings and template literals",
+      "covers": [
+        "JS Strings",
+        "JS String Templates"
+      ],
+      "level": "beginner",
+      "minutes": 10,
+      "day": 21,
+      "intro": "A string is text: a name, a message, a whole paragraph. You wrap it in quotes so JavaScript knows it's words, not code. Template literals (backtick strings) let you drop values straight into your text, which is how you build messages, cards and whole chunks of HTML from data.",
+      "analogy": {
+        "icon": "📿",
+        "title": "Beads on a thread",
+        "text": "A string is a row of letter beads on a thread. Each bead has a seat number starting at 0, so in \"Asha\" the A sits in seat 0 and the last a sits in seat 3. The quotes are the knots at each end that stop the beads from falling off."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "A string is a row of numbered characters",
+          "html": "<div class='w'><div class='q'>\"</div><div class='c'><b>A</b><i>0</i></div><div class='c'><b>s</b><i>1</i></div><div class='c'><b>h</b><i>2</i></div><div class='c'><b>a</b><i>3</i></div><div class='q'>\"</div></div><div class='lbl'><span class='p'>name.length</span> is 4 &nbsp;·&nbsp; <span class='t'>name[0]</span> is \"A\" &nbsp;·&nbsp; <span class='a'>name[3]</span> is \"a\"</div>",
+          "css": "body{margin:0;font:14px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}body{grid-template-rows:auto auto;align-content:center;gap:14px}.w{display:flex;gap:8px;align-items:center}.q{font:700 34px ui-monospace,monospace;color:#7c5cff}.c{display:flex;flex-direction:column;align-items:center;gap:4px}.c b{width:46px;height:46px;border-radius:50%;background:#e8f0ff;border:2px solid #7c5cff;display:grid;place-items:center;font:700 20px ui-monospace,monospace}.c i{font:600 12px ui-monospace,monospace;color:#129b84;font-style:normal;background:#dff7f2;border-radius:6px;padding:1px 7px}.lbl{font:13px ui-monospace,monospace;background:#fff;border-radius:10px;padding:8px 12px;box-shadow:0 2px 8px #0001}.p{color:#7c5cff;font-weight:700}.t{color:#129b84;font-weight:700}.a{color:#c97d00;font-weight:700}",
+          "caption": "Seats are numbered from 0. The length counts the beads, so the last seat is always length minus 1."
+        },
+        {
+          "kind": "example",
+          "heading": "Making strings and reading them",
+          "js": "const name = \"Asha\";\nconst city = 'Pune';\n\nconsole.log(name);\nconsole.log(name.length);\nconsole.log(name[0]);\nconsole.log(name[name.length - 1]);\nconsole.log(name + \" lives in \" + city);",
+          "explain": "This prints Asha, then 4 (four characters), then A (seat 0), then a (the last seat, 4 - 1 = 3), and finally Asha lives in Pune. The + sign glues strings together; that's called concatenation.",
+          "notes": [
+            {
+              "line": 1,
+              "text": "Double quotes"
+            },
+            {
+              "line": 2,
+              "text": "Single quotes work the same"
+            },
+            {
+              "line": 5,
+              "text": "How many characters"
+            },
+            {
+              "line": 6,
+              "text": "Square brackets read one seat"
+            },
+            {
+              "line": 8,
+              "text": "Remember the spaces inside the quotes"
+            }
+          ]
+        },
+        {
+          "kind": "text",
+          "heading": "Three kinds of quotes",
+          "body": "JavaScript accepts \"double quotes\", 'single quotes' and `backticks`. Double and single are exactly the same; pick one and stick with it.\n\nThe trick is when your text contains a quote. \"Ravi's bag\" is fine in double quotes because the apostrophe is a single quote. If you must use the same quote inside, put a backslash before it: 'Ravi\\'s bag'. The backslash says \"this next character is just text\"."
+        },
+        {
+          "kind": "table",
+          "heading": "Escape characters you will actually use",
+          "columns": [
+            "Write this",
+            "You get",
+            "Use it for"
+          ],
+          "rows": [
+            [
+              "\\\"",
+              "\"",
+              "a double quote inside a \"...\" string"
+            ],
+            [
+              "\\'",
+              "'",
+              "an apostrophe inside a '...' string"
+            ],
+            [
+              "\\\\",
+              "\\",
+              "one real backslash"
+            ],
+            [
+              "\\n",
+              "a new line",
+              "breaking text onto the next line"
+            ],
+            [
+              "\\t",
+              "a tab",
+              "lining things up in the console"
+            ]
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "Template literals: values slot right in",
+          "js": "const name = \"Meera\";\nconst marks = 47;\nconst total = 50;\n\nconst msg = `${name} scored ${marks} out of ${total}`;\nconsole.log(msg);\n\nconsole.log(`That is ${(marks / total) * 100}%`);\n\nconst card = `Name: ${name}\nCity: Delhi`;\nconsole.log(card);",
+          "explain": "Backticks plus ${ } let you put any value, or even a calculation, inside the text. It prints Meera scored 47 out of 50, then That is 94%, then a two-line card. A template literal can span lines just by pressing Enter, no \\n needed.",
+          "notes": [
+            {
+              "line": 5,
+              "text": "${name} is replaced by the value"
+            },
+            {
+              "line": 8,
+              "text": "Any expression works inside ${ }"
+            },
+            {
+              "line": 10,
+              "text": "Backtick strings can be multi-line"
+            }
+          ]
+        },
+        {
+          "kind": "compare",
+          "heading": "Gluing with + versus a template literal",
+          "left": {
+            "label": "Old way: +",
+            "code": "const msg = \"Hi \" + name + \", you have \" + n + \" new messages.\";",
+            "note": "Easy to forget a space, and hard to read with all those quotes."
+          },
+          "right": {
+            "label": "Better: template literal",
+            "code": "const msg = `Hi ${name}, you have ${n} new messages.`;",
+            "note": "Reads exactly like the final sentence."
+          }
+        },
+        {
+          "kind": "example",
+          "heading": "Building HTML from data (Day 21 style)",
+          "js": "const project = { title: \"Weather app\", tech: \"JavaScript\" };\n\nconst html = `<article>\n  <h3>${project.title}</h3>\n  <p>Built with ${project.tech}</p>\n</article>`;\n\nconsole.log(html);",
+          "explain": "This prints a ready-to-use chunk of HTML with the title and tech filled in. In the course you hand strings like this to innerHTML to turn data into cards on the page."
+        },
+        {
+          "kind": "note",
+          "tone": "warn",
+          "text": "Strings can't be changed in place. name[0] = \"B\" quietly does nothing. To change text you make a new string, for example name = \"B\" + name.slice(1)."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "The backtick key usually hides top-left on the keyboard, just under Esc, sharing a key with ~. Half of all beginners spend their first day hunting for it."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "const msg = \"Hello ${name}\";",
+          "right": "const msg = `Hello ${name}`;",
+          "why": "${ } only works inside backticks. In normal quotes it prints the dollar sign and braces literally."
+        },
+        {
+          "wrong": "const s = 'Ravi's bag';",
+          "right": "const s = \"Ravi's bag\";",
+          "why": "The apostrophe ends the single-quoted string early and the rest is a syntax error. Switch to double quotes, or escape it: 'Ravi\\'s bag'."
+        },
+        {
+          "wrong": "console.log(name[name.length]);",
+          "right": "console.log(name[name.length - 1]);",
+          "why": "Seats start at 0, so the last seat is length - 1. Reading one past the end gives undefined."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "What does this print?",
+          "code": "const name = \"Kabir\";\nconst age = 12;\nconsole.log(`Hi ${name}, age ${age + 1}`);",
+          "options": [
+            "Hi Kabir, age 13",
+            "Hi ${name}, age ${age + 1}",
+            "Hi Kabir, age 121",
+            "An error"
+          ],
+          "answer": 0,
+          "explain": "Backticks fill in each ${ }. The second one is a sum, 12 + 1 = 13."
+        },
+        {
+          "question": "For const word = \"cricket\", what is word[2]?",
+          "options": [
+            "\"r\"",
+            "\"i\"",
+            "\"c\"",
+            "undefined"
+          ],
+          "answer": 1,
+          "explain": "Seats are c=0, r=1, i=2. Counting starts at zero."
+        },
+        {
+          "question": "Which line has a mistake?",
+          "options": [
+            "\"It's sunny\"",
+            "'It\\'s sunny'",
+            "'It's sunny'",
+            "`It's sunny`"
+          ],
+          "answer": 2,
+          "explain": "The apostrophe ends the single-quoted string too early. The others either use different quotes or escape it."
+        }
+      ],
+      "tryIt": {
+        "task": "Change the values, then add a third line that prints \"Priya has 1 more letter than Ravi\" using a template literal and the two lengths (hint: subtract them inside ${ }).",
+        "js": "const a = \"Priya\";\nconst b = \"Ravi\";\n\nconsole.log(`${a} has ${a.length} letters`);\nconsole.log(`${b} has ${b.length} letters`);\n// your line here"
+      },
+      "remember": "Quotes make text; backticks let ${values} walk right into it.",
+      "related": [
+        "js-string-methods",
+        "js-variables",
+        "js-data-types"
+      ]
+    },
+    {
+      "id": "js-string-methods",
+      "title": "String methods and searching text",
+      "covers": [
+        "JS String Methods",
+        "JS String Search"
+      ],
+      "level": "beginner",
+      "minutes": 12,
+      "intro": "Strings come with a toolbox of built-in methods: make text uppercase, trim stray spaces, cut out a piece, replace a word, split a sentence into words, or check whether a word is inside. You use them every time you clean up what a user typed or search through text.",
+      "analogy": {
+        "icon": "🧵",
+        "title": "A tailor's workbench",
+        "text": "Bring a piece of cloth to a tailor and ask for it shorter, hemmed or dyed. The tailor never ruins your original: they hand back a new piece made the way you asked. String methods are the same. The original string stays untouched and you get a fresh one back."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "Methods hand back a new string",
+          "html": "<div class='row'><div class='box o'>\"&nbsp;&nbsp;hello asha&nbsp;&nbsp;\"</div><div class='ar'>▶ <code>.trim()</code> ▶</div><div class='box n'>\"hello asha\"</div><div class='ar'>▶ <code>.toUpperCase()</code> ▶</div><div class='box n2'>\"HELLO ASHA\"</div></div><div class='sub'>The first box never changes. Each step makes a brand-new string.</div>",
+          "css": "body{margin:0;font:14px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}body{grid-template-rows:auto auto;align-content:center;gap:14px}.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center;padding:0 10px}.box{font:600 14px ui-monospace,monospace;padding:12px 14px;border-radius:12px;white-space:pre}.o{background:#ffe7a8;border:2px dashed #ffb547}.n{background:#dff7f2;border:2px solid #22c3a6}.n2{background:#efe9ff;border:2px solid #7c5cff}.ar{color:#7c5cff;font-weight:700;display:flex;gap:6px;align-items:center}.ar code{background:#fff;border-radius:6px;padding:3px 6px;box-shadow:0 1px 4px #0002;color:#333}.sub{color:#555;font-size:13px;text-align:center}",
+          "caption": "Methods can be chained: each one works on the result of the one before."
+        },
+        {
+          "kind": "example",
+          "heading": "Cleaning and changing text",
+          "js": "const raw = \"  hello asha  \";\n\nconsole.log(raw.trim());\nconsole.log(raw.trim().toUpperCase());\nconsole.log(\"[\" + raw + \"]\");\n\nconst s = \"JavaScript\";\nconsole.log(s.slice(0, 4));\nconsole.log(s.slice(-6));\nconsole.log(s.at(-1));\nconsole.log(\"ha\".repeat(3));\nconsole.log(\"7\".padStart(3, \"0\"));",
+          "explain": "Prints hello asha, then HELLO ASHA, then [  hello asha  ] (proof the original still has its spaces). Then Java (seats 0 up to, not including, 4), Script (the last 6 characters), t (at(-1) is the last character), hahaha and 007.",
+          "notes": [
+            {
+              "line": 3,
+              "text": "Removes spaces at both ends"
+            },
+            {
+              "line": 4,
+              "text": "Chaining: trim first, then uppercase"
+            },
+            {
+              "line": 5,
+              "text": "The original is unchanged"
+            },
+            {
+              "line": 8,
+              "text": "From seat 0 up to (not including) 4"
+            },
+            {
+              "line": 9,
+              "text": "Negative counts from the end"
+            },
+            {
+              "line": 12,
+              "text": "Pad to length 3 with zeros"
+            }
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "Replace and split",
+          "js": "const line = \"I like tea. Tea is great.\";\n\nconsole.log(line.replace(\"tea\", \"coffee\"));\nconsole.log(line.toLowerCase().replaceAll(\"tea\", \"chai\"));\n\nconst csv = \"Asha,Ravi,Meera\";\nconst names = csv.split(\",\");\nconsole.log(names);\nconsole.log(names.length);\nconsole.log(names.join(\" & \"));",
+          "explain": "replace changes only the first match and is case-sensitive, so it prints I like coffee. Tea is great. Lowercasing first lets replaceAll catch both: i like chai. chai is great. split cuts the string into an array [ 'Asha', 'Ravi', 'Meera' ] of length 3, and join glues it back as Asha & Ravi & Meera."
+        },
+        {
+          "kind": "table",
+          "heading": "Everyday string methods",
+          "columns": [
+            "Method",
+            "What it gives back",
+            "Example ▶ result"
+          ],
+          "rows": [
+            [
+              "length",
+              "number of characters (a property, no brackets)",
+              "\"chai\".length ▶ 4"
+            ],
+            [
+              "toUpperCase() / toLowerCase()",
+              "same text in one case",
+              "\"Hi\".toUpperCase() ▶ \"HI\""
+            ],
+            [
+              "trim() / trimStart() / trimEnd()",
+              "spaces removed from the ends",
+              "\" a \".trim() ▶ \"a\""
+            ],
+            [
+              "slice(start, end)",
+              "a piece; end not included, negatives count from the back",
+              "\"Pune\".slice(1, 3) ▶ \"un\""
+            ],
+            [
+              "substring(start, end)",
+              "like slice but no negatives",
+              "\"Pune\".substring(1) ▶ \"une\""
+            ],
+            [
+              "at(i)",
+              "one character, negatives allowed",
+              "\"Pune\".at(-1) ▶ \"e\""
+            ],
+            [
+              "replace(a, b) / replaceAll(a, b)",
+              "first / every a swapped for b",
+              "\"aa\".replaceAll(\"a\",\"b\") ▶ \"bb\""
+            ],
+            [
+              "split(sep)",
+              "an array of pieces",
+              "\"a-b\".split(\"-\") ▶ [\"a\",\"b\"]"
+            ],
+            [
+              "padStart(n, c) / padEnd(n, c)",
+              "padded to length n",
+              "\"5\".padStart(2,\"0\") ▶ \"05\""
+            ],
+            [
+              "repeat(n)",
+              "the text n times",
+              "\"ab\".repeat(2) ▶ \"abab\""
+            ],
+            [
+              "concat(...)",
+              "strings joined (same as +)",
+              "\"a\".concat(\"b\") ▶ \"ab\""
+            ]
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "Searching inside text",
+          "js": "const story = \"Arjun hit a six. Arjun smiled.\";\n\nconsole.log(story.includes(\"six\"));\nconsole.log(story.startsWith(\"Arjun\"));\nconsole.log(story.endsWith(\"!\"));\nconsole.log(story.indexOf(\"Arjun\"));\nconsole.log(story.lastIndexOf(\"Arjun\"));\nconsole.log(story.indexOf(\"four\"));\nconsole.log(story.search(/smil/));\nconsole.log(story.match(/Arjun/g));",
+          "explain": "Prints true, true, false, then 0 (the first Arjun starts at seat 0), 17 (where the last one starts), -1 (not found), 23 (where smil begins) and [ 'Arjun', 'Arjun' ] (every match, thanks to the g flag).",
+          "notes": [
+            {
+              "line": 3,
+              "text": "Yes/no: is it in there?"
+            },
+            {
+              "line": 6,
+              "text": "Seat number of the first match"
+            },
+            {
+              "line": 8,
+              "text": "-1 means not found"
+            },
+            {
+              "line": 9,
+              "text": "Like indexOf, but takes a pattern"
+            },
+            {
+              "line": 10,
+              "text": "Returns the matches themselves"
+            }
+          ]
+        },
+        {
+          "kind": "table",
+          "heading": "Search methods at a glance",
+          "columns": [
+            "Method",
+            "Returns",
+            "When not found"
+          ],
+          "rows": [
+            [
+              "includes(text)",
+              "true or false",
+              "false"
+            ],
+            [
+              "startsWith(text) / endsWith(text)",
+              "true or false",
+              "false"
+            ],
+            [
+              "indexOf(text)",
+              "seat of the first match",
+              "-1"
+            ],
+            [
+              "lastIndexOf(text)",
+              "seat of the last match",
+              "-1"
+            ],
+            [
+              "search(pattern)",
+              "seat of the first pattern match",
+              "-1"
+            ],
+            [
+              "match(pattern)",
+              "array of matches (all of them with /g)",
+              "null"
+            ],
+            [
+              "matchAll(/pattern/g)",
+              "an iterator of every match with details",
+              "empty"
+            ]
+          ]
+        },
+        {
+          "kind": "note",
+          "tone": "tip",
+          "text": "For a simple yes/no question, reach for includes. Use indexOf only when you need the position. Searches are case-sensitive, so lowercase both sides first when the user might type \"SIX\" or \"Six\"."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "slice is like cutting a cake from slice 0 up to the knife. The knife's own position isn't in your piece, which is why \"Pune\".slice(0, 2) is \"Pu\" and not \"Pun\"."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "let name = \"  ravi \";\nname.trim();\nconsole.log(name); // still has spaces",
+          "right": "let name = \"  ravi \";\nname = name.trim();\nconsole.log(name);",
+          "why": "String methods return a new string; they never change the original. Save the result."
+        },
+        {
+          "wrong": "if (text.indexOf(\"tea\")) { ... }",
+          "right": "if (text.includes(\"tea\")) { ... }",
+          "why": "indexOf returns 0 when the word is at the very start, and 0 counts as false. It also returns -1 (truthy) when missing. includes gives a clean true/false."
+        },
+        {
+          "wrong": "\"Hello\".length()",
+          "right": "\"Hello\".length",
+          "why": "length is a property, not a method, so no brackets. Calling it throws \"length is not a function\"."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "What does this print?",
+          "code": "console.log(\"JavaScript\".slice(0, 3));",
+          "options": [
+            "\"Scr\"",
+            "\"Java\"",
+            "\"ava\"",
+            "\"Jav\""
+          ],
+          "answer": 3,
+          "explain": "slice(0, 3) takes seats 0, 1 and 2, stopping before 3."
+        },
+        {
+          "question": "\"banana\".indexOf(\"z\") gives...",
+          "options": [
+            "0",
+            "null",
+            "-1",
+            "false"
+          ],
+          "answer": 2,
+          "explain": "indexOf returns -1 when nothing is found."
+        },
+        {
+          "question": "After this code, what is word?",
+          "code": "let word = \"mango\";\nword.toUpperCase();",
+          "options": [
+            "\"MANGO\"",
+            "\"mango\"",
+            "undefined",
+            "An error"
+          ],
+          "answer": 1,
+          "explain": "toUpperCase returns a new string, but nobody saved it. word itself never changes."
+        }
+      ],
+      "tryIt": {
+        "task": "The user typed their email messily. Clean it: trim it, make it lowercase, then print whether it ends with \"@mail.com\" and the part before the @ (hint: slice up to indexOf(\"@\")).",
+        "js": "const typed = \"   Priya.Sharma@MAIL.com  \";\n\nconst email = typed; // clean me\nconsole.log(email);\n// print endsWith check\n// print the username part"
+      },
+      "remember": "String methods hand you a new string; the original never changes, so save what you get back.",
+      "related": [
+        "js-strings",
+        "js-numbers"
+      ]
+    }
+  ]
+}

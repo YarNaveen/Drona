@@ -1,0 +1,452 @@
+{
+  "subject": "html",
+  "id": "html-media",
+  "title": "HTML Media",
+  "order": 60,
+  "blurb": "Video, sound, captions and YouTube: making pages move and speak.",
+  "topics": [
+    {
+      "id": "html-video",
+      "title": "Media and the video element",
+      "covers": ["HTML Media", "HTML Video"],
+      "level": "beginner",
+      "minutes": 11,
+      "intro": "Media means anything you watch or listen to: video, music, podcasts, sound effects. HTML plays them with two tags, <video> and <audio>, no plugin needed. Add controls and the browser draws its own play button, volume and progress bar for you.",
+      "analogy": {
+        "icon": "📺",
+        "title": "A TV with a remote",
+        "text": "The <video> tag is the TV set. The video file is the channel you tune it to. The controls attribute hands the viewer a remote: play, pause, volume, full screen. Leave controls off and the TV still works, but the viewer has no remote, so you'd have to press the buttons from JavaScript."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "The media family",
+          "html": "<div class='w'><div class='player'><div class='tag'>&lt;video controls poster=\"...\"&gt;</div><div class='screen'>🎬</div><div class='bar'>▶ ━━━━●──── 🔊 ⛶</div><div class='kids'><span class='s'>&lt;source&gt; movie.webm</span><span class='s'>&lt;source&gt; movie.mp4</span><span class='t'>&lt;track&gt; captions.vtt</span><span class='f'>fallback text</span></div></div><div class='aud'><div class='tag'>&lt;audio controls&gt;</div><div class='bar'>▶ 0:12 ━━●──── 🔊</div><div class='kids'><span class='s'>&lt;source&gt; song.mp3</span></div></div></div>",
+          "css": "body{margin:0;font:12px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.w{display:flex;gap:16px;align-items:flex-start}.player,.aud{background:#fff;border-radius:14px;padding:12px;display:grid;gap:6px;box-shadow:0 2px 6px #0001}.tag{font:600 12px ui-monospace,monospace;color:#7c5cff}.screen{width:220px;height:100px;background:linear-gradient(135deg,#7c5cff,#22c3a6);border-radius:8px;display:grid;place-items:center;font-size:40px}.bar{background:#333;color:#fff;border-radius:6px;padding:4px 8px;font-size:12px}.kids{display:grid;gap:4px}.kids span{font:11px ui-monospace,monospace;padding:3px 6px;border-radius:6px}.s{background:#d6f7f0}.t{background:#ffe7a8}.f{background:#eee}",
+          "caption": "source picks a file the browser can play, track adds captions, the text inside shows if nothing works.",
+          "height": 260
+        },
+        {
+          "kind": "example",
+          "heading": "A video player with a poster",
+          "html": "<video controls width=\"320\" poster=\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 180'%3E%3Crect width='320' height='180' fill='%237c5cff'/%3E%3Ctext x='160' y='100' font-size='28' text-anchor='middle' fill='white' font-family='sans-serif'%3EMy holiday %F0%9F%8F%96%3C/text%3E%3C/svg%3E\">\n  <source src=\"holiday.webm\" type=\"video/webm\">\n  <source src=\"holiday.mp4\" type=\"video/mp4\">\n  Sorry, your browser can't play this video.\n  <a href=\"holiday.mp4\">Download it instead</a>.\n</video>",
+          "explain": "There's no holiday.mp4 in this sandbox, so the player shows its poster (the picture before playing) and won't start. On your own site, put the video file next to the page and it plays. The browser tries each source from the top and uses the first format it can play.",
+          "notes": [
+            { "line": 1, "text": "controls = show the remote; poster = cover picture" },
+            { "line": 2, "text": "Tried first: WebM (small files)" },
+            { "line": 3, "text": "Backup: MP4 plays almost everywhere" },
+            { "line": 4, "text": "Shown only if video isn't supported at all" }
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "A video that really plays (made on the spot)",
+          "html": "<video id=\"v\" controls muted width=\"300\"></video>\n<canvas id=\"c\" width=\"300\" height=\"150\" hidden></canvas>",
+          "js": "// We draw a cartoon on a hidden canvas and stream it into the video tag,\n// so there's a real playing video without any file.\nconst c = document.querySelector('#c');\nconst ctx = c.getContext('2d');\nlet x = 0;\nfunction draw() {\n  ctx.fillStyle = '#d9f2ff'; ctx.fillRect(0, 0, 300, 150);\n  ctx.fillStyle = '#22c3a6'; ctx.fillRect(0, 120, 300, 30);\n  ctx.font = '40px serif'; ctx.fillText('🚲', x, 120);\n  x = (x + 2) % 300;\n  requestAnimationFrame(draw);\n}\ndraw();\nconst v = document.querySelector('#v');\nv.srcObject = c.captureStream(30);\nv.play();\nv.addEventListener('pause', () => console.log('paused'));\nv.addEventListener('play', () => console.log('playing'));",
+          "explain": "Press pause and play on the controls. The video element treats this live stream like any video, and fires play and pause events you can listen to. A real site would just use src=\"ride.mp4\"."
+        },
+        {
+          "kind": "table",
+          "heading": "Video attributes",
+          "columns": ["Attribute", "What it does"],
+          "rows": [
+            ["src", "the video file (or use <source> children)"],
+            ["controls", "show play, pause, volume, full screen"],
+            ["width / height", "size of the player"],
+            ["poster", "picture shown before the video starts"],
+            ["autoplay", "start by itself (browsers only allow it when muted)"],
+            ["muted", "start with the sound off"],
+            ["loop", "start again when it ends"],
+            ["preload", "none, metadata or auto: how much to download early"],
+            ["playsinline", "play inside the page on iPhones instead of full screen"]
+          ]
+        },
+        {
+          "kind": "table",
+          "heading": "Media formats",
+          "columns": ["Format", "type value", "Use for"],
+          "rows": [
+            ["MP4 (H.264)", "video/mp4", "video that plays almost everywhere"],
+            ["WebM", "video/webm", "smaller video files, modern browsers"],
+            ["MP3", "audio/mpeg", "music and speech, plays everywhere"],
+            ["Ogg", "audio/ogg", "open audio format"],
+            ["WAV", "audio/wav", "short, uncompressed sound effects"]
+          ]
+        },
+        {
+          "kind": "text",
+          "heading": "Controlling video from JavaScript",
+          "body": "Every video and audio element has the same remote-control methods and properties. `play()` and `pause()` start and stop it. `currentTime` is the position in seconds (set it to jump). `volume` goes from 0 to 1, `muted` is true or false, `playbackRate` 2 means double speed.\n\nAnd it tells you what's happening through events: `play`, `pause`, `ended`, `timeupdate` (several times a second while playing). That's all you need to build your own custom player buttons."
+        },
+        {
+          "kind": "note",
+          "tone": "warn",
+          "text": "Browsers block videos that autoplay with sound, because nobody likes a page that suddenly shouts. If you need autoplay (for a silent background video), add muted too: <video autoplay muted loop playsinline>."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "Before HTML5, playing a video on a web page needed a plugin called Flash, which crashed so often it became a running joke. The <video> tag retired it for good."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "<video src=\"intro.mp4\" autoplay></video>",
+          "right": "<video src=\"intro.mp4\" autoplay muted playsinline></video>",
+          "why": "Autoplay with sound is blocked by browsers. Muted autoplay is allowed."
+        },
+        {
+          "wrong": "<video src=\"film.mp4\"></video>",
+          "right": "<video src=\"film.mp4\" controls></video>",
+          "why": "Without controls there's no play button, so the video just sits there as a still frame."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "What does the poster attribute do?",
+          "options": ["Adds a title above the video", "Shows a picture before the video plays", "Makes the video a background", "Downloads the video"],
+          "answer": 1,
+          "explain": "poster is the cover image shown until the viewer presses play."
+        },
+        {
+          "question": "Why list two <source> elements?",
+          "options": ["To play both at once", "So the browser can pick the first format it supports", "One is for mobile, one for desktop", "It's required"],
+          "answer": 1,
+          "explain": "The browser goes down the list and uses the first source it can play."
+        },
+        {
+          "question": "Which video will be allowed to autoplay?",
+          "options": ["<video autoplay>", "<video autoplay controls>", "<video autoplay muted>", "<video autoplay loop>"],
+          "answer": 2,
+          "explain": "Browsers allow autoplay only when the sound is off."
+        }
+      ],
+      "tryIt": {
+        "task": "Add Play, Pause and 2× speed buttons under the video that use v.play(), v.pause() and v.playbackRate. Log 'ended' if the video finishes (hint: the ended event).",
+        "html": "<video id=\"v\" controls muted width=\"300\"></video>\n<canvas id=\"c\" width=\"300\" height=\"150\" hidden></canvas>\n<p>\n  <button id=\"play\">Play</button>\n  <button id=\"pause\">Pause</button>\n</p>",
+        "js": "const c = document.querySelector('#c');\nconst ctx = c.getContext('2d');\nlet hue = 0;\nsetInterval(() => { ctx.fillStyle = `hsl(${hue++ % 360} 70% 70%)`; ctx.fillRect(0, 0, 300, 150); }, 30);\nconst v = document.querySelector('#v');\nv.srcObject = c.captureStream(30);\n// add your button code here"
+      },
+      "remember": "<video controls> with a poster and a couple of sources; mute it if it autoplays.",
+      "related": ["html-video-captions", "html-audio", "html-youtube"]
+    },
+    {
+      "id": "html-video-captions",
+      "title": "Video captions with track and WebVTT",
+      "covers": ["Video Captions"],
+      "level": "intermediate",
+      "minutes": 9,
+      "intro": "Captions are the words of a video shown on screen at the right moment. They help people who are deaf or hard of hearing, people watching on a silent bus, and people who speak a different language. In HTML you add them with a <track> element pointing at a small text file called WebVTT.",
+      "analogy": {
+        "icon": "🎞️",
+        "title": "Subtitles at the cinema",
+        "text": "A foreign film comes with a little script: \"from minute 2 to minute 2 and 4 seconds, show: Where is the train?\". The projector shows each line exactly on time. A WebVTT file is that script, and <track> hands it to the video player."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "A VTT file is a list of timed lines",
+          "html": "<div class='w'><div class='file'><b>captions-en.vtt</b><pre>WEBVTT\n\n<span class='t'>00:00.500 --> 00:02.500</span>\nRavi runs in to bowl...\n\n<span class='t'>00:02.800 --> 00:05.000</span>\nIt's a six!</pre></div><div class='ar'>▶</div><div class='tv'><div class='scr'>🏏<div class='cap'>It's a six!</div></div><small>at 00:03, the second line shows</small></div></div>",
+          "css": "body{margin:0;font:12px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.w{display:flex;align-items:center;gap:14px}.file{background:#fff;border-radius:12px;padding:10px 14px;box-shadow:0 2px 6px #0001}.file b{color:#7c5cff;font-family:ui-monospace,monospace}pre{margin:6px 0 0;font:12px/1.5 ui-monospace,monospace}.t{background:#ffe7a8;border-radius:4px;padding:0 3px}.ar{color:#ff6b8b;font-size:24px}.tv{display:grid;justify-items:center;gap:6px}.scr{width:220px;height:124px;background:linear-gradient(#7bd389,#3fa35a);border-radius:10px;position:relative;display:grid;place-items:center;font-size:44px}.cap{position:absolute;bottom:10px;background:#000c;color:#fff;font-size:14px;padding:3px 10px;border-radius:4px}.tv small{color:#666}",
+          "caption": "Each cue: a start time, an arrow, an end time, then the words.",
+          "height": 240
+        },
+        {
+          "kind": "example",
+          "heading": "Adding caption tracks to a video",
+          "html": "<video controls width=\"320\">\n  <source src=\"match.mp4\" type=\"video/mp4\">\n  <track src=\"captions-en.vtt\" kind=\"captions\"\n         srclang=\"en\" label=\"English\" default>\n  <track src=\"subtitles-hi.vtt\" kind=\"subtitles\"\n         srclang=\"hi\" label=\"हिन्दी\">\n</video>",
+          "explain": "There are no files in this sandbox, so the player stays empty. On a real site, the CC button in the controls would now offer English and हिन्दी. default turns English on from the start.",
+          "notes": [
+            { "line": 3, "text": "kind, language and the menu label" },
+            { "line": 4, "text": "default = switched on at the start" },
+            { "line": 5, "text": "subtitles = translation for people who can hear" }
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "See how a player uses a VTT file",
+          "html": "<div class=\"screen\">\n  <span>🏏</span>\n  <p id=\"cap\" class=\"cap\"></p>\n</div>\n<button id=\"play\">▶ Play the pretend video</button>\n<b id=\"time\">0.0s</b>",
+          "css": ".screen { width: 280px; height: 150px; background: linear-gradient(#7bd389, #3fa35a); border-radius: 10px; position: relative; display: grid; place-items: center; font-size: 48px; }\n.cap { position: absolute; bottom: 6px; margin: 0; background: #000c; color: #fff; font: 15px system-ui; padding: 3px 10px; border-radius: 4px; }\n.cap:empty { display: none; }\nbutton { margin-top: 8px; }",
+          "js": "const vtt = `WEBVTT\n\n00:00.500 --> 00:02.500\nRavi runs in to bowl...\n\n00:02.800 --> 00:05.000\nIt's a six! The crowd goes wild!\n\n00:05.300 --> 00:07.000\n[cheering and drums]`;\n\nconst toSeconds = (t) => { const [m, s] = t.split(':'); return m * 60 + Number(s); };\nconst cues = vtt.split('\\n\\n').slice(1).map((block) => {\n  const [times, text] = block.split('\\n');\n  const [start, end] = times.split(' --> ').map(toSeconds);\n  return { start, end, text };\n});\nconsole.log(cues.length + ' cues loaded', cues);\n\ndocument.querySelector('#play').addEventListener('click', () => {\n  const t0 = performance.now();\n  const timer = setInterval(() => {\n    const now = (performance.now() - t0) / 1000;\n    document.querySelector('#time').textContent = now.toFixed(1) + 's';\n    const cue = cues.find((c) => now >= c.start && now <= c.end);\n    document.querySelector('#cap').textContent = cue ? cue.text : '';\n    if (now > 7.5) clearInterval(timer);\n  }, 100);\n});",
+          "explain": "This is a pretend player so you can watch captions without a video file. It reads the VTT text, turns each cue into {start, end, text}, and every tenth of a second shows whichever cue matches the clock. The real <video> does exactly this for you once you add a <track>."
+        },
+        {
+          "kind": "table",
+          "heading": "track attributes and kinds",
+          "columns": ["Attribute", "Meaning"],
+          "rows": [
+            ["src", "the .vtt file"],
+            ["kind=\"captions\"", "speech plus sounds like [door slams], for people who can't hear"],
+            ["kind=\"subtitles\"", "translated speech, for people who can hear but don't know the language"],
+            ["kind=\"descriptions\"", "describes what's on screen, for people who can't see it"],
+            ["kind=\"chapters\"", "chapter titles for jumping around"],
+            ["srclang", "language of the track, like en or hi"],
+            ["label", "the name shown in the CC menu"],
+            ["default", "switch this track on at the start"]
+          ]
+        },
+        {
+          "kind": "steps",
+          "heading": "Captioning your own video",
+          "items": [
+            { "label": "Write the file", "detail": "Start with WEBVTT on line 1, then a blank line, then cues." },
+            { "label": "Time each line", "detail": "mm:ss.ttt --> mm:ss.ttt (add hours for long videos: 01:02:03.000)." },
+            { "label": "Save it as .vtt", "detail": "In UTF-8 so Hindi, Tamil and emoji work." },
+            { "label": "Add a <track>", "detail": "Inside the video, with kind, srclang and label." },
+            { "label": "Serve it from your own site", "detail": "Tracks from other websites are blocked unless that site allows it (CORS)." }
+          ]
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "Most people watching videos on phones have the sound off. Captions aren't just kind, they're the reason half your audience knows what's going on."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "00:00:01,000 --> 00:00:03,000",
+          "right": "00:00:01.000 --> 00:00:03.000",
+          "why": "That comma style is from the older SRT format. WebVTT uses a dot before the milliseconds."
+        },
+        {
+          "wrong": "Hello everyone\n\n00:01.000 --> 00:03.000\nHello everyone",
+          "right": "WEBVTT\n\n00:01.000 --> 00:03.000\nHello everyone",
+          "why": "Every VTT file must start with the word WEBVTT on the first line, or the browser ignores the whole file."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Which kind of track is for deaf or hard-of-hearing viewers, including sounds like [applause]?",
+          "options": ["subtitles", "captions", "chapters", "metadata"],
+          "answer": 1,
+          "explain": "captions include speech and important sounds. subtitles are translations."
+        },
+        {
+          "question": "What must the first line of a .vtt file be?",
+          "options": ["<vtt>", "WEBVTT", "CAPTIONS", "Nothing special"],
+          "answer": 1,
+          "explain": "The file must begin with WEBVTT."
+        }
+      ],
+      "tryIt": {
+        "task": "Add a fourth cue from 7.2 to 9 seconds that says \"Asha takes a brilliant catch!\", and make the timer run until 9.5 seconds.",
+        "html": "<p id=\"cap\" style=\"font: 18px system-ui; background: #000; color: #fff; padding: 8px; min-height: 24px;\"></p>\n<button id=\"play\">▶ Play</button>",
+        "js": "const vtt = `WEBVTT\n\n00:00.500 --> 00:02.500\nRavi runs in to bowl...\n\n00:02.800 --> 00:05.000\nIt's a six!`;\n\nconst toSeconds = (t) => { const [m, s] = t.split(':'); return m * 60 + Number(s); };\nconst cues = vtt.split('\\n\\n').slice(1).map((b) => {\n  const [times, text] = b.split('\\n');\n  const [start, end] = times.split(' --> ').map(toSeconds);\n  return { start, end, text };\n});\ndocument.querySelector('#play').onclick = () => {\n  const t0 = performance.now();\n  const timer = setInterval(() => {\n    const now = (performance.now() - t0) / 1000;\n    const cue = cues.find((c) => now >= c.start && now <= c.end);\n    document.querySelector('#cap').textContent = cue ? cue.text : '';\n    if (now > 5.5) clearInterval(timer);\n  }, 100);\n};"
+      },
+      "remember": "<track kind=\"captions\" src=\"file.vtt\">, and the file starts with WEBVTT then timed lines.",
+      "related": ["html-video", "html-accessibility-intro"]
+    },
+    {
+      "id": "html-audio",
+      "title": "The audio element",
+      "covers": ["HTML Audio"],
+      "level": "beginner",
+      "minutes": 8,
+      "intro": "<audio> plays sound: music, a podcast, a pronunciation guide, a \"ding\" when a task is done. It works just like <video>, minus the picture. Add controls and you get a ready-made player.",
+      "analogy": {
+        "icon": "📻",
+        "title": "A radio vs a TV",
+        "text": "If <video> is the TV, <audio> is the radio: same channels, same remote buttons (play, pause, volume), just no screen. Everything you learnt about video works here too."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "Same remote, no screen",
+          "html": "<div class='w'><div class='box'><b>&lt;video&gt;</b><div class='scr'>🎬</div><div class='bar'>▶ ━━●──── 🔊 ⛶</div></div><div class='eq'>−&nbsp;screen&nbsp;=</div><div class='box'><b>&lt;audio&gt;</b><div class='bar'>▶ 0:12 ━━●──── 🔊</div><small>controls · autoplay · muted · loop · preload</small></div></div>",
+          "css": "body{margin:0;font:12px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.w{display:flex;align-items:center;gap:14px}.box{background:#fff;border-radius:14px;padding:12px;display:grid;gap:6px;box-shadow:0 2px 6px #0001}.box b{font:600 13px ui-monospace,monospace;color:#7c5cff}.scr{width:180px;height:90px;background:linear-gradient(135deg,#7c5cff,#22c3a6);border-radius:8px;display:grid;place-items:center;font-size:32px}.bar{background:#333;color:#fff;border-radius:20px;padding:5px 10px}.box small{color:#666;max-width:190px}.eq{font:600 14px system-ui;color:#ff6b8b}",
+          "caption": "audio has the same attributes, methods and events as video.",
+          "height": 200
+        },
+        {
+          "kind": "example",
+          "heading": "An audio player with backup formats",
+          "html": "<p>Today's podcast: Cooking with Meera</p>\n<audio controls preload=\"metadata\">\n  <source src=\"episode-1.mp3\" type=\"audio/mpeg\">\n  <source src=\"episode-1.ogg\" type=\"audio/ogg\">\n  Your browser can't play audio.\n  <a href=\"episode-1.mp3\">Download the episode</a>.\n</audio>",
+          "css": "body { font: 14px system-ui; }",
+          "explain": "There's no episode-1.mp3 here, so the player can't start. With the file next to your page, it would play. preload=\"metadata\" downloads only the length and details, not the whole file, until someone presses play.",
+          "notes": [
+            { "line": 2, "text": "controls draws the player" },
+            { "line": 3, "text": "MP3 first: it works everywhere" }
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "A tune that really plays (built by JavaScript)",
+          "html": "<audio id=\"player\" controls></audio>\n<button id=\"make\">🎵 Make a tune</button>",
+          "js": "// Build a tiny WAV sound file in memory: 4 notes, 0.3s each.\nfunction makeTune(notes) {\n  const rate = 8000, per = rate * 0.3, n = per * notes.length;\n  const v = new DataView(new ArrayBuffer(44 + n));\n  const text = (at, s) => [...s].forEach((ch, i) => v.setUint8(at + i, ch.charCodeAt(0)));\n  text(0, 'RIFF'); v.setUint32(4, 36 + n, true); text(8, 'WAVEfmt ');\n  v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);\n  v.setUint32(24, rate, true); v.setUint32(28, rate, true);\n  v.setUint16(32, 1, true); v.setUint16(34, 8, true);\n  text(36, 'data'); v.setUint32(40, n, true);\n  for (let i = 0; i < n; i++) {\n    const freq = notes[Math.floor(i / per)];\n    v.setUint8(44 + i, 128 + 50 * Math.sin(2 * Math.PI * freq * i / rate));\n  }\n  return new Blob([v.buffer], { type: 'audio/wav' });\n}\n\nconst player = document.querySelector('#player');\ndocument.querySelector('#make').addEventListener('click', () => {\n  player.src = URL.createObjectURL(makeTune([262, 294, 330, 392]));\n  player.play();\n  console.log('Playing Sa Re Ga Pa!');\n});\nplayer.addEventListener('ended', () => console.log('Tune finished'));",
+          "explain": "The top part writes a real sound file byte by byte (you don't need to understand it, it's just so you can hear something offline). The important part is the bottom: set the audio's src, call play(), and listen for the ended event. Turn your volume down a bit first!"
+        },
+        {
+          "kind": "table",
+          "heading": "Audio attributes and controls",
+          "columns": ["Name", "Kind", "What it does"],
+          "rows": [
+            ["controls", "attribute", "show the player"],
+            ["autoplay", "attribute", "start by itself (usually blocked unless muted)"],
+            ["muted", "attribute", "start silent"],
+            ["loop", "attribute", "repeat forever"],
+            ["preload", "attribute", "none, metadata or auto"],
+            ["play() / pause()", "method", "start / stop"],
+            ["currentTime", "property", "position in seconds; set it to jump"],
+            ["volume", "property", "0 (silent) to 1 (full)"],
+            ["ended", "event", "fires when it finishes"]
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "Sound effects with new Audio()",
+          "html": "<button id=\"done\">✅ Mark task done</button>",
+          "js": "// new Audio() makes a player that isn't on the page, perfect for sound effects\nconst ding = new Audio();\nding.src = 'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=';\n\ndocument.querySelector('#done').addEventListener('click', () => {\n  ding.currentTime = 0; // rewind so fast clicks replay it\n  ding.play().catch(() => {});\n  console.log('Task done! (a ding would play here with a real sound file)');\n});",
+          "explain": "You don't always want a visible player. new Audio('ding.mp3') creates one in JavaScript, and play() fires it whenever you like. The data URL here is an empty, silent WAV, so swap in a real file on your own site."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "Music on page load used to be everywhere in the early 2000s. Visitors would scramble to find which tab was playing a MIDI version of a pop song. Browsers' autoplay rules exist largely because of those days."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "<audio src=\"song.mp3\"></audio>",
+          "right": "<audio src=\"song.mp3\" controls></audio>",
+          "why": "Without controls, an audio element is completely invisible. Nobody can press play."
+        },
+        {
+          "wrong": "<audio src=\"welcome.mp3\" autoplay></audio>",
+          "right": "<button id=\"listen\">🔊 Listen to the welcome</button>",
+          "why": "Autoplaying sound is blocked by browsers and annoying anyway. Let the user choose to play it."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Which attribute makes an audio player visible?",
+          "options": ["show", "player", "controls", "visible"],
+          "answer": 2,
+          "explain": "controls draws the play button, progress bar and volume."
+        },
+        {
+          "question": "How do you replay a short sound from the beginning on every click?",
+          "options": ["Call play() twice", "Set currentTime = 0, then play()", "Use the loop attribute", "Reload the page"],
+          "answer": 1,
+          "explain": "Rewind with currentTime = 0, then play() again."
+        }
+      ],
+      "tryIt": {
+        "task": "Change the notes to play a different tune (try [392, 330, 294, 262] to go down), and add a Pause button that calls player.pause().",
+        "html": "<audio id=\"player\" controls></audio>\n<button id=\"make\">🎵 Play</button>",
+        "js": "function makeTune(notes) {\n  const rate = 8000, per = rate * 0.3, n = per * notes.length;\n  const v = new DataView(new ArrayBuffer(44 + n));\n  const text = (at, s) => [...s].forEach((ch, i) => v.setUint8(at + i, ch.charCodeAt(0)));\n  text(0, 'RIFF'); v.setUint32(4, 36 + n, true); text(8, 'WAVEfmt ');\n  v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);\n  v.setUint32(24, rate, true); v.setUint32(28, rate, true);\n  v.setUint16(32, 1, true); v.setUint16(34, 8, true);\n  text(36, 'data'); v.setUint32(40, n, true);\n  for (let i = 0; i < n; i++) v.setUint8(44 + i, 128 + 50 * Math.sin(2 * Math.PI * notes[Math.floor(i / per)] * i / rate));\n  return new Blob([v.buffer], { type: 'audio/wav' });\n}\nconst player = document.querySelector('#player');\ndocument.querySelector('#make').onclick = () => {\n  player.src = URL.createObjectURL(makeTune([262, 294, 330, 392]));\n  player.play();\n};"
+      },
+      "remember": "<audio controls> is a radio: same remote as video, no screen.",
+      "related": ["html-video", "html-youtube"]
+    },
+    {
+      "id": "html-youtube",
+      "title": "Embedding YouTube videos",
+      "covers": ["HTML YouTube"],
+      "level": "beginner",
+      "minutes": 7,
+      "intro": "Videos are big files, and hosting them yourself is slow and expensive. The easy way is to upload to YouTube and embed the player on your page with an <iframe>. YouTube handles the storage, the streaming and the different screen sizes.",
+      "analogy": {
+        "icon": "🪟",
+        "title": "A window into a cinema next door",
+        "text": "Instead of building a cinema in your house, you put a window in your wall that looks straight into the cinema next door. The iframe is that window. Your page stays small; YouTube does all the heavy work on the other side."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "An iframe is a page inside your page",
+          "html": "<div class='page'><b>your-site.com</b><p class='line'></p><p class='line short'></p><div class='frame'><span class='tag'>&lt;iframe src=\"youtube-nocookie.com/embed/VIDEO_ID\"&gt;</span><div class='yt'><span class='play'>▶</span></div></div><p class='line'></p></div>",
+          "css": "body{margin:0;font:12px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.page{width:340px;background:#fff;border-radius:12px;padding:12px;box-shadow:0 2px 6px #0001}.page b{color:#7c5cff}.line{height:8px;background:#eee;border-radius:4px;margin:8px 0}.short{width:60%}.frame{border:3px dashed #ff6b8b;border-radius:10px;padding:6px}.tag{font:600 10px ui-monospace,monospace;color:#ff6b8b}.yt{margin-top:4px;aspect-ratio:16/9;background:#111;border-radius:6px;display:grid;place-items:center}.play{background:#ff0033;color:#fff;border-radius:12px;padding:6px 16px;font-size:18px}",
+          "caption": "The pink dashed box is YouTube's own page, shown through a window in yours.",
+          "height": 280
+        },
+        {
+          "kind": "steps",
+          "heading": "Getting the embed code",
+          "items": [
+            { "label": "Open the video on YouTube", "detail": "The address looks like youtube.com/watch?v=jNQXAC9IVRw." },
+            { "label": "Copy the video ID", "detail": "The part after v=, here jNQXAC9IVRw." },
+            { "label": "Use the embed URL", "detail": "https://www.youtube-nocookie.com/embed/ + the ID. (Share ▶ Embed on YouTube gives you the whole iframe.)" },
+            { "label": "Paste the iframe in your HTML", "detail": "Give it a title for screen readers." }
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "A basic embed",
+          "html": "<iframe\n  width=\"320\" height=\"180\"\n  src=\"https://www.youtube-nocookie.com/embed/jNQXAC9IVRw\"\n  title=\"Me at the zoo, the first YouTube video\"\n  allow=\"accelerometer; encrypted-media; gyroscope; picture-in-picture\"\n  allowfullscreen>\n</iframe>",
+          "explain": "This needs an internet connection, because the video comes from YouTube. Using youtube-nocookie.com (instead of youtube.com) means YouTube doesn't store tracking cookies until the visitor presses play.",
+          "notes": [
+            { "line": 3, "text": "embed/ + the video ID" },
+            { "line": 4, "text": "title tells screen readers what's in the frame" },
+            { "line": 6, "text": "Let the full-screen button work" }
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "Options in the URL, and a responsive size",
+          "html": "<div class=\"video\">\n  <iframe\n    src=\"https://www.youtube-nocookie.com/embed/jNQXAC9IVRw?start=5&mute=1&controls=0&loop=1&playlist=jNQXAC9IVRw\"\n    title=\"Me at the zoo\" allowfullscreen>\n  </iframe>\n</div>",
+          "css": ".video { max-width: 480px; }\n.video iframe { width: 100%; aspect-ratio: 16 / 9; height: auto; border: 0; border-radius: 10px; }",
+          "explain": "Options go after a ? and are joined with &. This one starts at 5 seconds, is muted, hides the controls and loops (looping one video needs playlist set to its own ID). The CSS makes the player fill its box and keep a 16:9 shape on any screen.",
+          "notes": [
+            { "line": 3, "text": "?start=5 & mute=1 & controls=0 & loop=1" }
+          ]
+        },
+        {
+          "kind": "table",
+          "heading": "Useful URL options",
+          "columns": ["Option", "Example", "Effect"],
+          "rows": [
+            ["start", "?start=30", "begin at 30 seconds"],
+            ["end", "&end=60", "stop at 60 seconds"],
+            ["autoplay", "&autoplay=1", "start by itself (needs mute=1 too)"],
+            ["mute", "&mute=1", "start silent"],
+            ["controls", "&controls=0", "hide the player controls"],
+            ["loop", "&loop=1&playlist=ID", "repeat (playlist must name the same ID)"],
+            ["cc_load_policy", "&cc_load_policy=1", "show captions by default"]
+          ]
+        },
+        {
+          "kind": "note",
+          "tone": "warn",
+          "text": "Paste the embed link, not the watch link. src=\"https://www.youtube.com/watch?v=...\" shows an error, because YouTube refuses to be framed from its normal page. It must be /embed/ID."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "The video in these examples, \"Me at the zoo\", was the very first video uploaded to YouTube, back in 2005. It's 19 seconds long and mostly about elephants having long trunks."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "<iframe src=\"https://www.youtube.com/watch?v=jNQXAC9IVRw\"></iframe>",
+          "right": "<iframe src=\"https://www.youtube-nocookie.com/embed/jNQXAC9IVRw\" title=\"Me at the zoo\"></iframe>",
+          "why": "Watch pages can't be shown in an iframe. Use the /embed/ address."
+        },
+        {
+          "wrong": "<iframe src=\".../embed/ID?autoplay=1\"></iframe>",
+          "right": "<iframe src=\".../embed/ID?autoplay=1&mute=1\"></iframe>",
+          "why": "Browsers block autoplay with sound. Add mute=1 or let the viewer press play."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Which src works in an iframe?",
+          "options": ["youtube.com/watch?v=ID", "youtube-nocookie.com/embed/ID", "youtu.be/ID", "youtube.com/ID"],
+          "answer": 1,
+          "explain": "Only the /embed/ address is made to be framed."
+        },
+        {
+          "question": "How do you start an embedded video at 1 minute?",
+          "options": ["?time=1m", "?start=60", "?begin=1:00", "#60"],
+          "answer": 1,
+          "explain": "start takes seconds: 60 seconds is 1 minute."
+        }
+      ],
+      "tryIt": {
+        "task": "Make the embed start at 10 seconds and stop at 15, give it a good title, and make it responsive with aspect-ratio.",
+        "html": "<iframe\n  src=\"https://www.youtube-nocookie.com/embed/jNQXAC9IVRw\"\n  allowfullscreen>\n</iframe>",
+        "css": "iframe { border: 0; }"
+      },
+      "remember": "YouTube embed = <iframe src=\"…/embed/ID\" title=\"…\">; options go after ?.",
+      "related": ["html-video", "html-security"]
+    }
+  ]
+}

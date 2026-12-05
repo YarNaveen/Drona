@@ -1,0 +1,440 @@
+{
+  "subject": "html",
+  "id": "html-head-and-paths",
+  "title": "Head, Title and File Paths",
+  "order": 6,
+  "blurb": "The behind-the-scenes part of a page: its title, its tiny icon, the head, and how files find each other.",
+  "topics": [
+    {
+      "id": "html-page-title",
+      "title": "The page title",
+      "covers": ["HTML Page Title"],
+      "level": "beginner",
+      "minutes": 5,
+      "day": 2,
+      "intro": "The title tag sets the name of your page. It isn't shown on the page itself; it appears on the browser tab, in bookmarks, and as the big blue link in search results. Every page needs exactly one, inside the head.",
+      "analogy": {
+        "icon": "📒",
+        "title": "The label on a notebook's spine",
+        "text": "Line up ten notebooks on a shelf and you only see their spines. The title is that spine label: 'Maths - Class 7'. It doesn't change what's inside, but it's how you find the right notebook without opening every one."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "Where the title shows up",
+          "html": "<div class='wrap'><div class='tabs'><div class='tab on'>🌼 Priya's Garden - Home</div><div class='tab'>Inbox</div></div><div class='bar'>priyasgarden.example</div><div class='page'>(the title is NOT shown here, on the page)</div><div class='serp'><b>Priya's Garden - Home</b><span>priyasgarden.example</span><i>Fresh herbs and flowers in Pune...</i></div></div>",
+          "css": "body{margin:0;font:13px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.wrap{width:340px}.tabs{display:flex;gap:4px}.tab{padding:6px 12px;border-radius:10px 10px 0 0;background:#e9e4ff;color:#666;font-size:12px}.tab.on{background:#fff;color:#222;font-weight:700;outline:3px solid #ffb547}.bar{background:#fff;padding:6px 10px;color:#888;border-bottom:1px solid #eee}.page{background:#fff;padding:14px;color:#aaa;font-size:12px;text-align:center;border-radius:0 0 10px 10px}.serp{margin-top:12px;background:#fff;padding:10px 12px;border-radius:10px;display:flex;flex-direction:column;gap:2px;border-left:6px solid #22c3a6}.serp b{color:#2f6bff;font-size:15px}.serp span{color:#129b84;font-size:11px}.serp i{font-style:normal;color:#555;font-size:12px}",
+          "caption": "The title names the tab and the search result, not the page body.",
+          "height": 260
+        },
+        {
+          "kind": "example",
+          "heading": "Setting the title",
+          "html": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <title>Ravi's Cricket Club - Timings</title>\n</head>\n<body>\n  <h1>Practice timings</h1>\n</body>\n</html>",
+          "explain": "The live result shows only the h1. The title goes to the browser tab (in a real browser window).",
+          "notes": [
+            { "line": 4, "text": "title lives inside head" },
+            { "line": 7, "text": "h1 is the heading people see on the page" }
+          ]
+        },
+        {
+          "kind": "compare",
+          "heading": "title vs h1",
+          "left": { "label": "<title>", "code": "<title>Timings - Ravi's Cricket Club</title>", "note": "In the head. Shown on the tab and in search results." },
+          "right": { "label": "<h1>", "code": "<h1>Practice timings</h1>", "note": "In the body. The big heading on the page itself." }
+        },
+        {
+          "kind": "text",
+          "heading": "Writing a good title",
+          "body": "Keep it short, around 50 to 60 characters, so search engines don't chop it off.\n\nPut the specific part first and the site name last: `Timings - Ravi's Cricket Club`. When someone has ten tabs open, the start of the title is all they can see.\n\nGive every page its own title. Ten tabs all called \"Home\" is nobody's idea of fun."
+        },
+        {
+          "kind": "note",
+          "tone": "tip",
+          "text": "The title is often the first thing a screen reader announces when a page opens, so it should tell people exactly where they've landed."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "Have a look at your own browser right now: count how many tabs have useful titles and how many just say \"Untitled\". Be the useful kind."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "<body>\n  <title>My page</title>\n</body>",
+          "right": "<head>\n  <title>My page</title>\n</head>",
+          "why": "title belongs in the head. In the body it isn't a valid place for it."
+        },
+        {
+          "wrong": "<title>Home</title>  (on every page)",
+          "right": "<title>Contact - Meera's Bakery</title>",
+          "why": "Unique, descriptive titles help visitors, bookmarks and search engines tell pages apart."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Where is the title text displayed?",
+          "options": ["As the biggest heading on the page", "On the browser tab and in search results", "In the page footer", "Nowhere"],
+          "answer": 1,
+          "explain": "title names the tab, bookmarks and search results. The h1 is the on-page heading."
+        },
+        {
+          "question": "Which is the best title for a contact page?",
+          "options": ["Page", "Contact - Arjun's Treks", "Welcome welcome welcome to the contact page of Arjun's amazing trekking company", "contact.html"],
+          "answer": 1,
+          "explain": "Short, specific part first, site name last."
+        }
+      ],
+      "tryIt": {
+        "task": "Give this page a good title, then change the h1. Notice which one appears on the page.",
+        "html": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <title></title>\n</head>\n<body>\n  <h1>Kabir's Comic Shop</h1>\n  <p>New comics every Friday.</p>\n</body>\n</html>"
+      },
+      "remember": "title names the tab, h1 names the page.",
+      "related": ["html-head", "html-favicon", "html-seo"]
+    },
+    {
+      "id": "html-favicon",
+      "title": "Favicons: the tiny tab icon",
+      "covers": ["HTML Favicon"],
+      "level": "beginner",
+      "minutes": 6,
+      "intro": "A favicon is the little picture next to your page title on the browser tab, in bookmarks and on phone home screens. You add one with a link tag in the head. It's a tiny thing that makes your site look finished and easy to spot.",
+      "analogy": {
+        "icon": "🏷️",
+        "title": "A badge on a school bag",
+        "text": "Thirty identical bags hang on the classroom hooks. The one with a bright badge is the one you find first. A favicon is your site's badge among a row of tabs."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "A row of tabs, one with a favicon",
+          "html": "<div class='tabs'><div class='tab'><i class='blank'></i>Untitled</div><div class='tab on'><i>🌼</i>Priya's Garden</div><div class='tab'><i class='blank'></i>Untitled</div></div><div class='lbl'>▲ favicon: 16 to 32 pixels of personality</div>",
+          "css": "body{margin:0;font:13px system-ui;display:grid;place-items:center;align-content:center;gap:12px;height:100vh;background:#faf8ff}.tabs{display:flex;gap:4px}.tab{display:flex;align-items:center;gap:6px;padding:8px 14px;border-radius:12px 12px 0 0;background:#e9e4ff;color:#777}.tab i{font-style:normal;font-size:16px}.blank{width:14px;height:14px;border-radius:3px;background:#cfc8ea}.tab.on{background:#fff;color:#222;font-weight:700;box-shadow:0 -3px 0 #22c3a6 inset}.lbl{font:600 12px system-ui;color:#129b84}"
+        },
+        {
+          "kind": "steps",
+          "heading": "Adding a favicon",
+          "items": [
+            { "label": "Make a small square image", "detail": "A simple shape or letter. SVG or PNG work well; 32x32 or larger." },
+            { "label": "Save it in your site folder", "detail": "For example favicon.svg next to index.html." },
+            { "label": "Link it from the head", "detail": "<link rel=\"icon\" href=\"favicon.svg\" type=\"image/svg+xml\">" },
+            { "label": "Reload the page", "detail": "Browsers cache favicons hard. If it doesn't appear, open the page in a new private window." }
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "The link tag",
+          "html": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <title>Priya's Garden</title>\n  <link rel=\"icon\" href=\"favicon.svg\" type=\"image/svg+xml\">\n  <link rel=\"icon\" href=\"favicon.png\" type=\"image/png\">\n  <link rel=\"apple-touch-icon\" href=\"apple-touch-icon.png\">\n</head>\n<body>\n  <h1>🌼 Priya's Garden</h1>\n</body>\n</html>",
+          "notes": [
+            { "line": 5, "text": "modern browsers use the SVG" },
+            { "line": 6, "text": "a PNG as a backup" },
+            { "line": 7, "text": "the icon when saved to an iPhone home screen" }
+          ],
+          "explain": "The result frame has no tab, so you won't see the icon here. In a real browser it sits right next to the title."
+        },
+        {
+          "kind": "example",
+          "heading": "An emoji favicon with no file at all",
+          "html": "<head>\n  <link rel=\"icon\" href=\"data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏏</text></svg>\">\n</head>\n<body>\n  <p>A handy trick for quick projects: an SVG with one emoji in it.</p>\n</body>",
+          "css": "body { font: 15px system-ui; }"
+        },
+        {
+          "kind": "table",
+          "heading": "Favicon formats",
+          "columns": ["Format", "Notes"],
+          "rows": [
+            ["SVG", "sharp at any size, tiny file, supported by modern browsers"],
+            ["PNG", "works everywhere; use 32x32 for tabs, 180x180 for phones"],
+            ["ICO", "the old classic; browsers still look for /favicon.ico by default"]
+          ]
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "Favicon is short for \"favourites icon\". Back in the day, bookmarks were called favourites, and only bookmarked sites showed their icon."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "<link href=\"favicon.png\">",
+          "right": "<link rel=\"icon\" href=\"favicon.png\">",
+          "why": "rel=\"icon\" is what tells the browser this link is the tab icon."
+        },
+        {
+          "wrong": "<body>\n  <link rel=\"icon\" href=\"favicon.png\">\n</body>",
+          "right": "<head>\n  <link rel=\"icon\" href=\"favicon.png\">\n</head>",
+          "why": "Favicon links belong in the head with the other page information."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Which tag adds a favicon?",
+          "options": ["<img rel=\"icon\">", "<link rel=\"icon\" href=\"...\">", "<favicon src=\"...\">", "<meta icon=\"...\">"],
+          "answer": 1,
+          "explain": "A link tag with rel=\"icon\" in the head."
+        },
+        {
+          "question": "You changed your favicon but still see the old one. Most likely?",
+          "options": ["The browser cached the old icon", "Favicons can't be changed", "SVG isn't allowed", "You need two titles"],
+          "answer": 0,
+          "explain": "Browsers remember favicons for a long time. Try a hard refresh or a private window."
+        }
+      ],
+      "tryIt": {
+        "task": "Change the emoji in the favicon link to your own favourite, and change the title to match.",
+        "html": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <title>My Site</title>\n  <link rel=\"icon\" href=\"data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚀</text></svg>\">\n</head>\n<body>\n  <h1>My Site</h1>\n</body>\n</html>"
+      },
+      "remember": "One link rel=\"icon\" in the head gives your tab its badge.",
+      "related": ["html-page-title", "html-head"]
+    },
+    {
+      "id": "html-file-paths",
+      "title": "File paths: how files find each other",
+      "covers": ["HTML File Paths"],
+      "level": "beginner",
+      "minutes": 10,
+      "day": 2,
+      "intro": "A file path is the address of a file: an image, a stylesheet, another page. You write paths in src and href. Get the path right and everything appears; get it wrong and you see a broken image. Paths can be relative (from where you are now) or absolute (the full address).",
+      "analogy": {
+        "icon": "🏫",
+        "title": "Directions inside a school",
+        "text": "From your classroom, the library might be \"next door\" (same folder), \"upstairs in room 12\" (into a folder), or \"go down one floor, then into the staff room\" (out of this folder with ../, then into another). Directions only make sense from where you're standing, and so do relative paths."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "A small website folder",
+          "html": "<div class='tree'><div class='f root'>📁 my-site</div><div class='f l1 me'>📄 index.html <em>◀ you are here</em></div><div class='f l1'>📁 css</div><div class='f l2'>🎨 styles.css <code>css/styles.css</code></div><div class='f l1'>📁 images</div><div class='f l2'>🖼️ logo.svg <code>images/logo.svg</code></div><div class='f l1'>📁 pages</div><div class='f l2'>📄 about.html <code>pages/about.html</code></div></div>",
+          "css": "body{margin:0;font:14px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.tree{background:#fff;border-radius:14px;padding:14px 20px;box-shadow:0 4px 14px #7c5cff22;min-width:330px}.f{padding:4px 0;display:flex;align-items:center;gap:8px}.root{font-weight:700;color:#7c5cff}.l1{padding-left:22px;border-left:2px solid #e3dcff;margin-left:8px}.l2{padding-left:48px;border-left:2px solid #e3dcff;margin-left:8px}.f code{margin-left:auto;font:12px ui-monospace,monospace;background:#d9f7f0;color:#129b84;padding:2px 6px;border-radius:6px}.me{background:#fff1d6;border-radius:8px}.me em{font-style:normal;font-size:12px;color:#b67500;margin-left:auto}",
+          "caption": "Paths from index.html: go into a folder with its name and a slash.",
+          "height": 270
+        },
+        {
+          "kind": "table",
+          "heading": "The path patterns",
+          "columns": ["Path", "Means", "Example"],
+          "rows": [
+            ["photo.jpg", "a file in the same folder", "src=\"photo.jpg\""],
+            ["images/photo.jpg", "go into the images folder", "src=\"images/photo.jpg\""],
+            ["../photo.jpg", "go up one folder first", "src=\"../photo.jpg\""],
+            ["../../photo.jpg", "go up two folders", "src=\"../../photo.jpg\""],
+            ["/images/photo.jpg", "start from the website's root folder", "src=\"/images/photo.jpg\""],
+            ["https://site.com/photo.jpg", "absolute: the full web address", "src=\"https://...\""]
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "Paths from index.html",
+          "html": "<!-- index.html, in the my-site folder -->\n<head>\n  <link rel=\"stylesheet\" href=\"css/styles.css\">\n</head>\n<body>\n  <img src=\"images/logo.svg\" alt=\"Site logo\">\n  <a href=\"pages/about.html\">About us</a>\n</body>",
+          "css": "body { font: 15px system-ui; }\nimg { border: 2px dashed #ccc; }",
+          "explain": "These files don't exist in this little preview, so the image shows its alt text. In the real folder above, all three paths would work.",
+          "notes": [
+            { "line": 3, "text": "into the css folder" },
+            { "line": 6, "text": "into the images folder" },
+            { "line": 7, "text": "into the pages folder" }
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "Going back up with ../",
+          "html": "<!-- pages/about.html -->\n<head>\n  <link rel=\"stylesheet\" href=\"../css/styles.css\">\n</head>\n<body>\n  <img src=\"../images/logo.svg\" alt=\"Site logo\">\n  <a href=\"../index.html\">Back home</a>\n</body>",
+          "css": "body { font: 15px system-ui; }\nimg { border: 2px dashed #ccc; }",
+          "notes": [
+            { "line": 3, "text": "../ climbs out of pages, then into css" },
+            { "line": 7, "text": "up one level to index.html" }
+          ]
+        },
+        {
+          "kind": "compare",
+          "heading": "Relative vs absolute",
+          "left": { "label": "Relative", "code": "<img src=\"images/logo.svg\" alt=\"Logo\">", "note": "Works on your computer and online. Keeps working if you move the whole folder." },
+          "right": { "label": "Absolute", "code": "<img src=\"https://example.com/logo.svg\" alt=\"Logo\">", "note": "For files on other websites. Breaks if that site changes." }
+        },
+        {
+          "kind": "note",
+          "tone": "warn",
+          "text": "Never use a path from your own computer, like C:\\Users\\Asha\\Desktop\\photo.jpg. It works only on your machine; everyone else sees a broken image."
+        },
+        {
+          "kind": "note",
+          "tone": "tip",
+          "text": "Name files in lowercase with no spaces: my-photo.jpg, not My Photo.JPG. Web servers treat capitals as different letters, and spaces cause headaches in addresses."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "Think of ../ as the 'go back to the corridor' button. Two dots, one step up. Press it twice and you're two floors down... er, up. Folders are confusing like that."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "<img src=\"C:\\Users\\Ravi\\Desktop\\logo.png\" alt=\"Logo\">",
+          "right": "<img src=\"images/logo.png\" alt=\"Logo\">",
+          "why": "Paths from your own hard drive don't exist on anyone else's computer or on the web."
+        },
+        {
+          "wrong": "<!-- in pages/about.html -->\n<img src=\"images/logo.png\" alt=\"Logo\">",
+          "right": "<!-- in pages/about.html -->\n<img src=\"../images/logo.png\" alt=\"Logo\">",
+          "why": "Relative paths start from the current file's folder. From pages/ you must go up first."
+        },
+        {
+          "wrong": "<img src=\"images\\logo.png\" alt=\"Logo\">",
+          "right": "<img src=\"images/logo.png\" alt=\"Logo\">",
+          "why": "Web paths always use forward slashes."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "index.html and a folder called images sit side by side. How does index.html show images/cat.png?",
+          "options": ["src=\"cat.png\"", "src=\"images/cat.png\"", "src=\"../images/cat.png\"", "src=\"/cat.png\""],
+          "answer": 1,
+          "explain": "Go into the images folder, then name the file."
+        },
+        {
+          "question": "What does ../ mean in a path?",
+          "options": ["The root of the website", "Go up one folder", "The same folder", "Go into a hidden folder"],
+          "answer": 1,
+          "explain": "Each ../ climbs out of one folder."
+        },
+        {
+          "question": "You're in blog/post.html. Which path reaches css/style.css at the top level?",
+          "options": ["css/style.css", "../css/style.css", "blog/css/style.css", "./style.css"],
+          "answer": 1,
+          "explain": "Up out of blog with ../, then into css."
+        }
+      ],
+      "tryIt": {
+        "task": "Pretend this file is pages/gallery.html. Fix the three paths so they reach css/styles.css, images/cat.svg and index.html at the top level.",
+        "html": "<!-- pages/gallery.html -->\n<head>\n  <link rel=\"stylesheet\" href=\"styles.css\">\n</head>\n<body>\n  <img src=\"cat.svg\" alt=\"A sleepy cat\">\n  <a href=\"index.html\">Home</a>\n</body>"
+      },
+      "remember": "folder/file goes down, ../ goes up, and always use forward slashes.",
+      "related": ["html-links", "html-images", "html-css", "html-head"]
+    },
+    {
+      "id": "html-head",
+      "title": "The head: information about the page",
+      "covers": ["HTML Head"],
+      "level": "beginner",
+      "minutes": 10,
+      "day": 2,
+      "intro": "The head holds information about the page rather than content on it: the title, the character set, how it behaves on phones, a description for search engines, and links to CSS and scripts. Visitors don't see most of it, but browsers, phones and search engines read every line.",
+      "analogy": {
+        "icon": "✉️",
+        "title": "The outside of an envelope",
+        "text": "The letter inside is the body: that's what people read. The envelope carries the address, the stamp and 'Fragile, handle with care'. The postman never opens the letter, but reads the envelope carefully. The head is your page's envelope."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "What lives in the head",
+          "html": "<div class='doc'><div class='head'><b>&lt;head&gt;</b><span class='m'>&lt;meta charset&gt; letters &amp; emoji</span><span class='m'>&lt;meta name=\"viewport\"&gt; phones</span><span class='t'>&lt;title&gt; tab name</span><span class='m'>&lt;meta name=\"description\"&gt; search snippet</span><span class='l'>&lt;link&gt; CSS, favicon</span><span class='l'>&lt;style&gt; / &lt;script&gt;</span></div><div class='body'><b>&lt;body&gt;</b><span>everything people see</span></div></div>",
+          "css": "body{margin:0;font:13px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.doc{display:flex;gap:12px}.head,.body{display:flex;flex-direction:column;gap:6px;border-radius:14px;padding:12px 14px;background:#fff}.head{border:3px solid #7c5cff}.body{border:3px solid #22c3a6;justify-content:center;min-width:130px;text-align:center}.head b{color:#7c5cff;font:700 13px ui-monospace,monospace}.body b{color:#129b84;font:700 13px ui-monospace,monospace}.head span{font:12px ui-monospace,monospace;padding:5px 8px;border-radius:8px}.m{background:#efe9ff}.t{background:#fff1d6}.l{background:#ffe3ea}.body span{color:#666}",
+          "caption": "The head describes the page; the body is the page.",
+          "height": 260
+        },
+        {
+          "kind": "example",
+          "heading": "A complete, sensible head",
+          "html": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>Meera's Bakery - Fresh bread in Pune</title>\n  <meta name=\"description\" content=\"Hand-made bread and cakes, baked every morning.\">\n  <link rel=\"stylesheet\" href=\"styles.css\">\n  <link rel=\"icon\" href=\"favicon.svg\">\n</head>\n<body>\n  <h1>Meera's Bakery</h1>\n  <p>Only the body shows up here.</p>\n</body>\n</html>",
+          "notes": [
+            { "line": 4, "text": "charset: read all letters and emoji correctly" },
+            { "line": 5, "text": "viewport: fit phone screens" },
+            { "line": 6, "text": "the tab title" },
+            { "line": 7, "text": "description: the search result snippet" },
+            { "line": 8, "text": "load the stylesheet" }
+          ],
+          "explain": "Copy this head into every page you make. It's the sensible starting kit."
+        },
+        {
+          "kind": "table",
+          "heading": "Head elements",
+          "columns": ["Element", "What it's for"],
+          "rows": [
+            ["<title>", "the page's name on tabs, bookmarks and search results"],
+            ["<meta charset=\"UTF-8\">", "the character set, so every language and emoji shows correctly"],
+            ["<meta name=\"viewport\">", "makes the page fit the width of phones and tablets"],
+            ["<meta name=\"description\">", "a short summary search engines may show under the title"],
+            ["<link>", "connects other files: stylesheets, favicons, fonts"],
+            ["<style>", "CSS written straight into the page"],
+            ["<script>", "JavaScript, or a link to a .js file"],
+            ["<base>", "sets the starting address for every relative link on the page"]
+          ]
+        },
+        {
+          "kind": "compare",
+          "heading": "Why the viewport line matters",
+          "left": { "label": "Without viewport", "code": "<head>\n  <title>Shop</title>\n</head>", "note": "Phones pretend to be a 980px-wide desktop and shrink everything. Tiny text, lots of pinching." },
+          "right": { "label": "With viewport", "code": "<head>\n  <meta name=\"viewport\"\n    content=\"width=device-width, initial-scale=1\">\n  <title>Shop</title>\n</head>", "note": "The page uses the phone's real width. Text is readable and media queries work." }
+        },
+        {
+          "kind": "example",
+          "heading": "style and script in the head",
+          "html": "<head>\n  <style>\n    body { font-family: system-ui; background: #faf8ff; }\n    h1 { color: #7c5cff; }\n  </style>\n  <script defer src=\"app.js\"></script>\n</head>\n<body>\n  <h1>Styled from the head</h1>\n</body>",
+          "notes": [
+            { "line": 2, "text": "internal CSS" },
+            { "line": 6, "text": "defer: run after the page is read" }
+          ],
+          "explain": "defer lets the browser keep building the page while the script downloads, then runs it at the end. (app.js doesn't exist here, so nothing runs.)"
+        },
+        {
+          "kind": "text",
+          "heading": "The base tag, briefly",
+          "body": "`<base href=\"https://example.com/shop/\">` tells the browser: \"treat every relative path on this page as starting from here\". So `src=\"cake.jpg\"` would load https://example.com/shop/cake.jpg.\n\nYou can only have one, and it affects every link, including bookmarks. It's handy in special cases but surprising in normal sites, so most beginners never need it."
+        },
+        {
+          "kind": "note",
+          "tone": "tip",
+          "text": "Put meta charset first in the head. The browser needs to know how to read the letters before it reads anything else, including the title."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "If you forget the head entirely, the browser quietly builds one for you. Browsers are very forgiving parents. But it won't add your title, description or viewport, so don't rely on it."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "<head>\n  <h1>Welcome</h1>\n</head>",
+          "right": "<body>\n  <h1>Welcome</h1>\n</body>",
+          "why": "Visible content belongs in the body. The head is only for information about the page."
+        },
+        {
+          "wrong": "<head>\n  <title>Shop</title>\n</head>  (no viewport)",
+          "right": "<head>\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>Shop</title>\n</head>",
+          "why": "Without the viewport meta tag, phones zoom out and your page looks tiny."
+        },
+        {
+          "wrong": "<head>\n  <title>Café</title>\n  <meta charset=\"UTF-8\">\n</head>",
+          "right": "<head>\n  <meta charset=\"UTF-8\">\n  <title>Café</title>\n</head>",
+          "why": "charset should come first so the é in the title is read correctly."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Which of these belongs in the head?",
+          "options": ["<p>Hello</p>", "<meta name=\"description\" content=\"...\">", "<img src=\"logo.png\" alt=\"Logo\">", "<h1>Shop</h1>"],
+          "answer": 1,
+          "explain": "meta tags describe the page and live in the head. Visible content goes in the body."
+        },
+        {
+          "question": "What does the viewport meta tag do?",
+          "options": ["Adds a scrollbar", "Makes the page fit the device's width", "Sets the page colour", "Hides the head"],
+          "answer": 1,
+          "explain": "width=device-width tells phones to use their real width instead of pretending to be a desktop."
+        },
+        {
+          "question": "Which line should usually come first in the head?",
+          "options": ["<title>", "<link rel=\"stylesheet\">", "<meta charset=\"UTF-8\">", "<script>"],
+          "answer": 2,
+          "explain": "The character set tells the browser how to read everything that follows."
+        }
+      ],
+      "tryIt": {
+        "task": "Complete the head: add meta charset, the viewport line, a title and a description for Kabir's comic shop.",
+        "html": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n\n</head>\n<body>\n  <h1>Kabir's Comic Shop</h1>\n  <p>New comics every Friday.</p>\n</body>\n</html>"
+      },
+      "remember": "The head is the envelope: charset, viewport, title, description, links.",
+      "related": ["html-page-title", "html-favicon", "html-css", "html-seo", "html-character-sets"]
+    }
+  ]
+}

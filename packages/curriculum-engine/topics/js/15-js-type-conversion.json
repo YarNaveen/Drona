@@ -1,0 +1,519 @@
+{
+  "subject": "js",
+  "id": "js-type-conversion-chapter",
+  "title": "JS Type Conversion",
+  "order": 15,
+  "blurb": "Turning text into numbers and back, the sneaky automatic conversions, and unpacking values with destructuring.",
+  "topics": [
+    {
+      "id": "js-type-conversion",
+      "title": "Converting types on purpose",
+      "covers": [
+        "JS Type Conversion",
+        "JS toString()",
+        "JS toLocaleString()"
+      ],
+      "level": "beginner",
+      "minutes": 10,
+      "intro": "Values often arrive in the wrong type. A form gives you '25' as text when you need the number 25, or you have the number 1500 and want to show \"1,500\" on screen. Type conversion is how you change a value from one type to another, on purpose, with Number(), String(), Boolean(), toString() and toLocaleString().",
+      "analogy": {
+        "icon": "💱",
+        "title": "The money-exchange counter",
+        "text": "At the airport you hand over rupees and get dollars back. Same value, different form. Number('25') is the exchange counter for text to numbers; String(25) goes the other way. And toLocaleString() is the counter that also formats the notes the way the local country likes them."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "Three exchange counters",
+          "html": "<div class='w'><div class='c'><h4>Number( )</h4><p><code>'42'</code><b>▶</b><code>42</code></p><p><code>'3.5'</code><b>▶</b><code>3.5</code></p><p><code>''</code><b>▶</b><code>0</code></p><p><code>'12px'</code><b>▶</b><code class='x'>NaN</code></p><p><code>true</code><b>▶</b><code>1</code></p></div><div class='c s'><h4>String( )</h4><p><code>42</code><b>▶</b><code>'42'</code></p><p><code>true</code><b>▶</b><code>'true'</code></p><p><code>null</code><b>▶</b><code>'null'</code></p><p><code>[1,2]</code><b>▶</b><code>'1,2'</code></p></div><div class='c bo'><h4>Boolean( )</h4><p><code>0</code><b>▶</b><code>false</code></p><p><code>''</code><b>▶</b><code>false</code></p><p><code>'0'</code><b>▶</b><code class='x'>true</code></p><p><code>[]</code><b>▶</b><code class='x'>true</code></p></div></div>",
+          "css": "body{margin:0;font:14px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.w{display:flex;gap:12px}.c{background:#fff;border:3px solid #7c5cff;border-radius:14px;padding:10px 12px;min-width:150px}.s{border-color:#22c3a6}.bo{border-color:#ffb547}h4{margin:0 0 6px;font:700 14px ui-monospace,monospace}p{margin:5px 0;display:flex;align-items:center;gap:6px}code{font:12px ui-monospace,monospace;background:#f3efff;padding:3px 6px;border-radius:6px}b{color:#999;font-size:11px}.x{background:#ffe3ea;color:#c2264c;font-weight:700}",
+          "caption": "Pink results are the ones that trip people up: '12px' is not a number, and '0' and [] count as true.",
+          "height": 260
+        },
+        {
+          "kind": "example",
+          "heading": "Text to number",
+          "js": "const qty = '3';\nconsole.log(qty + 2);\nconsole.log(Number(qty) + 2);\n\nconsole.log(Number('42.5'));\nconsole.log(Number('12px'));\nconsole.log(parseInt('12px'));\nconsole.log(parseFloat('3.75kg'));\nconsole.log(Number(''), Number('  7  '));",
+          "explain": "It prints:\n\n32\n5\n42.5\nNaN\n12\n3.75\n0 7\n\nWithout converting, '3' + 2 glues text and gives '32'. Number() is strict: the whole string must be a number. parseInt and parseFloat read digits from the start and stop at the first thing they don't understand.",
+          "notes": [
+            {
+              "line": 2,
+              "text": "text + number = joined text"
+            },
+            {
+              "line": 7,
+              "text": "reads \"12\", ignores \"px\""
+            }
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "Number to text: String() and toString()",
+          "js": "const score = 95;\nconsole.log(String(score) + '%');\nconsole.log(score.toString().length);\n\n// toString can write a number in another base\nconsole.log((10).toString(2));\nconsole.log((255).toString(16));\n\nconsole.log([1, 2, 3].toString());\nconsole.log(String(null));\n\nlet nothing = null;\n// nothing.toString() would crash: null has no methods",
+          "explain": "It prints:\n\n95%\n2\n1010\nff\n1,2,3\nnull\n\nBoth turn a value into text. The difference: String(x) works on anything, including null and undefined. x.toString() is a method, so it crashes if x is null or undefined.",
+          "notes": [
+            {
+              "line": 6,
+              "text": "base 2: binary"
+            },
+            {
+              "line": 7,
+              "text": "base 16: hex, as in colours"
+            }
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "toLocaleString(): numbers and dates the local way",
+          "js": "const price = 1234567.891;\nconsole.log(price.toLocaleString('en-US'));\nconsole.log(price.toLocaleString('en-IN'));\nconsole.log(price.toLocaleString('de-DE'));\n\nconsole.log(price.toLocaleString('en-IN', {\n  style: 'currency', currency: 'INR'\n}));\n\nconst d = new Date(2026, 0, 26);\nconsole.log(d.toLocaleDateString('en-GB'));\nconsole.log(d.toLocaleDateString('en-US'));",
+          "explain": "It prints:\n\n1,234,567.891\n12,34,567.891\n1.234.567,891\n₹12,34,567.89\n26/01/2026\n1/26/2026\n\nSame number, written the way each country reads it. India groups as lakhs and crores, Germany swaps commas and dots. Leave out the locale and the visitor's own browser setting is used."
+        },
+        {
+          "kind": "table",
+          "heading": "Which converter to use",
+          "columns": [
+            "You have",
+            "You want",
+            "Use"
+          ],
+          "rows": [
+            [
+              "'42' (text)",
+              "42",
+              "Number(x)"
+            ],
+            [
+              "'42px'",
+              "42",
+              "parseInt(x) or parseFloat(x)"
+            ],
+            [
+              "42",
+              "'42'",
+              "String(x) or x.toString()"
+            ],
+            [
+              "255",
+              "'ff'",
+              "x.toString(16)"
+            ],
+            [
+              "1500000",
+              "'15,00,000'",
+              "x.toLocaleString('en-IN')"
+            ],
+            [
+              "any value",
+              "true / false",
+              "Boolean(x)"
+            ]
+          ]
+        },
+        {
+          "kind": "note",
+          "tone": "tip",
+          "text": "Everything from a form input, a URL or localStorage arrives as a string. Convert with Number() as soon as you read it, then check with Number.isNaN() in case the user typed \"ten\"."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "There are 10 kinds of people: those who understand (2).toString(2), and those who don't."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "const total = input.value + 10;",
+          "right": "const total = Number(input.value) + 10;",
+          "why": "Input values are strings, so + joins text: '5' + 10 is '510'. Convert first."
+        },
+        {
+          "wrong": "let x = null;\nconsole.log(x.toString());",
+          "right": "let x = null;\nconsole.log(String(x));",
+          "why": "null and undefined have no methods, so .toString() throws a TypeError. String() handles them safely."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "What does Number('15kg') give?",
+          "options": [
+            "15",
+            "'15kg'",
+            "NaN",
+            "0"
+          ],
+          "answer": 2,
+          "explain": "Number() needs the whole string to be a number. parseInt('15kg') would give 15."
+        },
+        {
+          "question": "What does this print?",
+          "code": "console.log((5).toString() + 5);",
+          "options": [
+            "10",
+            "55",
+            "NaN",
+            "an error"
+          ],
+          "answer": 1,
+          "explain": "(5).toString() is the text \"5\", and text + 5 joins them into the string 55."
+        },
+        {
+          "question": "Which shows 250000 as \"2,50,000\"?",
+          "options": [
+            "(250000).toString()",
+            "(250000).toLocaleString('en-IN')",
+            "String(250000)",
+            "(250000).toFixed('en-IN')"
+          ],
+          "answer": 1,
+          "explain": "toLocaleString with the Indian locale groups digits in lakhs."
+        }
+      ],
+      "tryIt": {
+        "task": "The cart prices came in as text. Convert them so the total is 1497, then print it as Indian rupees with toLocaleString.",
+        "js": "const prices = ['499', '799', '199'];\n\nlet total = 0;\nfor (const p of prices) {\n  total = total + p; // fix me\n}\nconsole.log(total);"
+      },
+      "remember": "Convert on purpose: Number() for maths, String() for text, toLocaleString() for humans.",
+      "related": [
+        "js-type-coercion",
+        "js-typeof",
+        "js-numbers",
+        "js-strings"
+      ]
+    },
+    {
+      "id": "js-type-coercion",
+      "title": "Type coercion: JavaScript converting behind your back",
+      "covers": [
+        "JS Type Coercion"
+      ],
+      "level": "intermediate",
+      "minutes": 10,
+      "intro": "When you mix types, like text plus a number, JavaScript doesn't complain. It quietly converts one of them so the operation can go ahead. That automatic conversion is called coercion. It is behind most of JavaScript's famous \"wait, what?\" moments, and once you know its few rules, it stops being scary.",
+      "analogy": {
+        "icon": "🧃",
+        "title": "The over-helpful shopkeeper",
+        "text": "You ask for \"2 plus 2 packets\" and the shopkeeper, trying to help, hears \"2\" and \"2 packets\" and hands you \"22 packets\". He never says no, he just guesses what you meant. Coercion is JavaScript guessing. Usually fine, sometimes very wrong."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "Truthy and falsy: the two sorting bins",
+          "html": "<div class='w'><div class='bin f'><h4>🗑️ falsy bin <small>only these 8</small></h4><div class='g'><code>false</code><code>0</code><code>-0</code><code>0n</code><code>''</code><code>null</code><code>undefined</code><code>NaN</code></div></div><div class='bin t'><h4>✅ truthy bin <small>everything else, including…</small></h4><div class='g'><code>'0'</code><code>'false'</code><code>' '</code><code>[]</code><code>{}</code><code>-1</code><code>function(){}</code></div></div></div>",
+          "css": "body{margin:0;font:14px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.w{display:flex;gap:14px}.bin{background:#fff;border-radius:0 0 18px 18px;border:3px solid;border-top-width:8px;padding:10px 14px;width:260px}.f{border-color:#ff6b8b}.t{border-color:#22c3a6}h4{margin:0 0 8px}small{display:block;font-weight:400;font-size:12px;color:#666}.g{display:flex;flex-wrap:wrap;gap:6px}code{font:13px ui-monospace,monospace;padding:4px 8px;border-radius:6px}.f code{background:#ffe3ea}.t code{background:#ddf7f1}",
+          "caption": "In an if, a value is sorted into one of two bins. Learn the short falsy list; everything else is truthy.",
+          "height": 240
+        },
+        {
+          "kind": "text",
+          "heading": "The three rules that explain almost everything",
+          "body": "1. **+ with a string joins.** If either side of + is a string, the other side becomes a string: `'5' + 1` is `'51'`.\n\n2. **Other maths makes numbers.** -, *, / and % turn both sides into numbers: `'5' - 1` is `4`, `'5' * '2'` is `10`.\n\n3. **Conditions make booleans.** `if (x)`, `!x`, `&&` and `||` treat x as true or false using the bins above.\n\nThe loose `==` has its own long rulebook. The simple fix: always use `===`, which never coerces."
+        },
+        {
+          "kind": "example",
+          "heading": "The + surprise",
+          "js": "console.log('5' + 1);\nconsole.log('5' - 1);\nconsole.log('5' * '2');\nconsole.log(1 + 2 + '3');\nconsole.log('1' + 2 + 3);\nconsole.log(true + 1);\nconsole.log('Score: ' + 4 + 5);\nconsole.log('Score: ' + (4 + 5));",
+          "explain": "It prints:\n\n51\n4\n10\n33\n123\n2\nScore: 45\nScore: 9\n\n+ works left to right. 1 + 2 is 3, then 3 + '3' joins into '33'. But '1' + 2 is already text, so everything after gets glued on. Brackets fix the score line.",
+          "notes": [
+            {
+              "line": 4,
+              "text": "adds first, then joins"
+            },
+            {
+              "line": 5,
+              "text": "joins from the start"
+            },
+            {
+              "line": 8,
+              "text": "brackets do the maths first"
+            }
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "== coerces, === does not",
+          "js": "console.log(0 == '');\nconsole.log(0 == '0');\nconsole.log('' == '0');\nconsole.log(null == undefined);\nconsole.log(false == 'false');\n\nconsole.log(0 === '');\nconsole.log(0 === '0');",
+          "explain": "It prints true, true, false, true, false, then false, false.\n\n0 equals '' and 0 equals '0', yet '' does not equal '0'. == isn't even consistent with itself. === compares type and value with no guessing, so it is always predictable."
+        },
+        {
+          "kind": "table",
+          "heading": "Coercion surprises, explained",
+          "columns": [
+            "Code",
+            "Result",
+            "Why"
+          ],
+          "rows": [
+            [
+              "'10' + 5",
+              "'105'",
+              "+ with a string joins"
+            ],
+            [
+              "'10' - 5",
+              "5",
+              "- always makes numbers"
+            ],
+            [
+              "'abc' * 2",
+              "NaN",
+              "'abc' isn't a number"
+            ],
+            [
+              "true + true",
+              "2",
+              "true becomes 1"
+            ],
+            [
+              "[] + []",
+              "''",
+              "arrays become empty strings"
+            ],
+            [
+              "[] == false",
+              "true",
+              "both become 0"
+            ],
+            [
+              "null + 1",
+              "1",
+              "null becomes 0"
+            ],
+            [
+              "undefined + 1",
+              "NaN",
+              "undefined becomes NaN"
+            ]
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "Coercion that helps: truthy checks",
+          "js": "function greet(name) {\n  if (!name) {\n    console.log('Hello, guest!');\n    return;\n  }\n  console.log('Hello, ' + name + '!');\n}\ngreet('Kabir');\ngreet('');\ngreet();\n\nconst items = [];\nif (items) console.log('[] is truthy!');\nif (items.length === 0) console.log('but it is empty');",
+          "explain": "It prints:\n\nHello, Kabir!\nHello, guest!\nHello, guest!\n[] is truthy!\nbut it is empty\n\n!name catches both '' and undefined in one go, which is handy. But an empty array is truthy, so check .length to see if it has items."
+        },
+        {
+          "kind": "compare",
+          "heading": "Let it guess, or say what you mean",
+          "left": {
+            "label": "Coercion (guessing)",
+            "code": "const age = '17';\nif (age == 17) { }\nconst next = age + 1; // '171'",
+            "note": "Works sometimes, surprises you other times."
+          },
+          "right": {
+            "label": "Conversion (explicit)",
+            "code": "const age = Number('17');\nif (age === 17) { }\nconst next = age + 1; // 18",
+            "note": "Convert once, then use ===. No surprises."
+          }
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "Try ('b' + 'a' + + 'a' + 'a').toLowerCase() in the console. The + + 'a' turns 'a' into a number, which is NaN, and you get 'banana'. JavaScript, everybody."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "if (count == '0') { }",
+          "right": "if (count === 0) { }",
+          "why": "== converts types with confusing rules. === checks type and value exactly."
+        },
+        {
+          "wrong": "if (cart) { console.log('You have items'); }",
+          "right": "if (cart.length > 0) { console.log('You have items'); }",
+          "why": "An empty array is truthy, so the first version says \"You have items\" for an empty cart."
+        },
+        {
+          "wrong": "const total = '₹' + price + tax;",
+          "right": "const total = '₹' + (price + tax);",
+          "why": "Once the text is on the left, + keeps joining. Brackets make the maths happen first."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "What does this print?",
+          "code": "console.log(2 + 3 + '4');",
+          "options": [
+            "9",
+            "'54'",
+            "234",
+            "NaN"
+          ],
+          "answer": 1,
+          "explain": "2 + 3 is 5, then 5 + '4' joins into 54 (a string)."
+        },
+        {
+          "question": "Which value is truthy?",
+          "options": [
+            "0",
+            "''",
+            "'0'",
+            "NaN"
+          ],
+          "answer": 2,
+          "explain": "'0' is a non-empty string, so it is truthy. Only the empty string is falsy."
+        },
+        {
+          "question": "What does '8' - '3' give?",
+          "options": [
+            "'83'",
+            "5",
+            "'5'",
+            "NaN"
+          ],
+          "answer": 1,
+          "explain": "Minus always converts both sides to numbers."
+        }
+      ],
+      "tryIt": {
+        "task": "Predict each line before you run it. Then change the last line so it prints \"Total: 30\" instead of \"Total: 1020\".",
+        "js": "console.log('3' + 4);\nconsole.log('3' * 4);\nconsole.log(Boolean('false'));\nconsole.log(null == 0, null == undefined);\n\nconst a = 10, b = 20;\nconsole.log('Total: ' + a + b);"
+      },
+      "remember": "+ with text joins, other maths makes numbers, and === never guesses.",
+      "related": [
+        "js-type-conversion",
+        "js-comparisons",
+        "js-logical"
+      ]
+    },
+    {
+      "id": "js-destructuring",
+      "title": "Destructuring: unpacking objects and arrays",
+      "covers": [
+        "JS Destructuring"
+      ],
+      "level": "beginner",
+      "minutes": 9,
+      "intro": "Destructuring lets you pull values out of an object or array and into variables in one short line. Instead of writing `const name = user.name; const age = user.age;`, you write `const { name, age } = user;`. Less typing, and the code shows clearly which pieces you need.",
+      "analogy": {
+        "icon": "🎒",
+        "title": "Unpacking your school bag",
+        "text": "You get home and pull out exactly what you need: maths book here, water bottle there, tiffin to the kitchen. You don't carry the whole bag around the house. Destructuring unpacks just the items you name and puts each on its own shelf (variable)."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "Object destructuring matches by name; array destructuring by position",
+          "html": "<div class='w'><div class='r'><div class='src o'><b>user</b><span>name: 'Asha'</span><span>city: 'Pune'</span><span>age: 14</span></div><div class='ar'>▶</div><div class='dst'><code>const { name, city } = user</code><div class='vars'><i>name = 'Asha'</i><i>city = 'Pune'</i></div><small>picked by name</small></div></div><div class='r'><div class='src a'><b>colours</b><span>[0] 'red'</span><span>[1] 'green'</span><span>[2] 'blue'</span></div><div class='ar'>▶</div><div class='dst'><code>const [first, second] = colours</code><div class='vars'><i>first = 'red'</i><i>second = 'green'</i></div><small>picked by position</small></div></div></div>",
+          "css": "body{margin:0;font:14px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.w{display:grid;gap:16px}.r{display:flex;align-items:center;gap:12px}.src{background:#fff;border:3px solid;border-radius:12px;padding:8px 10px;display:grid;gap:4px;width:130px}.o{border-color:#7c5cff}.a{border-color:#ffb547}.src span{font:12px ui-monospace,monospace;background:#f6f4fb;padding:3px 6px;border-radius:5px}.ar{color:#22c3a6;font-size:22px}.dst code{font:13px ui-monospace,monospace;background:#1f1b3a;color:#fff;padding:6px 10px;border-radius:8px;display:block}.vars{display:flex;gap:8px;margin-top:6px}.vars i{font:12px ui-monospace,monospace;font-style:normal;background:#ddf7f1;padding:4px 8px;border-radius:6px}small{color:#666;font-size:11px}",
+          "caption": "Curly braces unpack an object by property name. Square brackets unpack an array by position.",
+          "height": 260
+        },
+        {
+          "kind": "example",
+          "heading": "Unpacking an object",
+          "js": "const student = { name: 'Asha', city: 'Pune', marks: 91 };\n\nconst { name, marks } = student;\nconsole.log(name, marks);\n\n// rename while unpacking\nconst { city: hometown } = student;\nconsole.log(hometown);\n\n// default for a missing property\nconst { grade = 'A', school = 'unknown' } = student;\nconsole.log(grade, school);",
+          "explain": "It prints:\n\nAsha 91\nPune\nA unknown\n\nThe names inside { } must match property names. `city: hometown` means \"take city, call it hometown\". `= 'A'` is a fallback used only when the property is missing.",
+          "notes": [
+            {
+              "line": 3,
+              "text": "two variables in one line"
+            },
+            {
+              "line": 7,
+              "text": "property city ▶ variable hometown"
+            },
+            {
+              "line": 11,
+              "text": "defaults for missing properties"
+            }
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "Unpacking an array",
+          "js": "const podium = ['Ravi', 'Meera', 'Arjun', 'Priya'];\n\nconst [gold, silver] = podium;\nconsole.log(gold, silver);\n\n// skip with an empty slot\nconst [, , bronze] = podium;\nconsole.log(bronze);\n\n// gather the rest\nconst [winner, ...others] = podium;\nconsole.log(winner, others);\n\n// swap two variables\nlet a = 1, b = 2;\n[a, b] = [b, a];\nconsole.log(a, b);",
+          "explain": "It prints:\n\nRavi Meera\nArjun\nRavi [\"Meera\",\"Arjun\",\"Priya\"]\n2 1\n\nArray destructuring goes by position. Commas skip places, ...rest collects whatever is left into a new array, and the swap trick needs no temporary variable."
+        },
+        {
+          "kind": "example",
+          "heading": "Destructuring in function parameters",
+          "js": "function card({ name, age, city = 'India' }) {\n  console.log(name + ', ' + age + ', from ' + city);\n}\n\ncard({ name: 'Kabir', age: 15, city: 'Delhi' });\ncard({ age: 13, name: 'Priya' });\n\nconst pairs = Object.entries({ maths: 90, art: 75 });\nfor (const [subject, score] of pairs) {\n  console.log(subject, score);\n}",
+          "explain": "It prints:\n\nKabir, 15, from Delhi\nPriya, 13, from India\nmaths 90\nart 75\n\nThe function unpacks the object it receives, so callers can pass properties in any order. The loop unpacks each [key, value] pair from Object.entries."
+        },
+        {
+          "kind": "compare",
+          "heading": "Before and after",
+          "left": {
+            "label": "Without destructuring",
+            "code": "const name = user.name;\nconst age = user.age;\nconst city = user.city;",
+            "note": "Repeats user. three times."
+          },
+          "right": {
+            "label": "With destructuring",
+            "code": "const { name, age, city } = user;",
+            "note": "One line, same three variables."
+          }
+        },
+        {
+          "kind": "note",
+          "tone": "warn",
+          "text": "Destructuring undefined or null crashes: `const { a } = undefined;` throws a TypeError. If the object might be missing, give a default: `function f({ a } = {}) { }`."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "The swap trick [a, b] = [b, a] has saved more programmers from writing \"temp\" than any other line in JavaScript."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "const { Name } = { name: 'Asha' };\n// Name is undefined",
+          "right": "const { name } = { name: 'Asha' };",
+          "why": "Object destructuring matches property names exactly, capital letters included."
+        },
+        {
+          "wrong": "const [name, age] = { name: 'Asha', age: 14 };",
+          "right": "const { name, age } = { name: 'Asha', age: 14 };",
+          "why": "Square brackets are for arrays. A plain object needs curly braces. Using [ ] on an object throws \"is not iterable\"."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "What does this print?",
+          "code": "const [x, , z] = [10, 20, 30];\nconsole.log(x + z);",
+          "options": [
+            "30",
+            "40",
+            "50",
+            "NaN"
+          ],
+          "answer": 1,
+          "explain": "The empty slot skips 20, so x is 10 and z is 30."
+        },
+        {
+          "question": "What does this print?",
+          "code": "const { size = 'M' } = { colour: 'red' };\nconsole.log(size);",
+          "options": [
+            "undefined",
+            "'red'",
+            "M",
+            "an error"
+          ],
+          "answer": 2,
+          "explain": "size is missing from the object, so the default M is used."
+        },
+        {
+          "question": "What does const { title: heading } = book; create?",
+          "options": [
+            "a variable called title",
+            "a variable called heading",
+            "both",
+            "a new object"
+          ],
+          "answer": 1,
+          "explain": "title: heading reads book.title and stores it in a new variable named heading."
+        }
+      ],
+      "tryIt": {
+        "task": "Use destructuring to pull out title and year from movie, and the first two cast members into lead and support. Give rating a default of 4.",
+        "js": "const movie = {\n  title: 'Lagaan',\n  year: 2001,\n  cast: ['Aamir', 'Gracy', 'Rachel']\n};\n\nconst title = movie.title;\nconst year = movie.year;\nconsole.log(title, year);"
+      },
+      "remember": "{ } unpacks by name, [ ] unpacks by position, and = gives a default.",
+      "related": [
+        "js-objects-intro",
+        "js-function-parameters",
+        "js-object-display"
+      ]
+    }
+  ]
+}

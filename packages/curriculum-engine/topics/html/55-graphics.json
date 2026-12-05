@@ -1,0 +1,244 @@
+{
+  "subject": "html",
+  "id": "html-graphics",
+  "title": "HTML Graphics",
+  "order": 55,
+  "blurb": "Draw your own pictures: pixels with canvas, crisp shapes with SVG.",
+  "topics": [
+    {
+      "id": "html-canvas",
+      "title": "Canvas: painting with JavaScript",
+      "covers": ["HTML Canvas"],
+      "level": "intermediate",
+      "minutes": 12,
+      "intro": "<canvas> is a blank rectangle you paint on with JavaScript, pixel by pixel. Rectangles, circles, lines, text, even whole games. The HTML part is one tag; all the painting happens in script.",
+      "analogy": {
+        "icon": "🎨",
+        "title": "A blackboard and chalk",
+        "text": "The canvas is a blackboard. JavaScript holds the chalk. Once you draw a circle, the board doesn't remember it as \"a circle\", it's just chalk dust. To move it, you wipe the board and draw it again a little to the right. That's exactly how canvas animation works."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "The canvas grid starts at the top-left",
+          "html": "<div class='w'><div class='grid'><span class='o'>(0, 0)</span><span class='xa'>x grows ▶</span><span class='ya'>y grows ▼</span><div class='rect'>fillRect(40, 30, 80, 50)</div><span class='pt'>(40, 30)</span></div></div>",
+          "css": "body{margin:0;font:12px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.grid{position:relative;width:300px;height:180px;background:#fff;border:2px solid #7c5cff;background-image:linear-gradient(#eee 1px,transparent 1px),linear-gradient(90deg,#eee 1px,transparent 1px);background-size:20px 20px}.o{position:absolute;left:-6px;top:-20px;font:600 11px ui-monospace,monospace;color:#7c5cff}.xa{position:absolute;right:4px;top:-20px;color:#ff6b8b;font-weight:600}.ya{position:absolute;left:-70px;bottom:4px;color:#ff6b8b;font-weight:600}.rect{position:absolute;left:80px;top:60px;width:160px;height:100px;background:#22c3a6cc;border-radius:2px;color:#fff;display:grid;place-items:center;font:600 11px ui-monospace,monospace}.pt{position:absolute;left:62px;top:44px;font:600 10px ui-monospace,monospace;color:#129b84}",
+          "caption": "x goes right, y goes DOWN (not up like in maths class).",
+          "height": 240
+        },
+        {
+          "kind": "example",
+          "heading": "Your first drawing",
+          "html": "<canvas id=\"board\" width=\"300\" height=\"150\"></canvas>",
+          "css": "canvas { border: 2px solid #7c5cff; border-radius: 8px; }",
+          "js": "const canvas = document.querySelector('#board');\nconst ctx = canvas.getContext('2d'); // the chalk box\n\nctx.fillStyle = '#ffb547';\nctx.fillRect(20, 20, 100, 60); // x, y, width, height\n\nctx.strokeStyle = '#7c5cff';\nctx.lineWidth = 4;\nctx.strokeRect(140, 20, 100, 60);\n\nctx.fillStyle = '#333';\nctx.font = '20px system-ui';\nctx.fillText('Hello, canvas!', 20, 120);",
+          "explain": "First you ask the canvas for its 2D drawing context, usually called ctx. Then you set a style and draw. fill paints the inside, stroke draws the outline.",
+          "notes": [
+            { "line": 1, "text": "width and height set the drawing size in pixels" }
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "Paths: lines, circles and a smiley",
+          "html": "<canvas id=\"c\" width=\"200\" height=\"200\"></canvas>",
+          "js": "const ctx = document.querySelector('#c').getContext('2d');\n\n// face\nctx.beginPath();\nctx.arc(100, 100, 80, 0, Math.PI * 2); // x, y, radius, start, end\nctx.fillStyle = '#ffd34d';\nctx.fill();\n\n// eyes\nctx.fillStyle = '#333';\nctx.beginPath(); ctx.arc(70, 80, 10, 0, Math.PI * 2); ctx.fill();\nctx.beginPath(); ctx.arc(130, 80, 10, 0, Math.PI * 2); ctx.fill();\n\n// smile (half a circle)\nctx.beginPath();\nctx.arc(100, 110, 45, 0.1 * Math.PI, 0.9 * Math.PI);\nctx.lineWidth = 6;\nctx.stroke();",
+          "explain": "For anything that isn't a rectangle, you draw a path: beginPath, add shapes (arc, lineTo, moveTo), then fill or stroke. Angles are in radians: Math.PI * 2 is a full circle, Math.PI is half."
+        },
+        {
+          "kind": "example",
+          "heading": "Animation: wipe and redraw",
+          "html": "<canvas id=\"c\" width=\"300\" height=\"120\"></canvas>",
+          "css": "canvas { background: #e8f0ff; border-radius: 8px; }",
+          "js": "const ctx = document.querySelector('#c').getContext('2d');\nlet x = 20;\nlet speed = 3;\n\nfunction frame() {\n  ctx.clearRect(0, 0, 300, 120); // wipe the board\n  ctx.beginPath();\n  ctx.arc(x, 60, 18, 0, Math.PI * 2);\n  ctx.fillStyle = '#ff6b8b';\n  ctx.fill();\n  x += speed;\n  if (x > 282 || x < 18) speed = -speed; // bounce\n  requestAnimationFrame(frame); // about 60 times a second\n}\nframe();",
+          "explain": "Every frame: clear everything, move the ball a bit, draw it again. requestAnimationFrame asks the browser to call frame() just before the next screen refresh, which keeps the animation smooth."
+        },
+        {
+          "kind": "table",
+          "heading": "Canvas drawing cheat sheet",
+          "columns": ["Method / property", "What it does"],
+          "rows": [
+            ["getContext('2d')", "get the drawing tools"],
+            ["fillStyle / strokeStyle", "colour for filling / outlines"],
+            ["lineWidth", "thickness of outlines"],
+            ["fillRect(x, y, w, h)", "filled rectangle"],
+            ["strokeRect(x, y, w, h)", "outlined rectangle"],
+            ["clearRect(x, y, w, h)", "erase an area"],
+            ["beginPath()", "start a new shape"],
+            ["moveTo(x, y) / lineTo(x, y)", "lift the pen and move / draw a line"],
+            ["arc(x, y, r, start, end)", "circle or part of one"],
+            ["fill() / stroke()", "paint the current path"],
+            ["font / fillText(text, x, y)", "write text"],
+            ["drawImage(img, x, y)", "paint an image"]
+          ]
+        },
+        {
+          "kind": "note",
+          "tone": "warn",
+          "text": "Set the size with the width and height attributes, not just CSS. CSS stretches the picture like a rubber sheet, so a 300×150 canvas styled to 600px wide looks blurry. Canvas also isn't readable by screen readers, so put a text description inside the tag: <canvas>Bar chart: sales rose from 10 to 40</canvas>."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "Many browser games you've played are a single <canvas> tag and a lot of JavaScript redrawing it sixty times a second. Your first bouncing ball is literally how they started."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "<canvas id=\"c\" style=\"width:600px;height:300px\"></canvas>",
+          "right": "<canvas id=\"c\" width=\"600\" height=\"300\"></canvas>",
+          "why": "CSS only stretches the drawing. The attributes set the real number of pixels, so drawings stay sharp."
+        },
+        {
+          "wrong": "ctx.arc(100, 100, 50, 0, 360);",
+          "right": "ctx.arc(100, 100, 50, 0, Math.PI * 2);",
+          "why": "Canvas angles are in radians, not degrees. A full circle is Math.PI * 2."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Where is (0, 0) on a canvas?",
+          "options": ["The centre", "The bottom-left", "The top-left", "The top-right"],
+          "answer": 2,
+          "explain": "The origin is the top-left corner. x grows to the right, y grows downwards."
+        },
+        {
+          "question": "How do you move a shape in a canvas animation?",
+          "options": ["Change its x property", "Clear the canvas and draw it again in the new place", "Use CSS left", "Call ctx.move()"],
+          "answer": 1,
+          "explain": "Canvas doesn't remember shapes. You erase and redraw every frame."
+        }
+      ],
+      "tryIt": {
+        "task": "Draw a little house: a brown square, a red triangle roof (moveTo, lineTo, lineTo, closePath, fill) and a yellow window.",
+        "html": "<canvas id=\"c\" width=\"240\" height=\"220\"></canvas>",
+        "css": "canvas { background: #d9f2ff; border-radius: 8px; }",
+        "js": "const ctx = document.querySelector('#c').getContext('2d');\n\nctx.fillStyle = '#a0662f';\nctx.fillRect(60, 100, 120, 100);\n\n// roof: start a path here\n"
+      },
+      "remember": "Canvas is a blackboard: get the 2D context, pick a colour, draw. To move, wipe and redraw.",
+      "related": ["html-svg"]
+    },
+    {
+      "id": "html-svg",
+      "title": "SVG: pictures made of shapes",
+      "covers": ["HTML SVG"],
+      "level": "beginner",
+      "minutes": 11,
+      "intro": "SVG (Scalable Vector Graphics) describes a picture as a list of shapes: a circle here, a rectangle there, a curvy path. Because it's shapes, not pixels, it stays perfectly sharp at any size. Icons and logos are almost always SVG.",
+      "analogy": {
+        "icon": "📐",
+        "title": "A recipe vs a photo of the dish",
+        "text": "A photo of biryani (a PNG) is fixed: zoom in and it turns to blurry squares. A recipe (SVG) says \"a circle of radius 40, filled orange\", so the browser cooks it fresh at whatever size you need. Huge billboard or tiny icon, it's always crisp."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "Zoom in: pixels vs vectors",
+          "html": "<div class='w'><div class='c'><b>PNG zoomed in</b><div class='px'></div><small>blocky squares</small></div><div class='c'><b>SVG zoomed in</b><svg viewBox='0 0 100 100' width='120' height='120'><circle cx='50' cy='50' r='44' fill='#22c3a6'/></svg><small>smooth edges, always</small></div></div>",
+          "css": "body{margin:0;font:13px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.w{display:flex;gap:30px}.c{display:grid;justify-items:center;gap:8px;background:#fff;border-radius:14px;padding:14px;box-shadow:0 2px 6px #0001}.c b{color:#7c5cff}.c small{color:#666}.px{width:120px;height:120px;background:conic-gradient(from 0deg,#22c3a6 0 100%);clip-path:polygon(30% 0,70% 0,70% 10%,85% 10%,85% 20%,90% 20%,90% 30%,100% 30%,100% 70%,90% 70%,90% 80%,85% 80%,85% 90%,70% 90%,70% 100%,30% 100%,30% 90%,15% 90%,15% 80%,10% 80%,10% 70%,0 70%,0 30%,10% 30%,10% 20%,15% 20%,15% 10%,30% 10%)}",
+          "caption": "A pixel image has a fixed number of dots. SVG is redrawn from the shapes at any size.",
+          "height": 230
+        },
+        {
+          "kind": "example",
+          "heading": "Basic shapes",
+          "html": "<svg width=\"300\" height=\"130\">\n  <rect x=\"10\" y=\"10\" width=\"80\" height=\"60\" rx=\"10\" fill=\"#ffb547\" />\n  <circle cx=\"150\" cy=\"40\" r=\"30\" fill=\"#7c5cff\" />\n  <ellipse cx=\"240\" cy=\"40\" rx=\"45\" ry=\"25\" fill=\"#22c3a6\" />\n  <line x1=\"10\" y1=\"100\" x2=\"120\" y2=\"100\" stroke=\"#ff6b8b\" stroke-width=\"6\" />\n  <polygon points=\"170,120 200,80 230,120\" fill=\"#ff6b8b\" />\n  <text x=\"240\" y=\"110\" font-size=\"18\" fill=\"#333\">SVG!</text>\n</svg>",
+          "explain": "Each shape is a tag with numbers for position and size. fill is the inside colour, stroke the outline. Just like canvas, (0, 0) is the top-left and y goes down.",
+          "notes": [
+            { "line": 2, "text": "rx rounds the corners" },
+            { "line": 3, "text": "cx, cy = centre; r = radius" },
+            { "line": 6, "text": "polygon joins the dots" },
+            { "line": 7, "text": "Real text: selectable and searchable" }
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "viewBox: draw once, show at any size",
+          "html": "<svg viewBox=\"0 0 100 100\" width=\"40\">\n  <path d=\"M50 88 C20 66 4 46 18 26 C30 10 46 16 50 30 C54 16 70 10 82 26 C96 46 80 66 50 88 Z\" fill=\"#ff6b8b\" />\n</svg>\n<svg viewBox=\"0 0 100 100\" width=\"80\">\n  <path d=\"M50 88 C20 66 4 46 18 26 C30 10 46 16 50 30 C54 16 70 10 82 26 C96 46 80 66 50 88 Z\" fill=\"#ff6b8b\" />\n</svg>\n<svg viewBox=\"0 0 100 100\" width=\"160\">\n  <path d=\"M50 88 C20 66 4 46 18 26 C30 10 46 16 50 30 C54 16 70 10 82 26 C96 46 80 66 50 88 Z\" fill=\"#ff6b8b\" />\n</svg>",
+          "explain": "viewBox=\"0 0 100 100\" says \"my drawing lives on a 100 by 100 grid\". Then width can be anything, and the browser scales the whole drawing to fit. Same heart, three sizes, all razor sharp. path with its d attribute is the Swiss army knife of SVG: M moves the pen, C draws a smooth curve, L draws a straight line, Z closes the shape.",
+          "notes": [
+            { "line": 1, "text": "My coordinates go from 0 to 100" },
+            { "line": 2, "text": "M = move, C = curve, Z = close" }
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "Styling and animating SVG with CSS",
+          "html": "<svg viewBox=\"0 0 120 120\" width=\"140\">\n  <circle class=\"sun\" cx=\"60\" cy=\"60\" r=\"28\" />\n  <g class=\"rays\">\n    <line x1=\"60\" y1=\"6\" x2=\"60\" y2=\"22\" />\n    <line x1=\"60\" y1=\"98\" x2=\"60\" y2=\"114\" />\n    <line x1=\"6\" y1=\"60\" x2=\"22\" y2=\"60\" />\n    <line x1=\"98\" y1=\"60\" x2=\"114\" y2=\"60\" />\n  </g>\n</svg>",
+          "css": ".sun { fill: #ffb547; transition: fill 0.3s; }\nsvg:hover .sun { fill: #ff6b8b; }\n.rays line { stroke: #ffb547; stroke-width: 6; stroke-linecap: round; }\n.rays { transform-origin: 60px 60px; animation: spin 6s linear infinite; }\n@keyframes spin { to { transform: rotate(360deg); } }",
+          "explain": "Inline SVG shapes are real elements on the page, so CSS can style them with fill and stroke, and animate them. g groups shapes so they move together. Hover the sun to change its colour."
+        },
+        {
+          "kind": "compare",
+          "heading": "SVG or canvas?",
+          "left": { "label": "SVG", "code": "<svg viewBox=\"0 0 100 100\">\n  <circle cx=\"50\" cy=\"50\" r=\"40\" />\n</svg>", "note": "Shapes are elements: CSS, clicks and screen readers work on each one. Perfect for icons, logos, charts and diagrams." },
+          "right": { "label": "canvas", "code": "<canvas id=\"c\"></canvas>\n<script>\n  ctx.arc(50, 50, 40, 0, Math.PI * 2);\n</script>", "note": "Just pixels, drawn by script. Faster for thousands of moving things: games, particle effects, photo editing." }
+        },
+        {
+          "kind": "table",
+          "heading": "SVG shape reference",
+          "columns": ["Tag", "Draws", "Key attributes"],
+          "rows": [
+            ["<rect>", "rectangle", "x, y, width, height, rx"],
+            ["<circle>", "circle", "cx, cy, r"],
+            ["<ellipse>", "oval", "cx, cy, rx, ry"],
+            ["<line>", "straight line", "x1, y1, x2, y2, stroke"],
+            ["<polyline>", "connected lines (open)", "points"],
+            ["<polygon>", "closed shape from points", "points"],
+            ["<path>", "anything, with curves", "d"],
+            ["<text>", "text", "x, y, font-size"],
+            ["<g>", "a group of shapes", "transform, class"]
+          ]
+        },
+        {
+          "kind": "note",
+          "tone": "tip",
+          "text": "Give meaningful SVGs a name for screen readers: role=\"img\" plus a <title> as the first child, like <svg role=\"img\"><title>Company logo</title>...</svg>. Decorative ones get aria-hidden=\"true\"."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "SVG files are just text. Open a logo .svg in a text editor and you'll see circles and paths you can edit by hand. Try that with a JPEG and you'll see gibberish."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "<svg width=\"200\" height=\"200\">\n  <circle cx=\"50\" cy=\"50\" r=\"40\" />\n</svg>",
+          "right": "<svg viewBox=\"0 0 100 100\" width=\"200\">\n  <circle cx=\"50\" cy=\"50\" r=\"40\" />\n</svg>",
+          "why": "Without viewBox the drawing doesn't scale; the circle stays small in a corner. viewBox lets it grow to fill any width."
+        },
+        {
+          "wrong": ".icon { color: red; background: red; }",
+          "right": ".icon circle { fill: red; stroke: darkred; }",
+          "why": "SVG shapes are painted with fill and stroke, not color and background (unless you set fill=\"currentColor\")."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Why do logos look sharp at every size when made in SVG?",
+          "options": ["They're very high resolution", "They're described as shapes and redrawn at any size", "Browsers blur them less", "They're compressed"],
+          "answer": 1,
+          "explain": "SVG is shapes, not pixels, so the browser redraws them perfectly at any size."
+        },
+        {
+          "question": "Which CSS property sets the inside colour of an SVG circle?",
+          "options": ["color", "background", "fill", "stroke"],
+          "answer": 2,
+          "explain": "fill is the inside, stroke is the outline."
+        },
+        {
+          "question": "What does viewBox=\"0 0 100 100\" mean?",
+          "options": ["The SVG is 100px wide", "The drawing's own coordinate grid runs from 0 to 100", "Only show the top 100 pixels", "Zoom to 100%"],
+          "answer": 1,
+          "explain": "viewBox defines the drawing's internal grid. The real size comes from width and height."
+        }
+      ],
+      "tryIt": {
+        "task": "Draw a traffic light: a dark rounded rectangle with three circles (red, amber, green). Then add CSS so hovering a circle makes it bigger with transform: scale(1.2).",
+        "html": "<svg viewBox=\"0 0 60 160\" width=\"80\">\n  <rect x=\"0\" y=\"0\" width=\"60\" height=\"160\" rx=\"12\" fill=\"#333\" />\n  <circle cx=\"30\" cy=\"30\" r=\"20\" fill=\"#ff6b8b\" />\n  <!-- add amber and green -->\n</svg>",
+        "css": "circle { transform-box: fill-box; transform-origin: center; transition: transform 0.2s; }"
+      },
+      "remember": "SVG is a recipe of shapes: crisp at any size, styleable with fill and stroke.",
+      "related": ["html-canvas", "html-aria"]
+    }
+  ]
+}

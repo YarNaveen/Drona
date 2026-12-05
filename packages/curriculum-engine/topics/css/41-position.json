@@ -1,0 +1,457 @@
+{
+  "subject": "css",
+  "id": "css-position-chapter",
+  "title": "CSS Position",
+  "order": 41,
+  "blurb": "Nudge a box, pin it to the screen, stick it while scrolling, or stack it on top of others.",
+  "topics": [
+    {
+      "id": "css-position-static-relative",
+      "title": "position: static and relative",
+      "covers": ["CSS Position", "Static/Relative Position"],
+      "level": "beginner",
+      "minutes": 9,
+      "intro": "The position property decides how a box is placed. There are five values: static, relative, absolute, fixed and sticky. Every element starts as static, simply sitting in the normal flow. relative lets you nudge a box from where it would normally be, without disturbing anyone else.",
+      "analogy": {
+        "icon": "🪑",
+        "title": "Your seat in the exam hall",
+        "text": "static is sitting in your assigned seat. relative is leaning a little to the left from your seat to see the clock: your seat is still yours, nobody moves into it, you have just shifted from it."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "Five position values on one page",
+          "html": "<div class='g'><div class='c s'><b>static</b><span>normal flow, the default</span></div><div class='c r'><b>relative</b><span>nudged from its own spot</span></div><div class='c a'><b>absolute</b><span>placed inside the nearest positioned parent</span></div><div class='c f'><b>fixed</b><span>pinned to the screen</span></div><div class='c k'><b>sticky</b><span>scrolls, then sticks</span></div></div>",
+          "css": "body{margin:0;font:13px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.g{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;max-width:620px}.c{width:105px;padding:12px;border-radius:12px;background:#fff;border-top:6px solid;box-shadow:0 2px 10px #0001}.c b{display:block;font:700 14px ui-monospace,monospace;margin-bottom:4px}.c span{color:#555}.s{border-color:#aaa}.r{border-color:#7c5cff}.a{border-color:#ff6b8b}.f{border-color:#ffb547}.k{border-color:#22c3a6}",
+          "caption": "This topic covers static and relative. The others come next."
+        },
+        {
+          "kind": "visual",
+          "heading": "relative: the ghost stays behind",
+          "html": "<div class='flow'><div class='b'>A</div><div class='slot'><div class='ghost'>B's old spot</div><div class='b moved'>B</div><span class='arr'>top: 20px; left: 40px ▶</span></div><div class='b'>C</div></div>",
+          "css": "body{margin:0;font:13px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.flow{background:#fff;padding:16px 70px 16px 16px;border-radius:14px;box-shadow:0 2px 10px #7c5cff22}.b{width:120px;height:36px;display:grid;place-items:center;background:#e8f0ff;border:2px solid #7c5cff;border-radius:8px;font-weight:700;margin:6px 0}.slot{position:relative;height:40px}.ghost{position:absolute;inset:0 auto auto 0;width:120px;height:36px;border:2px dashed #aaa;border-radius:8px;display:grid;place-items:center;color:#999;font-size:11px}.moved{position:absolute;top:20px;left:40px;margin:0;background:#d6f7ef;border-color:#22c3a6}.arr{position:absolute;left:170px;top:-2px;color:#7c5cff;font:600 11px ui-monospace,monospace;white-space:nowrap}",
+          "caption": "B moves, but its original space is kept. C doesn't move up.",
+          "height": 220
+        },
+        {
+          "kind": "example",
+          "heading": "Nudge a box with relative",
+          "html": "<div class=\"box\">Asha</div>\n<div class=\"box nudge\">Ravi</div>\n<div class=\"box\">Meera</div>",
+          "css": "body { font-family: system-ui; }\n.box {\n  width: 120px;\n  padding: 10px;\n  margin: 6px;\n  background: #e8f0ff;\n}\n.nudge {\n  position: relative;\n  top: 10px;\n  left: 30px;\n  background: #ffe7a8;\n}",
+          "explain": "Ravi slides 10px down and 30px right. Meera doesn't move up into his space, and she may even get overlapped. Relative moves are purely visual.",
+          "notes": [
+            { "line": 2, "text": "this box gets position: relative" }
+          ]
+        },
+        {
+          "kind": "text",
+          "heading": "static: the default you rarely write",
+          "body": "With `position: static`, the box goes exactly where the normal flow puts it. The offset properties `top`, `left`, `right` and `bottom` do nothing at all, and neither does `z-index`.\n\nYou only write `static` to undo a position set somewhere else."
+        },
+        {
+          "kind": "text",
+          "heading": "relative's secret superpower",
+          "body": "Most of the time `position: relative` is used with no offsets at all. Why? Because it turns the box into an anchor for absolutely positioned children. A child with `position: absolute` places itself inside the nearest ancestor that isn't static.\n\nSo `position: relative` on a card plus `position: absolute` on a badge pins the badge to the card's corner. You'll see this in the next topic."
+        },
+        {
+          "kind": "table",
+          "heading": "Static vs relative",
+          "columns": ["", "static", "relative"],
+          "rows": [
+            ["Where it sits", "normal flow", "normal flow, then shifted"],
+            ["top / left work?", "no", "yes, from its own spot"],
+            ["Keeps its space?", "yes", "yes, even after moving"],
+            ["Anchor for absolute children?", "no", "yes"]
+          ]
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "top: 20px on a relative box moves it DOWN. Think of it as 'push 20px away from the top', not 'go to the top'. Everyone trips on this once."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": ".box {\n  top: 20px;\n  left: 20px;\n}",
+          "right": ".box {\n  position: relative;\n  top: 20px;\n  left: 20px;\n}",
+          "why": "Offsets do nothing on static elements, which is the default. Set a position first."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "What is the default position of every element?",
+          "options": ["relative", "static", "absolute", "fixed"],
+          "answer": 1,
+          "explain": "Everything starts as static, in the normal flow."
+        },
+        {
+          "question": "A relative box gets top: 30px. What happens to the elements below it?",
+          "code": ".b { position: relative; top: 30px; }",
+          "options": ["They move down 30px too", "They move up into its space", "They stay where they were", "They disappear"],
+          "answer": 2,
+          "explain": "The original space is kept, so neighbours don't move. The shifted box may overlap them."
+        }
+      ],
+      "tryIt": {
+        "task": "Give the star position: relative and move it 15px up and 40px right. Notice the text below doesn't move.",
+        "html": "<p>Kabir scored a <span class=\"star\">⭐</span> today!</p>\n<p>The line below stays put.</p>",
+        "css": "body { font-family: system-ui; font-size: 20px; }\n.star {\n  /* add position and offsets */\n}"
+      },
+      "remember": "static sits in its seat; relative leans from its seat and keeps it.",
+      "related": ["css-position-fixed-absolute", "css-position-offsets", "css-z-index"]
+    },
+    {
+      "id": "css-position-fixed-absolute",
+      "title": "position: absolute and fixed",
+      "covers": ["Fixed/Absolute Position"],
+      "level": "intermediate",
+      "minutes": 10,
+      "intro": "absolute and fixed both lift a box out of the normal flow, so other elements act as if it isn't there. absolute places the box inside its nearest positioned ancestor. fixed places it relative to the screen itself, so it stays put while you scroll.",
+      "analogy": {
+        "icon": "📌",
+        "title": "A sticker on a notebook vs a sticker on your glasses",
+        "text": "absolute is a sticker on a notebook page: wherever the notebook goes, the sticker stays at the same corner of that page. fixed is a sticker on your glasses: no matter which page you look at, it stays in the same spot of your view."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "Who is the box measured from?",
+          "html": "<div class='g'><div class='screen'><span class='lbl'>the screen (viewport)</span><div class='card'><span class='lbl'>.card { position: relative }</span><div class='abs'>absolute<br>top:8px right:8px</div></div><div class='fix'>fixed bottom:8px right:8px</div></div></div>",
+          "css": "body{margin:0;font:12px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.screen{position:relative;width:440px;height:200px;border:3px solid #444;border-radius:12px;background:#fff}.lbl{position:absolute;top:4px;left:8px;font:600 11px ui-monospace,monospace;color:#888}.card{position:absolute;left:24px;top:32px;width:250px;height:110px;border:3px dashed #7c5cff;border-radius:12px;background:#f3efff}.card .lbl{color:#7c5cff}.abs{position:absolute;top:8px;right:8px;margin-top:16px;background:#ff6b8b;color:#fff;padding:6px 8px;border-radius:8px;font-weight:700}.fix{position:absolute;bottom:8px;right:8px;background:#ffb547;padding:6px 10px;border-radius:8px;font-weight:700}",
+          "caption": "Pink: absolute, measured from the positioned card. Amber: fixed, measured from the screen.",
+          "height": 240
+        },
+        {
+          "kind": "example",
+          "heading": "A badge pinned to a card's corner",
+          "html": "<div class=\"card\">\n  Priya's order\n  <span class=\"badge\">3</span>\n</div>",
+          "css": "body { font-family: system-ui; padding: 20px; }\n.card {\n  position: relative;\n  width: 180px;\n  padding: 20px;\n  background: #f3efff;\n  border-radius: 12px;\n}\n.badge {\n  position: absolute;\n  top: -10px;\n  right: -10px;\n  background: #ff6b8b;\n  color: white;\n  padding: 4px 9px;\n  border-radius: 50%;\n}",
+          "explain": "The card is relative, so it becomes the anchor. The badge is absolute and sits 10px past the card's top-right corner. Remove position: relative from the card and the badge jumps to the corner of the page.",
+          "notes": [
+            { "line": 1, "text": "the anchor (relative in CSS)" },
+            { "line": 3, "text": "absolute, measured from the card" }
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "A fixed 'help' button",
+          "html": "<p>Scroll this area...</p>\n<p style=\"height: 600px\">Lots of content here.</p>\n<button class=\"help\">? Help</button>",
+          "css": "body { font-family: system-ui; }\n.help {\n  position: fixed;\n  right: 16px;\n  bottom: 16px;\n  background: #22c3a6;\n  color: white;\n  border: 0;\n  padding: 10px 14px;\n  border-radius: 20px;\n}",
+          "explain": "Scroll inside the preview: the button stays in the bottom-right corner of the view the whole time.",
+          "height": 220
+        },
+        {
+          "kind": "steps",
+          "heading": "How an absolute box finds its anchor",
+          "items": [
+            { "label": "Look at the parent", "detail": "Is its position relative, absolute, fixed or sticky? Then that's the anchor." },
+            { "label": "If not, try the grandparent", "detail": "Keep climbing up the family tree." },
+            { "label": "Nobody positioned?", "detail": "The box is placed against the whole page (the initial containing block)." }
+          ]
+        },
+        {
+          "kind": "table",
+          "heading": "absolute vs fixed",
+          "columns": ["", "absolute", "fixed"],
+          "rows": [
+            ["Leaves the flow?", "yes, its space closes up", "yes, its space closes up"],
+            ["Measured from", "nearest positioned ancestor", "the screen (viewport)"],
+            ["Moves when you scroll?", "yes, with its anchor", "no, stays on screen"],
+            ["Typical use", "badges, icons on images, dropdowns", "chat buttons, top bars, cookie banners"]
+          ]
+        },
+        {
+          "kind": "note",
+          "tone": "warn",
+          "text": "Because absolute and fixed boxes leave the flow, the parent no longer makes room for them. A parent with only absolute children collapses to zero height."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": ".card { }\n.badge { position: absolute; top: 0; right: 0; }",
+          "right": ".card { position: relative; }\n.badge { position: absolute; top: 0; right: 0; }",
+          "why": "Without a positioned parent, the badge measures from the whole page and flies to the top-right of the screen."
+        },
+        {
+          "wrong": "header { position: fixed; top: 0; }\n/* first paragraph hides under the header */",
+          "right": "header { position: fixed; top: 0; }\nbody { padding-top: 60px; }",
+          "why": "A fixed header no longer takes space, so the content slides under it. Add padding equal to its height."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "An absolute box is inside a div with position: relative. Where is top: 0 measured from?",
+          "options": ["The top of the screen", "The top of that relative div", "Its old place in the flow", "The bottom of the page"],
+          "answer": 1,
+          "explain": "The nearest positioned ancestor is the anchor."
+        },
+        {
+          "question": "Which value keeps a box in the same place on screen while scrolling?",
+          "options": ["absolute", "relative", "fixed", "static"],
+          "answer": 2,
+          "explain": "fixed is measured from the viewport, so scrolling doesn't move it."
+        }
+      ],
+      "tryIt": {
+        "task": "Pin the 'NEW' label to the top-left corner of the photo box. Then try changing it to bottom-right.",
+        "html": "<div class=\"photo\">🏏\n  <span class=\"label\">NEW</span>\n</div>",
+        "css": ".photo {\n  width: 160px;\n  height: 120px;\n  font-size: 60px;\n  display: grid;\n  place-items: center;\n  background: #d6f7ef;\n  /* make me the anchor */\n}\n.label {\n  font: 700 12px system-ui;\n  background: #ffb547;\n  padding: 3px 6px;\n  /* pin me */\n}"
+      },
+      "remember": "absolute measures from the nearest positioned parent; fixed measures from the screen.",
+      "related": ["css-position-static-relative", "css-position-sticky", "css-position-offsets", "css-z-index"]
+    },
+    {
+      "id": "css-position-sticky",
+      "title": "position: sticky",
+      "covers": ["Sticky Position"],
+      "level": "intermediate",
+      "minutes": 7,
+      "intro": "A sticky element scrolls along normally until it reaches a point you choose, then it sticks there while the rest of its section scrolls by. Sticky headers, table headings and sidebars all use it, with no JavaScript.",
+      "analogy": {
+        "icon": "🚌",
+        "title": "A bus conductor walking the aisle",
+        "text": "The conductor walks down the bus with everyone until they reach the front, then stops there while the passengers keep filing past. When the bus (the parent) ends, the conductor gets off with it."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "Three moments while scrolling",
+          "html": "<div class='g'><div class='ph'><small>1. before</small><p class='t'></p><div class='st'>sticky</div><p></p><p></p></div><div class='ph'><small>2. stuck at top: 0</small><div class='st top'>sticky</div><p></p><p></p><p></p></div><div class='ph'><small>3. parent ends</small><p></p><div class='st'>sticky</div><div class='end'>section ends, it leaves too</div></div></div>",
+          "css": "body{margin:0;font:12px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.g{display:flex;gap:18px}.ph{width:120px;height:170px;background:#fff;border:3px solid #444;border-radius:14px;padding:8px;overflow:hidden}small{display:block;color:#888;margin-bottom:4px}.ph p{height:22px;background:#eee;border-radius:6px;margin:6px 0}.st{background:#22c3a6;color:#fff;font-weight:700;padding:6px;border-radius:6px;text-align:center}.top{box-shadow:0 3px 0 #129b84}.end{margin-top:8px;border-top:3px dashed #ff6b8b;color:#ff6b8b;padding-top:4px}",
+          "caption": "It behaves like relative until it hits top: 0, then like fixed, but only inside its parent.",
+          "height": 230
+        },
+        {
+          "kind": "example",
+          "heading": "A sticky heading",
+          "html": "<div class=\"list\">\n  <h3>A</h3>\n  <p>Arjun</p><p>Asha</p><p>Anil</p><p>Amit</p>\n  <h3>K</h3>\n  <p>Kabir</p><p>Kiran</p><p>Kavya</p><p>Kunal</p>\n</div>",
+          "css": "body { font-family: system-ui; margin: 0; }\n.list { height: 180px; overflow: auto; }\nh3 {\n  position: sticky;\n  top: 0;\n  margin: 0;\n  padding: 6px 10px;\n  background: #7c5cff;\n  color: white;\n}\np { margin: 0; padding: 10px; }",
+          "explain": "Scroll the list. The A heading sticks at the top until the K heading pushes it away, just like a phone contacts list.",
+          "height": 200,
+          "notes": [
+            { "line": 2, "text": "this h3 sticks while its names scroll" }
+          ]
+        },
+        {
+          "kind": "steps",
+          "heading": "Making sticky work",
+          "items": [
+            { "label": "Set position: sticky", "detail": "On the element that should stick." },
+            { "label": "Give a threshold", "detail": "top: 0 (or bottom, left, right). Without one, it never sticks." },
+            { "label": "Leave room to scroll", "detail": "The parent must be taller than the sticky element, or there is nowhere to stick." },
+            { "label": "Check the ancestors", "detail": "An ancestor with overflow: hidden or auto becomes the scroll box it sticks inside." }
+          ]
+        },
+        {
+          "kind": "note",
+          "tone": "tip",
+          "text": "Sticky keeps its space in the flow, unlike fixed. So a sticky header never hides the first line of your content."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "nav { position: sticky; }",
+          "right": "nav { position: sticky; top: 0; }",
+          "why": "Sticky needs a threshold to know where to stick. Without top (or another side) it acts like relative."
+        },
+        {
+          "wrong": ".wrapper { overflow: hidden; }\n.wrapper nav { position: sticky; top: 0; }",
+          "right": ".wrapper { /* no overflow here */ }\n.wrapper nav { position: sticky; top: 0; }",
+          "why": "overflow on an ancestor creates a new scroll box. If that box doesn't scroll, sticky has nothing to stick to."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "What does a sticky element need to work?",
+          "options": ["A z-index", "A threshold like top: 0", "display: flex", "A fixed width"],
+          "answer": 1,
+          "explain": "The threshold tells it where to stop and stick."
+        },
+        {
+          "question": "When does a sticky element stop sticking?",
+          "options": ["Never", "When its parent scrolls out of view", "After 5 seconds", "When you hover it"],
+          "answer": 1,
+          "explain": "It only sticks within its parent. When the parent leaves, it leaves too."
+        }
+      ],
+      "tryIt": {
+        "task": "Make the yellow bar stick to the top of the scroll area. Then try top: 20px.",
+        "html": "<div class=\"area\">\n  <p>Scroll down</p>\n  <div class=\"bar\">Today's homework</div>\n  <p>Line 1</p><p>Line 2</p><p>Line 3</p><p>Line 4</p><p>Line 5</p><p>Line 6</p>\n</div>",
+        "css": ".area { height: 160px; overflow: auto; font-family: system-ui; }\n.bar {\n  background: #ffe7a8;\n  padding: 8px;\n  /* make me sticky */\n}"
+      },
+      "remember": "sticky = relative until the threshold, then fixed until its parent ends.",
+      "related": ["css-position-fixed-absolute", "css-position-offsets"]
+    },
+    {
+      "id": "css-position-offsets",
+      "title": "top, right, bottom, left and inset",
+      "covers": ["CSS Position Offsets"],
+      "level": "intermediate",
+      "minutes": 7,
+      "intro": "Once a box is positioned, the offset properties top, right, bottom and left say where it goes. What they measure from depends on the position value. The inset shorthand sets all four at once.",
+      "analogy": {
+        "icon": "🧭",
+        "title": "Directions from a landmark",
+        "text": "'Ten steps from the left wall and five steps from the top wall' only makes sense once you know which room you're in. position picks the room, offsets give the steps."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "Offsets measure inward from each edge",
+          "html": "<div class='room'><div class='box'>box</div><span class='t'>▼ top: 30px</span><span class='l'>left: 60px ▶</span><span class='r'>◀ right</span><span class='b'>▲ bottom</span></div>",
+          "css": "body{margin:0;font:600 12px ui-monospace,monospace;display:grid;place-items:center;height:100vh;background:#faf8ff}.room{position:relative;width:360px;height:190px;border:3px dashed #7c5cff;border-radius:14px;background:#fff}.box{position:absolute;top:30px;left:60px;width:110px;height:70px;background:#22c3a6;color:#fff;border-radius:10px;display:grid;place-items:center;font-size:14px}.t{position:absolute;top:6px;left:80px;color:#7c5cff}.l{position:absolute;top:58px;left:-2px;color:#7c5cff;font-size:10px}.r{position:absolute;top:58px;right:10px;color:#aaa}.b{position:absolute;bottom:8px;left:80px;color:#aaa}",
+          "caption": "top pushes down from the top edge; left pushes right from the left edge."
+        },
+        {
+          "kind": "table",
+          "heading": "What the offsets measure from",
+          "columns": ["position", "top: 10px means"],
+          "rows": [
+            ["static", "nothing, offsets are ignored"],
+            ["relative", "10px down from its normal spot"],
+            ["absolute", "10px below the top of the nearest positioned ancestor"],
+            ["fixed", "10px below the top of the screen"],
+            ["sticky", "stick when it gets 10px from the top of the scroll box"]
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "Stretch with opposite offsets",
+          "html": "<div class=\"photo\">\n  🏔️\n  <div class=\"caption\">Manali, by Meera</div>\n</div>",
+          "css": "body { font-family: system-ui; }\n.photo {\n  position: relative;\n  height: 150px;\n  font-size: 70px;\n  text-align: center;\n  background: #d8ecff;\n}\n.caption {\n  position: absolute;\n  left: 0;\n  right: 0;\n  bottom: 0;\n  font-size: 14px;\n  padding: 8px;\n  background: #0008;\n  color: white;\n}",
+          "explain": "Setting both left: 0 and right: 0 stretches the caption across the full width, with no width needed. bottom: 0 sits it on the bottom edge.",
+          "notes": [
+            { "line": 3, "text": "the caption, stretched across the bottom" }
+          ]
+        },
+        {
+          "kind": "compare",
+          "heading": "Four lines or one",
+          "left": { "label": "Longhand", "code": ".overlay {\n  position: absolute;\n  top: 0;\n  right: 0;\n  bottom: 0;\n  left: 0;\n}", "note": "Clear, but long." },
+          "right": { "label": "inset shorthand", "code": ".overlay {\n  position: absolute;\n  inset: 0;\n}", "note": "Same result. inset follows the margin order: top, right, bottom, left." }
+        },
+        {
+          "kind": "note",
+          "tone": "tip",
+          "text": "Negative offsets are allowed. top: -10px pulls a badge 10px above its parent's edge, a neat trick for notification dots."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": ".tip {\n  position: absolute;\n  top: 0;\n  bottom: 0;\n  height: 40px;\n}",
+          "right": ".tip {\n  position: absolute;\n  top: 0;\n  height: 40px;\n}",
+          "why": "Setting top, bottom and a height fights itself; bottom gets ignored. Use top + height, or top + bottom to stretch, not all three."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "What does inset: 0 do on an absolute box?",
+          "options": ["Removes its padding", "Stretches it to cover its anchor completely", "Centres its text", "Hides it"],
+          "answer": 1,
+          "explain": "inset: 0 is top, right, bottom and left all 0, so it fills the anchor."
+        },
+        {
+          "question": "On a relative box, what does left: 20px do?",
+          "options": ["Moves it 20px to the left", "Moves it 20px to the right", "Sets its width to 20px", "Nothing"],
+          "answer": 1,
+          "explain": "It pushes the box 20px away from its left side, which moves it right."
+        }
+      ],
+      "tryIt": {
+        "task": "Make the dark overlay cover the whole card using inset. Then change it to cover only the bottom half (hint: top: 50%).",
+        "html": "<div class=\"card\">Ravi's cricket team 🏏\n  <div class=\"overlay\"></div>\n</div>",
+        "css": ".card {\n  position: relative;\n  height: 140px;\n  padding: 16px;\n  background: #ffe7a8;\n  font: 18px system-ui;\n}\n.overlay {\n  position: absolute;\n  background: #0005;\n}"
+      },
+      "remember": "position picks the room; top, right, bottom, left give the steps.",
+      "related": ["css-position-static-relative", "css-position-fixed-absolute", "css-z-index"]
+    },
+    {
+      "id": "css-z-index",
+      "title": "z-index: who sits on top",
+      "covers": ["CSS Z-index"],
+      "level": "intermediate",
+      "minutes": 8,
+      "intro": "When positioned boxes overlap, z-index decides which one is in front. Higher numbers come forward, lower numbers go back. It only works on positioned elements (and on flex and grid children).",
+      "analogy": {
+        "icon": "📄",
+        "title": "Sheets of paper on a desk",
+        "text": "Imagine each box is a sheet of paper on your desk. z-index is the order in the pile: sheet 3 lies on top of sheet 2, which lies on top of sheet 1. Without numbers, the sheet you put down last ends up on top."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "Stacked sheets",
+          "html": "<div class='desk'><div class='s s1'>z-index: 1</div><div class='s s2'>z-index: 2</div><div class='s s3'>z-index: 3</div><span class='eye'>👀 you look from here, the z-axis points at you</span></div>",
+          "css": "body{margin:0;font:600 13px ui-monospace,monospace;display:grid;place-items:center;height:100vh;background:#faf8ff}.desk{position:relative;width:360px;height:190px}.s{position:absolute;width:150px;height:90px;border-radius:12px;padding:10px;color:#fff;box-shadow:0 6px 16px #0003}.s1{left:20px;top:10px;background:#7c5cff;z-index:1}.s2{left:90px;top:45px;background:#22c3a6;z-index:2}.s3{left:160px;top:80px;background:#ff6b8b;z-index:3}.eye{position:absolute;bottom:-6px;left:0;font:12px system-ui;color:#777}",
+          "caption": "The higher the z-index, the closer the sheet is to you."
+        },
+        {
+          "kind": "example",
+          "heading": "Bring a card to the front",
+          "html": "<div class=\"card a\">Asha</div>\n<div class=\"card b\">Ravi</div>\n<div class=\"card c\">Meera</div>",
+          "css": "body { font-family: system-ui; }\n.card {\n  position: absolute;\n  width: 120px;\n  height: 80px;\n  padding: 10px;\n  color: white;\n  border-radius: 10px;\n}\n.a { left: 20px; top: 20px; background: #7c5cff; z-index: 3; }\n.b { left: 70px; top: 50px; background: #22c3a6; }\n.c { left: 120px; top: 80px; background: #ff6b8b; }",
+          "explain": "Normally Meera (last in the HTML) would be on top. Giving Asha z-index: 3 brings her to the front of the pile.",
+          "notes": [
+            { "line": 1, "text": "first in HTML, but z-index lifts it" },
+            { "line": 3, "text": "last in HTML, would be on top by default" }
+          ],
+          "height": 200
+        },
+        {
+          "kind": "steps",
+          "heading": "How the browser decides who's in front",
+          "items": [
+            { "label": "Is it positioned (or a flex/grid child)?", "detail": "If not, z-index is ignored." },
+            { "label": "Compare z-index numbers", "detail": "Bigger is closer to you. Negative values go behind." },
+            { "label": "Same number or none?", "detail": "The one that comes later in the HTML is on top." },
+            { "label": "Check the parents", "detail": "Children can't escape their parent's layer (see the stacking context note)." }
+          ]
+        },
+        {
+          "kind": "text",
+          "heading": "Stacking contexts: a pile inside a folder",
+          "body": "A parent with a z-index (and a position), or with opacity below 1, or a transform, creates a stacking context. Think of it as a folder: its children are sorted inside the folder, but the whole folder sits at one level in the bigger pile.\n\nSo a child with `z-index: 9999` still can't climb above a different folder that sits higher. When z-index seems to do nothing, check the parents."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "Somewhere out there is a website with z-index: 999999999 on a popup, fighting another popup with z-index: 9999999999. Use small, planned numbers like 1, 10, 100 and keep the peace."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": ".popup { z-index: 100; }",
+          "right": ".popup { position: relative; z-index: 100; }",
+          "why": "z-index has no effect on static elements. Give it a position (or make it a flex/grid child)."
+        },
+        {
+          "wrong": ".menu { z-index: 9999; }\n/* still under the header */",
+          "right": ".nav-wrapper { position: relative; z-index: 10; }\n.menu { z-index: 1; }",
+          "why": "The menu was trapped inside a parent's stacking context. Raise the parent instead."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Two overlapping positioned boxes have no z-index. Which is on top?",
+          "options": ["The first in the HTML", "The last in the HTML", "The bigger one", "Random"],
+          "answer": 1,
+          "explain": "With equal z-index, later elements are painted on top."
+        },
+        {
+          "question": "Why might z-index: 50 do nothing?",
+          "code": ".tag { z-index: 50; }",
+          "options": ["50 is too small", "The element is position: static", "z-index needs px", "It needs !important"],
+          "answer": 1,
+          "explain": "z-index only works on positioned elements and flex/grid items."
+        }
+      ],
+      "tryIt": {
+        "task": "Put the amber card on top of both others, then send the purple one behind everything with z-index: -1.",
+        "html": "<div class=\"box p\">purple</div>\n<div class=\"box a\">amber</div>\n<div class=\"box t\">teal</div>",
+        "css": ".box { position: absolute; width: 110px; height: 70px; padding: 8px; font-family: system-ui; border-radius: 10px; }\n.p { left: 10px; top: 10px; background: #c9b8ff; }\n.a { left: 60px; top: 40px; background: #ffd27a; }\n.t { left: 110px; top: 70px; background: #9ee8d9; }"
+      },
+      "remember": "z-index is the order of the paper pile, and only positioned sheets get a number.",
+      "related": ["css-position-static-relative", "css-position-fixed-absolute", "css-opacity"]
+    }
+  ]
+}

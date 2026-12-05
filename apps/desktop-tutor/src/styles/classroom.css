@@ -469,3 +469,47 @@
 .b-card strong { font-size: 25px; }
 .b-card p { font-size: 20px; }
 .b-cards.n2 .b-card p, .b-cards.n3 .b-card p { font-size: 22px; }
+
+/* class over: the Code Lab opens by itself */
+.auto-continue { display: inline-flex; align-items: center; justify-content: center; gap: 8px; margin: 2px 0 12px; color: #6b6585; font-size: 13.5px; }
+.auto-ring { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: conic-gradient(#7c5cf0 var(--p), #e9e5f8 0); color: #3b2f6b; font-size: 12px; font-weight: 700; position: relative; }
+.auto-ring::before { content: ''; position: absolute; inset: 3px; border-radius: 50%; background: #fff; z-index: 0; }
+.auto-ring { isolation: isolate; }
+.auto-ring::before { z-index: -1; }
+.link-btn.inline { display: inline; padding: 0; border: 0; background: none; color: #6d3df5; font-weight: 600; cursor: pointer; }
+
+/* ---------- questions the student answers on the board ---------- */
+.b-quiz.pickable .b-options li { padding: 0; border-color: rgba(255, 255, 255, 0.28); }
+.b-quiz .b-options li > button { display: flex; align-items: center; gap: 14px; width: 100%; height: 100%; padding: 14px 18px; border: 0; border-radius: 14px; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.b-quiz .b-options li > button > span { display: grid; place-items: center; flex: none; width: 36px; height: 36px; border-radius: 50%; background: rgba(255, 255, 255, 0.12); font-weight: 800; }
+.b-quiz.pickable .b-options li:hover { border-color: #fde68a; background: rgba(253, 230, 138, 0.12); transform: translateY(-2px); }
+.b-quiz.waiting .b-options li { animation: ask-pulse 1.6s ease-in-out infinite; }
+.b-quiz.waiting .b-options li:nth-child(2) { animation-delay: 0.2s; }
+.b-quiz.waiting .b-options li:nth-child(3) { animation-delay: 0.4s; }
+.b-quiz.waiting .b-options li:nth-child(4) { animation-delay: 0.6s; }
+@keyframes ask-pulse { 50% { border-color: rgba(253, 230, 138, 0.7); box-shadow: 0 0 18px rgba(253, 230, 138, 0.25); } }
+.b-options li.picked-wrong { border-color: #fca5a5; background: rgba(252, 165, 165, 0.14); opacity: 1; }
+.b-options li.picked-wrong > span { background: #fca5a5; color: #7f1d1d; }
+.b-options li b { margin-left: auto; font-size: 22px; }
+.b-q-code { margin: -6px 0 0; padding: 12px 16px; border-radius: 12px; background: rgba(0, 0, 0, 0.28); color: #fef9c3; font: 18px/1.45 var(--mono); white-space: pre-wrap; }
+.captions.ask-hint { background: rgba(253, 230, 138, 0.95); color: #422006; font-weight: 700; }
+
+/* Topic classes: a drawn picture, and a reference table, on the board */
+.b-visual { display: flex; flex-direction: column; align-items: center; gap: 6px; height: 100%; }
+.b-visual-frame { position: relative; width: 900px; height: 350px; border-radius: 18px; overflow: hidden; background: #fff; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3); animation: chalk-in 0.5s ease both; }
+.b-visual-frame iframe { position: absolute; top: 0; left: 0; width: 600px; height: 233px; border: 0; transform: scale(1.5); transform-origin: 0 0; }
+.b-table { width: 100%; border-collapse: separate; border-spacing: 0 6px; font-size: 20px; color: #f5f3ff; }
+.b-table th { padding: 6px 14px; text-align: left; color: #fde68a; font-size: 16px; text-transform: uppercase; letter-spacing: 0.06em; }
+.b-table td { padding: 10px 14px; background: rgba(255, 255, 255, 0.06); border-top: 2px solid transparent; border-bottom: 2px solid transparent; transition: all 0.35s; }
+.b-table td:first-child { border-radius: 12px 0 0 12px; }
+.b-table td:last-child { border-radius: 0 12px 12px 0; }
+.b-table td code { color: #a7f3d0; font-family: var(--mono); font-size: 0.95em; }
+.b-table tr { animation: chalk-in 0.4s ease both; }
+.b-table tr.on td { background: rgba(253, 230, 138, 0.14); border-color: rgba(253, 230, 138, 0.6); }
+
+/* One analogy alone: a big, centred card instead of a small one in a grid */
+.b-cards.n1 { max-width: 780px; margin: 10px auto 0; }
+.b-cards.n1 .b-card { align-items: center; text-align: center; padding: 30px 36px; gap: 10px; }
+.b-cards.n1 .b-emoji { font-size: 76px; }
+.b-cards.n1 .b-card strong { font-size: 30px; }
+.b-cards.n1 .b-card p { font-size: 23px; line-height: 1.5; }

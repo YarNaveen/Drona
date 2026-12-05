@@ -1,0 +1,323 @@
+{
+  "subject": "html",
+  "id": "html-semantics-chapter",
+  "title": "HTML Semantics, Dialog & Details",
+  "order": 20,
+  "blurb": "Tags that say what things mean, plus two built-in widgets: pop-up dialogs and open-and-close boxes.",
+  "topics": [
+    {
+      "id": "html-semantics",
+      "title": "Semantic elements: tags that mean something",
+      "covers": ["HTML Semantics"],
+      "level": "beginner",
+      "minutes": 9,
+      "day": 5,
+      "intro": "A semantic element is a tag whose name tells you what is inside it: `<nav>` holds navigation, `<article>` holds an article, `<time>` holds a date. A `<div>` tells you nothing. Using meaningful tags helps screen readers, search engines and the next developer who reads your code, and it costs you nothing.",
+      "analogy": {
+        "icon": "🏷️",
+        "title": "Labelled jars in the kitchen",
+        "text": "Ten identical steel jars and you have to open each one to find the sugar. Label them 'sugar', 'salt', 'dal' and anyone can find things at a glance. Divs are unlabelled jars; semantic tags are labelled ones."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "Same page, two ways",
+          "html": "<div class='row'><div class='side'><div class='t bad'>div soup</div><div class='b g'>&lt;div&gt;</div><div class='b g'>&lt;div&gt;</div><div class='b g'>&lt;div&gt;<div class='b g in'>&lt;div&gt;</div></div><div class='b g'>&lt;div&gt;</div></div><div class='arrow'>▶</div><div class='side'><div class='t good'>semantic</div><div class='b h'>&lt;header&gt;</div><div class='b n'>&lt;nav&gt;</div><div class='b m'>&lt;main&gt;<div class='b a in'>&lt;article&gt;</div></div><div class='b f'>&lt;footer&gt;</div></div></div>",
+          "css": "body{margin:0;font:12px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.row{display:flex;gap:14px;align-items:center}.side{width:150px;display:grid;gap:5px;background:#fff;padding:10px;border-radius:14px;box-shadow:0 4px 16px #7c5cff22}.t{font-weight:700;text-align:center;margin-bottom:2px}.bad{color:#d03b62}.good{color:#0f8a74}.b{border-radius:8px;padding:7px;font:600 11px ui-monospace,monospace}.g{background:#ececf4;color:#777}.in{margin-top:5px;background:#fff;border:2px dashed #ccc}.h{background:#efe9ff;color:#5b3fd6}.n{background:#d8f7f0;color:#0f8a74}.m{background:#fff4dc;color:#a86a00}.a{border-color:#ffb547;color:#a86a00}.f{background:#ffe3ea;color:#d03b62}.arrow{font-size:22px;color:#7c5cff}",
+          "caption": "Both look identical on screen. Only the right one tells the browser what each part is.",
+          "height": 260
+        },
+        {
+          "kind": "example",
+          "heading": "A blog post built with semantic tags",
+          "html": "<article>\n  <header>\n    <h2>My first cricket match</h2>\n    <p>By Kabir · <time datetime=\"2026-11-02\">2 Nov 2026</time></p>\n  </header>\n  <p>I was so nervous I forgot which end to bat from.</p>\n  <figure>\n    <div class=\"pic\">🏏</div>\n    <figcaption>My lucky bat</figcaption>\n  </figure>\n  <footer>Tags: cricket, school</footer>\n</article>",
+          "css": "body { font-family: system-ui; }\narticle { border: 2px solid #efe9ff; border-radius: 12px; padding: 12px 16px; }\nheader p, footer { color: #666; font-size: 13px; }\n.pic { font-size: 40px; }\nfigure { margin: 0; }\nfigcaption { font-size: 13px; color: #7c5cff; }",
+          "explain": "An article can have its own header and footer. time gives a machine-readable date, and figure with figcaption ties a picture to its caption.",
+          "notes": [
+            { "line": 1, "text": "article: a piece that stands on its own" },
+            { "line": 4, "text": "time: datetime is for machines" },
+            { "line": 7, "text": "figure + figcaption: picture and its label" }
+          ]
+        },
+        {
+          "kind": "table",
+          "heading": "Semantic elements you'll use",
+          "columns": ["Tag", "Use it for"],
+          "rows": [
+            ["<header>", "intro area of the page or of an article"],
+            ["<nav>", "a block of main navigation links"],
+            ["<main>", "the main content, once per page"],
+            ["<section>", "a themed group with a heading"],
+            ["<article>", "self-contained content: post, comment, product card"],
+            ["<aside>", "side content: tips, related links"],
+            ["<footer>", "closing info of the page or an article"],
+            ["<figure> / <figcaption>", "an image, chart or code with its caption"],
+            ["<time>", "a date or time"],
+            ["<mark>", "highlighted text"]
+          ]
+        },
+        {
+          "kind": "compare",
+          "heading": "section or article?",
+          "left": { "label": "<section>", "code": "<section>\n  <h2>Our courses</h2>\n  ...\n</section>", "note": "A chapter of this page. Makes sense as part of the whole." },
+          "right": { "label": "<article>", "code": "<article>\n  <h2>Learn HTML in 30 days</h2>\n  ...\n</article>", "note": "Could be copied to another site and still make sense on its own." }
+        },
+        {
+          "kind": "text",
+          "heading": "Who benefits?",
+          "body": "Screen readers let users jump straight to the nav or the main content, because they can find those tags.\n\nSearch engines understand which part is the real content and which part is the menu repeated on every page.\n\nYou and your team can read the code months later and know instantly what each block is, without hunting through class names."
+        },
+        {
+          "kind": "note",
+          "tone": "tip",
+          "text": "Rule of thumb: if you can name what a box is (a menu, a post, a footer), there's probably a tag for it. Use div only when the box is purely for styling."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "'Semantic' comes from a Greek word for 'meaning'. So semantic HTML is just HTML that means what it says. Fancy word, simple idea."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "<div class=\"nav\">\n  <a href=\"/\">Home</a>\n</div>",
+          "right": "<nav>\n  <a href=\"/\">Home</a>\n</nav>",
+          "why": "A class name means nothing to a screen reader. The nav tag lets users jump straight to your menu."
+        },
+        {
+          "wrong": "<section>\n  <p>Just a wrapper for styling</p>\n</section>",
+          "right": "<div class=\"wrapper\">\n  <p>Just a wrapper for styling</p>\n</div>",
+          "why": "section means 'a themed part with a heading'. If a box is only there for CSS, a div is the honest choice."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Which tag fits a single product card that would make sense on its own?",
+          "options": ["<section>", "<article>", "<aside>", "<div>"],
+          "answer": 1,
+          "explain": "An article is self-contained: it still makes sense if you lift it out of the page."
+        },
+        {
+          "question": "Why use <nav> instead of <div class=\"nav\">?",
+          "options": ["It looks different", "It loads faster", "Browsers and screen readers know it's navigation", "div can't hold links"],
+          "answer": 2,
+          "explain": "They look the same. The difference is meaning, which assistive tech and search engines use."
+        }
+      ],
+      "tryIt": {
+        "task": "Replace the divs with the right semantic tags: header, nav, main, article and footer. The page should look the same.",
+        "html": "<div class=\"top\">Priya's Recipes</div>\n<div class=\"menu\">Home · Sweets · Snacks</div>\n<div class=\"content\">\n  <div class=\"post\">\n    <h2>Coconut ladoo</h2>\n    <p>Three ingredients, ten minutes.</p>\n  </div>\n</div>\n<div class=\"bottom\">Made with love in Kochi</div>",
+        "css": "body { font-family: system-ui; }\n.top, header { font-weight: bold; font-size: 20px; color: #7c5cff; }\n.post, article { background: #fff4dc; padding: 10px; border-radius: 8px; }"
+      },
+      "remember": "Use the tag that says what it is; keep div for boxes that are only there for looks.",
+      "related": ["html-layout", "html-block-inline", "html-seo"]
+    },
+    {
+      "id": "html-dialog",
+      "title": "The dialog element: pop-ups built in",
+      "covers": ["HTML Dialog"],
+      "level": "intermediate",
+      "minutes": 9,
+      "intro": "`<dialog>` is a ready-made pop-up box. Open it as a modal and the browser dims the page behind it, traps the keyboard focus inside, and closes it when the user presses Escape. Before dialog existed, people wrote hundreds of lines of JavaScript to get this right.",
+      "analogy": {
+        "icon": "🙋",
+        "title": "The teacher calling you to the desk",
+        "text": "When the teacher calls you to the desk, the rest of the class pauses. You deal with the teacher, then go back to your seat. A modal dialog does that: everything else waits until you answer and close it."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "What showModal() gives you",
+          "html": "<div class='screen'><div class='page'><div class='l'></div><div class='l'></div><div class='l s'></div></div><div class='back'>::backdrop dims the page</div><div class='dlg'><b>&lt;dialog&gt;</b><p>Save your work?</p><div class='btns'><span class='no'>Cancel</span><span class='yes'>Save</span></div></div></div>",
+          "css": "body{margin:0;font:12px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.screen{position:relative;width:320px;height:200px;border:3px solid #333;border-radius:14px;overflow:hidden;background:#fff}.page{padding:16px;display:grid;gap:10px}.l{height:12px;background:#d8f7f0;border-radius:6px}.s{width:60%}.back{position:absolute;inset:0;background:#1e123c88;color:#fff;font:600 11px ui-monospace,monospace;padding:8px}.dlg{position:absolute;left:50%;top:55%;transform:translate(-50%,-50%);background:#fff;border-radius:12px;padding:12px 16px;width:170px;box-shadow:0 8px 24px #0005;border:3px solid #7c5cff}.dlg b{font:700 12px ui-monospace,monospace;color:#7c5cff}.dlg p{margin:6px 0 10px}.btns{display:flex;gap:6px;justify-content:flex-end}.btns span{padding:4px 10px;border-radius:6px}.no{background:#eee}.yes{background:#7c5cff;color:#fff}",
+          "caption": "A modal dialog sits on top, the page behind is dimmed and can't be clicked until the dialog closes."
+        },
+        {
+          "kind": "example",
+          "heading": "Open and close a dialog",
+          "html": "<button id=\"open\">Delete photo</button>\n\n<dialog id=\"box\">\n  <p>Delete Asha's photo for ever?</p>\n  <form method=\"dialog\">\n    <button value=\"no\">Cancel</button>\n    <button value=\"yes\">Delete</button>\n  </form>\n</dialog>",
+          "css": "body { font-family: system-ui; }\ndialog { border: none; border-radius: 12px; padding: 16px 20px; }\ndialog::backdrop { background: rgb(30 18 60 / 0.5); }\nbutton { padding: 6px 12px; border-radius: 6px; border: 1px solid #ccc; }",
+          "js": "const box = document.querySelector('#box');\ndocument.querySelector('#open').addEventListener('click', () => {\n  box.showModal();\n});\nbox.addEventListener('close', () => {\n  console.log('You chose:', box.returnValue);\n});",
+          "explain": "showModal() opens it as a modal. A form with method=\"dialog\" closes the dialog when any of its buttons is pressed, and the button's value lands in returnValue. Press Escape and it closes too.",
+          "notes": [
+            { "line": 3, "text": "Hidden until opened" },
+            { "line": 5, "text": "method=\"dialog\": buttons close it, no page reload" },
+            { "line": 7, "text": "This value becomes box.returnValue" }
+          ],
+          "height": 240
+        },
+        {
+          "kind": "table",
+          "heading": "Dialog controls",
+          "columns": ["Code", "What it does"],
+          "rows": [
+            ["<dialog open>", "shown on the page as a normal (non-modal) box"],
+            ["dialog.show()", "opens it without blocking the page"],
+            ["dialog.showModal()", "opens it on top, dims the page, Escape closes"],
+            ["dialog.close('ok')", "closes it; 'ok' becomes returnValue"],
+            ["<form method=\"dialog\">", "any submit button inside closes the dialog"],
+            ["dialog::backdrop", "CSS for the dim layer behind a modal"],
+            ["close event", "fires whenever the dialog closes"]
+          ]
+        },
+        {
+          "kind": "compare",
+          "heading": "show() vs showModal()",
+          "left": { "label": "show()", "code": "box.show();", "note": "Like a sticky note on the page. Everything else stays clickable." },
+          "right": { "label": "showModal()", "code": "box.showModal();", "note": "Pauses the page. Backdrop, focus trap and Escape-to-close included." }
+        },
+        {
+          "kind": "note",
+          "tone": "warn",
+          "text": "Don't add the open attribute and then call showModal(): showModal on an already-open dialog throws an error. Leave open off and let the script open it."
+        },
+        {
+          "kind": "note",
+          "tone": "tip",
+          "text": "Use modals sparingly: for questions that really need an answer now (confirm delete, sign in). Nobody likes a pop-up that appears just to say hello."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "The old way of building a pop-up took a library, a dark overlay div, keyboard traps and a prayer. Now it's one tag and one line of JavaScript."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "<div class=\"popup\" style=\"position:fixed\">...</div>",
+          "right": "<dialog id=\"popup\">...</dialog>\n<!-- popup.showModal() -->",
+          "why": "A homemade div pop-up doesn't trap focus or close on Escape, and screen readers don't know it's a dialog. The real tag does all of that."
+        },
+        {
+          "wrong": "<form>\n  <button>Close</button>\n</form>",
+          "right": "<form method=\"dialog\">\n  <button>Close</button>\n</form>",
+          "why": "A normal form submits and reloads the page. method=\"dialog\" just closes the dialog."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Which method opens a dialog that dims and blocks the rest of the page?",
+          "options": ["show()", "open()", "showModal()", "display()"],
+          "answer": 2,
+          "explain": "showModal() makes it modal, with a backdrop and focus kept inside."
+        },
+        {
+          "question": "What does ::backdrop style?",
+          "options": ["The dialog's border", "The dim layer behind a modal dialog", "The page background always", "The buttons inside"],
+          "answer": 1,
+          "explain": "::backdrop is the layer between the modal and the page, usually a see-through dark colour."
+        }
+      ],
+      "tryIt": {
+        "task": "Make the backdrop purple-ish and add a third button 'Maybe later' with value 'later'. Check the console to see which button you pressed.",
+        "html": "<button id=\"open\">Join the club</button>\n\n<dialog id=\"box\">\n  <p>Join Ravi's book club?</p>\n  <form method=\"dialog\">\n    <button value=\"no\">No</button>\n    <button value=\"yes\">Yes!</button>\n  </form>\n</dialog>",
+        "css": "body { font-family: system-ui; }\ndialog { border: none; border-radius: 12px; }\ndialog::backdrop { background: rgb(0 0 0 / 0.4); }",
+        "js": "const box = document.querySelector('#box');\ndocument.querySelector('#open').addEventListener('click', () => box.showModal());\nbox.addEventListener('close', () => console.log('Answer:', box.returnValue));"
+      },
+      "remember": "dialog + showModal() = a proper pop-up; form method=\"dialog\" closes it.",
+      "related": ["html-details", "html-buttons", "html-javascript"]
+    },
+    {
+      "id": "html-details",
+      "title": "Details and summary: open-and-close boxes",
+      "covers": ["HTML Details"],
+      "level": "beginner",
+      "minutes": 7,
+      "intro": "`<details>` makes a box that opens and closes when you click it, with no JavaScript at all. The `<summary>` inside is the always-visible label; everything else stays hidden until the user clicks. Perfect for FAQs, spoilers and 'show more' sections.",
+      "analogy": {
+        "icon": "📦",
+        "title": "A gift box with a label",
+        "text": "The label on top tells you what's inside. Lift the lid and you see the gift; close it and the label is all that shows. summary is the label, the rest of details is the gift."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "Closed and open",
+          "html": "<div class='row'><div class='col'><div class='t'>closed</div><div class='d'><div class='s'>▶ &lt;summary&gt; What is HTML?</div></div></div><div class='col'><div class='t'>open</div><div class='d'><div class='s'>▼ &lt;summary&gt; What is HTML?</div><div class='body'>The rest of &lt;details&gt;: the hidden answer appears here.</div></div></div></div>",
+          "css": "body{margin:0;font:12px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.row{display:flex;gap:16px;align-items:flex-start}.col{width:180px}.t{font-weight:700;color:#7c5cff;margin-bottom:6px;text-align:center}.d{background:#fff;border:2px solid #7c5cff;border-radius:12px;overflow:hidden}.s{padding:10px;font:600 11px ui-monospace,monospace;background:#efe9ff;color:#5b3fd6}.body{padding:10px;background:#fff4dc;color:#7a5200}",
+          "caption": "Click the summary to toggle. The browser draws the little triangle for you."
+        },
+        {
+          "kind": "example",
+          "heading": "A simple FAQ",
+          "html": "<details>\n  <summary>Do I need to install anything?</summary>\n  <p>No. A browser and a text editor are enough.</p>\n</details>\n\n<details open>\n  <summary>Is it free?</summary>\n  <p>Yes, completely free.</p>\n</details>",
+          "css": "body { font-family: system-ui; }\ndetails { border: 1px solid #ddd; border-radius: 8px; padding: 8px 12px; margin-bottom: 8px; }\nsummary { cursor: pointer; font-weight: 600; }\ndetails[open] { background: #faf8ff; }",
+          "explain": "Click a question to open or close it. The open attribute makes the second one start opened.",
+          "notes": [
+            { "line": 2, "text": "summary: always visible, clickable" },
+            { "line": 6, "text": "open: starts expanded" }
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "An accordion: only one open at a time",
+          "html": "<details name=\"day\">\n  <summary>Monday</summary>\n  <p>Maths and art.</p>\n</details>\n<details name=\"day\">\n  <summary>Tuesday</summary>\n  <p>Science and PT.</p>\n</details>\n<details name=\"day\">\n  <summary>Wednesday</summary>\n  <p>English and music.</p>\n</details>",
+          "css": "body { font-family: system-ui; }\ndetails { border-bottom: 1px solid #ddd; padding: 8px 4px; }\nsummary { cursor: pointer; font-weight: 600; color: #0f8a74; }",
+          "explain": "Give several details the same name and they become a group: opening one closes the others. This works in modern browsers; older ones simply let several stay open."
+        },
+        {
+          "kind": "table",
+          "heading": "Details at a glance",
+          "columns": ["Piece", "What it does"],
+          "rows": [
+            ["<details>", "the box that opens and closes"],
+            ["<summary>", "the visible, clickable label (first child of details)"],
+            ["open attribute", "present = shown open; the browser adds/removes it as you click"],
+            ["name attribute", "same name on several details = only one open at a time"],
+            ["details[open] in CSS", "style the box only while it's open"],
+            ["toggle event", "fires in JS whenever it opens or closes"]
+          ]
+        },
+        {
+          "kind": "compare",
+          "heading": "Homemade toggle vs details",
+          "left": { "label": "Div + JavaScript", "code": "<div class=\"q\" onclick=\"...\">Question</div>\n<div class=\"a\" hidden>Answer</div>", "note": "Needs a script, and keyboard users may not be able to open it." },
+          "right": { "label": "details + summary", "code": "<details>\n  <summary>Question</summary>\n  Answer\n</details>", "note": "No script, works with keyboard and screen readers out of the box." }
+        },
+        {
+          "kind": "note",
+          "tone": "tip",
+          "text": "Text hidden inside a closed details is still found by the browser's Find (Ctrl+F) in modern browsers, and it opens automatically when matched."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "Great for spoilers. 'Who wins the match?' Click only if you've watched the highlights, Arjun."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "<details>\n  <p>Answer</p>\n  <summary>Question</summary>\n</details>",
+          "right": "<details>\n  <summary>Question</summary>\n  <p>Answer</p>\n</details>",
+          "why": "summary must be the first child of details, or the browser ignores it and shows a default 'Details' label."
+        },
+        {
+          "wrong": "<details open=\"false\">",
+          "right": "<details>",
+          "why": "open is a yes/no attribute: if it's there at all, the box is open, even with the value \"false\". Remove it to start closed."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Which element is the always-visible label of a details box?",
+          "options": ["<label>", "<legend>", "<summary>", "<caption>"],
+          "answer": 2,
+          "explain": "summary is the clickable heading; the rest of details is hidden until opened."
+        },
+        {
+          "question": "How do you make several details work as an accordion (one open at a time)?",
+          "options": ["Wrap them in <ul>", "Give them the same name attribute", "Add open to all of them", "You need JavaScript"],
+          "answer": 1,
+          "explain": "details elements sharing a name form a group: opening one closes the rest."
+        }
+      ],
+      "tryIt": {
+        "task": "Add a third question, then give all three the same name so only one opens at a time. Style details[open] with a light purple background.",
+        "html": "<details>\n  <summary>Where is the class?</summary>\n  <p>Room 12, second floor.</p>\n</details>\n<details>\n  <summary>What time?</summary>\n  <p>4 pm, every Saturday.</p>\n</details>",
+        "css": "body { font-family: system-ui; }\ndetails { border: 1px solid #ddd; border-radius: 8px; padding: 8px 12px; margin-bottom: 8px; }\nsummary { cursor: pointer; font-weight: 600; }"
+      },
+      "remember": "details opens and closes; summary is its label; same name makes an accordion.",
+      "related": ["html-dialog", "html-semantics", "html-lists-description"]
+    }
+  ]
+}

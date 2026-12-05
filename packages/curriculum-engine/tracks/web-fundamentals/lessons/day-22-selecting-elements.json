@@ -74,7 +74,7 @@
         "kind": "live",
         "heading": "querySelectorAll finds them all",
         "language": "js",
-        "code": "const skills = document.querySelectorAll(\".skills li\");\nfor (const skill of skills) {\n  skill.classList.add(\"highlight\");\n}",
+        "code": "const skillItems = document.querySelectorAll(\".skills li\");\nfor (const skill of skillItems) {\n  skill.classList.add(\"highlight\");\n}",
         "preview": "<style>body{font:15px system-ui,sans-serif;margin:0;padding:16px;background:#faf9ff;color:#1c1830}button{font:inherit;padding:8px 14px;border:0;border-radius:8px;background:#6d28d9;color:#fff;cursor:pointer}h1,h2,h3{margin:0 0 8px;color:#6d28d9}.skills{display:flex;gap:8px;padding:0;list-style:none}.skills li{padding:6px 12px;border-radius:999px;background:#fff;border:1px solid #ddd6fe;transition:.3s}.highlight{background:#ede9fe!important;color:#4c1d95;font-weight:700;transform:scale(1.08)}</style><h3>Skills</h3><ul class=\"skills\"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Git</li></ul><button id=\"run\">Highlight them all</button><script>document.querySelector(\"#run\").addEventListener(\"click\",function(){const skills=document.querySelectorAll(\".skills li\");for(const skill of skills){skill.classList.add(\"highlight\");}});</script>",
         "notes": [
           {
@@ -186,7 +186,7 @@
         "kind": "code",
         "heading": "Today's JavaScript, line by line",
         "language": "js",
-        "code": "const heading = document.querySelector(\"h1\");\nheading.innerHTML =\n  `Hi, I'm <span class=\"highlight\">Asha</span>`;\n\nconst skills = document.querySelectorAll(\".skills li\");\nfor (const skill of skills) {\n  skill.classList.add(\"highlight\");\n}\n\nconst intro = document.querySelector(\".intro\");\nintro.style.fontStyle = \"italic\";",
+        "code": "const heading = document.querySelector(\"h1\");\nheading.innerHTML =\n  `Hi, I'm <span class=\"highlight\">Asha</span>`;\n\nconst skillItems = document.querySelectorAll(\".skills li\");\nfor (const skill of skillItems) {\n  skill.classList.add(\"highlight\");\n}\n\nconst intro = document.querySelector(\".intro\");\nintro.style.fontStyle = \"italic\";",
         "notes": [
           {
             "line": 1,
@@ -281,26 +281,26 @@
     {
       "stepId": "select-skills",
       "title": "Grab every skill",
-      "instruction": "Leave an empty line, then add: const skills = document.querySelectorAll(\".skills li\");",
+      "instruction": "Leave an empty line, then add: const skillItems = document.querySelectorAll(\".skills li\"); (not skills: your skills array from Day 18 already uses that name).",
       "targetApp": "vscode",
       "file": "script.js",
-      "expectedCode": "const skills = document.querySelectorAll(\".skills li\");",
+      "expectedCode": "const skillItems = document.querySelectorAll(\".skills li\");",
       "whyTitle": "What does \".skills li\" mean?",
       "whyExplanation": "It is a CSS selector: every li that lives inside something with the class skills. querySelectorAll returns all of them as a list called a NodeList.",
       "check": {
         "kind": "contains",
         "file": "script.js",
         "pattern": "querySelectorAll\\(\\s*['\"`]\\.skills\\s+li['\"`]\\s*\\)",
-        "hint": "Use document.querySelectorAll(\".skills li\") and store it in const skills."
+        "hint": "Use document.querySelectorAll(\".skills li\") and store it in const skillItems."
       }
     },
     {
       "stepId": "highlight-skills",
       "title": "Light up each skill",
-      "instruction": "Loop over skills with for...of and add the highlight class to each one.",
+      "instruction": "Loop over skillItems with for...of and add the highlight class to each one.",
       "targetApp": "vscode",
       "file": "script.js",
-      "expectedCode": "for (const skill of skills) {\n  skill.classList.add(\"highlight\");\n}",
+      "expectedCode": "for (const skill of skillItems) {\n  skill.classList.add(\"highlight\");\n}",
       "whyTitle": "Why not skills.classList.add?",
       "whyExplanation": "skills is a list, not a single element, and lists do not have a classList. Each element in it does, so we visit them one by one. Note: no dot before highlight; classList already knows it is a class.",
       "check": {
@@ -313,17 +313,35 @@
     {
       "stepId": "count-skills",
       "title": "Count your skills",
-      "instruction": "Below the loop, log how many skills were found: console.log(`I found ${skills.length} skills`);",
+      "instruction": "Below the loop, log how many skills were found: console.log(`I found ${skillItems.length} skills`);",
       "targetApp": "vscode",
       "file": "script.js",
-      "expectedCode": "console.log(`I found ${skills.length} skills`);",
+      "expectedCode": "console.log(`I found ${skillItems.length} skills`);",
       "whyTitle": "Why log it?",
       "whyExplanation": "Professionals check their assumptions. If this says 0, your selector found nothing, and you know exactly where to look. Open the console under the preview to see it.",
       "check": {
         "kind": "contains",
         "file": "script.js",
-        "pattern": "skills\\.length",
-        "hint": "Use skills.length inside console.log to print how many skills there are."
+        "pattern": "skillItems\\.length",
+        "hint": "Use skillItems.length inside console.log to print how many skills there are."
+      }
+    },
+    {
+      "stepId": "intro-class",
+      "title": "Give the intro a class",
+      "instruction": "In index.html, give the first paragraph of your About section a class: <p class=\"intro\">",
+      "targetApp": "vscode",
+      "file": "index.html",
+      "expectedCode": "<p class=\"intro\">",
+      "whyTitle": "Why add a class first?",
+      "whyExplanation": "querySelector can only find what has a name it can search for. A class is that name tag, and it also lets CSS style the same paragraph later.",
+      "check": {
+        "kind": "htmlElement",
+        "file": "index.html",
+        "tag": "p",
+        "attrs": {
+          "class": "intro"
+        }
       }
     },
     {
@@ -387,8 +405,8 @@
       },
       {
         "id": "toggle-greeting",
-        "text": "Use classList.toggle to switch the highlight class on the greeting paragraph.",
-        "hint": "The greeting has id greeting. Select it, then call the classList method that flips a class.",
+        "text": "Use classList.toggle to switch the highlight class on your time-of-day greeting in the playground.",
+        "hint": "The greeting lives in the paragraph with id output. Select it, then call the classList method that flips a class.",
         "file": "script.js",
         "check": {
           "kind": "contains",
@@ -399,26 +417,142 @@
       },
       {
         "id": "bigger-button",
-        "text": "Using element.style, make the Email me button text a little bigger.",
-        "hint": "The button has the class btn. The CSS property is font-size; remember how dashes become camelCase in JavaScript.",
+        "text": "Using element.style, make the email button in your contact section a little bigger.",
+        "hint": "Your project cards have .btn links too, so use the selector \"#contact .btn\". The CSS property is font-size; remember how dashes become camelCase in JavaScript.",
         "file": "script.js",
         "check": {
           "kind": "contains",
           "file": "script.js",
           "pattern": "\\.style\\.fontSize\\s*=",
-          "hint": "Set .style.fontSize on the .btn element, for example to \"1.2rem\"."
+          "hint": "Set .style.fontSize on the \"#contact .btn\" element, for example to \"1.2rem\"."
         }
       }
     ]
   },
   "starter": {
-    "index.html": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <title>Asha | Portfolio</title>\n  <link rel=\"stylesheet\" href=\"styles.css\">\n  <script src=\"script.js\" defer></script>\n</head>\n<body>\n  <header>\n    <nav>\n      <a href=\"#\">Home</a>\n      <a href=\"#about\">About</a>\n      <a href=\"#projects\">Projects</a>\n      <a href=\"#contact\">Contact</a>\n    </nav>\n  </header>\n  <main>\n    <section id=\"about\">\n      <h1>Hi, I'm Asha</h1>\n      <p class=\"intro\">I'm learning to build websites, one line at a time.</p>\n      <h2>Skills</h2>\n      <ul class=\"skills\">\n        <li>HTML</li>\n        <li>CSS</li>\n        <li>JavaScript</li>\n        <li>Git</li>\n      </ul>\n      <img src=\"https://picsum.photos/seed/asha/600/400\" alt=\"Asha smiling at her laptop\">\n    </section>\n    <section id=\"projects\">\n      <h2>Projects</h2>\n      <div id=\"project-list\" class=\"projects\"></div>\n    </section>\n    <section id=\"playground\">\n      <h2>Playground</h2>\n      <p id=\"greeting\"></p>\n    </section>\n    <section id=\"contact\">\n      <h2>Contact</h2>\n      <p>Want to build something together? Say hello!</p>\n      <a class=\"btn\" href=\"mailto:asha@example.com\">Email me</a>\n    </section>\n  </main>\n  <footer>\n    <p>© 2026 Asha</p>\n  </footer>\n</body>\n</html>\n",
-    "styles.css": "* { box-sizing: border-box; }\n\n:root {\n  --brand: #6d28d9;\n  --text: #1c1830;\n  --bg: #faf9ff;\n  --card: #ffffff;\n}\n\nbody {\n  margin: 0;\n  font-family: system-ui, sans-serif;\n  color: var(--text);\n  background: var(--bg);\n}\n\nnav { display: flex; gap: 16px; justify-content: space-between; padding: 16px 24px; }\nnav a { color: var(--brand); }\nmain { max-width: 960px; margin: 0 auto; padding: 0 16px; }\n\n.projects {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));\n  gap: 24px;\n}\n\n.card { background: var(--card); padding: 20px; border-radius: 12px; }\n.btn { display: inline-block; padding: 12px 20px; background: var(--brand); color: #fff; border-radius: 8px; }\nimg { max-width: 100%; border-radius: 12px; }\n\n@media (min-width: 768px) {\n  h1 { font-size: 3rem; }\n}\n",
-    "script.js": "const projects = [\n  { title: \"Navbar\", description: \"My first flexbox navigation bar.\", link: \"#\", isNew: false },\n  { title: \"Recipe page\", description: \"A tasty page built with semantic HTML.\", link: \"#\", isNew: false },\n  { title: \"Task list\", description: \"A to-do app powered by JavaScript.\", link: \"#tasks\", isNew: true },\n];\n\nfunction renderProjects(list) {\n  const container = document.querySelector(\"#project-list\");\n  let html = \"\";\n  for (const project of list) {\n    const badge = project.isNew ? \"<span>New!</span>\" : \"\";\n    html += `\n      <article class=\"card\">\n        <h3>${project.title} ${badge}</h3>\n        <p>${project.description}</p>\n        <a href=\"${project.link}\">View project</a>\n      </article>`;\n  }\n  container.innerHTML = html;\n}\n\nrenderProjects(projects);\n\nconst hour = new Date().getHours();\nlet message;\nif (hour < 12) {\n  message = \"Good morning! Thanks for visiting.\";\n} else if (hour < 18) {\n  message = \"Good afternoon! Thanks for visiting.\";\n} else {\n  message = \"Good evening! Thanks for visiting.\";\n}\ndocument.querySelector(\"#greeting\").textContent = message;\n"
+    "index.html": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <meta name=\"description\" content=\"Asha's portfolio: projects, skills and how to say hello.\">\n  <meta name=\"author\" content=\"Asha\">\n  <title>Asha | Portfolio</title>\n  <link rel=\"stylesheet\" href=\"styles.css\">\n  <script src=\"script.js\" defer></script>\n</head>\n<body>\n  <header>\n    <a href=\"#\" class=\"logo\">Asha</a>\n    <nav aria-label=\"Main\">\n      <a href=\"#\">Home</a>\n      <a href=\"#about\">About</a>\n      <a href=\"#projects\">Projects</a>\n      <a href=\"#contact\">Contact</a>\n    </nav>\n  </header>\n  <main>\n    <section id=\"about\">\n      <h1>Hi, I'm Asha</h1>\n      <img class=\"portrait\" src=\"https://picsum.photos/seed/portrait/400/400\" alt=\"Asha smiling at the camera\" width=\"200\">\n      <p>I'm a <strong>beginner web developer</strong> who loves turning ideas into pages. I learn <em>one small step at a time</em>. Peek at my <a href=\"#skills\">skills</a> or <a href=\"#contact\">say hello</a>.</p>\n      <a href=\"about.html\">More about me</a>\n      <h2 id=\"skills\">Skills I'm learning</h2>\n      <ul class=\"skills\">\n        <li><a href=\"https://developer.mozilla.org/en-US/docs/Web/HTML\" target=\"_blank\" rel=\"noopener\">HTML</a></li>\n        <li>CSS</li>\n        <li>Git and GitHub</li>\n        <li>JavaScript</li>\n      </ul>\n      <h3>My learning plan</h3>\n      <ol>\n        <li>Build pages with HTML</li>\n        <li>Style them with CSS</li>\n        <li>Make them interactive with JavaScript</li>\n      </ol>\n    </section>\n    <section id=\"projects\">\n      <h2>Projects</h2>\n      <p id=\"project-count\"></p>\n      <div id=\"project-list\" class=\"projects\"></div>\n    </section>\n    <section id=\"contact\">\n      <h2>Say hello</h2>\n      <p>Email me at <a href=\"mailto:asha@example.com\" class=\"btn\">asha@example.com</a></p>\n      <p>Or call me: <a href=\"tel:+15551234567\">+1 555 123 4567</a></p>\n      <p><a href=\"https://github.com\" target=\"_blank\" rel=\"noopener\">Find me on GitHub</a></p>\n    </section>\n    <section id=\"playground\">\n      <h2>JavaScript playground</h2>\n      <p id=\"output\"></p>\n      <p id=\"fun-fact\"></p>\n      <p id=\"types\"></p>\n      <p id=\"status\"></p>\n      <p id=\"countdown\"></p>\n      <p id=\"intro\"></p>\n      <p id=\"skill-list\"></p>\n      <p id=\"skill-facts\"></p>\n      <p id=\"hobbies\"></p>\n      <p id=\"project-info\"></p>\n      <p id=\"tool-info\"></p>\n      <p id=\"about-me\"></p>\n      <p id=\"liftoff\"></p>\n      <p id=\"day-type\"></p>\n      <p id=\"online-status\"></p>\n      <p id=\"tool-list\"></p>\n    </section>\n  </main>\n  <footer>\n    <p>© 2026 Asha. Built from scratch. <a href=\"#\">Back to top</a></p>\n  </footer>\n</body>\n</html>\n",
+    "styles.css": "*,\n*::before,\n*::after {\n  box-sizing: border-box;\n}\n\n:root {\n  --brand: #6d28d9;\n  --text: #1f2937;\n  --muted: #6b7280;\n  --bg: #faf7ff;\n  --card: #ffffff;\n  --brand-dark: #5b21b6;\n}\n\nheader {\n  display: flex;\n  justify-content: space-between;\n  align-items: center;\n  padding: 0 24px;\n  background: var(--card);\n  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);\n}\n\nnav {\n  display: flex;\n  flex-direction: column;\n  align-items: center;\n  gap: 0.5rem;\n  justify-content: space-between;\n  padding: 1rem 1.5rem;\n  background: var(--card);\n}\n\na {\n  color: var(--brand);\n}\n\n.logo {\n  font-size: 1.5rem;\n  font-weight: 800;\n  text-decoration: none;\n}\n\nbody {\n  margin: 0;\n  font-family: system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif;\n  line-height: 1.6;\n  color: var(--text);\n  background: var(--bg);\n}\n\nh1 {\n  font-size: clamp(1.75rem, 5vw, 2.75rem);\n}\n\nh2 {\n  font-size: clamp(1.375rem, 3vw, 1.75rem);\n}\n\nh1,\nh2 {\n  color: var(--brand);\n}\n\nmain {\n  max-width: 960px;\n  margin: 0 auto;\n  padding: 1rem;\n}\n\n.skills {\n  display: grid;\n  grid-template-columns: repeat(2, 1fr);\n  gap: 0.75rem;\n}\n\n.skills li {\n  background: #ede9fe;\n  padding: 0.5rem 0.75rem;\n  border-radius: 8px;\n  text-align: center;\n}\n\n.skills li:first-child {\n  grid-column: span 2;\n}\n\n.projects {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));\n  gap: 24px;\n}\n\n.card {\n  display: grid;\n  gap: 0.5rem;\n  background: var(--card);\n  padding: 1rem;\n  border: 1px solid #ddd6fe;\n  border-radius: 12px;\n  margin: 0;\n  transition: transform 0.2s ease, box-shadow 0.2s ease;\n}\n\n.card:hover {\n  transform: translateY(-2px);\n  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);\n}\n\n.card img {\n  width: 100%;\n  aspect-ratio: 3 / 2;\n  object-fit: cover;\n  border-radius: 8px;\n}\n\n.card p {\n  color: var(--muted);\n}\n\n#contact {\n  display: flex;\n  flex-direction: column;\n  align-items: center;\n  text-align: center;\n}\n\nnav a {\n  text-decoration: none;\n}\n\nnav a:hover {\n  text-decoration: underline;\n}\n\nul {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 12px;\n  padding: 0;\n  list-style: none;\n}\n\nfooter {\n  display: flex;\n  justify-content: center;\n  text-align: center;\n  padding: 24px;\n}\n\n#about li {\n  font-weight: 600;\n}\n\n.card h3 {\n  color: #4c1d95;\n}\n\nfooter p {\n  color: #6b7280;\n}\n\nimg {\n  max-width: 100%;\n  height: auto;\n  display: block;\n}\n\n.portrait {\n  width: 160px;\n  border-radius: 50%;\n}\n\nsection {\n  margin-bottom: 48px;\n}\n\n.btn {\n  display: block;\n  text-align: center;\n  padding: 12px 24px;\n  background: var(--brand);\n  color: #ffffff;\n  border-radius: 8px;\n  text-decoration: none;\n  font-weight: 600;\n  transition: background 0.2s ease, transform 0.2s ease;\n}\n\n.btn:hover {\n  background: var(--brand-dark);\n}\n\n.btn:focus-visible {\n  outline: 3px solid var(--text);\n  outline-offset: 2px;\n}\n\n.btn:active {\n  transform: translateY(1px);\n}\n\n/* Tablets and up: 768px and wider */\n@media (min-width: 768px) {\n  nav {\n    flex-direction: row;\n    justify-content: space-between;\n    gap: 24px;\n  }\n\n  main {\n    padding: 1.5rem;\n  }\n\n  .skills {\n    grid-template-columns: repeat(4, 1fr);\n  }\n\n  .projects {\n    gap: 2rem;\n  }\n\n  .card {\n    padding: 1.5rem;\n  }\n\n  .btn {\n    display: inline-block;\n  }\n\n  .portrait {\n    width: 240px;\n  }\n}\n\n/* Big screens: 1200px and wider */\n@media (min-width: 1200px) {\n  main {\n    max-width: 1100px;\n  }\n}\n\n#output {\n  color: var(--brand);\n  font-weight: bold;\n}\n\n.badge {\n  background: var(--brand);\n  color: #fff;\n  font-size: 0.75rem;\n  padding: 2px 10px;\n  border-radius: 999px;\n}\n\n.classic { background: #9ca3af; }\n",
+    "about.html": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <meta name=\"description\" content=\"A little about Asha, a new web developer.\">\n  <title>About | Asha</title>\n  <link rel=\"stylesheet\" href=\"styles.css\">\n</head>\n<body>\n  <header>\n    <nav>\n      <a href=\"index.html\">Home</a>\n      <a href=\"index.html#projects\">Projects</a>\n      <a href=\"index.html#contact\">Contact</a>\n    </nav>\n  </header>\n  <main>\n    <h1>About me</h1>\n    <img src=\"https://picsum.photos/seed/desk/600/400\" alt=\"My desk with a laptop and a cup of chai\" width=\"300\">\n    <p>Hi! I'm learning to build websites, one day at a time.</p>\n    <h2>Fun facts</h2>\n    <ul>\n      <li>I drink too much chai</li>\n      <li>I name my plants</li>\n    </ul>\n  </main>\n  <footer>\n    <p>© 2026 Asha</p>\n  </footer>\n</body>\n</html>\n",
+    "script.js": "/*\n  script.js: the electricity of my portfolio.\n  Everything that moves or reacts lives here.\n*/\n\n// Say hello in the developer's notebook (DevTools Console)\nconsole.log('Hello from script.js!');\n\n// Facts about me, each in a labelled box\nconst name = 'Asha';\nconst role = 'web developer in training';\nconst city = 'Pune';\nlet yearsLearning = 1;\nconst isOpenToWork = true;\n\n// A year has passed! A let box can be refilled\nyearsLearning = yearsLearning + 1;\n\n// Fill in the blanks with a template literal\nconst greeting = `Hi, I'm ${name} from ${city}, a ${role}. Years learning: ${yearsLearning}.`;\nconsole.log(greeting);\n\n// Recipes: write them once, use them again and again\nfunction greet(person) {\n  return `Welcome, ${person}!`;\n}\n\nfunction daysLeft(today) {\n  return 30 - today;\n}\n\nfunction percentDone(day) {\n  return Math.round((day / 30) * 100);\n}\n\nfunction introduce(person, job) {\n  return `${person} is a ${job}.`;\n}\n\n// An arrow function: a short recipe on one line\nconst minutesStudied = (days) => days * 45;\n\n// Lists: one box with numbered slots, starting at 0\nconst skills = ['HTML', 'CSS', 'JavaScript'];\nskills.push('Responsive design');\n\nfunction addSkill(skill) {\n  skills.push(skill);\n}\naddSkill('Git');\n\nconst hobbies = ['Sketching', 'Cricket', 'Chai experiments'];\n\n// Build a ticked list, one skill at a time\nlet skillList = '';\nfor (const skill of skills) {\n  skillList += '✓ ' + skill + '  ';\n}\n\n// What time is it? Pick the right greeting\nconst hour = new Date().getHours();\nlet timeGreeting;\n\nif (hour < 12) {\n  timeGreeting = 'Good morning';\n} else if (hour < 18) {\n  timeGreeting = 'Good afternoon';\n} else {\n  timeGreeting = 'Good evening';\n}\n\n// The magic speaker line: write text onto the page\ndocument.getElementById('output').textContent = `${timeGreeting}! ${greet('visitor')} ${greeting}`;\ndocument.getElementById('fun-fact').textContent = `Fun fact: I have studied for ${minutesStudied(17)} minutes so far!`;\ndocument.getElementById('types').textContent = `yearsLearning is a ${typeof yearsLearning}. name is a ${typeof name}.`;\ndocument.getElementById('status').textContent = `Open to work: ${isOpenToWork}`;\ndocument.getElementById('countdown').textContent = `Only ${daysLeft(17)} days left in my course. ${percentDone(17)}% done!`;\ndocument.getElementById('intro').textContent = introduce(name, role);\ndocument.getElementById('skill-list').textContent = 'My skills: ' + skillList;\ndocument.getElementById('skill-facts').textContent = `I know ${skills.length} skills. My first was ${skills[0]}, my newest is ${skills[skills.length - 1]}. Knows JavaScript? ${skills.includes('JavaScript')}. Knows React yet? ${skills.includes('React')}.`;\ndocument.getElementById('hobbies').textContent = `Hobbies: ${hobbies.join(' · ')}`;\n\n// Change the text on the browser tab\ndocument.title = `${greet(name)} | Portfolio`;\n\n// Day 19: objects\nconst project = {\n  title: 'Portfolio site',\n  tech: 'HTML, CSS and JavaScript',\n  days: 18,\n  isFinished: false,\n  link: 'https://example.com/portfolio',\n};\n\nproject.days = 19;\n\ndocument.getElementById('project-info').textContent =\n  `${project.title}, day ${project.days}. ` +\n  `Built with ${project.tech}.`;\n\nconst tools = [\n  { name: 'VS Code', use: 'writing code' },\n  { name: 'Chrome', use: 'testing my pages' },\n  { name: 'Drona', use: 'learning something new every day' },\n];\n\ndocument.getElementById('tool-info').textContent =\n  `My favourite tool is ${tools[0].name}, for ${tools[0].use}. ` +\n  `I use ${tools.length} tools in total.`;\n\nconst me = {\n  name: 'Asha',\n  city: 'Pune',\n  favoriteFood: 'masala dosa',\n};\n\ndocument.getElementById('about-me').textContent =\n  `I live in ${me.city} and I run on ${me.favoriteFood}.`;\n\n// Day 20: loops and more decisions\nlet liftoff = '';\nfor (let i = 10; i > 0; i--) {\n  liftoff += i + '... ';\n}\nliftoff += 'Liftoff!';\ndocument.getElementById('liftoff').textContent = liftoff;\n\nconst today = new Date().getDay();\nif (today === 0 || today === 6) {\n  document.getElementById('day-type').textContent = 'Weekend coding session!';\n} else {\n  document.getElementById('day-type').textContent = 'Weekday grind. Keep going!';\n}\n\nif (hour >= 9 && hour < 17) {\n  document.getElementById('online-status').textContent = 'Asha is online right now.';\n} else {\n  document.getElementById('online-status').textContent = 'Asha is offline. Leave a message!';\n}\n\nlet toolNames = '';\nfor (const tool of tools) {\n  toolNames += tool.name + ' · ';\n}\ndocument.getElementById('tool-list').textContent = 'My toolbox: ' + toolNames;\n\n// Day 21: projects from data\nconst projects = [\n  {\n    title: 'Recipe page',\n    description: 'My favourite chai recipe as a tidy, printable web page.',\n    image: 'https://picsum.photos/seed/recipes/600/400',\n    link: '#',\n    isNew: false,\n    year: 2026,\n  },\n  {\n    title: 'This portfolio',\n    description: 'The site you are looking at, built line by line from scratch.',\n    image: 'https://picsum.photos/seed/portfolio/600/400',\n    link: '#',\n    isNew: false,\n    year: 2026,\n  },\n  {\n    title: 'Task list app',\n    description: 'Coming next: a to-do list that remembers your tasks.',\n    image: 'https://picsum.photos/seed/tasks/600/400',\n    link: '#projects',\n    isNew: true,\n    year: 2026,\n  },\n  {\n    title: 'JavaScript playground',\n    description: 'Greetings, countdowns and loops that change the page.',\n    image: 'https://picsum.photos/seed/playground/600/400',\n    link: '#playground',\n    isNew: true,\n    year: 2026,\n  },\n];\n\nfunction renderProjects(list) {\n  let html = '';\n  for (const project of list) {\n    let badge = '';\n    if (project.isNew) {\n      badge = '<span class=\"badge\">New!</span>';\n    } else {\n      badge = '<span class=\"badge classic\">Classic</span>';\n    }\n    html += `\n      <article class=\"card\">\n        <img src=\"${project.image}\" alt=\"Screenshot of ${project.title}\" loading=\"lazy\">\n        <h3>${project.title} ${badge}</h3>\n        <p>${project.description}</p>\n        <p>Built in ${project.year}</p>\n        <a href=\"${project.link}\" class=\"btn\">View project</a>\n      </article>`;\n  }\n  document.getElementById('project-list').innerHTML = html;\n}\n\nrenderProjects(projects);\n\ndocument.getElementById('project-count').textContent =\n  `I have built ${projects.length} projects so far.`;\n"
   },
   "solution": {
-    "index.html": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <title>Asha | Portfolio</title>\n  <link rel=\"stylesheet\" href=\"styles.css\">\n  <script src=\"script.js\" defer></script>\n</head>\n<body>\n  <header>\n    <nav>\n      <a href=\"#\">Home</a>\n      <a href=\"#about\">About</a>\n      <a href=\"#projects\">Projects</a>\n      <a href=\"#contact\">Contact</a>\n    </nav>\n  </header>\n  <main>\n    <section id=\"about\">\n      <h1>Hi, I'm Asha</h1>\n      <p class=\"intro\">I'm learning to build websites, one line at a time.</p>\n      <h2>Skills</h2>\n      <ul class=\"skills\">\n        <li>HTML</li>\n        <li>CSS</li>\n        <li>JavaScript</li>\n        <li>Git</li>\n        <li>Problem solving</li>\n      </ul>\n      <img src=\"https://picsum.photos/seed/asha/600/400\" alt=\"Asha smiling at her laptop\">\n    </section>\n    <section id=\"projects\">\n      <h2>Projects</h2>\n      <div id=\"project-list\" class=\"projects\"></div>\n    </section>\n    <section id=\"playground\">\n      <h2>Playground</h2>\n      <p id=\"greeting\"></p>\n    </section>\n    <section id=\"contact\">\n      <h2>Contact</h2>\n      <p>Want to build something together? Say hello!</p>\n      <a class=\"btn\" href=\"mailto:asha@example.com\">Email me</a>\n    </section>\n  </main>\n  <footer>\n    <p>© 2026 Asha</p>\n  </footer>\n</body>\n</html>\n",
-    "styles.css": "* { box-sizing: border-box; }\n\n:root {\n  --brand: #6d28d9;\n  --text: #1c1830;\n  --bg: #faf9ff;\n  --card: #ffffff;\n}\n\nbody {\n  margin: 0;\n  font-family: system-ui, sans-serif;\n  color: var(--text);\n  background: var(--bg);\n}\n\nnav { display: flex; gap: 16px; justify-content: space-between; padding: 16px 24px; }\nnav a { color: var(--brand); }\nmain { max-width: 960px; margin: 0 auto; padding: 0 16px; }\n\n.projects {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));\n  gap: 24px;\n}\n\n.card { background: var(--card); padding: 20px; border-radius: 12px; }\n.btn { display: inline-block; padding: 12px 20px; background: var(--brand); color: #fff; border-radius: 8px; }\nimg { max-width: 100%; border-radius: 12px; }\n\n@media (min-width: 768px) {\n  h1 { font-size: 3rem; }\n}\n\n.highlight {\n  background: #ede9fe;\n  color: #4c1d95;\n  border-radius: 6px;\n  padding: 0 6px;\n}\n",
-    "script.js": "const projects = [\n  { title: \"Navbar\", description: \"My first flexbox navigation bar.\", link: \"#\", isNew: false },\n  { title: \"Recipe page\", description: \"A tasty page built with semantic HTML.\", link: \"#\", isNew: false },\n  { title: \"Task list\", description: \"A to-do app powered by JavaScript.\", link: \"#tasks\", isNew: true },\n];\n\nfunction renderProjects(list) {\n  const container = document.querySelector(\"#project-list\");\n  let html = \"\";\n  for (const project of list) {\n    const badge = project.isNew ? \"<span>New!</span>\" : \"\";\n    html += `\n      <article class=\"card\">\n        <h3>${project.title} ${badge}</h3>\n        <p>${project.description}</p>\n        <a href=\"${project.link}\">View project</a>\n      </article>`;\n  }\n  container.innerHTML = html;\n}\n\nrenderProjects(projects);\n\nconst hour = new Date().getHours();\nlet message;\nif (hour < 12) {\n  message = \"Good morning! Thanks for visiting.\";\n} else if (hour < 18) {\n  message = \"Good afternoon! Thanks for visiting.\";\n} else {\n  message = \"Good evening! Thanks for visiting.\";\n}\ndocument.querySelector(\"#greeting\").textContent = message;\n\n// Day 22: talking to the page\nconst heading = document.querySelector(\"h1\");\nheading.innerHTML =\n  `Hi, I'm <span class=\"highlight\">Asha</span>`;\n\nconst skills = document.querySelectorAll(\".skills li\");\nfor (const skill of skills) {\n  skill.classList.add(\"highlight\");\n}\nconsole.log(`I found ${skills.length} skills`);\n\nconst intro = document.querySelector(\".intro\");\nintro.style.fontStyle = \"italic\";\n\ndocument.querySelector(\"#projects h2\").textContent = \"Things I've built\";\ndocument.querySelector(\"#greeting\").classList.toggle(\"highlight\");\ndocument.querySelector(\".btn\").style.fontSize = \"1.2rem\";\n"
-  }
+    "index.html": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <meta name=\"description\" content=\"Asha's portfolio: projects, skills and how to say hello.\">\n  <meta name=\"author\" content=\"Asha\">\n  <title>Asha | Portfolio</title>\n  <link rel=\"stylesheet\" href=\"styles.css\">\n  <script src=\"script.js\" defer></script>\n</head>\n<body>\n  <header>\n    <a href=\"#\" class=\"logo\">Asha</a>\n    <nav aria-label=\"Main\">\n      <a href=\"#\">Home</a>\n      <a href=\"#about\">About</a>\n      <a href=\"#projects\">Projects</a>\n      <a href=\"#contact\">Contact</a>\n    </nav>\n  </header>\n  <main>\n    <section id=\"about\">\n      <h1>Hi, I'm Asha</h1>\n      <img class=\"portrait\" src=\"https://picsum.photos/seed/portrait/400/400\" alt=\"Asha smiling at the camera\" width=\"200\">\n      <p class=\"intro\">I'm a <strong>beginner web developer</strong> who loves turning ideas into pages. I learn <em>one small step at a time</em>. Peek at my <a href=\"#skills\">skills</a> or <a href=\"#contact\">say hello</a>.</p>\n      <a href=\"about.html\">More about me</a>\n      <h2 id=\"skills\">Skills I'm learning</h2>\n      <ul class=\"skills\">\n        <li><a href=\"https://developer.mozilla.org/en-US/docs/Web/HTML\" target=\"_blank\" rel=\"noopener\">HTML</a></li>\n        <li>CSS</li>\n        <li>Git and GitHub</li>\n        <li>JavaScript</li>\n        <li>Problem solving</li>\n      </ul>\n      <h3>My learning plan</h3>\n      <ol>\n        <li>Build pages with HTML</li>\n        <li>Style them with CSS</li>\n        <li>Make them interactive with JavaScript</li>\n      </ol>\n    </section>\n    <section id=\"projects\">\n      <h2>Projects</h2>\n      <p id=\"project-count\"></p>\n      <div id=\"project-list\" class=\"projects\"></div>\n    </section>\n    <section id=\"contact\">\n      <h2>Say hello</h2>\n      <p>Email me at <a href=\"mailto:asha@example.com\" class=\"btn\">asha@example.com</a></p>\n      <p>Or call me: <a href=\"tel:+15551234567\">+1 555 123 4567</a></p>\n      <p><a href=\"https://github.com\" target=\"_blank\" rel=\"noopener\">Find me on GitHub</a></p>\n    </section>\n    <section id=\"playground\">\n      <h2>JavaScript playground</h2>\n      <p id=\"output\"></p>\n      <p id=\"fun-fact\"></p>\n      <p id=\"types\"></p>\n      <p id=\"status\"></p>\n      <p id=\"countdown\"></p>\n      <p id=\"intro\"></p>\n      <p id=\"skill-list\"></p>\n      <p id=\"skill-facts\"></p>\n      <p id=\"hobbies\"></p>\n      <p id=\"project-info\"></p>\n      <p id=\"tool-info\"></p>\n      <p id=\"about-me\"></p>\n      <p id=\"liftoff\"></p>\n      <p id=\"day-type\"></p>\n      <p id=\"online-status\"></p>\n      <p id=\"tool-list\"></p>\n    </section>\n  </main>\n  <footer>\n    <p>© 2026 Asha. Built from scratch. <a href=\"#\">Back to top</a></p>\n  </footer>\n</body>\n</html>\n",
+    "styles.css": "*,\n*::before,\n*::after {\n  box-sizing: border-box;\n}\n\n:root {\n  --brand: #6d28d9;\n  --text: #1f2937;\n  --muted: #6b7280;\n  --bg: #faf7ff;\n  --card: #ffffff;\n  --brand-dark: #5b21b6;\n}\n\nheader {\n  display: flex;\n  justify-content: space-between;\n  align-items: center;\n  padding: 0 24px;\n  background: var(--card);\n  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);\n}\n\nnav {\n  display: flex;\n  flex-direction: column;\n  align-items: center;\n  gap: 0.5rem;\n  justify-content: space-between;\n  padding: 1rem 1.5rem;\n  background: var(--card);\n}\n\na {\n  color: var(--brand);\n}\n\n.logo {\n  font-size: 1.5rem;\n  font-weight: 800;\n  text-decoration: none;\n}\n\nbody {\n  margin: 0;\n  font-family: system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif;\n  line-height: 1.6;\n  color: var(--text);\n  background: var(--bg);\n}\n\nh1 {\n  font-size: clamp(1.75rem, 5vw, 2.75rem);\n}\n\nh2 {\n  font-size: clamp(1.375rem, 3vw, 1.75rem);\n}\n\nh1,\nh2 {\n  color: var(--brand);\n}\n\nmain {\n  max-width: 960px;\n  margin: 0 auto;\n  padding: 1rem;\n}\n\n.skills {\n  display: grid;\n  grid-template-columns: repeat(2, 1fr);\n  gap: 0.75rem;\n}\n\n.skills li {\n  background: #ede9fe;\n  padding: 0.5rem 0.75rem;\n  border-radius: 8px;\n  text-align: center;\n}\n\n.skills li:first-child {\n  grid-column: span 2;\n}\n\n.projects {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));\n  gap: 24px;\n}\n\n.card {\n  display: grid;\n  gap: 0.5rem;\n  background: var(--card);\n  padding: 1rem;\n  border: 1px solid #ddd6fe;\n  border-radius: 12px;\n  margin: 0;\n  transition: transform 0.2s ease, box-shadow 0.2s ease;\n}\n\n.card:hover {\n  transform: translateY(-2px);\n  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);\n}\n\n.card img {\n  width: 100%;\n  aspect-ratio: 3 / 2;\n  object-fit: cover;\n  border-radius: 8px;\n}\n\n.card p {\n  color: var(--muted);\n}\n\n#contact {\n  display: flex;\n  flex-direction: column;\n  align-items: center;\n  text-align: center;\n}\n\nnav a {\n  text-decoration: none;\n}\n\nnav a:hover {\n  text-decoration: underline;\n}\n\nul {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 12px;\n  padding: 0;\n  list-style: none;\n}\n\nfooter {\n  display: flex;\n  justify-content: center;\n  text-align: center;\n  padding: 24px;\n}\n\n#about li {\n  font-weight: 600;\n}\n\n.card h3 {\n  color: #4c1d95;\n}\n\nfooter p {\n  color: #6b7280;\n}\n\nimg {\n  max-width: 100%;\n  height: auto;\n  display: block;\n}\n\n.portrait {\n  width: 160px;\n  border-radius: 50%;\n}\n\nsection {\n  margin-bottom: 48px;\n}\n\n.btn {\n  display: block;\n  text-align: center;\n  padding: 12px 24px;\n  background: var(--brand);\n  color: #ffffff;\n  border-radius: 8px;\n  text-decoration: none;\n  font-weight: 600;\n  transition: background 0.2s ease, transform 0.2s ease;\n}\n\n.btn:hover {\n  background: var(--brand-dark);\n}\n\n.btn:focus-visible {\n  outline: 3px solid var(--text);\n  outline-offset: 2px;\n}\n\n.btn:active {\n  transform: translateY(1px);\n}\n\n/* Tablets and up: 768px and wider */\n@media (min-width: 768px) {\n  nav {\n    flex-direction: row;\n    justify-content: space-between;\n    gap: 24px;\n  }\n\n  main {\n    padding: 1.5rem;\n  }\n\n  .skills {\n    grid-template-columns: repeat(4, 1fr);\n  }\n\n  .projects {\n    gap: 2rem;\n  }\n\n  .card {\n    padding: 1.5rem;\n  }\n\n  .btn {\n    display: inline-block;\n  }\n\n  .portrait {\n    width: 240px;\n  }\n}\n\n/* Big screens: 1200px and wider */\n@media (min-width: 1200px) {\n  main {\n    max-width: 1100px;\n  }\n}\n\n#output {\n  color: var(--brand);\n  font-weight: bold;\n}\n\n.badge {\n  background: var(--brand);\n  color: #fff;\n  font-size: 0.75rem;\n  padding: 2px 10px;\n  border-radius: 999px;\n}\n\n.classic { background: #9ca3af; }\n\n.highlight {\n  background: #ede9fe;\n  color: #4c1d95;\n  border-radius: 6px;\n  padding: 0 6px;\n}\n",
+    "about.html": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <meta name=\"description\" content=\"A little about Asha, a new web developer.\">\n  <title>About | Asha</title>\n  <link rel=\"stylesheet\" href=\"styles.css\">\n</head>\n<body>\n  <header>\n    <nav>\n      <a href=\"index.html\">Home</a>\n      <a href=\"index.html#projects\">Projects</a>\n      <a href=\"index.html#contact\">Contact</a>\n    </nav>\n  </header>\n  <main>\n    <h1>About me</h1>\n    <img src=\"https://picsum.photos/seed/desk/600/400\" alt=\"My desk with a laptop and a cup of chai\" width=\"300\">\n    <p>Hi! I'm learning to build websites, one day at a time.</p>\n    <h2>Fun facts</h2>\n    <ul>\n      <li>I drink too much chai</li>\n      <li>I name my plants</li>\n    </ul>\n  </main>\n  <footer>\n    <p>© 2026 Asha</p>\n  </footer>\n</body>\n</html>\n",
+    "script.js": "/*\n  script.js: the electricity of my portfolio.\n  Everything that moves or reacts lives here.\n*/\n\n// Say hello in the developer's notebook (DevTools Console)\nconsole.log('Hello from script.js!');\n\n// Facts about me, each in a labelled box\nconst name = 'Asha';\nconst role = 'web developer in training';\nconst city = 'Pune';\nlet yearsLearning = 1;\nconst isOpenToWork = true;\n\n// A year has passed! A let box can be refilled\nyearsLearning = yearsLearning + 1;\n\n// Fill in the blanks with a template literal\nconst greeting = `Hi, I'm ${name} from ${city}, a ${role}. Years learning: ${yearsLearning}.`;\nconsole.log(greeting);\n\n// Recipes: write them once, use them again and again\nfunction greet(person) {\n  return `Welcome, ${person}!`;\n}\n\nfunction daysLeft(today) {\n  return 30 - today;\n}\n\nfunction percentDone(day) {\n  return Math.round((day / 30) * 100);\n}\n\nfunction introduce(person, job) {\n  return `${person} is a ${job}.`;\n}\n\n// An arrow function: a short recipe on one line\nconst minutesStudied = (days) => days * 45;\n\n// Lists: one box with numbered slots, starting at 0\nconst skills = ['HTML', 'CSS', 'JavaScript'];\nskills.push('Responsive design');\n\nfunction addSkill(skill) {\n  skills.push(skill);\n}\naddSkill('Git');\n\nconst hobbies = ['Sketching', 'Cricket', 'Chai experiments'];\n\n// Build a ticked list, one skill at a time\nlet skillList = '';\nfor (const skill of skills) {\n  skillList += '✓ ' + skill + '  ';\n}\n\n// What time is it? Pick the right greeting\nconst hour = new Date().getHours();\nlet timeGreeting;\n\nif (hour < 12) {\n  timeGreeting = 'Good morning';\n} else if (hour < 18) {\n  timeGreeting = 'Good afternoon';\n} else {\n  timeGreeting = 'Good evening';\n}\n\n// The magic speaker line: write text onto the page\ndocument.getElementById('output').textContent = `${timeGreeting}! ${greet('visitor')} ${greeting}`;\ndocument.getElementById('fun-fact').textContent = `Fun fact: I have studied for ${minutesStudied(17)} minutes so far!`;\ndocument.getElementById('types').textContent = `yearsLearning is a ${typeof yearsLearning}. name is a ${typeof name}.`;\ndocument.getElementById('status').textContent = `Open to work: ${isOpenToWork}`;\ndocument.getElementById('countdown').textContent = `Only ${daysLeft(17)} days left in my course. ${percentDone(17)}% done!`;\ndocument.getElementById('intro').textContent = introduce(name, role);\ndocument.getElementById('skill-list').textContent = 'My skills: ' + skillList;\ndocument.getElementById('skill-facts').textContent = `I know ${skills.length} skills. My first was ${skills[0]}, my newest is ${skills[skills.length - 1]}. Knows JavaScript? ${skills.includes('JavaScript')}. Knows React yet? ${skills.includes('React')}.`;\ndocument.getElementById('hobbies').textContent = `Hobbies: ${hobbies.join(' · ')}`;\n\n// Change the text on the browser tab\ndocument.title = `${greet(name)} | Portfolio`;\n\n// Day 19: objects\nconst project = {\n  title: 'Portfolio site',\n  tech: 'HTML, CSS and JavaScript',\n  days: 18,\n  isFinished: false,\n  link: 'https://example.com/portfolio',\n};\n\nproject.days = 19;\n\ndocument.getElementById('project-info').textContent =\n  `${project.title}, day ${project.days}. ` +\n  `Built with ${project.tech}.`;\n\nconst tools = [\n  { name: 'VS Code', use: 'writing code' },\n  { name: 'Chrome', use: 'testing my pages' },\n  { name: 'Drona', use: 'learning something new every day' },\n];\n\ndocument.getElementById('tool-info').textContent =\n  `My favourite tool is ${tools[0].name}, for ${tools[0].use}. ` +\n  `I use ${tools.length} tools in total.`;\n\nconst me = {\n  name: 'Asha',\n  city: 'Pune',\n  favoriteFood: 'masala dosa',\n};\n\ndocument.getElementById('about-me').textContent =\n  `I live in ${me.city} and I run on ${me.favoriteFood}.`;\n\n// Day 20: loops and more decisions\nlet liftoff = '';\nfor (let i = 10; i > 0; i--) {\n  liftoff += i + '... ';\n}\nliftoff += 'Liftoff!';\ndocument.getElementById('liftoff').textContent = liftoff;\n\nconst today = new Date().getDay();\nif (today === 0 || today === 6) {\n  document.getElementById('day-type').textContent = 'Weekend coding session!';\n} else {\n  document.getElementById('day-type').textContent = 'Weekday grind. Keep going!';\n}\n\nif (hour >= 9 && hour < 17) {\n  document.getElementById('online-status').textContent = 'Asha is online right now.';\n} else {\n  document.getElementById('online-status').textContent = 'Asha is offline. Leave a message!';\n}\n\nlet toolNames = '';\nfor (const tool of tools) {\n  toolNames += tool.name + ' · ';\n}\ndocument.getElementById('tool-list').textContent = 'My toolbox: ' + toolNames;\n\n// Day 21: projects from data\nconst projects = [\n  {\n    title: 'Recipe page',\n    description: 'My favourite chai recipe as a tidy, printable web page.',\n    image: 'https://picsum.photos/seed/recipes/600/400',\n    link: '#',\n    isNew: false,\n    year: 2026,\n  },\n  {\n    title: 'This portfolio',\n    description: 'The site you are looking at, built line by line from scratch.',\n    image: 'https://picsum.photos/seed/portfolio/600/400',\n    link: '#',\n    isNew: false,\n    year: 2026,\n  },\n  {\n    title: 'Task list app',\n    description: 'Coming next: a to-do list that remembers your tasks.',\n    image: 'https://picsum.photos/seed/tasks/600/400',\n    link: '#projects',\n    isNew: true,\n    year: 2026,\n  },\n  {\n    title: 'JavaScript playground',\n    description: 'Greetings, countdowns and loops that change the page.',\n    image: 'https://picsum.photos/seed/playground/600/400',\n    link: '#playground',\n    isNew: true,\n    year: 2026,\n  },\n];\n\nfunction renderProjects(list) {\n  let html = '';\n  for (const project of list) {\n    let badge = '';\n    if (project.isNew) {\n      badge = '<span class=\"badge\">New!</span>';\n    } else {\n      badge = '<span class=\"badge classic\">Classic</span>';\n    }\n    html += `\n      <article class=\"card\">\n        <img src=\"${project.image}\" alt=\"Screenshot of ${project.title}\" loading=\"lazy\">\n        <h3>${project.title} ${badge}</h3>\n        <p>${project.description}</p>\n        <p>Built in ${project.year}</p>\n        <a href=\"${project.link}\" class=\"btn\">View project</a>\n      </article>`;\n  }\n  document.getElementById('project-list').innerHTML = html;\n}\n\nrenderProjects(projects);\n\ndocument.getElementById('project-count').textContent =\n  `I have built ${projects.length} projects so far.`;\n\n// Day 22: talking to the page\nconst heading = document.querySelector(\"h1\");\nheading.innerHTML =\n  `Hi, I'm <span class=\"highlight\">Asha</span>`;\n\nconst skillItems = document.querySelectorAll(\".skills li\");\nfor (const skill of skillItems) {\n  skill.classList.add(\"highlight\");\n}\nconsole.log(`I found ${skillItems.length} skills`);\n\nconst intro = document.querySelector(\".intro\");\nintro.style.fontStyle = \"italic\";\n\ndocument.querySelector(\"#projects h2\").textContent = \"Things I've built\";\ndocument.querySelector(\"#output\").classList.toggle(\"highlight\");\ndocument.querySelector(\"#contact .btn\").style.fontSize = \"1.2rem\";\n"
+  },
+  "practice": [
+    {
+      "id": "dom-tree",
+      "question": "What is the DOM?",
+      "options": [
+        "The family tree the browser builds from your HTML",
+        "A second CSS file",
+        "A JavaScript library you download",
+        "A web server"
+      ],
+      "answer": 0,
+      "explain": "DOM stands for Document Object Model: the family tree the browser builds from your HTML. JavaScript climbs it to find the elements it wants to change.",
+      "level": "easy",
+      "ask": "during"
+    },
+    {
+      "id": "queryselector-first",
+      "question": "What does `document.querySelector('h1')` give back?",
+      "options": [
+        "Every h1 on the page",
+        "The first element that matches h1",
+        "Just the text of the h1",
+        "true or false"
+      ],
+      "answer": 1,
+      "explain": "querySelector takes a CSS selector and returns the first matching element. To get every match, you'd use querySelectorAll.",
+      "level": "easy",
+      "ask": "recap"
+    },
+    {
+      "id": "toggle",
+      "question": "What does `box.classList.toggle('glow')` do?",
+      "options": [
+        "Always adds glow",
+        "Always removes glow",
+        "Adds glow if it's missing, removes it if it's there"
+      ],
+      "answer": 2,
+      "explain": "classList is a row of light switches. add switches on, remove switches off, and toggle flips the switch, whatever it was before.",
+      "level": "easy",
+      "ask": "during"
+    },
+    {
+      "id": "nodelist-no-classlist",
+      "question": "Why doesn't this highlight the skills?",
+      "code": "const items =\n  document.querySelectorAll('.skills li');\nitems.classList.add('highlight');",
+      "options": [
+        "highlight needs a dot in front",
+        "Use # instead of . in the selector",
+        "classList only works on ids",
+        "It's a list: loop over it and add the class to each item"
+      ],
+      "answer": 3,
+      "explain": "querySelectorAll returns a list, and a list has no classList. Each element in it does, so loop with for of. And classList already knows it's a class, so no dot.",
+      "level": "medium",
+      "ask": "recap"
+    },
+    {
+      "id": "camel-case-style",
+      "question": "How do you write the CSS property `background-color` here?",
+      "code": "intro.style.???? = '#ede9fe';",
+      "options": [
+        "background-color",
+        "backgroundColor",
+        "BackgroundColor",
+        "background_color"
+      ],
+      "answer": 1,
+      "explain": "In JavaScript a dash means minus, so CSS names turn into camel case: first word lowercase, then a capital for each new word. background color becomes backgroundColor.",
+      "level": "medium",
+      "ask": "during"
+    },
+    {
+      "id": "textcontent-for-users",
+      "question": "Why always use `textContent` for anything a user typed?",
+      "options": [
+        "It's shorter to type",
+        "innerHTML can't show plain words",
+        "It shows plain text, so nobody can sneak code into your page",
+        "textContent makes the words bold"
+      ],
+      "answer": 2,
+      "explain": "textContent puts in plain text, tags and all, so nothing a visitor types can run as code. innerHTML would build real elements from it, which is a security risk.",
+      "level": "medium"
+    },
+    {
+      "id": "right-selector",
+      "question": "Which line finds EVERY li inside the skills list?",
+      "options": [
+        "document.querySelectorAll('skills li')",
+        "document.querySelectorAll('.skills li')",
+        "document.querySelector('.skills li')",
+        "document.querySelectorAll('.skills, li')"
+      ],
+      "answer": 1,
+      "explain": "You need All for every match, a dot because skills is a class, and a space meaning inside. A comma would mean and, picking the list plus every li on the page.",
+      "level": "hard"
+    },
+    {
+      "id": "empty-nodelist",
+      "question": "The page has NO elements with class card. What does this print?",
+      "code": "const found = document.querySelectorAll('.card');\nconsole.log(found.length);",
+      "options": [
+        "null",
+        "undefined",
+        "0",
+        "An error"
+      ],
+      "answer": 2,
+      "explain": "querySelectorAll always hands back a list, even if it's empty, so length is 0. That's why logging the count is a great way to check that your selector found something.",
+      "level": "hard",
+      "ask": "during"
+    }
+  ]
 }

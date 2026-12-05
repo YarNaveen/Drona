@@ -532,11 +532,128 @@
     ]
   },
   "starter": {
-    "index.html": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <title>Asha | Portfolio</title>\n  <link rel=\"stylesheet\" href=\"styles.css\">\n</head>\n<body>\n  <header>\n    <nav>\n      <a href=\"#\">Home</a>\n      <a href=\"#about\">About</a>\n      <a href=\"#projects\">Projects</a>\n      <a href=\"#contact\">Contact</a>\n    </nav>\n  </header>\n  <main>\n    <section id=\"about\">\n      <h1>Asha Rao</h1>\n      <p>Hi! I'm learning to build websites, one day at a time. This page is my first real project.</p>\n      <h2>Skills I'm learning</h2>\n      <ul>\n        <li>HTML</li>\n        <li>CSS</li>\n        <li>JavaScript</li>\n        <li>Git</li>\n      </ul>\n      <img src=\"https://picsum.photos/seed/portrait/400/400\" alt=\"Portrait of Asha smiling\">\n    </section>\n    <section id=\"projects\">\n      <h2>Projects</h2>\n      <article class=\"card\">\n        <h3>Navigation bar</h3>\n        <p>My first navbar, built with HTML and Flexbox.</p>\n        <a href=\"#\">View project</a>\n      </article>\n      <article class=\"card\">\n        <h3>Recipe page</h3>\n        <p>A tidy recipe page with lists, images and headings.</p>\n        <a href=\"#\">View project</a>\n      </article>\n      <article class=\"card\">\n        <h3>Task list</h3>\n        <p>A to-do app I am building with JavaScript.</p>\n        <a href=\"#\">View project</a>\n      </article>\n    </section>\n    <section id=\"contact\">\n      <h2>Contact</h2>\n      <p>Want to say hello or work together? Send me an email.</p>\n      <a href=\"mailto:asha@example.com\">Email me</a>\n    </section>\n  </main>\n  <footer>\n    <p>© 2026 Asha Rao</p>\n  </footer>\n</body>\n</html>\n",
-    "styles.css": "*,\n*::before,\n*::after {\n  box-sizing: border-box;\n}\n\nnav {\n  display: flex;\n  justify-content: space-between;\n  padding: 16px 24px;\n  background: #f6f3ff;\n}\n\na {\n  color: #6d28d9;\n}\n\nbody {\n  margin: 0;\n  font-family: system-ui, sans-serif;\n  color: #1f2937;\n}\n\nh1,\nh2 {\n  color: #6d28d9;\n}\n\nmain {\n  max-width: 960px;\n  margin: 0 auto;\n  padding: 24px;\n}\n\n.card {\n  background: #f6f3ff;\n  padding: 24px;\n  border: 1px solid #ddd6fe;\n  border-radius: 12px;\n  margin: 16px 0;\n}\n\n#contact {\n  text-align: center;\n}\n\nnav a {\n  text-decoration: none;\n}\n\nnav a:hover {\n  text-decoration: underline;\n}\n\nfooter {\n  text-align: center;\n  padding: 24px;\n}\n\n#about li {\n  font-weight: 600;\n}\n\n.card h3 {\n  color: #4c1d95;\n}\n\nfooter p {\n  color: #6b7280;\n}\n\nimg {\n  width: 200px;\n  border-radius: 50%;\n}\n\nsection {\n  margin-bottom: 48px;\n}\n"
+    "index.html": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <meta name=\"description\" content=\"Asha's portfolio: projects, skills and how to say hello.\">\n  <meta name=\"author\" content=\"Asha\">\n  <title>Asha | Portfolio</title>\n  <link rel=\"stylesheet\" href=\"styles.css\">\n</head>\n<body>\n  <header>\n    <nav aria-label=\"Main\">\n      <a href=\"#\">Home</a>\n      <a href=\"#about\">About</a>\n      <a href=\"#projects\">Projects</a>\n      <a href=\"#contact\">Contact</a>\n    </nav>\n  </header>\n  <main>\n    <section id=\"about\">\n      <h1>Hi, I'm Asha</h1>\n      <img src=\"https://picsum.photos/seed/portrait/400/400\" alt=\"Asha smiling at the camera\" width=\"200\">\n      <p>I'm a <strong>beginner web developer</strong> who loves turning ideas into pages. I learn <em>one small step at a time</em>. Peek at my <a href=\"#skills\">skills</a> or <a href=\"#contact\">say hello</a>.</p>\n      <a href=\"about.html\">More about me</a>\n      <h2 id=\"skills\">Skills I'm learning</h2>\n      <ul>\n        <li><a href=\"https://developer.mozilla.org/en-US/docs/Web/HTML\" target=\"_blank\" rel=\"noopener\">HTML</a></li>\n        <li>CSS</li>\n        <li>Git and GitHub</li>\n        <li>JavaScript</li>\n      </ul>\n      <h3>My learning plan</h3>\n      <ol>\n        <li>Build pages with HTML</li>\n        <li>Style them with CSS</li>\n        <li>Make them interactive with JavaScript</li>\n      </ol>\n    </section>\n    <section id=\"projects\">\n      <h2>Projects</h2>\n      <article class=\"card\">\n        <h3>Task list app</h3>\n        <p>A to-do list that remembers your tasks. Coming later in this course!</p>\n        <a href=\"#\">View project</a>\n      </article>\n      <article class=\"card\">\n        <h3>This portfolio</h3>\n        <p>The site you are looking at, built line by line from scratch.</p>\n        <a href=\"#\">View project</a>\n      </article>\n      <article class=\"card\">\n        <h3>Recipe page</h3>\n        <p>My favourite chai recipe as a tidy, printable web page.</p>\n        <a href=\"#\">View project</a>\n      </article>\n    </section>\n    <section id=\"contact\">\n      <h2>Say hello</h2>\n      <p>Email me at <a href=\"mailto:asha@example.com\">asha@example.com</a></p>\n      <p>Or call me: <a href=\"tel:+15551234567\">+1 555 123 4567</a></p>\n      <p><a href=\"https://github.com\" target=\"_blank\" rel=\"noopener\">Find me on GitHub</a></p>\n    </section>\n  </main>\n  <footer>\n    <p>© 2026 Asha. Built from scratch. <a href=\"#\">Back to top</a></p>\n  </footer>\n</body>\n</html>\n",
+    "styles.css": "*,\n*::before,\n*::after {\n  box-sizing: border-box;\n}\n\nnav {\n  display: flex;\n  justify-content: space-between;\n  padding: 16px 24px;\n  background: #f6f3ff;\n}\n\na {\n  color: #6d28d9;\n}\n\nbody {\n  margin: 0;\n  font-family: system-ui, sans-serif;\n  color: #1f2937;\n}\n\nh1,\nh2 {\n  color: #6d28d9;\n}\n\nmain {\n  max-width: 960px;\n  margin: 0 auto;\n  padding: 24px;\n}\n\n.card {\n  background: #f6f3ff;\n  padding: 24px;\n  border: 1px solid #ddd6fe;\n  border-radius: 12px;\n  margin: 16px 0;\n}\n\n#contact {\n  text-align: center;\n}\n\nnav a {\n  text-decoration: none;\n}\n\nnav a:hover {\n  text-decoration: underline;\n}\n\nfooter {\n  text-align: center;\n  padding: 24px;\n}\n\n#about li {\n  font-weight: 600;\n}\n\n.card h3 {\n  color: #4c1d95;\n}\n\nfooter p {\n  color: #6b7280;\n}\n\nimg {\n  width: 200px;\n  border-radius: 50%;\n}\n\nsection {\n  margin-bottom: 48px;\n}\n",
+    "about.html": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <meta name=\"description\" content=\"A little about Asha, a new web developer.\">\n  <title>About | Asha</title>\n  <link rel=\"stylesheet\" href=\"styles.css\">\n</head>\n<body>\n  <header>\n    <nav>\n      <a href=\"index.html\">Home</a>\n      <a href=\"index.html#projects\">Projects</a>\n      <a href=\"index.html#contact\">Contact</a>\n    </nav>\n  </header>\n  <main>\n    <h1>About me</h1>\n    <img src=\"https://picsum.photos/seed/desk/600/400\" alt=\"My desk with a laptop and a cup of chai\" width=\"300\">\n    <p>Hi! I'm learning to build websites, one day at a time.</p>\n    <h2>Fun facts</h2>\n    <ul>\n      <li>I drink too much chai</li>\n      <li>I name my plants</li>\n    </ul>\n  </main>\n  <footer>\n    <p>© 2026 Asha</p>\n  </footer>\n</body>\n</html>\n"
   },
   "solution": {
-    "index.html": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <title>Asha | Portfolio</title>\n  <link rel=\"stylesheet\" href=\"styles.css\">\n</head>\n<body>\n  <header>\n    <a href=\"#\" class=\"logo\">Asha</a>\n    <nav>\n      <a href=\"#\">Home</a>\n      <a href=\"#about\">About</a>\n      <a href=\"#projects\">Projects</a>\n      <a href=\"#contact\">Contact</a>\n    </nav>\n  </header>\n  <main>\n    <section id=\"about\">\n      <h1>Asha Rao</h1>\n      <p>Hi! I'm learning to build websites, one day at a time. This page is my first real project.</p>\n      <h2>Skills I'm learning</h2>\n      <ul>\n        <li>HTML</li>\n        <li>CSS</li>\n        <li>JavaScript</li>\n        <li>Git</li>\n      </ul>\n      <img src=\"https://picsum.photos/seed/portrait/400/400\" alt=\"Portrait of Asha smiling\">\n    </section>\n    <section id=\"projects\">\n      <h2>Projects</h2>\n      <div class=\"projects\">\n        <article class=\"card\">\n          <h3>Navigation bar</h3>\n          <p>My first navbar, built with HTML and Flexbox.</p>\n          <a href=\"#\">View project</a>\n        </article>\n        <article class=\"card\">\n          <h3>Recipe page</h3>\n          <p>A tidy recipe page with lists, images and headings.</p>\n          <a href=\"#\">View project</a>\n        </article>\n        <article class=\"card\">\n          <h3>Task list</h3>\n          <p>A to-do app I am building with JavaScript.</p>\n          <a href=\"#\">View project</a>\n        </article>\n      </div>\n    </section>\n    <section id=\"contact\">\n      <h2>Contact</h2>\n      <p>Want to say hello or work together? Send me an email.</p>\n      <a href=\"mailto:asha@example.com\">Email me</a>\n    </section>\n  </main>\n  <footer>\n    <p>© 2026 Asha Rao</p>\n  </footer>\n</body>\n</html>\n",
-    "styles.css": "*,\n*::before,\n*::after {\n  box-sizing: border-box;\n}\n\nheader {\n  display: flex;\n  justify-content: space-between;\n  align-items: center;\n  padding: 0 24px;\n  background: #f6f3ff;\n}\n\nnav {\n  display: flex;\n  justify-content: space-between;\n  gap: 24px;\n  padding: 16px 24px;\n  background: #f6f3ff;\n}\n\na {\n  color: #6d28d9;\n}\n\nbody {\n  margin: 0;\n  font-family: system-ui, sans-serif;\n  color: #1f2937;\n}\n\nh1,\nh2 {\n  color: #6d28d9;\n}\n\nmain {\n  max-width: 960px;\n  margin: 0 auto;\n  padding: 24px;\n}\n\n.projects {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 24px;\n}\n\n.card {\n  flex: 1 1 240px;\n  background: #f6f3ff;\n  padding: 24px;\n  border: 1px solid #ddd6fe;\n  border-radius: 12px;\n  margin: 0;\n}\n\n#contact {\n  display: flex;\n  flex-direction: column;\n  align-items: center;\n  text-align: center;\n}\n\nnav a {\n  text-decoration: none;\n}\n\nnav a:hover {\n  text-decoration: underline;\n}\n\nul {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 12px;\n  padding: 0;\n  list-style: none;\n}\n\nfooter {\n  display: flex;\n  justify-content: center;\n  text-align: center;\n  padding: 24px;\n}\n\n#about li {\n  font-weight: 600;\n}\n\n.card h3 {\n  color: #4c1d95;\n}\n\nfooter p {\n  color: #6b7280;\n}\n\nimg {\n  width: 200px;\n  border-radius: 50%;\n}\n\nsection {\n  margin-bottom: 48px;\n}\n"
-  }
+    "index.html": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <meta name=\"description\" content=\"Asha's portfolio: projects, skills and how to say hello.\">\n  <meta name=\"author\" content=\"Asha\">\n  <title>Asha | Portfolio</title>\n  <link rel=\"stylesheet\" href=\"styles.css\">\n</head>\n<body>\n  <header>\n    <a href=\"#\" class=\"logo\">Asha</a>\n    <nav aria-label=\"Main\">\n      <a href=\"#\">Home</a>\n      <a href=\"#about\">About</a>\n      <a href=\"#projects\">Projects</a>\n      <a href=\"#contact\">Contact</a>\n    </nav>\n  </header>\n  <main>\n    <section id=\"about\">\n      <h1>Hi, I'm Asha</h1>\n      <img src=\"https://picsum.photos/seed/portrait/400/400\" alt=\"Asha smiling at the camera\" width=\"200\">\n      <p>I'm a <strong>beginner web developer</strong> who loves turning ideas into pages. I learn <em>one small step at a time</em>. Peek at my <a href=\"#skills\">skills</a> or <a href=\"#contact\">say hello</a>.</p>\n      <a href=\"about.html\">More about me</a>\n      <h2 id=\"skills\">Skills I'm learning</h2>\n      <ul>\n        <li><a href=\"https://developer.mozilla.org/en-US/docs/Web/HTML\" target=\"_blank\" rel=\"noopener\">HTML</a></li>\n        <li>CSS</li>\n        <li>Git and GitHub</li>\n        <li>JavaScript</li>\n      </ul>\n      <h3>My learning plan</h3>\n      <ol>\n        <li>Build pages with HTML</li>\n        <li>Style them with CSS</li>\n        <li>Make them interactive with JavaScript</li>\n      </ol>\n    </section>\n    <section id=\"projects\">\n      <h2>Projects</h2>\n      <div class=\"projects\">\n        <article class=\"card\">\n          <h3>Task list app</h3>\n          <p>A to-do list that remembers your tasks. Coming later in this course!</p>\n          <a href=\"#\">View project</a>\n        </article>\n        <article class=\"card\">\n          <h3>This portfolio</h3>\n          <p>The site you are looking at, built line by line from scratch.</p>\n          <a href=\"#\">View project</a>\n        </article>\n        <article class=\"card\">\n          <h3>Recipe page</h3>\n          <p>My favourite chai recipe as a tidy, printable web page.</p>\n          <a href=\"#\">View project</a>\n        </article>\n      </div>\n    </section>\n    <section id=\"contact\">\n      <h2>Say hello</h2>\n      <p>Email me at <a href=\"mailto:asha@example.com\">asha@example.com</a></p>\n      <p>Or call me: <a href=\"tel:+15551234567\">+1 555 123 4567</a></p>\n      <p><a href=\"https://github.com\" target=\"_blank\" rel=\"noopener\">Find me on GitHub</a></p>\n    </section>\n  </main>\n  <footer>\n    <p>© 2026 Asha. Built from scratch. <a href=\"#\">Back to top</a></p>\n  </footer>\n</body>\n</html>\n",
+    "styles.css": "*,\n*::before,\n*::after {\n  box-sizing: border-box;\n}\n\nheader {\n  display: flex;\n  justify-content: space-between;\n  align-items: center;\n  padding: 0 24px;\n  background: #f6f3ff;\n}\n\nnav {\n  display: flex;\n  justify-content: space-between;\n  gap: 24px;\n  padding: 16px 24px;\n  background: #f6f3ff;\n}\n\na {\n  color: #6d28d9;\n}\n\nbody {\n  margin: 0;\n  font-family: system-ui, sans-serif;\n  color: #1f2937;\n}\n\nh1,\nh2 {\n  color: #6d28d9;\n}\n\nmain {\n  max-width: 960px;\n  margin: 0 auto;\n  padding: 24px;\n}\n\n.projects {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 24px;\n}\n\n.card {\n  flex: 1 1 240px;\n  background: #f6f3ff;\n  padding: 24px;\n  border: 1px solid #ddd6fe;\n  border-radius: 12px;\n  margin: 0;\n}\n\n#contact {\n  display: flex;\n  flex-direction: column;\n  align-items: center;\n  text-align: center;\n}\n\nnav a {\n  text-decoration: none;\n}\n\nnav a:hover {\n  text-decoration: underline;\n}\n\nul {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 12px;\n  padding: 0;\n  list-style: none;\n}\n\nfooter {\n  display: flex;\n  justify-content: center;\n  text-align: center;\n  padding: 24px;\n}\n\n#about li {\n  font-weight: 600;\n}\n\n.card h3 {\n  color: #4c1d95;\n}\n\nfooter p {\n  color: #6b7280;\n}\n\nimg {\n  width: 200px;\n  border-radius: 50%;\n}\n\nsection {\n  margin-bottom: 48px;\n}\n",
+    "about.html": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <meta name=\"description\" content=\"A little about Asha, a new web developer.\">\n  <title>About | Asha</title>\n  <link rel=\"stylesheet\" href=\"styles.css\">\n</head>\n<body>\n  <header>\n    <nav>\n      <a href=\"index.html\">Home</a>\n      <a href=\"index.html#projects\">Projects</a>\n      <a href=\"index.html#contact\">Contact</a>\n    </nav>\n  </header>\n  <main>\n    <h1>About me</h1>\n    <img src=\"https://picsum.photos/seed/desk/600/400\" alt=\"My desk with a laptop and a cup of chai\" width=\"300\">\n    <p>Hi! I'm learning to build websites, one day at a time.</p>\n    <h2>Fun facts</h2>\n    <ul>\n      <li>I drink too much chai</li>\n      <li>I name my plants</li>\n    </ul>\n  </main>\n  <footer>\n    <p>© 2026 Asha</p>\n  </footer>\n</body>\n</html>\n"
+  },
+  "practice": [
+    {
+      "id": "shelf-container",
+      "question": "In the bookshelf analogy, where do you write `display: flex`?",
+      "options": [
+        "On each book, the items",
+        "On the shelf, the parent container",
+        "Only on the body",
+        "On the gap between books"
+      ],
+      "answer": 1,
+      "explain": "You style the shelf, the parent, and its direct children line up like books. Putting display flex on each item would make each one its own little shelf.",
+      "level": "easy",
+      "ask": "during"
+    },
+    {
+      "id": "gap-between",
+      "question": "What does `gap: 24px` on a flex container do?",
+      "options": [
+        "Adds 24px between items, never on the outside edges",
+        "Adds 24px around every item, edges included",
+        "Makes every item 24px wide",
+        "Adds 24px of padding inside each item"
+      ],
+      "answer": 0,
+      "explain": "gap only puts space between items, like bookends between books. That's why pros prefer it over margins, which add stray space at the edges.",
+      "level": "easy",
+      "ask": "recap"
+    },
+    {
+      "id": "flex-column",
+      "question": "Which way do these items go?",
+      "code": ".list {\n  display: flex;\n  flex-direction: column;\n}",
+      "options": [
+        "Left to right in a row",
+        "Right to left",
+        "Top to bottom in a column"
+      ],
+      "answer": 2,
+      "explain": "column stacks items top to bottom, but now with all of Flexbox's spacing powers. Row, left to right, is the default when you don't set a direction.",
+      "level": "easy",
+      "ask": "during"
+    },
+    {
+      "id": "align-items",
+      "question": "In a flex row, what does `align-items: center` do?",
+      "options": [
+        "Spreads the items out left to right",
+        "Lets the items wrap to a new row",
+        "Makes every item the same width",
+        "Lines up the items' middles vertically"
+      ],
+      "answer": 3,
+      "explain": "align items works on the cross axis, up and down in a row. Centre lines up the middles, so a big logo and small links don't look lopsided. Left to right is justify content's job.",
+      "level": "medium",
+      "ask": "recap"
+    },
+    {
+      "id": "flex-basis",
+      "question": "Read this out loud. What does `240px` mean?",
+      "code": ".card {\n  flex: 1 1 240px;\n}",
+      "options": [
+        "The maximum width a card can reach",
+        "The ideal starting width, before growing or shrinking",
+        "The gap between the cards",
+        "The minimum height of a card"
+      ],
+      "answer": 1,
+      "explain": "The three values are grow, shrink and basis. The basis is the ideal starting width. With grow set to 1, a card can stretch past 240, so it's not a maximum.",
+      "level": "medium"
+    },
+    {
+      "id": "why-wrapper",
+      "question": "Why wrap the cards in `<div class=\"projects\">` instead of making the section flex?",
+      "options": [
+        "Flex lines up direct children, so the h2 would join the row",
+        "Sections can't be flex containers",
+        "A div loads faster than a section",
+        "The section already has an id"
+      ],
+      "answer": 0,
+      "explain": "Flexbox only arranges direct children. If the section were the flex container, the Projects heading would become a book on the shelf too. The wrapper holds only the cards.",
+      "level": "medium",
+      "ask": "during"
+    },
+    {
+      "id": "flex-on-wrong-box",
+      "question": "The cards should sit in a row, but they still stack. What's wrong?",
+      "code": ".projects {\n  gap: 24px;\n  flex-wrap: wrap;\n}\n.card {\n  display: flex;\n}",
+      "options": [
+        "gap must move into .card",
+        "flex-wrap should say nowrap",
+        "display: flex belongs on .projects, the container",
+        "Each card needs width: 100%"
+      ],
+      "answer": 2,
+      "explain": "display flex goes on the parent. Here each card became its own shelf, so the cards themselves never line up. Move it to the projects rule and gap and wrap start working.",
+      "level": "hard",
+      "ask": "recap"
+    },
+    {
+      "id": "no-leftover-space",
+      "question": "Once the nav sat inside the flex header, `space-between` stopped spreading its links. Why?",
+      "options": [
+        "space-between only works on the body",
+        "The nav shrinks to fit its links, so there's no leftover space",
+        "The logo cancels the property",
+        "Links can't be flex items"
+      ],
+      "answer": 1,
+      "explain": "As a flex item, the nav only takes the room it needs. With no leftover space, there's nothing to share between the links. That's why we gave the nav a gap instead.",
+      "level": "hard",
+      "ask": "during"
+    }
+  ]
 }

@@ -1,0 +1,804 @@
+{
+  "subject": "js",
+  "id": "js-functions",
+  "title": "JS Functions",
+  "order": 8,
+  "blurb": "Write a job once, run it anywhere: defining, calling, returning, arrows and callbacks.",
+  "topics": [
+    {
+      "id": "js-functions-intro",
+      "title": "Functions: define, call, return",
+      "covers": [
+        "Function Intro",
+        "Function Invocation",
+        "Function Returns"
+      ],
+      "level": "beginner",
+      "minutes": 10,
+      "day": 17,
+      "intro": "A function is a named block of code you write once and run whenever you like. You define it, then call it by its name with brackets. It can hand a value back with return. Functions stop you copy-pasting the same lines everywhere and give each job a clear name.",
+      "analogy": {
+        "icon": "🍳",
+        "title": "Mum's recipe card",
+        "text": "Writing the recipe card is defining the function: nothing gets cooked yet. Saying \"make the upma!\" is calling it: now the steps actually run. The plate of upma that comes out of the kitchen is the return value, and you can eat it, share it or put it in a tiffin box."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "A function is a little machine",
+          "html": "<div class='row'><div class='in'>input<br><b>\"Asha\"</b></div><div class='ar'>▶</div><div class='m'><div class='nm'>greet(name)</div><div class='body'>return \"Hi \" + name</div></div><div class='ar'>▶</div><div class='out'>return value<br><b>\"Hi Asha\"</b></div></div>",
+          "css": "body{margin:0;font:14px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.row{display:flex;align-items:center;gap:12px}.in,.out{border-radius:14px;padding:12px 14px;text-align:center;font-size:12px;color:#555}.in b,.out b{display:block;font:700 15px ui-monospace,monospace;color:#222;margin-top:4px}.in{background:#ffe7a8}.out{background:#dff7f2}.ar{font-size:22px;color:#7c5cff}.m{background:#fff;border:3px solid #7c5cff;border-radius:18px;overflow:hidden;box-shadow:0 4px 14px #7c5cff22}.nm{background:#7c5cff;color:#fff;font:700 14px ui-monospace,monospace;padding:8px 14px}.body{font:13px ui-monospace,monospace;padding:14px}",
+          "caption": "Values go in through the brackets, the body does the work, and return sends the result out."
+        },
+        {
+          "kind": "example",
+          "heading": "Define once, call many times",
+          "js": "function greet(name) {\n  return \"Hi \" + name + \"!\";\n}\n\nconsole.log(greet(\"Asha\"));\nconsole.log(greet(\"Ravi\"));\n\nconst msg = greet(\"Meera\");\nconsole.log(msg.toUpperCase());",
+          "explain": "Defining greet runs nothing. Each call runs the body and the call is replaced by what it returns: prints Hi Asha!, Hi Ravi!, then HI MEERA! because we saved the returned value in msg and kept working with it.",
+          "notes": [
+            {
+              "line": 1,
+              "text": "Definition: the recipe card"
+            },
+            {
+              "line": 2,
+              "text": "Hands the result back to the caller"
+            },
+            {
+              "line": 5,
+              "text": "Invocation: name + brackets runs it"
+            },
+            {
+              "line": 8,
+              "text": "Save the returned value to use later"
+            }
+          ]
+        },
+        {
+          "kind": "steps",
+          "heading": "What happens during a call",
+          "items": [
+            {
+              "label": "JavaScript reaches greet(\"Asha\")",
+              "detail": "it pauses the current line"
+            },
+            {
+              "label": "It jumps into the function",
+              "detail": "name is set to \"Asha\""
+            },
+            {
+              "label": "The body runs line by line",
+              "detail": "until it hits return or the closing }"
+            },
+            {
+              "label": "The value after return comes back",
+              "detail": "the call greet(\"Asha\") is replaced by \"Hi Asha!\""
+            },
+            {
+              "label": "The paused line carries on",
+              "detail": "console.log now prints the returned value"
+            }
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "return stops the function, and no return means undefined",
+          "js": "function checkAge(age) {\n  if (age < 18) {\n    return \"Too young\";\n  }\n  return \"Welcome\";\n  console.log(\"never runs\");\n}\nconsole.log(checkAge(12));\nconsole.log(checkAge(30));\n\nfunction sayHi() {\n  console.log(\"Hi!\");\n}\nconst result = sayHi();\nconsole.log(result);\nconsole.log(typeof checkAge);",
+          "explain": "checkAge(12) returns early with Too young; checkAge(30) skips the if and prints Welcome. The line after the last return never runs. sayHi prints Hi! but returns nothing, so result is undefined. typeof checkAge prints function: a function is a value too.",
+          "notes": [
+            {
+              "line": 3,
+              "text": "Leaves the function right here"
+            },
+            {
+              "line": 6,
+              "text": "Code after return is skipped"
+            },
+            {
+              "line": 14,
+              "text": "No return statement..."
+            },
+            {
+              "line": 15,
+              "text": "...so the result is undefined"
+            }
+          ]
+        },
+        {
+          "kind": "compare",
+          "heading": "Calling versus just naming the function",
+          "left": {
+            "label": "Without brackets",
+            "code": "console.log(greet);\n// [Function: greet]",
+            "note": "You get the recipe card itself. Nothing is cooked."
+          },
+          "right": {
+            "label": "With brackets",
+            "code": "console.log(greet(\"Kabir\"));\n// Hi Kabir!",
+            "note": "The brackets mean \"run it now\". You get the dish."
+          }
+        },
+        {
+          "kind": "text",
+          "heading": "Why bother with functions?",
+          "body": "Reuse: write the steps once and call them a hundred times. If there's a bug, you fix it in one place.\n\nNames: calculateTotal(cart) tells the reader what's happening without reading the maths inside.\n\nSmall pieces: big programs become many small functions, each doing one job you can test on its own."
+        },
+        {
+          "kind": "note",
+          "tone": "tip",
+          "text": "Name functions with a verb: getTotal, showMenu, isValidEmail. Functions that answer yes/no often start with is or has."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "console.log is itself a function call. You've been calling functions since your very first line of JavaScript."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "function add(a, b) {\n  console.log(a + b);\n}\nconst total = add(2, 3) * 10; // NaN",
+          "right": "function add(a, b) {\n  return a + b;\n}\nconst total = add(2, 3) * 10; // 50",
+          "why": "Printing isn't returning. Without return the call gives undefined, and undefined * 10 is NaN."
+        },
+        {
+          "wrong": "button.onclick = save();",
+          "right": "button.onclick = save;",
+          "why": "save() runs the function right now and hands over its result. To give the function itself (to run later), leave the brackets off."
+        },
+        {
+          "wrong": "return\n  total * 2;",
+          "right": "return total * 2;",
+          "why": "JavaScript ends the statement at a line break after return, so this returns undefined. Keep the value on the same line."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "What does this print?",
+          "code": "function double(n) {\n  n * 2;\n}\nconst x = double(4);\nconsole.log(x);",
+          "options": [
+            "8",
+            "undefined",
+            "double",
+            "NaN"
+          ],
+          "answer": 1,
+          "explain": "double logs nothing and returns nothing, so x is undefined."
+        },
+        {
+          "question": "Which line actually runs the function?",
+          "options": [
+            "function hello() {}",
+            "hello",
+            "hello()",
+            "return hello"
+          ],
+          "answer": 2,
+          "explain": "Brackets after the name invoke it. The name alone is just a reference to the function."
+        },
+        {
+          "question": "What prints?",
+          "code": "function pick() {\n  return \"A\";\n  return \"B\";\n}\nconsole.log(pick());",
+          "options": [
+            "A then B",
+            "A",
+            "B",
+            "Nothing"
+          ],
+          "answer": 1,
+          "explain": "return \"A\" ends the function immediately; the second return is never reached."
+        }
+      ],
+      "tryIt": {
+        "task": "Write a function area(w, h) that returns w times h. Call it for a 4 by 5 room and a 3 by 3 room, and print both areas added together.",
+        "js": "function area(w, h) {\n  // return the area\n}\n\nconsole.log(area(4, 5));\n// print area(4, 5) + area(3, 3)"
+      },
+      "remember": "Define it once, call it with (), and use return to hand the answer back.",
+      "related": [
+        "js-function-parameters",
+        "js-function-expressions",
+        "js-scope"
+      ]
+    },
+    {
+      "id": "js-function-parameters",
+      "title": "Parameters and arguments",
+      "covers": [
+        "Function Parameters",
+        "Function Arguments"
+      ],
+      "level": "beginner",
+      "minutes": 10,
+      "day": 17,
+      "intro": "Parameters are the named slots in a function's brackets; arguments are the actual values you pass in when you call it. Parameters make one function useful for many different values. You can give them defaults, accept any number of them, and see what happens when some are missing.",
+      "analogy": {
+        "icon": "🎟️",
+        "title": "A train ticket form",
+        "text": "The booking form has blank boxes: Name, From, To. Those blanks are parameters. When Priya fills in \"Priya, Mumbai, Goa\", those are the arguments. Same form, different trip every time."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "Arguments drop into parameter slots, in order",
+          "html": "<div class='w'><div class='call'>book(<span class='a1'>\"Priya\"</span>, <span class='a2'>\"Mumbai\"</span>, <span class='a3'>\"Goa\"</span>)</div><div class='arrows'><span>▼</span><span>▼</span><span>▼</span></div><div class='def'>function book(<span class='p p1'>name</span>, <span class='p p2'>from</span>, <span class='p p3'>to</span>)</div><div class='tag'><b>arguments</b> are the values · <b>parameters</b> are the slots</div></div>",
+          "css": "body{margin:0;font:14px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.w{display:grid;gap:8px;justify-items:center}.call,.def{font:600 15px ui-monospace,monospace;background:#fff;border-radius:12px;padding:10px 14px;box-shadow:0 2px 8px #0001}.a1,.p1{background:#ffe7a8}.a2,.p2{background:#dff7f2}.a3,.p3{background:#ffe3ea}.call span,.def span{border-radius:6px;padding:2px 6px}.p{border:2px dashed #7c5cff}.arrows{display:flex;gap:70px;color:#7c5cff;font-size:18px;padding-left:40px}.tag{font-size:13px;color:#555}",
+          "caption": "First argument goes into the first parameter, second into the second, and so on."
+        },
+        {
+          "kind": "example",
+          "heading": "Parameters, arguments and defaults",
+          "js": "function book(name, from, to = \"Goa\") {\n  return `${name}: ${from} to ${to}`;\n}\n\nconsole.log(book(\"Priya\", \"Mumbai\", \"Delhi\"));\nconsole.log(book(\"Arjun\", \"Pune\"));\nconsole.log(book(\"Kabir\"));\nconsole.log(book(\"Asha\", \"Chennai\", \"Ooty\", \"extra\"));",
+          "explain": "Prints Priya: Mumbai to Delhi. Arjun left out the destination, so the default fills in: Arjun: Pune to Goa. Kabir passed only a name, so from is undefined: Kabir: undefined to Goa. Asha's extra fourth argument is simply ignored: Asha: Chennai to Ooty.",
+          "notes": [
+            {
+              "line": 1,
+              "text": "A default value, used when to is missing"
+            },
+            {
+              "line": 5,
+              "text": "Passed in, so the default is skipped"
+            },
+            {
+              "line": 7,
+              "text": "Missing arguments become undefined"
+            },
+            {
+              "line": 8,
+              "text": "Extra arguments are ignored"
+            }
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "Any number of arguments: rest parameters",
+          "js": "function total(...prices) {\n  console.log(prices);\n  let sum = 0;\n  for (const p of prices) {\n    sum += p;\n  }\n  return sum;\n}\n\nconsole.log(total(10, 20));\nconsole.log(total(5, 5, 5, 5));\nconsole.log(total());",
+          "explain": "...prices gathers every argument into a real array. It prints [ 10, 20 ] then 30, then [ 5, 5, 5, 5 ] then 20, then [] then 0. The rest parameter must be the last one in the list.",
+          "notes": [
+            {
+              "line": 1,
+              "text": "Collect all arguments into an array"
+            },
+            {
+              "line": 4,
+              "text": "Loop over them like any array"
+            }
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "The old arguments object",
+          "js": "function oldTotal() {\n  console.log(arguments.length);\n  let sum = 0;\n  for (let i = 0; i < arguments.length; i++) {\n    sum += arguments[i];\n  }\n  return sum;\n}\nconsole.log(oldTotal(1, 2, 3));",
+          "explain": "Every regular function gets a hidden, array-like arguments object holding everything passed in. This prints 3 (the count) then 6. You'll see it in older code; in new code prefer ...rest, which gives a real array and also works in arrow functions (they have no arguments object)."
+        },
+        {
+          "kind": "text",
+          "heading": "Values are copied in, objects are shared",
+          "body": "When you pass a number or a string, the function gets its own copy. Changing the parameter inside doesn't touch the caller's variable.\n\nWhen you pass an object or array, the function gets a reference to the same one. Changing its contents inside (like adding to an array) is visible outside too. Keep that in mind when a function \"mysteriously\" changes your data."
+        },
+        {
+          "kind": "table",
+          "heading": "Parameter features",
+          "columns": [
+            "Feature",
+            "Looks like",
+            "What it does"
+          ],
+          "rows": [
+            [
+              "Parameter",
+              "function f(a, b)",
+              "a named slot for an incoming value"
+            ],
+            [
+              "Argument",
+              "f(1, 2)",
+              "the actual value passed in a call"
+            ],
+            [
+              "Default",
+              "function f(a = 10)",
+              "used when the argument is missing or undefined"
+            ],
+            [
+              "Rest",
+              "function f(...all)",
+              "collects remaining arguments into an array"
+            ],
+            [
+              "arguments",
+              "arguments[0]",
+              "old array-like list of everything passed (not in arrows)"
+            ],
+            [
+              "Destructured",
+              "function f({ name, age })",
+              "pulls named properties straight out of an object argument"
+            ]
+          ]
+        },
+        {
+          "kind": "note",
+          "tone": "warn",
+          "text": "A default only kicks in for undefined. Passing null, 0 or \"\" counts as a real value, so the default is not used."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "JavaScript is relaxed about headcount: pass too few and the rest are undefined, pass too many and they're ignored. Other languages would refuse to run. JavaScript just shrugs."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "function greet(name) {\n  return \"Hi \" + name;\n}\ngreet(); // \"Hi undefined\"",
+          "right": "function greet(name = \"friend\") {\n  return \"Hi \" + name;\n}\ngreet(); // \"Hi friend\"",
+          "why": "A missing argument is undefined. Give the parameter a sensible default."
+        },
+        {
+          "wrong": "function f(...items, last) {}",
+          "right": "function f(first, ...items) {}",
+          "why": "The rest parameter swallows everything after it, so it must come last. Otherwise it's a syntax error."
+        },
+        {
+          "wrong": "function area(w, h) { return w * h; }\narea(5); // NaN",
+          "right": "area(5, 4); // 20",
+          "why": "h was never passed, so it's undefined, and 5 * undefined is NaN. Pass every value the function needs."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "What does this print?",
+          "code": "function hello(name = \"guest\") {\n  return \"Hello, \" + name;\n}\nconsole.log(hello());",
+          "options": [
+            "Hello, Meera",
+            "Hello, guest",
+            "Hello, undefined",
+            "An error"
+          ],
+          "answer": 1,
+          "explain": "No argument was passed, so the default \"guest\" is used."
+        },
+        {
+          "question": "In greet(\"Ravi\"), what is \"Ravi\"?",
+          "options": [
+            "A parameter",
+            "An argument",
+            "A return value",
+            "A default"
+          ],
+          "answer": 1,
+          "explain": "The value you pass when calling is the argument. The name in the definition, like name, is the parameter."
+        },
+        {
+          "question": "What does this print?",
+          "code": "function count(...nums) {\n  return nums.length;\n}\nconsole.log(count(1, 2, 3));",
+          "options": [
+            "3",
+            "[1, 2, 3]",
+            "6",
+            "undefined"
+          ],
+          "answer": 0,
+          "explain": "...nums collects all three arguments into an array of length 3."
+        }
+      ],
+      "tryIt": {
+        "task": "Make price(amount, discount = 0) return the amount after the discount percent. Then write average(...marks) that returns the average of any number of marks.",
+        "js": "function price(amount, discount = 0) {\n  return amount - amount * discount / 100;\n}\n\nconsole.log(price(500));\nconsole.log(price(500, 10));\n\n// function average(...marks) { }\n// console.log(average(80, 90, 70));"
+      },
+      "remember": "Parameters are the blanks, arguments fill them; defaults cover missing ones and ...rest catches the rest.",
+      "related": [
+        "js-functions-intro",
+        "js-function-expressions",
+        "js-destructuring"
+      ]
+    },
+    {
+      "id": "js-function-expressions",
+      "title": "Ways to define a function: declarations, expressions, arrows",
+      "covers": [
+        "Function Expressions",
+        "Function Definitions",
+        "Function Arrow"
+      ],
+      "level": "beginner",
+      "minutes": 12,
+      "intro": "There's more than one way to write a function. A declaration starts with the word function. An expression stores a function in a variable. An arrow function is the short modern form with =>. They mostly do the same job, and knowing all three lets you read anyone's code.",
+      "analogy": {
+        "icon": "📝",
+        "title": "Three ways to write a phone number down",
+        "text": "You can write Meera's number in your phone book under M (a declaration: it has its own named spot), on a sticky note labelled Meera (an expression: a value stored in a variable), or in shorthand on your palm (an arrow function: quick and compact). All three ring the same phone."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "Same job, three spellings",
+          "html": "<div class='g'><div class='c d'><span>declaration</span><code>function add(a, b) {<br>&nbsp;&nbsp;return a + b;<br>}</code></div><div class='c e'><span>expression</span><code>const add = function (a, b) {<br>&nbsp;&nbsp;return a + b;<br>};</code></div><div class='c a'><span>arrow</span><code>const add = (a, b) =&gt; a + b;</code></div></div>",
+          "css": "body{margin:0;font:14px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.g{display:grid;gap:10px;width:360px}.c{border-radius:14px;padding:10px 14px;display:grid;gap:6px}.c span{font:700 12px system-ui;text-transform:uppercase;letter-spacing:.06em}.c code{font:13px ui-monospace,monospace;background:#fff;border-radius:8px;padding:8px 10px}.d{background:#efe9ff;color:#5b3fd6}.e{background:#dff7f2;color:#0f7f6c}.a{background:#ffe7a8;color:#8a5a00}",
+          "caption": "All three make a function called add. The arrow version is shortest when the body is a single expression.",
+          "height": 260
+        },
+        {
+          "kind": "example",
+          "heading": "All three, side by side",
+          "js": "function addA(a, b) {\n  return a + b;\n}\n\nconst addB = function (a, b) {\n  return a + b;\n};\n\nconst addC = (a, b) => a + b;\n\nconsole.log(addA(2, 3), addB(2, 3), addC(2, 3));\nconsole.log(typeof addC);",
+          "explain": "Prints 5 5 5, then function. A function expression is a function used as a value: here stored in a const. The arrow function has no curly braces and no return word because a single expression after => is returned automatically.",
+          "notes": [
+            {
+              "line": 1,
+              "text": "Declaration"
+            },
+            {
+              "line": 5,
+              "text": "Expression: a function stored in a variable"
+            },
+            {
+              "line": 9,
+              "text": "Arrow with an automatic return"
+            }
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "Arrow function shapes",
+          "js": "const square = n => n * n;\nconst hello = () => \"Hello!\";\nconst describe = (name, age) => {\n  const next = age + 1;\n  return `${name} turns ${next} next year`;\n};\nconst makeUser = name => ({ name, active: true });\n\nconsole.log(square(7));\nconsole.log(hello());\nconsole.log(describe(\"Ravi\", 14));\nconsole.log(makeUser(\"Asha\"));",
+          "explain": "Prints 49, Hello!, Ravi turns 15 next year, and { name: 'Asha', active: true }. One parameter needs no brackets; zero parameters need empty (). With curly braces you must write return yourself. To return an object, wrap it in ( ) so the braces aren't mistaken for a function body.",
+          "notes": [
+            {
+              "line": 1,
+              "text": "One parameter: brackets optional"
+            },
+            {
+              "line": 2,
+              "text": "No parameters: empty brackets"
+            },
+            {
+              "line": 3,
+              "text": "Curly braces: a full body..."
+            },
+            {
+              "line": 5,
+              "text": "...so return is needed"
+            },
+            {
+              "line": 7,
+              "text": "Wrap an object in ( ) to return it"
+            }
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "The big difference: hoisting",
+          "js": "console.log(early(4));\n\nfunction early(n) {\n  return n * 10;\n}\n\ntry {\n  console.log(late(4));\n} catch (e) {\n  console.log(\"Error:\", e.message);\n}\n\nconst late = function (n) {\n  return n * 10;\n};",
+          "explain": "Declarations are lifted to the top before the code runs, so early(4) works even above its definition and prints 40. Function expressions only exist once their line runs, so calling late too soon prints Error: Cannot access 'late' before initialization."
+        },
+        {
+          "kind": "table",
+          "heading": "Ways to define a function",
+          "columns": [
+            "Way",
+            "Syntax",
+            "Good to know"
+          ],
+          "rows": [
+            [
+              "Declaration",
+              "function name() {}",
+              "hoisted: callable anywhere in its scope"
+            ],
+            [
+              "Expression",
+              "const name = function () {};",
+              "exists only after that line runs"
+            ],
+            [
+              "Named expression",
+              "const f = function inner() {};",
+              "inner is visible only inside itself (handy for recursion)"
+            ],
+            [
+              "Arrow",
+              "const name = () => {};",
+              "short; no own this or arguments; not hoisted"
+            ],
+            [
+              "Method",
+              "const obj = { name() {} };",
+              "a function living on an object"
+            ],
+            [
+              "Constructor (rare)",
+              "new Function('a', 'return a * 2')",
+              "builds code from a string; avoid it, like eval"
+            ]
+          ]
+        },
+        {
+          "kind": "compare",
+          "heading": "Old style versus arrow, in a callback",
+          "left": {
+            "label": "Function expression",
+            "code": "const doubled = [1, 2, 3].map(function (n) {\n  return n * 2;\n});",
+            "note": "Works fine, but it is wordy for a tiny job."
+          },
+          "right": {
+            "label": "Arrow function",
+            "code": "const doubled = [1, 2, 3].map(n => n * 2);",
+            "note": "Same result, [2, 4, 6], in one readable line."
+          }
+        },
+        {
+          "kind": "note",
+          "tone": "tip",
+          "text": "A good rule: use declarations for main named functions in a file, and arrows for short callbacks passed to map, filter, setTimeout and event listeners."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "People call => the \"fat arrow\" because there's an older, thinner -> arrow in other languages. Same idea, extra chunky: the arrow points from what goes in to what comes out."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "const sum = (a, b) => { a + b };\nsum(1, 2); // undefined",
+          "right": "const sum = (a, b) => a + b;",
+          "why": "With curly braces the arrow has a body and needs return. Either drop the braces or write return a + b."
+        },
+        {
+          "wrong": "const user = () => { name: \"Asha\" };",
+          "right": "const user = () => ({ name: \"Asha\" });",
+          "why": "The braces are read as a function body, not an object. Wrap the object in brackets."
+        },
+        {
+          "wrong": "greet();\nconst greet = () => \"hi\";",
+          "right": "const greet = () => \"hi\";\ngreet();",
+          "why": "Arrow functions and expressions are not hoisted. Define them before you call them."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "What does this print?",
+          "code": "const sq = n => { n * n };\nconsole.log(sq(4));",
+          "options": [
+            "16",
+            "undefined",
+            "n * n",
+            "An error"
+          ],
+          "answer": 1,
+          "explain": "Curly braces make a body, and there is no return, so the result is undefined."
+        },
+        {
+          "question": "Which can you call above the line where it is written?",
+          "options": [
+            "const f = () => 1;",
+            "const f = function () { return 1; };",
+            "function f() { return 1; }",
+            "None of them"
+          ],
+          "answer": 2,
+          "explain": "Only function declarations are hoisted with their body."
+        },
+        {
+          "question": "Which arrow function returns the object { ok: true }?",
+          "options": [
+            "() => { ok: true }",
+            "() => ({ ok: true })",
+            "() => return { ok: true }",
+            "=> { ok: true }"
+          ],
+          "answer": 1,
+          "explain": "Wrapping in brackets tells JavaScript the braces are an object, not a body."
+        }
+      ],
+      "tryIt": {
+        "task": "Rewrite each function as an arrow function, keeping the results the same. Bonus: make full(first, last) return an object { first, last } using the ( ) trick.",
+        "js": "function triple(n) {\n  return n * 3;\n}\n\nconst isEven = function (n) {\n  return n % 2 === 0;\n};\n\nconsole.log(triple(5));\nconsole.log(isEven(10));"
+      },
+      "remember": "Declaration, expression or arrow: all functions. Arrows are short and return one expression by themselves.",
+      "related": [
+        "js-functions-intro",
+        "js-callbacks-timers",
+        "js-hoisting",
+        "js-function-this"
+      ]
+    },
+    {
+      "id": "js-callbacks-timers",
+      "title": "Callbacks and timers",
+      "covers": [
+        "Function Callbacks",
+        "JS Timers"
+      ],
+      "level": "beginner",
+      "minutes": 12,
+      "intro": "In JavaScript a function is a value, so you can hand one function to another, to be called later. That handed-over function is a callback. Timers are the easiest place to see it: setTimeout runs your callback once after a delay, and setInterval runs it again and again until you stop it.",
+      "analogy": {
+        "icon": "📞",
+        "title": "\"Call me back when it's ready\"",
+        "text": "You order a cake and the baker says it'll take an hour. You don't stand at the counter; you leave your number and go home. When the cake is done, the baker calls you back. Your phone number is the callback: you hand it over now, and it gets used later."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "Handing over a callback",
+          "html": "<div class='row'><div class='you'><b>you</b><small>run(<span>sayDone</span>)</small></div><div class='ar'>hand over ▶</div><div class='shop'><b>run(callback)</b><small>does its work...<br>then calls <span>callback()</span></small></div><div class='ar'>▶ later</div><div class='ring'>📞<br><b>sayDone()</b><small>runs now</small></div></div>",
+          "css": "body{margin:0;font:14px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.row{display:flex;align-items:center;gap:10px}.you,.shop,.ring{border-radius:14px;padding:12px;text-align:center;display:grid;gap:4px}.you{background:#ffe7a8}.shop{background:#fff;border:3px solid #7c5cff}.ring{background:#dff7f2;font-size:22px}.ring b,.you b,.shop b{font:700 13px ui-monospace,monospace}small{font:12px system-ui;color:#555}small span{font-family:ui-monospace,monospace;background:#ffe3ea;border-radius:5px;padding:1px 4px;color:#222}.ar{font:600 12px system-ui;color:#7c5cff}",
+          "caption": "You pass the function itself (no brackets). The other function decides when to call it."
+        },
+        {
+          "kind": "example",
+          "heading": "Your first callback",
+          "js": "function sayDone(item) {\n  console.log(item + \" is ready!\");\n}\n\nfunction bake(item, callback) {\n  console.log(\"Baking \" + item + \"...\");\n  callback(item);\n}\n\nbake(\"cake\", sayDone);\nbake(\"bread\", item => console.log(\"Pack the \" + item));",
+          "explain": "Prints Baking cake..., cake is ready!, Baking bread..., Pack the bread. bake doesn't know or care what the callback does; it just calls it at the right moment. The second call passes an arrow function written right there in the call.",
+          "notes": [
+            {
+              "line": 5,
+              "text": "callback is just a parameter holding a function"
+            },
+            {
+              "line": 7,
+              "text": "Call it when the work is done"
+            },
+            {
+              "line": 10,
+              "text": "No brackets: pass the function, don't run it"
+            },
+            {
+              "line": 11,
+              "text": "An inline arrow callback"
+            }
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "Callbacks you already meet every day",
+          "js": "const marks = [72, 95, 48, 88];\n\nmarks.forEach((m, i) => console.log(`Test ${i + 1}: ${m}`));\n\nconst passed = marks.filter(m => m >= 50);\nconsole.log(passed);\n\nconst sorted = [...marks].sort((a, b) => b - a);\nconsole.log(sorted);",
+          "explain": "forEach calls your callback once per item, printing Test 1: 72 to Test 4: 88. filter keeps items where the callback returns true: [ 72, 95, 88 ]. sort uses your callback to compare pairs: [ 95, 88, 72, 48 ]. Array methods, event listeners and timers all run on callbacks."
+        },
+        {
+          "kind": "example",
+          "heading": "setTimeout: run once, later",
+          "js": "console.log(\"1. Order placed\");\n\nsetTimeout(() => {\n  console.log(\"3. Pizza delivered!\");\n}, 1000);\n\nconsole.log(\"2. Watching TV meanwhile\");\n\nconst id = setTimeout(() => console.log(\"never\"), 500);\nclearTimeout(id);",
+          "explain": "Prints 1, then 2 straight away, then 3 about a second later. setTimeout doesn't pause your program; it books the callback for later and moves on. The second timer is cancelled with clearTimeout before it fires, so never is never printed.",
+          "notes": [
+            {
+              "line": 3,
+              "text": "Callback first..."
+            },
+            {
+              "line": 5,
+              "text": "...then the delay in milliseconds (1000 = 1 s)"
+            },
+            {
+              "line": 7,
+              "text": "Runs before the timer fires"
+            },
+            {
+              "line": 10,
+              "text": "Cancel a booked timer"
+            }
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "setInterval: repeat until you stop it",
+          "js": "let count = 3;\n\nconst timer = setInterval(() => {\n  console.log(\"Countdown:\", count);\n  count--;\n  if (count === 0) {\n    clearInterval(timer);\n    console.log(\"Lift off! 🚀\");\n  }\n}, 500);",
+          "explain": "Every half second it prints Countdown: 3, Countdown: 2, Countdown: 1, then stops itself and prints Lift off! 🚀. setInterval returns an id; passing it to clearInterval stops the repeating. Forget that and it runs forever.",
+          "notes": [
+            {
+              "line": 3,
+              "text": "Runs the callback every 500 ms"
+            },
+            {
+              "line": 7,
+              "text": "Stop it using the id"
+            }
+          ]
+        },
+        {
+          "kind": "table",
+          "heading": "Timer functions",
+          "columns": [
+            "Function",
+            "What it does",
+            "Returns"
+          ],
+          "rows": [
+            [
+              "setTimeout(fn, ms)",
+              "runs fn once after ms milliseconds",
+              "an id"
+            ],
+            [
+              "clearTimeout(id)",
+              "cancels a timeout that has not fired yet",
+              "nothing"
+            ],
+            [
+              "setInterval(fn, ms)",
+              "runs fn every ms milliseconds",
+              "an id"
+            ],
+            [
+              "clearInterval(id)",
+              "stops an interval",
+              "nothing"
+            ]
+          ]
+        },
+        {
+          "kind": "note",
+          "tone": "warn",
+          "text": "The delay is a minimum, not a promise. setTimeout(fn, 0) still waits until the current code has finished. Timers are \"no sooner than\", never \"exactly at\"."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "setTimeout(fn, 0) is the JavaScript way of saying \"I'll do it right after this\". It's the programmer's version of \"just five more minutes\"."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "setTimeout(sayHi(), 1000);",
+          "right": "setTimeout(sayHi, 1000);\n// or: setTimeout(() => sayHi(\"Asha\"), 1000);",
+          "why": "sayHi() runs immediately and passes its result (undefined) to setTimeout. Pass the function itself, or wrap it in an arrow when it needs arguments."
+        },
+        {
+          "wrong": "setInterval(tick, 1000); // no way to stop it",
+          "right": "const id = setInterval(tick, 1000);\n// later\nclearInterval(id);",
+          "why": "Keep the id so you can stop the interval. Otherwise it runs until the page closes."
+        },
+        {
+          "wrong": "setTimeout(1000, () => console.log(\"hi\"));",
+          "right": "setTimeout(() => console.log(\"hi\"), 1000);",
+          "why": "The callback comes first and the delay second."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "In what order do the letters print?",
+          "code": "console.log(\"A\");\nsetTimeout(() => console.log(\"B\"), 0);\nconsole.log(\"C\");",
+          "options": [
+            "A B C",
+            "A C B",
+            "B A C",
+            "C A B"
+          ],
+          "answer": 1,
+          "explain": "The timer callback waits until the current code finishes, even with 0 ms. So A, C, then B."
+        },
+        {
+          "question": "What is a callback?",
+          "options": [
+            "A function that calls itself",
+            "A function passed to another function to be called later",
+            "A function with no return",
+            "A built-in timer"
+          ],
+          "answer": 1,
+          "explain": "You hand it over; the receiving function decides when to call it."
+        },
+        {
+          "question": "How do you stop a setInterval?",
+          "options": [
+            "stopInterval()",
+            "clearInterval(id) with the id it returned",
+            "setInterval(null)",
+            "It stops by itself after 10 runs"
+          ],
+          "answer": 1,
+          "explain": "setInterval returns an id. Pass that id to clearInterval."
+        }
+      ],
+      "tryIt": {
+        "task": "Change the countdown to start at 5 and tick every 300 ms. Then add a setTimeout that prints \"Ready?\" 100 ms before the first tick.",
+        "js": "let n = 3;\nconst id = setInterval(() => {\n  console.log(n);\n  n--;\n  if (n === 0) {\n    clearInterval(id);\n    console.log(\"Go!\");\n  }\n}, 500);"
+      },
+      "remember": "Pass the function, not its result: no brackets when you hand over a callback.",
+      "related": [
+        "js-function-expressions",
+        "js-closures",
+        "js-functions-intro"
+      ]
+    }
+  ]
+}

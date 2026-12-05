@@ -14,7 +14,9 @@
     "./catalog/*": "./catalog/*",
     "./tracks/*": "./tracks/*",
     "./schema/*": "./schema/*",
-    "./teacher": "./src/teacher/index.ts"
+    "./teacher": "./src/teacher/index.ts",
+    "./topic-types": "./src/topicTypes.ts",
+    "./topics/*": "./topics/*"
   },
   "scripts": {
     "typecheck": "tsc -p .",

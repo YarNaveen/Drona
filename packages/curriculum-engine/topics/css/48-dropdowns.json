@@ -1,0 +1,190 @@
+{
+  "subject": "css",
+  "id": "css-dropdowns-chapter",
+  "title": "CSS Dropdowns",
+  "order": 48,
+  "blurb": "Menus that open when you hover or focus, built with nothing but CSS.",
+  "topics": [
+    {
+      "id": "css-dropdowns",
+      "title": "A hover dropdown",
+      "covers": ["CSS Dropdowns"],
+      "level": "intermediate",
+      "minutes": 9,
+      "intro": "A dropdown is a hidden box that appears when you point at (or focus) a button. The recipe uses three ideas you already know: a relative wrapper, an absolute box inside it, and display: none that switches to display: block on :hover.",
+      "analogy": {
+        "icon": "🍽️",
+        "title": "A waiter's menu card",
+        "text": "The menu card stays tucked under the waiter's arm until you look at them. The moment you do, it opens right below their hand. Look away and it's tucked away again."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "Closed vs open",
+          "html": "<div class='g'><div class='c'><code>normal</code><div class='wrap'><span class='btn'>Courses ▾</span></div><small>.menu { display: none }</small></div><div class='c'><code>:hover</code><div class='wrap'><span class='btn on'>Courses ▾</span><div class='menu'><a>HTML</a><a>CSS</a><a>JavaScript</a></div></div><small>.wrap:hover .menu { display: block }</small></div></div>",
+          "css": "body{margin:0;font:13px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.g{display:flex;gap:40px;align-items:flex-start}.c{width:200px;height:190px}code{display:block;font:700 13px ui-monospace,monospace;color:#7c5cff;margin-bottom:8px}.wrap{position:relative;display:inline-block}.btn{display:inline-block;background:#7c5cff;color:#fff;padding:8px 14px;border-radius:8px;font-weight:700}.on{background:#5a3de0}.menu{position:absolute;top:100%;left:0;background:#fff;border-radius:8px;box-shadow:0 6px 18px #0002;min-width:140px;margin-top:4px;overflow:hidden}.menu a{display:block;padding:8px 12px}.menu a:first-child{background:#f3efff}small{display:block;font:11px ui-monospace,monospace;color:#888;margin-top:100px}.c:first-child small{margin-top:40px}",
+          "caption": "The menu box is always there, just hidden until the wrapper is hovered.",
+          "height": 230
+        },
+        {
+          "kind": "example",
+          "heading": "The basic dropdown",
+          "html": "<div class=\"dropdown\">\n  <button>Courses ▾</button>\n  <div class=\"menu\">\n    <a href=\"#\">HTML</a>\n    <a href=\"#\">CSS</a>\n    <a href=\"#\">JavaScript</a>\n  </div>\n</div>",
+          "css": "body { font-family: system-ui; }\n.dropdown { position: relative; display: inline-block; }\n.menu {\n  display: none;\n  position: absolute;\n  top: 100%;\n  left: 0;\n  min-width: 150px;\n  background: white;\n  box-shadow: 0 6px 18px #0002;\n  z-index: 10;\n}\n.menu a { display: block; padding: 10px; color: #333; text-decoration: none; }\n.menu a:hover { background: #f3efff; }\n.dropdown:hover .menu,\n.dropdown:focus-within .menu { display: block; }",
+          "explain": "Hover the button, or Tab to it, and the menu appears right under it. :focus-within makes it work for keyboard users too.",
+          "height": 200,
+          "notes": [
+            { "line": 1, "text": "the wrapper: relative, the anchor" },
+            { "line": 3, "text": "the menu: absolute, hidden until hover" }
+          ]
+        },
+        {
+          "kind": "steps",
+          "heading": "Four pieces of every CSS dropdown",
+          "items": [
+            { "label": "Wrapper: position: relative", "detail": "So the menu is measured from it." },
+            { "label": "Menu: position: absolute; top: 100%", "detail": "Sits just below the button, out of the flow, so nothing jumps." },
+            { "label": "Menu: display: none", "detail": "Hidden by default." },
+            { "label": "Wrapper:hover .menu { display: block }", "detail": "Shown while the wrapper (button or menu) is hovered. Add :focus-within for keyboards." }
+          ]
+        },
+        {
+          "kind": "text",
+          "heading": "Why hover the wrapper, not the button?",
+          "body": "If the rule were `button:hover + .menu`, the menu would vanish the moment your mouse left the button to reach a link. Hovering the wrapper keeps it open while the pointer is anywhere over the button or the menu, because both live inside the wrapper.\n\nAlso keep the gap between button and menu at zero (`top: 100%`). A gap is a hole the mouse falls through."
+        },
+        {
+          "kind": "note",
+          "tone": "warn",
+          "text": "Touch screens don't really hover. For important menus, add a little JavaScript that opens the menu on click, or use the details and summary elements."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": ".menu { position: absolute; }\n/* wrapper has no position */",
+          "right": ".dropdown { position: relative; }\n.menu { position: absolute; top: 100%; }",
+          "why": "Without a positioned wrapper, the menu is placed against the page and appears somewhere strange."
+        },
+        {
+          "wrong": ".dropdown:hover .menu { display: block; }\n/* keyboard users can't open it */",
+          "right": ".dropdown:hover .menu,\n.dropdown:focus-within .menu { display: block; }",
+          "why": ":focus-within opens the menu when the button inside gets keyboard focus."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Which element should get position: relative in a dropdown?",
+          "options": ["The menu", "The wrapper around button and menu", "Each link", "The body"],
+          "answer": 1,
+          "explain": "The wrapper is the anchor for the absolute menu."
+        },
+        {
+          "question": "Why does the menu use position: absolute?",
+          "options": ["To make it blue", "So it floats over the page without pushing content down", "So it scrolls", "Because display: none needs it"],
+          "answer": 1,
+          "explain": "Absolute boxes leave the flow, so opening the menu doesn't shift anything."
+        }
+      ],
+      "tryIt": {
+        "task": "Finish the dropdown: hide the menu, position it under the button, and show it on hover and focus-within.",
+        "html": "<div class=\"dd\">\n  <button>Snacks ▾</button>\n  <div class=\"menu\">\n    <a href=\"#\">Samosa</a>\n    <a href=\"#\">Pakora</a>\n    <a href=\"#\">Vada pav</a>\n  </div>\n</div>",
+        "css": "body { font-family: system-ui; }\n.menu { background: white; box-shadow: 0 4px 12px #0002; }\n.menu a { display: block; padding: 8px 12px; }"
+      },
+      "remember": "Relative wrapper, absolute hidden menu, show it on wrapper:hover and :focus-within.",
+      "related": ["css-dropdowns-advanced", "css-navbar-horizontal", "css-position-fixed-absolute"]
+    },
+    {
+      "id": "css-dropdowns-advanced",
+      "title": "Advanced dropdowns: navbar menus, alignment and animation",
+      "covers": ["Advanced Dropdowns"],
+      "level": "advanced",
+      "minutes": 10,
+      "intro": "Real menus need a little more polish: dropdowns inside a navbar, menus that open to the right edge so they don't fall off the screen, a smooth fade instead of a sudden pop, and a click-to-open version that works on phones.",
+      "analogy": {
+        "icon": "🗄️",
+        "title": "A filing cabinet",
+        "text": "A basic dropdown is one drawer. An advanced menu is the whole cabinet: several drawers in a row, each sliding out smoothly, and the one at the edge opening the other way so it doesn't hit the wall."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "Dropdowns inside a navbar",
+          "html": "<div class='page'><div class='bar'><a>Home</a><span class='dd'><a class='on'>Courses ▾</a><div class='menu l'><a>HTML</a><a>CSS</a><a>JS</a></div></span><span class='sp'></span><span class='dd'><a class='on'>Asha ▾</a><div class='menu r'><a>Profile</a><a>Log out</a></div></span></div><div class='note'><span>left: 0 ▼</span><span>right: 0 ▼ (stays on screen)</span></div></div>",
+          "css": "body{margin:0;font:13px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.page{width:440px;height:190px;background:#fff;border-radius:14px;box-shadow:0 2px 10px #7c5cff22;position:relative}.bar{display:flex;align-items:center;background:#1d1b3a;border-radius:14px 14px 0 0;padding:0 8px}.bar>a,.dd>a{display:block;color:#ddd;padding:12px 10px}.dd{position:relative}.dd>a.on{background:#2d2a55;color:#fff}.sp{flex:1}.menu{position:absolute;top:100%;background:#fff;border-radius:8px;box-shadow:0 6px 18px #0003;min-width:120px;overflow:hidden}.menu a{display:block;padding:8px 12px}.menu a:first-child{background:#f3efff}.l{left:0}.r{right:0}.note{position:absolute;bottom:10px;left:12px;right:12px;display:flex;justify-content:space-between;font:600 11px ui-monospace,monospace;color:#7c5cff}",
+          "caption": "The menu on the far right opens leftwards with right: 0, so it never runs off the screen.",
+          "height": 230
+        },
+        {
+          "kind": "example",
+          "heading": "Fade and slide instead of pop",
+          "html": "<div class=\"dd\">\n  <button>Profile ▾</button>\n  <div class=\"menu\">\n    <a href=\"#\">Settings</a>\n    <a href=\"#\">Log out</a>\n  </div>\n</div>",
+          "css": "body { font-family: system-ui; }\n.dd { position: relative; display: inline-block; }\n.menu {\n  position: absolute;\n  top: 100%;\n  left: 0;\n  min-width: 140px;\n  background: white;\n  box-shadow: 0 6px 18px #0002;\n  opacity: 0;\n  visibility: hidden;\n  transform: translateY(-6px);\n  transition: opacity 0.2s, transform 0.2s, visibility 0.2s;\n}\n.menu a { display: block; padding: 10px; }\n.dd:hover .menu, .dd:focus-within .menu {\n  opacity: 1; visibility: visible; transform: translateY(0);\n}",
+          "explain": "display can't be animated, so we swap it for opacity plus visibility. Opacity fades, transform slides, and visibility makes sure the hidden menu can't be clicked.",
+          "height": 180,
+          "notes": [
+            { "line": 3, "text": "starts invisible, slightly raised" }
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "Click to open with details and summary",
+          "html": "<details class=\"dd\">\n  <summary>Menu ▾</summary>\n  <div class=\"menu\">\n    <a href=\"#\">Home</a>\n    <a href=\"#\">Classes</a>\n  </div>\n</details>",
+          "css": "body { font-family: system-ui; }\n.dd { position: relative; display: inline-block; }\nsummary {\n  list-style: none;\n  cursor: pointer;\n  padding: 8px 14px;\n  background: #22c3a6;\n  color: white;\n  border-radius: 8px;\n}\n.menu { position: absolute; background: white; box-shadow: 0 6px 18px #0002; }\n.menu a { display: block; padding: 8px 14px; }",
+          "explain": "details opens and closes on click or tap all by itself, with no JavaScript. That makes it a phone-friendly dropdown.",
+          "height": 160
+        },
+        {
+          "kind": "table",
+          "heading": "Polish checklist",
+          "columns": ["Problem", "Fix"],
+          "rows": [
+            ["menu runs off the right edge", "right: 0 instead of left: 0"],
+            ["menu hides behind other content", "z-index on the menu (and check parent stacking)"],
+            ["sudden pop", "opacity + visibility + transform with a transition"],
+            ["no hover on phones", "details/summary, or a click with JavaScript"],
+            ["keyboard can't reach it", ":focus-within on the wrapper"],
+            ["menu cut off by the parent", "remove overflow: hidden from ancestors"]
+          ]
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "The mega menu, a dropdown so big it holds a whole grid of links, is just a dropdown with display: grid inside. Big name, same trick."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": ".menu { display: none; transition: display 0.3s; }",
+          "right": ".menu { opacity: 0; visibility: hidden; transition: opacity 0.3s, visibility 0.3s; }",
+          "why": "display switches instantly and can't be smoothly animated. Animate opacity and visibility instead."
+        },
+        {
+          "wrong": ".menu { opacity: 0; }\n/* invisible menu still catches clicks */",
+          "right": ".menu { opacity: 0; visibility: hidden; }",
+          "why": "opacity: 0 alone leaves an invisible, clickable menu over your page. visibility: hidden switches clicks off."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "A dropdown on the far right of the navbar opens off-screen. What fixes it?",
+          "options": ["left: 0", "right: 0 on the menu", "float: left", "overflow: hidden on the body"],
+          "answer": 1,
+          "explain": "right: 0 lines the menu up with the right edge of its button, so it opens leftwards."
+        },
+        {
+          "question": "Why use opacity + visibility instead of display for an animated menu?",
+          "options": ["display is slower", "display can't be transitioned smoothly", "opacity works without CSS", "visibility removes the box"],
+          "answer": 1,
+          "explain": "Opacity can fade; visibility makes the hidden menu unclickable."
+        }
+      ],
+      "tryIt": {
+        "task": "Make the menu fade and slide in on hover. Then make it open to the left using right: 0.",
+        "html": "<div style=\"text-align: right\">\n  <div class=\"dd\">\n    <button>Ravi ▾</button>\n    <div class=\"menu\"><a href=\"#\">Profile</a><a href=\"#\">Log out</a></div>\n  </div>\n</div>",
+        "css": "body { font-family: system-ui; }\n.dd { position: relative; display: inline-block; }\n.menu {\n  position: absolute;\n  top: 100%;\n  left: 0;\n  background: white;\n  box-shadow: 0 6px 18px #0002;\n  text-align: left;\n  display: none;\n}\n.menu a { display: block; padding: 8px 14px; }\n.dd:hover .menu { display: block; }"
+      },
+      "remember": "Polish a dropdown: right: 0 at the edge, fade with opacity and visibility, details for taps.",
+      "related": ["css-dropdowns", "css-navbar-horizontal", "css-z-index"]
+    }
+  ]
+}

@@ -1,0 +1,387 @@
+{
+  "subject": "html",
+  "id": "html-advanced",
+  "title": "HTML Advanced",
+  "order": 75,
+  "blurb": "What the browser really builds from your HTML, making your own tags, and keeping pages safe.",
+  "topics": [
+    {
+      "id": "html-dom",
+      "title": "HTML and the DOM",
+      "covers": ["HTML and the DOM"],
+      "level": "intermediate",
+      "minutes": 12,
+      "day": 22,
+      "intro": "When the browser reads your HTML, it builds a living family tree of objects in memory called the DOM (Document Object Model). The page you see is drawn from that tree, not from your file. JavaScript can read and change the tree, and the page updates instantly.",
+      "analogy": {
+        "icon": "🌳",
+        "title": "A family tree",
+        "text": "html is the grandparent. head and body are its children. Inside body, a ul is a parent of its li children, who are siblings of each other. Your HTML file is the written family history; the DOM is the actual living family. People can be born (createElement), move house (append) or leave (remove), and the page changes to match."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "Your HTML becomes a tree",
+          "html": "<div class='w'><pre class='code'>&lt;html&gt;\n  &lt;head&gt;\n    &lt;title&gt;Shop&lt;/title&gt;\n  &lt;/head&gt;\n  &lt;body&gt;\n    &lt;h1&gt;Fruits&lt;/h1&gt;\n    &lt;ul&gt;\n      &lt;li&gt;Mango&lt;/li&gt;\n      &lt;li&gt;Guava&lt;/li&gt;\n    &lt;/ul&gt;\n  &lt;/body&gt;\n&lt;/html&gt;</pre><div class='ar'>▶</div><div class='tree'><div class='n r'>document</div><div class='n a'>html</div><div class='lv'><div class='br'><div class='n b'>head</div><div class='n c'>title</div><div class='n t'>\"Shop\"</div></div><div class='br'><div class='n b'>body</div><div class='lv'><div class='br'><div class='n c'>h1</div><div class='n t'>\"Fruits\"</div></div><div class='br'><div class='n c'>ul</div><div class='lv'><div class='br'><div class='n d'>li</div><div class='n t'>\"Mango\"</div></div><div class='br'><div class='n d'>li</div><div class='n t'>\"Guava\"</div></div></div></div></div></div></div></div></div>",
+          "css": "body{margin:0;font:11px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.w{display:flex;align-items:center;gap:12px}.code{margin:0;background:#1d1b2e;color:#d6f7f0;border-radius:10px;padding:10px;font:11px/1.45 ui-monospace,monospace}.ar{color:#7c5cff;font-size:22px}.tree{display:grid;justify-items:center;gap:6px}.lv{display:flex;gap:8px;align-items:flex-start}.br{display:grid;justify-items:center;gap:6px;border-top:2px solid #cfc4ff;padding-top:6px}.n{border-radius:8px;padding:3px 8px;font:600 11px ui-monospace,monospace}.r{background:#333;color:#fff}.a{background:#7c5cff;color:#fff}.b{background:#e9e2ff}.c{background:#d6f7f0}.d{background:#ffe7a8}.t{background:#fff;border:1px dashed #aaa;font-weight:400}",
+          "caption": "Every tag becomes an element node; the words inside become text nodes.",
+          "height": 290
+        },
+        {
+          "kind": "example",
+          "heading": "Reading and changing the tree",
+          "html": "<h1 id=\"title\">Fruits</h1>\n<ul id=\"list\">\n  <li>Mango</li>\n  <li>Guava</li>\n</ul>",
+          "css": "body { font: 15px system-ui; }",
+          "js": "const title = document.querySelector('#title');\nconst list = document.querySelector('#list');\n\nconsole.log('h1 text:', title.textContent);\nconsole.log('ul has', list.children.length, 'children');\nconsole.log('parent of ul:', list.parentElement.tagName);\nconsole.log('first li:', list.firstElementChild.textContent);\n\ntitle.textContent = 'Fruits of the season';   // change text\ntitle.style.color = '#7c5cff';               // change style\n\nconst li = document.createElement('li');     // a new node\nli.textContent = 'Jackfruit';\nlist.append(li);                             // join the tree\nlist.children[0].remove();                   // Mango leaves",
+          "explain": "You walk the tree with parentElement, children and firstElementChild, and change it with textContent, style, append and remove. The HTML file never changed, only the DOM did, and the screen follows the DOM."
+        },
+        {
+          "kind": "example",
+          "heading": "The DOM isn't exactly your HTML",
+          "html": "<table id=\"t\">\n  <tr><td>Asha</td><td>92</td></tr>\n</table>\n<p id=\"p\">Unclosed paragraph\n<p>Another one",
+          "css": "body { font: 14px system-ui; }\ntd { border: 1px solid #ccc; padding: 4px 8px; }",
+          "js": "console.log(document.querySelector('#t').innerHTML.trim());\nconsole.log('Number of p elements:', document.querySelectorAll('p').length);\nconsole.log('Has a head?', !!document.head, ' Has a body?', !!document.body);",
+          "explain": "Look at the console: the browser added a <tbody> you never wrote, closed both paragraphs for you, and created head and body even though this snippet has neither. The DOM is the browser's cleaned-up version of your HTML. DevTools' Elements panel shows the DOM, not your file.",
+          "notes": [
+            { "line": 1, "text": "No tbody written here..." },
+            { "line": 4, "text": "No closing </p>: the browser adds it" }
+          ]
+        },
+        {
+          "kind": "compare",
+          "heading": "Attributes vs properties",
+          "left": { "label": "Attribute (in the HTML)", "code": "<input id=\"q\" value=\"Pune\">\n\nq.getAttribute('value'); // \"Pune\" forever", "note": "The starting value written in the HTML. It doesn't change when the user types." },
+          "right": { "label": "Property (on the DOM object)", "code": "// user types \"Delhi\"\nq.value; // \"Delhi\"", "note": "The live, current value. This is the one you almost always want." }
+        },
+        {
+          "kind": "table",
+          "heading": "DOM toolkit",
+          "columns": ["Task", "Code"],
+          "rows": [
+            ["find one element", "document.querySelector('.card')"],
+            ["find all", "document.querySelectorAll('li')"],
+            ["read / set text", "el.textContent = 'Hi'"],
+            ["read / set an attribute", "el.getAttribute('href'), el.setAttribute('href', '/')"],
+            ["add / remove a class", "el.classList.add('done'), el.classList.toggle('open')"],
+            ["make a new element", "document.createElement('li')"],
+            ["put it in the page", "parent.append(el), parent.prepend(el), el.before(other)"],
+            ["remove it", "el.remove()"],
+            ["move around", "el.parentElement, el.children, el.nextElementSibling"],
+            ["react to the user", "el.addEventListener('click', fn)"]
+          ]
+        },
+        {
+          "kind": "steps",
+          "heading": "From file to screen",
+          "items": [
+            { "label": "Parse", "detail": "The browser reads your HTML top to bottom and builds the DOM tree, fixing mistakes as it goes." },
+            { "label": "Style", "detail": "It matches CSS rules to every node." },
+            { "label": "Layout", "detail": "It works out where every box goes and how big it is." },
+            { "label": "Paint", "detail": "It draws the pixels." },
+            { "label": "Repeat on change", "detail": "When JavaScript changes the DOM, the browser updates the affected parts of the screen." }
+          ]
+        },
+        {
+          "kind": "note",
+          "tone": "warn",
+          "text": "A script in the <head> runs before the body exists, so querySelector finds nothing and returns null. Put scripts at the end of the body, or use <script defer src=\"app.js\"> so they wait for the DOM to be built."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "The DOM is a tree drawn upside down: the root is at the top and the leaves are at the bottom. Programmers have been drawing trees upside down for decades and nobody has complained to the botanists yet."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "<head>\n  <script>\n    document.querySelector('h1').textContent = 'Hi';\n  </script>\n</head>",
+          "right": "<head>\n  <script defer src=\"app.js\"></script>\n</head>",
+          "why": "At that moment the h1 hasn't been built yet. defer (or a script at the end of body) waits until the DOM is ready."
+        },
+        {
+          "wrong": "input.getAttribute('value') // to read what the user typed",
+          "right": "input.value",
+          "why": "The attribute is the starting value from the HTML. The value property is what's in the box right now."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "What is the DOM?",
+          "options": ["Your HTML file", "A live tree of objects the browser builds from your HTML", "A CSS feature", "A JavaScript library"],
+          "answer": 1,
+          "explain": "The DOM is the browser's in-memory tree. JavaScript changes it and the screen follows."
+        },
+        {
+          "question": "You wrote a table without <tbody>. What does the DOM contain?",
+          "options": ["No tbody", "A tbody the browser added", "An error", "Two tables"],
+          "answer": 1,
+          "explain": "The browser fixes and completes your HTML as it builds the DOM, including adding tbody."
+        },
+        {
+          "question": "Which line adds a new element to the page?",
+          "code": "const li = document.createElement('li');\nli.textContent = 'Papaya';",
+          "options": ["It's already on the page", "list.append(li)", "li.show()", "document.write(li)"],
+          "answer": 1,
+          "explain": "createElement makes a node in memory. It appears only when you attach it to the tree with append (or similar)."
+        }
+      ],
+      "tryIt": {
+        "task": "Using only JavaScript: change the heading to \"Priya's Playlist\", add two more songs to the list, and give the first song a class of 'playing'.",
+        "html": "<h1>Playlist</h1>\n<ol id=\"songs\">\n  <li>Song one</li>\n</ol>",
+        "css": "body { font: 15px system-ui; }\n.playing { color: #7c5cff; font-weight: 700; }",
+        "js": "const songs = document.querySelector('#songs');\n// your code here"
+      },
+      "remember": "HTML is the recipe, the DOM is the dish: JavaScript changes the dish, the screen follows.",
+      "related": ["html-web-components", "html-security"]
+    },
+    {
+      "id": "html-web-components",
+      "title": "Web Components: make your own tags",
+      "covers": ["Web Components"],
+      "level": "advanced",
+      "minutes": 14,
+      "intro": "What if HTML had a <star-rating> tag, or a <user-card> tag? With Web Components, you can make them. You write a class that says how the tag looks and behaves, register a name with a dash in it, and then use it like any built-in element, as many times as you like.",
+      "analogy": {
+        "icon": "🧱",
+        "title": "Making your own LEGO brick",
+        "text": "LEGO gives you standard bricks. Imagine you could design a new brick once (a little windmill), then snap in as many as you want, each one already working. Web Components are custom bricks for HTML: design <spin-wheel> once, and drop it into any page."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "Three tools that make a web component",
+          "html": "<div class='w'><div class='c a'><b>Custom Elements</b><code>customElements.define('star-rating', ...)</code><small>a new tag with its own behaviour</small></div><div class='c b'><b>Shadow DOM</b><code>this.attachShadow({ mode: 'open' })</code><small>private insides: styles don't leak in or out</small></div><div class='c d'><b>&lt;template&gt; and &lt;slot&gt;</b><code>&lt;slot name=\"title\"&gt;</code><small>reusable markup with holes for your content</small></div></div><div class='use'>&lt;star-rating value=\"4\"&gt;&lt;/star-rating&gt; ▶ ★★★★☆</div>",
+          "css": "body{margin:0;font:12px system-ui;display:grid;place-content:center;gap:12px;height:100vh;background:#faf8ff}.w{display:flex;gap:10px}.c{width:180px;border-radius:12px;padding:10px;display:grid;gap:6px}.c b{font-size:13px}.c code{font:10px ui-monospace,monospace;background:#fff;border-radius:6px;padding:4px}.c small{color:#444}.a{background:#e9e2ff}.b{background:#d6f7f0}.d{background:#ffe7a8}.use{justify-self:center;background:#1d1b2e;color:#ffd34d;border-radius:10px;padding:8px 14px;font:13px ui-monospace,monospace}",
+          "caption": "Use one, two or all three. Custom elements are the heart of it.",
+          "height": 230
+        },
+        {
+          "kind": "example",
+          "heading": "Your first custom element",
+          "html": "<star-rating value=\"4\"></star-rating>\n<star-rating value=\"2\"></star-rating>\n<star-rating></star-rating>",
+          "css": "star-rating { display: block; font-size: 26px; color: #ffb547; }",
+          "js": "class StarRating extends HTMLElement {\n  connectedCallback() { // runs when the tag appears on the page\n    const value = Number(this.getAttribute('value') || 0);\n    this.textContent = '★'.repeat(value) + '☆'.repeat(5 - value);\n    this.setAttribute('aria-label', value + ' out of 5 stars');\n  }\n}\ncustomElements.define('star-rating', StarRating);",
+          "explain": "A class that extends HTMLElement describes the tag. connectedCallback runs each time one is put on the page. customElements.define links the tag name to the class. The name must contain a dash, so it can never clash with a future built-in tag.",
+          "notes": [
+            { "line": 1, "text": "Use it like any other tag" },
+            { "line": 3, "text": "No value: zero stars" }
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "Reacting to attribute changes",
+          "html": "<like-button count=\"3\"></like-button>\n<like-button count=\"10\"></like-button>",
+          "js": "class LikeButton extends HTMLElement {\n  static observedAttributes = ['count']; // watch this attribute\n  connectedCallback() {\n    this.innerHTML = '<button type=\"button\"></button>';\n    this.querySelector('button').addEventListener('click', () => {\n      this.setAttribute('count', Number(this.getAttribute('count')) + 1);\n    });\n    this.render();\n  }\n  attributeChangedCallback() { this.render(); } // count changed\n  render() {\n    const btn = this.querySelector('button');\n    if (btn) btn.textContent = '❤️ ' + this.getAttribute('count');\n  }\n}\ncustomElements.define('like-button', LikeButton);\n\nsetTimeout(() => {\n  document.querySelector('like-button').setAttribute('count', 99);\n  console.log('Changed the first one to 99 from outside');\n}, 2000);",
+          "explain": "List attributes in observedAttributes and the browser calls attributeChangedCallback whenever one changes, whether from a click inside or from other code outside. Each like-button keeps its own count."
+        },
+        {
+          "kind": "example",
+          "heading": "Shadow DOM, template and slots",
+          "html": "<template id=\"card-tpl\">\n  <style>\n    .card { border: 2px solid #7c5cff; border-radius: 12px; padding: 10px; }\n    h3 { margin: 0; color: #7c5cff; }\n  </style>\n  <div class=\"card\">\n    <h3><slot name=\"name\">Someone</slot></h3>\n    <slot>No bio yet.</slot>\n  </div>\n</template>\n\n<user-card>\n  <span slot=\"name\">Meera</span>\n  Loves robotics and mango lassi.\n</user-card>\n<user-card><span slot=\"name\">Arjun</span></user-card>\n<h3>A normal h3 outside: not purple</h3>",
+          "css": "body { font: 14px system-ui; display: grid; gap: 8px; }",
+          "js": "class UserCard extends HTMLElement {\n  constructor() {\n    super();\n    const shadow = this.attachShadow({ mode: 'open' });\n    const tpl = document.querySelector('#card-tpl');\n    shadow.append(tpl.content.cloneNode(true));\n  }\n}\ncustomElements.define('user-card', UserCard);",
+          "explain": "A <template> holds markup that isn't shown until you copy it. attachShadow gives each card private insides: its h3 style turns only the card headings purple, not the h3 on the page. Slots are holes: content with slot=\"name\" fills the named slot, everything else fills the default slot, and the text inside a slot is the fallback when nothing is given.",
+          "notes": [
+            { "line": 1, "text": "Not shown: a stencil for later" },
+            { "line": 7, "text": "Named hole, with fallback text" },
+            { "line": 8, "text": "Default hole for everything else" },
+            { "line": 13, "text": "Fills the \"name\" slot" }
+          ]
+        },
+        {
+          "kind": "table",
+          "heading": "Lifecycle callbacks",
+          "columns": ["Method", "Runs when"],
+          "rows": [
+            ["constructor()", "the element is created (call super() first)"],
+            ["connectedCallback()", "it's added to the page"],
+            ["disconnectedCallback()", "it's removed from the page (clean up timers here)"],
+            ["attributeChangedCallback(name, old, new)", "a watched attribute changes"],
+            ["static observedAttributes", "the list of attributes to watch"]
+          ]
+        },
+        {
+          "kind": "note",
+          "tone": "tip",
+          "text": "Web components work in every framework or none: the same <star-rating> runs in plain HTML, React, Vue or Svelte. That's why big design systems often ship their buttons and inputs as web components."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "The rule that custom names need a dash is a promise from the browser makers: no built-in HTML tag will ever have a dash in its name. So <my-button> is yours forever, guaranteed."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "customElements.define('rating', StarRating);",
+          "right": "customElements.define('star-rating', StarRating);",
+          "why": "Custom element names must contain a dash. Without one, define throws an error."
+        },
+        {
+          "wrong": "class UserCard extends HTMLElement {\n  constructor() {\n    this.attachShadow({ mode: 'open' });\n  }\n}",
+          "right": "class UserCard extends HTMLElement {\n  constructor() {\n    super();\n    this.attachShadow({ mode: 'open' });\n  }\n}",
+          "why": "In a class that extends another, you must call super() before using this."
+        },
+        {
+          "wrong": "<star-rating value=\"4\" />",
+          "right": "<star-rating value=\"4\"></star-rating>",
+          "why": "Custom elements are never self-closing. Without a closing tag, the next elements end up inside it."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Which is a valid custom element name?",
+          "options": ["<rating>", "<starRating>", "<star-rating>", "<Star>"],
+          "answer": 2,
+          "explain": "Custom element names must be lowercase and contain a dash."
+        },
+        {
+          "question": "What does the Shadow DOM give a component?",
+          "options": ["Darker colours", "Private insides whose styles don't leak in or out", "Faster loading", "Server-side rendering"],
+          "answer": 1,
+          "explain": "Styles in the shadow root apply only inside it, and page styles don't reach in (mostly)."
+        },
+        {
+          "question": "When does connectedCallback run?",
+          "options": ["When the class is written", "When the element is added to the page", "When it's clicked", "Every second"],
+          "answer": 1,
+          "explain": "It runs each time the element is connected to the document."
+        }
+      ],
+      "tryIt": {
+        "task": "Make a <greet-user name=\"Kabir\"> element that shows \"Namaste, Kabir! 👋\". If there's no name attribute, say \"Namaste, friend!\". Use it three times.",
+        "html": "<greet-user name=\"Kabir\"></greet-user>\n<greet-user name=\"Priya\"></greet-user>\n<greet-user></greet-user>",
+        "css": "greet-user { display: block; font: 18px system-ui; margin: 4px 0; }",
+        "js": "class GreetUser extends HTMLElement {\n  connectedCallback() {\n    // read the name attribute and set this.textContent\n  }\n}\ncustomElements.define('greet-user', GreetUser);"
+      },
+      "remember": "class extends HTMLElement + customElements.define('dash-name') = your own HTML tag.",
+      "related": ["html-dom", "html-security"]
+    },
+    {
+      "id": "html-security",
+      "title": "HTML security: keeping pages safe",
+      "covers": ["HTML Security"],
+      "level": "advanced",
+      "minutes": 13,
+      "intro": "A web page can be attacked: a sneaky comment that runs code in other people's browsers, a link that hijacks your tab, a framed page that tricks clicks. Most attacks come through a few doors, and a handful of HTML habits keep them shut. The golden rule: never trust anything a user typed.",
+      "analogy": {
+        "icon": "🔐",
+        "title": "Locks on a house",
+        "text": "You don't let a stranger into your house just because they knocked politely. You check who it is, you lock the windows, and you don't leave the spare key under the mat. Treat user input like a stranger at the door: look at it, clean it, and never let it straight into the house."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "Common attacks and the HTML lock for each",
+          "html": "<div class='g'><div class='h'>Attack</div><div class='h'>What happens</div><div class='h'>Lock</div><div class='a'>XSS (cross-site scripting)</div><div>a comment contains a script that runs for every visitor</div><div class='l'>textContent, not innerHTML · CSP</div><div class='a'>Tabnabbing</div><div>a link opened in a new tab changes YOUR tab to a fake login</div><div class='l'>rel=\"noopener noreferrer\"</div><div class='a'>Untrusted iframes</div><div>embedded page runs scripts or pops up forms</div><div class='l'>sandbox attribute</div><div class='a'>Snooping</div><div>someone on the café Wi-Fi reads the password</div><div class='l'>https everywhere</div><div class='a'>Tampered CDN file</div><div>a library you load gets swapped for a bad one</div><div class='l'>integrity=\"sha384-...\"</div></div>",
+          "css": "body{margin:0;font:12px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.g{display:grid;grid-template-columns:150px 230px 190px;gap:5px;background:#fff;padding:10px;border-radius:14px;box-shadow:0 2px 6px #0001}.g>div{padding:5px 8px;border-radius:6px;background:#f6f4ff}.h{background:#7c5cff!important;color:#fff;font-weight:700}.a{background:#ffd6df!important;font-weight:600}.l{background:#d6f7f0!important;font:11px ui-monospace,monospace}",
+          "caption": "Five doors, five locks.",
+          "height": 280
+        },
+        {
+          "kind": "example",
+          "heading": "XSS: why innerHTML with user text is dangerous",
+          "html": "<input id=\"comment\" value=\"<img src=x onerror=&quot;console.log('😈 I just ran code in your page!')&quot;>\">\n<button id=\"bad\">Post with innerHTML</button>\n<button id=\"good\">Post with textContent</button>\n<div id=\"wall\"></div>",
+          "css": "body { font: 14px system-ui; }\ninput { width: 100%; padding: 6px; font-family: monospace; }\n#wall { margin-top: 8px; padding: 8px; background: #f3efff; border-radius: 8px; min-height: 30px; }",
+          "js": "const comment = document.querySelector('#comment');\nconst wall = document.querySelector('#wall');\n\ndocument.querySelector('#bad').addEventListener('click', () => {\n  wall.innerHTML = comment.value; // the browser treats the text as HTML!\n});\ndocument.querySelector('#good').addEventListener('click', () => {\n  wall.textContent = comment.value; // shown as plain text, safe\n  console.log('✅ textContent: shown as text, nothing ran');\n});",
+          "explain": "Press the innerHTML button: the \"comment\" turns into a real broken image whose onerror runs code. Here it only logs a message, but a real attacker could steal logins or post as you. textContent shows the same text harmlessly. If the comment were saved on a server, it would attack every visitor."
+        },
+        {
+          "kind": "compare",
+          "heading": "Showing user text",
+          "left": { "label": "Dangerous", "code": "card.innerHTML = `<h3>${user.name}</h3>`;", "note": "If user.name contains HTML, it becomes real HTML, scripts included." },
+          "right": { "label": "Safe", "code": "const h3 = document.createElement('h3');\nh3.textContent = user.name;\ncard.append(h3);", "note": "textContent never interprets HTML. (Or escape the text before using innerHTML.)" }
+        },
+        {
+          "kind": "example",
+          "heading": "Safe links and sandboxed iframes",
+          "html": "<a href=\"https://example.com\" target=\"_blank\"\n   rel=\"noopener noreferrer\">Open the partner site</a>\n\n<iframe sandbox title=\"Untrusted widget\"\n  srcdoc=\"<p>I'm sandboxed.</p><button onclick='this.textContent=&quot;clicked&quot;'>My script is blocked</button>\">\n</iframe>\n\n<iframe sandbox=\"allow-scripts\" title=\"Trusted-ish widget\"\n  srcdoc=\"<button onclick='this.textContent=&quot;scripts allowed&quot;'>Scripts allowed here</button>\">\n</iframe>",
+          "css": "body { font: 14px system-ui; }\niframe { display: block; width: 260px; height: 70px; margin-top: 8px; border: 2px dashed #ff6b8b; border-radius: 8px; }",
+          "explain": "rel=\"noopener\" stops the new tab from controlling your page (and noreferrer hides which page sent them). A bare sandbox attribute switches off scripts, forms and pop-ups inside the iframe: click the first button and nothing happens. Then add back only what you trust, one permission at a time, like allow-scripts.",
+          "notes": [
+            { "line": 2, "text": "Always with target=\"_blank\" to other sites" },
+            { "line": 4, "text": "sandbox alone: no scripts, forms or pop-ups" },
+            { "line": 8, "text": "Allow just scripts, nothing else" }
+          ]
+        },
+        {
+          "kind": "table",
+          "heading": "Security habits in HTML",
+          "columns": ["Habit", "How"],
+          "rows": [
+            ["Use https for the whole site", "free certificates from your host; never send forms over http"],
+            ["Treat user text as text", "textContent, or escape < > & \" before using innerHTML"],
+            ["Content Security Policy", "<meta http-equiv=\"Content-Security-Policy\" content=\"script-src 'self'\"> blocks scripts from elsewhere and inline scripts"],
+            ["Safe new-tab links", "rel=\"noopener noreferrer\" with target=\"_blank\""],
+            ["Sandbox iframes you don't control", "sandbox, then allow-... only what's needed"],
+            ["Check CDN files", "integrity=\"sha384-...\" crossorigin=\"anonymous\" on script and link"],
+            ["Protect passwords", "type=\"password\", method=\"post\", autocomplete=\"current-password\" or \"new-password\""],
+            ["Validate on the server", "browser checks are for convenience only"],
+            ["Keep secrets off the page", "no API keys or passwords in HTML, JS or localStorage: users can see everything"]
+          ]
+        },
+        {
+          "kind": "steps",
+          "heading": "Before you publish any page",
+          "items": [
+            { "label": "View your page source", "detail": "Anything there (comments, hidden inputs, keys) is visible to everyone." },
+            { "label": "Search your code for innerHTML", "detail": "Is any of it user text? Switch to textContent." },
+            { "label": "Check every target=\"_blank\"", "detail": "Add rel=\"noopener noreferrer\"." },
+            { "label": "Check every iframe", "detail": "Is it trusted? If not, sandbox it." },
+            { "label": "Make sure it's https", "detail": "Including images and scripts, or browsers warn about mixed content." }
+          ]
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "In 2005 a teenager wrote a tiny XSS worm on a social network that added \"but most of all, Samy is my hero\" to every profile that viewed an infected one. Over a million people got it in less than a day. All because one site trusted user-typed HTML."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "results.innerHTML = 'You searched for: ' + query;",
+          "right": "results.textContent = 'You searched for: ' + query;",
+          "why": "If query contains HTML, innerHTML would run it. textContent shows it as harmless text."
+        },
+        {
+          "wrong": "<a href=\"https://other-site.com\" target=\"_blank\">Visit</a>",
+          "right": "<a href=\"https://other-site.com\" target=\"_blank\" rel=\"noopener noreferrer\">Visit</a>",
+          "why": "Without noopener, older browsers let the new tab quietly redirect your original tab to a fake page."
+        },
+        {
+          "wrong": "<script>const API_KEY = 'sk-live-123...';</script>",
+          "right": "<!-- Keep the key on your server; the page calls your server instead -->",
+          "why": "Everything sent to the browser can be read by anyone with View Source. Secrets belong on the server."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "What's the safest way to show a username someone typed?",
+          "options": ["el.innerHTML = name", "el.textContent = name", "document.write(name)", "eval(name)"],
+          "answer": 1,
+          "explain": "textContent treats the text as text, so any HTML in it can't run."
+        },
+        {
+          "question": "What does a bare sandbox attribute on an iframe do?",
+          "options": ["Makes it load faster", "Blocks scripts, forms, pop-ups and more inside it", "Hides it", "Makes it full screen"],
+          "answer": 1,
+          "explain": "An empty sandbox applies every restriction. You add back only the allow-... permissions you need."
+        },
+        {
+          "question": "Which is NOT a safe place for a secret API key?",
+          "options": ["Your server's settings", "An environment variable on the server", "A script tag in your HTML", "A password manager"],
+          "answer": 2,
+          "explain": "Anything in your HTML or JavaScript is visible to every visitor."
+        }
+      ],
+      "tryIt": {
+        "task": "This guestbook is vulnerable. Post the sample message to see the attack, then fix the code so names and messages are shown with textContent. Also make the partner link safe.",
+        "html": "<input id=\"msg\" value=\"<b onmouseover=&quot;console.log('gotcha')&quot;>Hover me</b>\">\n<button id=\"post\">Post</button>\n<ul id=\"book\"></ul>\n<a href=\"https://example.com\" target=\"_blank\">Our partner</a>",
+        "css": "body { font: 14px system-ui; }\ninput { width: 100%; font-family: monospace; }",
+        "js": "document.querySelector('#post').onclick = () => {\n  const msg = document.querySelector('#msg').value;\n  document.querySelector('#book').innerHTML += '<li>' + msg + '</li>';\n};"
+      },
+      "remember": "User text is a stranger: show it with textContent, sandbox what you don't trust, and keep secrets on the server.",
+      "related": ["html-dom", "html-forms-basics", "html-web-storage"]
+    }
+  ]
+}

@@ -460,5 +460,121 @@
     "index.html": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <meta name=\"description\" content=\"Asha's portfolio: projects, skills and how to say hello.\">\n  <meta name=\"author\" content=\"Asha\">\n  <title>Asha | Portfolio</title>\n  <link rel=\"stylesheet\" href=\"styles.css\">\n</head>\n<body>\n  <nav>\n    <a href=\"#\">Home</a>\n    <a href=\"#about\">About</a>\n    <a href=\"#projects\">Projects</a>\n    <a href=\"#contact\">Contact</a>\n  </nav>\n  <a href=\"about.html\">More about me</a>\n</body>\n</html>\n",
     "styles.css": "nav {\n  display: flex;\n  justify-content: space-between;\n  padding: 16px 24px;\n  background: #f6f3ff;\n}\n\na {\n  color: #6d28d9;\n}\n",
     "about.html": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <meta name=\"description\" content=\"A little about Asha, a new web developer.\">\n  <title>About | Asha</title>\n  <link rel=\"stylesheet\" href=\"styles.css\">\n</head>\n<body>\n  <nav>\n    <a href=\"index.html\">Home</a>\n    <a href=\"index.html#projects\">Projects</a>\n    <a href=\"index.html#contact\">Contact</a>\n  </nav>\n  <h1>About me</h1>\n  <p>Hi! I'm learning to build websites, one day at a time.</p>\n</body>\n</html>\n"
-  }
+  },
+  "practice": [
+    {
+      "id": "pro-file-name",
+      "question": "Which file name follows the pro naming rules?",
+      "options": [
+        "My Page.html",
+        "Contact-Me.HTML",
+        "contact.html",
+        "contact page.html"
+      ],
+      "answer": 2,
+      "explain": "Lowercase, no spaces, the right extension. Spaces turn into percent twenty in addresses, and capitals cause mix-ups on real servers.",
+      "level": "easy",
+      "ask": "recap"
+    },
+    {
+      "id": "title-tag",
+      "question": "Where does the text inside the `title` tag show up?",
+      "options": [
+        "As the big heading on the page",
+        "On the browser tab and in search results",
+        "In the footer",
+        "Nowhere, it's only a note for developers"
+      ],
+      "answer": 1,
+      "explain": "The title is your page's name tag: the browser tab, bookmarks and search results. The big heading on the page is the h1's job.",
+      "level": "easy",
+      "ask": "during"
+    },
+    {
+      "id": "relative-link",
+      "question": "Both files sit in the same folder. Where does this link take you?",
+      "code": "<a href=\"about.html\">More about me</a>",
+      "options": [
+        "To about.html, in the same folder as this page",
+        "To a website called about.html",
+        "To the top of this page",
+        "To a spot with id about"
+      ],
+      "answer": 0,
+      "explain": "A file name alone is a relative path: look in the same folder as the current page. No https, so it's not another website, and no hash, so it's not a spot on this page.",
+      "level": "easy",
+      "ask": "during"
+    },
+    {
+      "id": "which-is-relative",
+      "question": "Which of these is a relative path?",
+      "options": [
+        "https://github.com",
+        "https://asha.dev/about.html",
+        "mailto:asha@example.com",
+        "about.html"
+      ],
+      "answer": 3,
+      "explain": "A relative path is directions from where you are, like the room next door. Anything starting with https is a full postal address, an absolute path.",
+      "level": "medium",
+      "ask": "recap"
+    },
+    {
+      "id": "meta-description",
+      "question": "What does this tag do?",
+      "code": "<meta name=\"description\"\n      content=\"Asha's portfolio\">",
+      "options": [
+        "Shows a heading on the page",
+        "Gives search engines a summary to show under your link",
+        "Sets the text on the browser tab",
+        "Connects the stylesheet"
+      ],
+      "answer": 1,
+      "explain": "The meta description is invisible on the page, but search engines and chat apps show it under your link. The tab text comes from the title tag.",
+      "level": "medium",
+      "ask": "during"
+    },
+    {
+      "id": "own-skeleton",
+      "question": "Why does `about.html` need its own DOCTYPE, head and body?",
+      "options": [
+        "Each .html file is a whole page; browsers never mix two files",
+        "It doesn't, it borrows the head of index.html",
+        "Only to stop VS Code complaining",
+        "Because the stylesheet only loads in index.html"
+      ],
+      "answer": 0,
+      "explain": "Every html file stands alone. The browser opens one file at a time, so each needs its full skeleton and its own link to the shared stylesheet.",
+      "level": "medium"
+    },
+    {
+      "id": "link-home-bug",
+      "question": "On `about.html`, this link should go back to the home page. What's wrong?",
+      "code": "<a href=\"#\">Home</a>",
+      "options": [
+        "Nothing, a hash always goes home",
+        "It needs target=\"_blank\"",
+        "# means the top of this page; use href=\"index.html\"",
+        "Links can't point to other pages"
+      ],
+      "answer": 2,
+      "explain": "A lone hash means the top of the current page, so you'd stay on about. To travel to another page, the href names that file: index dot html.",
+      "level": "hard",
+      "ask": "recap"
+    },
+    {
+      "id": "capital-letters",
+      "question": "Your link says `href=\"About.html\"` but the file is `about.html`. What happens on a real web server?",
+      "options": [
+        "It works, servers ignore capitals",
+        "The page isn't found: servers treat them as different files",
+        "The browser fixes the spelling for you",
+        "It opens index.html instead"
+      ],
+      "answer": 1,
+      "explain": "Most web servers are case sensitive, so capital A and small a are different files. It might even work on your laptop and then break online, the sneakiest kind of bug.",
+      "level": "hard",
+      "ask": "during"
+    }
+  ]
 }

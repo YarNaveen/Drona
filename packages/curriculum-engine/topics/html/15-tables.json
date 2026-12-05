@@ -1,0 +1,1004 @@
+{
+  "subject": "html",
+  "id": "html-tables",
+  "title": "HTML Tables",
+  "order": 15,
+  "blurb": "Rows and columns for data that belongs in a grid: timetables, prices, scores.",
+  "topics": [
+    {
+      "id": "html-tables-basics",
+      "title": "Tables: rows, cells and headers",
+      "covers": ["HTML Tables", "Table Headers"],
+      "level": "beginner",
+      "minutes": 8,
+      "intro": "A table shows data in rows and columns, like a school timetable or a price list. You build it row by row: a table holds rows, and every row holds cells. Header cells label what each column means.",
+      "analogy": {
+        "icon": "🗓️",
+        "title": "A timetable on the classroom wall",
+        "text": "Read across a row and you get one day. Read down a column and you get one period. The top row isn't lessons at all, it's labels: Monday, Tuesday, Wednesday. In HTML, those labels are th cells and the lessons are td cells."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "Four tags build every table",
+          "html": "<div class='t'><div class='lbl tbl'>&lt;table&gt; the whole grid</div><div class='row'><span class='lbl tr'>&lt;tr&gt; a row</span><b class='th'>&lt;th&gt; Name</b><b class='th'>&lt;th&gt; Score</b></div><div class='row'><span class='lbl tr'>&lt;tr&gt; a row</span><i class='td'>&lt;td&gt; Asha</i><i class='td'>&lt;td&gt; 92</i></div><div class='row'><span class='lbl tr'>&lt;tr&gt; a row</span><i class='td'>&lt;td&gt; Ravi</i><i class='td'>&lt;td&gt; 85</i></div></div>",
+          "css": "body{margin:0;font:14px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.t{border:3px dashed #7c5cff;border-radius:14px;padding:12px 16px 16px;background:#fff}.lbl{font:600 12px ui-monospace,monospace}.tbl{color:#7c5cff;margin-bottom:8px}.row{display:flex;gap:8px;align-items:center;margin-top:8px;border:2px solid #22c3a6;border-radius:10px;padding:6px}.tr{color:#129b84;width:90px}.th,.td{font:13px ui-monospace,monospace;font-style:normal;padding:8px 12px;border-radius:8px;min-width:110px}.th{background:#ffe7a8;font-weight:700}.td{background:#e8f0ff}",
+          "caption": "table holds rows (tr), rows hold cells: th for labels, td for data.",
+          "height": 240
+        },
+        {
+          "kind": "example",
+          "heading": "Your first table",
+          "html": "<table>\n  <tr>\n    <th>Name</th>\n    <th>Score</th>\n  </tr>\n  <tr>\n    <td>Asha</td>\n    <td>92</td>\n  </tr>\n  <tr>\n    <td>Ravi</td>\n    <td>85</td>\n  </tr>\n</table>",
+          "css": "table { border-collapse: collapse; font-family: system-ui; }\nth, td { border: 1px solid #ccc; padding: 8px 14px; }\nth { background: #f3efff; }",
+          "explain": "Three rows, two cells each. The first row uses th, so the browser makes it bold and centred, and screen readers announce it as the label for each column.",
+          "notes": [
+            { "line": 2, "text": "Row 1: the header row" },
+            { "line": 3, "text": "th = table header, a label" },
+            { "line": 7, "text": "td = table data, a value" }
+          ]
+        },
+        {
+          "kind": "text",
+          "heading": "Why headers matter",
+          "body": "A th isn't just bold text. It tells the browser \"this cell names the column\". A blind user's screen reader reads \"Score, 92\" instead of just \"92\", so the number makes sense.\n\nIf the labels run down the left side instead of across the top, use th as the first cell of each row. Same idea, other direction."
+        },
+        {
+          "kind": "example",
+          "heading": "Headers down the side",
+          "html": "<table>\n  <tr>\n    <th>Name</th>\n    <td>Asha</td>\n  </tr>\n  <tr>\n    <th>City</th>\n    <td>Pune</td>\n  </tr>\n</table>",
+          "css": "table { border-collapse: collapse; font-family: system-ui; }\nth, td { border: 1px solid #ccc; padding: 8px 14px; }\nth { background: #f3efff; text-align: left; }"
+        },
+        {
+          "kind": "table",
+          "heading": "The tags at a glance",
+          "columns": ["Tag", "Means", "Holds"],
+          "rows": [
+            ["<table>", "the whole table", "rows"],
+            ["<tr>", "table row", "cells (th and td)"],
+            ["<th>", "table header", "a label for a column or row"],
+            ["<td>", "table data", "one value"]
+          ]
+        },
+        {
+          "kind": "note",
+          "tone": "warn",
+          "text": "Tables are for data, not for page layout. Twenty years ago people built whole websites out of tables. Today we use Flexbox and Grid for layout, and keep tables for things that really are a grid of data."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "Easy way to remember: td is \"tiny data\" and tr is \"the row\". Not the official names, but your brain won't mind."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "<table>\n  <td>Asha</td>\n  <td>92</td>\n</table>",
+          "right": "<table>\n  <tr>\n    <td>Asha</td>\n    <td>92</td>\n  </tr>\n</table>",
+          "why": "Cells must live inside a row. Without tr the browser guesses, and its guesses get messy as the table grows."
+        },
+        {
+          "wrong": "<tr><td><b>Name</b></td></tr>",
+          "right": "<tr><th>Name</th></tr>",
+          "why": "Bold text only looks like a header. th really is one, so screen readers and search engines understand your table."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Which tag makes one row of a table?",
+          "options": ["<td>", "<tr>", "<th>", "<row>"],
+          "answer": 1,
+          "explain": "tr stands for table row. Cells (td and th) go inside it."
+        },
+        {
+          "question": "What's wrong here?",
+          "code": "<tr>\n  <td><strong>Price</strong></td>\n</tr>",
+          "options": ["Nothing, it's fine", "A label should be a th, not a bold td", "strong isn't allowed in tables", "tr must come after td"],
+          "answer": 1,
+          "explain": "It looks like a header but isn't one. Use <th>Price</th> so assistive tech knows it labels the column."
+        }
+      ],
+      "tryIt": {
+        "task": "Add a third column, Grade, with a th in the first row and a grade for each student. Then add a fourth student.",
+        "html": "<table>\n  <tr>\n    <th>Name</th>\n    <th>Score</th>\n  </tr>\n  <tr>\n    <td>Asha</td>\n    <td>92</td>\n  </tr>\n  <tr>\n    <td>Ravi</td>\n    <td>85</td>\n  </tr>\n</table>",
+        "css": "table { border-collapse: collapse; font-family: system-ui; }\nth, td { border: 1px solid #ccc; padding: 8px 14px; }\nth { background: #f3efff; }"
+      },
+      "remember": "table holds tr rows; rows hold th labels and td values.",
+      "related": ["html-table-borders", "html-table-colspan-rowspan"]
+    },
+    {
+      "id": "html-table-borders",
+      "title": "Table borders: lines between the cells",
+      "covers": [
+        "Table Borders"
+      ],
+      "level": "beginner",
+      "minutes": 7,
+      "intro": "A plain HTML table has no lines at all. The cells just float in a loose grid. Borders draw the lines, and one small CSS property, border-collapse, decides whether every cell gets its own box or the boxes merge into neat single lines.",
+      "analogy": {
+        "icon": "🧇",
+        "title": "Ice-cube tray or waffle?",
+        "text": "Without border-collapse, every cell is like a separate ice cube with its own walls, so you see double lines with gaps between them. With border-collapse: collapse, the walls are shared, like the grid on a waffle: one line between neighbours."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "Separate vs collapsed borders",
+          "html": "<div class='wrap'><div class='col'><div class='g sep'><i></i><i></i><i></i><i></i></div><b>separate (default)</b><small>every cell has its own box, double lines</small></div><div class='arrow'>▶</div><div class='col'><div class='g col2'><i></i><i></i><i></i><i></i></div><b>collapse</b><small>neighbours share one line</small></div></div>",
+          "css": "body{margin:0;font:14px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.wrap{display:flex;gap:22px;align-items:center}.col{display:flex;flex-direction:column;align-items:center;gap:6px;width:170px;text-align:center}.g{display:grid;grid-template-columns:60px 60px;border:2px solid #7c5cff;background:#fff}.g i{height:34px;border:2px solid #22c3a6}.sep{gap:4px;padding:4px}.col2{border-collapse:collapse}.col2 i{margin:-1px}.col2{gap:0}b{color:#7c5cff}small{color:#666}.arrow{color:#ffb547;font-size:26px}",
+          "caption": "Same table, one CSS line apart: border-collapse: collapse turns double boxes into single lines.",
+          "height": 220
+        },
+        {
+          "kind": "example",
+          "heading": "Step 1: give every cell a border",
+          "html": "<table>\n  <tr>\n    <th>Day</th>\n    <th>Runs</th>\n  </tr>\n  <tr>\n    <td>Monday</td>\n    <td>42</td>\n  </tr>\n  <tr>\n    <td>Tuesday</td>\n    <td>67</td>\n  </tr>\n</table>",
+          "css": "table, th, td {\n  border: 1px solid #7c5cff;\n}\nth, td { padding: 6px 12px; font-family: system-ui; }",
+          "explain": "The border goes on the table and on every th and td. Notice the double lines: each cell draws its own box, and the table draws one more around everything."
+        },
+        {
+          "kind": "example",
+          "heading": "Step 2: collapse them into single lines",
+          "html": "<table>\n  <tr>\n    <th>Day</th>\n    <th>Runs</th>\n  </tr>\n  <tr>\n    <td>Monday</td>\n    <td>42</td>\n  </tr>\n  <tr>\n    <td>Tuesday</td>\n    <td>67</td>\n  </tr>\n</table>",
+          "css": "table {\n  border-collapse: collapse;\n}\nth, td {\n  border: 1px solid #7c5cff;\n  padding: 6px 12px;\n  font-family: system-ui;\n}",
+          "explain": "border-collapse: collapse goes on the table. Now neighbouring cells share one line. This is the look you want almost every time."
+        },
+        {
+          "kind": "table",
+          "heading": "Border styles you can use",
+          "columns": [
+            "Value",
+            "Looks like",
+            "Good for"
+          ],
+          "rows": [
+            [
+              "solid",
+              "a plain line",
+              "most tables"
+            ],
+            [
+              "dashed",
+              "- - - -",
+              "soft, informal tables"
+            ],
+            [
+              "dotted",
+              "· · · ·",
+              "light separators"
+            ],
+            [
+              "double",
+              "two thin lines",
+              "the outer edge or a totals row"
+            ],
+            [
+              "none",
+              "no line",
+              "removing a border from one side"
+            ]
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "Only lines between rows",
+          "html": "<table>\n  <tr>\n    <th>Player</th>\n    <th>Wickets</th>\n  </tr>\n  <tr>\n    <td>Arjun</td>\n    <td>3</td>\n  </tr>\n  <tr>\n    <td>Kabir</td>\n    <td>5</td>\n  </tr>\n</table>",
+          "css": "table { border-collapse: collapse; font-family: system-ui; }\nth, td {\n  border-bottom: 1px solid #ddd;\n  padding: 8px 16px;\n  text-align: left;\n}\nth { border-bottom: 2px solid #7c5cff; }",
+          "explain": "You don't need a full box. Using only border-bottom gives a clean, modern table with horizontal rules, which is easy on the eyes."
+        },
+        {
+          "kind": "note",
+          "tone": "tip",
+          "text": "You may see old code like <table border=\"1\">. It still works, but it's the old way. Borders belong in CSS, so you can change the look of every table in one place."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "Want rounded corners on a collapsed table? Collapse and border-radius don't get along. Put the radius on a wrapper div with overflow: hidden instead. Tables have their little moods."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "table { border: 1px solid black; }",
+          "right": "table { border-collapse: collapse; }\nth, td { border: 1px solid black; }",
+          "why": "A border on the table alone only draws the outer frame. The lines between cells come from borders on th and td."
+        },
+        {
+          "wrong": "td { border-collapse: collapse; }",
+          "right": "table { border-collapse: collapse; }",
+          "why": "border-collapse is a table property. Putting it on cells does nothing."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Your table shows double lines between cells. Which CSS fixes it?",
+          "options": [
+            "td { border: none; }",
+            "table { border-collapse: collapse; }",
+            "table { border-spacing: 2px; }",
+            "th { border: double; }"
+          ],
+          "answer": 1,
+          "explain": "Collapsing makes neighbouring cells share one border instead of each drawing their own."
+        },
+        {
+          "question": "Which rule draws lines only under each row?",
+          "options": [
+            "th, td { border-bottom: 1px solid #ddd; }",
+            "table { border: 1px solid #ddd; }",
+            "tr { border-collapse: bottom; }"
+          ],
+          "answer": 0,
+          "explain": "A bottom border on each cell makes a line under every row. (Add border-collapse on the table so the lines join up.)"
+        }
+      ],
+      "tryIt": {
+        "task": "Collapse the borders, then change them to 2px dashed teal (#22c3a6). Bonus: make the header row's bottom border a thick purple line.",
+        "html": "<table>\n  <tr>\n    <th>Fruit</th>\n    <th>Price</th>\n  </tr>\n  <tr>\n    <td>Mango</td>\n    <td>₹60</td>\n  </tr>\n  <tr>\n    <td>Banana</td>\n    <td>₹40</td>\n  </tr>\n</table>",
+        "css": "table, th, td {\n  border: 1px solid #999;\n}\nth, td { padding: 6px 12px; font-family: system-ui; }"
+      },
+      "remember": "Borders go on th and td; border-collapse: collapse goes on the table.",
+      "related": [
+        "html-tables-basics",
+        "html-table-padding-spacing",
+        "html-table-styling"
+      ]
+    },
+    {
+      "id": "html-table-sizes",
+      "title": "Table sizes: width and height",
+      "covers": [
+        "Table Sizes"
+      ],
+      "level": "beginner",
+      "minutes": 6,
+      "intro": "By default a table is only as wide as its content needs. With CSS width and height you decide how big the whole table is, how wide each column is, and how tall each row is.",
+      "analogy": {
+        "icon": "📏",
+        "title": "Seats on a train",
+        "text": "The coach (the table) has a total width. Each seat (column) gets a share of it. You can say \"the coach fills the platform\" with width: 100%, and \"the window seat is wider\" by sizing one column."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "Where each size goes",
+          "html": "<div class='box'><div class='top'>table { width: 100% } ◀────────────▶</div><div class='row h'><span class='c w'>th { width: 60% }</span><span class='c'>th</span></div><div class='row tall'><span class='c'>td</span><span class='c'>td</span><em>tr { height: 60px }</em></div><div class='row'><span class='c'>td</span><span class='c'>td</span></div></div>",
+          "css": "body{margin:0;font:13px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.box{width:380px;background:#fff;border:2px dashed #7c5cff;border-radius:12px;padding:10px}.top{font:600 12px ui-monospace,monospace;color:#7c5cff;margin-bottom:6px}.row{display:flex;position:relative;border-top:1px solid #ddd}.c{flex:1;padding:8px;background:#e8f0ff;margin:2px;border-radius:6px}.h .c{background:#ffe7a8;font:600 12px ui-monospace,monospace}.c.w{flex:0 0 60%}.tall .c{height:44px}em{position:absolute;right:8px;top:14px;font:600 12px ui-monospace,monospace;color:#ff6b8b;font-style:normal}",
+          "caption": "Width on the table sets the whole size; width on a header cell sets that column; height on a row sets that row.",
+          "height": 230
+        },
+        {
+          "kind": "example",
+          "heading": "A table that fills the page",
+          "html": "<table>\n  <tr>\n    <th>Name</th>\n    <th>City</th>\n  </tr>\n  <tr>\n    <td>Meera</td>\n    <td>Chennai</td>\n  </tr>\n</table>",
+          "css": "table {\n  width: 100%;\n  border-collapse: collapse;\n  font-family: system-ui;\n}\nth, td { border: 1px solid #ccc; padding: 8px; }",
+          "explain": "width: 100% stretches the table to the full width of its container. Without it, the table would hug its text."
+        },
+        {
+          "kind": "example",
+          "heading": "Sizing one column and one row",
+          "html": "<table>\n  <tr>\n    <th class=\"item\">Item</th>\n    <th>Qty</th>\n  </tr>\n  <tr class=\"tall\">\n    <td>Notebook</td>\n    <td>3</td>\n  </tr>\n  <tr>\n    <td>Pencil</td>\n    <td>10</td>\n  </tr>\n</table>",
+          "css": "table { width: 100%; border-collapse: collapse; font-family: system-ui; }\nth, td { border: 1px solid #ccc; padding: 6px; }\n.item { width: 70%; }\n.tall { height: 60px; }",
+          "explain": "Set the width on the first cell of a column (usually its th) and the whole column follows. Set height on a tr and the whole row grows.",
+          "notes": [
+            {
+              "line": 3,
+              "text": "This column takes 70% of the table"
+            },
+            {
+              "line": 6,
+              "text": "This row is 60px tall"
+            }
+          ]
+        },
+        {
+          "kind": "table",
+          "heading": "Size cheat sheet",
+          "columns": [
+            "You want",
+            "Write",
+            "On"
+          ],
+          "rows": [
+            [
+              "Table as wide as its box",
+              "width: 100%",
+              "table"
+            ],
+            [
+              "A fixed-width table",
+              "width: 400px",
+              "table"
+            ],
+            [
+              "One wide column",
+              "width: 60%",
+              "the column's th"
+            ],
+            [
+              "A taller row",
+              "height: 50px",
+              "tr"
+            ],
+            [
+              "Columns that ignore content",
+              "table-layout: fixed",
+              "table"
+            ]
+          ]
+        },
+        {
+          "kind": "compare",
+          "heading": "Auto layout vs fixed layout",
+          "left": {
+            "label": "table-layout: auto (default)",
+            "code": "table { width: 100%; }",
+            "note": "The browser reads every cell first, then widens columns with long text. Flexible, but a long word can push columns around."
+          },
+          "right": {
+            "label": "table-layout: fixed",
+            "code": "table {\n  width: 100%;\n  table-layout: fixed;\n}",
+            "note": "Columns split the width evenly (or by the widths you set), whatever is inside. Predictable and faster for big tables."
+          }
+        },
+        {
+          "kind": "note",
+          "tone": "tip",
+          "text": "Use percentages for column widths when the table should stretch on phones and laptops. Fixed pixel widths can make a table spill off a small screen."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "<td width=\"200\">",
+          "right": "td.name { width: 200px; }",
+          "why": "The width attribute is the old way. CSS keeps sizes in one place and supports %, px and more."
+        },
+        {
+          "wrong": "table { width: 900px; }",
+          "right": "table { width: 100%; max-width: 900px; }",
+          "why": "A fixed 900px table overflows on a phone. 100% with a max-width fits small screens and still stops growing on big ones."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "How do you make a table stretch across its whole container?",
+          "options": [
+            "table { size: full; }",
+            "table { width: 100%; }",
+            "tr { width: 100%; }",
+            "td { stretch: true; }"
+          ],
+          "answer": 1,
+          "explain": "width: 100% on the table makes it as wide as the element it sits in."
+        },
+        {
+          "question": "Where do you set the width for a whole column?",
+          "options": [
+            "On the tr",
+            "On one cell in that column, usually the th",
+            "On the table only"
+          ],
+          "answer": 1,
+          "explain": "All cells in a column share one width, so sizing the header cell sizes the column."
+        }
+      ],
+      "tryIt": {
+        "task": "Make the table fill the width, give the Subject column 50% of it, and make the header row 50px tall.",
+        "html": "<table>\n  <tr>\n    <th>Subject</th>\n    <th>Teacher</th>\n    <th>Room</th>\n  </tr>\n  <tr>\n    <td>Maths</td>\n    <td>Mr Rao</td>\n    <td>12</td>\n  </tr>\n</table>",
+        "css": "table { border-collapse: collapse; font-family: system-ui; }\nth, td { border: 1px solid #ccc; padding: 6px; }"
+      },
+      "remember": "width on the table sizes the table, width on a th sizes its column, height on a tr sizes its row.",
+      "related": [
+        "html-table-padding-spacing",
+        "html-table-borders",
+        "html-responsive"
+      ]
+    },
+    {
+      "id": "html-table-padding-spacing",
+      "title": "Cell padding and spacing",
+      "covers": [
+        "Padding & Spacing"
+      ],
+      "level": "beginner",
+      "minutes": 6,
+      "intro": "Squashed text touching the lines is hard to read. Padding adds breathing room inside each cell. Border-spacing adds gaps between cells. Two different spaces, two different properties.",
+      "analogy": {
+        "icon": "🍱",
+        "title": "A tiffin box",
+        "text": "Padding is the space between the food and the wall of its compartment, so the dal doesn't touch the edge. Spacing is the gap between compartments themselves. One is inside the box, one is between boxes."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "Inside vs between",
+          "html": "<div class='wrap'><div class='cell'><div class='pad'><span class='txt'>Asha</span></div><b class='l1'>padding: space inside</b></div><div class='gap'><span>◀ border-spacing ▶</span></div><div class='cell'><div class='pad'><span class='txt'>92</span></div></div></div>",
+          "css": "body{margin:0;font:14px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.wrap{display:flex;align-items:center}.cell{position:relative;border:3px solid #7c5cff;border-radius:8px;background:#fff}.pad{padding:22px 30px;background:repeating-linear-gradient(45deg,#e6fff9,#e6fff9 6px,#fff 6px,#fff 12px)}.txt{display:block;background:#ffe7a8;padding:6px 10px;border-radius:6px;font-weight:700}.l1{position:absolute;top:-26px;left:0;font:600 12px ui-monospace,monospace;color:#129b84;white-space:nowrap}.gap{width:130px;text-align:center;font:600 12px ui-monospace,monospace;color:#ff6b8b}",
+          "caption": "Striped teal = padding, inside a cell. The pink gap = border-spacing, between cells.",
+          "height": 200
+        },
+        {
+          "kind": "example",
+          "heading": "Padding makes cells breathe",
+          "html": "<table>\n  <tr>\n    <th>Train</th>\n    <th>Leaves</th>\n  </tr>\n  <tr>\n    <td>Shatabdi</td>\n    <td>06:00</td>\n  </tr>\n  <tr>\n    <td>Duronto</td>\n    <td>22:15</td>\n  </tr>\n</table>",
+          "css": "table { border-collapse: collapse; font-family: system-ui; }\nth, td {\n  border: 1px solid #bbb;\n  padding: 10px 20px;\n}",
+          "explain": "padding: 10px 20px means 10px on top and bottom, 20px on left and right. Try changing it to 0 to see how cramped a table looks without it."
+        },
+        {
+          "kind": "example",
+          "heading": "Border-spacing makes gaps between cells",
+          "html": "<table>\n  <tr>\n    <td>Mon</td>\n    <td>Tue</td>\n    <td>Wed</td>\n  </tr>\n  <tr>\n    <td>Thu</td>\n    <td>Fri</td>\n    <td>Sat</td>\n  </tr>\n</table>",
+          "css": "table {\n  border-spacing: 8px;\n  font-family: system-ui;\n}\ntd {\n  background: #f3efff;\n  border-radius: 8px;\n  padding: 12px;\n}",
+          "explain": "border-spacing only works when borders are separate (the default). Here it turns cells into little tiles, like a calendar."
+        },
+        {
+          "kind": "table",
+          "heading": "Which one do I need?",
+          "columns": [
+            "Property",
+            "Goes on",
+            "Does"
+          ],
+          "rows": [
+            [
+              "padding",
+              "th, td",
+              "space between the text and the cell's edge"
+            ],
+            [
+              "border-spacing",
+              "table",
+              "gap between neighbouring cells"
+            ],
+            [
+              "border-spacing: 10px 4px",
+              "table",
+              "10px across, 4px down"
+            ],
+            [
+              "border-collapse: collapse",
+              "table",
+              "removes the gaps (border-spacing is ignored)"
+            ]
+          ]
+        },
+        {
+          "kind": "note",
+          "tone": "warn",
+          "text": "border-spacing and border-collapse: collapse don't mix. Once borders are collapsed there are no gaps left to space out, so border-spacing silently does nothing."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "The old cellpadding and cellspacing attributes did this job in the 1990s. If you find them in old code, smile politely and move the job to CSS."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "table { padding: 10px; }",
+          "right": "th, td { padding: 10px; }",
+          "why": "Padding on the table only pads the outside edge. Each cell needs its own padding."
+        },
+        {
+          "wrong": "table {\n  border-collapse: collapse;\n  border-spacing: 10px;\n}",
+          "right": "table {\n  border-collapse: separate;\n  border-spacing: 10px;\n}",
+          "why": "Collapsed borders have no gaps, so spacing can't apply. Keep borders separate when you want gaps."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Text touches the cell borders. What should you add?",
+          "options": [
+            "table { border-spacing: 10px; }",
+            "th, td { padding: 10px; }",
+            "tr { margin: 10px; }",
+            "table { gap: 10px; }"
+          ],
+          "answer": 1,
+          "explain": "Padding is the space inside a cell, between the text and its border."
+        },
+        {
+          "question": "Why does border-spacing do nothing here?",
+          "code": "table {\n  border-collapse: collapse;\n  border-spacing: 12px;\n}",
+          "options": [
+            "12px is too small",
+            "Collapsed borders have no gaps to space",
+            "border-spacing must go on td"
+          ],
+          "answer": 1,
+          "explain": "With collapse, neighbours share one border, so there's no gap. Use border-collapse: separate to get spacing."
+        }
+      ],
+      "tryIt": {
+        "task": "Give the cells 12px of padding, then turn this into a tile calendar with 6px of border-spacing and rounded cells.",
+        "html": "<table>\n  <tr>\n    <td>1</td>\n    <td>2</td>\n    <td>3</td>\n    <td>4</td>\n  </tr>\n  <tr>\n    <td>5</td>\n    <td>6</td>\n    <td>7</td>\n    <td>8</td>\n  </tr>\n</table>",
+        "css": "table { font-family: system-ui; }\ntd { background: #e6fff9; text-align: center; }"
+      },
+      "remember": "Padding is inside the cell (on th, td); spacing is between cells (on the table, separate borders only).",
+      "related": [
+        "html-table-borders",
+        "html-table-sizes",
+        "html-table-styling"
+      ]
+    },
+    {
+      "id": "html-table-colspan-rowspan",
+      "title": "Colspan and rowspan: cells that stretch",
+      "covers": [
+        "Colspan & Rowspan"
+      ],
+      "level": "intermediate",
+      "minutes": 9,
+      "intro": "Sometimes one cell needs to be bigger than the rest: a heading over two columns, or a lunch break that covers every day. colspan stretches a cell across columns. rowspan stretches it down rows.",
+      "analogy": {
+        "icon": "🧱",
+        "title": "Merging squares on a chessboard",
+        "text": "Imagine gluing two squares of a chessboard into one long tile. The board still has the same size, so the row with the long tile needs one fewer square. That's exactly how colspan and rowspan work: a merged cell eats the space of the cells it covers."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "A merged cell takes its neighbours' places",
+          "html": "<div class='wrap'><div><div class='g'><b class='span2'>colspan=\"2\" ◀──▶</b><i>A</i><i>B</i></div><small>row 1 has 1 cell, row 2 has 2</small></div><div><div class='g'><b class='rs'>rowspan<br>=\"2\"<br>▲<br>▼</b><i>A</i><i>B</i></div><small>row 2 skips the covered cell</small></div></div>",
+          "css": "body{margin:0;font:14px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.wrap{display:flex;gap:40px}.wrap>div{display:flex;flex-direction:column;align-items:center;gap:8px}.g{display:grid;grid-template-columns:90px 90px;gap:4px;background:#fff;padding:6px;border:2px solid #7c5cff;border-radius:12px}.g i{background:#e8f0ff;padding:14px;text-align:center;border-radius:6px;font-style:normal}.g b{background:#ffe7a8;border-radius:6px;padding:10px;text-align:center;font:600 12px ui-monospace,monospace}.span2{grid-column:span 2}.rs{grid-row:span 2;display:flex;flex-direction:column;justify-content:center}small{color:#666}",
+          "caption": "A cell with colspan=\"2\" covers two columns. A cell with rowspan=\"2\" covers two rows, so the row below it writes one cell less.",
+          "height": 220
+        },
+        {
+          "kind": "example",
+          "heading": "colspan: a heading over two columns",
+          "html": "<table>\n  <tr>\n    <th>Name</th>\n    <th colspan=\"2\">Phone</th>\n  </tr>\n  <tr>\n    <td>Priya</td>\n    <td>98450 11111</td>\n    <td>98450 22222</td>\n  </tr>\n</table>",
+          "css": "table { border-collapse: collapse; font-family: system-ui; }\nth, td { border: 1px solid #ccc; padding: 8px 12px; }\nth { background: #f3efff; }",
+          "explain": "Priya has two phone numbers, so the Phone header spans both columns. Row 1 has 2 cells, row 2 has 3, and both rows add up to 3 columns.",
+          "notes": [
+            {
+              "line": 4,
+              "text": "This header covers 2 columns"
+            }
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "rowspan: one cell down several rows",
+          "html": "<table>\n  <tr>\n    <th>Time</th>\n    <th>Mon</th>\n    <th>Tue</th>\n  </tr>\n  <tr>\n    <td>9:00</td>\n    <td>Maths</td>\n    <td rowspan=\"2\">Sports</td>\n  </tr>\n  <tr>\n    <td>10:00</td>\n    <td>English</td>\n  </tr>\n</table>",
+          "css": "table { border-collapse: collapse; font-family: system-ui; }\nth, td { border: 1px solid #ccc; padding: 8px 12px; }\n[rowspan] { background: #e6fff9; }",
+          "explain": "Tuesday has a double Sports period. The Sports cell spans two rows, so the 10:00 row only writes two cells: the slot under Tuesday is already taken.",
+          "notes": [
+            {
+              "line": 10,
+              "text": "Covers this row and the next"
+            },
+            {
+              "line": 15,
+              "text": "No Tuesday cell here, it's covered"
+            }
+          ]
+        },
+        {
+          "kind": "steps",
+          "heading": "How to plan a merged table",
+          "items": [
+            {
+              "label": "Sketch the grid on paper",
+              "detail": "Draw the full grid as if nothing were merged. Count the columns."
+            },
+            {
+              "label": "Shade the merged areas",
+              "detail": "Mark which cells join into one."
+            },
+            {
+              "label": "Write the top-left cell of each merge",
+              "detail": "Give it colspan or rowspan with the number of cells it covers."
+            },
+            {
+              "label": "Delete the covered cells",
+              "detail": "Every cell that the merge swallows must not be written."
+            },
+            {
+              "label": "Check every row adds up",
+              "detail": "Cells plus extra spans plus cells covered from above should equal the column count."
+            }
+          ]
+        },
+        {
+          "kind": "table",
+          "heading": "The two attributes",
+          "columns": [
+            "Attribute",
+            "Stretches",
+            "Example"
+          ],
+          "rows": [
+            [
+              "colspan",
+              "across (sideways) over columns",
+              "<td colspan=\"3\">"
+            ],
+            [
+              "rowspan",
+              "down over rows",
+              "<td rowspan=\"2\">"
+            ],
+            [
+              "both",
+              "a block of cells",
+              "<td colspan=\"2\" rowspan=\"2\">"
+            ]
+          ]
+        },
+        {
+          "kind": "note",
+          "tone": "warn",
+          "text": "The number one bug: forgetting to remove the covered cells. The extra cells don't vanish, they get pushed out of the table edge and the whole grid looks broken."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "colspan is \"column span\", rowspan is \"row span\". If you mix them up, your table will politely grow in the wrong direction, which is at least easy to spot."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "<tr>\n  <td colspan=\"2\">Total</td>\n  <td>₹50</td>\n  <td>₹70</td>\n</tr>",
+          "right": "<tr>\n  <td colspan=\"2\">Total</td>\n  <td>₹120</td>\n</tr>",
+          "why": "In a 3-column table, a colspan=\"2\" cell already fills two columns. Only one more cell fits; the extra cell sticks out."
+        },
+        {
+          "wrong": "<td rowspan=\"2\">Lunch</td>\n...\n<tr><td>1:00</td><td>Lunch</td></tr>",
+          "right": "<td rowspan=\"2\">Lunch</td>\n...\n<tr><td>1:00</td></tr>",
+          "why": "The rowspan cell already fills that slot in the next row. Writing it again adds an extra cell."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Which makes a cell cover three columns?",
+          "options": [
+            "<td rowspan=\"3\">",
+            "<td colspan=\"3\">",
+            "<td span=\"3\">",
+            "<td width=\"3\">"
+          ],
+          "answer": 1,
+          "explain": "colspan spans columns, sideways. rowspan spans rows, downward."
+        },
+        {
+          "question": "A table has 4 columns. Row 1 has a cell with colspan=\"3\". How many more cells should row 1 have?",
+          "options": [
+            "0",
+            "1",
+            "3",
+            "4"
+          ],
+          "answer": 1,
+          "explain": "3 columns are covered by the spanning cell, so 1 more cell makes 4."
+        },
+        {
+          "question": "A cell in row 1 has rowspan=\"2\". What happens in row 2?",
+          "options": [
+            "Row 2 writes one cell fewer",
+            "Row 2 writes one extra cell",
+            "Nothing changes"
+          ],
+          "answer": 0,
+          "explain": "The tall cell already fills its slot in row 2, so row 2 leaves that cell out."
+        }
+      ],
+      "tryIt": {
+        "task": "Make the \"Lunch\" cell cover both Monday and Tuesday with colspan, and remove the cell it now covers. Then make \"Weekly test\" a rowspan of 2 in the Wed column.",
+        "html": "<table>\n  <tr>\n    <th>Time</th>\n    <th>Mon</th>\n    <th>Tue</th>\n    <th>Wed</th>\n  </tr>\n  <tr>\n    <td>12:00</td>\n    <td>Lunch</td>\n    <td>Lunch</td>\n    <td>Weekly test</td>\n  </tr>\n  <tr>\n    <td>1:00</td>\n    <td>Art</td>\n    <td>Music</td>\n    <td>Weekly test</td>\n  </tr>\n</table>",
+        "css": "table { border-collapse: collapse; font-family: system-ui; }\nth, td { border: 1px solid #ccc; padding: 8px 12px; text-align: center; }\nth { background: #f3efff; }"
+      },
+      "remember": "colspan goes across, rowspan goes down, and every merged cell deletes the cells it covers.",
+      "related": [
+        "html-tables-basics",
+        "html-table-colgroup",
+        "html-table-styling"
+      ]
+    },
+    {
+      "id": "html-table-styling",
+      "title": "Styling tables: stripes, hover and captions",
+      "covers": [
+        "Table Styling"
+      ],
+      "level": "beginner",
+      "minutes": 9,
+      "intro": "A good-looking table is easy to read: a clear header, zebra stripes so your eye doesn't slip rows, a highlight when you point at a row, and a caption saying what the table is about. All of it is a few lines of CSS plus a couple of helpful tags.",
+      "analogy": {
+        "icon": "🦓",
+        "title": "A ruled notebook",
+        "text": "Copying marks from a long list is easier in a notebook with alternating shaded lines. Your finger doesn't jump to the wrong row. Zebra stripes do the same job on screen."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "The parts of a well-dressed table",
+          "html": "<div class='t'><div class='cap'>caption: Class 7 marks ◀ what the table is about</div><div class='r h'><span>Name</span><span>Marks</span><em>thead: header row</em></div><div class='r'><span>Asha</span><span>92</span></div><div class='r z'><span>Ravi</span><span>85</span><em>zebra stripe</em></div><div class='r hov'><span>Meera</span><span>88</span><em>row under the mouse</em></div><div class='r f'><span>Average</span><span>88</span><em>tfoot: totals</em></div></div>",
+          "css": "body{margin:0;font:13px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.t{width:250px;position:relative}.cap{font-weight:700;color:#7c5cff;margin-bottom:6px;white-space:nowrap}.r{display:flex;position:relative;background:#fff;border-bottom:1px solid #eee}.r span{flex:1;padding:8px 10px}.h{background:#7c5cff;color:#fff;font-weight:700;border-radius:8px 8px 0 0}.z{background:#f3efff}.hov{background:#ffe7a8}.f{font-weight:700;border-top:2px solid #7c5cff}em{position:absolute;left:265px;top:8px;white-space:nowrap;font:600 11px ui-monospace,monospace;color:#ff6b8b;font-style:normal}",
+          "caption": "Header, stripes, hover and footer: four small touches that make data easy to scan.",
+          "height": 250
+        },
+        {
+          "kind": "example",
+          "heading": "thead, tbody, tfoot and a caption",
+          "html": "<table>\n  <caption>Cricket scores</caption>\n  <thead>\n    <tr><th>Player</th><th>Runs</th></tr>\n  </thead>\n  <tbody>\n    <tr><td>Arjun</td><td>45</td></tr>\n    <tr><td>Kabir</td><td>30</td></tr>\n  </tbody>\n  <tfoot>\n    <tr><td>Total</td><td>75</td></tr>\n  </tfoot>\n</table>",
+          "css": "table { border-collapse: collapse; font-family: system-ui; }\ncaption { font-weight: bold; margin-bottom: 6px; }\nth, td { border: 1px solid #ccc; padding: 6px 14px; }\ntfoot { font-weight: bold; background: #f3efff; }",
+          "explain": "thead, tbody and tfoot group the rows into header, body and footer. They don't change much on their own, but they give you clean hooks for CSS, and screen readers understand the structure. caption must be the first thing inside table.",
+          "notes": [
+            {
+              "line": 2,
+              "text": "A title for the table"
+            },
+            {
+              "line": 3,
+              "text": "Header rows"
+            },
+            {
+              "line": 10,
+              "text": "Footer rows, e.g. totals"
+            }
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "Zebra stripes and hover",
+          "html": "<table>\n  <thead>\n    <tr><th>City</th><th>Temp</th></tr>\n  </thead>\n  <tbody>\n    <tr><td>Delhi</td><td>31°</td></tr>\n    <tr><td>Mumbai</td><td>29°</td></tr>\n    <tr><td>Shimla</td><td>14°</td></tr>\n    <tr><td>Kochi</td><td>28°</td></tr>\n  </tbody>\n</table>",
+          "css": "table { border-collapse: collapse; width: 100%; font-family: system-ui; }\nth, td { padding: 8px 12px; text-align: left; }\nthead th { background: #7c5cff; color: white; }\ntbody tr:nth-child(even) { background: #f3efff; }\ntbody tr:hover { background: #ffe7a8; }",
+          "explain": "nth-child(even) picks every second row for a stripe. :hover lights up the row under the mouse. Point at the rows to try it.",
+          "notes": [
+            {
+              "line": 6,
+              "text": "Rows 2 and 4 get stripes"
+            }
+          ]
+        },
+        {
+          "kind": "table",
+          "heading": "Handy table CSS",
+          "columns": [
+            "CSS",
+            "Does"
+          ],
+          "rows": [
+            [
+              "tr:nth-child(even)",
+              "selects every second row (zebra stripes)"
+            ],
+            [
+              "tr:hover",
+              "styles the row under the mouse"
+            ],
+            [
+              "text-align: right",
+              "lines up numbers neatly on the right"
+            ],
+            [
+              "vertical-align: top",
+              "puts text at the top of tall cells"
+            ],
+            [
+              "caption-side: bottom",
+              "moves the caption under the table"
+            ],
+            [
+              "overflow-x: auto (on a wrapper div)",
+              "lets a wide table scroll on small screens"
+            ]
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "A wide table that scrolls on phones",
+          "html": "<div class=\"scroll\">\n  <table>\n    <tr>\n      <th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th>\n      <th>Fri</th><th>Sat</th><th>Sun</th>\n    </tr>\n    <tr>\n      <td>Swim</td><td>Run</td><td>Rest</td><td>Cycle</td>\n      <td>Yoga</td><td>Hike</td><td>Rest</td>\n    </tr>\n  </table>\n</div>",
+          "css": ".scroll { overflow-x: auto; max-width: 260px; border: 1px dashed #7c5cff; }\ntable { border-collapse: collapse; font-family: system-ui; }\nth, td { padding: 8px 16px; border: 1px solid #ddd; white-space: nowrap; }",
+          "explain": "The table stays a proper table, and the wrapper scrolls sideways when the screen is too narrow. Much better than squeezing the text."
+        },
+        {
+          "kind": "note",
+          "tone": "tip",
+          "text": "Right-align number columns. Then the units, tens and hundreds line up, and anyone can compare 9 and 120 at a glance."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "Zebra stripes are so popular that designers argue about them like cricket fans argue about the best batter. Use them for long tables and you'll be on the winning side."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "<tr class=\"grey\">...</tr>\n<tr>...</tr>\n<tr class=\"grey\">...</tr>",
+          "right": "tbody tr:nth-child(even) { background: #f3f3f3; }",
+          "why": "Adding classes by hand breaks as soon as you insert a row. nth-child restripes automatically."
+        },
+        {
+          "wrong": "<p><b>Monthly sales</b></p>\n<table>...</table>",
+          "right": "<table>\n  <caption>Monthly sales</caption>\n  ...\n</table>",
+          "why": "A caption is tied to its table, so screen readers announce it as the table's name. A paragraph above is just loose text."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Which selector stripes every second row?",
+          "options": [
+            "tr:even",
+            "tr:nth-child(even)",
+            "tr:second",
+            "tr + tr"
+          ],
+          "answer": 1,
+          "explain": ":nth-child(even) matches rows 2, 4, 6 and so on."
+        },
+        {
+          "question": "Where must the caption tag go?",
+          "options": [
+            "Right after <table>, as its first child",
+            "After the last row",
+            "Before the <table> tag"
+          ],
+          "answer": 0,
+          "explain": "caption is the first child of table. Move it visually with caption-side if you like."
+        },
+        {
+          "question": "What groups the header rows of a table?",
+          "options": [
+            "<header>",
+            "<thead>",
+            "<th>",
+            "<top>"
+          ],
+          "answer": 1,
+          "explain": "thead holds header rows, tbody the data rows, tfoot the footer rows. th is a single header cell."
+        }
+      ],
+      "tryIt": {
+        "task": "Add a caption, purple header, zebra stripes on the body rows, and a yellow hover. Right-align the Price column.",
+        "html": "<table>\n  <thead>\n    <tr><th>Snack</th><th>Price</th></tr>\n  </thead>\n  <tbody>\n    <tr><td>Samosa</td><td>₹15</td></tr>\n    <tr><td>Vada pav</td><td>₹20</td></tr>\n    <tr><td>Masala dosa</td><td>₹60</td></tr>\n    <tr><td>Chai</td><td>₹10</td></tr>\n  </tbody>\n</table>",
+        "css": "table { border-collapse: collapse; font-family: system-ui; width: 100%; }\nth, td { padding: 8px 12px; text-align: left; }"
+      },
+      "remember": "Caption names it, thead/tbody/tfoot organise it, nth-child stripes it, :hover highlights it.",
+      "related": [
+        "html-table-borders",
+        "html-table-colgroup",
+        "html-table-padding-spacing"
+      ]
+    },
+    {
+      "id": "html-table-colgroup",
+      "title": "Colgroup: styling whole columns",
+      "covers": [
+        "Table Colgroup"
+      ],
+      "level": "intermediate",
+      "minutes": 7,
+      "intro": "Tables are written row by row, so styling a whole column is awkward. colgroup fixes that: it sits at the top of the table and lets you describe columns, one col per column, so you can colour or size a column in one place.",
+      "analogy": {
+        "icon": "🖍️",
+        "title": "Highlighting columns in a register",
+        "text": "A teacher's attendance register is filled row by row, one student at a time. But to highlight every Sunday, she runs a marker straight down that column. colgroup is that marker: it paints down, not across."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "col tags line up with columns",
+          "html": "<div class='t'><div class='cols'><span class='c1'>&lt;col&gt;</span><span class='c2'>&lt;col span=\"2\" class=\"wk\"&gt;</span><span class='c3'>&lt;col class=\"sun\"&gt;</span></div><div class='arr'>▼ ▼ ▼ ▼</div><div class='grid'><b>Name</b><b class='wk'>Mon</b><b class='wk'>Tue</b><b class='sun'>Sun</b><i>Asha</i><i class='wk'>✔</i><i class='wk'>✔</i><i class='sun'>–</i><i>Ravi</i><i class='wk'>✔</i><i class='wk'>✘</i><i class='sun'>–</i></div></div>",
+          "css": "body{margin:0;font:13px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.t{width:360px}.cols{display:grid;grid-template-columns:1fr 2fr 1fr;gap:4px;font:600 11px ui-monospace,monospace;text-align:center}.cols span{padding:6px;border-radius:6px;background:#fff;border:2px dashed #7c5cff}.arr{text-align:center;color:#7c5cff;letter-spacing:52px;margin:4px 0}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;background:#fff;padding:4px;border-radius:10px;border:2px solid #eee}.grid b,.grid i{padding:8px;text-align:center;font-style:normal}.wk{background:#e6fff9}.sun{background:#ffe0e7}",
+          "caption": "One col per column, in order. span groups neighbours. Styles flow down every cell in that column.",
+          "height": 230
+        },
+        {
+          "kind": "example",
+          "heading": "Colour two columns with one tag",
+          "html": "<table>\n  <colgroup>\n    <col>\n    <col span=\"2\" class=\"week\">\n    <col class=\"sun\">\n  </colgroup>\n  <tr>\n    <th>Name</th><th>Mon</th><th>Tue</th><th>Sun</th>\n  </tr>\n  <tr>\n    <td>Asha</td><td>✔</td><td>✔</td><td>–</td>\n  </tr>\n  <tr>\n    <td>Ravi</td><td>✔</td><td>✘</td><td>–</td>\n  </tr>\n</table>",
+          "css": "table { border-collapse: collapse; font-family: system-ui; }\nth, td { border: 1px solid #ccc; padding: 6px 14px; }\n.week { background: #e6fff9; }\n.sun { background: #ffe0e7; width: 80px; }",
+          "explain": "The first col is the Name column (no style). The second col spans Mon and Tue together. The third is Sunday. No class on any cell, yet the whole columns are coloured.",
+          "notes": [
+            {
+              "line": 2,
+              "text": "colgroup comes right after table (and caption)"
+            },
+            {
+              "line": 4,
+              "text": "One col covering 2 columns"
+            }
+          ]
+        },
+        {
+          "kind": "table",
+          "heading": "What a col can and can't style",
+          "columns": [
+            "Works on col",
+            "Ignored on col"
+          ],
+          "rows": [
+            [
+              "background",
+              "color (text colour)"
+            ],
+            [
+              "width",
+              "padding"
+            ],
+            [
+              "border (with border-collapse)",
+              "font, text-align"
+            ],
+            [
+              "visibility: collapse",
+              "most other properties"
+            ]
+          ]
+        },
+        {
+          "kind": "compare",
+          "heading": "Without and with colgroup",
+          "left": {
+            "label": "A class on every cell",
+            "code": "<tr>\n  <td>Asha</td>\n  <td class=\"sun\">–</td>\n</tr>\n<tr>\n  <td>Ravi</td>\n  <td class=\"sun\">–</td>\n</tr>",
+            "note": "Works, but you repeat the class in every row, and forget it once a new row is added."
+          },
+          "right": {
+            "label": "One col for the column",
+            "code": "<colgroup>\n  <col>\n  <col class=\"sun\">\n</colgroup>",
+            "note": "Written once, applies to every row, now and later."
+          }
+        },
+        {
+          "kind": "note",
+          "tone": "warn",
+          "text": "Order matters: colgroup must come after caption (if any) and before thead, tbody and any rows. And the col tags count columns from left to right, so add an empty col for any column you don't want to style."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "col is a void element, like img and br: no closing tag, no content. It's a ghost that only exists to hold styles. Friendly ghost, though."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "<colgroup>\n  <col class=\"price\">\n</colgroup>\n<!-- price is the 3rd column -->",
+          "right": "<colgroup>\n  <col span=\"2\">\n  <col class=\"price\">\n</colgroup>",
+          "why": "col tags match columns in order. To reach the 3rd column, first account for the 2 before it."
+        },
+        {
+          "wrong": ".total-col { color: red; font-weight: bold; }",
+          "right": ".total-col { background: #ffe0e7; }",
+          "why": "col only accepts a few properties (background, width, border, visibility). Text styles on a col are ignored; style the cells for those."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "What does <col span=\"2\"> mean?",
+          "options": [
+            "This col style applies to two columns side by side",
+            "The column is two pixels wide",
+            "The cells merge across two columns"
+          ],
+          "answer": 0,
+          "explain": "span on col groups neighbouring columns for styling. It doesn't merge cells; that's colspan on a td."
+        },
+        {
+          "question": "Which property works on a col?",
+          "options": [
+            "color",
+            "background",
+            "padding",
+            "font-size"
+          ],
+          "answer": 1,
+          "explain": "background and width are the main ones that work. Text styles must go on the cells."
+        }
+      ],
+      "tryIt": {
+        "task": "Add a colgroup so the Item column has no style, the two price columns share a light teal background, and the Rating column is 90px wide with a pink background.",
+        "html": "<table>\n  <tr>\n    <th>Item</th><th>Old price</th><th>New price</th><th>Rating</th>\n  </tr>\n  <tr>\n    <td>Headphones</td><td>₹1999</td><td>₹1499</td><td>4.5</td>\n  </tr>\n  <tr>\n    <td>Mouse</td><td>₹799</td><td>₹599</td><td>4.2</td>\n  </tr>\n</table>",
+        "css": "table { border-collapse: collapse; font-family: system-ui; }\nth, td { border: 1px solid #ccc; padding: 6px 12px; }"
+      },
+      "remember": "colgroup paints columns: one col per column, in order, and only background, width, border and visibility work.",
+      "related": [
+        "html-table-styling",
+        "html-table-colspan-rowspan",
+        "html-tables-basics"
+      ]
+    }
+  ]
+}

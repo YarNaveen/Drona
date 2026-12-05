@@ -1,0 +1,530 @@
+{
+  "subject": "html",
+  "id": "html-layout-chapter",
+  "title": "HTML Layout & Responsive Design",
+  "order": 19,
+  "blurb": "Put the header on top, the menu on the side, the footer at the bottom, and make it fit every screen.",
+  "topics": [
+    {
+      "id": "html-layout",
+      "title": "Page layout: the regions of a web page",
+      "covers": ["HTML Layout"],
+      "level": "beginner",
+      "minutes": 9,
+      "day": 5,
+      "intro": "Almost every website is built from the same few regions: a header at the top, a navigation menu, the main content, maybe a sidebar, and a footer at the bottom. HTML gives each region its own tag. CSS then decides where each region sits on the screen.",
+      "analogy": {
+        "icon": "🏠",
+        "title": "Rooms in a house",
+        "text": "A house has a front gate, a hallway, a living room, a store room and a back door. Everyone knows where to find things because the rooms have names. A page works the same way: header is the front gate, nav is the hallway, main is the living room, aside is the side room and footer is the back door."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "The five regions of a typical page",
+          "html": "<div class='page'><div class='b h'>&lt;header&gt; logo, site name</div><div class='b n'>&lt;nav&gt; Home · Courses · Contact</div><div class='mid'><div class='b m'>&lt;main&gt;<br><span>the reason people came</span><div class='b a2'>&lt;article&gt; / &lt;section&gt;</div></div><div class='b s'>&lt;aside&gt;<br><span>extra bits</span></div></div><div class='b f'>&lt;footer&gt; © 2026, links</div></div>",
+          "css": "body{margin:0;font:13px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.page{width:380px;display:grid;gap:6px;padding:10px;background:#fff;border-radius:14px;box-shadow:0 4px 18px #7c5cff22}.b{border-radius:10px;padding:10px;font:600 12px ui-monospace,monospace}.b span{font:400 11px system-ui;color:#555}.h{background:#efe9ff;color:#5b3fd6}.n{background:#d8f7f0;color:#0f8a74}.mid{display:grid;grid-template-columns:2fr 1fr;gap:6px}.m{background:#fff4dc;color:#a86a00;min-height:90px}.a2{background:#fff;border:2px dashed #ffb547;margin-top:8px;font-size:11px}.s{background:#ffe3ea;color:#d03b62}.f{background:#ececf4;color:#444}",
+          "caption": "Each region has its own semantic tag. CSS arranges them; HTML names them.",
+          "height": 300
+        },
+        {
+          "kind": "example",
+          "heading": "The skeleton of a whole page",
+          "html": "<header>🍱 Asha's Tiffin Service</header>\n<nav>Home · Menu · Order</nav>\n<div class=\"middle\">\n  <main>\n    <h2>Today's special</h2>\n    <p>Rajma chawal with salad.</p>\n  </main>\n  <aside>Free delivery above ₹300!</aside>\n</div>\n<footer>Call Asha: 98xxx xxxxx</footer>",
+          "css": "body { margin: 0; font-family: system-ui; }\nheader, nav, footer { padding: 10px 16px; }\nheader { background: #7c5cff; color: white; font-weight: bold; }\nnav { background: #efe9ff; }\n.middle { display: flex; gap: 12px; padding: 12px 16px; }\nmain { flex: 3; }\naside { flex: 1; background: #fff4dc; padding: 10px; border-radius: 8px; }\nfooter { background: #eee; font-size: 13px; }",
+          "explain": "The HTML only says what each part is. The CSS puts main and aside side by side with Flexbox. Change the CSS and the same HTML can look completely different.",
+          "notes": [
+            { "line": 1, "text": "header: the top of the page" },
+            { "line": 2, "text": "nav: the main links" },
+            { "line": 4, "text": "main: the page's real content (only one per page)" },
+            { "line": 8, "text": "aside: side information" },
+            { "line": 10, "text": "footer: the bottom" }
+          ]
+        },
+        {
+          "kind": "table",
+          "heading": "Layout tags at a glance",
+          "columns": ["Tag", "What goes inside", "How many"],
+          "rows": [
+            ["<header>", "logo, site name, sometimes the nav", "one for the page (articles may have their own)"],
+            ["<nav>", "the main group of links", "as many as needed"],
+            ["<main>", "the unique content of this page", "exactly one visible"],
+            ["<section>", "a themed group with its own heading", "many"],
+            ["<article>", "a piece that makes sense on its own (a post, a card)", "many"],
+            ["<aside>", "related extras: tips, ads, a sidebar", "many"],
+            ["<footer>", "copyright, contact, small links", "one for the page (articles may have their own)"]
+          ]
+        },
+        {
+          "kind": "text",
+          "heading": "Four ways to arrange the regions",
+          "body": "HTML stacks block elements one under another by default. To put things side by side, CSS gives you four tools:\n\n`float` is the old way. It was made for wrapping text around pictures, and people stretched it into layouts. You'll still see it in old code.\n\n`display: flex` (Flexbox) lines things up in one direction, a row or a column. Perfect for menus, card rows and simple two-column pages.\n\n`display: grid` (CSS Grid) works in rows and columns at the same time. Perfect for whole-page layouts.\n\nFramework classes (like Bootstrap's) are ready-made CSS someone else wrote. Handy, but learn Flexbox and Grid first so you know what they do."
+        },
+        {
+          "kind": "steps",
+          "heading": "How to plan a layout",
+          "items": [
+            { "label": "Sketch it on paper", "detail": "Draw boxes for header, nav, main, aside, footer." },
+            { "label": "Write the HTML in reading order", "detail": "Top to bottom, the order a person would read it." },
+            { "label": "Use the semantic tags", "detail": "header, nav, main, aside, footer instead of plain divs." },
+            { "label": "Arrange with CSS", "detail": "Flexbox for a row, Grid for the whole page." },
+            { "label": "Check a small screen", "detail": "Make sure it still reads well when everything stacks." }
+          ]
+        },
+        {
+          "kind": "note",
+          "tone": "tip",
+          "text": "Write your HTML in the order it should be read, not the order it should appear. CSS can move things around visually, but screen readers and search engines follow the HTML order."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "Before CSS layout existed, whole websites were built out of invisible tables. Developers spent days nesting tables inside tables. Be glad you were born in the Flexbox era."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "<div class=\"header\">...</div>\n<div class=\"menu\">...</div>\n<div class=\"content\">...</div>",
+          "right": "<header>...</header>\n<nav>...</nav>\n<main>...</main>",
+          "why": "Divs work, but they say nothing. Semantic tags tell browsers, screen readers and search engines what each region is, for free."
+        },
+        {
+          "wrong": "<main>Part one</main>\n<main>Part two</main>",
+          "right": "<main>\n  <section>Part one</section>\n  <section>Part two</section>\n</main>",
+          "why": "A page has only one main area. Split it into sections inside main."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Which tag holds the content that is unique to this page?",
+          "options": ["<header>", "<main>", "<aside>", "<body>"],
+          "answer": 1,
+          "explain": "main is the heart of the page. Header, nav and footer usually repeat on every page; main changes."
+        },
+        {
+          "question": "Which CSS tool is best for a whole-page layout with rows AND columns?",
+          "options": ["float", "Flexbox", "CSS Grid", "tables"],
+          "answer": 2,
+          "explain": "Grid handles two directions at once. Flexbox is happiest in one direction."
+        }
+      ],
+      "tryIt": {
+        "task": "Add an <aside> with a 'Today's offer' box next to main, then move it to the left by changing the CSS only (hint: order: -1 on the aside).",
+        "html": "<header>Ravi's Cricket Club</header>\n<nav>Home · Matches · Join</nav>\n<div class=\"middle\">\n  <main>\n    <h2>Next match</h2>\n    <p>Sunday, 7 am, at the school ground.</p>\n  </main>\n</div>\n<footer>See you on the pitch!</footer>",
+        "css": "body { margin: 0; font-family: system-ui; }\nheader, nav, footer { padding: 10px 16px; }\nheader { background: #22c3a6; color: white; font-weight: bold; }\nnav { background: #d8f7f0; }\n.middle { display: flex; gap: 12px; padding: 12px 16px; }\nmain { flex: 3; }\naside { flex: 1; background: #fff4dc; padding: 10px; border-radius: 8px; }\nfooter { background: #eee; }"
+      },
+      "remember": "HTML names the rooms (header, nav, main, aside, footer); CSS decides where the rooms go.",
+      "related": ["html-semantics", "html-layout-flexbox", "html-layout-grid"]
+    },
+    {
+      "id": "html-layout-float",
+      "title": "Float layouts (the old way)",
+      "covers": ["Layout - Float"],
+      "level": "intermediate",
+      "minutes": 8,
+      "intro": "`float` pushes an element to the left or right and lets the text flow around it, like a photo in a newspaper. For years people also used it to put columns side by side. Today Flexbox and Grid do that better, but you'll still meet float in old code and it's still the right tool for wrapping text around an image.",
+      "analogy": {
+        "icon": "🛶",
+        "title": "A boat in a river",
+        "text": "Drop a boat at the edge of a river and the water flows around it. A floated picture is the boat; the paragraph text is the water. The water doesn't go under the boat, it goes around."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "Text flows around a floated box",
+          "html": "<div class='card'><div class='img'>float: left</div><p class='line'></p><p class='line'></p><p class='line'></p><p class='line'></p><p class='line full'></p><p class='line full'></p><p class='line full short'></p></div>",
+          "css": "body{margin:0;font:12px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.card{width:320px;background:#fff;border-radius:14px;padding:14px;box-shadow:0 4px 18px #7c5cff22}.img{float:left;width:100px;height:80px;margin:0 12px 6px 0;border-radius:10px;background:#efe9ff;border:2px solid #7c5cff;color:#5b3fd6;font:600 12px ui-monospace,monospace;display:grid;place-items:center}.line{height:9px;background:#22c3a6;opacity:.5;border-radius:5px;margin:0 0 9px}.short{width:60%}",
+          "caption": "The teal lines are text. They wrap around the box, then use the full width below it."
+        },
+        {
+          "kind": "example",
+          "heading": "Wrapping text around a picture",
+          "html": "<div class=\"photo\">🏏</div>\n<p>Kabir scored his first fifty last Sunday.\nHe practised every morning for a month,\neven in the rain. His coach says the\nsecret was not his bat but his patience.\nNow the whole team wants to wake up at six.</p>",
+          "css": "body { font-family: system-ui; }\n.photo {\n  float: left;\n  font-size: 48px;\n  background: #efe9ff;\n  padding: 10px 16px;\n  margin: 0 12px 6px 0;\n  border-radius: 10px;\n}",
+          "explain": "The photo floats to the left. The paragraph wraps around its right side, and once it passes the bottom of the photo it uses the full width again.",
+          "notes": [{ "line": 1, "text": "The floated element comes first" }]
+        },
+        {
+          "kind": "example",
+          "heading": "Two columns with float, and clearing",
+          "html": "<div class=\"row\">\n  <div class=\"col\">Left column</div>\n  <div class=\"col\">Right column</div>\n</div>\n<footer>Footer sits below both</footer>",
+          "css": "body { font-family: system-ui; }\n.col {\n  float: left;\n  width: 50%;\n  padding: 16px;\n  box-sizing: border-box;\n}\n.col:first-child { background: #d8f7f0; }\n.col:last-child { background: #fff4dc; }\n.row::after { content: \"\"; display: block; clear: both; }\nfooter { background: #eee; padding: 8px; }",
+          "explain": "Floated elements don't take up height in their parent, so the footer would slide up underneath them. The ::after trick with clear: both (the 'clearfix') makes the row wrap around its floats."
+        },
+        {
+          "kind": "table",
+          "heading": "Float and clear values",
+          "columns": ["Property: value", "What happens"],
+          "rows": [
+            ["float: left", "box moves to the left, content flows on its right"],
+            ["float: right", "box moves to the right, content flows on its left"],
+            ["float: none", "normal, no floating (the default)"],
+            ["clear: both", "this element refuses to sit next to any float; it drops below"],
+            ["clear: left / right", "drops below left floats only, or right floats only"]
+          ]
+        },
+        {
+          "kind": "compare",
+          "heading": "Old float columns vs modern Flexbox",
+          "left": { "label": "Float", "code": ".col { float: left; width: 50%; }\n.row::after {\n  content: \"\"; display: block;\n  clear: both;\n}", "note": "Works, but needs the clearfix trick, and equal heights are hard." },
+          "right": { "label": "Flexbox", "code": ".row { display: flex; }\n.col { flex: 1; }", "note": "Shorter, equal heights for free, no clearing needed." }
+        },
+        {
+          "kind": "note",
+          "tone": "warn",
+          "text": "If a container with floated children suddenly has zero height (its background vanishes), it's the float problem. Add a clearfix, or better, switch the container to display: flex."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "float was invented for magazines-style pictures. Using it for whole page layouts was like using a tiffin box as a suitcase. It works if you squeeze hard enough."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": ".col { float: left; width: 50%; }\n/* footer slides up behind the columns */",
+          "right": ".row::after { content: \"\"; display: block; clear: both; }",
+          "why": "Floats leave the normal flow, so the parent doesn't grow around them. Clear the floats so the next element sits below."
+        },
+        {
+          "wrong": ".col { float: left; width: 50%; padding: 16px; }",
+          "right": ".col { float: left; width: 50%; padding: 16px; box-sizing: border-box; }",
+          "why": "Without border-box the padding is added on top of 50%, so two columns become wider than 100% and the second one drops down."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "What is float still the best tool for today?",
+          "options": ["Whole page layouts", "Wrapping text around an image", "Centering a box", "Making a grid of cards"],
+          "answer": 1,
+          "explain": "Wrapping text around something is what float was made for. Use Flexbox or Grid for layouts."
+        },
+        {
+          "question": "Which property makes an element drop below floated elements?",
+          "options": ["float: none", "clear: both", "display: block", "position: static"],
+          "answer": 1,
+          "explain": "clear: both means 'don't sit beside any float, go below them'."
+        }
+      ],
+      "tryIt": {
+        "task": "Change the photo to float: right and see the text flow on the other side. Then add a second paragraph with clear: both and watch it drop below the photo.",
+        "html": "<div class=\"photo\">🌸</div>\n<p>Meera grows marigolds on her balcony. Every morning she waters them before school, and every evening she counts the new buds. Last week she counted forty-two.</p>",
+        "css": "body { font-family: system-ui; }\n.photo {\n  float: left;\n  font-size: 48px;\n  background: #ffe3ea;\n  padding: 10px 16px;\n  margin: 0 12px 6px 0;\n  border-radius: 10px;\n}"
+      },
+      "remember": "float lets text flow around a box; clear makes the next thing go below it. For layouts, reach for Flexbox or Grid.",
+      "related": ["html-layout", "html-layout-flexbox", "html-images"]
+    },
+    {
+      "id": "html-layout-flexbox",
+      "title": "Flexbox layouts",
+      "covers": ["Layout - Flexbox"],
+      "level": "beginner",
+      "minutes": 10,
+      "day": 8,
+      "intro": "Flexbox lines up boxes in a row or a column and shares out the space between them. One line, `display: flex`, turns a container into a flex container, and all its direct children line up side by side. It's the easiest way to build menus, rows of cards and two-column pages.",
+      "analogy": {
+        "icon": "🚆",
+        "title": "Coaches on a train",
+        "text": "A train is a line of coaches. You can decide which way the train runs, how far apart the coaches are, and whether the coaches stretch to fill the platform. The flex container is the engine; the children are the coaches."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "Container and items",
+          "html": "<div class='wrap'><div class='lbl'>display: flex ▶ main axis (left to right)</div><div class='box'><div class='it a'>item 1</div><div class='it b'>item 2</div><div class='it c'>item 3</div></div><div class='lbl2'>▲ cross axis runs top to bottom</div></div>",
+          "css": "body{margin:0;font:13px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.wrap{text-align:center}.lbl{font:600 12px ui-monospace,monospace;color:#7c5cff;margin-bottom:6px}.lbl2{font:600 12px ui-monospace,monospace;color:#0f8a74;margin-top:6px}.box{display:flex;gap:10px;padding:12px;border:3px dashed #7c5cff;border-radius:14px;background:#fff;width:330px}.it{flex:1;padding:16px 0;border-radius:10px;font-weight:600}.a{background:#efe9ff}.b{background:#d8f7f0}.c{background:#fff4dc}",
+          "caption": "The parent gets display: flex. Its children become flex items and sit in a row."
+        },
+        {
+          "kind": "example",
+          "heading": "A navigation bar in one line of CSS",
+          "html": "<nav>\n  <a href=\"#\">Home</a>\n  <a href=\"#\">Courses</a>\n  <a href=\"#\">About</a>\n  <a href=\"#\" class=\"login\">Log in</a>\n</nav>",
+          "css": "nav {\n  display: flex;\n  gap: 16px;\n  align-items: center;\n  padding: 12px 16px;\n  background: #7c5cff;\n  font-family: system-ui;\n}\nnav a { color: white; text-decoration: none; }\n.login { margin-left: auto; }",
+          "explain": "display: flex puts the links in a row, gap spaces them out, and margin-left: auto on the last link pushes it all the way to the right.",
+          "notes": [{ "line": 5, "text": "This one gets margin-left: auto" }]
+        },
+        {
+          "kind": "example",
+          "heading": "A two-column page",
+          "html": "<div class=\"page\">\n  <aside>Menu</aside>\n  <main>Main content grows to fill the rest.</main>\n</div>",
+          "css": ".page { display: flex; gap: 12px; font-family: system-ui; }\naside { width: 120px; background: #d8f7f0; padding: 12px; border-radius: 8px; }\nmain { flex: 1; background: #fff4dc; padding: 12px; border-radius: 8px; }",
+          "explain": "The aside keeps a fixed width; flex: 1 tells main to take whatever space is left."
+        },
+        {
+          "kind": "table",
+          "heading": "The Flexbox properties you'll use most",
+          "columns": ["Property", "Goes on", "Does"],
+          "rows": [
+            ["display: flex", "container", "turns on Flexbox"],
+            ["flex-direction: row | column", "container", "which way items line up"],
+            ["justify-content", "container", "spacing along the main axis (start, center, space-between)"],
+            ["align-items", "container", "alignment across (stretch, center, start)"],
+            ["gap", "container", "space between items"],
+            ["flex-wrap: wrap", "container", "let items move to a new line when full"],
+            ["flex: 1", "item", "grow to share the free space"]
+          ]
+        },
+        {
+          "kind": "compare",
+          "heading": "Centering: the old pain vs Flexbox",
+          "left": { "label": "Old tricks", "code": ".box {\n  position: absolute;\n  top: 50%; left: 50%;\n  transform: translate(-50%, -50%);\n}", "note": "Works, but hard to remember." },
+          "right": { "label": "Flexbox", "code": ".parent {\n  display: flex;\n  justify-content: center;\n  align-items: center;\n}", "note": "Centred both ways, easy to read." }
+        },
+        {
+          "kind": "note",
+          "tone": "tip",
+          "text": "Flexbox only affects direct children. If a grandchild isn't lining up, give its own parent display: flex too."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "Developers used to joke that centering a div was the hardest problem in computer science. Flexbox solved it in three lines, and the jokes had to find a new target."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "nav a { display: flex; }",
+          "right": "nav { display: flex; }",
+          "why": "display: flex goes on the parent (the container), not on the items you want to line up."
+        },
+        {
+          "wrong": ".cards { display: flex; }\n/* 10 cards squash into one tiny row */",
+          "right": ".cards { display: flex; flex-wrap: wrap; gap: 12px; }",
+          "why": "By default flex items stay on one line and shrink. flex-wrap: wrap lets them flow onto new rows."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Where does display: flex go?",
+          "options": ["On every child", "On the parent container", "On the body only", "On the last child"],
+          "answer": 1,
+          "explain": "The container gets display: flex, and its direct children become flex items."
+        },
+        {
+          "question": "What does flex: 1 on an item do?",
+          "options": ["Makes it 1px wide", "Lets it grow to fill free space", "Puts it first", "Hides it"],
+          "answer": 1,
+          "explain": "flex: 1 means 'grow and share the leftover space'."
+        },
+        {
+          "question": "Which property spaces items out along the row?",
+          "options": ["align-items", "justify-content", "flex-wrap", "text-align"],
+          "answer": 1,
+          "explain": "justify-content works along the main axis; align-items works across it."
+        }
+      ],
+      "tryIt": {
+        "task": "Try justify-content: space-between, then center. Then switch flex-direction to column and see the cards stack.",
+        "html": "<div class=\"cards\">\n  <div>Asha</div>\n  <div>Ravi</div>\n  <div>Priya</div>\n</div>",
+        "css": ".cards {\n  display: flex;\n  gap: 10px;\n  font-family: system-ui;\n}\n.cards div {\n  background: #efe9ff;\n  padding: 16px;\n  border-radius: 10px;\n}"
+      },
+      "remember": "Put display: flex on the parent; the children line up like train coaches.",
+      "related": ["html-layout", "html-layout-grid", "html-responsive"]
+    },
+    {
+      "id": "html-layout-grid",
+      "title": "CSS Grid layouts",
+      "covers": ["Layout - Grid"],
+      "level": "beginner",
+      "minutes": 10,
+      "day": 13,
+      "intro": "CSS Grid divides a container into rows and columns, like a sheet of graph paper, and lets you place boxes into the cells. Flexbox thinks in one line; Grid thinks in rows and columns at once. That makes it perfect for whole pages and photo galleries.",
+      "analogy": {
+        "icon": "🍫",
+        "title": "A chocolate bar",
+        "text": "A chocolate bar is already split into neat squares. You decide how many columns and rows it has, and a piece can take one square or break off a bigger chunk of several. Grid does that for your page."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "A page drawn as grid areas",
+          "html": "<div class='g'><div class='c h'>header</div><div class='c s'>sidebar</div><div class='c m'>main</div><div class='c f'>footer</div></div><div class='code'>grid-template-columns: 1fr 3fr</div>",
+          "css": "body{margin:0;font:13px system-ui;display:grid;place-items:center;align-content:center;gap:8px;height:100vh;background:#faf8ff}.g{display:grid;grid-template-columns:1fr 3fr;grid-template-rows:40px 110px 34px;gap:6px;width:320px;padding:8px;border:3px dashed #7c5cff;border-radius:14px;background:#fff}.c{border-radius:8px;display:grid;place-items:center;font:600 12px ui-monospace,monospace}.h{grid-column:1/3;background:#efe9ff;color:#5b3fd6}.s{background:#d8f7f0;color:#0f8a74}.m{background:#fff4dc;color:#a86a00}.f{grid-column:1/3;background:#ffe3ea;color:#d03b62}.code{font:600 12px ui-monospace,monospace;color:#7c5cff}",
+          "caption": "Two columns, three rows. Header and footer stretch across both columns.",
+          "height": 260
+        },
+        {
+          "kind": "example",
+          "heading": "A whole page with grid-template-areas",
+          "html": "<div class=\"page\">\n  <header>Header</header>\n  <nav>Nav</nav>\n  <main>Main</main>\n  <footer>Footer</footer>\n</div>",
+          "css": ".page {\n  display: grid;\n  grid-template-columns: 120px 1fr;\n  grid-template-areas:\n    \"head head\"\n    \"nav  main\"\n    \"foot foot\";\n  gap: 8px;\n  font-family: system-ui;\n}\nheader { grid-area: head; background: #efe9ff; }\nnav { grid-area: nav; background: #d8f7f0; }\nmain { grid-area: main; background: #fff4dc; min-height: 80px; }\nfooter { grid-area: foot; background: #eee; }\n.page > * { padding: 10px; border-radius: 8px; }",
+          "explain": "grid-template-areas draws the layout as a little picture in text. Each element is given an area name and goes there.",
+          "notes": [{ "line": 2, "text": "Each child is placed by its grid-area name" }]
+        },
+        {
+          "kind": "example",
+          "heading": "A gallery that fits any width",
+          "html": "<div class=\"gallery\">\n  <div>🍎</div><div>🍌</div><div>🍇</div>\n  <div>🍉</div><div>🥭</div><div>🍍</div>\n</div>",
+          "css": ".gallery {\n  display: grid;\n  grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));\n  gap: 10px;\n}\n.gallery div {\n  font-size: 36px;\n  text-align: center;\n  padding: 12px;\n  background: #efe9ff;\n  border-radius: 10px;\n}",
+          "explain": "repeat(auto-fill, minmax(80px, 1fr)) means: fit as many columns as you can, each at least 80px. Make the window narrower and the columns rearrange by themselves, no media query needed."
+        },
+        {
+          "kind": "table",
+          "heading": "Grid words",
+          "columns": ["Property", "Example", "Does"],
+          "rows": [
+            ["display: grid", "display: grid", "turns on Grid for the children"],
+            ["grid-template-columns", "1fr 2fr", "how many columns and how wide"],
+            ["grid-template-rows", "60px auto", "how many rows and how tall"],
+            ["gap", "12px", "space between cells"],
+            ["grid-column", "1 / 3", "item spans from line 1 to line 3"],
+            ["grid-template-areas", "\"head head\"", "draw the layout with names"],
+            ["fr", "1fr", "one share of the free space"]
+          ]
+        },
+        {
+          "kind": "compare",
+          "heading": "Flexbox or Grid?",
+          "left": { "label": "Flexbox: one direction", "code": ".menu {\n  display: flex;\n  gap: 12px;\n}", "note": "A row of links, buttons, tags. Content decides the size." },
+          "right": { "label": "Grid: two directions", "code": ".page {\n  display: grid;\n  grid-template-columns: 1fr 3fr;\n}", "note": "Page layouts, galleries, dashboards. The grid decides the size." }
+        },
+        {
+          "kind": "note",
+          "tone": "tip",
+          "text": "You can mix them. Use Grid for the page, then Flexbox inside the header for the menu. They are teammates, not rivals."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "fr stands for 'fraction'. 1fr 2fr is like sharing a pizza: Ravi gets one slice, Asha gets two, however big the pizza is."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": ".page { grid-template-columns: 1fr 3fr; }",
+          "right": ".page { display: grid; grid-template-columns: 1fr 3fr; }",
+          "why": "Grid properties do nothing until the container has display: grid."
+        },
+        {
+          "wrong": "grid-template-areas:\n  \"head head\"\n  \"nav main side\";",
+          "right": "grid-template-areas:\n  \"head head head\"\n  \"nav  main side\";",
+          "why": "Every row in grid-template-areas must have the same number of cells, or the whole rule is ignored."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "What does grid-template-columns: 1fr 1fr 1fr make?",
+          "options": ["One column", "Three equal columns", "Three rows", "Columns 1px wide"],
+          "answer": 1,
+          "explain": "Three values, three columns, each one equal share of the space."
+        },
+        {
+          "question": "An item has grid-column: 1 / 3. What happens?",
+          "options": ["It hides", "It spans two columns", "It moves to row 3", "It becomes 1/3 wide"],
+          "answer": 1,
+          "explain": "It starts at grid line 1 and ends at line 3, covering columns 1 and 2."
+        }
+      ],
+      "tryIt": {
+        "task": "Change the columns to 1fr 1fr 1fr 1fr. Then make the first card span two columns with grid-column: span 2.",
+        "html": "<div class=\"grid\">\n  <div class=\"first\">Arjun</div>\n  <div>Meera</div>\n  <div>Kabir</div>\n  <div>Priya</div>\n  <div>Asha</div>\n</div>",
+        "css": ".grid {\n  display: grid;\n  grid-template-columns: 1fr 1fr 1fr;\n  gap: 10px;\n  font-family: system-ui;\n}\n.grid div {\n  background: #d8f7f0;\n  padding: 16px;\n  border-radius: 10px;\n}"
+      },
+      "remember": "Grid is graph paper for your page: define the rows and columns, then drop boxes into place.",
+      "related": ["html-layout-flexbox", "html-layout", "html-responsive"]
+    },
+    {
+      "id": "html-responsive",
+      "title": "Responsive web design",
+      "covers": ["HTML Responsive"],
+      "level": "beginner",
+      "minutes": 11,
+      "day": 11,
+      "intro": "A responsive page reshapes itself to fit any screen: a phone, a tablet, a laptop, a giant TV. You don't build three websites. You build one, and tell it how to adjust with a viewport tag, flexible sizes, images that shrink, and media queries.",
+      "analogy": {
+        "icon": "💧",
+        "title": "Water takes the shape of the glass",
+        "text": "Pour water into a tall glass or a wide bowl and it fills each perfectly. A responsive page is like water: the same content, shaped by whatever screen it's poured into."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "One page, three screens",
+          "html": "<div class='row'><div class='dev phone'><div class='h'></div><div class='c'></div><div class='c'></div><div class='c'></div><span>phone: 1 column</span></div><div class='dev tab'><div class='h'></div><div class='g2'><div class='c'></div><div class='c'></div></div><span>tablet: 2 columns</span></div><div class='dev lap'><div class='h'></div><div class='g3'><div class='c'></div><div class='c'></div><div class='c'></div></div><span>laptop: 3 columns</span></div></div>",
+          "css": "body{margin:0;font:11px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.row{display:flex;gap:14px;align-items:flex-end}.dev{background:#fff;border:3px solid #333;border-radius:12px;padding:6px;display:grid;gap:4px;position:relative;padding-bottom:22px}.dev span{position:absolute;bottom:4px;left:0;right:0;text-align:center;color:#555}.phone{width:70px}.tab{width:130px}.lap{width:200px}.h{height:12px;background:#7c5cff;border-radius:4px}.c{height:28px;background:#d8f7f0;border-radius:4px}.g2,.g3{display:grid;gap:4px}.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:1fr 1fr 1fr}",
+          "caption": "Same HTML everywhere. CSS media queries change the number of columns."
+        },
+        {
+          "kind": "steps",
+          "heading": "The four ingredients",
+          "items": [
+            { "label": "The viewport meta tag", "detail": "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"> in the head. Without it, phones pretend to be a desktop and shrink everything." },
+            { "label": "Flexible widths", "detail": "Use %, fr, max-width instead of fixed pixel widths." },
+            { "label": "Images that shrink", "detail": "img { max-width: 100%; height: auto; }" },
+            { "label": "Media queries", "detail": "@media (min-width: 700px) { ... } changes the CSS when the screen is wide enough." }
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "Cards that go from 1 to 3 columns",
+          "html": "<div class=\"cards\">\n  <div>Asha</div>\n  <div>Ravi</div>\n  <div>Meera</div>\n</div>",
+          "css": ".cards { display: grid; gap: 10px; font-family: system-ui; }\n.cards div { background: #efe9ff; padding: 20px; border-radius: 10px; }\n\n@media (min-width: 500px) {\n  .cards { grid-template-columns: 1fr 1fr; }\n}\n@media (min-width: 800px) {\n  .cards { grid-template-columns: 1fr 1fr 1fr; }\n}",
+          "explain": "On a small screen the cards stack. At 500px wide they go into two columns, at 800px into three. Resize the result panel to see it switch.",
+          "height": 220
+        },
+        {
+          "kind": "example",
+          "heading": "Images that never overflow",
+          "html": "<img src=\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='300'%3E%3Crect width='900' height='300' fill='%2322c3a6'/%3E%3Ctext x='450' y='170' font-size='60' text-anchor='middle' fill='white'%3E900px wide picture%3C/text%3E%3C/svg%3E\" alt=\"A wide banner\">\n<p>The picture is 900px wide but shrinks to fit.</p>",
+          "css": "img {\n  max-width: 100%;\n  height: auto;\n  border-radius: 10px;\n}\np { font-family: system-ui; }",
+          "explain": "max-width: 100% says 'never be wider than your box'. height: auto keeps the shape from squashing."
+        },
+        {
+          "kind": "text",
+          "heading": "Text that scales too",
+          "body": "Use `rem` for font sizes so they follow the reader's chosen browser size. For big headings you can use `clamp()`: `font-size: clamp(1.5rem, 5vw, 3rem)` means 'grow with the screen width (5vw), but never smaller than 1.5rem or bigger than 3rem'.\n\n`vw` means viewport width: 1vw is one hundredth of the screen's width."
+        },
+        {
+          "kind": "compare",
+          "heading": "Fixed vs fluid",
+          "left": { "label": "Fixed (breaks on phones)", "code": ".box { width: 900px; }\nimg { width: 900px; }", "note": "Wider than a phone, so the reader scrolls sideways." },
+          "right": { "label": "Fluid (fits everywhere)", "code": ".box { max-width: 900px; width: 100%; }\nimg { max-width: 100%; height: auto; }", "note": "Up to 900px on big screens, full width on small ones." }
+        },
+        {
+          "kind": "note",
+          "tone": "tip",
+          "text": "Mobile first: write the phone CSS as your normal CSS, then add min-width media queries for bigger screens. Small screens get less code, and you think about the most important content first."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "More than half of all web visits come from phones. If your site only looks good on your laptop, you've designed it for the minority."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "<head>\n  <title>My site</title>\n</head>",
+          "right": "<head>\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>My site</title>\n</head>",
+          "why": "Without the viewport tag, phones show a zoomed-out desktop version and your media queries never kick in."
+        },
+        {
+          "wrong": "img { width: 800px; }",
+          "right": "img { max-width: 100%; height: auto; }",
+          "why": "A fixed width pokes out of a small screen. max-width lets the image shrink but never grow past its real size."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Which line belongs in the head of every responsive page?",
+          "options": ["<meta charset=\"UTF-8\">", "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">", "<link rel=\"icon\">", "<base href=\"/\">"],
+          "answer": 1,
+          "explain": "The viewport tag tells phones to use their real width instead of faking a desktop."
+        },
+        {
+          "question": "What does this do?",
+          "code": "@media (min-width: 700px) {\n  .menu { display: flex; }\n}",
+          "options": ["Always shows the menu as flex", "Uses flex only on screens 700px wide or more", "Uses flex only on screens under 700px", "Hides the menu"],
+          "answer": 1,
+          "explain": "min-width: 700px means 'at least 700px wide'. Smaller screens ignore the rule."
+        }
+      ],
+      "tryIt": {
+        "task": "Add a media query so that at 600px and wider the two boxes sit side by side (display: flex on .row). Resize the result to test it.",
+        "html": "<div class=\"row\">\n  <div class=\"box\">Priya's notes</div>\n  <div class=\"box\">Kabir's notes</div>\n</div>",
+        "css": ".row { font-family: system-ui; gap: 10px; }\n.box {\n  background: #fff4dc;\n  padding: 20px;\n  border-radius: 10px;\n  margin-bottom: 10px;\n  flex: 1;\n}"
+      },
+      "remember": "Viewport tag, fluid widths, max-width images, media queries: one page that fits every screen.",
+      "related": ["html-layout-grid", "html-layout-flexbox", "html-picture-element", "html-head"]
+    }
+  ]
+}

@@ -41,7 +41,7 @@ export function LoginPage() {
             <i />
           </span>
           <span className="window-url">
-            <Lock size={12} /> aimentor.app
+            <Lock size={12} /> drona.app
           </span>
         </div>
 
@@ -49,7 +49,7 @@ export function LoginPage() {
           <aside className="login-hero">
             <div className="login-brand">
               <Logo size={30} />
-              <span>AI Mentor</span>
+              <span>Drona</span>
             </div>
             <MentorBot className="login-bot" waveKey={mode} talking={busy} />
             <h1>Learn to code inside the tools real engineers use.</h1>

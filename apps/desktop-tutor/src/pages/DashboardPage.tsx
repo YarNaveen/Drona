@@ -3,7 +3,6 @@ import { CheckCircle2 } from 'lucide-react';
 import type { User } from '../lib/auth';
 import { courseState, courses } from '../lib/courses';
 import { useStoreVersion } from '../lib/storage';
-import { Breadcrumb } from '../components/Breadcrumb';
 import { ContinueLearning } from '../components/ContinueLearning';
 import { CourseTable } from '../components/CourseTable';
 import { TrackFolder } from '../components/TrackFolder';
@@ -19,7 +18,7 @@ export function DashboardPage({ user }: { user: User }) {
 
   // "Continue learning": active or scheduled courses first, then the flagship course.
   const active = rows.filter((r) => r.state.status === 'In progress' || r.state.status === 'Scheduled');
-  const continueRows = (active.length ? active : rows.filter((r) => r.course.lessonIds.length > 0)).slice(0, 3);
+  const continueRows = active.length ? active : rows.filter((r) => r.course.lessonIds.length > 0).slice(0, 1);
 
   const tabRows =
     tab === 'progress'
@@ -30,10 +29,8 @@ export function DashboardPage({ user }: { user: User }) {
 
   return (
     <div className="page">
-      <Breadcrumb items={[{ label: 'Dashboard', path: '/' }, { label: 'Overview', path: '/', menu: true }, { label: 'All Courses' }]} count={courses.length} />
 
-      <h2 className="section-title">Hi {user.name.split(' ')[0]}, continue learning</h2>
-      <ContinueLearning rows={continueRows} />
+      <ContinueLearning rows={continueRows} name={user.name.split(' ')[0] ?? user.name} />
 
       <h2 className="section-title">Learning tracks</h2>
       <div className="tracks-row">

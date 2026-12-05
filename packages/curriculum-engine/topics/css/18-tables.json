@@ -1,0 +1,222 @@
+{
+  "subject": "css",
+  "id": "css-tables-chapter",
+  "title": "CSS Tables",
+  "order": 18,
+  "blurb": "Turn a plain grid of data into a clean, striped, easy-to-read table that works on phones.",
+  "topics": [
+    {
+      "id": "css-table-basics",
+      "title": "Table borders, size and alignment",
+      "covers": ["CSS Tables", "Table Size", "Table Alignment"],
+      "level": "beginner",
+      "minutes": 10,
+      "intro": "An HTML table with no CSS is a bit of a jumble: no lines, cramped cells. With a few properties you add borders, merge the double lines into single ones, set the width and height, and line up text left, right, centre, top or bottom inside each cell.",
+      "analogy": {
+        "icon": "📏",
+        "title": "Ruling lines in your maths notebook",
+        "text": "Before you fill in a table of marks, you draw the lines with a ruler, decide how wide each column is, and write numbers on the right so the digits line up. CSS does the ruler work for you."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "border-collapse: before and after",
+          "html": "<div class='w'><div class='c'><b>separate (default)</b><table class='sep'><tr><td>Asha</td><td>92</td></tr><tr><td>Ravi</td><td>85</td></tr></table><i>every cell has its own box: double lines</i></div><div class='arrow'>&#9654;</div><div class='c'><b>collapse</b><table class='col'><tr><td>Asha</td><td>92</td></tr><tr><td>Ravi</td><td>85</td></tr></table><i>neighbours share one line</i></div></div>",
+          "css": "body{margin:0;font:14px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.w{display:flex;align-items:center;gap:14px}.c{background:#fff;border:2px solid #e3dcff;border-radius:14px;padding:12px;text-align:center;width:190px}.c b{display:block;font:600 12px ui-monospace,monospace;color:#7c5cff;margin-bottom:8px}.c i{display:block;font-style:normal;color:#777;font-size:11px;margin-top:8px}table{margin:auto}td{border:2px solid #22c3a6;padding:6px 12px}.sep{border:2px solid #ff6b8b}.col{border-collapse:collapse;border:2px solid #22c3a6}.arrow{color:#7c5cff;font-size:22px}",
+          "caption": "Almost every table you see online uses border-collapse: collapse.",
+          "height": 220
+        },
+        {
+          "kind": "example",
+          "heading": "Borders that look right",
+          "html": "<table>\n  <tr>\n    <th>Name</th>\n    <th>Score</th>\n  </tr>\n  <tr>\n    <td>Asha</td>\n    <td>92</td>\n  </tr>\n  <tr>\n    <td>Ravi</td>\n    <td>85</td>\n  </tr>\n</table>",
+          "css": "table {\n  border-collapse: collapse;\n  font-family: system-ui;\n}\nth, td {\n  border: 1px solid #bbb;\n  padding: 8px 16px;\n}",
+          "explain": "Put the border on th and td, not just the table. collapse merges the doubled lines and padding gives the text room to breathe."
+        },
+        {
+          "kind": "example",
+          "heading": "Table size: width and height",
+          "html": "<table>\n  <tr><th>Day</th><th>Subject</th></tr>\n  <tr><td>Mon</td><td>Maths</td></tr>\n  <tr><td>Tue</td><td>Science</td></tr>\n</table>",
+          "css": "table {\n  width: 100%;\n  border-collapse: collapse;\n  font-family: system-ui;\n}\nth, td { border: 1px solid #ccc; }\nth { height: 44px; background: #f3efff; }\nth:first-child { width: 30%; }",
+          "explain": "width: 100% stretches the table across its container. A width on one column's header sizes the whole column. height on th makes the header row taller.",
+          "notes": [
+            { "line": 2, "text": "header row: 44px tall, Day column 30% wide" }
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "Alignment: across and up-down",
+          "html": "<table>\n  <tr><th>Item</th><th>Price</th></tr>\n  <tr><td>Samosa<br>with chutney</td><td class=\"num\">15</td></tr>\n  <tr><td>Chai</td><td class=\"num\">10</td></tr>\n</table>",
+          "css": "table { border-collapse: collapse; font-family: system-ui; width: 260px; }\nth, td { border: 1px solid #ccc; padding: 8px; }\nth { text-align: left; }\n.num { text-align: right; vertical-align: bottom; }",
+          "explain": "text-align moves content left, centre or right. vertical-align moves it top, middle (the default) or bottom. Numbers on the right make digits line up."
+        },
+        {
+          "kind": "table",
+          "heading": "The key properties",
+          "columns": ["Property", "Values", "Does"],
+          "rows": [
+            ["border-collapse", "separate, collapse", "double lines or shared single lines"],
+            ["border-spacing", "4px", "gap between cells (only with separate)"],
+            ["width / height", "100%, 200px", "size of the table, a column or a row"],
+            ["text-align", "left, center, right", "horizontal position in a cell"],
+            ["vertical-align", "top, middle, bottom", "vertical position in a cell"],
+            ["caption-side", "top, bottom", "where the caption goes"]
+          ]
+        },
+        {
+          "kind": "note",
+          "tone": "tip",
+          "text": "Default alignment: th cells are centred and bold, td cells are left-aligned. Most designers set th { text-align: left; } so headers line up with their data."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "vertical-align finally works as expected inside table cells. Outside tables it does something else entirely, which has confused web developers for decades."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "table { border: 1px solid black; }",
+          "right": "table { border-collapse: collapse; }\nth, td { border: 1px solid black; }",
+          "why": "A border on table only draws the outside frame. Cells need their own borders to get grid lines."
+        },
+        {
+          "wrong": "td { align: right; }",
+          "right": "td { text-align: right; }",
+          "why": "align is an old HTML attribute, not a CSS property. Use text-align and vertical-align."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Which property turns double borders into single ones?",
+          "options": ["border-spacing: 0", "border-collapse: collapse", "border: single", "border-merge: true"],
+          "answer": 1,
+          "explain": "border-collapse: collapse lets neighbouring cells share one border."
+        },
+        {
+          "question": "How do you push a cell's content to the bottom?",
+          "options": ["text-align: bottom", "vertical-align: bottom", "align: bottom", "padding-top: 100%"],
+          "answer": 1,
+          "explain": "vertical-align controls up and down inside a table cell."
+        }
+      ],
+      "tryIt": {
+        "task": "Add single-line borders, make the table full width, left-align the headers and right-align the marks.",
+        "html": "<table>\n  <tr><th>Student</th><th>Marks</th></tr>\n  <tr><td>Meera</td><td class=\"m\">88</td></tr>\n  <tr><td>Kabir</td><td class=\"m\">76</td></tr>\n</table>",
+        "css": "table { font-family: system-ui; }\nth, td { padding: 8px; }\n.m { }"
+      },
+      "remember": "Collapse the borders, border the cells, then align: text-align across, vertical-align up and down.",
+      "related": ["html-tables-basics", "css-table-styling", "css-border-style"]
+    },
+    {
+      "id": "css-table-styling",
+      "title": "Striped, hoverable and responsive tables",
+      "covers": ["Table Styling", "Table Responsive"],
+      "level": "beginner",
+      "minutes": 10,
+      "intro": "Good table styling helps the eye travel along a row without slipping onto the next one. Zebra stripes, a coloured header and a highlight on hover do that job. And because wide tables don't fit on phones, you wrap them in a box that scrolls sideways.",
+      "analogy": {
+        "icon": "🦓",
+        "title": "A zebra crossing",
+        "text": "The stripes on a zebra crossing make it impossible to miss where to walk. Striped table rows work the same way: your eye stays on its own stripe all the way across, so you never read Asha's name with Ravi's marks."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "What each style adds",
+          "html": "<div class='w'><table><tr class='h'><td>Name</td><td>Runs</td><td>Wickets</td></tr><tr><td>Asha</td><td>54</td><td>2</td></tr><tr class='z'><td>Ravi</td><td>31</td><td>4</td></tr><tr class='hov'><td>Meera</td><td>77</td><td>0</td></tr><tr class='z'><td>Kabir</td><td>12</td><td>3</td></tr></table><div class='tags'><span class='t1'>&#9664; coloured header</span><span class='t2'>&#9664; zebra stripe</span><span class='t3'>&#9664; hover highlight</span></div></div>",
+          "css": "body{margin:0;font:14px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.w{display:flex;gap:12px;align-items:center}table{border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.06)}td{padding:8px 16px;border-bottom:1px solid #eee}.h td{background:#7c5cff;color:#fff;font-weight:700}.z td{background:#f5f2ff}.hov td{background:#d9f7f0}.tags{display:flex;flex-direction:column;gap:20px}.tags span{font-size:12px;padding:4px 10px;border-radius:999px;color:#fff}.t1{background:#7c5cff}.t2{background:#b9a8ff}.t3{background:#22c3a6}",
+          "caption": "Header colour, stripes and hover all help the eye follow a row.",
+          "height": 240
+        },
+        {
+          "kind": "example",
+          "heading": "Zebra stripes and hover",
+          "html": "<table>\n  <tr><th>Name</th><th>Runs</th></tr>\n  <tr><td>Asha</td><td>54</td></tr>\n  <tr><td>Ravi</td><td>31</td></tr>\n  <tr><td>Meera</td><td>77</td></tr>\n  <tr><td>Kabir</td><td>12</td></tr>\n</table>",
+          "css": "table { border-collapse: collapse; font-family: system-ui; width: 100%; }\nth, td { padding: 10px; text-align: left; border-bottom: 1px solid #eee; }\nth { background: #7c5cff; color: white; }\ntr:nth-child(even) { background: #f5f2ff; }\ntr:hover { background: #d9f7f0; }",
+          "explain": "tr:nth-child(even) picks every second row. tr:hover lights up the row under the mouse. Only bottom borders give a clean, modern look.",
+          "notes": [
+            { "line": 2, "text": "the header row gets purple" },
+            { "line": 3, "text": "even rows like this get a stripe" }
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "Responsive: let a wide table scroll",
+          "html": "<div class=\"scroll\">\n  <table>\n    <tr><th>Day</th><th>Period 1</th><th>Period 2</th><th>Period 3</th><th>Period 4</th><th>Period 5</th></tr>\n    <tr><td>Mon</td><td>Maths</td><td>English</td><td>Science</td><td>Hindi</td><td>Art</td></tr>\n    <tr><td>Tue</td><td>Science</td><td>Maths</td><td>Computers</td><td>Music</td><td>Games</td></tr>\n  </table>\n</div>",
+          "css": ".scroll {\n  overflow-x: auto;\n  max-width: 320px;\n  border: 2px solid #e3dcff;\n  border-radius: 10px;\n}\ntable { border-collapse: collapse; font-family: system-ui; }\nth, td { padding: 8px 14px; white-space: nowrap; border-bottom: 1px solid #eee; }\nth { background: #f3efff; }",
+          "explain": "The table stays full size inside the box, and the box scrolls sideways. max-width here pretends to be a small phone screen. Swipe or scroll to see the rest.",
+          "notes": [
+            { "line": 1, "text": "the wrapper does the scrolling" },
+            { "line": 3, "text": "a wide row of six columns" }
+          ]
+        },
+        {
+          "kind": "steps",
+          "heading": "Making any table phone friendly",
+          "items": [
+            { "label": "Wrap the table in a div", "detail": "<div class=\"scroll\"> ... </div>" },
+            { "label": "Give the div overflow-x: auto", "detail": "A scrollbar appears only when the table is too wide." },
+            { "label": "Keep cells from squashing", "detail": "white-space: nowrap stops words wrapping into tall, thin cells." },
+            { "label": "Test it narrow", "detail": "Shrink the browser or use the phone view in DevTools." }
+          ]
+        },
+        {
+          "kind": "table",
+          "heading": "Styling tricks",
+          "columns": ["Selector or property", "Effect"],
+          "rows": [
+            ["tr:nth-child(even)", "zebra stripes"],
+            ["tr:hover", "highlight the row under the mouse"],
+            ["border-bottom on th, td", "clean horizontal lines only"],
+            ["th { position: sticky; top: 0; }", "header stays visible while scrolling down"],
+            ["overflow-x: auto on a wrapper", "wide table scrolls sideways on small screens"]
+          ]
+        },
+        {
+          "kind": "note",
+          "tone": "tip",
+          "text": "Keep stripes very light. They should guide the eye, not shout. A tint of your theme colour at 5 to 10 percent strength is plenty."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "Cricket scorecards have used alternating shaded rows for ages. Your table is in good company."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "table { overflow-x: auto; }",
+          "right": ".scroll { overflow-x: auto; }  /* a div around the table */",
+          "why": "Tables don't scroll on their own. Put overflow-x on a wrapper element."
+        },
+        {
+          "wrong": "tr:nth-child(2) { background: #eee; }",
+          "right": "tr:nth-child(even) { background: #eee; }",
+          "why": "nth-child(2) stripes only the second row. even (or 2n) stripes every second row."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Which selector stripes every second row?",
+          "options": ["tr:second", "tr:nth-child(even)", "tr:every(2)", "tr + tr"],
+          "answer": 1,
+          "explain": "nth-child(even) matches rows 2, 4, 6 and so on."
+        },
+        {
+          "question": "How do you stop a wide table breaking the layout on a phone?",
+          "options": ["Make the font tiny", "Delete columns", "Wrap it in a div with overflow-x: auto", "Use display: none"],
+          "answer": 2,
+          "explain": "The wrapper scrolls sideways, so the page doesn't."
+        }
+      ],
+      "tryIt": {
+        "task": "Give the header a teal background with white text, add zebra stripes, and highlight rows on hover. Then wrap the table in a scrolling div 260px wide.",
+        "html": "<table>\n  <tr><th>Name</th><th>City</th><th>Favourite food</th></tr>\n  <tr><td>Priya</td><td>Chennai</td><td>Dosa</td></tr>\n  <tr><td>Arjun</td><td>Delhi</td><td>Chole bhature</td></tr>\n  <tr><td>Asha</td><td>Kolkata</td><td>Rasgulla</td></tr>\n</table>",
+        "css": "table { border-collapse: collapse; font-family: system-ui; }\nth, td { padding: 10px; text-align: left; }"
+      },
+      "remember": "Stripes and hover guide the eye; a scrolling wrapper keeps wide tables phone friendly.",
+      "related": ["css-table-basics", "html-tables-basics", "css-background-color"]
+    }
+  ]
+}

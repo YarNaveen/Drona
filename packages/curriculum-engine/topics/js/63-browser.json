@@ -1,0 +1,548 @@
+{
+  "subject": "js",
+  "id": "js-bom",
+  "title": "JS Browser (BOM)",
+  "order": 63,
+  "blurb": "Talk to the browser itself: the window, the screen, the address bar, history, popups and cookies.",
+  "topics": [
+    {
+      "id": "js-bom-window",
+      "title": "The window and the screen",
+      "covers": ["JS Window", "JS Screen"],
+      "level": "beginner",
+      "minutes": 8,
+      "intro": "The DOM is your page. The BOM (Browser Object Model) is everything around it: the browser window, the screen it sits on, the address bar, the back button. The top of it all is `window`, a global object that holds every other browser feature. `screen` tells you about the physical display.",
+      "analogy": {
+        "icon": "🏠",
+        "title": "A house, a room and a painting",
+        "text": "The screen is the whole house wall. The browser window is a room built against it, and you can make the room bigger or smaller. The page is a painting hung inside the room. window is the room: it knows its own size and owns everything inside it, including the painting (document)."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "Screen, window, viewport",
+          "html": "<div class='scr'><span class='tag s'>screen.width × screen.height</span><div class='win'><span class='tag w'>window.outerWidth (whole browser)</span><div class='bar'>◀ ▶ ⟳ &nbsp; https://drona.dev</div><div class='vp'><span class='tag v'>window.innerWidth × innerHeight</span><div class='doc'>document (your page)</div></div></div><div class='task'>taskbar: screen.availHeight stops above this</div></div>",
+          "css": "body{margin:0;font:13px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.scr{position:relative;width:420px;height:250px;border:4px solid #444;border-radius:12px;background:#eef1f6;padding:22px 16px 0}.tag{font:600 11px ui-monospace,monospace;display:block;margin-bottom:4px}.s{position:absolute;top:4px;left:12px;color:#444}.win{border:3px solid #7c5cff;border-radius:10px;background:#fff;padding:4px 8px 8px;height:160px}.w{color:#7c5cff}.bar{background:#f3efff;border-radius:6px;padding:3px 8px;font-size:11px;margin-bottom:6px}.vp{border:3px dashed #22c3a6;border-radius:8px;padding:6px;height:88px}.v{color:#129b84}.doc{background:#ffe7a8;border-radius:6px;padding:10px;text-align:center}.task{position:absolute;bottom:0;left:0;right:0;background:#444;color:#fff;font-size:11px;padding:3px 10px;border-radius:0 0 8px 8px}",
+          "caption": "innerWidth is the part your page can use; screen is the whole monitor.",
+          "height": 290
+        },
+        {
+          "kind": "example",
+          "heading": "Ask the window and screen about themselves",
+          "html": "<p>Drag the edge of your app window, or resize the preview, and watch:</p>\n<p id='size'></p>",
+          "css": "body { font-family: system-ui; }\n#size { font: 600 22px ui-monospace, monospace; color: #7c5cff; }",
+          "js": "const out = document.querySelector('#size');\n\nfunction show() {\n  out.textContent = window.innerWidth + ' × ' + window.innerHeight;\n}\nshow();\nwindow.addEventListener('resize', show);\n\nconsole.log('screen:', screen.width, '×', screen.height);\nconsole.log('available:', screen.availWidth, '×', screen.availHeight);\nconsole.log('colour depth:', screen.colorDepth, 'bits');\nconsole.log('pixel ratio:', window.devicePixelRatio);",
+          "explain": "The live preview is a small frame, so innerWidth is the frame's size, not your whole browser. screen always reports the real monitor.",
+          "height": 200
+        },
+        {
+          "kind": "text",
+          "heading": "window is the global object",
+          "body": "Everything global in the browser hangs off `window`. `document` is really `window.document`. `console.log` is `window.console.log`. `setTimeout` is `window.setTimeout`. You can leave out the `window.` part because it is always there.\n\nOld-style `var` variables and function declarations at the top level also become properties of window. That's one reason modern code prefers `let` and `const`: they stay out of window and can't clash with browser names like `name` or `status`."
+        },
+        {
+          "kind": "example",
+          "heading": "Seeing the global object at work",
+          "js": "var city = 'Pune';\nlet river = 'Mula';\n\nconsole.log(window.city);    // 'Pune'  (var joins window)\nconsole.log(window.river);   // undefined (let does not)\nconsole.log(window.document === document); // true\n\nwindow.setTimeout(() => console.log('timers live on window too'), 300);",
+          "explain": "var leaks onto window; let and const don't. document, setTimeout and friends are all window properties."
+        },
+        {
+          "kind": "table",
+          "heading": "Handy window and screen properties",
+          "columns": ["Property", "Gives you"],
+          "rows": [
+            ["window.innerWidth / innerHeight", "size of the area your page is drawn in (px)"],
+            ["window.outerWidth / outerHeight", "size of the whole browser window, toolbars included"],
+            ["window.scrollY / scrollTo(x, y)", "how far the page is scrolled / scroll somewhere"],
+            ["window.devicePixelRatio", "2 on most phones: real pixels per CSS pixel"],
+            ["screen.width / height", "the full monitor size"],
+            ["screen.availWidth / availHeight", "monitor size minus taskbars and docks"],
+            ["screen.colorDepth", "bits per colour pixel, usually 24"],
+            ["window.open() / close()", "open or close a browser window (blocked in many places)"]
+          ]
+        },
+        {
+          "kind": "note",
+          "tone": "tip",
+          "text": "For layout, reach for CSS media queries first. Use window.innerWidth in JavaScript only when code itself must change, like drawing a canvas at the right size. window.matchMedia('(max-width: 600px)').matches lets JS ask the same question as CSS."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "Type window in your browser's console and open it. There are hundreds of properties. It is the junk drawer of the web: everything is in there somewhere."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "var name = 'Asha';\nvar status = 5; // status becomes '5'!",
+          "right": "const name = 'Asha';\nconst status = 5;",
+          "why": "Top-level var names land on window, and window.status and window.name already exist with special behaviour. let and const avoid the clash."
+        },
+        {
+          "wrong": "if (screen.width < 600) { /* phone layout */ }",
+          "right": "if (window.innerWidth < 600) { /* narrow layout */ }",
+          "why": "screen is the monitor; a narrow browser window on a big monitor still has a big screen.width. The space your page actually has is innerWidth."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Which gives the space your page has to draw in?",
+          "options": ["screen.width", "window.innerWidth", "window.outerWidth", "document.width"],
+          "answer": 1,
+          "explain": "innerWidth is the viewport, the part of the window where the page lives. outerWidth includes toolbars; screen is the monitor."
+        },
+        {
+          "question": "What does this log?",
+          "code": "let x = 1;\nconsole.log(window.x);",
+          "options": ["1", "undefined", "null", "An error"],
+          "answer": 1,
+          "explain": "let and const at the top level don't become window properties. var would."
+        }
+      ],
+      "tryIt": {
+        "task": "Show 'Small', 'Medium' or 'Large' depending on innerWidth (below 400, below 800, otherwise), and keep it updated when the window resizes.",
+        "html": "<p id='size'></p>",
+        "css": "body { font-family: system-ui; }\n#size { font-size: 28px; color: #7c5cff; }",
+        "js": "const out = document.querySelector('#size');\n\nfunction show() {\n  out.textContent = window.innerWidth + 'px wide';\n}\nshow();\nwindow.addEventListener('resize', show);"
+      },
+      "remember": "window is the browser room around your page; innerWidth is your space, screen is the whole wall.",
+      "related": ["js-bom-location-history", "js-bom-navigator", "js-events-load"]
+    },
+    {
+      "id": "js-bom-location-history",
+      "title": "Location and the History API",
+      "covers": ["JS Location", "JS History API"],
+      "level": "intermediate",
+      "minutes": 12,
+      "intro": "`window.location` is the address bar in JavaScript: read the current URL in parts, or send the browser somewhere new. `window.history` is the back and forward buttons. With `history.pushState` you can even change the URL without loading a new page, which is how single-page apps feel so fast.",
+      "analogy": {
+        "icon": "📮",
+        "title": "A postal address and a stack of visited places",
+        "text": "location is the full postal address of where you are: city (hostname), street (pathname), flat number (hash). history is your diary of places visited today: you can flip back a page, flip forward, or quietly write a new entry without actually travelling."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "A URL, taken apart by location",
+          "html": "<div class='url'><span class='p pr'>https:</span><span class='sep'>//</span><span class='p ho'>shop.example.com</span><span class='p po'>:8080</span><span class='p pa'>/products/shoes</span><span class='p se'>?size=8&amp;colour=red</span><span class='p ha'>#reviews</span></div><div class='keys'><span class='k pr'>protocol</span><span class='k ho'>hostname</span><span class='k po'>port</span><span class='k pa'>pathname</span><span class='k se'>search</span><span class='k ha'>hash</span></div><div class='all'>location.href = the whole thing · location.origin = protocol + host</div>",
+          "css": "body{margin:0;font:13px system-ui;display:grid;place-items:center;align-content:center;gap:10px;height:100vh;background:#faf8ff}.url{font:600 15px ui-monospace,monospace;background:#fff;border:2px solid #ddd;border-radius:10px;padding:10px 14px}.p{padding:3px 2px;border-radius:5px}.sep{color:#999}.keys{display:flex;gap:6px}.k{font:600 12px ui-monospace,monospace;padding:4px 8px;border-radius:6px}.pr{background:#ffe7a8}.ho{background:#e9e2ff}.po{background:#eee}.pa{background:#d8f7f0}.se{background:#ffdbe3}.ha{background:#dbe9ff}.all{color:#555;font-size:12px}",
+          "caption": "Each coloured part is its own property on location (and on a URL object).",
+          "height": 200
+        },
+        {
+          "kind": "example",
+          "heading": "Reading the parts of a URL",
+          "js": "// Inside this sandbox, location is just 'about:srcdoc'\nconsole.log('here:', location.href);\n\n// The URL object splits any address the same way location does\nconst url = new URL('https://shop.example.com/products/shoes?size=8&colour=red#reviews');\n\nconsole.log('hostname:', url.hostname);\nconsole.log('pathname:', url.pathname);\nconsole.log('search:', url.search);\nconsole.log('hash:', url.hash);\nconsole.log('size =', url.searchParams.get('size'));\nconsole.log('colour =', url.searchParams.get('colour'));",
+          "explain": "The live preview runs in a sandboxed frame with no real web address, so we use new URL() to show the same parts. On a real site, location.hostname, location.search and so on work exactly like this."
+        },
+        {
+          "kind": "table",
+          "heading": "Moving around with location and history",
+          "columns": ["Code", "What happens"],
+          "rows": [
+            ["location.href = '/about'", "go to a new page (adds a history entry)"],
+            ["location.assign('/about')", "same as setting href"],
+            ["location.replace('/login')", "go there, but replace the current entry: Back won't return here"],
+            ["location.reload()", "reload the current page"],
+            ["history.back() / forward()", "same as pressing the browser's back / forward buttons"],
+            ["history.go(-2)", "jump two entries back"],
+            ["history.pushState(data, '', '/cart')", "change the URL and add an entry, without loading anything"],
+            ["history.replaceState(data, '', '/cart?step=2')", "change the URL without adding an entry"],
+            ["window 'popstate' event", "fires when the user presses back/forward between your pushed entries"]
+          ]
+        },
+        {
+          "kind": "visual",
+          "heading": "The history stack",
+          "html": "<div class='w'><div class='stack'><div class='e'>/home</div><div class='e'>/products</div><div class='e cur'>/products/shoes ◀ you are here</div><div class='e fwd'>/cart (forward)</div></div><div class='ops'><div><b>back()</b> moves the pointer down</div><div><b>forward()</b> moves it up</div><div><b>pushState()</b> drops the forward entries and adds a new one on top</div></div></div>",
+          "css": "body{margin:0;font:13px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.w{display:flex;gap:22px;align-items:center}.stack{display:flex;flex-direction:column-reverse;gap:6px}.e{font:600 13px ui-monospace,monospace;padding:8px 12px;border-radius:8px;background:#e9e2ff;min-width:190px}.cur{background:#7c5cff;color:#fff}.fwd{background:#fff;border:2px dashed #bbb;color:#999}.ops div{margin:6px 0;max-width:200px}.ops b{color:#129b84;font-family:ui-monospace,monospace}",
+          "caption": "The newest page sits on top. Back and forward just move your place in the pile.",
+          "height": 230
+        },
+        {
+          "kind": "example",
+          "heading": "A tiny single-page router (with a pretend address bar)",
+          "html": "<div class='bar' id='bar'>https://drona.dev/</div>\n<nav>\n  <button data-page='/'>Home</button>\n  <button data-page='/lessons'>Lessons</button>\n  <button data-page='/profile'>Profile</button>\n</nav>\n<h2 id='view'>Home</h2>",
+          "css": "body { font-family: system-ui; }\n.bar { font: 13px ui-monospace, monospace; background: #f3efff; padding: 6px 10px; border-radius: 8px; }\nnav { margin: 10px 0; display: flex; gap: 6px; }\nh2 { color: #7c5cff; }",
+          "js": "const titles = { '/': 'Home', '/lessons': 'Lessons', '/profile': 'Profile' };\n\nfunction show(path) {\n  document.querySelector('#view').textContent = titles[path];\n  document.querySelector('#bar').textContent = 'https://drona.dev' + path;\n}\n\ndocument.querySelectorAll('nav button').forEach((btn) => {\n  btn.addEventListener('click', () => {\n    const path = btn.dataset.page;\n    try {\n      history.pushState({ path }, '', path);\n      console.log('pushState worked:', location.pathname);\n    } catch (err) {\n      console.log('Sandbox blocked pushState, so we only update the pretend bar');\n    }\n    show(path);\n  });\n});\n\nwindow.addEventListener('popstate', (e) => {\n  if (e.state) show(e.state.path);\n});",
+          "explain": "No new page ever loads: we change the view and the URL. The preview is sandboxed and has no real URL, so pushState may be refused; the try/catch keeps the demo working and the grey bar shows what the real address bar would say.",
+          "notes": [
+            { "line": 1, "text": "Pretend address bar for the demo" },
+            { "line": 3, "text": "data-page holds the path to show" }
+          ],
+          "height": 220
+        },
+        {
+          "kind": "note",
+          "tone": "warn",
+          "text": "pushState only changes the URL, not the page. If the user refreshes on /profile, the server must know to send your app for that path too, or they get a 404. GitHub Pages and most hosts need a small setting for this."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "location.hash was the original trick for single-page apps, which is why old sites had URLs like site.com/#!/profile. The #! was nicknamed the hashbang, which sounds like a breakfast you'd regret."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "location = 'login.html'; // after logging out",
+          "right": "location.replace('login.html');",
+          "why": "Setting location adds a history entry, so Back takes the user straight back into the page they just left. replace() swaps the entry instead."
+        },
+        {
+          "wrong": "const size = location.search.split('=')[1];",
+          "right": "const size = new URLSearchParams(location.search).get('size');",
+          "why": "Splitting by hand breaks as soon as there are two parameters or encoded characters. URLSearchParams does it properly."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "For https://site.com/shop?page=2#top, what is location.search?",
+          "options": ["'/shop'", "'?page=2'", "'page=2#top'", "'#top'"],
+          "answer": 1,
+          "explain": "search is the query part, starting with ?. The hash (#top) is separate."
+        },
+        {
+          "question": "What does history.pushState(null, '', '/cart') do?",
+          "options": ["Loads cart.html from the server", "Changes the URL to /cart and adds a history entry, with no page load", "Goes back one page", "Reloads the page"],
+          "answer": 1,
+          "explain": "pushState rewrites the address bar and adds an entry, but nothing is fetched. Your code must update the page itself."
+        }
+      ],
+      "tryIt": {
+        "task": "Read the size, colour and qty from this URL with searchParams and print a sentence like 'You picked 2 red shoes, size 8'. Then add ?qty=2 yourself with url.searchParams.set().",
+        "js": "const url = new URL('https://shop.example.com/shoes?size=8&colour=red');\n\nconsole.log(url.searchParams.get('size'));\nconsole.log(url.searchParams.get('colour'));\n\n// url.searchParams.set('qty', '2');\nconsole.log(url.href);"
+      },
+      "remember": "location is the address (read it in parts, go somewhere new); history is the back button pile you can quietly add to.",
+      "related": ["js-bom-window", "js-bom-navigator"]
+    },
+    {
+      "id": "js-bom-navigator",
+      "title": "The navigator: facts about the browser",
+      "covers": ["JS Navigator"],
+      "level": "beginner",
+      "minutes": 7,
+      "intro": "`window.navigator` answers questions about the browser and device: Which language does the user prefer? Are they online? How many processor cores are there? It's also the doorway to bigger features like geolocation, the clipboard and sharing.",
+      "analogy": {
+        "icon": "🪪",
+        "title": "A visitor's ID card at the gate",
+        "text": "When a guest arrives at a society gate, the guard checks their card: name, which flat, language they speak. navigator is the browser's ID card. Your code can read it, but the guest can also write whatever they like on it, so don't trust it for anything important."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "What navigator carries",
+          "html": "<div class='card'><div class='top'>🪪 navigator</div><div class='row'><b>language</b><span>'en-IN'</span></div><div class='row'><b>languages</b><span>['en-IN', 'hi', 'en']</span></div><div class='row'><b>onLine</b><span>true</span></div><div class='row'><b>hardwareConcurrency</b><span>8 cores</span></div><div class='row'><b>userAgent</b><span>'Mozilla/5.0 (...)'</span></div><div class='doors'>doors to: geolocation · clipboard · share · mediaDevices · serviceWorker</div></div>",
+          "css": "body{margin:0;font:13px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.card{background:#fff;border:3px solid #22c3a6;border-radius:16px;padding:12px 16px;min-width:320px;box-shadow:0 6px 18px rgba(34,195,166,.15)}.top{font-weight:700;color:#129b84;margin-bottom:8px;font-size:15px}.row{display:flex;justify-content:space-between;gap:12px;padding:5px 0;border-bottom:1px dashed #d8f7f0}.row b{font:600 12px ui-monospace,monospace;color:#7c5cff}.row span{font:12px ui-monospace,monospace}.doors{margin-top:8px;font-size:12px;color:#b07a00;background:#fff5dc;padding:6px 8px;border-radius:8px}",
+          "caption": "Simple facts on top; bigger browser features hang off navigator too.",
+          "height": 260
+        },
+        {
+          "kind": "example",
+          "heading": "Read the ID card",
+          "js": "console.log('language:', navigator.language);\nconsole.log('all languages:', navigator.languages);\nconsole.log('online?', navigator.onLine);\nconsole.log('CPU cores:', navigator.hardwareConcurrency);\nconsole.log('touch points:', navigator.maxTouchPoints);\nconsole.log('user agent:', navigator.userAgent);",
+          "explain": "These values come from your own browser, so everyone sees slightly different output."
+        },
+        {
+          "kind": "example",
+          "heading": "Greet people in their language, and notice going offline",
+          "html": "<h2 id='hello'></h2>\n<p id='net'></p>",
+          "css": "body { font-family: system-ui; }\n#net { padding: 6px 10px; border-radius: 8px; display: inline-block; }\n.on { background: #d8f7f0; }\n.off { background: #ffdbe3; }",
+          "js": "const greetings = { hi: 'नमस्ते!', ta: 'வணக்கம்!', en: 'Hello!' };\nconst lang = navigator.language.slice(0, 2);\ndocument.querySelector('#hello').textContent = greetings[lang] || greetings.en;\n\nconst net = document.querySelector('#net');\nfunction update() {\n  net.textContent = navigator.onLine ? '🟢 Online' : '🔴 Offline';\n  net.className = navigator.onLine ? 'on' : 'off';\n}\nupdate();\nwindow.addEventListener('online', update);\nwindow.addEventListener('offline', update);",
+          "explain": "Turn off your Wi-Fi and the badge flips to Offline. The greeting uses the first two letters of the preferred language, like 'hi' from 'hi-IN'.",
+          "height": 180
+        },
+        {
+          "kind": "compare",
+          "heading": "Ask what the browser can do, not which browser it is",
+          "left": {
+            "label": "User agent sniffing",
+            "code": "if (navigator.userAgent.includes('Chrome')) {\n  useShare();\n}",
+            "note": "Fragile: Edge, Opera and Brave all say 'Chrome' too, and the string can be faked or frozen."
+          },
+          "right": {
+            "label": "Feature detection",
+            "code": "if ('share' in navigator) {\n  useShare();\n} else {\n  showCopyLink();\n}",
+            "note": "Checks for the actual feature. Works in any browser that has it, now or in the future."
+          }
+        },
+        {
+          "kind": "note",
+          "tone": "tip",
+          "text": "navigator.onLine === true only means 'connected to some network', not 'the internet works'. If a request fails, handle the error anyway."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "Almost every browser's userAgent starts with 'Mozilla/5.0', even ones that have nothing to do with Mozilla. Browsers copied each other in the 1990s to avoid being blocked, and nobody ever stopped."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "if (navigator.userAgent.includes('Safari')) { ... }",
+          "right": "if ('clipboard' in navigator) { ... }",
+          "why": "Chrome's user agent also contains 'Safari'. Test for the feature you need instead of guessing from the name."
+        },
+        {
+          "wrong": "navigator.geolocation.getCurrentPosition(show);",
+          "right": "if ('geolocation' in navigator) {\n  navigator.geolocation.getCurrentPosition(show, showError);\n}",
+          "why": "Not every browser or context has every feature, and the user can say no. Check first and handle the failure."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Which property tells you the user's preferred language?",
+          "options": ["navigator.lang", "navigator.language", "window.language", "document.language"],
+          "answer": 1,
+          "explain": "navigator.language gives a code like 'en-IN'. navigator.languages lists them all in order of preference."
+        },
+        {
+          "question": "What is the best way to check if the Web Share feature exists?",
+          "options": ["Look for 'Chrome' in userAgent", "'share' in navigator", "screen.width > 600", "navigator.onLine"],
+          "answer": 1,
+          "explain": "Feature detection asks the browser directly whether it has the feature."
+        }
+      ],
+      "tryIt": {
+        "task": "Add greetings for 'mr' (Marathi: नमस्कार!) and 'bn' (Bengali: নমস্কার!). Then print how many languages the user has set and list them with forEach.",
+        "html": "<h2 id='hello'></h2>",
+        "js": "const greetings = { hi: 'नमस्ते!', en: 'Hello!' };\nconst lang = navigator.language.slice(0, 2);\ndocument.querySelector('#hello').textContent = greetings[lang] || greetings.en;\n\nconsole.log(navigator.languages);"
+      },
+      "remember": "navigator is the browser's ID card: read it for hints, but test for features, not names.",
+      "related": ["js-bom-window", "js-api-geolocation", "js-api-intro"]
+    },
+    {
+      "id": "js-bom-popups",
+      "title": "Popup boxes: alert, confirm and prompt",
+      "covers": ["JS Popup Alert"],
+      "level": "beginner",
+      "minutes": 8,
+      "intro": "Browsers have three built-in popups: `alert` shows a message, `confirm` asks OK or Cancel, and `prompt` asks the user to type something. They are easy, but they freeze the whole page and can't be styled, so real apps build their own. Here you'll learn what they do and how to make a friendly replacement.",
+      "analogy": {
+        "icon": "🚦",
+        "title": "A red light that stops all traffic",
+        "text": "An alert is a red light at a junction: every car stops, nothing moves until it turns green. Useful in an emergency, but imagine a red light every time you want to say hello. A custom modal is a polite traffic warden who waves just you over, while the rest of the road keeps flowing."
+      },
+      "sections": [
+        {
+          "kind": "table",
+          "heading": "The three built-in popups",
+          "columns": ["Code", "Shows", "Returns"],
+          "rows": [
+            ["alert('Saved!')", "a message and an OK button", "undefined"],
+            ["confirm('Delete this?')", "a message with OK and Cancel", "true for OK, false for Cancel"],
+            ["prompt('Your name?', 'Asha')", "a message and a text box (with a default)", "the typed text, or null for Cancel"]
+          ]
+        },
+        {
+          "kind": "visual",
+          "heading": "What an alert does to your page",
+          "html": "<div class='w'><div class='pg'><div class='line'></div><div class='line s'></div><div class='btn'>Buy now</div><div class='frz'>⏸ page frozen<br><small>no clicks, no scrolling, timers wait</small></div><div class='al'><b>drona.dev says</b><p>Saved!</p><span>OK</span></div></div><div class='side'><div>🧊 JavaScript stops on the alert line</div><div>🎨 You can't change its look</div><div>🙈 Many users click OK without reading</div></div></div>",
+          "css": "body{margin:0;font:13px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.w{display:flex;gap:20px;align-items:center}.pg{position:relative;width:230px;height:170px;background:#fff;border:2px solid #ddd;border-radius:12px;padding:14px;overflow:hidden}.line{height:10px;background:#e8e8f0;border-radius:5px;margin:6px 0;width:90%}.s{width:60%}.btn{display:inline-block;margin-top:10px;background:#7c5cff;color:#fff;padding:6px 10px;border-radius:6px}.frz{position:absolute;inset:0;background:rgba(120,140,170,.45);color:#fff;font-weight:700;text-align:center;padding-top:10px}.frz small{font-weight:400}.al{position:absolute;left:30px;top:66px;width:170px;background:#fff;border-radius:8px;box-shadow:0 6px 20px rgba(0,0,0,.3);padding:8px 10px}.al p{margin:4px 0}.al span{float:right;background:#0b57d0;color:#fff;padding:2px 12px;border-radius:12px;font-size:12px}.side div{margin:8px 0;max-width:210px}",
+          "caption": "The built-in popups block everything until the user clicks.",
+          "height": 230
+        },
+        {
+          "kind": "compare",
+          "heading": "Built-in popup vs your own",
+          "left": {
+            "label": "Built-in (freezes the page)",
+            "code": "const ok = confirm('Delete this photo?');\nif (ok) {\n  deletePhoto();\n}",
+            "note": "One line and it works everywhere, but it's ugly, can't be styled, blocks all JavaScript, and is turned off inside sandboxed frames like this preview."
+          },
+          "right": {
+            "label": "Custom (page keeps running)",
+            "code": "const ok = await askUser('Delete this photo?');\nif (ok) {\n  deletePhoto();\n}",
+            "note": "askUser shows your own styled box and returns a Promise. The code reads almost the same, thanks to await."
+          }
+        },
+        {
+          "kind": "example",
+          "heading": "Build your own alert and confirm",
+          "html": "<button id='del'>Delete photo</button>\n<p id='log'></p>\n\n<div id='pop' class='hidden'>\n  <div class='box'>\n    <p id='msg'></p>\n    <button id='no'>Cancel</button>\n    <button id='yes'>OK</button>\n  </div>\n</div>",
+          "css": "body { font-family: system-ui; }\n#pop { position: fixed; inset: 0; background: rgba(20,10,50,.5); display: grid; place-items: center; }\n#pop.hidden { display: none; }\n.box { background: white; border-radius: 14px; padding: 14px 18px; text-align: right; min-width: 220px; }\n.box p { text-align: left; margin: 0 0 12px; }\n#yes { background: #7c5cff; color: white; border: 0; padding: 4px 14px; border-radius: 6px; }",
+          "js": "function askUser(message) {\n  return new Promise((resolve) => {\n    const pop = document.querySelector('#pop');\n    document.querySelector('#msg').textContent = message;\n    pop.classList.remove('hidden');\n    document.querySelector('#yes').onclick = () => { pop.classList.add('hidden'); resolve(true); };\n    document.querySelector('#no').onclick = () => { pop.classList.add('hidden'); resolve(false); };\n  });\n}\n\ndocument.querySelector('#del').addEventListener('click', async () => {\n  const ok = await askUser('Delete this photo for ever?');\n  document.querySelector('#log').textContent = ok ? '🗑️ Deleted' : '😌 Kept it';\n  console.log('user said', ok);\n});",
+          "explain": "askUser works like confirm: it gives back true or false. But it is a Promise, so the page keeps running while the box is open, and it looks however you style it.",
+          "notes": [
+            { "line": 4, "text": "Our own popup, hidden at first" },
+            { "line": 7, "text": "Cancel → false" },
+            { "line": 8, "text": "OK → true" }
+          ],
+          "height": 220
+        },
+        {
+          "kind": "text",
+          "heading": "When are the built-ins OK?",
+          "body": "For quick experiments on your own computer, `alert` and `prompt` are fine. They're also a decent last resort for 'You have unsaved changes' style warnings.\n\nFor anything a real user sees, build your own (or use the `<dialog>` element). In this course's live previews they are switched off completely, because the examples run in a safe sandbox. Use `console.log` to see values instead."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "In the early 2000s some websites popped up an alert on every page saying 'Welcome to my homepage!!!'. Visitors clicked OK so many times their fingers developed a reflex. Don't be that homepage."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "if (confirm) {\n  deleteAll();\n}",
+          "right": "if (confirm('Delete everything?')) {\n  deleteAll();\n}",
+          "why": "Without the brackets you are checking whether the confirm function exists (it always does), so everything gets deleted without asking."
+        },
+        {
+          "wrong": "const age = prompt('Age?');\nif (age + 1 > 18) { ... }",
+          "right": "const age = Number(prompt('Age?'));\nif (age + 1 > 18) { ... }",
+          "why": "prompt always returns a string (or null). '17' + 1 is '171'. Convert it with Number() first."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "What does confirm() return when the user clicks Cancel?",
+          "options": ["null", "false", "undefined", "'Cancel'"],
+          "answer": 1,
+          "explain": "confirm returns true for OK and false for Cancel. It's prompt that returns null on Cancel."
+        },
+        {
+          "question": "Why do real apps usually build their own popups?",
+          "options": ["Built-ins don't work in Chrome", "Built-ins freeze the page and can't be styled", "Built-ins are slower to type", "Built-ins need a library"],
+          "answer": 1,
+          "explain": "alert, confirm and prompt block all JavaScript and use the browser's own look. A custom box fits your design and keeps the page alive."
+        }
+      ],
+      "tryIt": {
+        "task": "Change the popup into a custom 'prompt': add an <input> to the box, and make askName() resolve with the typed text (or null on Cancel). Show 'Hi, <name>!' on the page.",
+        "html": "<button id='ask'>Say hi</button>\n<p id='log'></p>\n\n<div id='pop' class='hidden'>\n  <div class='box'>\n    <p>What's your name?</p>\n    <button id='no'>Cancel</button>\n    <button id='yes'>OK</button>\n  </div>\n</div>",
+        "css": "body { font-family: system-ui; }\n#pop { position: fixed; inset: 0; background: rgba(20,10,50,.5); display: grid; place-items: center; }\n#pop.hidden { display: none; }\n.box { background: white; border-radius: 14px; padding: 14px 18px; }",
+        "js": "function askName() {\n  return new Promise((resolve) => {\n    const pop = document.querySelector('#pop');\n    pop.classList.remove('hidden');\n    document.querySelector('#yes').onclick = () => { pop.classList.add('hidden'); resolve('Asha'); };\n    document.querySelector('#no').onclick = () => { pop.classList.add('hidden'); resolve(null); };\n  });\n}\n\ndocument.querySelector('#ask').addEventListener('click', async () => {\n  const name = await askName();\n  document.querySelector('#log').textContent = name ? 'Hi, ' + name + '!' : 'Maybe later';\n});"
+      },
+      "remember": "alert, confirm and prompt stop the whole page; a custom box with a Promise asks just as simply and stays friendly.",
+      "related": ["js-project-modal", "js-async-promises", "js-async-await"]
+    },
+    {
+      "id": "js-bom-cookies",
+      "title": "Cookies",
+      "covers": ["JS Cookies"],
+      "level": "intermediate",
+      "minutes": 10,
+      "intro": "A cookie is a small piece of text the browser stores for a website and sends back to that site with every request. Cookies are how a site remembers that you're logged in or that your cart has two items. JavaScript reads and writes them through one odd string: `document.cookie`.",
+      "analogy": {
+        "icon": "🎫",
+        "title": "The token at a tiffin stall",
+        "text": "You order at a busy tiffin stall and get a token: 'Order 42'. Every time you go back to the counter you show the token, and they know who you are. A cookie is that token. The site hands it to your browser, and the browser shows it on every visit, automatically."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "A cookie travels with every request",
+          "html": "<div class='w'><div class='side br'>🧭 Browser<div class='jar'>🍪 jar<br><code>session=ab12</code><br><code>theme=dark</code></div></div><div class='mid'><div class='msg a'>1. GET /login ▶</div><div class='msg b'>◀ 2. Set-Cookie: session=ab12</div><div class='msg a'>3. GET /cart + Cookie: session=ab12 ▶</div><div class='msg b'>◀ 4. 'Hi Meera, 2 items'</div></div><div class='side sv'>🖥️ Server</div></div>",
+          "css": "body{margin:0;font:13px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.w{display:flex;align-items:center;gap:12px}.side{padding:12px;border-radius:14px;font-weight:700;text-align:center;min-width:110px}.br{background:#e9e2ff;border:2px solid #7c5cff}.sv{background:#d8f7f0;border:2px solid #22c3a6}.jar{margin-top:8px;background:#fff5dc;border-radius:10px;padding:6px;font-weight:400;font-size:12px}.jar code{font:11px ui-monospace,monospace}.mid{display:flex;flex-direction:column;gap:6px}.msg{font:12px ui-monospace,monospace;padding:6px 10px;border-radius:8px}.a{background:#f3efff;text-align:left}.b{background:#eefbf8;text-align:right}",
+          "caption": "The server sets the cookie once; the browser sends it back on every request to that site.",
+          "height": 230
+        },
+        {
+          "kind": "compare",
+          "heading": "Writing and reading document.cookie",
+          "left": {
+            "label": "Write one cookie at a time",
+            "code": "document.cookie = 'theme=dark; max-age=31536000; path=/';\ndocument.cookie = 'lang=hi; max-age=31536000; path=/';\n// Delete: set max-age to 0\ndocument.cookie = 'lang=; max-age=0; path=/';",
+            "note": "Each assignment adds or updates ONE cookie. It does not wipe the others, even though it looks like it should."
+          },
+          "right": {
+            "label": "Read them all as one string",
+            "code": "console.log(document.cookie);\n// 'theme=dark; lang=hi'\n// You must split it yourself to find one",
+            "note": "Reading gives every cookie for this page in one string, separated by '; '. The settings (max-age, path) are never shown back."
+          }
+        },
+        {
+          "kind": "example",
+          "heading": "Parsing the cookie string",
+          "js": "try {\n  console.log('real cookies:', document.cookie);\n} catch (err) {\n  console.log('Sandbox says no cookies here:', err.name);\n}\n\n// So we practise on a string that looks exactly like document.cookie\nconst cookieString = 'theme=dark; lang=hi; visits=3';\n\nfunction getCookie(name) {\n  for (const pair of cookieString.split('; ')) {\n    const [key, value] = pair.split('=');\n    if (key === name) return decodeURIComponent(value);\n  }\n  return null;\n}\n\nconsole.log(getCookie('theme'));  // 'dark'\nconsole.log(getCookie('visits')); // '3'\nconsole.log(getCookie('city'));   // null",
+          "explain": "The live preview is sandboxed with no website of its own, so the browser refuses to give it cookies. The parsing code is the same one you'd use on a real site: split by '; ', then by '='."
+        },
+        {
+          "kind": "example",
+          "heading": "A pretend cookie jar you can play with",
+          "html": "<input id='name' placeholder='name' size='8'>\n<input id='value' placeholder='value' size='8'>\n<button id='set'>Set cookie</button>\n<button id='del'>Delete</button>\n<p>document.cookie would read:</p>\n<pre id='jar'></pre>",
+          "css": "body { font-family: system-ui; }\npre { background: #fff5dc; padding: 10px; border-radius: 10px; font-size: 14px; min-height: 20px; }",
+          "js": "const jar = {}; // stands in for the browser's cookie storage\n\nfunction show() {\n  const text = Object.entries(jar).map(([k, v]) => k + '=' + v).join('; ');\n  document.querySelector('#jar').textContent = text || '(empty)';\n}\n\ndocument.querySelector('#set').onclick = () => {\n  const name = document.querySelector('#name').value.trim();\n  const value = encodeURIComponent(document.querySelector('#value').value);\n  if (name) jar[name] = value;  // like document.cookie = name + '=' + value\n  show();\n};\ndocument.querySelector('#del').onclick = () => {\n  delete jar[document.querySelector('#name').value.trim()]; // like max-age=0\n  show();\n};\nshow();",
+          "explain": "Set theme=dark, then lang=hi: both stay, just like real cookies. Set theme=light and only theme changes. Type a name and press Delete to remove it.",
+          "height": 220
+        },
+        {
+          "kind": "table",
+          "heading": "Cookie settings (written after the value)",
+          "columns": ["Setting", "Meaning"],
+          "rows": [
+            ["max-age=3600", "keep it for 3600 seconds (an hour); 0 deletes it"],
+            ["expires=Fri, 31 Dec 2027 23:59:59 GMT", "older way to set an end date"],
+            ["path=/", "send it for every page on the site, not just this folder"],
+            ["Secure", "only send it over https"],
+            ["SameSite=Lax", "don't send it on most requests from other sites (safer default)"],
+            ["HttpOnly", "JavaScript can't read it at all (only the server can set this)"]
+          ]
+        },
+        {
+          "kind": "compare",
+          "heading": "Cookies or localStorage?",
+          "left": {
+            "label": "Cookies",
+            "code": "document.cookie = 'session=ab12; Secure';\n// sent to the server every request\n// about 4 KB each",
+            "note": "Use when the server needs to know: login sessions, consent choices."
+          },
+          "right": {
+            "label": "localStorage",
+            "code": "localStorage.setItem('theme', 'dark');\n// stays in the browser only\n// about 5 MB per site",
+            "note": "Use for things only your JavaScript needs: theme, saved drafts, a to-do list."
+          }
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "Why 'cookie'? It comes from 'magic cookie', an old programmer's term for a little token passed back and forth. Sadly, no biscuits have ever been stored in one."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "document.cookie = 'theme=dark; lang=hi';",
+          "right": "document.cookie = 'theme=dark';\ndocument.cookie = 'lang=hi';",
+          "why": "One assignment sets one cookie. Here lang=hi is read as a broken setting and ignored."
+        },
+        {
+          "wrong": "document.cookie = 'city=New Delhi; Pune';",
+          "right": "document.cookie = 'city=' + encodeURIComponent('New Delhi; Pune');",
+          "why": "Semicolons, commas and spaces have special meaning in cookies. Encode the value, and decode it when you read it back."
+        },
+        {
+          "wrong": "document.cookie = 'password=secret123';",
+          "right": "// Never store secrets in cookies JavaScript can read.\n// Let the server set an HttpOnly session cookie.",
+          "why": "Any script on the page can read document.cookie. Sensitive tokens belong in HttpOnly cookies the server manages."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "What happens after these two lines?",
+          "code": "document.cookie = 'a=1';\ndocument.cookie = 'b=2';",
+          "options": ["Only b=2 exists", "Both a=1 and b=2 exist", "An error", "a becomes 2"],
+          "answer": 1,
+          "explain": "document.cookie is special: each assignment adds or updates one cookie and leaves the rest alone."
+        },
+        {
+          "question": "How do you delete a cookie called lang?",
+          "options": ["delete document.cookie.lang", "document.cookie = 'lang=; max-age=0'", "document.cookie = ''", "localStorage.removeItem('lang')"],
+          "answer": 1,
+          "explain": "Set it again with max-age=0 (or an expires date in the past). Use the same path it was set with."
+        },
+        {
+          "question": "Which cookies go to the server automatically?",
+          "options": ["None, you must send them", "All cookies for that site, on every request", "Only ones set by JavaScript", "Only HttpOnly ones"],
+          "answer": 1,
+          "explain": "The browser attaches the site's matching cookies to each request. That's what makes logins stick."
+        }
+      ],
+      "tryIt": {
+        "task": "Write getAllCookies() that turns the string into an object like { theme: 'dark', lang: 'hi', visits: '3' }. Then add 1 to visits and build the new cookie line you would assign.",
+        "js": "const cookieString = 'theme=dark; lang=hi; visits=3';\n\nfunction getAllCookies() {\n  const result = {};\n  // split by '; ', then split each by '='\n  return result;\n}\n\nconsole.log(getAllCookies());"
+      },
+      "remember": "A cookie is a token the browser shows the server on every visit; document.cookie writes one at a time and reads all as one string.",
+      "related": ["js-api-storage", "js-bom-navigator", "js-json-parse-stringify"]
+    }
+  ]
+}

@@ -437,5 +437,120 @@
     "index.html": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <meta name=\"description\" content=\"Asha's portfolio: projects, skills and how to say hello.\">\n  <meta name=\"author\" content=\"Asha\">\n  <title>Asha | Portfolio</title>\n  <link rel=\"stylesheet\" href=\"styles.css\">\n</head>\n<body>\n  <nav>\n    <a href=\"#\">Home</a>\n    <a href=\"#about\">About</a>\n    <a href=\"#projects\">Projects</a>\n    <a href=\"#contact\">Contact</a>\n  </nav>\n  <h1>Hi, I'm Asha</h1>\n  <p>I'm a <strong>beginner web developer</strong> who loves turning ideas into pages. I learn <em>one small step at a time</em>.</p>\n  <a href=\"about.html\">More about me</a>\n  <h2>Skills I'm learning</h2>\n  <ul>\n    <li>HTML</li>\n    <li>CSS</li>\n    <li>Git and GitHub</li>\n    <li>JavaScript</li>\n  </ul>\n  <h3>My learning plan</h3>\n  <ol>\n    <li>Build pages with HTML</li>\n    <li>Style them with CSS</li>\n    <li>Make them interactive with JavaScript</li>\n  </ol>\n</body>\n</html>\n",
     "styles.css": "nav {\n  display: flex;\n  justify-content: space-between;\n  padding: 16px 24px;\n  background: #f6f3ff;\n}\n\na {\n  color: #6d28d9;\n}\n",
     "about.html": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <meta name=\"description\" content=\"A little about Asha, a new web developer.\">\n  <title>About | Asha</title>\n  <link rel=\"stylesheet\" href=\"styles.css\">\n</head>\n<body>\n  <nav>\n    <a href=\"index.html\">Home</a>\n    <a href=\"index.html#projects\">Projects</a>\n    <a href=\"index.html#contact\">Contact</a>\n  </nav>\n  <h1>About me</h1>\n  <p>Hi! I'm learning to build websites, one day at a time.</p>\n  <h2>Fun facts</h2>\n  <ul>\n    <li>I drink too much chai</li>\n    <li>I name my plants</li>\n  </ul>\n</body>\n</html>\n"
-  }
+  },
+  "practice": [
+    {
+      "id": "h1-is-cover",
+      "question": "In the book analogy, what is the `h1`?",
+      "options": [
+        "A chapter inside the book",
+        "The title on the book's cover",
+        "A footnote at the bottom",
+        "The page number"
+      ],
+      "answer": 1,
+      "explain": "The h1 is the title of the page, and a book has only one cover title. Chapters are h2, and sections inside chapters are h3.",
+      "level": "easy",
+      "ask": "during"
+    },
+    {
+      "id": "ordered-list",
+      "question": "Which tag should you use for recipe steps that must happen in order?",
+      "options": [
+        "ul",
+        "li",
+        "ol"
+      ],
+      "answer": 2,
+      "explain": "ol means ordered list, so you get numbers. ul is for a shopping list where order doesn't matter, and li is one item inside either kind.",
+      "level": "easy",
+      "ask": "recap"
+    },
+    {
+      "id": "what-renders",
+      "question": "What does the browser show for this code?",
+      "code": "<ul>\n  <li>HTML</li>\n  <li>CSS</li>\n</ul>",
+      "options": [
+        "A numbered list",
+        "A bulleted list with two items",
+        "Two headings",
+        "One paragraph"
+      ],
+      "answer": 1,
+      "explain": "ul is an unordered list, so the browser adds bullets. Each li is one item. Numbers would need ol.",
+      "level": "easy",
+      "ask": "during"
+    },
+    {
+      "id": "strong-meaning",
+      "question": "What does the `strong` tag really mean?",
+      "options": [
+        "Make the text bold, that's all",
+        "Make the text bigger",
+        "Start a new heading",
+        "These words are important; bold is the default look"
+      ],
+      "answer": 3,
+      "explain": "strong means important, and screen readers can stress it. Bold is just how browsers show it by default. Meaning first, looks second.",
+      "level": "medium",
+      "ask": "recap"
+    },
+    {
+      "id": "skipped-levels",
+      "question": "What's wrong with this heading outline?",
+      "code": "<h4>Hi, I'm Asha</h4>\n<h1>Skills</h1>",
+      "options": [
+        "Nothing, any order is fine",
+        "Levels follow looks, not meaning: the page title should be h1",
+        "h4 isn't a real tag",
+        "Headings can't contain apostrophes"
+      ],
+      "answer": 1,
+      "explain": "Someone picked h4 because it looked small. Screen readers now think the page title is a tiny sub section. The title is h1, Skills is an h2, and size comes from CSS.",
+      "level": "medium"
+    },
+    {
+      "id": "ul-not-ol",
+      "question": "Your skills have no particular order. Why use `ul` instead of `ol`?",
+      "options": [
+        "ol would add numbers that suggest an order that isn't there",
+        "ul loads faster",
+        "ol can only hold three items",
+        "ul makes the text bold"
+      ],
+      "answer": 0,
+      "explain": "Numbers say step one comes before step two. Your skills are more like a shopping list, so bullets tell the truth.",
+      "level": "medium",
+      "ask": "during"
+    },
+    {
+      "id": "bad-list-item",
+      "question": "Which line has the bug?",
+      "code": "<ul>\n  <li>HTML</li>\n  <p>CSS</p>\n  <li>Git</li>\n</ul>",
+      "options": [
+        "Line 1",
+        "Line 2",
+        "Line 3",
+        "Line 5"
+      ],
+      "answer": 2,
+      "explain": "A ul should hold li items directly, the way a book holds chapters. Line 3 sneaks in a paragraph. Make it an li like its neighbours.",
+      "level": "hard",
+      "ask": "recap"
+    },
+    {
+      "id": "smaller-heading",
+      "question": "A heading is the right level but you want it to look smaller. What's the professional fix?",
+      "options": [
+        "Switch it to h4 because h4 looks smaller",
+        "Wrap it in an em tag",
+        "Keep the level and change its size with CSS",
+        "Use a p tag with strong inside"
+      ],
+      "answer": 2,
+      "explain": "Heading levels describe the outline of the page, not the font size. Keep the meaning in HTML and change the looks with CSS. Faking it with h4 or bold paragraphs breaks the outline.",
+      "level": "hard",
+      "ask": "during"
+    }
+  ]
 }

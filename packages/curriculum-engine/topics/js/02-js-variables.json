@@ -1,0 +1,375 @@
+{
+  "subject": "js",
+  "id": "js-variables-chapter",
+  "title": "JS Variables",
+  "order": 2,
+  "blurb": "Labelled boxes that hold your data, and how to lock the ones that should never change.",
+  "topics": [
+    {
+      "id": "js-variables",
+      "title": "Variables: labelled boxes for values",
+      "covers": [
+        "JS Variables",
+        "JS Types"
+      ],
+      "level": "beginner",
+      "minutes": 10,
+      "day": 16,
+      "intro": "A variable is a name that holds a value, so you can use it later. Instead of typing 40 everywhere, you store it once as price and use price. Every value also has a type: text, number, true/false and a few more, and the type decides what you can do with it.",
+      "analogy": {
+        "icon": "📦",
+        "title": "Labelled tiffin boxes",
+        "text": "Imagine a shelf of tiffin boxes, each with a sticker: \"lunch\", \"snack\", \"sweet\". You don't remember what's inside each one, you just ask for \"snack\". A variable is a box with a name sticker, and the value is what's inside."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "A variable is a box with a label",
+          "html": "<div class='shelf'><div class='box'><div class='tag'>name</div><div class='in s'>'Asha'</div><small>string</small></div><div class='box'><div class='tag'>age</div><div class='in n'>12</div><small>number</small></div><div class='box'><div class='tag'>isStudent</div><div class='in b'>true</div><small>boolean</small></div></div>",
+          "css": "body{margin:0;font:14px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff;color:#2a2340}.shelf{display:flex;gap:18px;padding:18px 20px 12px;border-bottom:8px solid #c9b8ff}.box{display:flex;flex-direction:column;align-items:center;gap:6px}.tag{background:#7c5cff;color:#fff;font:600 13px ui-monospace,monospace;padding:4px 10px;border-radius:8px 8px 0 0}.in{width:110px;height:64px;display:grid;place-items:center;border:3px solid;border-radius:12px;font:700 17px ui-monospace,monospace;background:#fff}.s{border-color:#ff6b8b;color:#e0466a}.n{border-color:#22c3a6;color:#129b84}.b{border-color:#ffb547;color:#c07a00}small{color:#6b6385;font-size:12px}",
+          "caption": "Three boxes: the label is the variable name, the inside is its value, and the colour is its type."
+        },
+        {
+          "kind": "example",
+          "heading": "Make a box, put something in, use it",
+          "js": "let name = 'Asha';\nlet age = 12;\n\nconsole.log(name);\nconsole.log(age + 1);\n\nage = 13;   // put a new value in the same box\nconsole.log(name, 'is now', age);",
+          "explain": "let makes a box. Prints Asha, then 13 (age + 1 is worked out, age itself stays 12), then after we store 13 in age it prints Asha is now 13.",
+          "notes": [
+            {
+              "line": 1,
+              "text": "Create the box \"name\" holding a string"
+            },
+            {
+              "line": 5,
+              "text": "Reading a variable does not change it"
+            },
+            {
+              "line": 7,
+              "text": "No let: we reuse the existing box"
+            }
+          ]
+        },
+        {
+          "kind": "text",
+          "heading": "Declaring and assigning",
+          "body": "Creating a variable is called declaring it: `let score;`. Putting a value in is assigning: `score = 10;`. Usually you do both at once: `let score = 10;`.\n\nA box declared but never filled holds the special value `undefined`, meaning \"nothing here yet\".\n\nThe `=` sign does not mean \"equals\" like in maths. Read it as \"gets\": `score = 10` means \"score gets 10\". That's why `score = score + 5` makes sense: score gets its old value plus 5."
+        },
+        {
+          "kind": "table",
+          "heading": "The types of values",
+          "columns": [
+            "Type",
+            "Example",
+            "What it is"
+          ],
+          "rows": [
+            [
+              "string",
+              "'Ravi', \"chai\", `hi`",
+              "text, always in quotes"
+            ],
+            [
+              "number",
+              "42, 3.5, -7",
+              "any number, whole or decimal"
+            ],
+            [
+              "boolean",
+              "true, false",
+              "a yes/no answer"
+            ],
+            [
+              "undefined",
+              "let x;",
+              "a box with nothing put in yet"
+            ],
+            [
+              "null",
+              "let winner = null;",
+              "deliberately empty"
+            ],
+            [
+              "bigint",
+              "9007199254740993n",
+              "huge whole numbers"
+            ],
+            [
+              "symbol",
+              "Symbol('id')",
+              "a unique, one-of-a-kind label"
+            ],
+            [
+              "object",
+              "{ name: 'Asha' }, [1, 2]",
+              "a collection of values"
+            ]
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "Ask a value its type",
+          "js": "console.log(typeof 'Kabir');\nconsole.log(typeof 99);\nconsole.log(typeof false);\nconsole.log(typeof undefined);\nconsole.log(typeof { city: 'Pune' });",
+          "explain": "typeof tells you the type. Prints string, number, boolean, undefined, object.",
+          "notes": [
+            {
+              "line": 1,
+              "text": "Quotes make it a string"
+            }
+          ]
+        },
+        {
+          "kind": "compare",
+          "heading": "Type changes what + does",
+          "left": {
+            "label": "Numbers",
+            "code": "let a = 5;\nlet b = 3;\nconsole.log(a + b); // 8",
+            "note": "Two numbers: + adds."
+          },
+          "right": {
+            "label": "Strings",
+            "code": "let a = '5';\nlet b = '3';\nconsole.log(a + b); // '53'",
+            "note": "Two strings: + glues them together."
+          }
+        },
+        {
+          "kind": "note",
+          "tone": "tip",
+          "text": "Pick names that say what's inside: `totalPrice` beats `tp`, and `isLoggedIn` beats `flag`. You'll read your code far more often than you write it."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "JavaScript variables don't care what type you put in them. A box that held a number can hold text tomorrow. Very relaxed. Sometimes too relaxed, which is why good names matter."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "let score = '10';\nconsole.log(score + 5); // '105'",
+          "right": "let score = 10;\nconsole.log(score + 5); // 15",
+          "why": "Quotes make 10 a string, and string + number glues them into '105'. Leave numbers without quotes."
+        },
+        {
+          "wrong": "console.log(total);\nlet total = 50;",
+          "right": "let total = 50;\nconsole.log(total);",
+          "why": "You must create the box before you look inside it. Using a let variable before its line throws a ReferenceError."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "What does this print?",
+          "code": "let x = 4;\nx = x + 6;\nconsole.log(x);",
+          "options": [
+            "4",
+            "6",
+            "10",
+            "x + 6"
+          ],
+          "answer": 2,
+          "explain": "x gets its old value (4) plus 6, so it holds 10."
+        },
+        {
+          "question": "What is typeof '42'?",
+          "options": [
+            "number",
+            "string",
+            "boolean",
+            "undefined"
+          ],
+          "answer": 1,
+          "explain": "It is in quotes, so it is text: a string. Looking like a number does not matter."
+        },
+        {
+          "question": "A box declared with let but never given a value holds...",
+          "options": [
+            "0",
+            "null",
+            "undefined",
+            "''"
+          ],
+          "answer": 2,
+          "explain": "undefined is JavaScript's way of saying \"nothing was put in here yet\"."
+        }
+      ],
+      "tryIt": {
+        "task": "Make variables for your favourite food, how many plates you could eat, and whether you like it spicy. Print each one with typeof.",
+        "js": "let food = 'dosa';\nconsole.log(food, typeof food);"
+      },
+      "remember": "A variable is a labelled box: the name is the sticker, the value is inside, and its type decides what you can do with it.",
+      "related": [
+        "js-let-const",
+        "js-data-types",
+        "js-typeof",
+        "js-operators"
+      ]
+    },
+    {
+      "id": "js-let-const",
+      "title": "let and const: open boxes and locked boxes",
+      "covers": [
+        "JS Let",
+        "JS Const"
+      ],
+      "level": "beginner",
+      "minutes": 9,
+      "day": 16,
+      "intro": "JavaScript gives you two everyday keywords for making variables. let makes a box you can refill later. const makes a box with a lock: once filled, it can never be given a new value. Use const by default and let only when the value really needs to change.",
+      "analogy": {
+        "icon": "🔒",
+        "title": "A scoreboard vs a birth certificate",
+        "text": "The cricket scoreboard changes every ball, so it's a let. Your date of birth never changes, so it's a const. Writing your birthday on a whiteboard that anyone can wipe would be asking for trouble."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "Same box, with and without a lock",
+          "html": "<div class='g'><div class='col'><div class='kw l'>let score</div><div class='box open'><span class='old'>10</span><span class='arrow'>▶</span><span class='new'>15</span></div><p>✅ score = 15 works</p></div><div class='col'><div class='kw c'>const birthYear</div><div class='box locked'><span class='lock'>🔒</span><span class='val'>2012</span></div><p>❌ birthYear = 2013 → TypeError</p></div></div>",
+          "css": "body{margin:0;font:14px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff;color:#2a2340}.g{display:flex;gap:36px}.col{display:flex;flex-direction:column;align-items:center;gap:8px}.kw{font:700 14px ui-monospace,monospace;padding:5px 12px;border-radius:8px;color:#fff}.l{background:#22c3a6}.c{background:#7c5cff}.box{width:170px;height:80px;border:3px solid;border-radius:14px;background:#fff;display:flex;align-items:center;justify-content:center;gap:10px;font:700 20px ui-monospace,monospace;position:relative}.open{border-color:#22c3a6;border-top-style:dashed}.locked{border-color:#7c5cff;background:#f3efff}.old{color:#aaa;text-decoration:line-through}.arrow{color:#22c3a6;font-size:14px}.new{color:#129b84}.lock{position:absolute;top:-16px;right:-12px;font-size:26px}.val{color:#5a3ee0}p{margin:0;font-size:13px}",
+          "caption": "let: open box, swap the value any time. const: locked box, the value you put in first stays."
+        },
+        {
+          "kind": "example",
+          "heading": "let can change",
+          "js": "let runs = 0;\nruns = runs + 4;\nruns = runs + 6;\nconsole.log('Runs:', runs);",
+          "explain": "The same box gets new values twice. Prints Runs: 10.",
+          "notes": [
+            {
+              "line": 2,
+              "text": "Reassigning a let is fine"
+            }
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "const cannot be reassigned",
+          "js": "const school = 'Green Valley';\nconsole.log(school);\n\ntry {\n  school = 'Blue Hills';\n} catch (err) {\n  console.log('Oops:', err.name);\n}",
+          "explain": "Prints Green Valley, then Oops: TypeError. Trying to give a const a new value throws an error (we catch it here so you can see the name; you'll learn try/catch in the Errors chapter).",
+          "notes": [
+            {
+              "line": 5,
+              "text": "Not allowed: the box is locked"
+            }
+          ]
+        },
+        {
+          "kind": "text",
+          "heading": "The lock is on the box, not the contents",
+          "body": "const stops you putting a different value in the box. But if the value is an object or an array, you can still change things inside it, like adding a sticker to the lunch inside a locked tiffin.\n\nSo `const list = []; list.push('milk');` is fine. `list = ['bread'];` is not, because that tries to swap the whole thing.\n\nA const must also get its value straight away: `const pi;` on its own is an error. A locked box that's empty forever would be useless."
+        },
+        {
+          "kind": "example",
+          "heading": "Changing inside a const array",
+          "js": "const shopping = ['milk'];\nshopping.push('bread');\nshopping.push('eggs');\nconsole.log(shopping);",
+          "explain": "Prints [ 'milk', 'bread', 'eggs' ]. We never replaced the box's value, we only added items to the same array, so const is happy."
+        },
+        {
+          "kind": "table",
+          "heading": "let vs const at a glance",
+          "columns": [
+            "",
+            "let",
+            "const"
+          ],
+          "rows": [
+            [
+              "Give it a new value later?",
+              "yes",
+              "no (TypeError)"
+            ],
+            [
+              "Must have a value straight away?",
+              "no",
+              "yes"
+            ],
+            [
+              "Change items inside an array/object?",
+              "yes",
+              "yes"
+            ],
+            [
+              "Lives inside its { } block only?",
+              "yes",
+              "yes"
+            ],
+            [
+              "Use it for",
+              "counters, totals, things that change",
+              "everything else (most variables!)"
+            ]
+          ]
+        },
+        {
+          "kind": "note",
+          "tone": "tip",
+          "text": "Start every variable as const. If you later find you need to reassign it, change that one to let. Your code then shouts \"this one changes!\" wherever you see let."
+        },
+        {
+          "kind": "note",
+          "tone": "warn",
+          "text": "You may see an older keyword, var, in old tutorials. It works differently (it ignores { } blocks and can be used before its line). Stick with let and const. The full story is in the Scope chapter."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "const count = 0;\ncount = count + 1;",
+          "right": "let count = 0;\ncount = count + 1;",
+          "why": "A value that changes needs let. Reassigning a const throws a TypeError."
+        },
+        {
+          "wrong": "let city = 'Pune';\nlet city = 'Delhi';",
+          "right": "let city = 'Pune';\ncity = 'Delhi';",
+          "why": "You can only declare a name once in the same block. To change it, assign without let."
+        },
+        {
+          "wrong": "const total;",
+          "right": "const total = 0;",
+          "why": "A const must be given its value on the same line."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Which line causes an error?",
+          "code": "const a = 1;\nlet b = 2;\nb = 3;\na = 4;",
+          "options": [
+            "Line 1",
+            "Line 3",
+            "Line 4",
+            "No line"
+          ],
+          "answer": 2,
+          "explain": "a is a const, so a = 4 tries to reassign it and throws a TypeError."
+        },
+        {
+          "question": "Is this allowed?",
+          "code": "const team = ['Asha'];\nteam.push('Ravi');",
+          "options": [
+            "Yes, we only changed what is inside the array",
+            "No, const can never change",
+            "Only with let"
+          ],
+          "answer": 0,
+          "explain": "The lock stops reassigning team. Adding items to the same array is fine."
+        },
+        {
+          "question": "A variable counting button clicks should be...",
+          "options": [
+            "const",
+            "let",
+            "Either, no difference"
+          ],
+          "answer": 1,
+          "explain": "The count changes every click, so it must be reassignable: let."
+        }
+      ],
+      "tryIt": {
+        "task": "Make a const for your name and a let for your level. Level up three times by adding 1, then print both. Try reassigning the name and read the error.",
+        "js": "const player = 'Priya';\nlet level = 1;\n\nconsole.log(player, 'level', level);"
+      },
+      "remember": "const by default, let when it must change: the lock is on the box, not on what is inside.",
+      "related": [
+        "js-variables",
+        "js-scope",
+        "js-hoisting"
+      ]
+    }
+  ]
+}

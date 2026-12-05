@@ -1,0 +1,362 @@
+{
+  "subject": "js",
+  "id": "js-graphics",
+  "title": "JS Graphics",
+  "order": 69,
+  "blurb": "Draw shapes, animations and charts pixel by pixel with the canvas.",
+  "topics": [
+    {
+      "id": "js-canvas",
+      "title": "Canvas: drawing with JavaScript",
+      "covers": [
+        "JS Canvas"
+      ],
+      "level": "intermediate",
+      "minutes": 14,
+      "intro": "The `<canvas>` element is a blank drawing board on your page. HTML only makes the board; JavaScript does all the drawing: rectangles, circles, lines, text and images. Games, signature pads, charts and photo filters are all built on canvas.",
+      "analogy": {
+        "icon": "🎨",
+        "title": "A drawing sheet and a set of instructions",
+        "text": "Imagine telling a friend over the phone how to draw: \"pick the blue pen, start at 20 from the left and 30 from the top, draw a line to 120, 30.\" The friend (the browser) follows each instruction on the sheet (the canvas). Once ink is on paper, it's just ink: there's no \"line object\" to grab later."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "Canvas coordinates: (0, 0) is the top-left",
+          "html": "<div class='wrap'><div class='cv'><span class='o'>(0, 0)</span><span class='xa'>x grows ▶</span><span class='ya'>y grows ▼</span><div class='dot'></div><span class='dl'>(150, 80)</span><div class='rect'></div><span class='rl'>fillRect(40, 110, 90, 50)</span></div></div>",
+          "css": "body{margin:0;font:14px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff;color:#2a2440}.cv{position:relative;width:320px;height:200px;background:#fff;border:2px solid #7c5cff;border-radius:6px;background-image:linear-gradient(#f0ecff 1px,transparent 1px),linear-gradient(90deg,#f0ecff 1px,transparent 1px);background-size:20px 20px}.o{position:absolute;left:-6px;top:-24px;font:600 12px ui-monospace,monospace;color:#7c5cff}.xa{position:absolute;right:0;top:-22px;font-size:12px;color:#ff6b8b;font-weight:700}.ya{position:absolute;left:-74px;bottom:0;font-size:12px;color:#22c3a6;font-weight:700}.dot{position:absolute;left:146px;top:76px;width:9px;height:9px;border-radius:50%;background:#ff6b8b}.dl{position:absolute;left:160px;top:70px;font:12px ui-monospace,monospace}.rect{position:absolute;left:40px;top:110px;width:90px;height:50px;background:#22c3a6;border-radius:2px}.rl{position:absolute;left:140px;top:130px;font:12px ui-monospace,monospace;color:#129b84}",
+          "caption": "x is pixels from the left, y is pixels from the top. Unlike maths class, y goes down.",
+          "height": 260
+        },
+        {
+          "kind": "steps",
+          "heading": "Every canvas drawing starts the same way",
+          "items": [
+            {
+              "label": "Add the board",
+              "detail": "<canvas id=\"board\" width=\"300\" height=\"150\"></canvas>. Set size with attributes, not CSS."
+            },
+            {
+              "label": "Grab it",
+              "detail": "const canvas = document.getElementById('board');"
+            },
+            {
+              "label": "Get the pen (the 2D context)",
+              "detail": "const ctx = canvas.getContext('2d');"
+            },
+            {
+              "label": "Pick a colour",
+              "detail": "ctx.fillStyle = '#7c5cff'; or ctx.strokeStyle for outlines."
+            },
+            {
+              "label": "Draw",
+              "detail": "ctx.fillRect(x, y, width, height), ctx.arc(...), ctx.fillText(...)"
+            }
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "Rectangles, a circle, a line and text",
+          "html": "<canvas id=\"board\" width=\"300\" height=\"170\"></canvas>",
+          "css": "canvas { border: 2px solid #e8e2ff; border-radius: 8px; }",
+          "js": "const ctx = document.getElementById('board').getContext('2d');\n\nctx.fillStyle = '#7c5cff';\nctx.fillRect(20, 20, 100, 60);        // filled box\n\nctx.strokeStyle = '#ff6b8b';\nctx.lineWidth = 4;\nctx.strokeRect(140, 20, 80, 60);      // outline box\n\nctx.beginPath();\nctx.arc(260, 50, 28, 0, Math.PI * 2); // full circle\nctx.fillStyle = '#ffb547';\nctx.fill();\n\nctx.beginPath();\nctx.moveTo(20, 110);                  // pen down here\nctx.lineTo(280, 110);                 // draw to here\nctx.strokeStyle = '#22c3a6';\nctx.stroke();\n\nctx.fillStyle = '#2a2440';\nctx.font = 'bold 18px system-ui';\nctx.fillText('Hello, Asha!', 20, 150);",
+          "explain": "Rectangles have their own shortcuts. Everything else is a path: beginPath, describe the shape (arc, moveTo, lineTo), then fill or stroke it.",
+          "notes": [
+            {
+              "line": 1,
+              "text": "The canvas: 300 by 170 pixels"
+            }
+          ],
+          "height": 240
+        },
+        {
+          "kind": "table",
+          "heading": "The most used canvas commands",
+          "columns": [
+            "Command",
+            "What it does"
+          ],
+          "rows": [
+            [
+              "fillRect(x, y, w, h)",
+              "draw a filled rectangle"
+            ],
+            [
+              "strokeRect(x, y, w, h)",
+              "draw a rectangle outline"
+            ],
+            [
+              "clearRect(x, y, w, h)",
+              "erase an area"
+            ],
+            [
+              "beginPath()",
+              "start a new shape"
+            ],
+            [
+              "moveTo(x, y) / lineTo(x, y)",
+              "lift the pen and move / draw a line"
+            ],
+            [
+              "arc(x, y, r, start, end)",
+              "a circle or part of one (angles in radians)"
+            ],
+            [
+              "fill() / stroke()",
+              "paint the inside / the outline of the path"
+            ],
+            [
+              "fillText(text, x, y)",
+              "write text"
+            ],
+            [
+              "fillStyle / strokeStyle / lineWidth",
+              "colours and pen thickness"
+            ],
+            [
+              "drawImage(img, x, y)",
+              "paint an image onto the canvas"
+            ]
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "A tiny paint app",
+          "html": "<canvas id=\"pad\" width=\"300\" height=\"170\"></canvas><br>\n<button data-c=\"#7c5cff\">Purple</button>\n<button data-c=\"#ff6b8b\">Pink</button>\n<button data-c=\"#22c3a6\">Teal</button>\n<button id=\"clear\">Clear</button>",
+          "css": "body { font-family: system-ui; padding: 10px; }\nbutton { font: inherit; padding: 6px 14px; border-radius: 8px; border: 0; background: #7c5cff; color: white; cursor: pointer; margin: 4px 4px 4px 0; }\ncanvas { border: 2px solid #e8e2ff; border-radius: 8px; touch-action: none; cursor: crosshair; }",
+          "js": "const pad = document.getElementById('pad');\nconst ctx = pad.getContext('2d');\nctx.lineWidth = 5;\nctx.lineCap = 'round';\nctx.strokeStyle = '#7c5cff';\nlet drawing = false;\n\npad.onpointerdown = e => {\n  drawing = true;\n  ctx.beginPath();\n  ctx.moveTo(e.offsetX, e.offsetY);\n};\npad.onpointermove = e => {\n  if (!drawing) return;\n  ctx.lineTo(e.offsetX, e.offsetY);\n  ctx.stroke();\n};\npad.onpointerup = pad.onpointerleave = () => drawing = false;\n\ndocument.querySelectorAll('[data-c]').forEach(b =>\n  b.onclick = () => ctx.strokeStyle = b.dataset.c);\ndocument.getElementById('clear').onclick = () =>\n  ctx.clearRect(0, 0, pad.width, pad.height);",
+          "explain": "Draw with your mouse or finger. Pointer events give the position; each move adds a short line to the path and strokes it.",
+          "height": 260
+        },
+        {
+          "kind": "example",
+          "heading": "Animation: clear, move, draw, repeat",
+          "html": "<canvas id=\"anim\" width=\"300\" height=\"120\"></canvas><br>\n<button id=\"toggle\">Pause</button>",
+          "css": "body { font-family: system-ui; padding: 10px; }\nbutton { font: inherit; padding: 6px 14px; border-radius: 8px; border: 0; background: #7c5cff; color: white; cursor: pointer; margin: 4px 4px 4px 0; }\ncanvas { border: 2px solid #e8e2ff; border-radius: 8px; }",
+          "js": "const ctx = document.getElementById('anim').getContext('2d');\nlet x = 30, dx = 3, running = true;\n\nfunction frame() {\n  ctx.clearRect(0, 0, 300, 120);        // 1. wipe\n  x += dx;                              // 2. move\n  if (x > 280 || x < 20) dx = -dx;      //    bounce\n  ctx.beginPath();                      // 3. draw\n  ctx.arc(x, 60, 18, 0, Math.PI * 2);\n  ctx.fillStyle = '#ff6b8b';\n  ctx.fill();\n  if (running) requestAnimationFrame(frame); // 4. again\n}\nframe();\n\ndocument.getElementById('toggle').onclick = e => {\n  running = !running;\n  e.target.textContent = running ? 'Pause' : 'Play';\n  if (running) frame();\n};",
+          "explain": "Canvas has no memory of shapes, so animation is a flip book: erase the whole board, update positions, draw again, about 60 times a second with requestAnimationFrame.",
+          "height": 200
+        },
+        {
+          "kind": "note",
+          "tone": "warn",
+          "text": "Set the canvas size with the width and height attributes. Sizing it with CSS only stretches the same pixels, so everything looks blurry and squashed."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "Math.PI * 2 is a full circle in radians. Math.PI is half a circle: perfect for a smiley mouth or a slice of roti."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "canvas { width: 600px; height: 300px; }  /* canvas is 300x150 by default */",
+          "right": "<canvas width=\"600\" height=\"300\"></canvas>",
+          "why": "CSS stretches the default 300 by 150 drawing area, so shapes come out blurry and distorted. The attributes set the real number of pixels."
+        },
+        {
+          "wrong": "ctx.arc(50, 50, 20, 0, Math.PI * 2);\nctx.fill();\nctx.arc(150, 50, 20, 0, Math.PI * 2);\nctx.fill();",
+          "right": "ctx.beginPath();\nctx.arc(50, 50, 20, 0, Math.PI * 2);\nctx.fill();\nctx.beginPath();\nctx.arc(150, 50, 20, 0, Math.PI * 2);\nctx.fill();",
+          "why": "Without beginPath, the second circle joins the first path, and a stray line connects them. Start every new shape with beginPath()."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Where does fillRect(0, 0, 50, 50) draw?",
+          "options": [
+            "In the centre",
+            "In the top-left corner",
+            "In the bottom-left corner",
+            "Nowhere, you need beginPath first"
+          ],
+          "answer": 1,
+          "explain": "(0, 0) is the top-left corner of the canvas. x grows to the right, y grows downward."
+        },
+        {
+          "question": "How do you move a shape on a canvas?",
+          "options": [
+            "Change its x property",
+            "Clear the canvas and draw it again in the new place",
+            "Call ctx.move(shape)",
+            "Use CSS left and top"
+          ],
+          "answer": 1,
+          "explain": "Canvas keeps pixels, not objects. To move something you erase and redraw, frame after frame."
+        }
+      ],
+      "tryIt": {
+        "task": "Draw a smiley: a yellow circle face, two small dark circles for eyes, and a half-circle mouth (arc from 0 to Math.PI) using stroke().",
+        "html": "<canvas id=\"board\" width=\"200\" height=\"200\"></canvas>",
+        "css": "canvas { border: 2px solid #e8e2ff; border-radius: 8px; }",
+        "js": "const ctx = document.getElementById('board').getContext('2d');\n\n// face\nctx.beginPath();\nctx.arc(100, 100, 80, 0, Math.PI * 2);\nctx.fillStyle = '#ffd34d';\nctx.fill();\n\n// add eyes and a mouth here"
+      },
+      "remember": "Canvas is a sheet of pixels: get the 2D pen, pick a colour, draw; to animate, wipe and redraw.",
+      "related": [
+        "js-chart-libraries",
+        "js-events-mouse",
+        "js-dom-changing-css"
+      ]
+    },
+    {
+      "id": "js-chart-libraries",
+      "title": "Charts: drawing your own and using libraries",
+      "covers": [
+        "JS Chart Libraries"
+      ],
+      "level": "intermediate",
+      "minutes": 12,
+      "intro": "A chart turns a list of numbers into a picture you understand at a glance. You can draw a simple chart yourself on a canvas in about twenty lines. For fancy charts with tooltips, legends and animations, developers use chart libraries such as Chart.js, which do the drawing for you.",
+      "analogy": {
+        "icon": "📊",
+        "title": "Cooking at home vs ordering from a caterer",
+        "text": "Making dal at home is easy and you control every spice: that's drawing your own chart. For a wedding with 500 guests you call a caterer: that's a chart library. Same food idea, but someone else handles the hard, repetitive work."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "From numbers to bars",
+          "html": "<div class='w'><div class='data'><code>Asha&nbsp; 92</code><code>Ravi&nbsp; 75</code><code>Meera 60</code><code>Kabir 85</code></div><div class='arr'>▶<br><small>height = value × scale</small></div><div class='chart'><div class='bar' style='height:92%;background:#7c5cff'><i>92</i></div><div class='bar' style='height:75%;background:#22c3a6'><i>75</i></div><div class='bar' style='height:60%;background:#ffb547'><i>60</i></div><div class='bar' style='height:85%;background:#ff6b8b'><i>85</i></div></div></div>",
+          "css": "body{margin:0;font:14px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff;color:#2a2440}.w{display:flex;align-items:center;gap:16px}.data{display:flex;flex-direction:column;gap:6px}code{font:13px ui-monospace,monospace;background:#fff;padding:6px 10px;border-radius:8px;border:1px solid #e8e2ff}.arr{color:#7c5cff;font-size:22px;text-align:center}.arr small{font-size:11px;color:#665}.chart{display:flex;align-items:flex-end;gap:10px;height:150px;padding:0 10px;border-left:2px solid #2a2440;border-bottom:2px solid #2a2440}.bar{width:34px;border-radius:6px 6px 0 0;position:relative}.bar i{position:absolute;top:-18px;width:100%;text-align:center;font:600 11px system-ui;font-style:normal}",
+          "caption": "Every bar chart is the same trick: each value becomes a rectangle whose height matches the value.",
+          "height": 240
+        },
+        {
+          "kind": "example",
+          "heading": "A bar chart drawn on canvas, no library",
+          "html": "<canvas id=\"chart\" width=\"320\" height=\"200\"></canvas>",
+          "css": "canvas { border: 1px solid #eee; border-radius: 8px; }",
+          "js": "const marks = { Asha: 92, Ravi: 75, Meera: 60, Kabir: 85 };\nconst colors = ['#7c5cff', '#22c3a6', '#ffb547', '#ff6b8b'];\nconst ctx = document.getElementById('chart').getContext('2d');\nconst base = 170, maxH = 140, barW = 50, gap = 25;\n\nctx.font = '12px system-ui';\nctx.textAlign = 'center';\nObject.entries(marks).forEach(([name, value], i) => {\n  const h = (value / 100) * maxH;\n  const x = 30 + i * (barW + gap);\n  ctx.fillStyle = colors[i];\n  ctx.fillRect(x, base - h, barW, h);        // the bar\n  ctx.fillStyle = '#2a2440';\n  ctx.fillText(value, x + barW / 2, base - h - 6); // value on top\n  ctx.fillText(name, x + barW / 2, base + 18);     // label below\n});\n\nctx.beginPath();                              // the x axis\nctx.moveTo(20, base);\nctx.lineTo(310, base);\nctx.stroke();",
+          "explain": "The bar starts at base - h because y grows downward: to make a bar stand up from the axis, its top must be h pixels above the baseline.",
+          "notes": [
+            {
+              "line": 1,
+              "text": "A 320 by 200 board for the chart"
+            }
+          ],
+          "height": 260
+        },
+        {
+          "kind": "example",
+          "heading": "Make it live: redraw when data changes",
+          "html": "<canvas id=\"chart\" width=\"320\" height=\"190\"></canvas><br>\n<button id=\"vote-idli\">Vote Idli</button>\n<button id=\"vote-dosa\">Vote Dosa</button>\n<button id=\"vote-vada\">Vote Vada</button>",
+          "css": "body { font-family: system-ui; padding: 10px; }\nbutton { font: inherit; padding: 6px 14px; border-radius: 8px; border: 0; background: #7c5cff; color: white; cursor: pointer; margin: 4px 4px 4px 0; }\ncanvas { border: 1px solid #eee; border-radius: 8px; }",
+          "js": "const votes = { idli: 3, dosa: 5, vada: 2 };\nconst ctx = document.getElementById('chart').getContext('2d');\n\nfunction draw() {\n  ctx.clearRect(0, 0, 320, 190);\n  const max = Math.max(...Object.values(votes));\n  Object.entries(votes).forEach(([food, n], i) => {\n    const w = (n / max) * 220;               // horizontal bars\n    const y = 20 + i * 55;\n    ctx.fillStyle = ['#7c5cff', '#22c3a6', '#ffb547'][i];\n    ctx.fillRect(70, y, w, 36);\n    ctx.fillStyle = '#2a2440';\n    ctx.font = '14px system-ui';\n    ctx.fillText(food, 10, y + 23);\n    ctx.fillText(n, 78 + w, y + 23);\n  });\n}\ndraw();\n\nfor (const food in votes) {\n  document.getElementById('vote-' + food).onclick = () => { votes[food]++; draw(); };\n}",
+          "explain": "Click to vote. The data changes, then draw() wipes the canvas and paints every bar again. Libraries do exactly this, plus smooth animation between the old and new bars.",
+          "height": 260
+        },
+        {
+          "kind": "text",
+          "heading": "What a chart library gives you",
+          "body": "Drawing bars is easy. Doing everything else well is a lot of work: axes with nice round numbers, legends, hover tooltips, animations, resizing on phones, accessibility, pie and line and scatter charts.\n\nA chart library packs all of that. You hand it your data and a few options, and it draws on a canvas or SVG for you. You load it with a script tag or `npm install`, then call one function."
+        },
+        {
+          "kind": "compare",
+          "heading": "Your own canvas code vs Chart.js",
+          "left": {
+            "label": "Hand-drawn (above)",
+            "code": "Object.entries(marks).forEach(([n, v], i) => {\n  const h = (v / 100) * 140;\n  ctx.fillRect(30 + i * 75, 170 - h, 50, h);\n  ctx.fillText(n, 55 + i * 75, 188);\n});\n// + axis, labels, colours...",
+            "note": "Full control, no download. Tooltips and legends are up to you."
+          },
+          "right": {
+            "label": "With Chart.js (needs the library loaded)",
+            "code": "new Chart(document.getElementById('chart'), {\n  type: 'bar',\n  data: {\n    labels: ['Asha', 'Ravi', 'Meera', 'Kabir'],\n    datasets: [{ label: 'Marks', data: [92, 75, 60, 85] }]\n  }\n});",
+            "note": "A few lines and you get axes, tooltips, a legend and animation. Change type to 'line' or 'pie' for other charts."
+          }
+        },
+        {
+          "kind": "table",
+          "heading": "Popular chart libraries",
+          "columns": [
+            "Library",
+            "Draws with",
+            "Good for"
+          ],
+          "rows": [
+            [
+              "Chart.js",
+              "canvas",
+              "quick, good-looking standard charts; great first library"
+            ],
+            [
+              "D3.js",
+              "SVG",
+              "fully custom, unusual visualisations; steep learning curve"
+            ],
+            [
+              "Apache ECharts",
+              "canvas or SVG",
+              "big dashboards, maps, lots of data"
+            ],
+            [
+              "Plotly",
+              "SVG / WebGL",
+              "scientific and 3D charts"
+            ],
+            [
+              "Google Charts",
+              "SVG",
+              "simple charts loaded from Google"
+            ]
+          ]
+        },
+        {
+          "kind": "note",
+          "tone": "tip",
+          "text": "The examples here draw their own charts because a library would have to be downloaded from the internet, and these examples run offline. In a real project, start with Chart.js, and reach for D3 only when you need something no ready-made chart offers."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "Pie charts are famous among designers for being hard to read: people are bad at comparing angles. If the slices are close in size, a bar chart tells the story better."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "ctx.fillRect(x, base, barW, h); // bars hang downward",
+          "right": "ctx.fillRect(x, base - h, barW, h);",
+          "why": "Canvas y grows downward, so a rectangle drawn from the baseline hangs below it. Start the bar h pixels higher so it stands on the axis."
+        },
+        {
+          "wrong": "// Each vote adds another layer of bars\nfunction vote() { votes.idli++; drawBars(); }",
+          "right": "function vote() {\n  votes.idli++;\n  ctx.clearRect(0, 0, canvas.width, canvas.height);\n  drawBars();\n}",
+          "why": "Canvas keeps old pixels. Clear it before redrawing or the new chart is painted on top of the old one."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Marks are out of 100 and the tallest bar can be 200 px. How tall is the bar for 60 marks?",
+          "options": [
+            "60 px",
+            "100 px",
+            "120 px",
+            "160 px"
+          ],
+          "answer": 2,
+          "explain": "height = (60 / 100) × 200 = 120 px. Scale every value by the same factor."
+        },
+        {
+          "question": "Why would you use a chart library instead of your own canvas code?",
+          "options": [
+            "Canvas can't draw rectangles",
+            "It handles axes, tooltips, legends, animation and many chart types for you",
+            "Libraries work without JavaScript",
+            "Libraries make the page load faster"
+          ],
+          "answer": 1,
+          "explain": "The bars are easy; the polish around them is a lot of work. A library gives you that polish ready-made, at the cost of an extra download."
+        }
+      ],
+      "tryIt": {
+        "task": "Add a fifth student, Priya: 98. Then draw a dashed target line at 80 marks across the chart (ctx.setLineDash([6, 4]) before stroking).",
+        "html": "<canvas id=\"chart\" width=\"400\" height=\"200\"></canvas>",
+        "css": "canvas { border: 1px solid #eee; border-radius: 8px; }",
+        "js": "const marks = { Asha: 92, Ravi: 75, Meera: 60, Kabir: 85 };\nconst ctx = document.getElementById('chart').getContext('2d');\nconst base = 170, maxH = 140;\nctx.font = '12px system-ui';\nctx.textAlign = 'center';\n\nObject.entries(marks).forEach(([name, value], i) => {\n  const h = (value / 100) * maxH;\n  const x = 30 + i * 75;\n  ctx.fillStyle = '#7c5cff';\n  ctx.fillRect(x, base - h, 50, h);\n  ctx.fillStyle = '#2a2440';\n  ctx.fillText(name, x + 25, base + 18);\n});"
+      },
+      "remember": "A bar chart is just value-sized rectangles; draw your own for simple jobs, use a library for polish.",
+      "related": [
+        "js-canvas",
+        "js-json-fetch"
+      ]
+    }
+  ]
+}

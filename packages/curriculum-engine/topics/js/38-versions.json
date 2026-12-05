@@ -1,0 +1,656 @@
+{
+  "subject": "js",
+  "id": "js-versions",
+  "title": "JS Versions and History",
+  "order": 38,
+  "blurb": "From a 10-day experiment in 1995 to a yearly upgrade: how JavaScript grew up.",
+  "topics": [
+    {
+      "id": "js-history",
+      "title": "JavaScript history and versions",
+      "covers": [
+        "JS History",
+        "JS Versions"
+      ],
+      "level": "beginner",
+      "minutes": 10,
+      "intro": "JavaScript was created in 1995 to make web pages a little interactive. Today it runs websites, servers, phone apps and even robots. Its official rulebook is called ECMAScript (ES for short), and each new edition adds features. Since 2015 a new edition has come out every year, named after its year: ES2015, ES2016 and so on.",
+      "analogy": {
+        "icon": "📱",
+        "title": "Phone software updates",
+        "text": "Your phone gets an update every year: new features, the old apps still work. JavaScript is the same. Each yearly ECMAScript edition adds tools, but old code keeps running, because breaking the web is not allowed. Browsers then install those updates for everyone."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "The JavaScript timeline",
+          "html": "<div class='tl'><div class='ev'><b>1995</b><i class='dot p'></i><span>Brendan Eich builds it in 10 days at Netscape</span></div><div class='ev'><b>1997</b><i class='dot p'></i><span>ES1: the first official standard</span></div><div class='ev'><b>1999</b><i class='dot p'></i><span>ES3: regular expressions, try/catch</span></div><div class='ev dim'><b>2008</b><i class='dot x'></i><span>ES4 abandoned: too big a change</span></div><div class='ev'><b>2009</b><i class='dot t'></i><span>ES5: strict mode, JSON, forEach/map/filter</span></div><div class='ev big'><b>2015</b><i class='dot a'></i><span>ES6 / ES2015: let, const, arrows, classes, modules, promises</span></div><div class='ev'><b>2016-24</b><i class='dot t'></i><span>Yearly: async/await, ?., ??, at(), toSorted, groupBy...</span></div><div class='ev'><b>2025</b><i class='dot k'></i><span>Iterator helpers, Set methods, RegExp.escape</span></div><div class='ev'><b>now</b><i class='dot k'></i><span>Temporal arriving in browsers, and more every year</span></div></div>",
+          "css": "body{margin:0;font:14px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.tl{position:relative;display:flex;flex-direction:column;gap:7px;padding-left:4px}.tl:before{content:'';position:absolute;left:79px;top:6px;bottom:6px;width:4px;background:linear-gradient(#7c5cff,#22c3a6,#ff6b8b);border-radius:4px}.ev{display:flex;align-items:center;gap:12px;font-size:13px}.ev b{width:62px;text-align:right;font:700 13px ui-monospace,monospace;color:#5b3fd6}.dot{width:14px;height:14px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px #ccc;z-index:1;flex:none}.p{background:#7c5cff}.t{background:#22c3a6}.a{background:#ffb547;width:20px;height:20px}.k{background:#ff6b8b}.x{background:#bbb}.ev span{background:#fff;border-radius:8px;padding:4px 10px}.big span{background:#fff4d6;font-weight:700}.dim{opacity:.55}",
+          "caption": "Slow and steady until 2009, a giant leap in 2015, and a new edition every year since.",
+          "height": 340
+        },
+        {
+          "kind": "text",
+          "heading": "Why it is called JavaScript (and ECMAScript)",
+          "body": "In 1995, Netscape asked Brendan Eich to build a small scripting language for its browser. He made the first version in about ten days. It was called Mocha, then LiveScript, and finally **JavaScript**, mostly because the Java language was very fashionable at the time. Apart from the name, the two languages have little in common.\n\nTo stop every browser inventing its own version, the language was handed to a standards group called Ecma International in 1996. The official standard is named **ECMAScript**. JavaScript is the language you write; ECMAScript is its rulebook.\n\nToday a committee called TC39 (people from browser makers, companies and the community) decides on new features. Ideas go through stages 0 to 4, and anything that reaches stage 4 joins the next yearly edition."
+        },
+        {
+          "kind": "table",
+          "heading": "Headline features of each edition",
+          "columns": [
+            "Edition",
+            "Year",
+            "Headline features"
+          ],
+          "rows": [
+            [
+              "ES1, ES2",
+              "1997, 1998",
+              "the first standard, small tidy-ups"
+            ],
+            [
+              "ES3",
+              "1999",
+              "regular expressions, try/catch, switch improvements"
+            ],
+            [
+              "ES5",
+              "2009",
+              "strict mode, JSON, Array forEach/map/filter/reduce, Object.keys"
+            ],
+            [
+              "ES6 / ES2015",
+              "2015",
+              "let/const, arrow functions, classes, modules, promises, template strings, Map/Set"
+            ],
+            [
+              "ES2016",
+              "2016",
+              "array.includes(), the ** power operator"
+            ],
+            [
+              "ES2017",
+              "2017",
+              "async/await, Object.entries/values, padStart"
+            ],
+            [
+              "ES2018",
+              "2018",
+              "object spread, Promise.finally, named regex groups, lookbehind"
+            ],
+            [
+              "ES2019",
+              "2019",
+              "flat, flatMap, Object.fromEntries, catch without (e)"
+            ],
+            [
+              "ES2020",
+              "2020",
+              "?. optional chaining, ?? nullish, BigInt, Promise.allSettled, import()"
+            ],
+            [
+              "ES2021",
+              "2021",
+              "replaceAll, Promise.any, ??= ||= &&=, numeric separators 1_000_000"
+            ],
+            [
+              "ES2022",
+              "2022",
+              "class fields and #private, top-level await, at(), Object.hasOwn"
+            ],
+            [
+              "ES2023",
+              "2023",
+              "toSorted, toReversed, toSpliced, with, findLast"
+            ],
+            [
+              "ES2024",
+              "2024",
+              "Object.groupBy, Map.groupBy, Promise.withResolvers, regex v flag"
+            ],
+            [
+              "ES2025",
+              "2025",
+              "Iterator helpers, Set union/intersection..., RegExp.escape, Promise.try, Float16Array"
+            ]
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "Which features does this browser have?",
+          "js": "const checks = [\n  ['ES5 (2009)    Array map', () => typeof [].map === 'function'],\n  ['ES2015        Map and Set', () => typeof Map === 'function' && typeof Set === 'function'],\n  ['ES2016        includes', () => typeof [].includes === 'function'],\n  ['ES2019        flat', () => typeof [].flat === 'function'],\n  ['ES2022        at', () => typeof [].at === 'function'],\n  ['ES2023        toSorted', () => typeof [].toSorted === 'function'],\n  ['ES2024        Object.groupBy', () => typeof Object.groupBy === 'function'],\n  ['ES2025        Set union', () => typeof new Set().union === 'function'],\n  ['Newer         Temporal', () => typeof Temporal !== 'undefined'],\n];\n\nfor (const [name, test] of checks) {\n  console.log(test() ? '✓' : '✗', name);\n}",
+          "explain": "This is feature detection: instead of asking \"which version is this browser?\", ask \"does this exact feature exist?\". It is how real sites decide whether they need a fallback. Your list depends on the browser you are using.",
+          "notes": [
+            {
+              "line": 2,
+              "text": "Does arrays have a map method?"
+            },
+            {
+              "line": 10,
+              "text": "The newest: may be ✗ in some browsers"
+            },
+            {
+              "line": 14,
+              "text": "Run each check"
+            }
+          ]
+        },
+        {
+          "kind": "steps",
+          "heading": "How a new feature reaches you",
+          "items": [
+            {
+              "label": "Stage 0-1: an idea",
+              "detail": "Someone proposes a feature and explains the problem it solves."
+            },
+            {
+              "label": "Stage 2: a draft",
+              "detail": "The committee agrees on the shape and starts writing exact rules."
+            },
+            {
+              "label": "Stage 3: ready to build",
+              "detail": "Browsers implement it and developers try it."
+            },
+            {
+              "label": "Stage 4: finished",
+              "detail": "It is added to the next yearly ECMAScript edition."
+            },
+            {
+              "label": "In your browser",
+              "detail": "Browsers update automatically, so most users get it within months."
+            }
+          ]
+        },
+        {
+          "kind": "note",
+          "tone": "tip",
+          "text": "You do not need to remember which year each feature arrived. Check a feature on caniuse.com or MDN, and use feature detection in code. What matters is knowing the modern features exist."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "The first version of JavaScript was written in about ten days. Some of its quirks (like typeof null being \"object\") come from those ten days, and can never be fixed, because millions of websites now depend on them."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "// 'JavaScript is just a small version of Java'",
+          "right": "// JavaScript and Java are different languages.\n// The name was a 1995 marketing choice.",
+          "why": "They have different designs, different uses and different rules. Like car and carpet: similar start, different things."
+        },
+        {
+          "wrong": "if (browserIsChrome) { useNewFeature(); }",
+          "right": "if (typeof Object.groupBy === 'function') {\n  useNewFeature();\n}",
+          "why": "Check for the feature itself, not the browser name. Browsers and versions change; feature checks stay correct."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "What is ECMAScript?",
+          "options": [
+            "A different language",
+            "The official standard that JavaScript follows",
+            "A JavaScript library",
+            "An old browser"
+          ],
+          "answer": 1,
+          "explain": "ECMAScript is the specification; JavaScript is the language built from it."
+        },
+        {
+          "question": "How often does a new ECMAScript edition come out today?",
+          "options": [
+            "Every 10 years",
+            "Every year",
+            "Every month",
+            "Never any more"
+          ],
+          "answer": 1,
+          "explain": "Since ES2015, a new edition arrives every year."
+        },
+        {
+          "question": "Which edition brought let, const, arrow functions and classes?",
+          "options": [
+            "ES3",
+            "ES5",
+            "ES2015 (ES6)",
+            "ES2020"
+          ],
+          "answer": 2,
+          "explain": "ES2015, also called ES6, was the biggest update in the language's history."
+        }
+      ],
+      "tryIt": {
+        "task": "Add three more feature checks to the list: Promise.withResolvers (ES2024), String replaceAll (ES2021), and Array findLast (ES2023).",
+        "js": "const checks = [\n  ['ES2017 padStart', () => typeof ''.padStart === 'function'],\n  ['ES2020 BigInt', () => typeof BigInt === 'function'],\n];\n\nfor (const [name, test] of checks) {\n  console.log(test() ? '✓' : '✗', name);\n}"
+      },
+      "remember": "JavaScript follows the ECMAScript standard: ES5 in 2009, the big ES6 in 2015, and a new edition every year since.",
+      "related": [
+        "js-es5",
+        "js-es6"
+      ]
+    },
+    {
+      "id": "js-es5",
+      "title": "ES5 (2009): JavaScript grows up",
+      "covers": [
+        "JS 2009 (ES5)"
+      ],
+      "level": "beginner",
+      "minutes": 9,
+      "intro": "ES5 arrived in 2009 after ten quiet years. It did not change how JavaScript looks, but it added tools that everyone still uses daily: strict mode to catch silent mistakes, built-in JSON, and the array methods forEach, map, filter and reduce. If you have used any of those, you have used ES5.",
+      "analogy": {
+        "icon": "🧰",
+        "title": "Adding a proper toolbox to the workshop",
+        "text": "Before ES5, every JavaScript workshop had to build its own tools: a loop for mapping, a library for JSON. ES5 hung a standard toolbox on the wall so everyone had the same reliable tools, no assembly required."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "What ES5 added",
+          "html": "<div class='g'><div class='c'><b>'use strict'</b><span>catch silent mistakes</span></div><div class='c'><b>JSON</b><span>parse and stringify built in</span></div><div class='c'><b>forEach map filter</b><span>reduce some every indexOf</span></div><div class='c'><b>Array.isArray</b><span>a reliable array check</span></div><div class='c'><b>Object.keys</b><span>create, freeze, defineProperty</span></div><div class='c'><b>get / set</b><span>getters and setters</span></div><div class='c'><b>trim()</b><span>strip spaces from strings</span></div><div class='c'><b>bind()</b><span>fix what this means</span></div></div>",
+          "css": "body{margin:0;font:14px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.g{display:grid;grid-template-columns:repeat(4,150px);gap:10px}.c{background:#fff;border-radius:12px;padding:12px 10px;text-align:center;border-bottom:5px solid #22c3a6;display:flex;flex-direction:column;gap:4px}.c:nth-child(odd){border-color:#7c5cff}.c b{font:700 13px ui-monospace,monospace}.c span{font-size:11px;color:#666}",
+          "caption": "Small, practical additions that made JavaScript a real everyday language.",
+          "height": 210
+        },
+        {
+          "kind": "example",
+          "heading": "Strict mode catches silent mistakes",
+          "js": "function sloppy() {\n  scoree = 10;          // typo: quietly creates a global!\n  return typeof scoree;\n}\nconsole.log('Sloppy:', sloppy());\n\nfunction strict() {\n  'use strict';\n  try {\n    totall = 10;        // typo: now an error\n  } catch (e) {\n    console.log('Strict caught it:', e.message);\n  }\n}\nstrict();",
+          "explain": "The string 'use strict' at the top of a file or function switches on strict mode. A misspelled variable then throws an error instead of silently creating a global. Modules and classes are strict automatically, so in modern code you get this for free.",
+          "notes": [
+            {
+              "line": 2,
+              "text": "Without strict mode: a hidden global variable"
+            },
+            {
+              "line": 8,
+              "text": "Switch strict mode on for this function"
+            },
+            {
+              "line": 10,
+              "text": "ReferenceError: caught straight away"
+            }
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "JSON and the array methods",
+          "js": "const student = { name: 'Asha', marks: [92, 85, 78] };\n\nconst text = JSON.stringify(student);\nconsole.log(text, typeof text);\nconsole.log(JSON.parse(text).name);\n\nconst marks = student.marks;\nconsole.log(marks.map(function (m) { return m + 5; }));\nconsole.log(marks.filter(function (m) { return m > 80; }));\nconsole.log(marks.reduce(function (a, b) { return a + b; }, 0));\nconsole.log(Array.isArray(marks), Object.keys(student));\nconsole.log('  padded  '.trim() + '!');",
+          "explain": "Before ES5 you needed a library to read and write JSON, and you wrote loops by hand. Notice the ES5-style function () { return ... } callbacks: arrow functions only came in ES2015.",
+          "notes": [
+            {
+              "line": 3,
+              "text": "Object → text"
+            },
+            {
+              "line": 5,
+              "text": "Text → object"
+            },
+            {
+              "line": 8,
+              "text": "The ES5 way to write a callback"
+            },
+            {
+              "line": 12,
+              "text": "Remove spaces at both ends"
+            }
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "Object tools: freeze, getters, defineProperty",
+          "js": "'use strict';\nconst settings = Object.freeze({ theme: 'dark' });\ntry {\n  settings.theme = 'light';\n} catch (e) {\n  console.log('Frozen:', e.constructor.name);\n}\n\nconst box = {\n  width: 4,\n  height: 5,\n  get area() { return this.width * this.height; },\n};\nconsole.log('Area:', box.area);\n\nObject.defineProperty(box, 'id', { value: 7, enumerable: false });\nconsole.log(box.id, Object.keys(box));",
+          "explain": "Object.freeze stops an object being changed. A getter (get area) looks like a normal property but runs a function. defineProperty gives fine control, here making a hidden property that Object.keys does not list.",
+          "notes": [
+            {
+              "line": 2,
+              "text": "No more changes allowed"
+            },
+            {
+              "line": 12,
+              "text": "Calculated every time you read it"
+            },
+            {
+              "line": 16,
+              "text": "Hidden from Object.keys"
+            }
+          ]
+        },
+        {
+          "kind": "table",
+          "heading": "ES5 features at a glance",
+          "columns": [
+            "Feature",
+            "Example"
+          ],
+          "rows": [
+            [
+              "Strict mode",
+              "'use strict';"
+            ],
+            [
+              "JSON",
+              "JSON.parse(text), JSON.stringify(obj)"
+            ],
+            [
+              "Array iteration",
+              "forEach, map, filter, reduce, reduceRight, some, every"
+            ],
+            [
+              "Array search",
+              "indexOf, lastIndexOf, Array.isArray"
+            ],
+            [
+              "Object tools",
+              "Object.keys, create, defineProperty, freeze, seal, getPrototypeOf"
+            ],
+            [
+              "Getters and setters",
+              "get total() { }, set total(v) { }"
+            ],
+            [
+              "String",
+              "'  hi '.trim(), 'abc'[0] (bracket access)"
+            ],
+            [
+              "Functions",
+              "fn.bind(obj)"
+            ],
+            [
+              "Date",
+              "Date.now(), date.toISOString()"
+            ],
+            [
+              "Trailing commas in objects",
+              "{ a: 1, b: 2, }"
+            ]
+          ]
+        },
+        {
+          "kind": "note",
+          "tone": "tip",
+          "text": "ES5 is supported by every browser still in use, even very old ones. For years, tools translated modern code back to ES5 so it would run everywhere. Today that is rarely needed."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "ES5 came ten years after ES3. There was supposed to be an ES4 in between, but it was so ambitious that the committee could not agree, and it was abandoned. JavaScript skipped a number, like a building with no 13th floor."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "function f() {\n  count = 1; // forgot let\n}",
+          "right": "'use strict';\nfunction f() {\n  let count = 1;\n}",
+          "why": "Without strict mode, a missing declaration silently creates a global variable. Strict mode (or a module) turns it into an error you can fix."
+        },
+        {
+          "wrong": "const data = '{name: \"Asha\"}';\nJSON.parse(data); // SyntaxError",
+          "right": "const data = '{\"name\": \"Asha\"}';\nJSON.parse(data);",
+          "why": "JSON is stricter than JavaScript objects: keys must be in double quotes."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "What does \"use strict\" do?",
+          "options": [
+            "Makes code run faster",
+            "Turns silent mistakes into errors",
+            "Enables ES6",
+            "Stops all errors"
+          ],
+          "answer": 1,
+          "explain": "Strict mode throws errors for things like undeclared variables instead of ignoring them."
+        },
+        {
+          "question": "Which of these came with ES5?",
+          "options": [
+            "Arrow functions",
+            "JSON.parse",
+            "let and const",
+            "Classes"
+          ],
+          "answer": 1,
+          "explain": "JSON became built in with ES5. The others arrived in ES2015."
+        },
+        {
+          "question": "What does this print?",
+          "code": "const s = Object.freeze({ theme: 'dark' });\ns.theme = 'light';\nconsole.log(s.theme);",
+          "options": [
+            "dark",
+            "light",
+            "undefined",
+            "An error"
+          ],
+          "answer": 0,
+          "explain": "A frozen object ignores changes (and in strict mode throws). The theme stays dark."
+        }
+      ],
+      "tryIt": {
+        "task": "Rewrite this ES5 code in modern style: const instead of var, arrow functions instead of function callbacks, and a template string.",
+        "js": "var prices = [120, 80, 45];\nvar doubled = prices.map(function (p) {\n  return p * 2;\n});\nvar total = doubled.reduce(function (a, b) {\n  return a + b;\n}, 0);\nconsole.log('Total: ' + total);"
+      },
+      "remember": "ES5 (2009) gave us strict mode, JSON and the array methods we still use every day.",
+      "related": [
+        "js-history",
+        "js-es6"
+      ]
+    },
+    {
+      "id": "js-es6",
+      "title": "ES6 / ES2015: the big upgrade",
+      "covers": [
+        "JS 2015 (ES6)"
+      ],
+      "level": "beginner",
+      "minutes": 12,
+      "intro": "ES2015, usually called ES6, was the biggest change JavaScript has ever had. It gave us let and const, arrow functions, template strings, destructuring, default parameters, the spread operator, classes, modules, promises, Map and Set, and for...of. Almost all modern JavaScript you read uses these every few lines.",
+      "analogy": {
+        "icon": "🏠",
+        "title": "Renovating the whole house",
+        "text": "ES5 added shelves to the house. ES6 renovated it: new kitchen, new wiring, bigger windows. The old rooms are still there and still work (old code runs fine), but everyone moved into the new ones because they are so much nicer to live in."
+      },
+      "sections": [
+        {
+          "kind": "compare",
+          "heading": "Before and after ES6",
+          "left": {
+            "label": "ES5",
+            "code": "var name = 'Asha';\nvar marks = [92, 85];\nvar first = marks[0];\nfunction greet(n) {\n  n = n || 'friend';\n  return 'Hi ' + n + '!';\n}\nvar doubled = marks.map(function (m) {\n  return m * 2;\n});",
+            "note": "var everywhere, string glue, manual defaults, long callbacks."
+          },
+          "right": {
+            "label": "ES6",
+            "code": "const name = 'Asha';\nconst marks = [92, 85];\nconst [first] = marks;\nfunction greet(n = 'friend') {\n  return `Hi ${n}!`;\n}\nconst doubled = marks.map((m) => m * 2);",
+            "note": "const, destructuring, default parameters, template strings, arrow functions."
+          }
+        },
+        {
+          "kind": "visual",
+          "heading": "The ES6 toolbox",
+          "html": "<div class='g'><div class='c a'><b>let / const</b><span>block-scoped variables</span></div><div class='c a'><b>=&gt;</b><span>arrow functions</span></div><div class='c a'><b>`${ }`</b><span>template strings</span></div><div class='c b'><b>{ a } = obj</b><span>destructuring</span></div><div class='c b'><b>...</b><span>spread and rest</span></div><div class='c b'><b>f(x = 1)</b><span>default parameters</span></div><div class='c d'><b>class</b><span>classes and extends</span></div><div class='c d'><b>import / export</b><span>modules</span></div><div class='c d'><b>Promise</b><span>async made sane</span></div><div class='c e'><b>Map / Set</b><span>new collections</span></div><div class='c e'><b>for...of</b><span>iterators, generators</span></div><div class='c e'><b>Symbol</b><span>unique keys</span></div></div>",
+          "css": "body{margin:0;font:14px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.g{display:grid;grid-template-columns:repeat(4,140px);gap:8px}.c{background:#fff;border-radius:12px;padding:10px;text-align:center;border-left:5px solid;display:flex;flex-direction:column;gap:4px}.c b{font:700 14px ui-monospace,monospace}.c span{font-size:11px;color:#666}.a{border-color:#7c5cff}.b{border-color:#22c3a6}.d{border-color:#ffb547}.e{border-color:#ff6b8b}",
+          "caption": "Twelve big features in one edition. Each has its own topic in this library.",
+          "height": 240
+        },
+        {
+          "kind": "example",
+          "heading": "Variables, arrows, templates, destructuring",
+          "js": "const student = { name: 'Ravi', city: 'Pune', marks: [88, 92, 79] };\n\nconst { name, city } = student;          // object destructuring\nconst [best, ...others] = student.marks; // array destructuring + rest\nconsole.log(name, city, best, others);\n\nconst average = (list) => list.reduce((a, b) => a + b, 0) / list.length;\nconsole.log(`${name} from ${city} averages ${average(student.marks).toFixed(1)}`);\n\nconst more = [...student.marks, 95];     // spread\nconsole.log(Math.max(...more));\n\nfor (let i = 0; i < 2; i++) { /* i only exists in here */ }\nconsole.log(typeof i);",
+          "explain": "Destructuring unpacks values into variables in one line. Arrow functions are short functions. Template strings use backticks and ${ } to drop values into text. Spread (...) unpacks an array; rest (...) collects the leftovers. let lives only inside its block.",
+          "notes": [
+            {
+              "line": 3,
+              "text": "Pull properties out by name"
+            },
+            {
+              "line": 4,
+              "text": "Rest: everything after the first"
+            },
+            {
+              "line": 7,
+              "text": "Arrow function"
+            },
+            {
+              "line": 8,
+              "text": "Template string"
+            },
+            {
+              "line": 14,
+              "text": "'undefined': let stays inside the loop"
+            }
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "Classes, Map and Set, and promises",
+          "js": "class Player {\n  constructor(name, runs = 0) {\n    this.name = name;\n    this.runs = runs;\n  }\n  hit(n) {\n    this.runs += n;\n    return this;\n  }\n}\nconst p = new Player('Priya').hit(4).hit(6);\nconsole.log(p.name, p.runs);\n\nconst seen = new Set(['a', 'b', 'a']);\nconst ages = new Map([['Asha', 14]]);\nconsole.log(seen.size, ages.get('Asha'));\n\nconst wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));\nwait(100).then(() => console.log('Promise done after 100 ms'));\nconsole.log('This prints first');",
+          "explain": "class gives a clean way to make many similar objects. Map and Set are proper collections. A Promise represents a result that arrives later; then runs when it is ready, which is why \"This prints first\" really does print first.",
+          "notes": [
+            {
+              "line": 1,
+              "text": "A blueprint for player objects"
+            },
+            {
+              "line": 2,
+              "text": "Default parameter"
+            },
+            {
+              "line": 14,
+              "text": "ES6 collections"
+            },
+            {
+              "line": 18,
+              "text": "A value that arrives later"
+            }
+          ]
+        },
+        {
+          "kind": "table",
+          "heading": "ES6 features and where to learn more",
+          "columns": [
+            "Feature",
+            "Example"
+          ],
+          "rows": [
+            [
+              "let and const",
+              "const max = 10; let count = 0;"
+            ],
+            [
+              "Arrow functions",
+              "(a, b) => a + b"
+            ],
+            [
+              "Template literals",
+              "`Hello ${name}`"
+            ],
+            [
+              "Destructuring",
+              "const { a, b } = obj; const [x, y] = arr;"
+            ],
+            [
+              "Default parameters",
+              "function f(x = 1) { }"
+            ],
+            [
+              "Spread and rest",
+              "[...arr]  f(...args)  function f(...all) { }"
+            ],
+            [
+              "Classes",
+              "class Dog extends Animal { }"
+            ],
+            [
+              "Modules",
+              "import { add } from './math.js'; export function add() { }"
+            ],
+            [
+              "Promises",
+              "fetch(url).then((res) => res.json())"
+            ],
+            [
+              "Map, Set, WeakMap, WeakSet",
+              "new Map(), new Set()"
+            ],
+            [
+              "Iterators, for...of, generators",
+              "for (const x of list) { }  function* gen() { }"
+            ],
+            [
+              "New methods",
+              "Array.from, find, findIndex, Object.assign, String includes/startsWith/repeat, Number.isInteger"
+            ]
+          ]
+        },
+        {
+          "kind": "note",
+          "tone": "tip",
+          "text": "Learn the ES6 features first, before anything newer. They appear on almost every line of modern code, in tutorials, in libraries and in job interviews."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "ES6 took six years to finish and was so big that the committee decided never to do it that way again. That is why we now get smaller editions every year instead of one giant one per decade."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "const total = 0;\ntotal = total + 5; // TypeError",
+          "right": "let total = 0;\ntotal = total + 5;",
+          "why": "const cannot be reassigned. Use let for values that change."
+        },
+        {
+          "wrong": "const msg = 'Hello ${name}';\n// prints the ${name} literally",
+          "right": "const msg = `Hello ${name}`;",
+          "why": "Template strings need backticks. Inside normal quotes, ${ } is just text."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Which is NOT an ES6 feature?",
+          "options": [
+            "Arrow functions",
+            "Classes",
+            "async/await",
+            "Template literals"
+          ],
+          "answer": 2,
+          "explain": "async/await came later, in ES2017. The rest are ES2015."
+        },
+        {
+          "question": "What does this print?",
+          "code": "const [a, ...rest] = [1, 2, 3];\nconsole.log(a, rest);",
+          "options": [
+            "1 [2, 3]",
+            "1 2",
+            "[1] [2, 3]",
+            "1 3"
+          ],
+          "answer": 0,
+          "explain": "a takes the first value; rest collects the others into an array."
+        },
+        {
+          "question": "Which quote marks make a template string?",
+          "options": [
+            "'single'",
+            "\"double\"",
+            "`backticks`",
+            "any of them"
+          ],
+          "answer": 2,
+          "explain": "Only backticks support ${ } inside the text."
+        }
+      ],
+      "tryIt": {
+        "task": "Use destructuring to pull out title and author, write an arrow function that returns a sentence using a template string, and give pages a default of 100.",
+        "js": "const book = { title: 'Wings of Fire', author: 'A. P. J. Abdul Kalam' };\n\nvar describe = function (b) {\n  return b.title + ' by ' + b.author;\n};\n\nconsole.log(describe(book));"
+      },
+      "remember": "ES6 gave us let/const, arrows, template strings, destructuring, spread, classes, modules and promises.",
+      "related": [
+        "js-history",
+        "js-es5",
+        "js-maps"
+      ]
+    }
+  ]
+}

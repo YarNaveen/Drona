@@ -1,0 +1,522 @@
+{
+  "subject": "js",
+  "id": "js-data-types-chapter",
+  "title": "JS Data Types",
+  "order": 14,
+  "blurb": "Every value in JavaScript has a type. Know the eight, and half of JavaScript's surprises stop being surprises.",
+  "topics": [
+    {
+      "id": "js-data-types",
+      "title": "Data types: primitives and objects",
+      "covers": [
+        "JS Data Types",
+        "JS Primitive Data",
+        "JS Object Types"
+      ],
+      "level": "beginner",
+      "minutes": 10,
+      "day": 16,
+      "intro": "Every value in JavaScript belongs to a type: a number, some text, true or false, and so on. There are eight types in all. Seven are small, simple \"primitives\", and the eighth, object, is the big container that holds everything else, including arrays and functions.",
+      "analogy": {
+        "icon": "🍱",
+        "title": "Single sweets versus a tiffin box",
+        "text": "A primitive is like one laddoo: a single thing, it is what it is, and you can't change it, only swap it for another laddoo. An object is a tiffin box: it has compartments with labels, you can open it, add rotis, take out the dal. When you give a friend your tiffin box, you hand over the same box, not a copy."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "The eight types, in two families",
+          "html": "<div class='w'><div class='fam p'><h3>7 primitives <small>one simple value each</small></h3><div class='g'><span>string<i>'Asha'</i></span><span>number<i>42</i></span><span>boolean<i>true</i></span><span>undefined<i>undefined</i></span><span>null<i>null</i></span><span>bigint<i>99n</i></span><span>symbol<i>Symbol('id')</i></span></div></div><div class='fam o'><h3>1 object type <small>a box of named things</small></h3><div class='g'><span>object<i>{ name: 'Ravi' }</i></span><span>array<i>[1, 2, 3]</i></span><span>function<i>function () {}</i></span><span>date<i>new Date()</i></span></div><p>arrays, functions and dates are all objects underneath</p></div></div>",
+          "css": "body{margin:0;font:14px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.w{display:flex;gap:14px;align-items:stretch}.fam{border-radius:14px;padding:10px 12px;background:#fff;width:270px}.p{border:3px solid #22c3a6}.o{border:3px solid #7c5cff}h3{margin:0 0 8px;font-size:15px}small{display:block;font-weight:400;color:#666;font-size:12px}.g{display:grid;grid-template-columns:1fr 1fr;gap:6px}.g span{font-weight:700;font-size:12px;padding:6px 8px;border-radius:8px}.p span{background:#ddf7f1}.o span{background:#ece6ff}.g i{display:block;font:11px ui-monospace,monospace;color:#555}p{font-size:12px;color:#7c5cff;margin:8px 0 0}",
+          "caption": "Seven kinds of single value, and one kind of container. Arrays, functions and dates are special kinds of object.",
+          "height": 260
+        },
+        {
+          "kind": "example",
+          "heading": "Meet every type",
+          "js": "let firstName = 'Asha';   // string\nlet age = 14;             // number\nlet isStudent = true;     // boolean\nlet nickname;             // undefined\nlet pet = null;           // null\nlet stars = 900719925474099312n; // bigint\nlet id = Symbol('id');    // symbol\nlet student = { firstName, age }; // object\n\nconsole.log(typeof firstName, typeof age, typeof isStudent);\nconsole.log(typeof nickname, typeof stars, typeof id);\nconsole.log(typeof student);",
+          "explain": "typeof tells you the type of any value. It prints:\n\nstring number boolean\nundefined bigint symbol\nobject\n\nWe skipped typeof pet on purpose. It says \"object\" even though null is a primitive, a famous old bug (see the typeof topic).",
+          "notes": [
+            {
+              "line": 4,
+              "text": "declared but never given a value"
+            },
+            {
+              "line": 5,
+              "text": "null = \"empty on purpose\""
+            },
+            {
+              "line": 8,
+              "text": "shorthand for { firstName: firstName, age: age }"
+            }
+          ]
+        },
+        {
+          "kind": "text",
+          "heading": "Primitives can't be changed, only replaced",
+          "body": "A primitive value is fixed. The number 5 is always 5. The string 'cat' is always 'cat'. Methods like `toUpperCase()` don't change the string, they hand you a brand new one.\n\nWhat you can change is the variable: `let word = 'cat'; word = 'dog';` puts a new value in the box. The old 'cat' itself was never touched."
+        },
+        {
+          "kind": "example",
+          "heading": "Copying: primitives copy the value, objects share the box",
+          "js": "// primitive: b gets its own copy\nlet a = 10;\nlet b = a;\nb = 20;\nconsole.log(a, b);\n\n// object: both names point at ONE tiffin box\nlet ravi = { lunch: 'rice' };\nlet meera = ravi;\nmeera.lunch = 'dosa';\nconsole.log(ravi.lunch);\n\n// two boxes that look the same are still two boxes\nconsole.log({ x: 1 } === { x: 1 });",
+          "explain": "It prints:\n\n10 20\ndosa\nfalse\n\nChanging b leaves a alone. But meera and ravi are two labels on the same object, so changing it through meera shows up through ravi too. And === on objects asks \"same box?\", not \"same contents?\".",
+          "notes": [
+            {
+              "line": 9,
+              "text": "no copy is made here"
+            },
+            {
+              "line": 14,
+              "text": "two different boxes"
+            }
+          ]
+        },
+        {
+          "kind": "compare",
+          "heading": "Primitive vs object at a glance",
+          "left": {
+            "label": "Primitive",
+            "code": "let x = 'hi';\nlet y = x;\ny = 'bye';\n// x is still 'hi'",
+            "note": "One simple value. Copied when assigned. Compared by value."
+          },
+          "right": {
+            "label": "Object",
+            "code": "let p = { v: 'hi' };\nlet q = p;\nq.v = 'bye';\n// p.v is now 'bye'",
+            "note": "A container of properties. Shared when assigned. Compared by identity."
+          }
+        },
+        {
+          "kind": "table",
+          "heading": "The types and when you meet them",
+          "columns": [
+            "Type",
+            "Example",
+            "Use it for"
+          ],
+          "rows": [
+            [
+              "string",
+              "'Hello'",
+              "text: names, messages"
+            ],
+            [
+              "number",
+              "3.14, -7, 42",
+              "counting, prices, maths"
+            ],
+            [
+              "boolean",
+              "true, false",
+              "yes/no answers"
+            ],
+            [
+              "undefined",
+              "undefined",
+              "\"no value yet\" (JavaScript sets it)"
+            ],
+            [
+              "null",
+              "null",
+              "\"empty on purpose\" (you set it)"
+            ],
+            [
+              "bigint",
+              "123n",
+              "whole numbers too big for number"
+            ],
+            [
+              "symbol",
+              "Symbol('id')",
+              "unique, hidden-ish property keys"
+            ],
+            [
+              "object",
+              "{ }, [ ], function",
+              "grouping data and behaviour"
+            ]
+          ]
+        },
+        {
+          "kind": "note",
+          "tone": "tip",
+          "text": "JavaScript is \"dynamically typed\": a variable has no fixed type, only its current value does. `let box = 5; box = 'five';` is allowed. Allowed isn't the same as wise: keep each variable to one type and your code stays easy to read."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "Even functions are objects. You can stick a property on one: `function greet() {} greet.mood = 'happy';`. Please don't do this at parties."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "let copy = original;\ncopy.name = 'Kabir'; // 'just changing my copy'",
+          "right": "let copy = { ...original };\ncopy.name = 'Kabir';",
+          "why": "Assigning an object never copies it. Both names share one object. Spread { ...original } makes a new (shallow) copy."
+        },
+        {
+          "wrong": "if (user1 === user2) // same name and age, so true?",
+          "right": "if (user1.name === user2.name && user1.age === user2.age)",
+          "why": "=== on objects checks whether they are the very same object, not whether their contents match. Compare the properties you care about."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "How many primitive types does JavaScript have?",
+          "options": [
+            "5",
+            "6",
+            "7",
+            "8"
+          ],
+          "answer": 2,
+          "explain": "string, number, boolean, undefined, null, bigint and symbol: seven. Object is the eighth type, and it is not a primitive."
+        },
+        {
+          "question": "What does this print?",
+          "code": "let a = { n: 1 };\nlet b = a;\nb.n = 2;\nconsole.log(a.n);",
+          "options": [
+            "1",
+            "2",
+            "undefined",
+            "an error"
+          ],
+          "answer": 1,
+          "explain": "a and b point at the same object, so changing b.n changes what a sees."
+        },
+        {
+          "question": "Which of these is NOT a primitive?",
+          "options": [
+            "'42'",
+            "42n",
+            "[4, 2]",
+            "null"
+          ],
+          "answer": 2,
+          "explain": "An array is an object. The others are a string, a bigint and null."
+        }
+      ],
+      "tryIt": {
+        "task": "Add one variable of each missing type (null, bigint, symbol) and log typeof for each. Then make an object copy with { ...pet } and show that changing the copy leaves the original alone.",
+        "js": "let city = 'Pune';\nlet marks = 88;\nlet passed = true;\nlet pet = { name: 'Moti' };\n\nconsole.log(typeof city, typeof marks, typeof passed, typeof pet);\n\nlet samePet = pet;\nsamePet.name = 'Tiger';\nconsole.log(pet.name); // Tiger! same object"
+      },
+      "remember": "Seven primitives hold one fixed value; objects are shared boxes of named things.",
+      "related": [
+        "js-typeof",
+        "js-symbols",
+        "js-variables",
+        "js-objects-intro"
+      ]
+    },
+    {
+      "id": "js-typeof",
+      "title": "typeof, undefined and NaN",
+      "covers": [
+        "JS typeof",
+        "JS undefined",
+        "JS NaN"
+      ],
+      "level": "beginner",
+      "minutes": 9,
+      "intro": "typeof is a question you can ask any value: \"what type are you?\". It answers with a word like \"number\" or \"string\". Two answers need special care: undefined, which means \"nothing here yet\", and NaN, a number that means \"this maths didn't work\".",
+      "analogy": {
+        "icon": "🏷️",
+        "title": "The label scanner at the station",
+        "text": "Hold any parcel under the scanner and it beeps a label: \"string\", \"number\", \"object\". Mostly it is right. But it has two quirks everyone at the station knows: it calls an empty trolley (null) an \"object\", and it calls a broken calculator result (NaN) a \"number\"."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "What typeof answers",
+          "html": "<div class='w'><div class='row'><code>typeof 'hi'</code><b>▶</b><span class='ok'>\"string\"</span></div><div class='row'><code>typeof 42</code><b>▶</b><span class='ok'>\"number\"</span></div><div class='row'><code>typeof true</code><b>▶</b><span class='ok'>\"boolean\"</span></div><div class='row'><code>typeof undefined</code><b>▶</b><span class='ok'>\"undefined\"</span></div><div class='row'><code>typeof {}</code><b>▶</b><span class='ok'>\"object\"</span></div><div class='row'><code>typeof function(){}</code><b>▶</b><span class='ok'>\"function\"</span></div><div class='row odd'><code>typeof null</code><b>▶</b><span class='bad'>\"object\" 🙃</span></div><div class='row odd'><code>typeof []</code><b>▶</b><span class='bad'>\"object\" 🙃</span></div><div class='row odd'><code>typeof NaN</code><b>▶</b><span class='bad'>\"number\" 🙃</span></div></div>",
+          "css": "body{margin:0;font:14px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.w{display:grid;gap:6px;background:#fff;padding:14px 18px;border-radius:14px;border:2px solid #e3dcff}.row{display:grid;grid-template-columns:170px 24px 150px;align-items:center}code{font:13px ui-monospace,monospace;background:#f3efff;padding:4px 8px;border-radius:6px}b{color:#7c5cff;text-align:center}span{font:700 13px ui-monospace,monospace;padding:4px 8px;border-radius:6px}.ok{background:#ddf7f1;color:#0f7c69}.bad{background:#ffe3ea;color:#c2264c}",
+          "caption": "Green answers are what you'd expect. The three pink ones are the famous surprises.",
+          "height": 330
+        },
+        {
+          "kind": "example",
+          "heading": "Asking typeof",
+          "js": "console.log(typeof 'Priya');\nconsole.log(typeof 3.5);\nconsole.log(typeof false);\nconsole.log(typeof { a: 1 });\nconsole.log(typeof [1, 2]);\nconsole.log(typeof null);\nconsole.log(typeof Math.max);\n\n// the right way to spot an array or null\nconsole.log(Array.isArray([1, 2]));\nlet x = null;\nconsole.log(x === null);",
+          "explain": "It prints string, number, boolean, object, object, object, function, then true and true.\n\ntypeof answers with a string, always lower case. Because it says \"object\" for arrays and null, use Array.isArray() for arrays and === null for null.",
+          "notes": [
+            {
+              "line": 5,
+              "text": "arrays are objects"
+            },
+            {
+              "line": 6,
+              "text": "a bug from 1995, kept forever"
+            },
+            {
+              "line": 10,
+              "text": "reliable array check"
+            }
+          ]
+        },
+        {
+          "kind": "text",
+          "heading": "undefined: \"nothing here yet\"",
+          "body": "JavaScript hands you undefined whenever something has no value:\n\n- a variable you declared but didn't fill: `let score;`\n- an object property that doesn't exist: `user.phone`\n- a function parameter nobody passed\n- a function that ends without `return`\n\nnull looks similar but means something else: you set it yourself to say \"empty on purpose\". Think of undefined as a form field nobody has touched, and null as a field where someone wrote \"none\"."
+        },
+        {
+          "kind": "example",
+          "heading": "Where undefined comes from",
+          "js": "let score;\nconsole.log(score);\n\nlet user = { name: 'Arjun' };\nconsole.log(user.phone);\n\nfunction greet(who) {\n  console.log('Hi', who);\n}\ngreet();\n\nfunction noReturn() {}\nconsole.log(noReturn());\n\nconsole.log(undefined == null, undefined === null);",
+          "explain": "It prints:\n\nundefined\nundefined\nHi undefined\nundefined\ntrue false\n\nundefined and null are loosely equal (==) but not strictly equal (===), because they are different types."
+        },
+        {
+          "kind": "text",
+          "heading": "NaN: Not a Number (that is a number)",
+          "body": "NaN shows up when a calculation can't give a real number: `'cake' * 2`, `Number('ten')`, `0 / 0`, `Math.sqrt(-1)`.\n\nTwo odd facts. typeof NaN is \"number\" (it is the number system's way of saying \"oops\"). And NaN is not equal to anything, not even itself, so `x === NaN` is always false. Use `Number.isNaN(x)` instead.\n\nNaN also spreads: any maths with NaN gives NaN. One bad input can turn a whole bill into NaN."
+        },
+        {
+          "kind": "example",
+          "heading": "Catching NaN",
+          "js": "let price = Number('fifty');\nconsole.log(price);\nconsole.log(price * 3 + 10);\nconsole.log(price === NaN);\nconsole.log(Number.isNaN(price));\n\n// older isNaN() converts first, so it is fooled\nconsole.log(isNaN('hello'), Number.isNaN('hello'));",
+          "explain": "It prints:\n\nNaN\nNaN\nfalse\ntrue\ntrue false\n\nprice === NaN is false even though price is NaN. Number.isNaN is the honest check. The old global isNaN('hello') says true because it turns 'hello' into a number first.",
+          "notes": [
+            {
+              "line": 3,
+              "text": "NaN spreads through maths"
+            },
+            {
+              "line": 4,
+              "text": "never true, not even for NaN"
+            }
+          ]
+        },
+        {
+          "kind": "table",
+          "heading": "Checks that actually work",
+          "columns": [
+            "You want to know",
+            "Use",
+            "Not"
+          ],
+          "rows": [
+            [
+              "is it a string / number / boolean?",
+              "typeof x === 'string'",
+              "-"
+            ],
+            [
+              "is it an array?",
+              "Array.isArray(x)",
+              "typeof x === 'object'"
+            ],
+            [
+              "is it null?",
+              "x === null",
+              "typeof x === 'object'"
+            ],
+            [
+              "is it undefined?",
+              "x === undefined",
+              "x == null (also catches null)"
+            ],
+            [
+              "is it NaN?",
+              "Number.isNaN(x)",
+              "x === NaN"
+            ]
+          ]
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "NaN === NaN is false. NaN is the only value in JavaScript that refuses to recognise itself in the mirror."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "if (typeof items === 'object') {\n  items.forEach(...)\n}",
+          "right": "if (Array.isArray(items)) {\n  items.forEach(...)\n}",
+          "why": "typeof says \"object\" for arrays, plain objects and null alike. Only Array.isArray tells you it is really an array."
+        },
+        {
+          "wrong": "if (total === NaN) {\n  console.log('bad input');\n}",
+          "right": "if (Number.isNaN(total)) {\n  console.log('bad input');\n}",
+          "why": "NaN is never equal to anything, itself included, so the first check is always false."
+        },
+        {
+          "wrong": "if (typeof x === Number)",
+          "right": "if (typeof x === 'number')",
+          "why": "typeof gives back a lower-case string. Compare it with a string in quotes."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "What does typeof null give?",
+          "options": [
+            "\"null\"",
+            "\"undefined\"",
+            "\"object\"",
+            "an error"
+          ],
+          "answer": 2,
+          "explain": "It says \"object\", an old bug that can't be fixed without breaking websites. Check null with x === null."
+        },
+        {
+          "question": "What does this print?",
+          "code": "let qty = Number('two');\nconsole.log(qty === NaN, Number.isNaN(qty));",
+          "options": [
+            "true true",
+            "false true",
+            "true false",
+            "false false"
+          ],
+          "answer": 1,
+          "explain": "qty is NaN, but NaN === NaN is false. Number.isNaN gives the true answer."
+        },
+        {
+          "question": "A function has no return statement. What does calling it give?",
+          "options": [
+            "null",
+            "0",
+            "undefined",
+            "''"
+          ],
+          "answer": 2,
+          "explain": "Functions without return hand back undefined."
+        }
+      ],
+      "tryIt": {
+        "task": "Write a function describe(value) that logs \"array\" for arrays, \"null\" for null, \"NaN\" for NaN, and typeof for everything else. Test it with each value in the list.",
+        "js": "function describe(value) {\n  // add checks for array, null and NaN first\n  return typeof value;\n}\n\nconst things = ['hi', 7, [1, 2], null, NaN, undefined, { a: 1 }];\nfor (const t of things) {\n  console.log(describe(t));\n}"
+      },
+      "remember": "typeof is mostly right; check arrays with Array.isArray, null with === null, and NaN with Number.isNaN.",
+      "related": [
+        "js-data-types",
+        "js-type-conversion",
+        "js-numbers"
+      ]
+    },
+    {
+      "id": "js-symbols",
+      "title": "Symbols: one-of-a-kind keys",
+      "covers": [
+        "JS Symbols"
+      ],
+      "level": "intermediate",
+      "minutes": 7,
+      "intro": "A symbol is a value that is guaranteed to be unique. No two symbols are ever equal, even if you give them the same description. Their main job is to be property keys that can never clash with anyone else's keys.",
+      "analogy": {
+        "icon": "🔑",
+        "title": "A key cut just for you",
+        "text": "Two hostel rooms can both have a sign saying \"Room key\". The signs look the same, but each key only opens its own door. Symbol('id') is like that: the description is just the sign; the key itself is one of a kind."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "Same label, different keys",
+          "html": "<div class='w'><div class='k a'>🔑 Symbol('id')<small>key #1</small></div><div class='ne'>≠</div><div class='k b'>🔑 Symbol('id')<small>key #2</small></div></div><div class='obj'><b>student object</b><div class='p'><span>name</span>'Meera'</div><div class='p s'><span>🔑 #1</span>'A-17' (your library's secret id)</div><div class='p s2'><span>🔑 #2</span>'X-99' (another library's id)</div><p>no clash: each key is unique</p></div>",
+          "css": "body{margin:0;font:14px system-ui;display:grid;place-content:center;gap:12px;height:100vh;background:#faf8ff}.w{display:flex;gap:12px;align-items:center;justify-content:center}.k{background:#fff;border:3px solid;border-radius:12px;padding:8px 12px;font:600 13px ui-monospace,monospace;text-align:center}.k small{display:block;font:11px system-ui;color:#666}.a{border-color:#7c5cff}.b{border-color:#ff6b8b}.ne{font-size:28px;color:#ff6b8b;font-weight:700}.obj{background:#fff;border:2px dashed #22c3a6;border-radius:12px;padding:10px 14px}.p{font:13px ui-monospace,monospace;padding:4px 8px;margin-top:6px;border-radius:6px;background:#f3f3f7}.p span{display:inline-block;width:80px;font-weight:700}.s{background:#ece6ff}.s2{background:#ffe3ea}p{margin:6px 0 0;font-size:12px;color:#129b84}",
+          "caption": "The description is only a label for humans. Each symbol is a separate key.",
+          "height": 280
+        },
+        {
+          "kind": "example",
+          "heading": "Making and comparing symbols",
+          "js": "const id1 = Symbol('id');\nconst id2 = Symbol('id');\n\nconsole.log(typeof id1);\nconsole.log(id1 === id2);\nconsole.log(id1.description);\nconsole.log(id1.toString());",
+          "explain": "It prints:\n\nsymbol\nfalse\nid\nSymbol(id)\n\nSame description, still not equal. There is no `new`: you just call Symbol()."
+        },
+        {
+          "kind": "example",
+          "heading": "Symbols as property keys",
+          "js": "const secretId = Symbol('secretId');\n\nconst student = {\n  name: 'Meera',\n  [secretId]: 'A-17'\n};\n\nconsole.log(student[secretId]);\nconsole.log(Object.keys(student));\nconsole.log(JSON.stringify(student));\nfor (const key in student) console.log('loop sees:', key);",
+          "explain": "It prints:\n\nA-17\n[\"name\"]\n{\"name\":\"Meera\"}\nloop sees: name\n\nUse square brackets to use a symbol as a key. Symbol keys are skipped by Object.keys, for...in and JSON.stringify, so they stay out of everyone's way.",
+          "notes": [
+            {
+              "line": 5,
+              "text": "[ ] means: use this value as the key"
+            },
+            {
+              "line": 8,
+              "text": "only code holding secretId can read it"
+            }
+          ]
+        },
+        {
+          "kind": "steps",
+          "heading": "When you would reach for a symbol",
+          "items": [
+            {
+              "label": "You add data to an object you don't own",
+              "detail": "A library tags objects with its own info. A symbol key can't overwrite a key the owner uses."
+            },
+            {
+              "label": "You want a key that loops and JSON ignore",
+              "detail": "Handy for bookkeeping data that isn't \"really\" part of the object."
+            },
+            {
+              "label": "You plug into a built-in feature",
+              "detail": "Well-known symbols like Symbol.iterator let your object work with for...of."
+            }
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "A well-known symbol: Symbol.iterator",
+          "js": "const countdown = {\n  from: 3,\n  *[Symbol.iterator]() {\n    for (let n = this.from; n > 0; n--) yield n;\n  }\n};\n\nfor (const n of countdown) console.log(n);\nconsole.log([...countdown]);",
+          "explain": "It prints 3, 2, 1 and then [3,2,1]. Giving an object a Symbol.iterator method teaches for...of and spread how to walk through it. (The * makes it a generator, covered with iterators.)"
+        },
+        {
+          "kind": "note",
+          "tone": "warn",
+          "text": "Symbols are hidden from loops, not secret. Object.getOwnPropertySymbols(obj) lists them. Don't use them to hide passwords."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "Symbol('id') === Symbol('id') is false, which makes symbols the twins who insist they are nothing alike."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "const s = new Symbol('id');",
+          "right": "const s = Symbol('id');",
+          "why": "Symbol is not a constructor. Using new throws a TypeError."
+        },
+        {
+          "wrong": "const key = Symbol('k');\nconst obj = { key: 1 };",
+          "right": "const key = Symbol('k');\nconst obj = { [key]: 1 };",
+          "why": "Without brackets, key is just the text \"key\". Square brackets use the variable's value, the symbol, as the key."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "What does Symbol('a') === Symbol('a') give?",
+          "options": [
+            "true",
+            "false",
+            "an error",
+            "\"a\""
+          ],
+          "answer": 1,
+          "explain": "Every call to Symbol() makes a brand new, unique value."
+        },
+        {
+          "question": "What does this print?",
+          "code": "const tag = Symbol('tag');\nconst box = { size: 2, [tag]: 'red' };\nconsole.log(Object.keys(box));",
+          "options": [
+            "[\"size\", \"tag\"]",
+            "[\"size\"]",
+            "[\"size\", \"red\"]",
+            "[]"
+          ],
+          "answer": 1,
+          "explain": "Object.keys skips symbol keys."
+        }
+      ],
+      "tryIt": {
+        "task": "Add a second symbol key called visits to the book object, read it back, and check that JSON.stringify still only shows title.",
+        "js": "const rating = Symbol('rating');\n\nconst book = {\n  title: 'Panchatantra',\n  [rating]: 5\n};\n\nconsole.log(book[rating]);\nconsole.log(JSON.stringify(book));"
+      },
+      "remember": "Every Symbol() is unique; use it as a [key] that can never clash.",
+      "related": [
+        "js-data-types",
+        "js-objects-intro"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,117 @@
+{
+  "subject": "css",
+  "id": "css-website-layout-chapter",
+  "title": "CSS Website Layout",
+  "order": 57,
+  "blurb": "Header, nav, content, sidebar, footer: put a whole page together.",
+  "topics": [
+    {
+      "id": "css-website-layout",
+      "title": "Building a full website layout",
+      "covers": ["CSS Website Layout"],
+      "level": "intermediate",
+      "minutes": 14,
+      "day": 5,
+      "intro": "Most websites share the same skeleton: a header at the top, a navigation bar, the main content, maybe a sidebar, and a footer at the bottom. Once you can build that skeleton with semantic HTML and CSS Grid or Flexbox, you can build almost any site.",
+      "analogy": {
+        "icon": "📰",
+        "title": "The front page of a newspaper",
+        "text": "Every newspaper has the masthead on top, section links below it, the big stories in wide columns, small boxes down the side and the small print at the bottom. Readers know where to look. A website layout gives your page the same familiar map."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "The classic page skeleton",
+          "html": "<div class='page'><div class='hd'>&lt;header&gt; logo, site name</div><div class='nv'>&lt;nav&gt; Home · Courses · About</div><div class='mn'>&lt;main&gt;<br>the content</div><div class='sd'>&lt;aside&gt;<br>extras</div><div class='ft'>&lt;footer&gt; © 2026, contact</div></div>",
+          "css": "body{margin:0;font:600 13px ui-monospace,monospace;display:grid;place-items:center;height:100vh;background:#faf8ff}.page{display:grid;grid-template-columns:2fr 1fr;grid-template-rows:44px 32px 110px 34px;gap:6px;width:400px}.page>div{border-radius:10px;display:grid;place-items:center;text-align:center}.hd{grid-column:1/-1;background:#e6dfff;color:#5a3fd6}.nv{grid-column:1/-1;background:#ffe7a8;color:#9a6200}.mn{background:#d8f6ef;color:#0f7d6a}.sd{background:#ffe3ea;color:#c42a52}.ft{grid-column:1/-1;background:#e8e8ef;color:#555}",
+          "caption": "Five semantic parts. Header, nav and footer span the full width; main and aside share the middle row.",
+          "height": 260
+        },
+        {
+          "kind": "example",
+          "heading": "The skeleton with CSS Grid",
+          "html": "<div class=\"page\">\n  <header>Asha's Kitchen</header>\n  <nav>Home · Recipes · About</nav>\n  <main>Today: masala dosa</main>\n  <aside>Popular: chai</aside>\n  <footer>© 2026 Asha</footer>\n</div>",
+          "css": ".page {\n  display: grid;\n  grid-template-columns: 3fr 1fr;\n  grid-template-areas:\n    \"header header\"\n    \"nav    nav\"\n    \"main   aside\"\n    \"footer footer\";\n  gap: 8px;\n  font-family: system-ui;\n}\nheader { grid-area: header; background: #e6dfff; }\nnav    { grid-area: nav; background: #ffe7a8; }\nmain   { grid-area: main; background: #d8f6ef; min-height: 100px; }\naside  { grid-area: aside; background: #ffe3ea; }\nfooter { grid-area: footer; background: #eee; }\n.page > * { padding: 10px; border-radius: 8px; }",
+          "explain": "grid-template-areas lets you draw the layout with words. Each element is then placed by name. Rearranging the page later means editing the picture, not the HTML.",
+          "notes": [
+            { "line": 2, "text": "header spans both columns" },
+            { "line": 4, "text": "main and aside sit side by side" }
+          ],
+          "height": 240
+        },
+        {
+          "kind": "example",
+          "heading": "Make it stack on phones",
+          "html": "<div class=\"page\">\n  <header>Ravi's Blog</header>\n  <main>Post</main>\n  <aside>About me</aside>\n  <footer>Bye!</footer>\n</div>",
+          "css": ".page { display: grid; gap: 8px; font-family: system-ui;\n  grid-template-areas: \"header\" \"main\" \"aside\" \"footer\"; }\n@media (min-width: 600px) {\n  .page { grid-template-columns: 3fr 1fr;\n    grid-template-areas: \"header header\" \"main aside\" \"footer footer\"; }\n}\nheader { grid-area: header; background: #e6dfff; }\nmain { grid-area: main; background: #d8f6ef; }\naside { grid-area: aside; background: #ffe3ea; }\nfooter { grid-area: footer; background: #eee; }\n.page > * { padding: 10px; border-radius: 8px; }",
+          "explain": "Mobile first: one column by default. When the screen is at least 600px wide, the sidebar moves up beside the main content. Same HTML, two layouts."
+        },
+        {
+          "kind": "example",
+          "heading": "A header with Flexbox",
+          "html": "<header>\n  <b>Meera.dev</b>\n  <nav>\n    <a href=\"#\">Home</a>\n    <a href=\"#\">Work</a>\n    <a href=\"#\">Contact</a>\n  </nav>\n</header>",
+          "css": "header {\n  display: flex;\n  justify-content: space-between;\n  align-items: center;\n  padding: 12px 16px;\n  background: #2b2550;\n  color: white;\n  font-family: system-ui;\n}\nnav { display: flex; gap: 14px; }\na { color: #ffb547; text-decoration: none; }",
+          "explain": "Grid lays out the page; Flexbox lines things up inside a part. Logo on the left, links on the right, all vertically centred.",
+          "notes": [
+            { "line": 2, "text": "Logo pushed left" },
+            { "line": 3, "text": "Links pushed right" }
+          ]
+        },
+        {
+          "kind": "steps",
+          "heading": "Build any layout in this order",
+          "items": [
+            { "label": "Write semantic HTML", "detail": "header, nav, main, aside, footer, section, article. No styling yet." },
+            { "label": "Style for phones first", "detail": "Everything in one column. It already works." },
+            { "label": "Lay out the page with Grid", "detail": "Columns and areas for the big parts." },
+            { "label": "Align inside parts with Flexbox", "detail": "Nav links, card rows, buttons." },
+            { "label": "Add breakpoints only when it looks stretched", "detail": "Let the content tell you where to add a media query." }
+          ]
+        },
+        {
+          "kind": "note",
+          "tone": "tip",
+          "text": "Keep the main content readable: `main { max-width: 70ch; margin-inline: auto; }` stops lines from running across a huge monitor."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "Websites in the 1990s were built from tables, spacer GIFs and hope. You get Grid and Flexbox. You're living in the golden age."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "<div class=\"header\">...</div>\n<div class=\"menu\">...</div>\n<div class=\"content\">...</div>",
+          "right": "<header>...</header>\n<nav>...</nav>\n<main>...</main>",
+          "why": "Semantic tags tell browsers, search engines and screen readers what each part is. Divs say nothing."
+        },
+        {
+          "wrong": "main { float: left; width: 75%; }\naside { float: right; width: 25%; }",
+          "right": ".page { display: grid; grid-template-columns: 3fr 1fr; }",
+          "why": "Floats were a workaround for layout and need clearfix hacks. Grid is made for exactly this job."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Which tag should hold the page's main navigation links?",
+          "options": ["<menu>", "<nav>", "<links>", "<header> only"],
+          "answer": 1,
+          "explain": "<nav> marks a block of navigation links. It can sit inside a header or on its own."
+        },
+        {
+          "question": "With grid-template-areas, how do you make the header span two columns?",
+          "options": ["\"header\"", "\"header header\"", "\"header-2\"", "grid-span: 2"],
+          "answer": 1,
+          "explain": "Repeating the name across a row makes the area cover those columns."
+        }
+      ],
+      "tryIt": {
+        "task": "Turn this into a two-column layout with the sidebar on the LEFT on wide screens, keeping one column on phones. Hint: swap the names in grid-template-areas.",
+        "html": "<div class=\"page\">\n  <header>Kabir's Cafe</header>\n  <main>Menu of the day</main>\n  <aside>Opening hours</aside>\n  <footer>See you soon</footer>\n</div>",
+        "css": ".page { display: grid; gap: 8px; font-family: system-ui;\n  grid-template-areas: \"header\" \"main\" \"aside\" \"footer\"; }\nheader { grid-area: header; background: #e6dfff; }\nmain { grid-area: main; background: #d8f6ef; min-height: 80px; }\naside { grid-area: aside; background: #ffe3ea; }\nfooter { grid-area: footer; background: #eee; }\n.page > * { padding: 10px; border-radius: 8px; }"
+      },
+      "remember": "Semantic HTML first, Grid for the page, Flexbox inside the parts, media queries last.",
+      "related": ["css-rwd-media-queries", "css-rwd-grid-view"]
+    }
+  ]
+}

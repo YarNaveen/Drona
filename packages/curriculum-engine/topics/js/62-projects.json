@@ -1,0 +1,400 @@
+{
+  "subject": "js",
+  "id": "js-projects",
+  "title": "JS Projects",
+  "order": 62,
+  "blurb": "Three small apps that use everything at once: a counter, a to-do list and a popup.",
+  "topics": [
+    {
+      "id": "js-project-counter",
+      "title": "Project: a click counter",
+      "covers": ["JS Counter"],
+      "level": "beginner",
+      "minutes": 10,
+      "intro": "A counter is a number on the screen and a few buttons that change it. It is the smallest real app you can build, and it uses the three ideas every app needs: data in a variable, events from buttons, and code that updates the page.",
+      "analogy": {
+        "icon": "🏏",
+        "title": "The scorer at a cricket match",
+        "text": "The scorer keeps the real score in a notebook. Every time a run happens (an event), they change the notebook first, then flip the big scoreboard to match. Your variable is the notebook, the paragraph on the page is the scoreboard, and a render function is the person who flips the cards."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "Every app is this loop",
+          "html": "<div class='loop'><div class='box ev'>🖱️ Click<small>an event happens</small></div><span class='arr'>▶</span><div class='box st'>count = count + 1<small>change the data</small></div><span class='arr'>▶</span><div class='box rd'>render()<small>copy data to the page</small></div><span class='arr'>▶</span><div class='box sc'><b>3</b><small>what you see</small></div></div>",
+          "css": "body{margin:0;font:14px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.loop{display:flex;align-items:center;gap:10px}.box{padding:12px 14px;border-radius:12px;text-align:center;font:600 13px ui-monospace,monospace;min-width:96px}.box small{display:block;font:12px system-ui;color:#555;margin-top:6px}.ev{background:#ffe7a8}.st{background:#e9e2ff;border:2px solid #7c5cff}.rd{background:#d8f7f0;border:2px solid #22c3a6}.sc{background:#fff;border:2px dashed #ff6b8b}.sc b{font-size:30px;color:#ff6b8b}.arr{color:#7c5cff;font-size:18px}",
+          "caption": "Event, change the data, render. Once you see this loop, you'll see it in every app.",
+          "height": 200
+        },
+        {
+          "kind": "steps",
+          "heading": "The build plan",
+          "items": [
+            { "label": "Write the HTML", "detail": "A paragraph for the number and three buttons: minus, reset, plus." },
+            { "label": "Keep the number in a variable", "detail": "let count = 0. This is the truth. The page only shows a copy." },
+            { "label": "Write a render function", "detail": "It copies count into the paragraph. One place that updates the screen." },
+            { "label": "Listen for clicks", "detail": "Each button changes count, then calls render()." },
+            { "label": "Add polish", "detail": "Colours for positive and negative, a limit so it never goes below zero, keyboard support." }
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "Step 1: one button that counts",
+          "html": "<p id='count'>0</p>\n<button id='plus'>+1</button>",
+          "css": "body { font-family: system-ui; text-align: center; }\n#count { font-size: 48px; margin: 10px; }\nbutton { font-size: 20px; padding: 6px 18px; }",
+          "js": "let count = 0;\nconst display = document.querySelector('#count');\n\ndocument.querySelector('#plus').addEventListener('click', () => {\n  count = count + 1;\n  display.textContent = count;\n  console.log('count is now', count);\n});",
+          "explain": "Click +1 a few times. The variable changes first, then we copy it into the paragraph with textContent.",
+          "notes": [
+            { "line": 1, "text": "The scoreboard: shows a copy of count" },
+            { "line": 2, "text": "The button we listen to" }
+          ],
+          "height": 200
+        },
+        {
+          "kind": "example",
+          "heading": "Step 2: the full counter",
+          "html": "<div class='counter'>\n  <p id='count'>0</p>\n  <button id='minus'>−</button>\n  <button id='reset'>Reset</button>\n  <button id='plus'>+</button>\n</div>",
+          "css": "body { font-family: system-ui; display: grid; place-items: center; }\n.counter { text-align: center; padding: 16px 24px; border-radius: 16px; background: #f3efff; }\n#count { font-size: 56px; margin: 4px 0 12px; transition: color .2s; }\nbutton { font-size: 18px; padding: 6px 14px; border-radius: 8px; border: 0; background: #7c5cff; color: white; cursor: pointer; }\n#reset { background: #888; }",
+          "js": "let count = 0;\nconst display = document.querySelector('#count');\n\nfunction render() {\n  display.textContent = count;\n  display.style.color = count > 0 ? '#129b84' : count < 0 ? '#e0446a' : '#333';\n}\n\ndocument.querySelector('#plus').addEventListener('click', () => {\n  count++;\n  render();\n});\ndocument.querySelector('#minus').addEventListener('click', () => {\n  count--;\n  render();\n});\ndocument.querySelector('#reset').addEventListener('click', () => {\n  count = 0;\n  render();\n});\n\nrender();",
+          "explain": "Three buttons, one render function. Each click only changes count; render() does all the screen work, including the colour: green above zero, pink below.",
+          "notes": [
+            { "line": 2, "text": "The number lives here on screen" },
+            { "line": 4, "text": "Reset puts count back to 0" }
+          ],
+          "height": 240
+        },
+        {
+          "kind": "text",
+          "heading": "Why a render function?",
+          "body": "You could update the paragraph inside every click handler. With three buttons that is three copies of the same screen code. Add a colour rule and now you must remember to change it in three places.\n\nWith `render()`, there is one place that turns data into pixels. Buttons only change data. When you later add a fourth button, or save the count, nothing about the screen code changes. Bigger apps (and libraries like React) are built on exactly this idea."
+        },
+        {
+          "kind": "compare",
+          "heading": "Keep the number in a variable, not in the page",
+          "left": {
+            "label": "Reading it back from the page",
+            "code": "plus.onclick = () => {\n  display.textContent = Number(display.textContent) + 1;\n};",
+            "note": "Works, but the page text is now your data. One stray space or a '5 runs' label and the maths breaks."
+          },
+          "right": {
+            "label": "Variable is the truth",
+            "code": "let count = 0;\nplus.onclick = () => {\n  count++;\n  render();\n};",
+            "note": "The page is just a display. You can format it any way you like ('5 runs') without breaking the counting."
+          }
+        },
+        {
+          "kind": "note",
+          "tone": "tip",
+          "text": "Want a limit? Change one line: count = Math.max(0, count - 1) never goes below zero. Want a step of 5? count += 5. The structure stays the same."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "Tally counters in shops, step counters in phones and the like button on every video all started life as this exact app. You just built the ancestor of the like button."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "plus.addEventListener('click', () => {\n  count + 1;\n  render();\n});",
+          "right": "plus.addEventListener('click', () => {\n  count = count + 1;\n  render();\n});",
+          "why": "count + 1 works out a new number and then throws it away. You must store it back with = (or use count++)."
+        },
+        {
+          "wrong": "plus.addEventListener('click', () => {\n  count++;\n});",
+          "right": "plus.addEventListener('click', () => {\n  count++;\n  render();\n});",
+          "why": "Changing the variable does not change the page by itself. The screen only updates when you copy the value across."
+        },
+        {
+          "wrong": "const count = 0;\ncount++;",
+          "right": "let count = 0;\ncount++;",
+          "why": "const can never be reassigned, so count++ throws a TypeError. A value that changes needs let."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "After clicking this button 3 times, what does the page show?",
+          "code": "let n = 0;\nbtn.onclick = () => {\n  n++;\n};\nout.textContent = n;",
+          "options": ["3", "0", "Nothing at all", "NaN"],
+          "answer": 1,
+          "explain": "n becomes 3, but the page was set once at the start and never updated. The textContent line must run after each change (inside the handler or in render())."
+        },
+        {
+          "question": "What is the job of render() in the counter?",
+          "options": ["Change the count", "Copy the current count onto the page", "Listen for clicks", "Reset to zero"],
+          "answer": 1,
+          "explain": "Click handlers change the data; render() is the single place that shows it."
+        }
+      ],
+      "tryIt": {
+        "task": "Add a '+5' button. Then stop the counter going below 0 (hint: Math.max). Bonus: show 'Zero!' instead of 0.",
+        "html": "<p id='count'>0</p>\n<button id='minus'>−</button>\n<button id='plus'>+</button>",
+        "css": "body { font-family: system-ui; text-align: center; }\n#count { font-size: 48px; margin: 10px; }\nbutton { font-size: 20px; padding: 6px 18px; }",
+        "js": "let count = 0;\nconst display = document.querySelector('#count');\n\nfunction render() {\n  display.textContent = count;\n}\n\ndocument.querySelector('#plus').addEventListener('click', () => {\n  count++;\n  render();\n});\ndocument.querySelector('#minus').addEventListener('click', () => {\n  count--;\n  render();\n});"
+      },
+      "remember": "Event, change the data, render: the variable is the truth, the page is the scoreboard.",
+      "related": ["js-project-todo", "js-events-listener", "js-dom-changing-html"]
+    },
+    {
+      "id": "js-project-todo",
+      "title": "Project: a to-do list",
+      "covers": ["JS To-Do List"],
+      "level": "beginner",
+      "minutes": 15,
+      "day": 26,
+      "intro": "A to-do list lets you type a task, add it, tick it off and delete it. It is the classic first real app because it uses a form, an array of objects, events and DOM building all together. Build this and you can build almost any list-shaped app: a shopping list, a cart, a playlist.",
+      "analogy": {
+        "icon": "📒",
+        "title": "Mum's shopping list on the fridge",
+        "text": "The real list is the paper (your array). When someone adds 'milk', they write it on the paper. When milk is bought, they tick it. The fridge door just shows whatever is on the paper. In code, you change the array, then redraw the list on the page from it."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "Data first, then draw",
+          "html": "<div class='w'><div class='col'><div class='h'>tasks (the array)</div><pre>[\n  { text: 'Buy milk', done: true },\n  { text: 'Call Ravi', done: false },\n  { text: 'Homework', done: false }\n]</pre></div><div class='mid'><span>render()</span><b>▶</b></div><div class='col page'><div class='h'>the page</div><div class='item done'>☑ Buy milk</div><div class='item'>☐ Call Ravi</div><div class='item'>☐ Homework</div><div class='left'>2 left</div></div></div>",
+          "css": "body{margin:0;font:14px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.w{display:flex;align-items:center;gap:14px}.col{background:#fff;border:2px solid #7c5cff;border-radius:14px;padding:10px 14px}.page{border-color:#22c3a6;min-width:150px}.h{font:700 12px system-ui;color:#7c5cff;margin-bottom:6px}.page .h{color:#129b84}pre{margin:0;font:12px ui-monospace,monospace;background:#f3efff;padding:8px;border-radius:8px}.mid{text-align:center;color:#7c5cff;font:600 12px ui-monospace,monospace}.mid b{display:block;font-size:22px}.item{padding:6px 8px;margin:4px 0;background:#eefbf8;border-radius:8px}.done{text-decoration:line-through;color:#999}.left{font-size:12px;color:#ff6b8b;margin-top:6px}",
+          "caption": "Every add, tick or delete changes the array. render() then rebuilds the list from scratch.",
+          "height": 240
+        },
+        {
+          "kind": "steps",
+          "heading": "The build plan",
+          "items": [
+            { "label": "HTML: a form and an empty list", "detail": "<form> with an <input> and a button, then an empty <ul>." },
+            { "label": "Data: an array of task objects", "detail": "Each task is { text, done }. Start with an empty array or a couple of samples." },
+            { "label": "render(): array to list items", "detail": "Clear the ul, then make one li per task with createElement and textContent." },
+            { "label": "Add: listen for the form's submit", "detail": "preventDefault(), trim the text, ignore empty, push a new object, render." },
+            { "label": "Tick and delete", "detail": "Flip task.done, or remove the task from the array, then render." },
+            { "label": "Save it (optional)", "detail": "localStorage.setItem('tasks', JSON.stringify(tasks)) after every change." }
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "Step 1: adding tasks",
+          "html": "<form id='add'>\n  <input id='text' placeholder='What needs doing?'>\n  <button>Add</button>\n</form>\n<ul id='list'></ul>",
+          "css": "body { font-family: system-ui; }\ninput { padding: 6px; width: 180px; }\nli { padding: 4px 0; }",
+          "js": "const form = document.querySelector('#add');\nconst input = document.querySelector('#text');\nconst list = document.querySelector('#list');\n\nform.addEventListener('submit', (event) => {\n  event.preventDefault();\n  const text = input.value.trim();\n  if (text === '') return;\n\n  const li = document.createElement('li');\n  li.textContent = text;\n  list.append(li);\n\n  input.value = '';\n  input.focus();\n});",
+          "explain": "Type a task and press Enter or Add. Using the form's submit event means the Enter key works for free. preventDefault() stops the page from reloading.",
+          "notes": [
+            { "line": 1, "text": "A form: Enter key submits it" },
+            { "line": 5, "text": "Empty list, filled by JavaScript" }
+          ],
+          "height": 220
+        },
+        {
+          "kind": "example",
+          "heading": "Step 2: the full app with tick, delete and a counter",
+          "html": "<form id='add'>\n  <input id='text' placeholder='Add a task'>\n  <button>Add</button>\n</form>\n<ul id='list'></ul>\n<p id='left'></p>",
+          "css": "body { font-family: system-ui; max-width: 320px; }\ninput { padding: 6px; width: 200px; }\nul { list-style: none; padding: 0; }\nli { display: flex; gap: 8px; align-items: center; padding: 6px 8px; margin: 4px 0; background: #f3efff; border-radius: 8px; }\nli span { flex: 1; cursor: pointer; }\nli.done span { text-decoration: line-through; color: #999; }\nli button { border: 0; background: none; cursor: pointer; }\n#left { color: #7c5cff; font-size: 14px; }",
+          "js": "let tasks = [\n  { text: 'Buy milk', done: true },\n  { text: 'Call Ravi', done: false }\n];\nconst list = document.querySelector('#list');\n\nfunction render() {\n  list.innerHTML = '';\n  tasks.forEach((task, i) => {\n    const li = document.createElement('li');\n    li.className = task.done ? 'done' : '';\n    li.innerHTML = '<span></span><button>🗑️</button>';\n    li.querySelector('span').textContent = task.text;\n    li.querySelector('span').onclick = () => { task.done = !task.done; render(); };\n    li.querySelector('button').onclick = () => { tasks.splice(i, 1); render(); };\n    list.append(li);\n  });\n  const left = tasks.filter((t) => !t.done).length;\n  document.querySelector('#left').textContent = left + ' left to do';\n}\n\ndocument.querySelector('#add').addEventListener('submit', (e) => {\n  e.preventDefault();\n  const input = document.querySelector('#text');\n  if (input.value.trim()) tasks.push({ text: input.value.trim(), done: false });\n  input.value = '';\n  render();\n});\n\nrender();",
+          "explain": "Click a task to tick it, click the bin to delete it. Notice that no handler touches the page directly: each one changes the tasks array and calls render().",
+          "height": 280
+        },
+        {
+          "kind": "text",
+          "heading": "Why rebuild the whole list?",
+          "body": "It may feel wasteful to wipe the ul and draw every item again for one tick. For a list of a few hundred items it costs almost nothing, and it makes bugs very rare: the page can never disagree with the array, because the page is always drawn fresh from it.\n\nThe hard way is to hunt down the one li that changed and patch it. That is faster for huge lists, but it is also where most beginner bugs live. Start simple; optimise only if it is ever slow."
+        },
+        {
+          "kind": "note",
+          "tone": "warn",
+          "text": "Put the user's text in with textContent, never by gluing it into innerHTML. If someone types <img src=x onerror=...>, innerHTML would run it as code. That's why the full example sets the span's textContent separately."
+        },
+        {
+          "kind": "compare",
+          "heading": "Saving the list so it survives a refresh",
+          "left": {
+            "label": "Save after every change",
+            "code": "function save() {\n  localStorage.setItem('tasks', JSON.stringify(tasks));\n}\n// call save() inside render()",
+            "note": "localStorage only stores strings, so the array is turned into JSON text first."
+          },
+          "right": {
+            "label": "Load once at the start",
+            "code": "let tasks = JSON.parse(\n  localStorage.getItem('tasks')\n) || [];",
+            "note": "If nothing was saved yet, getItem gives null, JSON.parse(null) is null, and || [] gives an empty list. (The live preview here is sandboxed, so try this in your own project.)"
+          }
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "Almost every coding course in the world has students build a to-do list. You are now a member of the world's largest unofficial club. Membership is free; tasks not included."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "form.addEventListener('submit', () => {\n  tasks.push(input.value);\n  render();\n});",
+          "right": "form.addEventListener('submit', (e) => {\n  e.preventDefault();\n  tasks.push(input.value);\n  render();\n});",
+          "why": "A form submit reloads the page by default, wiping your list in a blink. preventDefault() keeps you on the page."
+        },
+        {
+          "wrong": "li.innerHTML = '<span>' + task.text + '</span>';",
+          "right": "const span = document.createElement('span');\nspan.textContent = task.text;\nli.append(span);",
+          "why": "Gluing user text into innerHTML lets typed HTML or scripts run. textContent always shows it as plain text."
+        },
+        {
+          "wrong": "tasks.push(input.value);",
+          "right": "const text = input.value.trim();\nif (text) tasks.push({ text, done: false });",
+          "why": "Without trimming and checking, pressing Enter on an empty box adds blank tasks. Storing an object also leaves room for done."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Why do we call e.preventDefault() in the submit handler?",
+          "options": ["To stop the page reloading", "To clear the input", "To make Enter work", "To stop other listeners"],
+          "answer": 0,
+          "explain": "A form's default action is to send itself and reload the page. preventDefault() cancels that so JavaScript can handle it."
+        },
+        {
+          "question": "A task is ticked. What should the click handler change first?",
+          "options": ["The li's class only", "The task object's done value in the array", "The ul's innerHTML", "Nothing, CSS does it"],
+          "answer": 1,
+          "explain": "Change the data (task.done), then render(). The class on the li follows from the data."
+        },
+        {
+          "question": "What does this remove?",
+          "code": "const tasks = ['a', 'b', 'c'];\ntasks.splice(1, 1);",
+          "options": ["'a'", "'b'", "'c'", "Everything after 'a'"],
+          "answer": 1,
+          "explain": "splice(index, howMany) removes howMany items starting at index. Index 1 is 'b', and we remove 1 item."
+        }
+      ],
+      "tryIt": {
+        "task": "Add a 'Clear done' button that removes every ticked task (hint: tasks = tasks.filter(t => !t.done); then render()). Bonus: show 'All done! 🎉' when nothing is left.",
+        "html": "<form id='add'>\n  <input id='text' placeholder='Add a task'>\n  <button>Add</button>\n</form>\n<ul id='list'></ul>\n<button id='clear'>Clear done</button>",
+        "css": "body { font-family: system-ui; }\nli { cursor: pointer; }\nli.done { text-decoration: line-through; color: #999; }",
+        "js": "let tasks = [\n  { text: 'Buy milk', done: true },\n  { text: 'Call Ravi', done: false }\n];\nconst list = document.querySelector('#list');\n\nfunction render() {\n  list.innerHTML = '';\n  tasks.forEach((task) => {\n    const li = document.createElement('li');\n    li.textContent = task.text;\n    li.className = task.done ? 'done' : '';\n    li.onclick = () => { task.done = !task.done; render(); };\n    list.append(li);\n  });\n}\n\ndocument.querySelector('#add').addEventListener('submit', (e) => {\n  e.preventDefault();\n  const input = document.querySelector('#text');\n  if (input.value.trim()) tasks.push({ text: input.value.trim(), done: false });\n  input.value = '';\n  render();\n});\n\nrender();"
+      },
+      "remember": "Change the array, then render the list from it; user text always goes in with textContent.",
+      "related": ["js-project-counter", "js-json-parse-stringify", "js-api-storage", "js-dom-changing-html"]
+    },
+    {
+      "id": "js-project-modal",
+      "title": "Project: a modal popup",
+      "covers": ["JS Modal Popup"],
+      "level": "beginner",
+      "minutes": 12,
+      "intro": "A modal is a box that pops up over the page and asks for your attention: a login form, a 'Are you sure?' question, a photo shown large. Everything behind it dims and waits. You build it with a hidden element, a class that shows it, and a few ways to close it.",
+      "analogy": {
+        "icon": "🎟️",
+        "title": "The ticket checker on the train",
+        "text": "You are reading your book (the page). The ticket checker steps in front of you (the modal), and until you deal with them, you're not going back to the book. Then they move on, and the book is exactly where you left it."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "The three layers of a modal",
+          "html": "<div class='stack'><div class='layer page'>1. The page<small>still there, just covered</small></div><div class='layer overlay'>2. The overlay<small>see-through dark sheet, catches clicks</small></div><div class='layer box'>3. The box<small>title, message, ✕ close</small></div></div>",
+          "css": "body{margin:0;font:14px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.stack{position:relative;width:340px;height:200px}.layer{position:absolute;border-radius:14px;padding:10px 14px;font-weight:700}.layer small{display:block;font-weight:400;font-size:12px;margin-top:4px}.page{inset:0;background:#e8f0ff;color:#335}.overlay{inset:24px 0 0 40px;background:rgba(30,20,60,.55);color:#fff}.box{left:110px;top:80px;width:190px;background:#fff;border:3px solid #7c5cff;color:#7c5cff;box-shadow:0 8px 24px rgba(0,0,0,.25)}",
+          "caption": "Page at the bottom, a dark overlay on top of it, and the box on top of everything.",
+          "height": 240
+        },
+        {
+          "kind": "steps",
+          "heading": "The build plan",
+          "items": [
+            { "label": "HTML: an overlay holding a box", "detail": "Give the overlay the class hidden so it starts invisible." },
+            { "label": "CSS: fixed overlay, centred box", "detail": "position: fixed; inset: 0 covers the whole screen; grid centres the box." },
+            { "label": "Open: remove the hidden class", "detail": "The Open button calls classList.remove('hidden')." },
+            { "label": "Close three ways", "detail": "The ✕ button, a click on the dark overlay, and the Escape key." },
+            { "label": "Be kind to keyboards", "detail": "Move focus into the box when it opens and back to the button when it closes." }
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "A modal you build yourself",
+          "html": "<button id='open'>Show offer</button>\n\n<div id='overlay' class='hidden'>\n  <div class='box' role='dialog' aria-labelledby='t'>\n    <h3 id='t'>Diwali sale! 🪔</h3>\n    <p>Everything is 20% off today.</p>\n    <button id='close'>Got it</button>\n  </div>\n</div>",
+          "css": "body { font-family: system-ui; }\n#overlay { position: fixed; inset: 0; background: rgba(20, 10, 50, .55); display: grid; place-items: center; }\n#overlay.hidden { display: none; }\n.box { background: white; padding: 16px 22px; border-radius: 14px; max-width: 240px; box-shadow: 0 10px 30px rgba(0,0,0,.3); }\n.box h3 { margin: 0 0 6px; color: #7c5cff; }",
+          "js": "const overlay = document.querySelector('#overlay');\nconst openBtn = document.querySelector('#open');\nconst closeBtn = document.querySelector('#close');\n\nfunction openModal() {\n  overlay.classList.remove('hidden');\n  closeBtn.focus();\n}\nfunction closeModal() {\n  overlay.classList.add('hidden');\n  openBtn.focus();\n}\n\nopenBtn.addEventListener('click', openModal);\ncloseBtn.addEventListener('click', closeModal);\noverlay.addEventListener('click', (e) => {\n  if (e.target === overlay) closeModal();\n});\ndocument.addEventListener('keydown', (e) => {\n  if (e.key === 'Escape') closeModal();\n});",
+          "explain": "Open it, then try all three ways out: the button, clicking the dark area, and pressing Escape. The e.target check means clicks inside the white box don't close it.",
+          "notes": [
+            { "line": 3, "text": "Starts hidden" },
+            { "line": 4, "text": "role='dialog' tells screen readers what this is" }
+          ],
+          "height": 260
+        },
+        {
+          "kind": "text",
+          "heading": "Why check e.target === overlay?",
+          "body": "The box sits inside the overlay. A click on the box bubbles up to the overlay too, so without a check, clicking the box's text would close the modal.\n\n`e.target` is the exact element that was clicked. If it is the overlay itself, the user clicked the dark area outside the box, so we close. If it is the box or anything inside it, we leave it open."
+        },
+        {
+          "kind": "example",
+          "heading": "The built-in way: the <dialog> element",
+          "html": "<button id='open'>Delete photo</button>\n<p id='result'></p>\n\n<dialog id='ask'>\n  <p>Delete this photo for ever?</p>\n  <form method='dialog'>\n    <button value='no'>Keep it</button>\n    <button value='yes'>Delete</button>\n  </form>\n</dialog>",
+          "css": "body { font-family: system-ui; }\ndialog { border: 0; border-radius: 14px; padding: 16px 20px; box-shadow: 0 10px 30px rgba(0,0,0,.3); }\ndialog::backdrop { background: rgba(20, 10, 50, .55); }\nbutton[value='yes'] { background: #ff6b8b; color: white; border: 0; padding: 4px 10px; border-radius: 6px; }",
+          "js": "const ask = document.querySelector('#ask');\n\ndocument.querySelector('#open').addEventListener('click', () => {\n  ask.showModal();\n});\n\nask.addEventListener('close', () => {\n  const answer = ask.returnValue;\n  document.querySelector('#result').textContent = 'You chose: ' + answer;\n  console.log('returnValue =', answer);\n});",
+          "explain": "showModal() gives you the dark backdrop, Escape to close and focus handling for free. A form with method='dialog' closes it, and the clicked button's value lands in returnValue.",
+          "notes": [
+            { "line": 4, "text": "dialog is hidden until showModal()" },
+            { "line": 6, "text": "method='dialog' closes it on submit" }
+          ],
+          "height": 240
+        },
+        {
+          "kind": "compare",
+          "heading": "Hand-made div or <dialog>?",
+          "left": {
+            "label": "div + class",
+            "code": "overlay.classList.remove('hidden');\n// you write: Escape key, backdrop click,\n// focus moving, aria roles",
+            "note": "Full control and works everywhere, but you must remember every detail yourself."
+          },
+          "right": {
+            "label": "<dialog>",
+            "code": "dialog.showModal();\n// free: backdrop, Escape, focus,\n// page behind can't be clicked",
+            "note": "Supported by all modern browsers. A great default for new projects."
+          }
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "Designers call popups that appear the second you land on a page 'the annoying uncle at the wedding'. Use modals when the user asked for something, not to ambush them."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "overlay.addEventListener('click', close);",
+          "right": "overlay.addEventListener('click', (e) => {\n  if (e.target === overlay) close();\n});",
+          "why": "Clicks inside the box bubble up to the overlay, so the modal would close when the user clicks its own text or input boxes."
+        },
+        {
+          "wrong": "#overlay { position: absolute; }",
+          "right": "#overlay { position: fixed; inset: 0; }",
+          "why": "absolute positions it inside the page, so it scrolls away. fixed pins it to the screen and inset: 0 stretches it to every edge."
+        },
+        {
+          "wrong": "dialog.show();",
+          "right": "dialog.showModal();",
+          "why": "show() opens the dialog as a normal box with no backdrop, and the page behind still works. showModal() makes it a true modal."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "How does the hand-made modal become visible?",
+          "options": ["overlay.show()", "overlay.classList.remove('hidden')", "overlay.style = 'modal'", "document.open(overlay)"],
+          "answer": 1,
+          "explain": "The CSS rule #overlay.hidden { display: none } hides it. Remove the class and it shows."
+        },
+        {
+          "question": "Which key should always close a modal?",
+          "options": ["Enter", "Space", "Escape", "Tab"],
+          "answer": 2,
+          "explain": "Escape is the universal 'get me out of here' key. <dialog> with showModal() handles it for you."
+        },
+        {
+          "question": "What is in dialog.returnValue after clicking <button value='yes'> inside <form method='dialog'>?",
+          "options": ["true", "'yes'", "The button element", "undefined"],
+          "answer": 1,
+          "explain": "The value of the button that closed the dialog becomes returnValue, as a string."
+        }
+      ],
+      "tryIt": {
+        "task": "Turn this into a login modal: put a name input inside the box, and when the user clicks Sign in, close the modal and show 'Welcome, <name>!' on the page.",
+        "html": "<button id='open'>Sign in</button>\n<p id='hello'></p>\n\n<div id='overlay' class='hidden'>\n  <div class='box'>\n    <h3>Sign in</h3>\n    <button id='close'>Close</button>\n  </div>\n</div>",
+        "css": "body { font-family: system-ui; }\n#overlay { position: fixed; inset: 0; background: rgba(20,10,50,.55); display: grid; place-items: center; }\n#overlay.hidden { display: none; }\n.box { background: white; padding: 16px 22px; border-radius: 14px; }",
+        "js": "const overlay = document.querySelector('#overlay');\n\ndocument.querySelector('#open').addEventListener('click', () => {\n  overlay.classList.remove('hidden');\n});\ndocument.querySelector('#close').addEventListener('click', () => {\n  overlay.classList.add('hidden');\n});"
+      },
+      "remember": "A modal is a fixed overlay you show with a class; always let people close it with a button, the backdrop and Escape.",
+      "related": ["js-bom-popups", "js-events-listener", "js-dom-changing-css"]
+    }
+  ]
+}

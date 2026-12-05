@@ -95,7 +95,7 @@ export function LessonPage({ lesson }: { lesson: Lesson }) {
       {!vscode && (
         <div className={`banner big-screen-only ${socket === 'open' ? '' : 'banner-warn'}`}>
           {socket === 'open'
-            ? 'Waiting for VS Code. Open your project folder in VS Code with the AI Mentor extension and it connects automatically.'
+            ? 'Waiting for VS Code. Open your project folder in VS Code with the Drona extension and it connects automatically.'
             : "Can't reach the local bridge on port 47821. In development run pnpm dev; in the app, restart it."}
         </div>
       )}

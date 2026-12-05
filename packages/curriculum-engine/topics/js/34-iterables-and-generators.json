@@ -1,0 +1,463 @@
+{
+  "subject": "js",
+  "id": "js-iteration",
+  "title": "JS Iterables and Generators",
+  "order": 34,
+  "blurb": "What makes for...of work, how to build your own loopable things, and functions that can pause.",
+  "topics": [
+    {
+      "id": "js-iterables",
+      "title": "Iterations, iterables and iterators",
+      "covers": [
+        "JS Iterations",
+        "JS Iterables",
+        "JS Iterators"
+      ],
+      "level": "intermediate",
+      "minutes": 12,
+      "intro": "Iteration means going through items one at a time. Arrays, strings, Sets and Maps can all be looped with for...of, spread with ..., and unpacked with destructuring. They share one secret: each of them is an iterable, which means it can hand out an iterator, a little helper that gives you the next item every time you ask.",
+      "analogy": {
+        "icon": "🎟️",
+        "title": "The token machine at a bank",
+        "text": "The bank (the iterable) has a token machine. Press the button (call next()) and out comes a slip: \"token 1\". Press again: \"token 2\". When the day is over, the slip says \"no more tokens\" (done: true). for...of is just someone pressing the button for you until the tokens run out."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "How for...of really works",
+          "html": "<div class='w'><div class='box it'>🏦 iterable<br><code>['🍎','🍌']</code></div><div class='ar'>[Symbol.iterator]() ▶</div><div class='box ir'>🎟️ iterator</div><div class='calls'><div><code>next()</code> ▶ <span class='s'>{ value: '🍎', done: false }</span></div><div><code>next()</code> ▶ <span class='s'>{ value: '🍌', done: false }</span></div><div><code>next()</code> ▶ <span class='e'>{ value: undefined, done: true }</span></div></div></div>",
+          "css": "body{margin:0;font:14px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.w{display:flex;align-items:center;gap:12px}.box{background:#fff;border:3px solid #7c5cff;border-radius:14px;padding:10px 14px;text-align:center;font-weight:700}.box code{font:12px ui-monospace,monospace;font-weight:400}.ir{border-color:#22c3a6}.ar{font:600 11px ui-monospace,monospace;color:#7c5cff;width:120px;text-align:center}.calls{display:flex;flex-direction:column;gap:8px;font-size:12px}.calls code{font:600 12px ui-monospace,monospace;color:#129b84}.s,.e{font:12px ui-monospace,monospace;border-radius:6px;padding:3px 6px}.s{background:#e6fbf6}.e{background:#ffe0e8}",
+          "caption": "An iterable makes an iterator. The iterator hands out { value, done } until done is true.",
+          "height": 220
+        },
+        {
+          "kind": "example",
+          "heading": "Many things are iterable",
+          "js": "for (const letter of 'Hi!') console.log('letter:', letter);\n\nfor (const n of new Set([1, 2, 2, 3])) console.log('set item:', n);\n\nfor (const [key, value] of new Map([['a', 1], ['b', 2]])) {\n  console.log('map pair:', key, value);\n}\n\nconst [first, ...rest] = 'Drona';\nconsole.log(first, rest);\nconsole.log(Math.max(...[4, 9, 2]));",
+          "explain": "Strings, arrays, Sets, Maps (and lists of page elements) are all iterable. Anything iterable works with for...of, the spread operator ... and array destructuring. That is iteration: visiting items one by one.",
+          "notes": [
+            {
+              "line": 1,
+              "text": "A string gives letters"
+            },
+            {
+              "line": 3,
+              "text": "A Set gives its values"
+            },
+            {
+              "line": 5,
+              "text": "A Map gives [key, value] pairs"
+            },
+            {
+              "line": 9,
+              "text": "Destructuring uses iteration too"
+            }
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "Pressing the button yourself",
+          "js": "const fruits = ['apple', 'mango'];\nconst it = fruits[Symbol.iterator]();\nconst show = (r) => console.log(`{ value: ${r.value}, done: ${r.done} }`);\n\nshow(it.next());\nshow(it.next());\nshow(it.next());\nshow(it.next()); // stays done",
+          "explain": "Symbol.iterator is a special built-in key. Calling the function stored there gives a fresh iterator. Each next() returns an object with value (the item) and done (are we finished?). for...of does exactly this behind the scenes.",
+          "notes": [
+            {
+              "line": 2,
+              "text": "Ask the iterable for an iterator"
+            },
+            {
+              "line": 5,
+              "text": "Gives { value, done }"
+            },
+            {
+              "line": 8,
+              "text": "After the end, always done: true"
+            }
+          ]
+        },
+        {
+          "kind": "steps",
+          "heading": "The two rules (the \"protocols\")",
+          "items": [
+            {
+              "label": "Iterable protocol",
+              "detail": "An object is iterable if it has a [Symbol.iterator] method that returns an iterator."
+            },
+            {
+              "label": "Iterator protocol",
+              "detail": "An iterator is any object with a next() method that returns { value, done }."
+            },
+            {
+              "label": "for...of follows the rules",
+              "detail": "It calls [Symbol.iterator]() once, then next() until done is true."
+            },
+            {
+              "label": "So you can make your own",
+              "detail": "Give any object these two things and it works with for...of and spread."
+            }
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "Make your own iterable: a countdown",
+          "js": "const countdown = {\n  from: 5,\n  [Symbol.iterator]() {\n    let current = this.from;\n    return {\n      next() {\n        if (current > 0) return { value: current--, done: false };\n        return { value: undefined, done: true };\n      },\n    };\n  },\n};\n\nfor (const n of countdown) console.log(n);\nconsole.log('Liftoff! Spread works too:', [...countdown]);",
+          "explain": "Our object has a [Symbol.iterator] method that returns an object with next(). Each call to next() gives the next number down, and done: true once we reach zero. Now for...of and spread both understand it.",
+          "notes": [
+            {
+              "line": 3,
+              "text": "Rule 1: be iterable"
+            },
+            {
+              "line": 6,
+              "text": "Rule 2: the iterator has next()"
+            },
+            {
+              "line": 7,
+              "text": "Give the number, then count down"
+            },
+            {
+              "line": 8,
+              "text": "Signal the end"
+            }
+          ]
+        },
+        {
+          "kind": "table",
+          "heading": "Where iteration shows up",
+          "columns": [
+            "Feature",
+            "Example"
+          ],
+          "rows": [
+            [
+              "for...of loop",
+              "for (const x of list) { }"
+            ],
+            [
+              "Spread into an array",
+              "[...new Set(list)]"
+            ],
+            [
+              "Spread into a call",
+              "Math.max(...numbers)"
+            ],
+            [
+              "Array destructuring",
+              "const [a, b] = list"
+            ],
+            [
+              "Array.from",
+              "Array.from('abc')"
+            ],
+            [
+              "new Set / new Map",
+              "new Set(list)"
+            ],
+            [
+              "Promise.all and friends",
+              "Promise.all(listOfPromises)"
+            ]
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "Iterator helpers: map, filter and take on any iterator",
+          "js": "if (typeof Iterator === 'undefined' || !Iterator.prototype.take) {\n  console.log('Iterator helpers are not in this browser yet.');\n} else {\n  const names = new Set(['asha', 'ravi', 'meera', 'kabir', 'priya']);\n\n  const shout = names.values()\n    .filter((n) => n.length > 4)\n    .map((n) => n.toUpperCase())\n    .take(2);\n\n  console.log([...shout]);\n}",
+          "explain": "Newer JavaScript adds map, filter, take, drop and more directly to iterators, so you can chain them on a Set or Map without first copying into an array. They are lazy: take(2) stops as soon as it has two items.",
+          "notes": [
+            {
+              "line": 1,
+              "text": "Feature check for older browsers"
+            },
+            {
+              "line": 6,
+              "text": "An iterator over the Set"
+            },
+            {
+              "line": 9,
+              "text": "Stop after two: MEERA, KABIR"
+            }
+          ]
+        },
+        {
+          "kind": "note",
+          "tone": "warn",
+          "text": "A plain object like { a: 1, b: 2 } is not iterable, so for...of on it throws \"is not iterable\". Use for...in, or loop over Object.keys(obj), Object.values(obj) or Object.entries(obj)."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "Iterators are lazy in the best way: they only work out the next value when you ask. You could write an iterator for every whole number there is, and it would not run out of memory, as long as you do not ask for all of them."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "const user = { name: 'Asha', age: 14 };\nfor (const x of user) { }\n// TypeError: user is not iterable",
+          "right": "for (const [key, value] of Object.entries(user)) {\n  console.log(key, value);\n}",
+          "why": "Plain objects are not iterable. Object.entries turns one into an array of pairs, which is."
+        },
+        {
+          "wrong": "const it = list[Symbol.iterator]();\nfor (const x of it) { }\nfor (const x of it) { } // prints nothing",
+          "right": "for (const x of list) { }\nfor (const x of list) { } // fresh iterator each time",
+          "why": "An iterator is used up once it reaches done. Loop over the iterable itself to get a fresh iterator every time."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "What does next() return?",
+          "options": [
+            "The next item only",
+            "An object with value and done",
+            "true or false",
+            "An array"
+          ],
+          "answer": 1,
+          "explain": "Every next() call returns { value, done }."
+        },
+        {
+          "question": "Which of these is NOT iterable?",
+          "options": [
+            "'hello'",
+            "[1, 2]",
+            "new Map()",
+            "{ a: 1 }"
+          ],
+          "answer": 3,
+          "explain": "Plain objects are not iterable. Strings, arrays, Maps and Sets are."
+        },
+        {
+          "question": "What makes an object iterable?",
+          "options": [
+            "A length property",
+            "A [Symbol.iterator] method",
+            "A forEach method",
+            "Being an array"
+          ],
+          "answer": 1,
+          "explain": "for...of looks for [Symbol.iterator] and calls it to get an iterator."
+        }
+      ],
+      "tryIt": {
+        "task": "Change the range object so it counts from start to end (inclusive), then spread it into an array. Try a step of 2 for bonus points.",
+        "js": "const range = {\n  start: 1,\n  end: 5,\n  [Symbol.iterator]() {\n    let n = this.start;\n    const end = this.end;\n    return {\n      next: () => (n <= end ? { value: n++, done: false } : { value: undefined, done: true }),\n    };\n  },\n};\n\nfor (const x of range) console.log(x);"
+      },
+      "remember": "Iterable = can make an iterator; iterator = next() gives { value, done }; for...of does the rest.",
+      "related": [
+        "js-generators",
+        "js-array-iterations"
+      ]
+    },
+    {
+      "id": "js-generators",
+      "title": "Generators: functions that can pause",
+      "covers": [
+        "JS Generators"
+      ],
+      "level": "intermediate",
+      "minutes": 11,
+      "intro": "A normal function runs from start to end in one go. A generator function can pause in the middle with yield, hand back a value, and carry on from the same spot next time you ask. It is the easiest way to build an iterator, and it can produce values forever without filling up memory.",
+      "analogy": {
+        "icon": "📺",
+        "title": "A TV series, one episode at a time",
+        "text": "A normal function is a film: press play and it runs to the end. A generator is a series. Each time you press \"next episode\", it plays one more and then pauses, remembering exactly where the story got to. When the series ends, there are no more episodes (done: true)."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "yield pauses, next() resumes",
+          "html": "<div class='w'><div class='code'><div><span class='kw'>function*</span> episodes() {</div><div class='y'>&nbsp;&nbsp;yield 'Ep 1' <i>⏸ pause 1</i></div><div class='y'>&nbsp;&nbsp;yield 'Ep 2' <i>⏸ pause 2</i></div><div class='y'>&nbsp;&nbsp;yield 'Ep 3' <i>⏸ pause 3</i></div><div>}</div></div><div class='calls'><div><code>next()</code> ▶ 'Ep 1', done: false</div><div><code>next()</code> ▶ 'Ep 2', done: false</div><div><code>next()</code> ▶ 'Ep 3', done: false</div><div class='end'><code>next()</code> ▶ undefined, done: true</div></div></div>",
+          "css": "body{margin:0;font:14px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.w{display:flex;align-items:center;gap:24px}.code{background:#1f1b33;color:#eee;border-radius:12px;padding:12px 16px;font:13px/1.9 ui-monospace,monospace}.kw{color:#ff9bd2}.y{color:#ffd474}.y i{font-style:normal;color:#22c3a6;font-size:11px;margin-left:8px}.calls{display:flex;flex-direction:column;gap:10px;font:12px ui-monospace,monospace}.calls div{background:#fff;border-radius:8px;padding:6px 10px;border-left:4px solid #22c3a6}.calls code{color:#7c5cff;font-weight:700}.calls .end{border-color:#ff6b8b}",
+          "caption": "Each next() runs the generator until the next yield, then pauses there.",
+          "height": 220
+        },
+        {
+          "kind": "example",
+          "heading": "Your first generator",
+          "js": "function* episodes() {\n  console.log('(starting the series)');\n  yield 'Episode 1';\n  yield 'Episode 2';\n  yield 'Episode 3';\n}\n\nconst series = episodes(); // nothing runs yet!\nconst show = (r) => console.log(`{ value: ${r.value}, done: ${r.done} }`);\n\nshow(series.next());\nshow(series.next());\nshow(series.next());\nshow(series.next());",
+          "explain": "The star in function* makes it a generator. Calling it does not run the body; it gives you a generator object. Each next() runs the code up to the next yield, pauses, and returns { value, done }. Notice \"(starting the series)\" only prints on the first next().",
+          "notes": [
+            {
+              "line": 1,
+              "text": "The * makes it a generator"
+            },
+            {
+              "line": 3,
+              "text": "Pause here and hand out a value"
+            },
+            {
+              "line": 8,
+              "text": "Calling it just creates the generator"
+            },
+            {
+              "line": 11,
+              "text": "Runs until the first yield"
+            }
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "Generators are iterable",
+          "js": "function* range(start, end, step = 1) {\n  for (let i = start; i <= end; i += step) {\n    yield i;\n  }\n}\n\nfor (const n of range(1, 5)) console.log(n);\nconsole.log([...range(0, 20, 5)]);\n\nconst [a, b] = range(10, 100, 10);\nconsole.log(a, b);",
+          "explain": "A generator object is both an iterator and an iterable, so it works directly with for...of, spread and destructuring. Compare this with the countdown object we built by hand: a generator does the same in a third of the code.",
+          "notes": [
+            {
+              "line": 3,
+              "text": "One value per loop turn"
+            },
+            {
+              "line": 7,
+              "text": "for...of calls next() for you"
+            },
+            {
+              "line": 10,
+              "text": "Only the first two values are ever made"
+            }
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "An endless supply, made only when needed",
+          "js": "function* idMaker(prefix) {\n  let n = 1;\n  while (true) {\n    yield prefix + String(n).padStart(3, '0');\n    n++;\n  }\n}\n\nconst roll = idMaker('STU');\nconsole.log(roll.next().value);\nconsole.log(roll.next().value);\nconsole.log(roll.next().value);\n\nconst tickets = idMaker('T');\nfor (const t of tickets) {\n  if (t === 'T005') break;\n  console.log('ticket', t);\n}",
+          "explain": "while (true) would freeze a normal function, but a generator pauses at every yield, so it is safe. It only makes the next ID when you ask. When you break out of for...of, the generator is closed politely.",
+          "notes": [
+            {
+              "line": 3,
+              "text": "Safe here: yield pauses each time"
+            },
+            {
+              "line": 4,
+              "text": "STU001, STU002, ..."
+            },
+            {
+              "line": 16,
+              "text": "Stop whenever you like"
+            }
+          ]
+        },
+        {
+          "kind": "table",
+          "heading": "Generator tools",
+          "columns": [
+            "Syntax / method",
+            "What it does"
+          ],
+          "rows": [
+            [
+              "function* name() { }",
+              "declares a generator function"
+            ],
+            [
+              "yield value",
+              "pause and hand out value"
+            ],
+            [
+              "yield* otherIterable",
+              "hand out every value of another iterable or generator, one by one"
+            ],
+            [
+              "gen.next()",
+              "resume until the next yield; returns { value, done }"
+            ],
+            [
+              "gen.next(x)",
+              "resume, and make the paused yield expression equal x"
+            ],
+            [
+              "return value",
+              "finish: next() gives { value, done: true }"
+            ],
+            [
+              "gen.return(value)",
+              "stop the generator from outside"
+            ]
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "yield* and two-way talk",
+          "js": "function* menu() {\n  yield* ['Idli', 'Dosa'];      // hand out each item\n  yield* ['Coffee'];\n  return 'Kitchen closed';\n}\nconsole.log([...menu()]);\nconst m = menu();\nm.next(); m.next(); m.next();\nconsole.log(m.next());\n\nfunction* chat() {\n  const name = yield 'What is your name?';\n  yield `Nice to meet you, ${name}!`;\n}\nconst talk = chat();\nconsole.log(talk.next().value);\nconsole.log(talk.next('Priya').value);",
+          "explain": "yield* passes through every value of another iterable. A return value appears once with done: true, which is why spread ignores it. And next(x) sends a value in: the paused yield becomes x, so a generator can have a conversation.",
+          "notes": [
+            {
+              "line": 2,
+              "text": "Delegates: one yield per item"
+            },
+            {
+              "line": 4,
+              "text": "Comes with done: true, skipped by spread"
+            },
+            {
+              "line": 17,
+              "text": "'Priya' becomes the value of the paused yield"
+            }
+          ]
+        },
+        {
+          "kind": "note",
+          "tone": "tip",
+          "text": "Generators shine when values are expensive or endless: IDs, pages of search results, steps of an animation. You make only what you use."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "A generator with while (true) is the only infinite loop your teacher will not tell you off for. It is not stuck, it is just very patient."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "function* greet() { yield 'hi'; }\nconsole.log(greet()); // not 'hi'",
+          "right": "const g = greet();\nconsole.log(g.next().value); // 'hi'",
+          "why": "Calling a generator only creates the generator object. Ask it for values with next(), for...of or spread."
+        },
+        {
+          "wrong": "function* nums() {\n  [1, 2, 3].forEach((n) => yield n); // SyntaxError\n}",
+          "right": "function* nums() {\n  for (const n of [1, 2, 3]) yield n;\n}",
+          "why": "yield only works directly inside the generator function, not inside a normal callback. Use a for...of loop (or yield* [1, 2, 3])."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "What turns a function into a generator?",
+          "options": [
+            "The word async",
+            "A * after function",
+            "Using return",
+            "A yield variable"
+          ],
+          "answer": 1,
+          "explain": "function* declares a generator."
+        },
+        {
+          "question": "What does this print?",
+          "code": "function* g() { yield 1; yield 2; return 3; }\nconsole.log([...g()]);",
+          "options": [
+            "[1, 2, 3]",
+            "[1, 2]",
+            "[1, 2, 3, 4]",
+            "[]"
+          ],
+          "answer": 1,
+          "explain": "Spread only collects yielded values. The return value comes with done: true and is ignored."
+        },
+        {
+          "question": "What happens when you call a generator function?",
+          "options": [
+            "Its whole body runs",
+            "It returns a generator object and runs nothing yet",
+            "It throws unless you use await",
+            "It runs up to the first yield"
+          ],
+          "answer": 1,
+          "explain": "The body only starts running on the first next()."
+        }
+      ],
+      "tryIt": {
+        "task": "Write a generator that yields the days of the week, then use for...of to print them. Bonus: make an endless version that starts again at Monday after Sunday, and take 10 values.",
+        "js": "function* weekdays() {\n  yield 'Mon';\n  yield 'Tue';\n}\n\nfor (const d of weekdays()) console.log(d);"
+      },
+      "remember": "function* makes a generator; yield pauses and hands out a value; next() resumes.",
+      "related": [
+        "js-iterables"
+      ]
+    }
+  ]
+}

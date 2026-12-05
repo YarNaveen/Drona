@@ -1,0 +1,578 @@
+{
+  "subject": "js",
+  "id": "js-operators-chapter",
+  "title": "JS Operators",
+  "order": 3,
+  "blurb": "Do maths, compare things and combine yes/no answers.",
+  "topics": [
+    {
+      "id": "js-operators",
+      "title": "Operators: arithmetic and assignment",
+      "covers": [
+        "JS Operators",
+        "JS Arithmetic",
+        "JS Assignment"
+      ],
+      "level": "beginner",
+      "minutes": 10,
+      "intro": "Operators are the little symbols that do work: + adds, * multiplies, = stores. Arithmetic operators do maths on numbers, and assignment operators put results into variables. Together they're how a shopping cart works out a bill or a game keeps score.",
+      "analogy": {
+        "icon": "🧮",
+        "title": "Buttons on a calculator",
+        "text": "A calculator has number keys and operation keys: +, -, ×, ÷. Operators are JavaScript's operation keys. The = key on a calculator shows the answer; JavaScript's = goes one step further and saves the answer into a labelled box."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "The operator keypad",
+          "html": "<div class='pad'><div class='k a'><b>+</b><i>add</i></div><div class='k a'><b>-</b><i>subtract</i></div><div class='k a'><b>*</b><i>multiply</i></div><div class='k a'><b>/</b><i>divide</i></div><div class='k a'><b>%</b><i>remainder</i></div><div class='k a'><b>**</b><i>power</i></div><div class='k u'><b>++</b><i>add 1</i></div><div class='k u'><b>--</b><i>take 1</i></div><div class='k s'><b>=</b><i>store</i></div><div class='k s'><b>+=</b><i>add & store</i></div><div class='k s'><b>-=</b><i>take & store</i></div><div class='k s'><b>*=</b><i>times & store</i></div></div>",
+          "css": "body{margin:0;font:14px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff;color:#2a2340}.pad{display:grid;grid-template-columns:repeat(6,78px);gap:8px;background:#2a2340;padding:14px;border-radius:18px}.k{background:#fff;border-radius:12px;padding:8px 4px;display:flex;flex-direction:column;align-items:center;gap:2px;border-bottom:4px solid}.k b{font:700 20px ui-monospace,monospace}.k i{font-size:11px;color:#6b6385;font-style:normal}.a{border-color:#22c3a6}.u{border-color:#ffb547}.s{border-color:#7c5cff;background:#f3efff}",
+          "caption": "Teal keys do arithmetic, amber keys nudge a number by one, purple keys store results."
+        },
+        {
+          "kind": "example",
+          "heading": "Arithmetic: the bill at the chai stall",
+          "js": "const chai = 15;\nconst samosa = 20;\n\nconsole.log(chai * 2 + samosa);   // 50\nconsole.log(100 - 50);            // 50\nconsole.log(50 / 4);              // 12.5\nconsole.log(50 % 4);              // 2\nconsole.log(2 ** 3);              // 8",
+          "explain": "Two chais and a samosa cost 50. 50 split four ways is 12.5. 50 % 4 is the remainder after sharing 50 among 4 (48 shared, 2 left), so 2. And 2 ** 3 is 2 × 2 × 2 = 8.",
+          "notes": [
+            {
+              "line": 4,
+              "text": "* happens before +"
+            },
+            {
+              "line": 7,
+              "text": "% gives what is left over"
+            },
+            {
+              "line": 8,
+              "text": "** means \"to the power of\""
+            }
+          ]
+        },
+        {
+          "kind": "text",
+          "heading": "Which goes first?",
+          "body": "Just like school maths, multiplication and division happen before addition and subtraction. `2 + 3 * 4` is 14, not 20.\n\nWhen in doubt, use brackets. `(2 + 3) * 4` is 20, and anyone reading it knows exactly what you meant.\n\nThe remainder operator `%` is surprisingly handy: `n % 2` is 0 for even numbers and 1 for odd ones. Great for striping table rows or taking turns."
+        },
+        {
+          "kind": "example",
+          "heading": "Assignment shortcuts",
+          "js": "let coins = 10;\ncoins += 5;   // coins = coins + 5\nconsole.log(coins);   // 15\ncoins -= 3;\nconsole.log(coins);   // 12\ncoins *= 2;\nconsole.log(coins);   // 24\ncoins++;\nconsole.log(coins);   // 25",
+          "explain": "Each shortcut does the maths using the box's current value and stores the answer back in the same box. Prints 15, 12, 24, 25.",
+          "notes": [
+            {
+              "line": 2,
+              "text": "+= is short for coins = coins + 5"
+            },
+            {
+              "line": 8,
+              "text": "++ adds exactly 1"
+            }
+          ]
+        },
+        {
+          "kind": "table",
+          "heading": "Assignment operators",
+          "columns": [
+            "Operator",
+            "Example",
+            "Same as"
+          ],
+          "rows": [
+            [
+              "=",
+              "x = 5",
+              "x gets 5"
+            ],
+            [
+              "+=",
+              "x += 2",
+              "x = x + 2"
+            ],
+            [
+              "-=",
+              "x -= 2",
+              "x = x - 2"
+            ],
+            [
+              "*=",
+              "x *= 2",
+              "x = x * 2"
+            ],
+            [
+              "/=",
+              "x /= 2",
+              "x = x / 2"
+            ],
+            [
+              "%=",
+              "x %= 2",
+              "x = x % 2"
+            ],
+            [
+              "**=",
+              "x **= 2",
+              "x = x ** 2"
+            ],
+            [
+              "++ / --",
+              "x++",
+              "x = x + 1 / x = x - 1"
+            ]
+          ]
+        },
+        {
+          "kind": "compare",
+          "heading": "+ with numbers vs + with text",
+          "left": {
+            "label": "Adding",
+            "code": "console.log(10 + 5);\n// 15",
+            "note": "Both numbers: + does maths."
+          },
+          "right": {
+            "label": "Joining",
+            "code": "console.log('10' + 5);\n// '105'",
+            "note": "If either side is a string, + glues them as text."
+          }
+        },
+        {
+          "kind": "note",
+          "tone": "warn",
+          "text": "Decimals can be slightly off: `0.1 + 0.2` gives 0.30000000000000004. Computers store decimals in binary, a bit like how 1/3 can't be written exactly as 0.333... For money, work in paise (whole numbers) instead of rupees with decimals."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "Dividing by zero does not crash JavaScript. `5 / 0` is Infinity. The universe stays intact."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "let total = '20' + 30; // '2030'",
+          "right": "let total = 20 + 30;  // 50",
+          "why": "A number in quotes is text, and + then joins instead of adding. Keep numbers unquoted (or convert with Number())."
+        },
+        {
+          "wrong": "let avg = 80 + 90 / 2; // 125",
+          "right": "let avg = (80 + 90) / 2; // 85",
+          "why": "Division happens before addition. Brackets make the addition happen first."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "What does this print?",
+          "code": "console.log(17 % 5);",
+          "options": [
+            "3.4",
+            "2",
+            "3",
+            "12"
+          ],
+          "answer": 1,
+          "explain": "5 goes into 17 three times (15) with 2 left over. % gives the leftover: 2."
+        },
+        {
+          "question": "What is x at the end?",
+          "code": "let x = 6;\nx *= 2;\nx -= 1;",
+          "options": [
+            "11",
+            "12",
+            "5",
+            "13"
+          ],
+          "answer": 0,
+          "explain": "6 * 2 = 12, then 12 - 1 = 11."
+        },
+        {
+          "question": "What does 2 + 3 * 2 give?",
+          "options": [
+            "10",
+            "8",
+            "12",
+            "7"
+          ],
+          "answer": 1,
+          "explain": "Multiplication first: 3 * 2 = 6, then 2 + 6 = 8."
+        }
+      ],
+      "tryIt": {
+        "task": "Kabir has 50 rupees. He buys 2 pencils at 7 each and an eraser at 5. Use -= to update his money and print how much is left. Then use % to check if what is left is even.",
+        "js": "let money = 50;\nmoney -= 2 * 7;\nconsole.log(money);"
+      },
+      "remember": "Operators do the work: maths with + - * / % **, and = (or += and friends) stores the answer.",
+      "related": [
+        "js-comparisons",
+        "js-numbers",
+        "js-math",
+        "js-variables"
+      ]
+    },
+    {
+      "id": "js-comparisons",
+      "title": "Comparisons and booleans",
+      "covers": [
+        "JS Comparisons",
+        "JS Booleans"
+      ],
+      "level": "beginner",
+      "minutes": 9,
+      "day": 20,
+      "intro": "A comparison asks a yes/no question about two values: is this bigger? are these the same? The answer is always a boolean, either true or false. Booleans are what every decision in your code is built on.",
+      "analogy": {
+        "icon": "⚖️",
+        "title": "A weighing scale at the sabzi market",
+        "text": "Put 1 kg of onions on one side and the weight on the other. The scale doesn't tell you a story, it just tips one way or balances: yes or no. Comparison operators are scales for values."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "Every comparison ends in true or false",
+          "html": "<div class='g'><div class='q'><code>15 &gt; 10</code><span>▶</span><b class='t'>true</b></div><div class='q'><code>5 === '5'</code><span>▶</span><b class='f'>false</b></div><div class='q'><code>'a' !== 'b'</code><span>▶</span><b class='t'>true</b></div><div class='q'><code>age &gt;= 18</code><span>▶</span><b class='t'>true / false</b></div></div>",
+          "css": "body{margin:0;font:14px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff;color:#2a2340}.g{display:flex;flex-direction:column;gap:10px}.q{display:flex;align-items:center;gap:14px}.q code{font:600 16px ui-monospace,monospace;background:#fff;border:2px solid #e4ddff;padding:8px 14px;border-radius:10px;min-width:150px}.q span{color:#7c5cff}.q b{padding:6px 14px;border-radius:999px;font:700 14px ui-monospace,monospace}.t{background:#d8f7f0;color:#129b84}.f{background:#ffe1e8;color:#e0466a}",
+          "caption": "Ask a question with a comparison operator, get back a boolean."
+        },
+        {
+          "kind": "table",
+          "heading": "Comparison operators",
+          "columns": [
+            "Operator",
+            "Asks",
+            "Example",
+            "Result"
+          ],
+          "rows": [
+            [
+              "===",
+              "equal (same value and type)?",
+              "5 === 5",
+              "true"
+            ],
+            [
+              "!==",
+              "not equal?",
+              "5 !== 6",
+              "true"
+            ],
+            [
+              ">",
+              "greater than?",
+              "10 > 3",
+              "true"
+            ],
+            [
+              "<",
+              "less than?",
+              "10 < 3",
+              "false"
+            ],
+            [
+              ">=",
+              "greater than or equal?",
+              "18 >= 18",
+              "true"
+            ],
+            [
+              "<=",
+              "less than or equal?",
+              "7 <= 6",
+              "false"
+            ],
+            [
+              "==",
+              "loosely equal (converts types first)?",
+              "5 == '5'",
+              "true (avoid!)"
+            ]
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "Asking questions",
+          "js": "const age = 13;\nconst marks = 72;\n\nconsole.log(age >= 13);       // true\nconsole.log(marks > 90);      // false\nconsole.log(marks === 72);    // true\nconsole.log('Asha' === 'asha'); // false",
+          "explain": "Prints true, false, true, false. The last one is false because comparison is exact: a capital A is a different character from a small a.",
+          "notes": [
+            {
+              "line": 4,
+              "text": "13 is equal to 13, so >= is true"
+            },
+            {
+              "line": 7,
+              "text": "Text comparison is case sensitive"
+            }
+          ]
+        },
+        {
+          "kind": "compare",
+          "heading": "=== vs ==",
+          "left": {
+            "label": "== (loose)",
+            "code": "console.log(5 == '5');   // true\nconsole.log(0 == '');    // true\nconsole.log(0 == false); // true",
+            "note": "Quietly converts types before comparing. Full of surprises."
+          },
+          "right": {
+            "label": "=== (strict)",
+            "code": "console.log(5 === '5');   // false\nconsole.log(0 === '');    // false\nconsole.log(0 === false); // false",
+            "note": "Same value AND same type. No surprises. Use this one."
+          }
+        },
+        {
+          "kind": "text",
+          "heading": "Booleans: the yes/no type",
+          "body": "A boolean has only two possible values: `true` and `false` (no quotes). You can store one in a variable like any other value: `const isRaining = false;`.\n\nName boolean variables like a question: `isLoggedIn`, `hasTicket`, `canVote`. Then `if (canVote)` reads like English.\n\n`Boolean(value)` tells you whether a value counts as true or false. Empty things (0, '', null, undefined, NaN) count as false; almost everything else counts as true. The Data Types chapter covers this \"truthy and falsy\" idea in detail."
+        },
+        {
+          "kind": "example",
+          "heading": "Store the answer in a boolean",
+          "js": "const ticketPrice = 250;\nconst wallet = 300;\nconst canAfford = wallet >= ticketPrice;\n\nconsole.log('Can afford?', canAfford);\nconsole.log(typeof canAfford);\nconsole.log(Boolean(0), Boolean('hi'));",
+          "explain": "Prints Can afford? true, then boolean, then false true (0 counts as false, a non-empty string counts as true).",
+          "notes": [
+            {
+              "line": 3,
+              "text": "The comparison result is saved for later"
+            }
+          ]
+        },
+        {
+          "kind": "note",
+          "tone": "warn",
+          "text": "One = stores, three === compares. Writing `if (score = 100)` doesn't check anything: it puts 100 into score and the if always runs. Easy slip, nasty bug."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "Booleans are named after George Boole, a 19th-century mathematician who did algebra with only true and false. He never saw a computer, but every one of them runs on his idea."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "if (input == 0) { ... } // also true for ''",
+          "right": "if (input === 0) { ... }",
+          "why": "== converts types, so an empty string, false and 0 all look equal. === only matches the real number 0."
+        },
+        {
+          "wrong": "const isOpen = 'false';\nif (isOpen) { /* runs! */ }",
+          "right": "const isOpen = false;\nif (isOpen) { /* skipped */ }",
+          "why": "'false' in quotes is a non-empty string, which counts as true. Booleans never have quotes."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "What does this print?",
+          "code": "console.log(10 === '10');",
+          "options": [
+            "true",
+            "false",
+            "'10'",
+            "Error"
+          ],
+          "answer": 1,
+          "explain": "Same digits but different types: a number and a string. === needs both to match."
+        },
+        {
+          "question": "Which checks \"age is 18 or more\"?",
+          "options": [
+            "age > 18",
+            "age => 18",
+            "age >= 18",
+            "age = 18"
+          ],
+          "answer": 2,
+          "explain": ">= means greater than or equal. => is not a comparison (it is used for arrow functions)."
+        }
+      ],
+      "tryIt": {
+        "task": "Meera scored 64. The pass mark is 40 and a distinction is 75. Make booleans passed and distinction using comparisons and print both.",
+        "js": "const score = 64;\nconst passed = score >= 40;\nconsole.log('Passed?', passed);"
+      },
+      "remember": "A comparison is a question; its answer is a boolean. Always compare with ===.",
+      "related": [
+        "js-logical",
+        "js-if-else",
+        "js-type-coercion"
+      ]
+    },
+    {
+      "id": "js-logical",
+      "title": "Logical operators: and, or, not",
+      "covers": [
+        "JS Logical"
+      ],
+      "level": "beginner",
+      "minutes": 10,
+      "intro": "Real decisions often depend on more than one thing: \"if it's a holiday AND it's sunny, go to the park\". Logical operators combine yes/no answers. && means and, || means or, and ! flips true to false.",
+      "analogy": {
+        "icon": "🎟️",
+        "title": "Getting into the cinema",
+        "text": "You need a ticket AND you must be old enough for the film: both must be true (&&). For the snack counter, you can pay with cash OR card: either one works (||). And \"NOT sold out\" flips the sold-out sign (!)."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "Two switches in a row, or side by side",
+          "html": "<div class='g'><div class='card'><h4>&amp;&amp; AND</h4><div class='wire'><span class='sw on'>A</span><span class='ln'></span><span class='sw on'>B</span><span class='ln'></span><span class='bulb'>💡</span></div><p>Both switches on → light on</p></div><div class='card'><h4>|| OR</h4><div class='par'><div class='wire'><span class='sw on'>A</span><span class='ln'></span></div><div class='wire'><span class='sw off'>B</span><span class='ln'></span></div></div><span class='bulb2'>💡</span><p>Either switch on → light on</p></div><div class='card'><h4>! NOT</h4><div class='flip'><b class='t'>true</b><span>▶ ! ▶</span><b class='f'>false</b></div><p>Flips the answer</p></div></div>",
+          "css": "body{margin:0;font:14px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff;color:#2a2340}.g{display:flex;gap:14px}.card{background:#fff;border:2px solid #e4ddff;border-radius:14px;padding:10px 14px;display:flex;flex-direction:column;align-items:center;gap:8px;min-width:160px}h4{margin:0;color:#7c5cff;font:700 15px ui-monospace,monospace}.wire{display:flex;align-items:center}.sw{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;font-weight:700;color:#fff}.on{background:#22c3a6}.off{background:#ccc}.ln{width:18px;height:4px;background:#ffb547}.bulb,.bulb2{font-size:22px}.par{display:flex;flex-direction:column;gap:6px;border-right:4px solid #ffb547;padding-right:4px}.flip{display:flex;align-items:center;gap:6px;font:12px ui-monospace,monospace}.flip span{color:#7c5cff}.flip b{padding:4px 8px;border-radius:999px}.t{background:#d8f7f0;color:#129b84}.f{background:#ffe1e8;color:#e0466a}p{margin:0;font-size:12px;color:#6b6385}",
+          "caption": "AND is switches in a row (both must be on). OR is switches side by side (one is enough). NOT flips.",
+          "height": 240
+        },
+        {
+          "kind": "table",
+          "heading": "Truth table",
+          "columns": [
+            "a",
+            "b",
+            "a && b",
+            "a || b",
+            "!a"
+          ],
+          "rows": [
+            [
+              "true",
+              "true",
+              "true",
+              "true",
+              "false"
+            ],
+            [
+              "true",
+              "false",
+              "false",
+              "true",
+              "false"
+            ],
+            [
+              "false",
+              "true",
+              "false",
+              "true",
+              "true"
+            ],
+            [
+              "false",
+              "false",
+              "false",
+              "false",
+              "true"
+            ]
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "Combining conditions",
+          "js": "const age = 14;\nconst hasTicket = true;\nconst isHoliday = false;\nconst isSunday = true;\n\nconsole.log(age >= 12 && hasTicket);   // true\nconsole.log(isHoliday || isSunday);    // true\nconsole.log(!hasTicket);               // false",
+          "explain": "Prints true (old enough AND has a ticket), true (it's Sunday, so one of the two is enough), and false (! flips hasTicket).",
+          "notes": [
+            {
+              "line": 6,
+              "text": "&&: both sides must be true"
+            },
+            {
+              "line": 7,
+              "text": "||: at least one side true"
+            },
+            {
+              "line": 8,
+              "text": "!: the opposite"
+            }
+          ]
+        },
+        {
+          "kind": "text",
+          "heading": "Short-circuiting: JavaScript stops early",
+          "body": "With `&&`, if the left side is already false the answer must be false, so JavaScript doesn't even look at the right side. With `||`, if the left side is true it stops there too.\n\nThere's a twist: `&&` and `||` actually give back one of the two values, not always true or false. `||` gives the first value that counts as true. That makes it handy for defaults: `name || 'Guest'` gives 'Guest' when name is empty.\n\n`??` (nullish coalescing) is a stricter version: it only falls back when the left side is `null` or `undefined`, so a real 0 or '' is kept."
+        },
+        {
+          "kind": "example",
+          "heading": "Defaults with || and ??",
+          "js": "const typedName = '';\nconsole.log(typedName || 'Guest');   // Guest\n\nconst volume = 0;\nconsole.log(volume || 50);   // 50 (oops, 0 was real)\nconsole.log(volume ?? 50);   // 0  (kept)\n\nconst nickname = null;\nconsole.log(nickname ?? 'No nickname');",
+          "explain": "Prints Guest, 50, 0, No nickname. || treats 0 and '' as \"empty\" and swaps them out. ?? only swaps null and undefined, so the volume of 0 survives.",
+          "notes": [
+            {
+              "line": 5,
+              "text": "|| replaces any falsy value, even 0"
+            },
+            {
+              "line": 6,
+              "text": "?? replaces only null/undefined"
+            }
+          ]
+        },
+        {
+          "kind": "compare",
+          "heading": "Reading it aloud helps",
+          "left": {
+            "label": "Wrong",
+            "code": "if (day === 'Sat' || 'Sun') {\n  // always runs!\n}",
+            "note": "'Sun' on its own is a non-empty string, which counts as true."
+          },
+          "right": {
+            "label": "Right",
+            "code": "if (day === 'Sat' || day === 'Sun') {\n  // weekend\n}",
+            "note": "Each side must be a full comparison."
+          }
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "Double NOT `!!value` turns anything into a real boolean: `!!'hi'` is true and `!!0` is false. It's like asking \"not not hungry?\" Same answer, more confusing, oddly useful."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "if (marks > 40 && < 75) { ... }",
+          "right": "if (marks > 40 && marks < 75) { ... }",
+          "why": "Each side of && must be a complete comparison. JavaScript does not remember the variable from the left side."
+        },
+        {
+          "wrong": "const count = 0;\nconst shown = count || 10; // 10",
+          "right": "const count = 0;\nconst shown = count ?? 10; // 0",
+          "why": "|| treats 0 as empty. If 0 is a real value, use ?? for the default."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "What does this print?",
+          "code": "console.log(true && false || true);",
+          "options": [
+            "true",
+            "false",
+            "undefined"
+          ],
+          "answer": 0,
+          "explain": "&& runs first: true && false is false. Then false || true is true."
+        },
+        {
+          "question": "What is '' || 'Ravi'?",
+          "options": [
+            "''",
+            "'Ravi'",
+            "true",
+            "false"
+          ],
+          "answer": 1,
+          "explain": "'' counts as false, so || moves on and gives the next value, 'Ravi'."
+        },
+        {
+          "question": "You can enter if you are over 60 OR under 5. Which is right?",
+          "options": [
+            "age > 60 && age < 5",
+            "age > 60 || age < 5",
+            "!(age > 60)",
+            "age > 60 || < 5"
+          ],
+          "answer": 1,
+          "explain": "Either condition is enough, so OR. AND could never be true: no one is both over 60 and under 5."
+        }
+      ],
+      "tryIt": {
+        "task": "A ride needs height at least 120 AND (a parent present OR age at least 12). Print whether Arjun can ride. Then try different values.",
+        "js": "const height = 130;\nconst age = 10;\nconst parentPresent = false;\n\nconst canRide = height >= 120 && (parentPresent || age >= 12);\nconsole.log('Can ride?', canRide);"
+      },
+      "remember": "&& needs both, || needs one, ! flips it; use ?? for a default when 0 or empty text is a real answer.",
+      "related": [
+        "js-comparisons",
+        "js-if-else",
+        "js-type-coercion"
+      ]
+    }
+  ]
+}

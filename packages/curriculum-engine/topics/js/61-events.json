@@ -1,0 +1,890 @@
+{
+  "subject": "js",
+  "id": "js-events",
+  "title": "JS Events",
+  "order": 61,
+  "blurb": "Clicks, key presses, mouse moves and page loads: how your code notices what people do and answers back.",
+  "topics": [
+    {
+      "id": "js-events-intro",
+      "title": "What events are",
+      "covers": [
+        "JS HTML Events",
+        "Intro to Events"
+      ],
+      "level": "beginner",
+      "minutes": 9,
+      "day": 23,
+      "intro": "An event is the browser telling you \"something just happened\": a click, a key press, a form being sent, the page finishing loading. You write a function and ask the browser to run it when that event happens. That is what makes a page interactive instead of a poster.",
+      "analogy": {
+        "icon": "🔔",
+        "title": "A doorbell",
+        "text": "You don't stand at the door all day checking for visitors. You install a doorbell and get on with life. When someone presses it, you go and answer. An event handler is your plan for \"when the bell rings, do this\"."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "The life of an event",
+          "html": "<div class='flow'><div class='b a'>👆<br>User clicks<br>the button</div><span>▶</span><div class='b b2'>🌐<br>Browser creates<br>a click event</div><span>▶</span><div class='b c'>📋<br>Finds handlers<br>for that button</div><span>▶</span><div class='b d'>⚙️<br>Runs your<br>function</div><span>▶</span><div class='b e'>✨<br>Page<br>changes</div></div>",
+          "css": "body{margin:0;font:14px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff;color:#2a2440}.flow{display:flex;align-items:center;gap:8px}.b{width:92px;padding:12px 6px;border-radius:12px;text-align:center;font-size:12px;font-weight:600;line-height:1.4}.a{background:#e8f0ff;color:#2f5bd3}.b2{background:#fff4dc;color:#a86a00}.c{background:#e8e2ff;color:#5a3fd6}.d{background:#ffe0e7;color:#c2335a}.e{background:#d9f7ef;color:#0f7d68}span{color:#c9bfff;font-weight:700}",
+          "caption": "You only write step four. The browser does the rest."
+        },
+        {
+          "kind": "text",
+          "heading": "Three ways to attach a handler",
+          "body": "1. An HTML attribute: `<button onclick=\"sayHi()\">`. Quick, but it mixes JavaScript into your HTML.\n\n2. A property: `button.onclick = sayHi;`. Cleaner, but an element can hold only one function this way. A second assignment replaces the first.\n\n3. A listener: `button.addEventListener('click', sayHi);`. The modern way. You can add many, remove them, and pick options. The next topic is all about it.\n\nAll three do the same job: \"when this happens to this element, run this function\"."
+        },
+        {
+          "kind": "example",
+          "heading": "The same click, three ways",
+          "html": "<button onclick=\"hello('attribute')\">1. onclick attribute</button>\n<button id=\"b2\">2. onclick property</button>\n<button id=\"b3\">3. addEventListener</button>",
+          "css": "body { font-family: system-ui; padding: 10px; }\nbutton { font: inherit; padding: 6px 14px; border-radius: 8px; border: 0; background: #7c5cff; color: white; cursor: pointer; margin: 4px 4px 4px 0; }",
+          "js": "function hello(way) {\n  console.log('Hi Meera! (via ' + way + ')');\n}\n\ndocument.getElementById('b2').onclick = () => hello('property');\n\ndocument.getElementById('b3').addEventListener('click', () => hello('listener'));",
+          "explain": "All three buttons work. In real projects, use the third: it keeps HTML clean and lets you attach more than one handler.",
+          "notes": [
+            {
+              "line": 1,
+              "text": "Old style: JavaScript inside an HTML attribute"
+            }
+          ]
+        },
+        {
+          "kind": "table",
+          "heading": "Events you will meet first",
+          "columns": [
+            "Event",
+            "Fires when",
+            "Common on"
+          ],
+          "rows": [
+            [
+              "click",
+              "the element is clicked or tapped",
+              "buttons, links, anything"
+            ],
+            [
+              "input",
+              "the value changes, every keystroke",
+              "inputs, textareas"
+            ],
+            [
+              "change",
+              "the value is committed (blur, pick an option)",
+              "selects, checkboxes"
+            ],
+            [
+              "submit",
+              "a form is sent",
+              "forms"
+            ],
+            [
+              "keydown",
+              "a key is pressed",
+              "document, inputs"
+            ],
+            [
+              "mouseover / mouseout",
+              "the pointer enters / leaves",
+              "cards, menus"
+            ],
+            [
+              "focus / blur",
+              "an element gains / loses focus",
+              "inputs"
+            ],
+            [
+              "load",
+              "the page or an image has fully loaded",
+              "window, img"
+            ]
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "The event object: details about what happened",
+          "html": "<input id=\"name\" placeholder=\"Type your name\">\n<p id=\"echo\">Hello, ...</p>\n<select id=\"food\">\n  <option>Idli</option>\n  <option>Poha</option>\n  <option>Paratha</option>\n</select>",
+          "css": "body { font-family: system-ui; }\ninput, select { font: inherit; padding: 6px; border-radius: 8px; border: 2px solid #ddd; }",
+          "js": "document.getElementById('name').addEventListener('input', (event) => {\n  document.getElementById('echo').textContent = 'Hello, ' + event.target.value;\n});\n\ndocument.getElementById('food').addEventListener('change', (event) => {\n  console.log('Event type:', event.type);\n  console.log('You picked:', event.target.value);\n});",
+          "explain": "The browser hands your function an event object. event.type says what happened, event.target says which element it happened to.",
+          "notes": [
+            {
+              "line": 1,
+              "text": "input fires on every keystroke"
+            },
+            {
+              "line": 3,
+              "text": "change fires when a new option is picked"
+            }
+          ]
+        },
+        {
+          "kind": "note",
+          "tone": "tip",
+          "text": "Give the function, don't call it: addEventListener('click', sayHi) is right. addEventListener('click', sayHi()) runs sayHi immediately and hands over its result instead."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "A busy web page fires hundreds of events every second as you move the mouse. The browser only bothers your code about the ones you asked for, like a very polite receptionist."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "button.addEventListener('click', sayHi());",
+          "right": "button.addEventListener('click', sayHi);",
+          "why": "With the brackets, sayHi runs right now, once, and its return value (undefined) becomes the handler. Pass the function itself."
+        },
+        {
+          "wrong": "button.addEventListener('onclick', sayHi);",
+          "right": "button.addEventListener('click', sayHi);",
+          "why": "Event names have no \"on\" in addEventListener. \"on\" only appears in the attribute and property: onclick."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "What is an event?",
+          "options": [
+            "A type of variable",
+            "A signal that something happened, like a click",
+            "A CSS animation",
+            "A kind of HTML tag"
+          ],
+          "answer": 1,
+          "explain": "Events are the browser's way of saying \"this just happened\". You decide what to do about it."
+        },
+        {
+          "question": "Inside a handler, what does event.target hold?",
+          "options": [
+            "The function name",
+            "The element the event happened to",
+            "The time of the event",
+            "The page title"
+          ],
+          "answer": 1,
+          "explain": "event.target is the element that was clicked, typed in, and so on."
+        },
+        {
+          "question": "Which event fires on every keystroke in an input?",
+          "options": [
+            "change",
+            "submit",
+            "input",
+            "load"
+          ],
+          "answer": 2,
+          "explain": "input fires on every change. change waits until the user leaves the field or picks an option."
+        }
+      ],
+      "tryIt": {
+        "task": "Make the colour picker change the background of the box live while you drag (use the input event and event.target.value).",
+        "html": "<input type=\"color\" id=\"pick\" value=\"#7c5cff\">\n<div id=\"box\">Pick a colour</div>",
+        "css": "body { font-family: system-ui; }\n#box { margin-top: 10px; padding: 30px; border-radius: 12px; background: #7c5cff; color: white; }",
+        "js": "const box = document.getElementById('box');\n\n// listen for 'input' on #pick and set box.style.background"
+      },
+      "remember": "An event is a doorbell: say which door, which bell, and what to do.",
+      "related": [
+        "js-events-listener",
+        "js-events-mouse",
+        "js-dom-selecting"
+      ]
+    },
+    {
+      "id": "js-events-listener",
+      "title": "addEventListener and managing events",
+      "covers": [
+        "Event Listener",
+        "Manage Events"
+      ],
+      "level": "intermediate",
+      "minutes": 14,
+      "day": 23,
+      "intro": "addEventListener is the one tool you need for events. It lets you attach as many handlers as you like, remove them later, run them only once, stop the browser's default action, and even handle clicks on a hundred buttons with a single listener thanks to bubbling.",
+      "analogy": {
+        "icon": "📢",
+        "title": "News spreading through a school",
+        "text": "A student in class 7B drops a tray. First the student hears it, then the whole class 7B, then the floor, then the whole school. Events travel the same way: from the clicked element up through its parents to the document. That is bubbling, and you can listen at any level."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "Bubbling: the event rises through the parents",
+          "html": "<div class='doc'><b>document</b><div class='ul'><b>ul#menu</b><div class='li'><b>li</b><div class='btn'>button 👆 clicked</div></div></div></div><div class='up'><div>③ document hears it</div><div>② ul hears it</div><div>① li hears it</div><div class='start'>⓪ button: event starts here</div></div>",
+          "css": "body{margin:0;font:14px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff;color:#2a2440}body{display:flex;justify-content:center;align-items:center;gap:24px}.doc,.ul,.li{border-radius:14px;padding:10px 14px 14px}.doc{background:#e8f0ff;border:2px solid #9bb6ff}.ul{background:#e8e2ff;border:2px solid #b9a8ff;margin-top:6px}.li{background:#fff4dc;border:2px solid #ffd27a;margin-top:6px}b{font:600 12px ui-monospace,monospace}.btn{margin-top:6px;background:#ff6b8b;color:#fff;padding:8px 12px;border-radius:8px;font-weight:600}.up{display:flex;flex-direction:column;gap:6px;border-left:4px solid #22c3a6;padding-left:12px;position:relative}.up:before{content:'▲';position:absolute;left:-11px;top:-14px;color:#22c3a6}.up div{font-size:12px;background:#d9f7ef;color:#0f7d68;padding:5px 10px;border-radius:8px}.up .start{background:#ffe0e7;color:#c2335a}",
+          "caption": "Listen on a parent and you hear clicks from every child inside it.",
+          "height": 240
+        },
+        {
+          "kind": "example",
+          "heading": "Add many, remove one",
+          "html": "<button id=\"bell\">Ring the bell</button>\n<button id=\"mute\">Remove the log listener</button>\n<p id=\"count\">Rings: 0</p>",
+          "css": "body { font-family: system-ui; padding: 10px; }\nbutton { font: inherit; padding: 6px 14px; border-radius: 8px; border: 0; background: #7c5cff; color: white; cursor: pointer; margin: 4px 4px 4px 0; }",
+          "js": "const bell = document.getElementById('bell');\nlet rings = 0;\n\nfunction countRing() {\n  rings++;\n  document.getElementById('count').textContent = 'Rings: ' + rings;\n}\nfunction logRing() {\n  console.log('Ding dong! Ring number', rings);\n}\n\nbell.addEventListener('click', countRing);\nbell.addEventListener('click', logRing);\n\ndocument.getElementById('mute').addEventListener('click', () => {\n  bell.removeEventListener('click', logRing);\n  console.log('Logger removed. The counter still works.');\n});",
+          "explain": "One click runs both handlers, in the order they were added. To remove a handler you must pass the very same function, which is why these have names.",
+          "notes": [
+            {
+              "line": 1,
+              "text": "This button gets two listeners"
+            }
+          ]
+        },
+        {
+          "kind": "table",
+          "heading": "Managing events: the toolkit",
+          "columns": [
+            "Write this",
+            "What it does"
+          ],
+          "rows": [
+            [
+              "el.addEventListener('click', fn)",
+              "run fn on every click"
+            ],
+            [
+              "el.removeEventListener('click', fn)",
+              "stop running that same fn"
+            ],
+            [
+              "el.addEventListener('click', fn, { once: true })",
+              "run only the first time, then remove itself"
+            ],
+            [
+              "event.preventDefault()",
+              "cancel the browser's default (follow link, submit form)"
+            ],
+            [
+              "event.stopPropagation()",
+              "stop the event bubbling up to parents"
+            ],
+            [
+              "event.target",
+              "the element that was actually clicked"
+            ],
+            [
+              "event.currentTarget",
+              "the element whose listener is running now"
+            ],
+            [
+              "el.addEventListener('click', fn, true)",
+              "listen in the capture phase (on the way down)"
+            ]
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "Watch an event bubble",
+          "html": "<div id=\"outer\">outer div\n  <div id=\"inner\">inner div\n    <button id=\"btn\">Click me</button>\n  </div>\n</div>\n<label><input type=\"checkbox\" id=\"stop\"> stop at the button</label>",
+          "css": "body { font-family: system-ui; padding: 10px; }\nbutton { font: inherit; padding: 6px 14px; border-radius: 8px; border: 0; background: #7c5cff; color: white; cursor: pointer; margin: 4px 4px 4px 0; }\n#outer, #inner { padding: 12px; border-radius: 10px; margin-bottom: 8px; }\n#outer { background: #e8f0ff; }\n#inner { background: #fff4dc; }",
+          "js": "const stop = document.getElementById('stop');\n\nfor (const id of ['btn', 'inner', 'outer']) {\n  document.getElementById(id).addEventListener('click', (e) => {\n    console.log(id + ' heard it (target: ' + e.target.id + ')');\n    if (id === 'btn' && stop.checked) e.stopPropagation();\n  });\n}",
+          "explain": "Click the button: three logs, from the inside out. Tick the checkbox and click again: stopPropagation keeps the news inside the button. Click the yellow area and only inner and outer hear it.",
+          "notes": [
+            {
+              "line": 3,
+              "text": "The button sits inside two divs"
+            }
+          ]
+        },
+        {
+          "kind": "text",
+          "heading": "Event delegation: one listener for many children",
+          "body": "Say you have a list of 100 tasks, each with a delete button. You could add 100 listeners. Or you could add one listener to the list, and let bubbling bring every click to it.\n\nInside the handler, `event.target` tells you which child was clicked. Use `event.target.closest('button')` to be safe when the button contains an icon.\n\nBonus: delegation also works for items you add later, because the listener is on the parent, which never changes."
+        },
+        {
+          "kind": "example",
+          "heading": "Delegation in action",
+          "html": "<ul id=\"tasks\">\n  <li>Buy milk <button>done</button></li>\n  <li>Feed the cat <button>done</button></li>\n</ul>\n<button id=\"add\">Add task</button>\n<a id=\"link\" href=\"https://example.com\">A link that won't leave</a>",
+          "css": "body { font-family: system-ui; padding: 10px; }\nbutton { font: inherit; padding: 6px 14px; border-radius: 8px; border: 0; background: #7c5cff; color: white; cursor: pointer; margin: 4px 4px 4px 0; }\n.done { text-decoration: line-through; opacity: .5; }\nli button { padding: 2px 8px; font-size: 12px; background: #22c3a6; }",
+          "js": "const tasks = document.getElementById('tasks');\n\ntasks.addEventListener('click', (e) => {\n  const btn = e.target.closest('button');\n  if (!btn) return;\n  btn.parentElement.classList.toggle('done');\n  console.log('Toggled:', btn.parentElement.firstChild.textContent.trim());\n});\n\ndocument.getElementById('add').addEventListener('click', () => {\n  const li = document.createElement('li');\n  li.innerHTML = 'New task <button>done</button>';\n  tasks.append(li);\n});\n\ndocument.getElementById('link').addEventListener('click', (e) => {\n  e.preventDefault();\n  console.log('preventDefault: the link did not navigate.');\n}, { once: true });",
+          "explain": "One listener on the ul handles every done button, even ones added later. The link uses preventDefault, and once: true means only the first click is stopped. (In this sandbox the second click may be blocked anyway.)",
+          "height": 240
+        },
+        {
+          "kind": "note",
+          "tone": "warn",
+          "text": "removeEventListener needs the exact same function. Two arrow functions that look identical are still two different functions, so removing an anonymous handler never works. Give it a name."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "Events bubble up like gossip in a staff room. stopPropagation is the teacher who says \"this stays between us\"."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "btn.addEventListener('click', () => save());\nbtn.removeEventListener('click', () => save());",
+          "right": "function onSave() { save(); }\nbtn.addEventListener('click', onSave);\nbtn.removeEventListener('click', onSave);",
+          "why": "Each arrow function is a brand-new function. Only a reference to the same function can be removed."
+        },
+        {
+          "wrong": "document.querySelectorAll('li button').forEach((b) =>\n  b.addEventListener('click', toggle));\n// new tasks added later don't work",
+          "right": "list.addEventListener('click', (e) => {\n  if (e.target.closest('button')) toggle(e);\n});",
+          "why": "Listeners attach only to elements that exist right now. Delegation on the parent covers future children too."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "A button inside a div is clicked. Both have click listeners. What happens?",
+          "options": [
+            "Only the button's runs",
+            "Only the div's runs",
+            "The button's runs, then the div's",
+            "The div's runs, then the button's"
+          ],
+          "answer": 2,
+          "explain": "Events bubble from the target outwards, so the innermost listener runs first."
+        },
+        {
+          "question": "What does event.preventDefault() do on a link click?",
+          "options": [
+            "Stops bubbling",
+            "Stops the browser following the link",
+            "Removes the link",
+            "Removes the listener"
+          ],
+          "answer": 1,
+          "explain": "preventDefault cancels the default action. stopPropagation is the one that stops bubbling."
+        },
+        {
+          "question": "Why does this fail to remove the handler?",
+          "code": "el.addEventListener('click', () => go());\nel.removeEventListener('click', () => go());",
+          "options": [
+            "removeEventListener does not exist",
+            "The two arrow functions are different functions",
+            "You must use onclick",
+            "click should be onclick"
+          ],
+          "answer": 1,
+          "explain": "They look the same but are separate objects. Store the function in a variable and pass that both times."
+        }
+      ],
+      "tryIt": {
+        "task": "Use one listener on #board (delegation) so clicking any square paints it with the chosen colour. Add a \"Lock\" button that removes the listener.",
+        "html": "<div id=\"board\">\n  <div class=\"sq\"></div><div class=\"sq\"></div><div class=\"sq\"></div>\n  <div class=\"sq\"></div><div class=\"sq\"></div><div class=\"sq\"></div>\n</div>\n<button id=\"lock\">Lock</button>",
+        "css": "body { font-family: system-ui; padding: 10px; }\nbutton { font: inherit; padding: 6px 14px; border-radius: 8px; border: 0; background: #7c5cff; color: white; cursor: pointer; margin: 4px 4px 4px 0; }\n#board { display: grid; grid-template-columns: repeat(3, 50px); gap: 6px; margin-bottom: 8px; }\n.sq { height: 50px; background: #eee; border-radius: 8px; cursor: pointer; }",
+        "js": "const board = document.getElementById('board');\n\nfunction paint(e) {\n  // if e.target is a .sq, set its background\n}\n\nboard.addEventListener('click', paint);\n// make #lock remove the listener"
+      },
+      "remember": "addEventListener to listen, the same named function to remove, and one parent listener to rule them all.",
+      "related": [
+        "js-events-intro",
+        "js-dom-navigation",
+        "js-project-todo"
+      ]
+    },
+    {
+      "id": "js-events-mouse",
+      "title": "Mouse and pointer events",
+      "covers": [
+        "Mouse Events",
+        "API Web Pointer"
+      ],
+      "level": "intermediate",
+      "minutes": 11,
+      "intro": "Mouse events tell you when the pointer clicks, presses, moves, enters or leaves an element, and exactly where it is. Pointer events are the modern version: the same idea, but one set of events works for a mouse, a finger on a phone, and a stylus on a tablet.",
+      "analogy": {
+        "icon": "🏏",
+        "title": "A cricket commentator",
+        "text": "The commentator doesn't just say \"something happened\". They say the bowler is running in, the ball is released, it is hit, it crosses the boundary, and exactly where it landed. Mouse events give your code that level of play-by-play."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "One click is really three events",
+          "html": "<div class='t'><div class='e d'>mousedown<br><small>button goes down</small></div><span>▶</span><div class='e u'>mouseup<br><small>button comes up</small></div><span>▶</span><div class='e c'>click<br><small>down + up on the same element</small></div><span>▶</span><div class='e dc'>dblclick<br><small>two clicks, fast</small></div></div><div class='t2'><div class='e o'>mouseenter ▶ (pointer arrives)</div><div class='e m'>mousemove ▶ ▶ ▶ (many times)</div><div class='e l'>mouseleave ▶ (pointer goes)</div></div>",
+          "css": "body{margin:0;font:14px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff;color:#2a2440}body{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:16px}.t,.t2{display:flex;align-items:center;gap:8px}.e{padding:8px 12px;border-radius:10px;font:600 12px ui-monospace,monospace;text-align:center}.e small{font:400 11px system-ui}.d{background:#e8f0ff;color:#2f5bd3}.u{background:#e8e2ff;color:#5a3fd6}.c{background:#7c5cff;color:#fff}.dc{background:#ffe0e7;color:#c2335a}.o{background:#d9f7ef;color:#0f7d68}.m{background:#fff4dc;color:#a86a00}.l{background:#ffe0e7;color:#c2335a}span{color:#c9bfff;font-weight:700}",
+          "caption": "Top: the order of a click. Bottom: what happens as the pointer travels over an element."
+        },
+        {
+          "kind": "table",
+          "heading": "Mouse events",
+          "columns": [
+            "Event",
+            "Fires when"
+          ],
+          "rows": [
+            [
+              "click / dblclick",
+              "one click / two quick clicks"
+            ],
+            [
+              "mousedown / mouseup",
+              "a mouse button is pressed / released"
+            ],
+            [
+              "mousemove",
+              "the pointer moves over the element (very often)"
+            ],
+            [
+              "mouseenter / mouseleave",
+              "the pointer enters / leaves the element (no bubbling)"
+            ],
+            [
+              "mouseover / mouseout",
+              "same, but also fire for children (they bubble)"
+            ],
+            [
+              "contextmenu",
+              "right-click (preventDefault hides the menu)"
+            ],
+            [
+              "wheel",
+              "the scroll wheel turns"
+            ]
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "Hover, press and track",
+          "html": "<div id=\"pad\">Move, press and double-click in here</div>\n<p id=\"pos\">x: -, y: -</p>",
+          "css": "body { font-family: system-ui; }\n#pad { height: 120px; border-radius: 14px; background: #f3efff; display: grid; place-items: center; user-select: none; transition: background .2s; }\n#pad.hot { background: #e2d9ff; }\n#pad.down { background: #ffb547; }",
+          "js": "const pad = document.getElementById('pad');\nconst pos = document.getElementById('pos');\n\npad.addEventListener('mouseenter', () => pad.classList.add('hot'));\npad.addEventListener('mouseleave', () => pad.classList.remove('hot', 'down'));\npad.addEventListener('mousedown', () => pad.classList.add('down'));\npad.addEventListener('mouseup', () => pad.classList.remove('down'));\n\npad.addEventListener('mousemove', (e) => {\n  pos.textContent = 'x: ' + e.offsetX + ', y: ' + e.offsetY;\n});\n\npad.addEventListener('dblclick', () => console.log('Double click! Two in a row, like Kabir\\'s sixes.'));",
+          "explain": "offsetX and offsetY are the pointer position inside the element. clientX and clientY would be the position in the whole window.",
+          "notes": [
+            {
+              "line": 1,
+              "text": "One box, many mouse events"
+            }
+          ]
+        },
+        {
+          "kind": "text",
+          "heading": "Pointer events: mouse, touch and pen in one",
+          "body": "Phones have no mouse. Early on, websites had to listen for both mouse events and touch events and write everything twice. The Pointer Events API fixes that: `pointerdown`, `pointermove`, `pointerup`, `pointerenter`, `pointerleave` and `pointercancel` work for every kind of input.\n\nThe event tells you more, too: `e.pointerType` is \"mouse\", \"touch\" or \"pen\", `e.pressure` says how hard a stylus presses, and `e.pointerId` tells fingers apart for multi-touch.\n\n`el.setPointerCapture(e.pointerId)` keeps sending moves to your element even if the pointer slides outside it. Perfect for dragging and drawing."
+        },
+        {
+          "kind": "example",
+          "heading": "A drawing pad that works with mouse, finger or pen",
+          "html": "<canvas id=\"pad\" width=\"300\" height=\"150\"></canvas>\n<button id=\"clear\">Clear</button>",
+          "css": "body { font-family: system-ui; padding: 10px; }\nbutton { font: inherit; padding: 6px 14px; border-radius: 8px; border: 0; background: #7c5cff; color: white; cursor: pointer; margin: 4px 4px 4px 0; }\ncanvas { display: block; background: #fffaf0; border: 2px dashed #ffb547; border-radius: 12px; touch-action: none; }",
+          "js": "const pad = document.getElementById('pad');\nconst ctx = pad.getContext('2d');\nctx.lineWidth = 4;\nctx.lineCap = 'round';\nctx.strokeStyle = '#7c5cff';\nlet drawing = false;\n\npad.addEventListener('pointerdown', (e) => {\n  drawing = true;\n  pad.setPointerCapture(e.pointerId);\n  ctx.beginPath();\n  ctx.moveTo(e.offsetX, e.offsetY);\n  console.log('Drawing with a', e.pointerType);\n});\npad.addEventListener('pointermove', (e) => {\n  if (!drawing) return;\n  ctx.lineTo(e.offsetX, e.offsetY);\n  ctx.stroke();\n});\npad.addEventListener('pointerup', () => drawing = false);\n\ndocument.getElementById('clear').addEventListener('click', () => ctx.clearRect(0, 0, 300, 150));",
+          "explain": "pointerdown starts a line, pointermove extends it, pointerup ends it. touch-action: none in the CSS stops a finger from scrolling the page while drawing.",
+          "height": 240
+        },
+        {
+          "kind": "compare",
+          "heading": "Old way vs pointer events",
+          "left": {
+            "label": "Mouse + touch, written twice",
+            "code": "el.addEventListener('mousedown', start);\nel.addEventListener('touchstart', start);\nel.addEventListener('mousemove', move);\nel.addEventListener('touchmove', move);\nel.addEventListener('mouseup', end);\nel.addEventListener('touchend', end);",
+            "note": "Two sets of events, and touch events store positions differently (e.touches[0])."
+          },
+          "right": {
+            "label": "Pointer events, written once",
+            "code": "el.addEventListener('pointerdown', start);\nel.addEventListener('pointermove', move);\nel.addEventListener('pointerup', end);",
+            "note": "One set for mouse, touch and pen, with the same e.offsetX on every device."
+          }
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "mousemove can fire over 100 times a second. If your handler is slow, the page feels sticky. Keep move handlers tiny."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "menu.addEventListener('mouseover', open);\nmenu.addEventListener('mouseout', close);\n// flickers when moving over child links",
+          "right": "menu.addEventListener('mouseenter', open);\nmenu.addEventListener('mouseleave', close);",
+          "why": "mouseover and mouseout fire again for every child element you cross. mouseenter and mouseleave fire only for the element itself."
+        },
+        {
+          "wrong": "pad.addEventListener('mousedown', startDrawing);\n// does nothing on phones",
+          "right": "pad.addEventListener('pointerdown', startDrawing);",
+          "why": "Mouse events are not reliable for fingers. Pointer events cover mouse, touch and pen."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "In what order do these fire for a normal click?",
+          "options": [
+            "click, mousedown, mouseup",
+            "mousedown, mouseup, click",
+            "mouseup, mousedown, click",
+            "mousedown, click, mouseup"
+          ],
+          "answer": 1,
+          "explain": "The button goes down, comes up, and then the browser declares it a click."
+        },
+        {
+          "question": "Which property tells you if a pointer event came from a finger?",
+          "options": [
+            "e.touch",
+            "e.pointerType",
+            "e.device",
+            "e.finger"
+          ],
+          "answer": 1,
+          "explain": "e.pointerType is \"mouse\", \"touch\" or \"pen\"."
+        }
+      ],
+      "tryIt": {
+        "task": "Make the emoji follow the pointer inside the box using pointermove (set its left and top from e.offsetX and e.offsetY). Bonus: change the emoji on pointerdown.",
+        "html": "<div id=\"field\">\n  <span id=\"buddy\">🐝</span>\n</div>",
+        "css": "#field { position: relative; height: 160px; background: #eef9f6; border-radius: 14px; touch-action: none; }\n#buddy { position: absolute; font-size: 28px; pointer-events: none; transform: translate(-50%, -50%); left: 50%; top: 50%; }",
+        "js": "const field = document.getElementById('field');\nconst buddy = document.getElementById('buddy');\n\nfield.addEventListener('pointermove', (e) => {\n  // move buddy here\n});"
+      },
+      "remember": "Mouse events give the play-by-play; pointer events give it for every device at once.",
+      "related": [
+        "js-events-listener",
+        "js-events-keyboard",
+        "js-canvas"
+      ]
+    },
+    {
+      "id": "js-events-keyboard",
+      "title": "Keyboard events",
+      "covers": [
+        "Keyboard Events"
+      ],
+      "level": "intermediate",
+      "minutes": 10,
+      "intro": "Keyboard events tell you when a key goes down or comes up, and which key it was. They power shortcuts like Ctrl+S, games that move with arrow keys, and search boxes that react to Enter or Escape.",
+      "analogy": {
+        "icon": "🎹",
+        "title": "A piano teacher listening",
+        "text": "The teacher hears when you press a key, when you let go, which note it was, and whether you held the pedal. keydown, keyup, event.key and the modifier keys (Shift, Ctrl, Alt) are the same notes for your code."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "What a key press tells you",
+          "html": "<div class='g'><div class='keys'><kbd class='mod'>Shift</kbd><span>+</span><kbd class='k'>A</kbd></div><div class='info'><div><code>type</code> keydown, then keyup</div><div><code>key</code> \"A\" (the character)</div><div><code>code</code> \"KeyA\" (the physical key)</div><div><code>shiftKey</code> true</div><div><code>repeat</code> true if held down</div></div></div>",
+          "css": "body{margin:0;font:14px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff;color:#2a2440}.g{display:flex;align-items:center;gap:24px}.keys{display:flex;align-items:center;gap:8px}kbd{display:inline-block;padding:14px 18px;border-radius:10px;font:700 18px system-ui;background:#fff;border:2px solid #d8d0ff;box-shadow:0 5px 0 #c9bfff}.mod{background:#fff4dc;border-color:#ffd27a;box-shadow:0 5px 0 #ffd27a;font-size:14px}span{color:#7c5cff;font-weight:700}.info{display:flex;flex-direction:column;gap:6px}.info div{background:#fff;border:2px solid #e3dcff;border-radius:8px;padding:5px 10px;font-size:12px}code{font:600 12px ui-monospace,monospace;color:#7c5cff;margin-right:6px}",
+          "caption": "key is what was typed; code is which physical key was pressed."
+        },
+        {
+          "kind": "table",
+          "heading": "Keyboard event properties",
+          "columns": [
+            "Property",
+            "Example value",
+            "Use it for"
+          ],
+          "rows": [
+            [
+              "e.key",
+              "\"a\", \"A\", \"Enter\", \"ArrowUp\", \"Escape\"",
+              "what the user meant to type"
+            ],
+            [
+              "e.code",
+              "\"KeyA\", \"Space\", \"ArrowUp\"",
+              "the physical key (games, WASD)"
+            ],
+            [
+              "e.shiftKey / ctrlKey / altKey / metaKey",
+              "true or false",
+              "shortcuts like Ctrl+S"
+            ],
+            [
+              "e.repeat",
+              "true while a key is held",
+              "ignoring auto-repeat"
+            ],
+            [
+              "keydown event",
+              "fires on press, repeats when held",
+              "most things"
+            ],
+            [
+              "keyup event",
+              "fires on release",
+              "ending an action"
+            ]
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "A key inspector",
+          "html": "<input id=\"box\" placeholder=\"Click here and press keys\">\n<p>key: <b id=\"k\">-</b> | code: <b id=\"c\">-</b> | shift: <b id=\"s\">-</b></p>",
+          "css": "body { font-family: system-ui; }\ninput { font: inherit; padding: 8px; border-radius: 8px; border: 2px solid #c9bfff; width: 240px; }\nb { color: #7c5cff; }",
+          "js": "const box = document.getElementById('box');\n\nbox.addEventListener('keydown', (e) => {\n  document.getElementById('k').textContent = e.key;\n  document.getElementById('c').textContent = e.code;\n  document.getElementById('s').textContent = e.shiftKey;\n  if (e.key === 'Enter') console.log('Searching for:', box.value);\n  if (e.key === 'Escape') box.value = '';\n});",
+          "explain": "Keyboard events go to whichever element has focus, so click into the input first. Try a, Shift+A, Enter and Escape.",
+          "notes": [
+            {
+              "line": 1,
+              "text": "Focus is needed: click here first"
+            }
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "Arrow keys move the hero",
+          "html": "<div id=\"game\" tabindex=\"0\">\n  <span id=\"hero\">🧒</span>\n</div>\n<p>Click the green box, then use the arrow keys.</p>",
+          "css": "body { font-family: system-ui; }\n#game { position: relative; height: 140px; background: #eef9f6; border-radius: 14px; outline: none; }\n#game:focus { box-shadow: 0 0 0 3px #22c3a6; }\n#hero { position: absolute; font-size: 28px; }",
+          "js": "const game = document.getElementById('game');\nconst hero = document.getElementById('hero');\nlet x = 20, y = 50;\nconst moves = { ArrowUp: [0, -10], ArrowDown: [0, 10], ArrowLeft: [-10, 0], ArrowRight: [10, 0] };\n\nfunction draw() {\n  hero.style.left = x + 'px';\n  hero.style.top = y + 'px';\n}\n\ngame.addEventListener('keydown', (e) => {\n  const step = moves[e.key];\n  if (!step) return;\n  e.preventDefault();\n  x += step[0];\n  y += step[1];\n  draw();\n});\ndraw();",
+          "explain": "tabindex=\"0\" lets a div receive focus, and so receive key events. preventDefault stops the arrow keys from also scrolling the page.",
+          "notes": [
+            {
+              "line": 1,
+              "text": "tabindex makes the div focusable"
+            }
+          ]
+        },
+        {
+          "kind": "compare",
+          "heading": "key vs code",
+          "left": {
+            "label": "e.key: the character",
+            "code": "// French AZERTY keyboard, top-left letter:\ne.key   // \"a\"\n// with Shift:\ne.key   // \"A\"",
+            "note": "Use for text and shortcuts by letter: if (e.ctrlKey && e.key === 's')."
+          },
+          "right": {
+            "label": "e.code: the physical spot",
+            "code": "// same key on AZERTY:\ne.code  // \"KeyQ\" (where Q is on US keyboards)\n// with Shift:\ne.code  // \"KeyQ\"",
+            "note": "Use for games, so WASD stays in the same place on every keyboard layout."
+          }
+        },
+        {
+          "kind": "note",
+          "tone": "warn",
+          "text": "You may see old code using e.keyCode (numbers like 13 for Enter) or the keypress event. Both are deprecated. Use e.key and keydown."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "Hold down a key and keydown fires again and again, about 30 times a second. That is why holding the letter a gives you aaaaaaaaaa. Check e.repeat if you only want the first one."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "if (e.keyCode === 13) submit();",
+          "right": "if (e.key === 'Enter') submit();",
+          "why": "keyCode is deprecated and the numbers are hard to read. e.key gives a clear name."
+        },
+        {
+          "wrong": "const div = document.querySelector('.game');\ndiv.addEventListener('keydown', move);\n// nothing happens",
+          "right": "<div class=\"game\" tabindex=\"0\"></div>\n// or listen on document",
+          "why": "Key events go to the focused element. A plain div can't take focus unless you give it tabindex, so it never hears the keys."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "What is e.key when the user presses Enter?",
+          "options": [
+            "13",
+            "\"Enter\"",
+            "\"Return\"",
+            "\"\\n\""
+          ],
+          "answer": 1,
+          "explain": "e.key gives readable names like \"Enter\", \"Escape\" and \"ArrowLeft\"."
+        },
+        {
+          "question": "How do you detect Ctrl+S?",
+          "options": [
+            "e.key === 'Ctrl+S'",
+            "e.ctrlKey && e.key === 's'",
+            "e.code === 'CtrlS'",
+            "e.key === 's' && e.shift"
+          ],
+          "answer": 1,
+          "explain": "Modifier keys show up as true/false flags (ctrlKey, shiftKey...) on the event of the main key."
+        }
+      ],
+      "tryIt": {
+        "task": "Show the number of characters typed so far, and turn the counter red when it goes past 20. Bonus: clear the box when Escape is pressed.",
+        "html": "<textarea id=\"note\" placeholder=\"Write a tweet-sized note\"></textarea>\n<p id=\"count\">0</p>",
+        "css": "body { font-family: system-ui; }\ntextarea { font: inherit; width: 260px; height: 60px; border-radius: 8px; padding: 6px; }\n.over { color: #c2335a; font-weight: 700; }",
+        "js": "const note = document.getElementById('note');\nconst count = document.getElementById('count');\n\nnote.addEventListener('keyup', (e) => {\n  // update count, toggle .over, handle Escape\n});"
+      },
+      "remember": "keydown on the focused element; read e.key for meaning, e.code for position.",
+      "related": [
+        "js-events-mouse",
+        "js-events-listener",
+        "js-events-load"
+      ]
+    },
+    {
+      "id": "js-events-load",
+      "title": "Load events: when the page is ready",
+      "covers": [
+        "Load Events"
+      ],
+      "level": "intermediate",
+      "minutes": 9,
+      "intro": "A page does not appear all at once. First the HTML is read, then images, fonts and styles arrive. Load events tell your code when each stage is done, so you never try to use an element or image before it exists.",
+      "analogy": {
+        "icon": "🍱",
+        "title": "Packing a tiffin box",
+        "text": "First the box is set on the table with its compartments (the HTML is ready: DOMContentLoaded). Then the rice, dal and sweets are spooned in one by one (images and styles loading). Only when the last spoonful is in is lunch fully packed (load). You can label the box early; you can only weigh it at the end."
+      },
+      "sections": [
+        {
+          "kind": "steps",
+          "heading": "A page loading, in order",
+          "items": [
+            {
+              "label": "HTML starts arriving",
+              "detail": "document.readyState is \"loading\". The tree is being built."
+            },
+            {
+              "label": "Scripts run as they are reached",
+              "detail": "Unless they have defer or async."
+            },
+            {
+              "label": "DOMContentLoaded fires on document",
+              "detail": "readyState is \"interactive\". All elements exist; images may still be loading."
+            },
+            {
+              "label": "Images, styles, iframes finish",
+              "detail": "Each img fires its own load (or error) event."
+            },
+            {
+              "label": "load fires on window",
+              "detail": "readyState is \"complete\". Everything is in."
+            },
+            {
+              "label": "Leaving: beforeunload, then pagehide",
+              "detail": "A chance to warn about unsaved work."
+            }
+          ]
+        },
+        {
+          "kind": "visual",
+          "heading": "DOMContentLoaded vs load on a timeline",
+          "html": "<div class='tl'><div class='bar'><div class='seg h'>HTML parsed</div><div class='seg i'>images · fonts · styles</div></div><div class='marks'><div class='m m1'>▲<br><b>DOMContentLoaded</b><br><small>elements ready</small></div><div class='m m2'>▲<br><b>load</b><br><small>everything ready</small></div></div></div>",
+          "css": "body{margin:0;font:14px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff;color:#2a2440}.tl{width:460px}.bar{display:flex;height:40px;border-radius:12px;overflow:hidden}.seg{display:grid;place-items:center;font-size:12px;font-weight:600}.h{flex:2;background:#e8e2ff;color:#5a3fd6}.i{flex:3;background:#fff4dc;color:#a86a00}.marks{position:relative;height:70px}.m{position:absolute;top:2px;text-align:center;font-size:12px;transform:translateX(-50%)}.m1{left:40%;color:#7c5cff}.m2{left:100%;color:#0f7d68}small{color:#777}",
+          "caption": "Most code only needs DOMContentLoaded. Wait for load when you need image sizes."
+        },
+        {
+          "kind": "table",
+          "heading": "Load-related events",
+          "columns": [
+            "Event",
+            "Listen on",
+            "Fires when"
+          ],
+          "rows": [
+            [
+              "DOMContentLoaded",
+              "document",
+              "the HTML is parsed and the DOM is built"
+            ],
+            [
+              "load",
+              "window",
+              "the page and all images, styles, iframes are loaded"
+            ],
+            [
+              "load / error",
+              "img, script, iframe",
+              "that one resource loaded / failed"
+            ],
+            [
+              "readystatechange",
+              "document",
+              "readyState moves to interactive or complete"
+            ],
+            [
+              "beforeunload",
+              "window",
+              "the user is about to leave the page"
+            ],
+            [
+              "pagehide / visibilitychange",
+              "window / document",
+              "the page is hidden or the tab is switched"
+            ]
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "Where is this page in its life?",
+          "html": "<p id=\"state\">Checking...</p>\n<button id=\"check\">Check readyState again</button>",
+          "css": "body { font-family: system-ui; padding: 10px; }\nbutton { font: inherit; padding: 6px 14px; border-radius: 8px; border: 0; background: #7c5cff; color: white; cursor: pointer; margin: 4px 4px 4px 0; }",
+          "js": "const state = document.getElementById('state');\nstate.textContent = 'When this script ran: ' + document.readyState;\n\ndocument.addEventListener('DOMContentLoaded', () => {\n  console.log('DOMContentLoaded fired: elements are ready');\n});\nwindow.addEventListener('load', () => {\n  console.log('load fired: images and styles are in too');\n});\n\ndocument.getElementById('check').addEventListener('click', () => {\n  console.log('readyState now:', document.readyState);\n});",
+          "explain": "A listener only hears events that happen after it is added. If the page had already finished loading when this script ran, those two logs never appear, which is why checking readyState is useful."
+        },
+        {
+          "kind": "example",
+          "heading": "Image load and error events",
+          "html": "<div id=\"gallery\"></div>\n<button id=\"good\">Load a good image</button>\n<button id=\"bad\">Load a broken image</button>",
+          "css": "body { font-family: system-ui; padding: 10px; }\nbutton { font: inherit; padding: 6px 14px; border-radius: 8px; border: 0; background: #7c5cff; color: white; cursor: pointer; margin: 4px 4px 4px 0; }\n#gallery img { width: 60px; margin: 4px; border-radius: 8px; background: #f3efff; }",
+          "js": "const svg = \"data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='40' height='40'><circle cx='20' cy='20' r='18' fill='%2322c3a6'/></svg>\";\n\nfunction addImage(src) {\n  const img = document.createElement('img');\n  img.addEventListener('load', () => console.log('Loaded! Natural size:', img.naturalWidth + 'x' + img.naturalHeight));\n  img.addEventListener('error', () => {\n    console.log('Could not load', src, '- showing a placeholder');\n    img.alt = 'missing';\n  });\n  img.src = src;\n  document.getElementById('gallery').append(img);\n}\n\ndocument.getElementById('good').addEventListener('click', () => addImage(svg));\ndocument.getElementById('bad').addEventListener('click', () => addImage('nope.png'));",
+          "explain": "Attach the load and error listeners before setting src, so you can't miss a very fast load. Only after load do you know the image's real size."
+        },
+        {
+          "kind": "compare",
+          "heading": "Waiting for the DOM: two good ways",
+          "left": {
+            "label": "Listen for DOMContentLoaded",
+            "code": "<head>\n  <script>\n    document.addEventListener('DOMContentLoaded', () => {\n      document.querySelector('h1').textContent = 'Ready';\n    });\n  </script>\n</head>",
+            "note": "Works anywhere, but wraps all your code in a function."
+          },
+          "right": {
+            "label": "Use defer (modern favourite)",
+            "code": "<head>\n  <script src=\"app.js\" defer></script>\n</head>\n\n// app.js runs after the HTML is parsed,\n// just before DOMContentLoaded",
+            "note": "Downloads early, runs once the DOM is ready. No wrapper needed."
+          }
+        },
+        {
+          "kind": "note",
+          "tone": "tip",
+          "text": "Scripts with type=\"module\" are deferred automatically, so they always see the full DOM."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "On a slow connection the gap between DOMContentLoaded and load can be many seconds. That is the moment you see a page with empty grey boxes waiting for photos."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "img.src = 'photo.jpg';\nconsole.log(img.naturalWidth); // 0",
+          "right": "img.addEventListener('load', () => {\n  console.log(img.naturalWidth);\n});\nimg.src = 'photo.jpg';",
+          "why": "Images load in the background. Their size is only known after the load event."
+        },
+        {
+          "wrong": "window.addEventListener('load', setupButtons);\n// buttons don't work until every photo has loaded",
+          "right": "document.addEventListener('DOMContentLoaded', setupButtons);\n// or use <script defer>",
+          "why": "load waits for every image. Buttons only need the DOM, so DOMContentLoaded (or defer) makes the page usable sooner."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Which fires first?",
+          "options": [
+            "window load",
+            "DOMContentLoaded",
+            "They fire together",
+            "It depends on the CSS"
+          ],
+          "answer": 1,
+          "explain": "DOMContentLoaded fires as soon as the HTML is parsed. load waits for images and styles too."
+        },
+        {
+          "question": "What does document.readyState say once everything has loaded?",
+          "options": [
+            "\"loading\"",
+            "\"interactive\"",
+            "\"complete\"",
+            "\"done\""
+          ],
+          "answer": 2,
+          "explain": "It goes loading, then interactive (DOM ready), then complete (load fired)."
+        },
+        {
+          "question": "Why attach an image's load listener before setting src?",
+          "options": [
+            "It is required by HTML",
+            "So a very fast (cached) load isn't missed",
+            "It makes the image smaller",
+            "Otherwise error fires"
+          ],
+          "answer": 1,
+          "explain": "A cached image can load almost instantly. If the listener is added later, the event has already gone."
+        }
+      ],
+      "tryIt": {
+        "task": "When the image loads, show its size in the paragraph. If it fails, show \"Image missing\" and give the img a pink background. Test by changing the src to \"broken.png\".",
+        "html": "<img id=\"pic\" width=\"80\">\n<p id=\"info\">Loading...</p>",
+        "css": "body { font-family: system-ui; }\nimg { border-radius: 10px; min-height: 40px; }",
+        "js": "const pic = document.getElementById('pic');\nconst info = document.getElementById('info');\n\n// add load and error listeners here\n\npic.src = \"data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='50' height='30'><rect width='50' height='30' rx='6' fill='%23ffb547'/></svg>\";"
+      },
+      "remember": "DOMContentLoaded means the boxes are on the table; load means the tiffin is fully packed.",
+      "related": [
+        "js-events-intro",
+        "js-dom-intro",
+        "js-modules-intro"
+      ]
+    }
+  ]
+}

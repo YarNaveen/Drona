@@ -1,0 +1,378 @@
+{
+  "subject": "js",
+  "id": "js-modules",
+  "title": "JS Modules",
+  "order": 67,
+  "blurb": "Split big programs into small files that share only what they choose to.",
+  "topics": [
+    {
+      "id": "js-modules-intro",
+      "title": "Modules: export and import",
+      "covers": [
+        "Modules Intro",
+        "Modules Export",
+        "Modules Import"
+      ],
+      "level": "intermediate",
+      "minutes": 12,
+      "intro": "A module is a JavaScript file that keeps its variables to itself and shares only what it marks with `export`. Another file picks up those pieces with `import`. This lets you split a big program into small, tidy files that don't trip over each other's names.",
+      "analogy": {
+        "icon": "🍱",
+        "title": "Tiffin boxes with labels",
+        "text": "Asha's mother packs three tiffin boxes: rice, dal and sweets. Each box is sealed, so the dal never leaks into the sweets. A label on the lid says what is inside. A module is a sealed box, export is the label, and import is opening just the box you want at lunch."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "Three files, one app",
+          "html": "<div class='w'><div class='f a'><b>math.js</b><code>export function add(a, b)</code><code>export const PI = 3.14</code><code class='h'>function secret() 🔒</code></div><div class='f b'><b>greet.js</b><code>export default function hello(name)</code></div><div class='arr'>▶<br>▶</div><div class='f c'><b>main.js</b><code>import { add, PI } from './math.js'</code><code>import hello from './greet.js'</code><code>hello('Ravi'); add(2, 3)</code></div></div>",
+          "css": "body{margin:0;font:14px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff;color:#2a2440}.w{display:grid;grid-template-columns:auto auto auto;grid-template-rows:auto auto;gap:10px 14px;align-items:center}.f{background:#fff;border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:5px;border:2px solid}.f b{font-size:13px}.a{border-color:#7c5cff;grid-row:1}.b{border-color:#22c3a6;grid-row:2;grid-column:1}.c{border-color:#ffb547;grid-row:1/3;grid-column:3}.arr{grid-row:1/3;grid-column:2;color:#7c5cff;font-size:22px;line-height:2.4;text-align:center}code{font:12px ui-monospace,monospace;background:#f3efff;padding:3px 6px;border-radius:6px}.h{background:#eee;color:#999}",
+          "caption": "Only exported things leave a file. secret() stays locked inside math.js.",
+          "height": 260
+        },
+        {
+          "kind": "text",
+          "heading": "Why modules exist",
+          "body": "In the early days every script on a page shared one big room: the global scope. If two files both made a variable called `total`, the second one quietly overwrote the first. Bugs everywhere.\n\nModules fix this. Each module file has its own private scope. Nothing leaks out unless you `export` it, and nothing comes in unless you `import` it. You can read the top of any file and see exactly what it depends on.\n\nTo use modules in a page, load the main file with `<script type=\"module\" src=\"main.js\">`. The browser then follows every `import` and loads those files too."
+        },
+        {
+          "kind": "compare",
+          "heading": "Named exports vs a default export",
+          "left": {
+            "label": "Named: many per file, use the same name",
+            "code": "// math.js\nexport const PI = 3.14;\nexport function add(a, b) {\n  return a + b;\n}\n\n// main.js\nimport { add, PI } from './math.js';\nimport { add as plus } from './math.js';",
+            "note": "Curly braces, exact names. Use `as` to rename on the way in."
+          },
+          "right": {
+            "label": "Default: one per file, any name you like",
+            "code": "// greet.js\nexport default function hello(name) {\n  return 'Hello, ' + name;\n}\n\n// main.js\nimport hello from './greet.js';\nimport sayHi from './greet.js'; // same thing",
+            "note": "No braces. The importer picks the name."
+          }
+        },
+        {
+          "kind": "table",
+          "heading": "Every way to export and import",
+          "columns": [
+            "Code",
+            "What it does"
+          ],
+          "rows": [
+            [
+              "export const x = 1;",
+              "named export, right where it is declared"
+            ],
+            [
+              "export { a, b };",
+              "named exports listed at the bottom of the file"
+            ],
+            [
+              "export { a as alpha };",
+              "export under a different name"
+            ],
+            [
+              "export default thing;",
+              "the one main thing this file offers"
+            ],
+            [
+              "import { a, b } from './f.js';",
+              "pick named exports"
+            ],
+            [
+              "import { a as x } from './f.js';",
+              "pick and rename"
+            ],
+            [
+              "import thing from './f.js';",
+              "take the default export"
+            ],
+            [
+              "import thing, { a } from './f.js';",
+              "default and named together"
+            ],
+            [
+              "import './f.js';",
+              "just run the file, take nothing"
+            ]
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "A real module, running live",
+          "html": "<button id=\"go\">Load math.js and use it</button>\n<p id=\"out\">Not loaded yet.</p>",
+          "css": "body { font-family: system-ui; padding: 10px; }\nbutton { font: inherit; padding: 6px 14px; border-radius: 8px; border: 0; background: #7c5cff; color: white; cursor: pointer; margin: 4px 4px 4px 0; }",
+          "js": "// math.js lives in a string here, so it works offline.\nconst mathFile = `\n  export const PI = 3.14;\n  export function add(a, b) { return a + b; }\n  export default function area(r) { return PI * r * r; }\n  const secret = 'hidden';\n`;\n\nconst url = URL.createObjectURL(\n  new Blob([mathFile], { type: 'text/javascript' })\n);\n\ndocument.getElementById('go').onclick = async () => {\n  try {\n    const m = await import(url);\n    console.log('add(2, 3) =', m.add(2, 3));\n    console.log('area(10) =', m.default(10));\n    console.log('secret is', m.secret); // undefined: not exported\n    document.getElementById('out').textContent = 'Loaded! Exports: ' + Object.keys(m).join(', ');\n  } catch (e) {\n    document.getElementById('out').textContent = 'This browser blocked the module: ' + e.message;\n  }\n};",
+          "explain": "Normally math.js would be a real file next to your page. Here we pack it into a Blob (a file made in memory) so it runs without a server. Notice that secret never comes out: it was not exported.",
+          "notes": [
+            {
+              "line": 1,
+              "text": "Clicking loads the module on demand"
+            }
+          ]
+        },
+        {
+          "kind": "steps",
+          "heading": "Setting up modules in a real project",
+          "items": [
+            {
+              "label": "Make small files",
+              "detail": "One job per file: math.js, cart.js, ui.js."
+            },
+            {
+              "label": "Export what others need",
+              "detail": "Add export in front of functions and constants you want to share."
+            },
+            {
+              "label": "Import at the top of main.js",
+              "detail": "Paths start with ./ or ../ and include .js: import { add } from './math.js';"
+            },
+            {
+              "label": "Load main.js as a module",
+              "detail": "<script type=\"module\" src=\"main.js\"></script>"
+            },
+            {
+              "label": "Serve it, don't double-click it",
+              "detail": "Modules need http://, not file://. Use a tiny local server such as VS Code Live Server."
+            }
+          ]
+        },
+        {
+          "kind": "note",
+          "tone": "tip",
+          "text": "Module scripts are deferred automatically: they wait for the HTML to be parsed, so you can grab elements without DOMContentLoaded. They also run in strict mode, which catches sloppy mistakes early."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "A module runs only once, however many files import it. Import math.js from ten files and it still loads once, like a cricket team sharing one scoreboard instead of painting ten."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "<script src=\"main.js\"></script>\n// main.js\nimport { add } from './math.js';",
+          "right": "<script type=\"module\" src=\"main.js\"></script>",
+          "why": "Without type=\"module\" the browser treats import as a syntax error: \"Cannot use import statement outside a module\"."
+        },
+        {
+          "wrong": "import { add } from 'math';",
+          "right": "import { add } from './math.js';",
+          "why": "In the browser, paths must start with ./, ../ or / and include the .js ending. Bare names only work with a bundler or an import map."
+        },
+        {
+          "wrong": "// greet.js has: export default function hello() {}\nimport { hello } from './greet.js';",
+          "right": "import hello from './greet.js';",
+          "why": "Curly braces ask for a named export. A default export is imported without braces."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "What does main.js get?",
+          "code": "// tools.js\nexport const a = 1;\nconst b = 2;\nexport default 3;\n\n// main.js\nimport x, { a } from './tools.js';",
+          "options": [
+            "x is 3 and a is 1",
+            "x is 1 and a is 2",
+            "x is undefined",
+            "An error: b is missing"
+          ],
+          "answer": 0,
+          "explain": "x takes the default export (3), and { a } picks the named export a (1). b was never exported, so nobody outside can see it."
+        },
+        {
+          "question": "How many default exports can one module have?",
+          "options": [
+            "None",
+            "Exactly one, at most",
+            "As many as you like",
+            "One per function"
+          ],
+          "answer": 1,
+          "explain": "A file can have many named exports but only one default export."
+        },
+        {
+          "question": "Your import line throws \"Cannot use import statement outside a module\". What is the fix?",
+          "options": [
+            "Rename the file to .mjs",
+            "Add type=\"module\" to the script tag",
+            "Use require() instead",
+            "Move the script to the head"
+          ],
+          "answer": 1,
+          "explain": "The browser only understands import inside scripts loaded with type=\"module\"."
+        }
+      ],
+      "tryIt": {
+        "task": "Add a new exported function, double(n), to the module string. Then call it after the import and log the result. Try logging m.secret too, and see why it is undefined.",
+        "html": "<button id=\"go\">Run</button>",
+        "css": "body { font-family: system-ui; padding: 10px; }\nbutton { font: inherit; padding: 6px 14px; border-radius: 8px; border: 0; background: #7c5cff; color: white; cursor: pointer; margin: 4px 4px 4px 0; }",
+        "js": "const file = `\n  export function add(a, b) { return a + b; }\n  const secret = 'hidden';\n`;\nconst url = URL.createObjectURL(new Blob([file], { type: 'text/javascript' }));\n\ndocument.getElementById('go').onclick = async () => {\n  const m = await import(url);\n  console.log(m.add(4, 5));\n};"
+      },
+      "remember": "export puts a label on the box; import opens only the boxes you name.",
+      "related": [
+        "js-modules-namespace-dynamic",
+        "js-async-await"
+      ]
+    },
+    {
+      "id": "js-modules-namespace-dynamic",
+      "title": "Namespace imports and dynamic import()",
+      "covers": [
+        "Modules Namespace",
+        "Modules Dynamic"
+      ],
+      "level": "advanced",
+      "minutes": 10,
+      "intro": "Sometimes you want everything a module offers, under one name: that is a namespace import, `import * as math`. And sometimes you only want a module later, when the user actually needs it: that is dynamic `import()`, which loads a file on demand and gives back a promise.",
+      "analogy": {
+        "icon": "🧰",
+        "title": "The whole toolbox, or a tool on request",
+        "text": "A namespace import is carrying the whole toolbox and saying \"toolbox.hammer\", \"toolbox.screwdriver\". Dynamic import is calling the hardware shop only when the tap actually leaks. Why carry a plumbing kit to a cricket match?"
+      },
+      "sections": [
+        {
+          "kind": "compare",
+          "heading": "Pick pieces vs take the whole box",
+          "left": {
+            "label": "Named imports",
+            "code": "import { add, PI } from './math.js';\n\nadd(2, 3);\nconsole.log(PI);",
+            "note": "Short names, but you must list each one."
+          },
+          "right": {
+            "label": "Namespace import",
+            "code": "import * as math from './math.js';\n\nmath.add(2, 3);\nconsole.log(math.PI);\nmath.default; // the default export",
+            "note": "Everything lives on one object. Clear where each name came from."
+          }
+        },
+        {
+          "kind": "visual",
+          "heading": "Static import vs dynamic import()",
+          "html": "<div class='g'><div class='col'><h4>Static import</h4><div class='bar'><span class='p a'>main.js</span><span class='p b'>chart.js</span><span class='p b'>editor.js</span><span class='p b'>pdf.js</span></div><p>All loaded before the page starts. Slow first visit.</p></div><div class='col'><h4>Dynamic import()</h4><div class='bar'><span class='p a'>main.js</span></div><p>Page is ready fast.</p><div class='bar'><span class='btn'>👆 user clicks \"Export PDF\"</span><span class='arr'>▶</span><span class='p b'>pdf.js</span></div><p>Loaded only when needed.</p></div></div>",
+          "css": "body{margin:0;font:14px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff;color:#2a2440}.g{display:flex;gap:16px}.col{background:#fff;border-radius:14px;padding:12px 14px;width:250px;border:2px solid #e8e2ff}h4{margin:0 0 8px;color:#7c5cff}.bar{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.p{padding:6px 9px;border-radius:8px;font:12px ui-monospace,monospace}.a{background:#ffe7a8}.b{background:#d9f7ef}.btn{background:#ffe0e7;padding:5px 8px;border-radius:8px;font-size:12px}.arr{color:#ff6b8b}p{font-size:12px;color:#665;margin:6px 0 10px}",
+          "caption": "Dynamic import() keeps big, rarely-used code out of the first load.",
+          "height": 240
+        },
+        {
+          "kind": "text",
+          "heading": "How import() works",
+          "body": "`import('./pdf.js')` looks like a function call, and it returns a promise. When the file has loaded, the promise gives you the namespace object, the same thing `import * as` would give.\n\nSo you use it with `await` or `.then()`: `const pdf = await import('./pdf.js');` then `pdf.makePdf()`.\n\nUnlike the static `import` line, `import()` can go anywhere: inside an if, inside a click handler, and even in a normal non-module script. The path can be built at runtime too, like `import('./lang/' + code + '.js')`."
+        },
+        {
+          "kind": "example",
+          "heading": "Load a language pack only when picked",
+          "html": "<button data-lang=\"hi\">हिन्दी</button>\n<button data-lang=\"ta\">தமிழ்</button>\n<button data-lang=\"en\">English</button>\n<h2 id=\"msg\">Pick a language</h2>",
+          "css": "body { font-family: system-ui; padding: 10px; }\nbutton { font: inherit; padding: 6px 14px; border-radius: 8px; border: 0; background: #7c5cff; color: white; cursor: pointer; margin: 4px 4px 4px 0; }\nh2 { color: #7c5cff; }",
+          "js": "// Each 'file' is a tiny module stored as a data: URL.\nconst packs = {\n  hi: 'export const hello = \"नमस्ते, आशा!\";',\n  ta: 'export const hello = \"வணக்கம், ஆஷா!\";',\n  en: 'export const hello = \"Hello, Asha!\";'\n};\n\ndocument.querySelectorAll('button').forEach(btn => {\n  btn.onclick = async () => {\n    const code = packs[btn.dataset.lang];\n    const url = 'data:text/javascript,' + encodeURIComponent(code);\n    try {\n      const lang = await import(url);\n      document.getElementById('msg').textContent = lang.hello;\n      console.log('loaded pack:', btn.dataset.lang);\n    } catch (e) {\n      console.log('import blocked here:', e.message);\n    }\n  };\n});",
+          "explain": "Nothing is loaded until you click. In a real app each pack would be a file like ./lang/hi.js, and users who never pick Tamil never download it.",
+          "notes": [
+            {
+              "line": 1,
+              "text": "Each button carries its language code"
+            }
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "A namespace object, up close",
+          "js": "const file = `\n  export const PI = 3.14;\n  export function add(a, b) { return a + b; }\n  export default 'I am the default';\n`;\nconst url = 'data:text/javascript,' + encodeURIComponent(file);\n\n// import() gives the same object that import * as ns would give\nimport(url).then(ns => {\n  console.log(Object.keys(ns));   // ['PI', 'add', 'default']\n  console.log(ns.add(1, 2));\n  console.log(ns.default);\n  try { ns.PI = 99; } catch (e) { console.log('Read-only:', e.message); }\n}).catch(e => console.log('import blocked here:', e.message));",
+          "explain": "The namespace object is frozen: you can read from it but not change it. The default export sits on it under the key default.",
+          "notes": [
+            {
+              "line": 9,
+              "text": "ns works just like import * as ns"
+            },
+            {
+              "line": 13,
+              "text": "Assigning throws: namespaces are read-only"
+            }
+          ]
+        },
+        {
+          "kind": "table",
+          "heading": "Static vs dynamic at a glance",
+          "columns": [
+            "",
+            "import x from './x.js'",
+            "import('./x.js')"
+          ],
+          "rows": [
+            [
+              "Where it can go",
+              "top level of a module only",
+              "anywhere, even inside if or a handler"
+            ],
+            [
+              "When it loads",
+              "before your code runs",
+              "when that line runs"
+            ],
+            [
+              "Path",
+              "fixed string",
+              "can be built at runtime"
+            ],
+            [
+              "Gives you",
+              "bindings by name",
+              "a promise of the namespace object"
+            ],
+            [
+              "Works in classic scripts",
+              "no",
+              "yes"
+            ]
+          ]
+        },
+        {
+          "kind": "note",
+          "tone": "tip",
+          "text": "Good uses for import(): a heavy chart or editor library behind a button, admin-only screens, language packs, and features most visitors never open."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "const pdf = import('./pdf.js');\npdf.makePdf();",
+          "right": "const pdf = await import('./pdf.js');\npdf.makePdf();",
+          "why": "import() returns a promise, not the module. Wait for it with await or .then()."
+        },
+        {
+          "wrong": "if (needChart) {\n  import { draw } from './chart.js';\n}",
+          "right": "if (needChart) {\n  const { draw } = await import('./chart.js');\n}",
+          "why": "The static import statement is only allowed at the top level. Inside an if, use the import() function."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "What does import('./a.js') return?",
+          "options": [
+            "The module object right away",
+            "A promise for the module namespace",
+            "undefined",
+            "The default export"
+          ],
+          "answer": 1,
+          "explain": "It loads the file in the background and returns a promise that resolves to the namespace object."
+        },
+        {
+          "question": "With import * as tools from './tools.js', how do you reach the default export?",
+          "options": [
+            "tools()",
+            "tools.main",
+            "tools.default",
+            "You can't"
+          ],
+          "answer": 2,
+          "explain": "The default export lives on the namespace object under the name default."
+        }
+      ],
+      "tryIt": {
+        "task": "Add a fourth language button (try Marathi, \"mr\": \"नमस्कार, आशा!\"). Then log Object.keys(lang) to see what the namespace holds.",
+        "html": "<button data-lang=\"hi\">हिन्दी</button>\n<button data-lang=\"en\">English</button>\n<h2 id=\"msg\">Pick a language</h2>",
+        "css": "body { font-family: system-ui; padding: 10px; }\nbutton { font: inherit; padding: 6px 14px; border-radius: 8px; border: 0; background: #7c5cff; color: white; cursor: pointer; margin: 4px 4px 4px 0; }",
+        "js": "const packs = {\n  hi: 'export const hello = \"नमस्ते, आशा!\";',\n  en: 'export const hello = \"Hello, Asha!\";'\n};\n\ndocument.querySelectorAll('button').forEach(btn => {\n  btn.onclick = async () => {\n    const url = 'data:text/javascript,' + encodeURIComponent(packs[btn.dataset.lang]);\n    const lang = await import(url);\n    document.getElementById('msg').textContent = lang.hello;\n  };\n});"
+      },
+      "remember": "import * as ns takes the whole toolbox; import() fetches a tool only when you ask, and hands back a promise.",
+      "related": [
+        "js-modules-intro",
+        "js-async-promises"
+      ]
+    }
+  ]
+}

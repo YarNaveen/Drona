@@ -1,0 +1,343 @@
+{
+  "subject": "js",
+  "id": "js-scope-chapter",
+  "title": "JS Scope",
+  "order": 13,
+  "blurb": "Where a variable lives, who can see it, and when it springs into existence.",
+  "topics": [
+    {
+      "id": "js-scope",
+      "title": "Scope and code blocks: who can see which variable",
+      "covers": ["JS Scope", "JS Code Blocks"],
+      "level": "beginner",
+      "minutes": 10,
+      "intro": "Scope is the area of your code where a variable can be seen and used. A variable made inside a function or a { } block stays inside it; code outside can't see it. Code inside, though, can see everything in the scopes around it. This keeps variables from bumping into each other.",
+      "analogy": {
+        "icon": "🏠",
+        "title": "Rooms inside a house",
+        "text": "Things in the living room (global) can be seen from every room. Things inside your bedroom (a function) are private: your brother in the hallway can't see them. From inside a cupboard in your bedroom (a block), you can still see the bedroom and the living room. You can always look outward, never into a closed room."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "Scope is rooms inside rooms",
+          "html": "<div class='g'><span class='t'>🌍 global scope</span><code>const school = 'DPS'</code><div class='f'><span class='t'>🛏️ function scope: makeCard()</span><code>const name = 'Asha'</code><div class='b'><span class='t'>📦 block scope: if { }</span><code>let badge = '⭐'</code><div class='see'>can see: badge, name, school ✔</div></div><div class='see'>can see: name, school ✔ · badge ✘</div></div><div class='see'>can see: school ✔ · name ✘ · badge ✘</div></div>",
+          "css": "body{margin:0;font:13px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.g,.f,.b{border-radius:14px;padding:10px 14px;display:flex;flex-direction:column;gap:6px}.g{background:#ffe7a8;border:3px solid #ffb547}.f{background:#d9f7f0;border:3px solid #22c3a6}.b{background:#f3efff;border:3px solid #7c5cff}.t{font-weight:700}code{font:12px ui-monospace,monospace;background:#fff;padding:3px 8px;border-radius:6px;align-self:flex-start}.see{font-size:12px;color:#444}",
+          "caption": "Look outward through the walls, never inward. Each room can see its own things plus every room around it.",
+          "height": 300
+        },
+        {
+          "kind": "example",
+          "heading": "Inside sees out, outside can't see in",
+          "js": "const school = 'DPS';\n\nfunction makeCard() {\n  const name = 'Asha';\n  if (true) {\n    let badge = 'star';\n    console.log(name + ' of ' + school + ' got a ' + badge);\n  }\n  console.log(typeof badge);\n}\n\nmakeCard();\nconsole.log(typeof student);\nconsole.log(school);",
+          "explain": "Prints Asha of DPS got a star, then undefined (badge doesn't exist outside its block), then undefined (student doesn't exist outside the function), then DPS. typeof lets us peek safely; writing console.log(badge) outside would throw ReferenceError: badge is not defined.",
+          "notes": [
+            { "line": 1, "text": "Global: visible everywhere" },
+            { "line": 4, "text": "Function scope: only inside makeCard" },
+            { "line": 6, "text": "Block scope: only inside these { }" },
+            { "line": 9, "text": "Outside the block: badge is gone" }
+          ]
+        },
+        {
+          "kind": "text",
+          "heading": "What is a code block?",
+          "body": "A code block is any pair of curly braces that groups statements: the body of an `if`, a `for` loop, a `while` loop, or even a bare `{ }` on its own.\n\nVariables made with `let` and `const` inside a block belong to that block. When the block finishes, they disappear. This is great: the `i` in one loop can't clash with an `i` in another.\n\nThe old keyword `var` ignores blocks and only respects functions. That's one big reason modern code avoids it."
+        },
+        {
+          "kind": "example",
+          "heading": "Same name, different rooms",
+          "js": "let score = 10;\n\n{\n  let score = 99;\n  console.log('inside block:', score);\n}\n\nfor (let i = 0; i < 2; i++) {\n  let score = i * 5;\n  console.log('loop round', i, 'score', score);\n}\n\nconsole.log('outside:', score);",
+          "explain": "Prints inside block: 99, loop round 0 score 0, loop round 1 score 5, then outside: 10. Each inner score is a new variable that hides (shadows) the outer one only inside its own braces.",
+          "notes": [
+            { "line": 3, "text": "A bare block is still a room" },
+            { "line": 4, "text": "A new score, shadowing the outer one" },
+            { "line": 13, "text": "The outer score was never touched" }
+          ]
+        },
+        {
+          "kind": "table",
+          "heading": "Three kinds of scope",
+          "columns": ["Scope", "Made by", "Visible"],
+          "rows": [
+            ["Global", "a variable outside every function and block", "everywhere"],
+            ["Function", "a variable inside a function", "only inside that function"],
+            ["Block", "let or const inside { }", "only inside those braces"]
+          ]
+        },
+        {
+          "kind": "note",
+          "tone": "tip",
+          "text": "Keep variables in the smallest room that works. Fewer globals means fewer surprises: two scripts can't accidentally overwrite each other's total."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "Shadowing is like two students named Ravi in different classrooms. Inside 7B, \"Ravi\" means the 7B Ravi. Nobody gets confused until they meet in the corridor."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "if (marks > 35) {\n  let result = 'pass';\n}\nconsole.log(result);",
+          "right": "let result;\nif (marks > 35) {\n  result = 'pass';\n}\nconsole.log(result);",
+          "why": "result was made inside the block, so it doesn't exist after the closing brace. Declare it outside, set it inside."
+        },
+        {
+          "wrong": "function add() {\n  total = 5; // no let\n}",
+          "right": "function add() {\n  let total = 5;\n}",
+          "why": "Assigning to an undeclared name quietly creates a global variable (or throws in strict mode). Always declare with let or const."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "What prints?",
+          "code": "let x = 1;\n{\n  let x = 2;\n}\nconsole.log(x);",
+          "options": ["1", "2", "undefined", "An error"],
+          "answer": 0,
+          "explain": "The inner x is a separate variable that only lives inside the braces. The outer x is still 1."
+        },
+        {
+          "question": "A function can use a variable declared...",
+          "options": ["Only inside itself", "Inside itself or in any scope around it", "Only in the global scope", "Inside any other function"],
+          "answer": 1,
+          "explain": "Scopes look outward: own scope first, then each surrounding scope out to global."
+        }
+      ],
+      "tryIt": {
+        "task": "Move the console.log of message inside the if block so it works. Then add a variable inside the function and try printing it outside, and read the error you get.",
+        "js": "const city = 'Pune';\n\nfunction welcome() {\n  if (city === 'Pune') {\n    const message = 'Welcome to ' + city;\n  }\n  console.log(typeof message);\n}\n\nwelcome();"
+      },
+      "remember": "Inner rooms see outer rooms; outer rooms never see in. let and const live inside their braces.",
+      "related": ["js-hoisting", "js-closures", "js-let-const"]
+    },
+    {
+      "id": "js-hoisting",
+      "title": "Hoisting, and var vs let vs const",
+      "covers": ["JS Hoisting", "JS var/let/const"],
+      "level": "intermediate",
+      "minutes": 12,
+      "intro": "Before running your code, JavaScript scans it and sets up every declaration in its scope first. This is called hoisting. Function declarations are ready to use from the very top. var variables exist from the top but hold undefined. let and const exist too, but are off-limits until their line runs. Knowing this explains a lot of strange bugs, and why modern code prefers let and const.",
+      "analogy": {
+        "icon": "📋",
+        "title": "The teacher's attendance sheet",
+        "text": "Before class starts, the teacher writes every student's name on the sheet. var students are marked \"present but silent\" (undefined) until they arrive. let and const students are on the list but sitting in a waiting room: call on them early and the teacher says \"not yet!\" (an error). Function declarations arrive early, fully ready to answer."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "What exists before its line runs?",
+          "html": "<div class='cols'><div class='c f'><b>function greet() {}</b><span class='st ok'>ready ✔</span><small>call it anywhere</small></div><div class='c v'><b>var x = 5</b><span class='st mid'>undefined</span><small>exists, value not yet</small></div><div class='c l'><b>let / const</b><span class='st no'>⛔ TDZ</span><small>touching it throws</small></div></div><div class='line'>top of scope ─────────▶ the declaration line ─────────▶ after: all normal</div>",
+          "css": "body{margin:0;font:14px system-ui;display:grid;place-items:center;align-content:center;gap:14px;height:100vh;background:#faf8ff}.cols{display:flex;gap:12px}.c{background:#fff;border-radius:14px;padding:12px;width:160px;display:flex;flex-direction:column;gap:8px;align-items:center;text-align:center}.c b{font:600 12px ui-monospace,monospace}.c small{color:#666;font-size:12px}.f{border:3px solid #22c3a6}.v{border:3px solid #ffb547}.l{border:3px solid #ff6b8b}.st{padding:4px 12px;border-radius:20px;font-weight:700;font-size:13px}.ok{background:#d9f7f0;color:#129b84}.mid{background:#ffe7a8;color:#8a5a00}.no{background:#ffd9e1;color:#d63c5e}.line{font:12px ui-monospace,monospace;color:#7c5cff}",
+          "caption": "TDZ = temporal dead zone: the stretch between the top of the scope and the let/const line.",
+          "height": 250
+        },
+        {
+          "kind": "example",
+          "heading": "Hoisting in action",
+          "js": "sayHi();\nconsole.log(fruit);\n\ntry {\n  console.log(veg);\n} catch (err) {\n  console.log(err.name + ': ' + err.message);\n}\n\nfunction sayHi() {\n  console.log('Hi from a hoisted function!');\n}\nvar fruit = 'mango';\nlet veg = 'bhindi';\nconsole.log(fruit, veg);",
+          "explain": "Prints Hi from a hoisted function!, then undefined (fruit exists but has no value yet), then ReferenceError: Cannot access 'veg' before initialization, then mango bhindi. Only the declaration is hoisted, never the = value part.",
+          "notes": [
+            { "line": 1, "text": "Works: function declarations are fully hoisted" },
+            { "line": 2, "text": "var is hoisted as undefined" },
+            { "line": 5, "text": "let is in its dead zone: error" }
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "var leaks out of blocks",
+          "js": "for (var i = 0; i < 3; i++) { }\nconsole.log('var i after loop:', i);\n\nfor (let j = 0; j < 3; j++) { }\nconsole.log('let j after loop:', typeof j);\n\nvar city = 'Pune';\nvar city = 'Goa';\nconsole.log(city);\n\nconst pi = 3.14;\ntry {\n  pi = 3;\n} catch (err) {\n  console.log(err.name + ': ' + err.message);\n}",
+          "explain": "Prints var i after loop: 3, let j after loop: undefined, Goa, then TypeError: Assignment to constant variable. var ignores the loop's braces and even lets you declare the same name twice. let stays in its block; const refuses reassignment.",
+          "notes": [
+            { "line": 2, "text": "var escaped the loop" },
+            { "line": 8, "text": "var allows silent re-declaring" },
+            { "line": 13, "text": "const can't be reassigned" }
+          ]
+        },
+        {
+          "kind": "table",
+          "heading": "var vs let vs const",
+          "columns": ["", "var", "let", "const"],
+          "rows": [
+            ["Scope", "function", "block", "block"],
+            ["Before its line", "undefined", "error (TDZ)", "error (TDZ)"],
+            ["Re-declare same name", "allowed", "error", "error"],
+            ["Reassign later", "yes", "yes", "no"],
+            ["Must give a value", "no", "no", "yes"],
+            ["Use today?", "avoid", "when it changes", "by default"]
+          ]
+        },
+        {
+          "kind": "compare",
+          "heading": "Function declaration vs function expression",
+          "left": {
+            "label": "Declaration: hoisted",
+            "code": "add(2, 3); // 5\n\nfunction add(a, b) {\n  return a + b;\n}",
+            "note": "The whole function is ready at the top of its scope."
+          },
+          "right": {
+            "label": "Expression: not hoisted",
+            "code": "add(2, 3); // ReferenceError\n\nconst add = (a, b) => a + b;",
+            "note": "It's just a const holding a function, so it's in the TDZ until its line."
+          }
+        },
+        {
+          "kind": "note",
+          "tone": "tip",
+          "text": "Simple habit that beats every hoisting puzzle: declare variables at the top of their scope, use const by default, let when the value must change, and never var."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "Nothing actually moves to the top. Hoisting is a picture of what happens: JavaScript reads the whole room first and notes every name. Your code stays exactly where you typed it."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "console.log(total);\nlet total = 0;",
+          "right": "let total = 0;\nconsole.log(total);",
+          "why": "let and const can't be used before their line (the temporal dead zone). Declare first, then use."
+        },
+        {
+          "wrong": "if (true) {\n  var secret = 42;\n}\nconsole.log(secret); // 42, leaked!",
+          "right": "if (true) {\n  const secret = 42;\n}\n// secret stays inside the block",
+          "why": "var ignores block braces, so variables escape where you didn't expect. let and const stay put."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "What prints?",
+          "code": "console.log(a);\nvar a = 7;",
+          "options": ["7", "undefined", "ReferenceError", "null"],
+          "answer": 1,
+          "explain": "The var declaration is hoisted, but the = 7 happens on its own line, so a is undefined at first."
+        },
+        {
+          "question": "What happens here?",
+          "code": "console.log(b);\nlet b = 7;",
+          "options": ["Prints 7", "Prints undefined", "Throws a ReferenceError", "Prints null"],
+          "answer": 2,
+          "explain": "b is in its temporal dead zone until the let line runs. Touching it throws."
+        },
+        {
+          "question": "Which should you reach for by default?",
+          "options": ["var", "let", "const", "Nothing, just assign"],
+          "answer": 2,
+          "explain": "const by default, so values don't change by accident. Switch to let only when you really need to reassign."
+        }
+      ],
+      "tryIt": {
+        "task": "Predict each line's output before running. Then change var to let in the loop and see what the last line prints now.",
+        "js": "console.log(typeof greet);\nconsole.log(count);\n\nfor (var count = 0; count < 3; count++) { }\nconsole.log(count);\n\nfunction greet() {\n  return 'Hello';\n}"
+      },
+      "remember": "Declarations are noted first: functions are ready, var is undefined, let and const wait in the dead zone.",
+      "related": ["js-scope", "js-let-const", "js-strict-mode"]
+    },
+    {
+      "id": "js-strict-mode",
+      "title": "Strict mode: turn on the safety net",
+      "covers": ["JS Strict Mode"],
+      "level": "intermediate",
+      "minutes": 8,
+      "intro": "Normally JavaScript quietly forgives some mistakes, like using a variable you never declared. Writing \"use strict\"; at the top of a script or function switches on strict mode: those silent mistakes become loud errors. Loud is good. You find the bug now, not after your page goes live.",
+      "analogy": {
+        "icon": "🏏",
+        "title": "Practice match vs real match",
+        "text": "In gully cricket, a no-ball is often ignored and play goes on. In a real match, the umpire calls every no-ball immediately. Strict mode is the umpire. It's annoying for one second, but your game gets much cleaner."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "Same mistake, two results",
+          "html": "<div class='code'>total = 10; // forgot let</div><div class='split'><div class='side s'><b>sloppy mode</b><span>😶 silently creates a global</span><small>bug hides, bites later</small></div><div class='side t'><b>\"use strict\"</b><span>🚨 ReferenceError: total is not defined</span><small>bug found right away</small></div></div>",
+          "css": "body{margin:0;font:14px system-ui;display:grid;place-items:center;align-content:center;gap:12px;height:100vh;background:#f4fbf9}.code{background:#1e1b2e;color:#fff;font:13px ui-monospace,monospace;padding:10px 16px;border-radius:10px}.split{display:flex;gap:14px}.side{border-radius:14px;padding:12px 14px;width:200px;display:flex;flex-direction:column;gap:6px;text-align:center}.side small{color:#555;font-size:12px}.s{background:#ffe7a8;border:2px solid #ffb547}.t{background:#d9f7f0;border:2px solid #22c3a6}",
+          "caption": "Strict mode turns quiet bugs into clear error messages.",
+          "height": 230
+        },
+        {
+          "kind": "example",
+          "heading": "Switch it on",
+          "js": "'use strict';\n\nlet score = 0;\nscore = 5;\nconsole.log('score is', score);\n\ntry {\n  scor = 10; // typo!\n} catch (err) {\n  console.log(err.name + ': ' + err.message);\n}",
+          "explain": "Prints score is 5, then ReferenceError: scor is not defined. Without strict mode the typo would silently create a new global called scor, and score would stay 5 with no clue why.",
+          "notes": [
+            { "line": 1, "text": "Must be the very first statement" },
+            { "line": 8, "text": "Typo: caught instead of ignored" }
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "More mistakes it catches",
+          "js": "'use strict';\n\nconst rules = Object.freeze({ overs: 20 });\ntry {\n  rules.overs = 50;\n} catch (err) {\n  console.log(err.name + ': ' + err.message);\n}\n\nfunction whoAmI() {\n  return this;\n}\nconsole.log(whoAmI());",
+          "explain": "Prints TypeError: Cannot assign to read only property 'overs' of object '#<Object>', then undefined. In sloppy mode the frozen write would be silently ignored, and a plain function call's this would be the whole global window object.",
+          "notes": [
+            { "line": 5, "text": "Writing to a frozen object now throws" },
+            { "line": 11, "text": "Plain call: this is undefined, not window" }
+          ]
+        },
+        {
+          "kind": "table",
+          "heading": "What strict mode changes",
+          "columns": ["You do this", "Sloppy mode", "Strict mode"],
+          "rows": [
+            ["assign an undeclared variable", "creates a global", "ReferenceError"],
+            ["write to a read-only property", "ignored", "TypeError"],
+            ["add to a frozen object", "ignored", "TypeError"],
+            ["this in a plain function call", "the global object", "undefined"],
+            ["two parameters with the same name", "allowed", "SyntaxError"],
+            ["use reserved words like let as names", "sometimes allowed", "SyntaxError"]
+          ]
+        },
+        {
+          "kind": "steps",
+          "heading": "Where to put it",
+          "items": [
+            { "label": "Whole script", "detail": "'use strict'; as the first line of the file." },
+            { "label": "One function", "detail": "'use strict'; as the first line inside the function body." },
+            { "label": "Already on for you", "detail": "Code inside a class, and JavaScript modules (type=\"module\"), are strict automatically." }
+          ]
+        },
+        {
+          "kind": "note",
+          "tone": "warn",
+          "text": "'use strict' only works as the first statement. Put it after any other code and it's just a string that does nothing. Comments above it are fine."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "It's written as a plain string so that very old browsers, which don't understand strict mode, simply see a harmless string and carry on. A secret handshake only modern browsers recognise."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "let x = 1;\n'use strict';\ny = 2;",
+          "right": "'use strict';\nlet x = 1;\nlet y = 2;",
+          "why": "The directive must be the first statement, or it's ignored. And with it on, y must be declared."
+        },
+        {
+          "wrong": "function setup() {\n  count = 0;\n}",
+          "right": "function setup() {\n  let count = 0;\n}",
+          "why": "Without a declaration, strict mode throws ReferenceError. Sloppy mode would leak count into the global scope."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "In strict mode, what does this do?",
+          "code": "'use strict';\nlevel = 3;",
+          "options": ["Creates a global called level", "Throws a ReferenceError", "Silently does nothing", "Sets level to undefined"],
+          "answer": 1,
+          "explain": "Assigning to an undeclared variable is an error in strict mode."
+        },
+        {
+          "question": "Where must 'use strict' go to affect the whole script?",
+          "options": ["Anywhere in the file", "At the very end", "As the first statement", "Inside every if block"],
+          "answer": 2,
+          "explain": "It has to be the first statement of the script (or of a function, for just that function)."
+        }
+      ],
+      "tryIt": {
+        "task": "Run it and read the error. Then fix the typo so it prints the right total. Finally, delete the 'use strict' line, reintroduce the typo, and notice nothing warns you.",
+        "js": "'use strict';\n\nlet total = 0;\nconst prices = [10, 20, 30];\n\nfor (const p of prices) {\n  totl = total + p;\n}\n\nconsole.log(total);"
+      },
+      "remember": "'use strict' at the top turns silent mistakes into loud, helpful errors.",
+      "related": ["js-scope", "js-hoisting", "js-function-this"]
+    }
+  ]
+}

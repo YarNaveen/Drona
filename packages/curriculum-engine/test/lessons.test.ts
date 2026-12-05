@@ -46,6 +46,24 @@ for (const file of files) {
       }
     }
 
+    const practice = lesson.practice ?? [];
+    assert.equal(new Set(practice.map((q) => q.id)).size, practice.length, 'practice ids must be unique');
+    for (const q of practice) {
+      assert.ok(q.options.length >= 3 && q.options.length <= 4, `practice ${q.id}: needs 3–4 options`);
+      assert.equal(new Set(q.options).size, q.options.length, `practice ${q.id}: options must be unique`);
+      assert.ok(Number.isInteger(q.answer) && q.answer >= 0 && q.answer < q.options.length, `practice ${q.id}: answer out of range`);
+      if (q.code !== undefined) {
+        const lines = q.code.split(/\r?\n/);
+        assert.ok(lines.length <= 8, `practice ${q.id}: code has ${lines.length} lines (max 8)`);
+        for (const l of lines) assert.ok(l.length <= 56, `practice ${q.id}: code line longer than 56 chars: ${l}`);
+      }
+    }
+    if (lesson.track === 'web-fundamentals') {
+      assert.ok(practice.length >= 8, `needs at least 8 practice questions, has ${practice.length}`);
+      assert.ok(practice.filter((q) => q.ask === 'during').length >= 2, 'needs at least 2 practice questions with ask: during');
+      assert.ok(practice.filter((q) => q.ask === 'recap').length >= 2, 'needs at least 2 practice questions with ask: recap');
+    }
+
     const hw = lesson.homework?.tasks ?? [];
     assert.equal(new Set(hw.map((t) => t.id)).size, hw.length, 'homework ids must be unique');
     if (lesson.day > 1 || hw.length) assert.ok(lesson.solution, 'lessons need a solution so their checks can be tested');

@@ -1,0 +1,119 @@
+{
+  "subject": "css",
+  "id": "css-height-width-chapter",
+  "title": "CSS Height and Width",
+  "order": 10,
+  "blurb": "Set how big a box is, and the smallest and largest it's allowed to be.",
+  "topics": [
+    {
+      "id": "css-height-width",
+      "title": "Height, width, min and max",
+      "covers": ["CSS Height / Width", "Min / Max"],
+      "level": "beginner",
+      "minutes": 10,
+      "intro": "width and height set the size of an element's content area. But fixed sizes break on small phones and huge monitors. min-width, max-width, min-height and max-height set limits instead, so a box can stretch and shrink but never too far.",
+      "analogy": {
+        "icon": "👕",
+        "title": "A stretchy school uniform",
+        "text": "A fixed-size shirt fits exactly one child. A shirt with an elastic waist fits many: it stretches, but only up to a point, and it won't shrink below a certain size. max-width and min-width are that elastic with limits."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "A box between its limits",
+          "html": "<div class='scene'><div class='track'><div class='zone small'>too small<br>(min-width stops it)</div><div class='zone ok'>free to stretch</div><div class='zone big'>too big<br>(max-width stops it)</div></div><div class='marks'><span>min-width: 200px ▲</span><span>▲ max-width: 600px</span></div><div class='box'>width: 100% → but stays between 200px and 600px</div></div>",
+          "css": "body{margin:0;font:13px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.scene{width:620px}.track{display:grid;grid-template-columns:1fr 2fr 1fr;border-radius:10px;overflow:hidden;font:600 11px ui-monospace,monospace;text-align:center}.zone{padding:12px 6px}.small{background:#ffe0e7;color:#c2334f}.ok{background:#d9f7f0;color:#129b84;display:grid;place-items:center}.big{background:#fff3d6;color:#b07400}.marks{display:flex;justify-content:space-between;padding:4px 120px 0 140px;font:600 11px ui-monospace,monospace;color:#7c5cff}.box{margin-top:14px;background:#e9e3ff;border:3px solid #7c5cff;border-radius:10px;padding:12px;text-align:center;font-weight:600;color:#3b2a8f}",
+          "caption": "The box follows the screen while it's in the green zone, and stops at its limits."
+        },
+        {
+          "kind": "example",
+          "heading": "Setting a size",
+          "html": "<div class='tile'>Asha</div>\n<div class='bar'>Progress</div>",
+          "css": ".tile {\n  width: 120px;\n  height: 80px;\n  background: #ffb547;\n}\n.bar {\n  width: 60%;\n  height: 24px;\n  background: #22c3a6;\n  margin-top: 10px;\n}\ndiv { font-family: system-ui; }",
+          "explain": "The tile is always 120 by 80 pixels. The bar is 60% of its parent's width, so it grows and shrinks with the page."
+        },
+        {
+          "kind": "text",
+          "heading": "auto, px and %",
+          "body": "By default `width` is `auto`: a block element fills the whole row, and an inline element is only as wide as its text. `height: auto` means \"as tall as the content needs\", which is usually what you want.\n\nPixels give a fixed size. Percentages are a share of the parent. Height in % only works if the parent has a set height, which is a common head-scratcher.\n\nAlso: width and height don't work on inline elements like `span` or `a` unless you change their display."
+        },
+        {
+          "kind": "example",
+          "heading": "max-width: the readable column",
+          "html": "<article>Ravi wrote a long blog post about his trip to Goa, with beaches, fish curry and a scooter that broke down twice. Lines this long are tiring to read on a wide screen, so we cap the width.</article>",
+          "css": "article {\n  max-width: 320px;\n  margin: 0 auto;\n  padding: 12px;\n  background: #faf8ff;\n  border: 2px solid #7c5cff;\n  font-family: system-ui;\n}",
+          "explain": "On a big screen the article stops at 320px and sits in the middle. On a phone narrower than that, it simply shrinks. No media query needed.",
+          "notes": [{ "line": 1, "text": "The text grows only until max-width says stop" }]
+        },
+        {
+          "kind": "example",
+          "heading": "min-height: room for content",
+          "html": "<div class='card'>Short</div>\n<div class='card'>A much longer message from Priya that needs more lines than the others.</div>",
+          "css": ".card {\n  width: 160px;\n  min-height: 60px;\n  background: #e9e3ff;\n  padding: 8px;\n  margin: 6px;\n  display: inline-block;\n  vertical-align: top;\n  font-family: system-ui;\n}",
+          "explain": "Both cards are at least 60px tall, but the long one is allowed to grow. A fixed height would chop or overflow the text."
+        },
+        {
+          "kind": "table",
+          "heading": "The six size properties",
+          "columns": ["Property", "What it does", "Typical use"],
+          "rows": [
+            ["width", "sets the width", "icons, avatars, fixed tiles"],
+            ["height", "sets the height", "banners, image boxes"],
+            ["max-width", "never wider than this", "readable text, images: max-width: 100%"],
+            ["min-width", "never narrower than this", "buttons that shouldn't squash"],
+            ["max-height", "never taller than this", "scrolling lists with overflow"],
+            ["min-height", "at least this tall", "cards, hero sections"]
+          ]
+        },
+        {
+          "kind": "note",
+          "tone": "tip",
+          "text": "img { max-width: 100%; height: auto; } is one of the most useful lines in CSS. Images shrink to fit small screens and keep their shape."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "When min-width and max-width disagree (min 500px, max 300px), min wins. CSS is like a parent: \"I don't care what you want, you're wearing a sweater.\""
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": ".message { height: 50px; } /* text spills out */",
+          "right": ".message { min-height: 50px; }",
+          "why": "Fixed heights don't grow with content. min-height gives a minimum and still lets it grow."
+        },
+        {
+          "wrong": ".page { width: 1000px; } /* sideways scroll on phones */",
+          "right": ".page { max-width: 1000px; }",
+          "why": "max-width allows shrinking on small screens; width forces 1000px everywhere."
+        },
+        {
+          "wrong": "span { width: 100px; }",
+          "right": "span { display: inline-block; width: 100px; }",
+          "why": "Inline elements ignore width and height. Make them inline-block or block first."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "You want a text column that is never wider than 600px but shrinks on phones. Which?",
+          "options": ["width: 600px", "max-width: 600px", "min-width: 600px", "height: 600px"],
+          "answer": 1,
+          "explain": "max-width sets the upper limit and allows shrinking."
+        },
+        {
+          "question": "Why might height: 50% do nothing?",
+          "options": ["% isn't allowed for height", "The parent has no set height", "You need !important", "Height only works on images"],
+          "answer": 1,
+          "explain": "A percentage height needs a parent with a known height to take a share of."
+        }
+      ],
+      "tryIt": {
+        "task": "Make the photo shrink to fit the card with max-width: 100%, give the card a max-width of 260px, and make the button at least 120px wide with min-width.",
+        "html": "<div class='card'>\n  <div class='photo'>📷 photo</div>\n  <p>Kabir's camera</p>\n  <button>Buy</button>\n</div>",
+        "css": ".card { border: 2px solid #ddd; padding: 12px; font-family: system-ui; }\n.photo { width: 400px; height: 120px; background: #d9f7f0; display: grid; place-items: center; }\nbutton { padding: 8px; }"
+      },
+      "remember": "Prefer limits to fixed sizes: max-width to stop growing, min-height to leave room.",
+      "related": ["css-box-model", "css-padding"]
+    }
+  ]
+}

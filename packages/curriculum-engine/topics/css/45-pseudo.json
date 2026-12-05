@@ -1,0 +1,308 @@
+{
+  "subject": "css",
+  "id": "css-pseudo-chapter",
+  "title": "CSS Pseudo-classes and Pseudo-elements",
+  "order": 45,
+  "blurb": "Style things by their state (hovered, first, checked) and style parts that don't even have a tag.",
+  "topics": [
+    {
+      "id": "css-pseudo-classes",
+      "title": "Pseudo-classes: hover, focus and other states",
+      "covers": ["CSS Pseudo-classes", "Interactive Pseudo-classes"],
+      "level": "beginner",
+      "minutes": 10,
+      "day": 10,
+      "intro": "A pseudo-class selects an element when it's in a certain state: being hovered, being clicked, having keyboard focus, being checked. You write it with one colon, like a:hover. No JavaScript needed to react to the user.",
+      "analogy": {
+        "icon": "🚦",
+        "title": "A traffic light",
+        "text": "The traffic light is the same object all day, but it changes colour depending on its state. A button is the same element too, but :hover, :focus and :active let it look different depending on what the user is doing."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "One button, four states",
+          "html": "<div class='g'><div class='c'><button class='b'>Buy</button><code>normal</code></div><div class='c'><button class='b h'>Buy</button><code>:hover</code><small>mouse over it</small></div><div class='c'><button class='b f'>Buy</button><code>:focus</code><small>tabbed to it</small></div><div class='c'><button class='b a'>Buy</button><code>:active</code><small>being pressed</small></div></div>",
+          "css": "body{margin:0;font:12px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.g{display:flex;gap:18px}.c{display:grid;justify-items:center;gap:6px;width:90px}.b{font:700 15px system-ui;border:0;border-radius:10px;padding:10px 18px;background:#7c5cff;color:#fff}.h{background:#5a3de0;box-shadow:0 4px 0 #3b2799}.f{outline:3px solid #ffb547;outline-offset:3px}.a{transform:translateY(3px);background:#3b2799}code{font:700 13px ui-monospace,monospace;color:#7c5cff}small{color:#777;text-align:center}",
+          "caption": "Same element, different looks for each state."
+        },
+        {
+          "kind": "example",
+          "heading": "A button that reacts",
+          "html": "<button class=\"btn\">Join class</button>",
+          "css": ".btn {\n  font: 600 16px system-ui;\n  padding: 10px 18px;\n  border: 0;\n  border-radius: 10px;\n  background: #22c3a6;\n  color: white;\n  transition: background 0.2s;\n}\n.btn:hover { background: #129b84; }\n.btn:focus-visible { outline: 3px solid #ffb547; outline-offset: 3px; }\n.btn:active { transform: translateY(2px); }",
+          "explain": "Hover it, click it, and press Tab to focus it. Each state has its own rule. focus-visible shows the ring only for keyboard users, so mouse clicks don't leave a ring.",
+          "notes": [
+            { "line": 1, "text": "one button, styled for each state in the CSS" }
+          ]
+        },
+        {
+          "kind": "table",
+          "heading": "Interactive pseudo-classes",
+          "columns": ["Pseudo-class", "Matches when"],
+          "rows": [
+            [":hover", "the mouse pointer is over it"],
+            [":active", "it's being pressed right now"],
+            [":focus", "it has keyboard focus (or was clicked, for inputs)"],
+            [":focus-visible", "it has focus and the browser thinks a ring should show (keyboard)"],
+            [":focus-within", "it or anything inside it has focus"],
+            [":link / :visited", "a link not yet visited / already visited"],
+            [":checked", "a checkbox or radio is ticked"],
+            [":disabled / :enabled", "a form control is disabled / usable"],
+            [":not(x)", "it does NOT match x"]
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": ":checked and :not() in action",
+          "html": "<label><input type=\"checkbox\"> Finish homework</label>\n<label><input type=\"checkbox\" checked> Feed the cat</label>\n<p class=\"note\">Tick a box!</p>",
+          "css": "body { font-family: system-ui; }\nlabel { display: block; padding: 6px; }\ninput:checked { accent-color: #22c3a6; }\nlabel:has(input:checked) { text-decoration: line-through; color: #888; }\np:not(.done) { color: #7c5cff; }",
+          "explain": "Ticked tasks get crossed out. :has() is a newer pseudo-class meaning 'a label that has a checked input inside', and :not(.done) matches every p without the done class."
+        },
+        {
+          "kind": "note",
+          "tone": "tip",
+          "text": "Remember the link order LoVe HAte: :link, :visited, :hover, :active. Later rules win, so if :hover came before :visited, visited links would never show the hover style."
+        },
+        {
+          "kind": "note",
+          "tone": "warn",
+          "text": "Phones have no hover. Never hide something important behind :hover only, or touch users can't reach it."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "button:focus { outline: none; }",
+          "right": "button:focus-visible { outline: 3px solid #ffb547; }",
+          "why": "Removing the focus ring leaves keyboard users lost. Style it nicely instead of deleting it."
+        },
+        {
+          "wrong": "a : hover { color: red; }",
+          "right": "a:hover { color: red; }",
+          "why": "No spaces around the colon. a :hover means 'any hovered thing inside an a'."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Which pseudo-class matches an element while the mouse is over it?",
+          "options": [":active", ":hover", ":focus", ":checked"],
+          "answer": 1,
+          "explain": ":hover matches while the pointer is over the element."
+        },
+        {
+          "question": "Which selector styles every li except the one with class 'sold'?",
+          "options": ["li.sold", "li:not(.sold)", "li!sold", "li:hover"],
+          "answer": 1,
+          "explain": ":not() excludes whatever matches the selector inside it."
+        }
+      ],
+      "tryIt": {
+        "task": "Give the card a lift on hover (transform: translateY(-4px)) and a teal border when anything inside it has focus (:focus-within).",
+        "html": "<div class=\"card\">\n  <h3>Ravi's quiz</h3>\n  <input placeholder=\"Your answer\">\n</div>",
+        "css": ".card {\n  width: 220px;\n  padding: 14px;\n  border: 3px solid #ddd;\n  border-radius: 12px;\n  font-family: system-ui;\n  transition: transform 0.2s;\n}\n/* add :hover and :focus-within */"
+      },
+      "remember": "One colon = a state. :hover, :focus, :active let elements react with no JavaScript.",
+      "related": ["css-structural-pseudo-classes", "css-pseudo-elements", "css-forms-focus-other"]
+    },
+    {
+      "id": "css-structural-pseudo-classes",
+      "title": "Structural pseudo-classes: first, last, nth-child",
+      "covers": ["Structural Pseudo-classes"],
+      "level": "intermediate",
+      "minutes": 9,
+      "intro": "Structural pseudo-classes pick elements by their position among their siblings: the first one, the last one, every second one, the third one. Perfect for striped tables, removing the border from the last item, or styling the first paragraph differently.",
+      "analogy": {
+        "icon": "🧍",
+        "title": "Children standing in a line for assembly",
+        "text": "The teacher says 'first in line, come forward', or 'every second child, step back', or 'last one, close the door'. Nobody needs a name tag, their place in the line is enough."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "Who gets picked?",
+          "html": "<div class='rows'><div class='r'><code>:first-child</code><i class='on'>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i></div><div class='r'><code>:last-child</code><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i class='on'>6</i></div><div class='r'><code>:nth-child(2)</code><i>1</i><i class='on'>2</i><i>3</i><i>4</i><i>5</i><i>6</i></div><div class='r'><code>:nth-child(odd)</code><i class='on'>1</i><i>2</i><i class='on'>3</i><i>4</i><i class='on'>5</i><i>6</i></div><div class='r'><code>:nth-child(3n)</code><i>1</i><i>2</i><i class='on'>3</i><i>4</i><i>5</i><i class='on'>6</i></div></div>",
+          "css": "body{margin:0;font:13px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.rows{display:grid;gap:8px}.r{display:flex;gap:6px;align-items:center}code{width:140px;font:700 13px ui-monospace,monospace;color:#7c5cff}i{font-style:normal;width:30px;height:30px;display:grid;place-items:center;border-radius:50%;background:#eee;color:#888;font-weight:700}i.on{background:#22c3a6;color:#fff;box-shadow:0 0 0 3px #b8f0e4}",
+          "caption": "Six siblings in a row. Teal ones are matched.",
+          "height": 240
+        },
+        {
+          "kind": "example",
+          "heading": "A striped list with no last border",
+          "html": "<ul class=\"list\">\n  <li>Asha</li>\n  <li>Ravi</li>\n  <li>Meera</li>\n  <li>Arjun</li>\n</ul>",
+          "css": "body { font-family: system-ui; }\n.list { list-style: none; padding: 0; width: 200px; }\n.list li { padding: 8px; border-bottom: 1px solid #ccc; }\n.list li:nth-child(even) { background: #f3efff; }\n.list li:last-child { border-bottom: none; }\n.list li:first-child { font-weight: bold; }",
+          "explain": "Even rows get a soft purple stripe, the first is bold, and the last loses its bottom border so the list ends cleanly.",
+          "notes": [
+            { "line": 2, "text": ":first-child, bold" },
+            { "line": 3, "text": ":nth-child(even), striped" },
+            { "line": 5, "text": ":last-child, no border" }
+          ]
+        },
+        {
+          "kind": "table",
+          "heading": "Structural pseudo-classes",
+          "columns": ["Selector", "Picks"],
+          "rows": [
+            [":first-child / :last-child", "the first / last child of its parent"],
+            [":nth-child(3)", "the 3rd child"],
+            [":nth-child(odd) / (even)", "1st, 3rd, 5th... / 2nd, 4th, 6th..."],
+            [":nth-child(3n)", "every 3rd: 3, 6, 9..."],
+            [":nth-child(n+4)", "the 4th and everything after"],
+            [":nth-last-child(2)", "the 2nd from the end"],
+            [":first-of-type / :nth-of-type(2)", "counts only siblings of the same tag"],
+            [":only-child", "a child with no siblings"],
+            [":empty", "an element with nothing inside"]
+          ]
+        },
+        {
+          "kind": "compare",
+          "heading": "nth-child vs nth-of-type",
+          "left": { "label": "p:nth-child(2)", "code": "<div>\n  <h2>Title</h2>\n  <p>One</p>   ← matched\n  <p>Two</p>\n</div>", "note": "Counts every sibling. The 2nd child is 'One', and it's a p, so it matches." },
+          "right": { "label": "p:nth-of-type(2)", "code": "<div>\n  <h2>Title</h2>\n  <p>One</p>\n  <p>Two</p>   ← matched\n</div>", "note": "Counts only p siblings. The 2nd p is 'Two'." }
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "The n in 2n+1 counts 0, 1, 2, 3... So 2n+1 gives 1, 3, 5, 7. Maths class finally pays off, in a list of samosas."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "ul:first-child { color: red; }\n/* expecting the first li */",
+          "right": "ul li:first-child { color: red; }",
+          "why": ":first-child describes the element itself: 'a ul that is a first child'. Put it on the li."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Which children does li:nth-child(odd) match?",
+          "options": ["2, 4, 6", "1, 3, 5", "Only 1", "The last one"],
+          "answer": 1,
+          "explain": "Odd positions: 1st, 3rd, 5th and so on."
+        },
+        {
+          "question": "Which selector removes the bottom border from only the final item?",
+          "options": ["li:first-child", "li:last-child", "li:nth-child(2)", "li:empty"],
+          "answer": 1,
+          "explain": ":last-child matches the final child of its parent."
+        }
+      ],
+      "tryIt": {
+        "task": "Stripe every other row, make every 3rd row's text pink, and make the first row a header with bold text.",
+        "html": "<div class=\"rows\">\n  <div>Name / Runs</div>\n  <div>Kabir 45</div>\n  <div>Priya 62</div>\n  <div>Arjun 18</div>\n  <div>Meera 77</div>\n  <div>Ravi 30</div>\n</div>",
+        "css": ".rows { font-family: system-ui; width: 200px; }\n.rows div { padding: 6px 10px; }\n/* your structural rules */"
+      },
+      "remember": "first, last and nth-child pick by place in line, no class needed.",
+      "related": ["css-pseudo-classes", "css-pseudo-elements", "css-combinators"]
+    },
+    {
+      "id": "css-pseudo-elements",
+      "title": "Pseudo-elements: ::before, ::after and friends",
+      "covers": ["CSS Pseudo-elements", "Text Pseudo-elements", "Content Pseudo-elements"],
+      "level": "intermediate",
+      "minutes": 10,
+      "intro": "A pseudo-element styles a part of an element that has no tag of its own: the first letter, the first line, the selected text, or an extra decoration added before or after the content. You write them with two colons, like p::first-line.",
+      "analogy": {
+        "icon": "🎂",
+        "title": "Decorating a cake",
+        "text": "The cake is your element. ::first-letter is the big fancy icing on the first letter of 'Happy'. ::before and ::after are the candles and cherries you add on top: they weren't baked into the cake, but they're part of how it looks."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "The parts pseudo-elements can reach",
+          "html": "<div class='card'><p><span class='bf'>::before ✨</span><span class='fl'>O</span><span class='line'>nce upon a time, in a village by the</span> sea, lived a girl called Asha who <span class='sel'>loved to code</span>.<span class='af'>✨ ::after</span></p><div class='key'><span class='k1'>::first-letter</span><span class='k2'>::first-line</span><span class='k3'>::selection</span><span class='k4'>::before / ::after</span></div></div>",
+          "css": "body{margin:0;font:14px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.card{width:400px;background:#fff;border-radius:14px;padding:16px;box-shadow:0 2px 10px #7c5cff22}p{margin:0;line-height:1.6}.fl{float:left;font:700 40px Georgia,serif;color:#7c5cff;line-height:1;margin-right:4px}.line{background:#fff3d6}.sel{background:#22c3a6;color:#fff}.bf,.af{font:600 11px ui-monospace,monospace;color:#ff6b8b;background:#ffe3ea;border-radius:6px;padding:1px 4px;margin:0 4px}.key{display:flex;gap:6px;margin-top:12px;flex-wrap:wrap}.key span{font:600 11px ui-monospace,monospace;padding:3px 7px;border-radius:6px}.k1{background:#f3efff;color:#7c5cff}.k2{background:#fff3d6;color:#a86b00}.k3{background:#d6f7ef;color:#129b84}.k4{background:#ffe3ea;color:#d63a5e}",
+          "caption": "None of these parts has its own HTML tag, but CSS can still style them.",
+          "height": 220
+        },
+        {
+          "kind": "example",
+          "heading": "Text pseudo-elements: first letter and first line",
+          "html": "<p class=\"story\">Once upon a time, in a small town near Mysore, there lived a boy called Kabir who could build anything out of cardboard. Rockets, robots, even a working letterbox.</p>",
+          "css": "body { font-family: Georgia, serif; line-height: 1.5; }\n.story::first-letter {\n  float: left;\n  font-size: 3em;\n  line-height: 1;\n  color: #7c5cff;\n  margin-right: 6px;\n}\n.story::first-line { font-variant: small-caps; }\n.story::selection { background: #ffb547; }",
+          "explain": "A storybook drop cap, small capitals on the first line, and a custom highlight colour when you select text. Resize the preview: ::first-line follows whatever fits on the first line."
+        },
+        {
+          "kind": "example",
+          "heading": "Content pseudo-elements: ::before and ::after",
+          "html": "<p class=\"tip\">Save your work often.</p>\n<p class=\"price\">499</p>\n<a class=\"ext\" href=\"#\">Docs</a>",
+          "css": "body { font-family: system-ui; }\n.tip::before { content: \"💡 Tip: \"; font-weight: bold; }\n.price::before { content: \"₹\"; }\n.price::after { content: \" only\"; color: #888; }\n.ext::after { content: \" ↗\"; }",
+          "explain": "::before and ::after add content inside the element, before or after its real content. They need the content property, even if it's just an empty string.",
+          "notes": [
+            { "line": 1, "text": "gets '💡 Tip:' in front" },
+            { "line": 2, "text": "becomes ₹499 only" }
+          ]
+        },
+        {
+          "kind": "table",
+          "heading": "Pseudo-elements",
+          "columns": ["Pseudo-element", "Styles", "Kind"],
+          "rows": [
+            ["::first-letter", "the first letter of a block", "text"],
+            ["::first-line", "the first rendered line of a block", "text"],
+            ["::selection", "text the user highlights", "text"],
+            ["::placeholder", "placeholder text in an input", "text"],
+            ["::marker", "the bullet or number of a list item", "text"],
+            ["::before", "a generated box before the content", "content"],
+            ["::after", "a generated box after the content", "content"]
+          ]
+        },
+        {
+          "kind": "compare",
+          "heading": "One colon or two?",
+          "left": { "label": "Pseudo-class (state)", "code": "a:hover { }\nli:first-child { }", "note": "One colon. Picks a whole element when it's in a state or position." },
+          "right": { "label": "Pseudo-element (part)", "code": "p::first-line { }\n.tip::before { }", "note": "Two colons. Picks a piece of an element, or creates a new piece." }
+        },
+        {
+          "kind": "note",
+          "tone": "warn",
+          "text": "Text added with ::before and ::after isn't real content: you can't select it, and screen readers may skip it. Use it for decoration (icons, quotes, arrows), not for important words."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "With ::before and ::after, one div can draw a whole cartoon: a face, two ears and a smile. CSS artists build portraits this way, purely for showing off."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": ".box::after {\n  width: 20px;\n  height: 20px;\n  background: red;\n}",
+          "right": ".box::after {\n  content: \"\";\n  display: block;\n  width: 20px;\n  height: 20px;\n  background: red;\n}",
+          "why": "Without content, ::before and ::after are never drawn. Also make it block or inline-block so the size works."
+        },
+        {
+          "wrong": "img::after { content: \"photo\"; }",
+          "right": ".photo-wrap::after { content: \"photo\"; }",
+          "why": "Images and inputs have no inner content, so ::before and ::after don't appear on them. Put them on a wrapper."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "What must every ::before or ::after rule include to show up?",
+          "options": ["display: flex", "content", "z-index", "position: absolute"],
+          "answer": 1,
+          "explain": "No content property means no box is generated."
+        },
+        {
+          "question": "Which styles the text a user highlights with the mouse?",
+          "options": ["::first-line", "::selection", ":active", ":focus"],
+          "answer": 1,
+          "explain": "::selection styles selected text."
+        },
+        {
+          "question": "Which of these is a pseudo-element?",
+          "options": [":hover", ":nth-child(2)", "::first-letter", ":checked"],
+          "answer": 2,
+          "explain": "Two colons, and it styles a part of the element."
+        }
+      ],
+      "tryIt": {
+        "task": "Add a ✅ before each done item and a purple drop cap to the paragraph using ::first-letter.",
+        "html": "<ul>\n  <li class=\"done\">Learn HTML</li>\n  <li class=\"done\">Learn CSS</li>\n  <li>Learn JavaScript</li>\n</ul>\n<p class=\"intro\">Priya is on a roll this week.</p>",
+        "css": "body { font-family: system-ui; }\nli { list-style: none; }\n/* .done::before and .intro::first-letter */"
+      },
+      "remember": "Two colons style a part: first-letter, first-line, selection, or extra content with ::before and ::after.",
+      "related": ["css-pseudo-classes", "css-structural-pseudo-classes", "css-counters"]
+    }
+  ]
+}

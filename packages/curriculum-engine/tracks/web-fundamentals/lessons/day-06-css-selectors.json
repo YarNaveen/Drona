@@ -489,11 +489,130 @@
     ]
   },
   "starter": {
-    "index.html": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <title>Asha | Portfolio</title>\n  <link rel=\"stylesheet\" href=\"styles.css\">\n</head>\n<body>\n  <header>\n    <nav>\n      <a href=\"#\">Home</a>\n      <a href=\"#about\">About</a>\n      <a href=\"#projects\">Projects</a>\n      <a href=\"#contact\">Contact</a>\n    </nav>\n  </header>\n  <main>\n    <section id=\"about\">\n      <h1>Asha Rao</h1>\n      <p>Hi! I'm learning to build websites, one day at a time. This page is my first real project.</p>\n      <h2>Skills I'm learning</h2>\n      <ul>\n        <li>HTML</li>\n        <li>CSS</li>\n        <li>JavaScript</li>\n        <li>Git</li>\n      </ul>\n      <img src=\"https://picsum.photos/seed/portrait/400/400\" alt=\"Portrait of Asha smiling\">\n    </section>\n    <section id=\"projects\">\n      <h2>Projects</h2>\n      <article>\n        <h3>Navigation bar</h3>\n        <p>My first navbar, built with HTML and Flexbox.</p>\n        <a href=\"#\">View project</a>\n      </article>\n      <article>\n        <h3>Recipe page</h3>\n        <p>A tidy recipe page with lists, images and headings.</p>\n        <a href=\"#\">View project</a>\n      </article>\n      <article>\n        <h3>Task list</h3>\n        <p>A to-do app I am building with JavaScript.</p>\n        <a href=\"#\">View project</a>\n      </article>\n    </section>\n    <section id=\"contact\">\n      <h2>Contact</h2>\n      <p>Want to say hello or work together? Send me an email.</p>\n      <a href=\"mailto:asha@example.com\">Email me</a>\n    </section>\n  </main>\n  <footer>\n    <p>© 2026 Asha Rao</p>\n  </footer>\n</body>\n</html>\n",
-    "styles.css": "nav {\n  display: flex;\n  justify-content: space-between;\n  padding: 16px 24px;\n  background: #f6f3ff;\n}\n\na {\n  color: #6d28d9;\n}\n"
+    "index.html": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <meta name=\"description\" content=\"Asha's portfolio: projects, skills and how to say hello.\">\n  <meta name=\"author\" content=\"Asha\">\n  <title>Asha | Portfolio</title>\n  <link rel=\"stylesheet\" href=\"styles.css\">\n</head>\n<body>\n  <header>\n    <nav aria-label=\"Main\">\n      <a href=\"#\">Home</a>\n      <a href=\"#about\">About</a>\n      <a href=\"#projects\">Projects</a>\n      <a href=\"#contact\">Contact</a>\n    </nav>\n  </header>\n  <main>\n    <section id=\"about\">\n      <h1>Hi, I'm Asha</h1>\n      <img src=\"https://picsum.photos/seed/portrait/400/400\" alt=\"Asha smiling at the camera\" width=\"200\">\n      <p>I'm a <strong>beginner web developer</strong> who loves turning ideas into pages. I learn <em>one small step at a time</em>. Peek at my <a href=\"#skills\">skills</a> or <a href=\"#contact\">say hello</a>.</p>\n      <a href=\"about.html\">More about me</a>\n      <h2 id=\"skills\">Skills I'm learning</h2>\n      <ul>\n        <li><a href=\"https://developer.mozilla.org/en-US/docs/Web/HTML\" target=\"_blank\" rel=\"noopener\">HTML</a></li>\n        <li>CSS</li>\n        <li>Git and GitHub</li>\n        <li>JavaScript</li>\n      </ul>\n      <h3>My learning plan</h3>\n      <ol>\n        <li>Build pages with HTML</li>\n        <li>Style them with CSS</li>\n        <li>Make them interactive with JavaScript</li>\n      </ol>\n    </section>\n    <section id=\"projects\">\n      <h2>Projects</h2>\n      <article>\n        <h3>Task list app</h3>\n        <p>A to-do list that remembers your tasks. Coming later in this course!</p>\n        <a href=\"#\">View project</a>\n      </article>\n      <article>\n        <h3>This portfolio</h3>\n        <p>The site you are looking at, built line by line from scratch.</p>\n        <a href=\"#\">View project</a>\n      </article>\n      <article>\n        <h3>Recipe page</h3>\n        <p>My favourite chai recipe as a tidy, printable web page.</p>\n        <a href=\"#\">View project</a>\n      </article>\n    </section>\n    <section id=\"contact\">\n      <h2>Say hello</h2>\n      <p>Email me at <a href=\"mailto:asha@example.com\">asha@example.com</a></p>\n      <p>Or call me: <a href=\"tel:+15551234567\">+1 555 123 4567</a></p>\n      <p><a href=\"https://github.com\" target=\"_blank\" rel=\"noopener\">Find me on GitHub</a></p>\n    </section>\n  </main>\n  <footer>\n    <p>© 2026 Asha. Built from scratch. <a href=\"#\">Back to top</a></p>\n  </footer>\n</body>\n</html>\n",
+    "styles.css": "nav {\n  display: flex;\n  justify-content: space-between;\n  padding: 16px 24px;\n  background: #f6f3ff;\n}\n\na {\n  color: #6d28d9;\n}\n",
+    "about.html": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <meta name=\"description\" content=\"A little about Asha, a new web developer.\">\n  <title>About | Asha</title>\n  <link rel=\"stylesheet\" href=\"styles.css\">\n</head>\n<body>\n  <header>\n    <nav>\n      <a href=\"index.html\">Home</a>\n      <a href=\"index.html#projects\">Projects</a>\n      <a href=\"index.html#contact\">Contact</a>\n    </nav>\n  </header>\n  <main>\n    <h1>About me</h1>\n    <img src=\"https://picsum.photos/seed/desk/600/400\" alt=\"My desk with a laptop and a cup of chai\" width=\"300\">\n    <p>Hi! I'm learning to build websites, one day at a time.</p>\n    <h2>Fun facts</h2>\n    <ul>\n      <li>I drink too much chai</li>\n      <li>I name my plants</li>\n    </ul>\n  </main>\n  <footer>\n    <p>© 2026 Asha</p>\n  </footer>\n</body>\n</html>\n"
   },
   "solution": {
-    "index.html": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <title>Asha | Portfolio</title>\n  <link rel=\"stylesheet\" href=\"styles.css\">\n</head>\n<body>\n  <header>\n    <nav>\n      <a href=\"#\">Home</a>\n      <a href=\"#about\">About</a>\n      <a href=\"#projects\">Projects</a>\n      <a href=\"#contact\">Contact</a>\n    </nav>\n  </header>\n  <main>\n    <section id=\"about\">\n      <h1>Asha Rao</h1>\n      <p>Hi! I'm learning to build websites, one day at a time. This page is my first real project.</p>\n      <h2>Skills I'm learning</h2>\n      <ul>\n        <li>HTML</li>\n        <li>CSS</li>\n        <li>JavaScript</li>\n        <li>Git</li>\n      </ul>\n      <img src=\"https://picsum.photos/seed/portrait/400/400\" alt=\"Portrait of Asha smiling\">\n    </section>\n    <section id=\"projects\">\n      <h2>Projects</h2>\n      <article class=\"card\">\n        <h3>Navigation bar</h3>\n        <p>My first navbar, built with HTML and Flexbox.</p>\n        <a href=\"#\">View project</a>\n      </article>\n      <article class=\"card\">\n        <h3>Recipe page</h3>\n        <p>A tidy recipe page with lists, images and headings.</p>\n        <a href=\"#\">View project</a>\n      </article>\n      <article class=\"card\">\n        <h3>Task list</h3>\n        <p>A to-do app I am building with JavaScript.</p>\n        <a href=\"#\">View project</a>\n      </article>\n    </section>\n    <section id=\"contact\">\n      <h2>Contact</h2>\n      <p>Want to say hello or work together? Send me an email.</p>\n      <a href=\"mailto:asha@example.com\">Email me</a>\n    </section>\n  </main>\n  <footer>\n    <p>© 2026 Asha Rao</p>\n  </footer>\n</body>\n</html>\n",
-    "styles.css": "nav {\n  display: flex;\n  justify-content: space-between;\n  padding: 16px 24px;\n  background: #f6f3ff;\n}\n\na {\n  color: #6d28d9;\n}\n\nbody {\n  font-family: system-ui, sans-serif;\n  color: #1f2937;\n}\n\nh1,\nh2 {\n  color: #6d28d9;\n}\n\n.card {\n  background: #f6f3ff;\n}\n\n#contact {\n  text-align: center;\n}\n\nnav a {\n  text-decoration: none;\n}\n\nnav a:hover {\n  text-decoration: underline;\n}\n\nfooter {\n  text-align: center;\n}\n\n#about li {\n  font-weight: 600;\n}\n\n.card h3 {\n  color: #4c1d95;\n}\n\nfooter p {\n  color: #6b7280;\n}\n"
-  }
+    "index.html": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <meta name=\"description\" content=\"Asha's portfolio: projects, skills and how to say hello.\">\n  <meta name=\"author\" content=\"Asha\">\n  <title>Asha | Portfolio</title>\n  <link rel=\"stylesheet\" href=\"styles.css\">\n</head>\n<body>\n  <header>\n    <nav aria-label=\"Main\">\n      <a href=\"#\">Home</a>\n      <a href=\"#about\">About</a>\n      <a href=\"#projects\">Projects</a>\n      <a href=\"#contact\">Contact</a>\n    </nav>\n  </header>\n  <main>\n    <section id=\"about\">\n      <h1>Hi, I'm Asha</h1>\n      <img src=\"https://picsum.photos/seed/portrait/400/400\" alt=\"Asha smiling at the camera\" width=\"200\">\n      <p>I'm a <strong>beginner web developer</strong> who loves turning ideas into pages. I learn <em>one small step at a time</em>. Peek at my <a href=\"#skills\">skills</a> or <a href=\"#contact\">say hello</a>.</p>\n      <a href=\"about.html\">More about me</a>\n      <h2 id=\"skills\">Skills I'm learning</h2>\n      <ul>\n        <li><a href=\"https://developer.mozilla.org/en-US/docs/Web/HTML\" target=\"_blank\" rel=\"noopener\">HTML</a></li>\n        <li>CSS</li>\n        <li>Git and GitHub</li>\n        <li>JavaScript</li>\n      </ul>\n      <h3>My learning plan</h3>\n      <ol>\n        <li>Build pages with HTML</li>\n        <li>Style them with CSS</li>\n        <li>Make them interactive with JavaScript</li>\n      </ol>\n    </section>\n    <section id=\"projects\">\n      <h2>Projects</h2>\n      <article class=\"card\">\n        <h3>Task list app</h3>\n        <p>A to-do list that remembers your tasks. Coming later in this course!</p>\n        <a href=\"#\">View project</a>\n      </article>\n      <article class=\"card\">\n        <h3>This portfolio</h3>\n        <p>The site you are looking at, built line by line from scratch.</p>\n        <a href=\"#\">View project</a>\n      </article>\n      <article class=\"card\">\n        <h3>Recipe page</h3>\n        <p>My favourite chai recipe as a tidy, printable web page.</p>\n        <a href=\"#\">View project</a>\n      </article>\n    </section>\n    <section id=\"contact\">\n      <h2>Say hello</h2>\n      <p>Email me at <a href=\"mailto:asha@example.com\">asha@example.com</a></p>\n      <p>Or call me: <a href=\"tel:+15551234567\">+1 555 123 4567</a></p>\n      <p><a href=\"https://github.com\" target=\"_blank\" rel=\"noopener\">Find me on GitHub</a></p>\n    </section>\n  </main>\n  <footer>\n    <p>© 2026 Asha. Built from scratch. <a href=\"#\">Back to top</a></p>\n  </footer>\n</body>\n</html>\n",
+    "styles.css": "nav {\n  display: flex;\n  justify-content: space-between;\n  padding: 16px 24px;\n  background: #f6f3ff;\n}\n\na {\n  color: #6d28d9;\n}\n\nbody {\n  font-family: system-ui, sans-serif;\n  color: #1f2937;\n}\n\nh1,\nh2 {\n  color: #6d28d9;\n}\n\n.card {\n  background: #f6f3ff;\n}\n\n#contact {\n  text-align: center;\n}\n\nnav a {\n  text-decoration: none;\n}\n\nnav a:hover {\n  text-decoration: underline;\n}\n\nfooter {\n  text-align: center;\n}\n\n#about li {\n  font-weight: 600;\n}\n\n.card h3 {\n  color: #4c1d95;\n}\n\nfooter p {\n  color: #6b7280;\n}\n",
+    "about.html": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <meta name=\"description\" content=\"A little about Asha, a new web developer.\">\n  <title>About | Asha</title>\n  <link rel=\"stylesheet\" href=\"styles.css\">\n</head>\n<body>\n  <header>\n    <nav>\n      <a href=\"index.html\">Home</a>\n      <a href=\"index.html#projects\">Projects</a>\n      <a href=\"index.html#contact\">Contact</a>\n    </nav>\n  </header>\n  <main>\n    <h1>About me</h1>\n    <img src=\"https://picsum.photos/seed/desk/600/400\" alt=\"My desk with a laptop and a cup of chai\" width=\"300\">\n    <p>Hi! I'm learning to build websites, one day at a time.</p>\n    <h2>Fun facts</h2>\n    <ul>\n      <li>I drink too much chai</li>\n      <li>I name my plants</li>\n    </ul>\n  </main>\n  <footer>\n    <p>© 2026 Asha</p>\n  </footer>\n</body>\n</html>\n"
+  },
+  "practice": [
+    {
+      "id": "hover-when",
+      "question": "When does a `nav a:hover` rule apply?",
+      "options": [
+        "Only while the mouse is over a nav link",
+        "Always, on every link",
+        "Only after the link was clicked",
+        "Only on touch screens"
+      ],
+      "answer": 0,
+      "explain": "hover is a pseudo class: it describes a state, not an element. The rule switches on while the mouse is over the link and off when it leaves.",
+      "level": "easy",
+      "ask": "during"
+    },
+    {
+      "id": "class-selector",
+      "question": "Which elements does this rule pick?",
+      "code": ".card {\n  background: #f6f3ff;\n}",
+      "options": [
+        "Every card tag on the page",
+        "Every element with class=\"card\"",
+        "The one element with id=\"card\"",
+        "Every article on the page"
+      ],
+      "answer": 1,
+      "explain": "The dot means class. Every element wearing the card jersey gets the background. A hash would mean an id, and no dot at all would look for a card tag.",
+      "level": "easy",
+      "ask": "recap"
+    },
+    {
+      "id": "id-selector",
+      "question": "Which selector picks the one element with `id=\"contact\"`?",
+      "options": [
+        "contact",
+        ".contact",
+        "#contact",
+        "*contact"
+      ],
+      "answer": 2,
+      "explain": "A hash picks an id, like a roll number that only one element has. A dot would pick a class, and a bare word would look for a contact tag.",
+      "level": "easy",
+      "ask": "during"
+    },
+    {
+      "id": "descendant-space",
+      "question": "Which links lose their underline with this rule?",
+      "code": "nav a {\n  text-decoration: none;\n}",
+      "options": [
+        "Every link on the page",
+        "The nav element itself",
+        "Links that come right after the nav",
+        "Only links inside the nav"
+      ],
+      "answer": 3,
+      "explain": "The space means inside. Only links living in the nav are touched, so links in your paragraphs keep their underline and readers can still spot them.",
+      "level": "medium",
+      "ask": "recap"
+    },
+    {
+      "id": "group-comma",
+      "question": "What does the comma mean in `h1, h2 { color: #6d28d9; }`?",
+      "options": [
+        "Only an h2 inside an h1",
+        "h1 and h2 both get the colour",
+        "h1 now, h2 after a click",
+        "Nothing, it's a typo"
+      ],
+      "answer": 1,
+      "explain": "A comma means and. One rule styles both headings, so if you change the colour later, you change it in one place. A space, not a comma, would mean inside.",
+      "level": "medium"
+    },
+    {
+      "id": "missing-dot",
+      "question": "You wrote `card { background: #fff; }` and nothing changed. Why?",
+      "options": [
+        "Without the dot, CSS looks for a card tag and finds none",
+        "Classes need a hash in front",
+        "The rule must be first in the file",
+        "card is a reserved word in CSS"
+      ],
+      "answer": 0,
+      "explain": "The dot says this is a class name. Without it, CSS hunts for a tag called card, finds nothing, and quietly does nothing. Tiny dot, big difference.",
+      "level": "medium",
+      "ask": "during"
+    },
+    {
+      "id": "specificity-id",
+      "question": "A `<p class=\"note\">` sits inside `#contact`. What colour is its text?",
+      "code": "#contact p { color: red; }\n.note { color: green; }",
+      "options": [
+        "Green, because .note is written last",
+        "Black, the two rules cancel out",
+        "Red, because the id makes that rule more specific",
+        "Green, because classes always win"
+      ],
+      "answer": 2,
+      "explain": "Count the points. An id plus an element is 101, a single class is 10. The more specific rule wins, and order only matters when the points are tied.",
+      "level": "hard",
+      "ask": "recap"
+    },
+    {
+      "id": "specificity-tie",
+      "question": "What colour is the text of a `.card`?",
+      "code": ".card { color: purple; }\n.card { color: teal; }",
+      "options": [
+        "Purple, the first rule wins",
+        "Teal: equal points, so the last rule wins",
+        "A mix of purple and teal",
+        "Neither, the browser ignores both"
+      ],
+      "answer": 1,
+      "explain": "Both selectors are worth exactly 10 points. When it's a tie, the rule written lower in the file wins, so teal.",
+      "level": "hard",
+      "ask": "during"
+    }
+  ]
 }

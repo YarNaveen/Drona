@@ -1,0 +1,469 @@
+{
+  "subject": "js",
+  "id": "js-dates",
+  "title": "JS Dates",
+  "order": 30,
+  "blurb": "Birthdays, deadlines and \"3 days ago\": how JavaScript stores and shows dates and times.",
+  "topics": [
+    {
+      "id": "js-dates-create",
+      "title": "Dates: making a Date and date formats",
+      "covers": [
+        "JS Dates",
+        "JS Date Formats"
+      ],
+      "level": "beginner",
+      "minutes": 10,
+      "intro": "A Date object holds one moment in time: a day, a clock time, down to the millisecond. You need it for anything with a calendar: showing today's date, counting days to an exam, sorting posts by newest. Here you will learn how to make a Date and which date strings JavaScript understands.",
+      "analogy": {
+        "icon": "⏱️",
+        "title": "A stopwatch started on 1 January 1970",
+        "text": "Imagine a giant stopwatch that started at midnight on 1 January 1970 (London time) and has never stopped. Every Date is really just a reading of that stopwatch in milliseconds. The calendar date and clock time you see are a friendly translation of that one big number."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "Inside every Date is one big number",
+          "html": "<div class='w'><div class='line'><div class='pt start'><b>0</b><span>1 Jan 1970<br>00:00 UTC</span></div><div class='arrow'>milliseconds keep ticking ▶</div><div class='pt now'><b>1,773,532,800,000</b><span>15 Mar 2026<br>(about)</span></div></div><div class='trans'><span class='num'>1773532800000</span><span class='eq'>▶ translated for humans ▶</span><span class='nice'>Sun Mar 15 2026</span></div></div>",
+          "css": "body{margin:0;font:14px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.w{display:flex;flex-direction:column;gap:18px;align-items:center}.line{display:flex;align-items:center;gap:10px}.pt{display:flex;flex-direction:column;align-items:center;gap:4px;background:#fff;border-radius:14px;padding:10px 14px;border:2px solid #7c5cff}.pt b{font:700 15px ui-monospace,monospace;color:#7c5cff}.pt span{font-size:12px;color:#555;text-align:center}.now{border-color:#22c3a6}.now b{color:#129b84}.arrow{font-size:12px;color:#7c5cff;border-bottom:3px dashed #7c5cff;padding:0 6px 4px}.trans{display:flex;gap:10px;align-items:center}.num{font:13px ui-monospace,monospace;background:#e8f0ff;padding:6px 10px;border-radius:8px}.eq{font-size:12px;color:#888}.nice{background:#ffe7a8;padding:6px 10px;border-radius:8px;font-weight:700}",
+          "caption": "A Date stores milliseconds since 1 January 1970 UTC. Everything else is a translation of that number.",
+          "height": 240
+        },
+        {
+          "kind": "example",
+          "heading": "Four ways to make a Date",
+          "js": "// 1. Right now\nconst now = new Date();\nconsole.log('Now:', now.toDateString());\n\n// 2. From parts: year, month (0 = January!), day, hours, minutes\nconst exam = new Date(2026, 2, 15, 9, 30);\nconsole.log('Exam:', exam.toString().slice(0, 21));\n\n// 3. From an ISO date string\nconst trip = new Date('2026-12-25');\nconsole.log('Trip year:', trip.getUTCFullYear());\n\n// 4. From milliseconds since 1970\nconst start = new Date(0);\nconsole.log('Start of time:', start.toISOString());",
+          "explain": "new Date() with nothing inside gives this exact moment. With parts, the month counts from 0, so 2 means March. With a number, you get that many milliseconds after 1 January 1970.",
+          "notes": [
+            {
+              "line": 2,
+              "text": "No arguments: the current date and time"
+            },
+            {
+              "line": 6,
+              "text": "Month 2 is March, because January is 0"
+            },
+            {
+              "line": 10,
+              "text": "ISO format: year-month-day"
+            },
+            {
+              "line": 14,
+              "text": "0 ms = midnight, 1 Jan 1970, UTC"
+            }
+          ]
+        },
+        {
+          "kind": "text",
+          "heading": "The month trap",
+          "body": "When you build a Date from numbers, the **month starts at 0**. January is 0, February is 1, December is 11. Days, years and hours count normally.\n\nIt feels odd, and every JavaScript developer has been bitten by it at least once. A trick: think of the month as a position in a list, `['Jan', 'Feb', 'Mar', ...]`, where the first item is at index 0.\n\nInside a date string like `'2026-03-15'` the month is written the normal human way: 03 is March. The zero rule is only for the numbers form."
+        },
+        {
+          "kind": "table",
+          "heading": "Date string formats",
+          "columns": [
+            "Format",
+            "Example",
+            "Safe to use?"
+          ],
+          "rows": [
+            [
+              "ISO date",
+              "'2026-03-15'",
+              "Yes, the standard. Read as UTC midnight"
+            ],
+            [
+              "ISO date and time",
+              "'2026-03-15T09:30:00'",
+              "Yes. No zone at the end means your local time"
+            ],
+            [
+              "ISO with zone",
+              "'2026-03-15T09:30:00Z' or '...+05:30'",
+              "Yes. Z means UTC, +05:30 means India time"
+            ],
+            [
+              "Short date",
+              "'03/15/2026'",
+              "Works in browsers, but it is month/day, which confuses most of the world"
+            ],
+            [
+              "Long date",
+              "'March 15 2026'",
+              "Usually works, not guaranteed by the standard"
+            ],
+            [
+              "Anything else",
+              "'15-3-2026'",
+              "Often Invalid Date. Avoid"
+            ]
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "Formats side by side",
+          "js": "const iso = new Date('2026-03-15T09:30:00');\nconst utc = new Date('2026-03-15T09:30:00Z');\nconst india = new Date('2026-03-15T09:30:00+05:30');\n\nconsole.log('Local 9:30 :', iso.toISOString());\nconsole.log('UTC 9:30   :', utc.toISOString());\nconsole.log('India 9:30 :', india.toISOString());\n\nconst bad = new Date('15-3-2026');\nconsole.log('Bad string :', bad.toString());\nconsole.log('Is it valid?', !isNaN(bad));",
+          "explain": "toISOString always prints in UTC (the Z at the end). That is why the three dates show different hours: they are three different moments. A string JavaScript cannot read gives an Invalid Date, and its number is NaN, so isNaN tells you it went wrong.",
+          "notes": [
+            {
+              "line": 3,
+              "text": "An offset pins the time to a zone"
+            },
+            {
+              "line": 9,
+              "text": "Not a format JS promises to understand"
+            },
+            {
+              "line": 11,
+              "text": "Invalid dates hold NaN inside"
+            }
+          ]
+        },
+        {
+          "kind": "compare",
+          "heading": "Pick a format the computer can trust",
+          "left": {
+            "label": "Risky",
+            "code": "new Date('05/06/2026')\n// May 6? or 5 June?",
+            "note": "An American reads May 6. An Indian reads 5 June. JavaScript picks month first."
+          },
+          "right": {
+            "label": "Clear",
+            "code": "new Date('2026-06-05')\n// always 5 June 2026",
+            "note": "ISO is biggest to smallest: year, month, day. Nobody can misread it."
+          }
+        },
+        {
+          "kind": "note",
+          "tone": "tip",
+          "text": "When you save a date (in a database, in localStorage, in JSON), save it as an ISO string with toISOString(). When you show it to a person, format it nicely with toLocaleDateString(). Store for computers, display for humans."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "Why 1970? Early Unix computers needed a starting line, and 1 January 1970 was a nice round recent date when they were built. Programmers call that moment \"the epoch\", which sounds far grander than \"a Thursday in 1970\"."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "const diwali = new Date(2026, 11, 8);\n// meant 8 November",
+          "right": "const diwali = new Date(2026, 10, 8);\n// 10 = November",
+          "why": "Months in the numbers form start at 0, so 11 is December. Subtract one from the month you mean."
+        },
+        {
+          "wrong": "new Date('8/11/2026')",
+          "right": "new Date('2026-11-08')",
+          "why": "Slash dates are read month first and are not part of the standard. ISO strings mean the same thing everywhere."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Which date does this make?",
+          "code": "new Date(2026, 1, 5)",
+          "options": [
+            "5 January 2026",
+            "5 February 2026",
+            "1 May 2026",
+            "An error"
+          ],
+          "answer": 1,
+          "explain": "Months start at 0: 0 is January, so 1 is February."
+        },
+        {
+          "question": "Which string format does every JavaScript engine promise to understand?",
+          "options": [
+            "'03/15/2026'",
+            "'15 March 2026'",
+            "'2026-03-15'",
+            "'15-03-2026'"
+          ],
+          "answer": 2,
+          "explain": "The ISO format, year-month-day, is the one the standard guarantees."
+        },
+        {
+          "question": "What is stored inside every Date object?",
+          "options": [
+            "A string like \"Sun Mar 15\"",
+            "Milliseconds since 1 Jan 1970 UTC",
+            "Separate day, month and year boxes",
+            "The number of days since year 0"
+          ],
+          "answer": 1,
+          "explain": "A Date is one number: milliseconds since the epoch. Everything else is calculated from it."
+        }
+      ],
+      "tryIt": {
+        "task": "Make a Date for your next birthday using the numbers form (remember the month trap). Then make the same date from an ISO string and check both print the same day.",
+        "js": "const fromParts = new Date(2026, 7, 20);\nconst fromString = new Date('2026-08-20T00:00:00');\n\nconsole.log(fromParts.toDateString());\nconsole.log(fromString.toDateString());\nconsole.log('Same moment?', fromParts.getTime() === fromString.getTime());"
+      },
+      "remember": "A Date is milliseconds since 1970; months count from 0; save as ISO strings.",
+      "related": [
+        "js-date-get-set",
+        "js-temporal-intro"
+      ]
+    },
+    {
+      "id": "js-date-get-set",
+      "title": "Getting, setting and formatting dates",
+      "covers": [
+        "JS Date Get",
+        "JS Date Set",
+        "JS Date Methods"
+      ],
+      "level": "beginner",
+      "minutes": 12,
+      "intro": "Once you have a Date, you will want pieces of it: just the year, just the hour, which weekday. Get methods read those pieces, set methods change them, and a handful of other methods turn a Date into nice text. Together they let you build calendars, countdowns and \"posted 2 days ago\" labels.",
+      "analogy": {
+        "icon": "🗓️",
+        "title": "A flip calendar on the desk",
+        "text": "A flip calendar has separate cards for the day, the month and the year. Get methods read one card. Set methods flip one card. And if you flip the day past 31, the calendar is smart enough to roll the month over for you."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "One Date, many get methods",
+          "html": "<div class='w'><div class='date'>new Date(2026, 2, 15, 9, 30)</div><div class='parts'><div class='p y'><b>2026</b><code>getFullYear()</code></div><div class='p mo'><b>2</b><code>getMonth()</code><small>0-11, so March</small></div><div class='p d'><b>15</b><code>getDate()</code><small>day of month</small></div><div class='p wd'><b>0</b><code>getDay()</code><small>0 = Sunday</small></div><div class='p h'><b>9</b><code>getHours()</code></div><div class='p mi'><b>30</b><code>getMinutes()</code></div></div></div>",
+          "css": "body{margin:0;font:14px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.w{display:flex;flex-direction:column;align-items:center;gap:16px}.date{font:700 15px ui-monospace,monospace;background:#7c5cff;color:#fff;padding:10px 16px;border-radius:12px}.parts{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;max-width:620px}.p{display:flex;flex-direction:column;align-items:center;gap:3px;background:#fff;border-radius:12px;padding:10px;min-width:84px;border-top:5px solid}.p b{font-size:22px}.p code{font:12px ui-monospace,monospace;color:#333}.p small{font-size:11px;color:#888}.y{border-color:#7c5cff}.mo{border-color:#ff6b8b}.d{border-color:#22c3a6}.wd{border-color:#ffb547}.h{border-color:#5aa0ff}.mi{border-color:#a07cff}",
+          "caption": "Each get method reads one part. Watch out: getMonth starts at 0 and getDay gives the weekday, not the date.",
+          "height": 240
+        },
+        {
+          "kind": "example",
+          "heading": "Reading the parts",
+          "js": "const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',\n  'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];\nconst days = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];\n\nconst match = new Date(2026, 2, 15, 9, 30);\n\nconsole.log('Year:', match.getFullYear());\nconsole.log('Month:', months[match.getMonth()]);\nconsole.log('Date:', match.getDate());\nconsole.log('Weekday:', days[match.getDay()]);\nconsole.log('Time:', match.getHours() + ':' + match.getMinutes());\nconsole.log('Stopwatch ms:', match.getTime());",
+          "explain": "getMonth and getDay give numbers that are perfect for looking up a name in a list. getTime gives the raw milliseconds, handy for comparing two dates.",
+          "notes": [
+            {
+              "line": 8,
+              "text": "Month number 2 picks the third name: Mar"
+            },
+            {
+              "line": 10,
+              "text": "getDay: 0 is Sunday, 6 is Saturday"
+            },
+            {
+              "line": 12,
+              "text": "The big number hiding inside"
+            }
+          ]
+        },
+        {
+          "kind": "table",
+          "heading": "Get methods",
+          "columns": [
+            "Method",
+            "Gives",
+            "Range"
+          ],
+          "rows": [
+            [
+              "getFullYear()",
+              "the year",
+              "e.g. 2026"
+            ],
+            [
+              "getMonth()",
+              "the month",
+              "0 to 11 (0 = January)"
+            ],
+            [
+              "getDate()",
+              "the day of the month",
+              "1 to 31"
+            ],
+            [
+              "getDay()",
+              "the day of the week",
+              "0 to 6 (0 = Sunday)"
+            ],
+            [
+              "getHours() / getMinutes() / getSeconds()",
+              "the clock time",
+              "0-23 / 0-59 / 0-59"
+            ],
+            [
+              "getMilliseconds()",
+              "the milliseconds",
+              "0 to 999"
+            ],
+            [
+              "getTime()",
+              "milliseconds since 1970",
+              "a big number"
+            ],
+            [
+              "getUTCHours() and friends",
+              "the same parts, in UTC instead of local time",
+              "same ranges"
+            ]
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "Setting parts, and the magic roll-over",
+          "js": "const d = new Date(2026, 0, 30); // 30 January\n\nd.setFullYear(2027);\nconsole.log(d.toDateString());\n\nd.setDate(d.getDate() + 5); // 5 days later\nconsole.log(d.toDateString());\n\nd.setMonth(11, 31); // 31 December\nconsole.log(d.toDateString());\n\nd.setDate(32); // there is no 32 December...\nconsole.log(d.toDateString());",
+          "explain": "Set methods change the Date in place. If you go past the end of a month, JavaScript rolls over into the next one. That is why \"add 5 days\" is just setDate(getDate() + 5): it works even across month and year ends.",
+          "notes": [
+            {
+              "line": 6,
+              "text": "Adding days the easy way"
+            },
+            {
+              "line": 9,
+              "text": "setMonth can take the day too"
+            },
+            {
+              "line": 12,
+              "text": "Rolls over to 1 January next year"
+            }
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "Turning a Date into text",
+          "js": "const d = new Date(2026, 7, 15, 18, 45);\n\nconsole.log(d.toDateString());\nconsole.log(d.toLocaleDateString('en-IN'));\nconsole.log(d.toLocaleDateString('en-GB', { dateStyle: 'full' }));\nconsole.log(d.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' }));\nconsole.log(d.toLocaleDateString('hi-IN', { weekday: 'long', day: 'numeric', month: 'long' }));\nconsole.log(JSON.stringify({ when: d }));",
+          "explain": "toLocaleDateString formats a date the way people in a country expect. The first argument is the language and region, the second picks the style. JSON.stringify turns dates into ISO strings automatically, ready to save.",
+          "notes": [
+            {
+              "line": 4,
+              "text": "Indian English: day/month/year"
+            },
+            {
+              "line": 5,
+              "text": "Shortcut styles: full, long, medium, short"
+            },
+            {
+              "line": 7,
+              "text": "Same date, in Hindi"
+            }
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "Date maths: days until an event",
+          "js": "const today = new Date(2026, 9, 1);   // 1 October\nconst diwali = new Date(2026, 10, 8); // 8 November\n\nconst ms = diwali - today; // subtracting gives milliseconds\nconst days = Math.round(ms / (1000 * 60 * 60 * 24));\nconsole.log(days + ' days until Diwali');\n\nconsole.log('Is Diwali later?', diwali > today);\nconsole.log('Same day?', diwali.getTime() === today.getTime());",
+          "explain": "Subtracting two dates gives the gap in milliseconds. Divide by the milliseconds in a day (1000 × 60 × 60 × 24) to get days. You can compare dates with < and >, but compare getTime() values to test if two dates are equal.",
+          "notes": [
+            {
+              "line": 4,
+              "text": "Dates turn into their ms numbers when subtracted"
+            },
+            {
+              "line": 5,
+              "text": "ms in one day"
+            },
+            {
+              "line": 9,
+              "text": "=== on two Date objects checks if they are the same object, so compare numbers"
+            }
+          ]
+        },
+        {
+          "kind": "table",
+          "heading": "Other handy Date methods",
+          "columns": [
+            "Method",
+            "What it does"
+          ],
+          "rows": [
+            [
+              "Date.now()",
+              "milliseconds right now, without making a Date object"
+            ],
+            [
+              "toISOString()",
+              "'2026-08-15T13:15:00.000Z', the safe format for saving"
+            ],
+            [
+              "toDateString()",
+              "'Sat Aug 15 2026', quick and readable"
+            ],
+            [
+              "toLocaleDateString(lang, options)",
+              "the date, formatted for a country"
+            ],
+            [
+              "toLocaleTimeString(lang, options)",
+              "the time, formatted for a country"
+            ],
+            [
+              "toLocaleString(lang, options)",
+              "date and time together"
+            ],
+            [
+              "Date.parse(string)",
+              "reads a date string and gives milliseconds (or NaN)"
+            ]
+          ]
+        },
+        {
+          "kind": "note",
+          "tone": "warn",
+          "text": "getDay() is the weekday (0 to 6), getDate() is the day of the month (1 to 31). They sound alike and mixing them up is the most common date bug of all."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "setDate(0) gives you the last day of the previous month, because day 0 means \"the day before the 1st\". It is the quickest way to find out if February has 28 or 29 days this year."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "const d = new Date(2026, 4, 10);\nconsole.log(d.getDay()); // expecting 10",
+          "right": "const d = new Date(2026, 4, 10);\nconsole.log(d.getDate()); // 10",
+          "why": "getDay gives the weekday number. getDate gives the day of the month."
+        },
+        {
+          "wrong": "if (dateA === dateB) { ... }",
+          "right": "if (dateA.getTime() === dateB.getTime()) { ... }",
+          "why": "Two separate Date objects are never === each other, even for the same moment. Compare their numbers."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "What does this print?",
+          "code": "const d = new Date(2026, 2, 1);\nd.setDate(32);\nconsole.log(d.getDate());",
+          "options": [
+            "31",
+            "1",
+            "0",
+            "Invalid Date"
+          ],
+          "answer": 1,
+          "explain": "There is no 32 March, so JavaScript rolls over to 1 April and getDate() is 1."
+        },
+        {
+          "question": "Which method gives the weekday?",
+          "options": [
+            "getDate()",
+            "getWeekday()",
+            "getDay()",
+            "getMonth()"
+          ],
+          "answer": 2,
+          "explain": "getDay() returns 0 (Sunday) to 6 (Saturday)."
+        },
+        {
+          "question": "What do you get from dateB - dateA?",
+          "options": [
+            "A new Date",
+            "The gap in milliseconds",
+            "The gap in days",
+            "An error"
+          ],
+          "answer": 1,
+          "explain": "Subtracting turns both dates into numbers, so you get milliseconds. Divide to get days."
+        }
+      ],
+      "tryIt": {
+        "task": "Change the event to a date that matters to you, then make the code also print which weekday it falls on, using the days list.",
+        "js": "const days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];\nconst today = new Date(2026, 11, 5);\nconst event = new Date(2027, 0, 26); // Republic Day\n\nconst gap = Math.round((event - today) / 86400000);\nconsole.log(gap + ' days to go');\nconsole.log(event.toLocaleDateString('en-IN', { dateStyle: 'long' }));"
+      },
+      "remember": "get reads a part, set changes a part (and rolls over), toLocale... makes it pretty.",
+      "related": [
+        "js-dates-create",
+        "js-temporal-duration"
+      ]
+    }
+  ]
+}

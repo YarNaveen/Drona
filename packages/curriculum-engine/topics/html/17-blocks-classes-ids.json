@@ -1,0 +1,415 @@
+{
+  "subject": "html",
+  "id": "html-blocks-classes-ids",
+  "title": "Blocks, Classes and Ids",
+  "order": 17,
+  "blurb": "How elements sit on the page, and how to give them names so CSS and JavaScript can find them.",
+  "topics": [
+    {
+      "id": "html-block-inline",
+      "title": "Block vs inline, and the div",
+      "covers": ["HTML Block & Inline", "HTML Div"],
+      "level": "beginner",
+      "minutes": 9,
+      "intro": "Every element is either block or inline by default. Block elements start on a new line and stretch across the full width. Inline elements sit inside a line of text and take only the space they need. The div is the plain block box you use to group things; span is its inline cousin.",
+      "analogy": {
+        "icon": "🚆",
+        "title": "Train coaches and passengers",
+        "text": "Block elements are train coaches: each one takes the whole track width, and the next coach comes after it, never beside it. Inline elements are passengers sitting in a row inside a coach: side by side, each taking just one seat."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "Blocks stack, inlines flow",
+          "html": "<div class='page'><div class='blk'>&lt;h1&gt; block, full width</div><div class='blk'>&lt;p&gt; block: text with <span class='in'>&lt;a&gt;</span> and <span class='in'>&lt;strong&gt;</span> inline</div><div class='blk'>&lt;div&gt; block</div><div class='key'><span class='k1'></span> block &nbsp; <span class='k2'></span> inline</div></div>",
+          "css": "body{margin:0;font:14px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.page{width:380px;background:#fff;border-radius:14px;padding:14px;border:2px solid #ddd}.blk{background:#efe9ff;border:2px solid #7c5cff;border-radius:10px;padding:8px 10px;margin-bottom:8px;font:13px ui-monospace,monospace}.in{background:#fff4dc;border:2px solid #ffb547;border-radius:6px;padding:1px 4px}.key{font-size:12px;color:#555}.k1,.k2{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:middle}.k1{background:#7c5cff}.k2{background:#ffb547}",
+          "caption": "Purple blocks each take a full row. Amber inline bits sit inside the line.",
+          "height": 240
+        },
+        {
+          "kind": "example",
+          "heading": "See the difference with outlines",
+          "html": "<p>A paragraph is block.</p>\n<p>Me too, so I start on a new line.</p>\n<p>\n  Inside me, <span>span</span>, <a href=\"#\">a link</a>\n  and <strong>strong</strong> stay in the line.\n</p>",
+          "css": "body { font-family: system-ui; }\np { outline: 2px solid #7c5cff; padding: 4px; }\nspan, a, strong { outline: 2px solid #ffb547; }",
+          "explain": "Each paragraph outline goes the full width. The inline outlines hug just their words.",
+          "notes": [
+            { "line": 1, "text": "Block: full-width box" },
+            { "line": 4, "text": "Three inline elements on one line" }
+          ]
+        },
+        {
+          "kind": "table",
+          "heading": "Common elements by type",
+          "columns": ["Block (new line, full width)", "Inline (stays in the line)"],
+          "rows": [
+            ["<div>", "<span>"],
+            ["<p>, <h1> to <h6>", "<a>, <strong>, <em>"],
+            ["<ul>, <ol>, <li>", "<img>, <button>"],
+            ["<header>, <section>, <footer>", "<code>, <label>"]
+          ]
+        },
+        {
+          "kind": "text",
+          "heading": "The div: a plain box for grouping",
+          "body": "A div means nothing on its own. It's an empty container you wrap around other elements so you can style or move them together, like putting several books in one school bag.\n\nUse span when you want to grab a few words inside a line, for example to colour one word. If a meaningful tag fits (header, nav, section, article), prefer it; use div when nothing else describes the job."
+        },
+        {
+          "kind": "example",
+          "heading": "Grouping a card with div, highlighting with span",
+          "html": "<div class=\"card\">\n  <h3>Asha</h3>\n  <p>Score: <span class=\"big\">92</span></p>\n</div>\n<div class=\"card\">\n  <h3>Ravi</h3>\n  <p>Score: <span class=\"big\">85</span></p>\n</div>",
+          "css": "body { font-family: system-ui; }\n.card { border: 2px solid #22c3a6; border-radius: 12px; padding: 4px 14px; margin-bottom: 10px; width: 200px; }\n.big { color: #ff6b8b; font-weight: bold; }",
+          "notes": [
+            { "line": 1, "text": "div groups the heading and paragraph" },
+            { "line": 3, "text": "span colours just the number" }
+          ]
+        },
+        {
+          "kind": "note",
+          "tone": "tip",
+          "text": "CSS can switch the default: `display: inline-block` lets an element sit in a line but still take width and height, and `display: block` makes a link fill a whole row."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "Pages made of nothing but nested divs are jokingly called \"div soup\". Tasty for nobody."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "<span>\n  <h2>Title</h2>\n  <p>Text</p>\n</span>",
+          "right": "<div>\n  <h2>Title</h2>\n  <p>Text</p>\n</div>",
+          "why": "An inline span shouldn't wrap block elements. Use a div to group blocks."
+        },
+        {
+          "wrong": "<span style=\"width:200px\">Box</span>",
+          "right": "<span style=\"display:inline-block; width:200px\">Box</span>",
+          "why": "Plain inline elements ignore width and height. Make it inline-block (or use a div) first."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Which element is inline by default?",
+          "options": ["<div>", "<p>", "<span>", "<h2>"],
+          "answer": 2,
+          "explain": "span stays inside the line. The others are blocks."
+        },
+        {
+          "question": "You want to colour one word in a sentence. What do you wrap it in?",
+          "options": ["<div>", "<span>", "<p>", "<section>"],
+          "answer": 1,
+          "explain": "span is inline, so the word stays in its sentence. A div would push it onto its own line."
+        }
+      ],
+      "tryIt": {
+        "task": "Wrap the two paragraphs in a div with class box so they share one border. Then wrap the word \"blue\" in a span and make it blue.",
+        "html": "<p>This is the first note.</p>\n<p>My favourite colour is blue.</p>",
+        "css": "body { font-family: system-ui; }\n.box { border: 2px solid #7c5cff; padding: 10px; border-radius: 10px; }"
+      },
+      "remember": "Blocks stack like train coaches, inlines sit like passengers; div groups blocks, span grabs words.",
+      "related": ["html-classes", "html-id", "html-layout"]
+    },
+    {
+      "id": "html-classes",
+      "title": "The class attribute",
+      "covers": ["HTML Classes"],
+      "level": "beginner",
+      "minutes": 8,
+      "day": 6,
+      "intro": "A class is a label you stick on elements so CSS and JavaScript can find them as a group. Many elements can share a class, and one element can have several classes.",
+      "analogy": {
+        "icon": "👕",
+        "title": "School house colours",
+        "text": "Every student in Red House wears a red badge. When the teacher says \"Red House, stand up!\", all of them stand. A class works the same: `.red` in CSS styles every element wearing class=\"red\"."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "One rule, many elements",
+          "html": "<div class='rule'>.note { background: amber }</div><div class='arrows'>▼ &nbsp; ▼ &nbsp; ▼</div><div class='row'><div class='el on'>p class=\"note\"</div><div class='el'>p</div><div class='el on'>div class=\"note\"</div><div class='el on'>li class=\"note big\"</div></div>",
+          "css": "body{margin:0;font:13px system-ui;display:grid;place-items:center;align-content:center;gap:8px;height:100vh;background:#faf8ff}.rule{font:600 13px ui-monospace,monospace;background:#efe9ff;border:2px solid #7c5cff;border-radius:10px;padding:8px 14px;color:#5a3fd6}.arrows{color:#7c5cff}.row{display:flex;gap:8px}.el{font:12px ui-monospace,monospace;padding:10px;border-radius:10px;border:2px solid #ccc;background:#fff}.on{background:#ffe7a8;border-color:#ffb547}",
+          "caption": "Every element with class note gets the style, whatever its tag. The plain p is untouched.",
+          "height": 200
+        },
+        {
+          "kind": "example",
+          "heading": "Styling a group with a class",
+          "html": "<p class=\"note\">Bring your tiffin.</p>\n<p>Class starts at 9.</p>\n<p class=\"note\">No phones in the lab.</p>",
+          "css": "body { font-family: system-ui; }\n.note {\n  background: #fff4dc;\n  border-left: 5px solid #ffb547;\n  padding: 6px 10px;\n}",
+          "explain": "In CSS a dot means \"class\". .note matches both paragraphs with class=\"note\".",
+          "notes": [
+            { "line": 1, "text": "class=\"note\" puts the label on" },
+            { "line": 2, "text": "No class, so no styling" }
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "Several classes on one element",
+          "html": "<button class=\"btn\">Normal</button>\n<button class=\"btn big\">Big</button>\n<button class=\"btn big danger\">Delete</button>",
+          "css": ".btn { padding: 6px 12px; border: none; border-radius: 8px; background: #7c5cff; color: white; }\n.big { font-size: 20px; }\n.danger { background: #ff6b8b; }",
+          "explain": "Separate class names with spaces. Each class adds its own piece of styling, like stacking stickers.",
+          "notes": [{ "line": 3, "text": "Three classes: btn, big and danger" }]
+        },
+        {
+          "kind": "table",
+          "heading": "Class rules",
+          "columns": ["Rule", "Example"],
+          "rows": [
+            ["In CSS, write a dot before the name", ".card { }"],
+            ["Many elements can share one class", "three p tags with class=\"note\""],
+            ["One element can have many classes", "class=\"btn big\""],
+            ["Names are case sensitive", "Note and note are different"],
+            ["No spaces inside one name; use hyphens", "class=\"main-title\""]
+          ]
+        },
+        {
+          "kind": "text",
+          "heading": "Classes in JavaScript",
+          "body": "JavaScript can find elements by class too: `document.querySelectorAll('.note')` returns every element with that class. You can also add or remove a class with `el.classList.add('done')`, which is how a to-do item gets crossed out when clicked.\n\nName classes by what they are (`.price`, `.warning`), not how they look (`.red-text`), so you can change the colour later without renaming."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "Forgot the dot? `note { }` in CSS looks for a tag called <note>. The browser searches the whole page, finds nobody, and shrugs."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "<p class=\"note\" class=\"big\">Hi</p>",
+          "right": "<p class=\"note big\">Hi</p>",
+          "why": "An element can have only one class attribute. Put all the names inside it, separated by spaces."
+        },
+        {
+          "wrong": "note { color: red; }",
+          "right": ".note { color: red; }",
+          "why": "Class selectors start with a dot. Without it, CSS looks for a tag name."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "How do you select class=\"price\" in CSS?",
+          "options": ["#price", ".price", "price", "*price"],
+          "answer": 1,
+          "explain": "A dot selects a class. # is for ids."
+        },
+        {
+          "question": "How many classes does this element have?",
+          "code": "<div class=\"card big dark\"></div>",
+          "options": ["1", "2", "3", "It's invalid"],
+          "answer": 2,
+          "explain": "Spaces separate class names: card, big and dark."
+        }
+      ],
+      "tryIt": {
+        "task": "Give the two fruit items class=\"fruit\" and style .fruit green. Then add a second class \"fav\" to Mango that makes it bold.",
+        "html": "<ul>\n  <li>Mango</li>\n  <li>Potato</li>\n  <li>Banana</li>\n</ul>",
+        "css": "body { font-family: system-ui; }\n"
+      },
+      "remember": "A class is a shared label: many elements, many classes, a dot in CSS.",
+      "related": ["html-id", "html-css", "html-global-attributes"]
+    },
+    {
+      "id": "html-id",
+      "title": "The id attribute",
+      "covers": ["HTML Id"],
+      "level": "beginner",
+      "minutes": 7,
+      "day": 6,
+      "intro": "An id gives one element a unique name on the page. No two elements may share the same id. Use it when you need to point at exactly one thing: a link jumping to a section, a label for an input, or JavaScript grabbing one element.",
+      "analogy": {
+        "icon": "🪪",
+        "title": "Roll number vs house colour",
+        "text": "Many students wear the same house colour (a class), but each has their own roll number (an id). Call roll number 17 and exactly one student stands up."
+      },
+      "sections": [
+        {
+          "kind": "compare",
+          "heading": "class vs id",
+          "left": { "label": "class: a group", "code": "<p class=\"tip\">...</p>\n<p class=\"tip\">...</p>\n\n.tip { color: teal; }", "note": "Shared by many. Selected with a dot." },
+          "right": { "label": "id: one of a kind", "code": "<header id=\"top\">...</header>\n\n#top { color: purple; }", "note": "Unique on the page. Selected with a hash #." }
+        },
+        {
+          "kind": "visual",
+          "heading": "One id, one element",
+          "html": "<div class='row'><div class='kid'>👦<br><small>class=\"red\"</small></div><div class='kid'>👧<br><small>class=\"red\"</small></div><div class='kid me'>🧒<br><small>id=\"roll-17\"<br>class=\"red\"</small></div><div class='kid'>👦<br><small>class=\"red\"</small></div></div><div class='call'>#roll-17 ▶ exactly one</div>",
+          "css": "body{margin:0;font:13px system-ui;display:grid;place-items:center;align-content:center;gap:12px;height:100vh;background:#faf8ff}.row{display:flex;gap:10px}.kid{background:#ffe1e8;border:2px solid #ff6b8b;border-radius:12px;padding:8px;text-align:center;font-size:26px;width:80px}.kid small{font:11px ui-monospace,monospace;color:#444}.me{background:#efe9ff;border:3px solid #7c5cff;transform:translateY(-6px)}.call{font:600 13px ui-monospace,monospace;color:#5a3fd6;background:#fff;border:2px solid #7c5cff;border-radius:10px;padding:6px 12px}",
+          "caption": "Everyone shares the class; only one element answers to the id.",
+          "height": 220
+        },
+        {
+          "kind": "example",
+          "heading": "Styling one element and jumping to it",
+          "html": "<a href=\"#rules\">Jump to the rules</a>\n<p>Welcome to the cricket club!</p>\n<p>Practice is on Sundays.</p>\n<h2 id=\"rules\">Club rules</h2>\n<p>Always bring your own bat.</p>",
+          "css": "body { font-family: system-ui; }\n#rules { color: #7c5cff; border-bottom: 3px solid #22c3a6; }",
+          "explain": "href=\"#rules\" scrolls to the element with id=\"rules\". The same id is used by CSS with a hash.",
+          "notes": [
+            { "line": 1, "text": "# + id makes a link to that spot" },
+            { "line": 4, "text": "The unique id" }
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "JavaScript finds it by id",
+          "html": "<p id=\"score\">0</p>",
+          "js": "const score = document.getElementById('score');\nscore.textContent = 42;\nconsole.log('Score is now', score.textContent);",
+          "explain": "getElementById returns the one element with that id. No dot or hash needed here, just the name."
+        },
+        {
+          "kind": "table",
+          "heading": "Where ids are used",
+          "columns": ["Use", "How"],
+          "rows": [
+            ["Style one element", "#hero { }"],
+            ["Link to a spot on the page", "<a href=\"#contact\">"],
+            ["Connect a label to an input", "<label for=\"email\"> + <input id=\"email\">"],
+            ["Grab it in JavaScript", "document.getElementById('email')"]
+          ]
+        },
+        {
+          "kind": "note",
+          "tone": "tip",
+          "text": "Prefer classes for styling, even for one element; keep ids for links, labels and scripts. An id selector is very strong in CSS and can be hard to override later."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "Two elements with the same id is like two students both answering to roll number 17. The browser won't crash, but JavaScript will only ever find the first one."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "<p id=\"msg\">Hi</p>\n<p id=\"msg\">Bye</p>",
+          "right": "<p id=\"msg-hi\">Hi</p>\n<p id=\"msg-bye\">Bye</p>",
+          "why": "Ids must be unique on the page. For a group, use a class."
+        },
+        {
+          "wrong": "<div id=\"main box\">",
+          "right": "<div id=\"main-box\">",
+          "why": "An id can't contain spaces. Use hyphens to join words."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "How do you select id=\"menu\" in CSS?",
+          "options": [".menu", "#menu", "menu", "@menu"],
+          "answer": 1,
+          "explain": "A hash selects an id; a dot selects a class."
+        },
+        {
+          "question": "Which is true about ids?",
+          "options": ["Many elements can share one id", "An element can have several ids", "Each id should appear only once on a page", "Ids can contain spaces"],
+          "answer": 2,
+          "explain": "An id is a unique name, like a roll number."
+        }
+      ],
+      "tryIt": {
+        "task": "Give the last heading id=\"faq\", make the link jump to it, and style #faq with a pink colour.",
+        "html": "<a href=\"#\">Go to FAQ</a>\n<p style=\"height:300px\">Lots of content here...</p>\n<h2>FAQ</h2>\n<p>Ask Drona anything!</p>",
+        "css": "body { font-family: system-ui; }\n"
+      },
+      "remember": "An id is a roll number: one per element, a # in CSS and links.",
+      "related": ["html-classes", "html-link-bookmarks", "html-javascript"]
+    },
+    {
+      "id": "html-global-attributes",
+      "title": "Global attributes",
+      "covers": ["HTML Global Attributes"],
+      "level": "intermediate",
+      "minutes": 8,
+      "intro": "Most attributes belong to certain tags, like href on a link. Global attributes work on every HTML element. You already know two: class and id. Others add tooltips, hide things, set the language, make text editable or store your own data.",
+      "analogy": {
+        "icon": "🎒",
+        "title": "Things every student can carry",
+        "text": "Only the cricket team gets bats (special attributes). But every student, whatever their class, can carry a name tag, a water bottle and an ID card. Global attributes are the things any element can carry."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "Any tag can wear these",
+          "html": "<div class='wrap'><div class='tags'><b>&lt;p&gt;</b><b>&lt;div&gt;</b><b>&lt;img&gt;</b><b>&lt;button&gt;</b><b>&lt;li&gt;</b></div><div class='arrow'>▲ all of them accept ▲</div><div class='attrs'><i>id</i><i>class</i><i>style</i><i>title</i><i>lang</i><i>hidden</i><i>tabindex</i><i>data-*</i><i>contenteditable</i><i>dir</i></div></div>",
+          "css": "body{margin:0;font:13px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.wrap{text-align:center}.tags,.attrs{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;max-width:380px}.tags b{font:600 12px ui-monospace,monospace;background:#efe9ff;border:2px solid #7c5cff;border-radius:8px;padding:6px 8px}.arrow{color:#129b84;font-weight:700;margin:10px 0}.attrs i{font:12px ui-monospace,monospace;font-style:normal;background:#e3fbf6;border:2px solid #22c3a6;border-radius:20px;padding:4px 10px}",
+          "caption": "Global attributes are not tied to any one tag.",
+          "height": 220
+        },
+        {
+          "kind": "table",
+          "heading": "The ones you'll actually use",
+          "columns": ["Attribute", "What it does", "Example"],
+          "rows": [
+            ["id", "unique name", "id=\"top\""],
+            ["class", "group label for CSS/JS", "class=\"card\""],
+            ["style", "inline CSS", "style=\"color:red\""],
+            ["title", "tooltip on hover", "title=\"Click to save\""],
+            ["lang", "language of the content", "lang=\"hi\""],
+            ["hidden", "hides the element", "hidden"],
+            ["data-*", "your own stored values", "data-price=\"40\""],
+            ["tabindex", "keyboard Tab order / focusable", "tabindex=\"0\""],
+            ["contenteditable", "user can edit the text", "contenteditable"],
+            ["dir", "text direction", "dir=\"rtl\""]
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "title, hidden and contenteditable",
+          "html": "<p title=\"A spicy fried snack\">Hover over me: Samosa</p>\n<p hidden>You can't see me!</p>\n<p contenteditable style=\"border:2px dashed #22c3a6; padding:6px\">\n  Click here and type something.\n</p>",
+          "css": "body { font-family: system-ui; }",
+          "notes": [
+            { "line": 1, "text": "Tooltip appears on hover" },
+            { "line": 2, "text": "hidden removes it from view" },
+            { "line": 3, "text": "Now the text is editable" }
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "data-* attributes: your own little notes",
+          "html": "<button data-item=\"Chai\" data-price=\"20\">Chai</button>\n<button data-item=\"Samosa\" data-price=\"15\">Samosa</button>",
+          "js": "document.querySelectorAll('button').forEach((b) => {\n  console.log(b.dataset.item, 'costs', b.dataset.price);\n});",
+          "explain": "Anything starting with data- is yours to invent. JavaScript reads it through dataset, dropping the data- part.",
+          "notes": [{ "line": 1, "text": "data-price stores a value on the element" }]
+        },
+        {
+          "kind": "text",
+          "heading": "lang and dir",
+          "body": "lang tells browsers and screen readers which language the text is in, so a Hindi sentence is pronounced correctly: `<p lang=\"hi\">नमस्ते</p>`. Put `lang=\"en\"` on the html tag for the whole page.\n\ndir=\"rtl\" flips text to run right to left, for languages like Urdu and Arabic."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "Try contenteditable on the body tag in your browser's dev tools, and you can \"edit\" any news website. Only on your screen, though, so no, you can't change your exam results."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "<li price=\"40\">Chai</li>",
+          "right": "<li data-price=\"40\">Chai</li>",
+          "why": "Made-up attributes are invalid. Prefix your own names with data- and they're allowed everywhere."
+        },
+        {
+          "wrong": "<p hidden=\"false\">Hello</p>",
+          "right": "<p>Hello</p>",
+          "why": "hidden is a true/false attribute: if it's written at all, the element hides, even with \"false\". Remove it to show the element."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Which attribute shows a tooltip when you hover?",
+          "options": ["alt", "title", "tooltip", "hint"],
+          "answer": 1,
+          "explain": "title works on any element and shows its text on hover."
+        },
+        {
+          "question": "How does JavaScript read data-score=\"9\"?",
+          "options": ["el.score", "el.data.score", "el.dataset.score", "el.getData('score')"],
+          "answer": 2,
+          "explain": "dataset collects all data-* attributes, without the data- prefix."
+        }
+      ],
+      "tryIt": {
+        "task": "Add a title tooltip to each player, a data-runs attribute with their score, and make Kabir's line hidden. Then log each data-runs in the JS.",
+        "html": "<ul>\n  <li>Arjun</li>\n  <li>Priya</li>\n  <li>Kabir</li>\n</ul>",
+        "js": "document.querySelectorAll('li').forEach((li) => {\n  console.log(li.textContent, li.dataset.runs);\n});"
+      },
+      "remember": "Global attributes fit every tag: id, class, style, title, lang, hidden and your own data-*.",
+      "related": ["html-attributes", "html-classes", "html-id"]
+    }
+  ]
+}

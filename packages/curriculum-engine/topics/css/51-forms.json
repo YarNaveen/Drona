@@ -1,0 +1,212 @@
+{
+  "subject": "css",
+  "id": "css-forms-chapter",
+  "title": "CSS Forms",
+  "order": 51,
+  "blurb": "Turn plain grey boxes into friendly forms people enjoy filling in.",
+  "topics": [
+    {
+      "id": "css-forms-inputs",
+      "title": "Styling forms and inputs",
+      "covers": ["CSS Forms", "Style Forms", "Style Inputs"],
+      "level": "beginner",
+      "minutes": 10,
+      "intro": "Browsers give form fields a plain, slightly old-fashioned look. With CSS you can set their width, padding, borders, rounded corners and colours, so your sign-up form looks like it belongs to your site. Labels stacked neatly above fields make forms easy to scan.",
+      "analogy": {
+        "icon": "📝",
+        "title": "A neat admission form",
+        "text": "A good school admission form has clear labels, boxes big enough to write in, and everything lined up. A messy one with tiny boxes makes parents squint. CSS turns the messy form into the neat one."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "Before and after",
+          "html": "<div class='g'><div class='c'><code>browser default</code><div class='raw'>Name <span class='in0'></span><br>Email <span class='in0'></span><br><span class='b0'>Submit</span></div></div><span class='arr'>▶</span><div class='c'><code>styled</code><div class='nice'><label>Name</label><span class='in'>Asha</span><label>Email</label><span class='in focus'>asha@</span><span class='btn'>Create account</span></div></div></div>",
+          "css": "body{margin:0;font:13px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.g{display:flex;gap:18px;align-items:center}.c{background:#fff;border-radius:14px;padding:14px;width:190px;box-shadow:0 2px 10px #7c5cff22}code{display:block;font:700 12px ui-monospace,monospace;color:#7c5cff;margin-bottom:8px}.raw{font:13px Times,serif;line-height:2}.in0{display:inline-block;width:90px;height:16px;border:1px inset #999;vertical-align:middle}.b0{border:1px outset #999;padding:1px 6px;background:#eee}.arr{font-size:26px;color:#ffb547}.nice label{display:block;font-weight:600;font-size:12px;margin:6px 0 3px}.in{display:block;padding:8px;border:2px solid #ddd;border-radius:8px;color:#333}.focus{border-color:#7c5cff;box-shadow:0 0 0 3px #7c5cff33}.btn{display:block;margin-top:10px;text-align:center;background:#22c3a6;color:#fff;font-weight:700;padding:9px;border-radius:8px}",
+          "caption": "Full-width fields, padding, rounded borders, labels above, and a clear button.",
+          "height": 230
+        },
+        {
+          "kind": "example",
+          "heading": "A clean sign-up form",
+          "html": "<form class=\"signup\">\n  <label for=\"n\">Name</label>\n  <input id=\"n\" type=\"text\" placeholder=\"Meera\">\n  <label for=\"e\">Email</label>\n  <input id=\"e\" type=\"email\" placeholder=\"meera@mail.in\">\n  <button>Create account</button>\n</form>",
+          "css": ".signup { max-width: 260px; font-family: system-ui; }\n.signup label { display: block; font-weight: 600; margin: 10px 0 4px; }\n.signup input {\n  width: 100%;\n  box-sizing: border-box;\n  padding: 10px;\n  border: 2px solid #ddd;\n  border-radius: 8px;\n  font: inherit;\n}\n.signup button {\n  width: 100%;\n  margin-top: 14px;\n  padding: 10px;\n  border: 0;\n  border-radius: 8px;\n  background: #22c3a6;\n  color: white;\n  font: 600 15px system-ui;\n}",
+          "explain": "Labels become blocks so they sit above their fields. Inputs go full width, with box-sizing: border-box so the padding doesn't push them wider than the form.",
+          "notes": [
+            { "line": 2, "text": "label is block: it sits above" },
+            { "line": 3, "text": "input: full width, padded, rounded" },
+            { "line": 6, "text": "a full-width button" }
+          ],
+          "height": 240
+        },
+        {
+          "kind": "table",
+          "heading": "What to style on an input",
+          "columns": ["Property", "Why"],
+          "rows": [
+            ["width: 100% + box-sizing: border-box", "fills the form without overflowing"],
+            ["padding", "room to type, bigger tap target"],
+            ["border + border-radius", "a softer, modern frame"],
+            ["font: inherit", "inputs don't inherit fonts by default"],
+            ["background-color", "a light fill, e.g. #f8f8fc"],
+            ["::placeholder", "colour of the hint text"]
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "Borderless and underline styles",
+          "html": "<input class=\"fill\" placeholder=\"Filled style\">\n<input class=\"line\" placeholder=\"Underline style\">",
+          "css": "body { font-family: system-ui; }\ninput { display: block; margin: 10px 0; padding: 10px; font: inherit; width: 220px; }\n.fill { border: 0; background: #f3efff; border-radius: 8px; }\n.line { border: 0; border-bottom: 2px solid #7c5cff; background: none; }\n::placeholder { color: #9a92c9; }",
+          "explain": "Two popular looks. Remove the border, then add back only what you want: a soft fill or a single underline."
+        },
+        {
+          "kind": "note",
+          "tone": "tip",
+          "text": "Make inputs at least 16px font size. Smaller text makes phones zoom in when you tap the field, which is annoying."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "Inputs are stubborn teenagers: they ignore the font of their parents unless you tell them font: inherit."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "input { width: 100%; padding: 12px; }\n/* sticks out of the form */",
+          "right": "input { width: 100%; padding: 12px; box-sizing: border-box; }",
+          "why": "By default, padding is added on top of width. border-box keeps the total at 100%."
+        },
+        {
+          "wrong": "<input placeholder=\"Email\">\n<!-- no label -->",
+          "right": "<label for=\"e\">Email</label>\n<input id=\"e\" placeholder=\"you@mail.in\">",
+          "why": "Placeholders vanish once you type and aren't reliable labels. A real label stays and is read by screen readers."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Why add box-sizing: border-box to a full-width input?",
+          "options": ["To round its corners", "So padding and border fit inside the 100% width", "To hide the border", "To change its font"],
+          "answer": 1,
+          "explain": "It includes padding and border in the width."
+        },
+        {
+          "question": "How do you make labels sit above their inputs?",
+          "options": ["label { display: block; }", "label { float: top; }", "input { position: below; }", "label { vertical-align: top; }"],
+          "answer": 0,
+          "explain": "A block label takes its own line, pushing the input below."
+        }
+      ],
+      "tryIt": {
+        "task": "Style this form: labels above fields, full-width padded inputs with rounded borders, and a purple full-width button.",
+        "html": "<form>\n  <label for=\"c\">City</label>\n  <input id=\"c\" placeholder=\"Jaipur\">\n  <label for=\"p\">Phone</label>\n  <input id=\"p\" type=\"tel\" placeholder=\"98765 43210\">\n  <button>Send</button>\n</form>",
+        "css": "form { max-width: 260px; font-family: system-ui; }\n/* your styles */"
+      },
+      "remember": "Block labels, full-width border-box inputs, padding, rounded borders, font: inherit.",
+      "related": ["css-forms-focus-other", "css-attribute-selectors", "css-pseudo-classes"]
+    },
+    {
+      "id": "css-forms-focus-other",
+      "title": "Focus states, icons in inputs, and other form elements",
+      "covers": ["Input Focus / Icons", "Other Form Elements"],
+      "level": "intermediate",
+      "minutes": 10,
+      "intro": "A good form shows clearly which field you're typing in, using :focus. Little icons inside fields (a search glass, an envelope) help people know what goes where. And textareas, select menus, checkboxes and buttons all need styling too, so the whole form matches.",
+      "analogy": {
+        "icon": "🔦",
+        "title": "A torch in a dark room",
+        "text": "When you're filling a long form, :focus is a torch on the box you're writing in. Everything else stays calm, and your eyes know exactly where you are."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "Focus glow and icons",
+          "html": "<div class='card'><span class='in'>🔍 <i>Search courses</i></span><span class='in f'>✉️ asha@mail.in<span class='cur'></span></span><span class='tag'>:focus ▶ purple border + soft glow</span><div class='row'><span class='sel'>Grade 8 ▾</span><span class='chk'>✓</span><span>I agree</span></div><span class='ta'>Write a message...</span></div>",
+          "css": "body{margin:0;font:13px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.card{width:300px;background:#fff;border-radius:14px;padding:14px;box-shadow:0 2px 10px #7c5cff22;display:grid;gap:8px}.in{display:block;padding:9px 10px;border:2px solid #ddd;border-radius:8px}.in i{color:#999;font-style:normal}.f{border-color:#7c5cff;box-shadow:0 0 0 4px #7c5cff33}.cur{display:inline-block;width:1px;height:14px;background:#333;vertical-align:middle;margin-left:1px}.tag{font:600 11px ui-monospace,monospace;color:#7c5cff;margin-top:-4px}.row{display:flex;gap:10px;align-items:center}.sel{border:2px solid #ddd;border-radius:8px;padding:6px 10px}.chk{width:20px;height:20px;border-radius:5px;background:#22c3a6;color:#fff;display:grid;place-items:center;font-weight:700}.ta{display:block;height:44px;border:2px solid #ddd;border-radius:8px;padding:8px;color:#999}",
+          "caption": "The focused field glows; icons hint at what goes in each box; select, checkbox and textarea match the style.",
+          "height": 260
+        },
+        {
+          "kind": "example",
+          "heading": "A clear focus style",
+          "html": "<input placeholder=\"Click or Tab into me\">\n<input placeholder=\"And then me\">",
+          "css": "body { font-family: system-ui; }\ninput {\n  display: block;\n  margin: 8px 0;\n  padding: 10px;\n  border: 2px solid #ddd;\n  border-radius: 8px;\n  outline: none;\n  transition: border-color 0.2s, box-shadow 0.2s;\n}\ninput:focus {\n  border-color: #7c5cff;\n  box-shadow: 0 0 0 4px #7c5cff33;\n}",
+          "explain": "We replace the default outline with something even clearer: a purple border plus a soft glow. Removing the outline is only OK because we put a strong focus style in its place.",
+          "notes": [
+            { "line": 1, "text": "focus this one and watch it glow" }
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "An icon inside the input",
+          "html": "<div class=\"search\">\n  <span class=\"icon\">🔍</span>\n  <input placeholder=\"Search lessons\">\n</div>",
+          "css": "body { font-family: system-ui; }\n.search { position: relative; width: 240px; }\n.icon {\n  position: absolute;\n  left: 10px;\n  top: 50%;\n  transform: translateY(-50%);\n  pointer-events: none;\n}\n.search input {\n  width: 100%;\n  box-sizing: border-box;\n  padding: 10px 10px 10px 36px;\n  border: 2px solid #ddd;\n  border-radius: 20px;\n}",
+          "explain": "The icon is absolutely placed over the left of the input, and the input gets extra left padding so the text starts after the icon. pointer-events: none lets clicks pass through the icon into the field.",
+          "notes": [
+            { "line": 2, "text": "absolute, sits over the input" },
+            { "line": 3, "text": "big left padding makes room" }
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "Textarea, select, checkbox and button",
+          "html": "<select><option>Grade 7</option><option>Grade 8</option></select>\n<textarea placeholder=\"Tell us about yourself\"></textarea>\n<label><input type=\"checkbox\" checked> Send me tips</label>\n<button>Submit</button>",
+          "css": "body { font-family: system-ui; display: grid; gap: 8px; max-width: 260px; }\nselect, textarea {\n  font: inherit;\n  padding: 8px;\n  border: 2px solid #ddd;\n  border-radius: 8px;\n}\ntextarea { height: 70px; resize: vertical; }\ninput[type=\"checkbox\"] { accent-color: #22c3a6; width: 18px; height: 18px; }\nbutton { padding: 10px; border: 0; border-radius: 8px; background: #7c5cff; color: white; cursor: pointer; }\nbutton:hover { background: #5a3de0; }",
+          "explain": "resize: vertical stops people from dragging the textarea wider than the form. accent-color recolours checkboxes, radios and range sliders in one line.",
+          "height": 240
+        },
+        {
+          "kind": "table",
+          "heading": "Useful form properties and selectors",
+          "columns": ["CSS", "Does"],
+          "rows": [
+            [":focus / :focus-visible", "style the field being typed in"],
+            ["resize: none | vertical", "control textarea dragging"],
+            ["accent-color", "recolour checkbox, radio, range, progress"],
+            ["appearance: none", "remove the browser's built-in look to style from scratch"],
+            [":invalid / :valid", "style fields that fail or pass validation"],
+            [":disabled", "fade out fields that can't be used"],
+            ["cursor: pointer", "show a hand over buttons"]
+          ]
+        },
+        {
+          "kind": "note",
+          "tone": "warn",
+          "text": "Never write outline: none without adding another clear focus style. Keyboard users rely on it to see where they are."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "input:focus { outline: none; }",
+          "right": "input:focus {\n  outline: none;\n  border-color: #7c5cff;\n  box-shadow: 0 0 0 4px #7c5cff33;\n}",
+          "why": "A field with no visible focus is invisible to keyboard users. Replace the outline, don't just delete it."
+        },
+        {
+          "wrong": ".search input { padding: 10px; }\n/* text runs under the icon */",
+          "right": ".search input { padding: 10px 10px 10px 36px; }",
+          "why": "Give the input extra padding on the icon's side so typing starts after it."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Which one line recolours checkboxes and radio buttons?",
+          "options": ["color", "accent-color", "background", "border-color"],
+          "answer": 1,
+          "explain": "accent-color sets the colour of built-in form controls."
+        },
+        {
+          "question": "How do you stop a textarea being dragged wider than the form?",
+          "options": ["resize: vertical", "overflow: hidden", "width: auto", "display: none"],
+          "answer": 0,
+          "explain": "resize: vertical allows only up-and-down resizing."
+        }
+      ],
+      "tryIt": {
+        "task": "Add a clear :focus glow to the inputs, place the ✉️ icon inside the email box with absolute positioning, and give the checkbox accent-color #ff6b8b.",
+        "html": "<div class=\"field\">\n  <span class=\"icon\">✉️</span>\n  <input placeholder=\"Email\">\n</div>\n<label><input type=\"checkbox\"> Remember me</label>",
+        "css": "body { font-family: system-ui; }\n.field { width: 240px; margin-bottom: 10px; }\n.field input {\n  width: 100%;\n  box-sizing: border-box;\n  padding: 10px;\n  border: 2px solid #ddd;\n  border-radius: 8px;\n}"
+      },
+      "remember": "Always show where focus is, give icons room with padding, and match every control's style.",
+      "related": ["css-forms-inputs", "css-pseudo-classes", "css-accessibility"]
+    }
+  ]
+}

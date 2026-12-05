@@ -1,0 +1,425 @@
+{
+  "subject": "js",
+  "id": "js-objects",
+  "title": "JS Objects",
+  "order": 10,
+  "blurb": "Keep everything about one thing together: a student, a product, a cricket player.",
+  "topics": [
+    {
+      "id": "js-objects-intro",
+      "title": "Objects: one thing, many labelled facts",
+      "covers": ["Object Intro", "Object Properties"],
+      "level": "beginner",
+      "minutes": 10,
+      "day": 19,
+      "intro": "An object groups facts about one thing under one name. Instead of three loose variables for Asha's name, age and city, you make one asha object with three labelled properties. Every property is a pair: a key (the label) and a value.",
+      "analogy": {
+        "icon": "🪪",
+        "title": "A student ID card",
+        "text": "One card, many labelled lines: Name: Asha, Age: 14, City: Pune. The card is the object. Each line is a property: a label on the left (the key) and the fact on the right (the value). Want her city? Look for the line labelled City."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "An object is a card of key: value lines",
+          "html": "<div class='card'><div class='top'>const asha = {</div><div class='line'><b>name</b><span class='c'>:</span><i>'Asha'</i></div><div class='line'><b>age</b><span class='c'>:</span><i>14</i></div><div class='line'><b>city</b><span class='c'>:</span><i>'Pune'</i></div><div class='top'>}</div></div><div class='legend'><span class='k'>key = the label</span><span class='v'>value = the fact</span></div>",
+          "css": "body{margin:0;font:14px system-ui;display:grid;place-items:center;align-content:center;gap:12px;height:100vh;background:#faf8ff}.card{background:#fff;border:3px solid #7c5cff;border-radius:16px;padding:12px 18px;min-width:240px;box-shadow:0 6px 18px #7c5cff22}.top{font:700 14px ui-monospace,monospace;color:#7c5cff}.line{display:flex;align-items:center;gap:8px;margin:8px 0 8px 18px}.line b{background:#ffe7a8;padding:6px 10px;border-radius:8px;font:600 13px ui-monospace,monospace;min-width:50px}.line i{background:#d9f7f0;padding:6px 10px;border-radius:8px;font:13px ui-monospace,monospace;font-style:normal}.c{font-weight:700}.legend{display:flex;gap:10px}.legend span{padding:4px 10px;border-radius:20px;font-size:12px}.k{background:#ffe7a8}.v{background:#d9f7f0}",
+          "caption": "Curly braces make the card. Each line is key: value, separated by commas.",
+          "height": 260
+        },
+        {
+          "kind": "example",
+          "heading": "Make an object and read it",
+          "js": "const asha = {\n  name: 'Asha',\n  age: 14,\n  city: 'Pune'\n};\n\nconsole.log(asha.name);\nconsole.log(asha['city']);\nconsole.log(asha);",
+          "explain": "Prints Asha, then Pune, then the whole object: { name: 'Asha', age: 14, city: 'Pune' }. Dot notation (asha.name) and bracket notation (asha['city']) read the same property.",
+          "notes": [
+            { "line": 1, "text": "Curly braces create the object" },
+            { "line": 2, "text": "key: value, then a comma" },
+            { "line": 7, "text": "Dot notation: the everyday way" },
+            { "line": 8, "text": "Brackets: the key as a string" }
+          ]
+        },
+        {
+          "kind": "text",
+          "heading": "Dot or brackets?",
+          "body": "Use the dot almost always: `asha.age`. It's short and easy to read.\n\nUse brackets when the key is stored in a variable, or has a space or dash in it. `asha[field]` looks up whatever key `field` holds right now. `scores['maths-final']` works where a dot would break.\n\nAsking for a key that isn't there doesn't crash. You just get `undefined`, JavaScript's way of saying \"no such line on this card\"."
+        },
+        {
+          "kind": "example",
+          "heading": "Add, change and delete properties",
+          "js": "const ravi = { name: 'Ravi', age: 15 };\n\nravi.city = 'Delhi';      // add\nravi.age = 16;            // change\ndelete ravi.city;         // remove\n\nconst field = 'name';\nconsole.log(ravi[field]);\nconsole.log('age' in ravi);\nconsole.log(ravi.phone);\nconsole.log(ravi);",
+          "explain": "Prints Ravi, true, undefined, and finally { name: 'Ravi', age: 16 }. Even though ravi is a const, we can still change what's inside: const only stops you swapping in a whole new object.",
+          "notes": [
+            { "line": 3, "text": "Assigning a new key adds it" },
+            { "line": 5, "text": "delete removes the key and value" },
+            { "line": 8, "text": "Brackets read the key held in field" },
+            { "line": 9, "text": "in checks if a key exists" }
+          ]
+        },
+        {
+          "kind": "table",
+          "heading": "Property moves at a glance",
+          "columns": ["You write", "It does", "Example result"],
+          "rows": [
+            ["obj.key", "read a property", "'Asha'"],
+            ["obj['key']", "read with a string key", "'Asha'"],
+            ["obj.key = value", "add or change a property", "property now holds value"],
+            ["delete obj.key", "remove a property", "true"],
+            ["'key' in obj", "does this key exist?", "true or false"],
+            ["obj.missing", "read a key that isn't there", "undefined"]
+          ]
+        },
+        {
+          "kind": "note",
+          "tone": "tip",
+          "text": "Values can be anything: numbers, strings, arrays, even other objects. `{ name: 'Meera', marks: [90, 85], address: { city: 'Goa' } }` is perfectly normal. Read deep values by chaining dots: `meera.address.city`."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "Almost everything in JavaScript is secretly an object. Arrays, functions, dates. Once objects click, half the language suddenly makes sense."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "const asha = { name = 'Asha', age = 14 };",
+          "right": "const asha = { name: 'Asha', age: 14 };",
+          "why": "Inside an object, keys and values are joined with a colon, not an equals sign."
+        },
+        {
+          "wrong": "const field = 'city';\nconsole.log(asha.field);",
+          "right": "const field = 'city';\nconsole.log(asha[field]);",
+          "why": "asha.field looks for a key literally called \"field\". Brackets use the value inside the variable."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "What does this print?",
+          "code": "const p = { name: 'Kabir', age: 12 };\nconsole.log(p.city);",
+          "options": ["null", "undefined", "An error", "''"],
+          "answer": 1,
+          "explain": "Reading a key that doesn't exist gives undefined. No crash."
+        },
+        {
+          "question": "Which line adds a new property called score?",
+          "options": ["p.add('score', 90)", "p.score = 90", "p[score] = 90", "score in p = 90"],
+          "answer": 1,
+          "explain": "Assigning to a key that doesn't exist yet creates it. p[score] would look for a variable called score."
+        }
+      ],
+      "tryIt": {
+        "task": "Make an object for your favourite cricket player with name, team and runs. Print the team. Then add 50 to runs and print the whole object.",
+        "js": "const player = {\n  name: 'Priya',\n  team: 'Mumbai',\n  runs: 120\n};\n\nconsole.log(player.team);\n// add 50 to runs here\n\nconsole.log(player);"
+      },
+      "remember": "An object is a card of key: value lines. Read with a dot, use brackets when the key is in a variable.",
+      "related": ["js-object-methods", "js-object-display", "js-destructuring"]
+    },
+    {
+      "id": "js-object-methods",
+      "title": "Methods and this: objects that can do things",
+      "covers": ["Object Methods", "Object this"],
+      "level": "beginner",
+      "minutes": 10,
+      "day": 19,
+      "intro": "A method is a function stored inside an object. Properties are what an object knows; methods are what it can do. Inside a method, the word this means \"the object I belong to\", so the method can read its own properties.",
+      "analogy": {
+        "icon": "🤖",
+        "title": "A robot with a name tag",
+        "text": "A robot has facts (name: Chitti, battery: 80) and buttons (greet, charge). When you press greet, the robot says \"I am Chitti\". It doesn't need to be told its name; it reads its own tag. In JavaScript, this is the robot pointing at itself."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "Facts and actions in one object",
+          "html": "<div class='obj'><div class='title'>robot</div><div class='row'><span class='p'>name: 'Chitti'</span><span class='p'>battery: 80</span></div><div class='row'><span class='m'>greet() ▶ uses this.name</span></div><div class='arrow'>this ═▶ the robot itself</div></div>",
+          "css": "body{margin:0;font:14px system-ui;display:grid;place-items:center;height:100vh;background:#f4fbf9}.obj{background:#fff;border:3px solid #22c3a6;border-radius:16px;padding:14px 18px;text-align:center}.title{font:700 15px ui-monospace,monospace;color:#129b84;margin-bottom:8px}.row{display:flex;gap:8px;justify-content:center;margin:8px 0}.p{background:#ffe7a8;padding:7px 12px;border-radius:8px;font:13px ui-monospace,monospace}.m{background:#ffd9e1;padding:7px 12px;border-radius:8px;font:13px ui-monospace,monospace;border:2px solid #ff6b8b}.arrow{margin-top:10px;color:#7c5cff;font-weight:700}",
+          "caption": "Properties are yellow facts. The pink method reads them through this.",
+          "height": 230
+        },
+        {
+          "kind": "example",
+          "heading": "Your first method",
+          "js": "const robot = {\n  name: 'Chitti',\n  battery: 80,\n  greet() {\n    console.log('Hello, I am ' + this.name);\n  },\n  charge(amount) {\n    this.battery = this.battery + amount;\n    console.log('Battery: ' + this.battery);\n  }\n};\n\nrobot.greet();\nrobot.charge(15);",
+          "explain": "Prints Hello, I am Chitti and then Battery: 95. Inside greet, this is robot, so this.name is 'Chitti'. charge changes the robot's own battery.",
+          "notes": [
+            { "line": 4, "text": "A method: a function as a property" },
+            { "line": 5, "text": "this = the object before the dot" },
+            { "line": 13, "text": "Call it with dot and ()" }
+          ]
+        },
+        {
+          "kind": "text",
+          "heading": "Who is this?",
+          "body": "The rule for beginners: `this` is whatever sits **before the dot** when the method is called. Call `robot.greet()` and this is robot. Call `asha.greet()` and this is asha.\n\nThat's why one method can serve many objects. Copy the same greet function onto two objects and each one introduces itself correctly.\n\nWhy not just write `robot.name` inside? Because then the method only ever works for robot. `this` keeps it general."
+        },
+        {
+          "kind": "example",
+          "heading": "One method, two objects",
+          "js": "function introduce() {\n  console.log('I am ' + this.name + ' from ' + this.city);\n}\n\nconst asha = { name: 'Asha', city: 'Pune', introduce };\nconst ravi = { name: 'Ravi', city: 'Delhi', introduce };\n\nasha.introduce();\nravi.introduce();",
+          "explain": "Prints I am Asha from Pune, then I am Ravi from Delhi. Same function, but this changes with whoever is before the dot.",
+          "notes": [
+            { "line": 5, "text": "Shorthand: introduce: introduce" },
+            { "line": 8, "text": "this = asha here" },
+            { "line": 9, "text": "this = ravi here" }
+          ]
+        },
+        {
+          "kind": "compare",
+          "heading": "Arrow functions don't get their own this",
+          "left": {
+            "label": "Arrow as a method (broken)",
+            "code": "const cat = {\n  name: 'Billu',\n  speak: () => {\n    console.log(this.name);\n  }\n};\ncat.speak(); // undefined",
+            "note": "Arrows borrow this from outside the object, so this isn't cat."
+          },
+          "right": {
+            "label": "Method shorthand (works)",
+            "code": "const cat = {\n  name: 'Billu',\n  speak() {\n    console.log(this.name);\n  }\n};\ncat.speak(); // Billu",
+            "note": "Regular methods get this from the object before the dot."
+          }
+        },
+        {
+          "kind": "note",
+          "tone": "warn",
+          "text": "If you pull a method off its object, like `const g = robot.greet; g();`, there's nothing before the dot any more, so this is lost. The full story (and how bind fixes it) is in the Function this topic."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "this is like the word \"me\". When Asha says \"me\", it means Asha. When Ravi says it, it means Ravi. Same word, different person, depending on who is talking."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "const shop = {\n  name: 'Kirana',\n  show() { console.log(name); }\n};",
+          "right": "const shop = {\n  name: 'Kirana',\n  show() { console.log(this.name); }\n};",
+          "why": "Properties aren't variables. Inside a method, reach them through this."
+        },
+        {
+          "wrong": "robot.greet;",
+          "right": "robot.greet();",
+          "why": "Without the brackets you only mention the function, you don't run it."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "What prints?",
+          "code": "const bag = {\n  items: 3,\n  count() { console.log(this.items); }\n};\nbag.count();",
+          "options": ["undefined", "3", "items", "An error"],
+          "answer": 1,
+          "explain": "bag is before the dot, so this is bag and this.items is 3."
+        },
+        {
+          "question": "Why is an arrow function a poor choice for an object method that uses this?",
+          "options": ["Arrows can't take parameters", "Arrows don't have their own this, they borrow it from outside", "Arrows run twice", "Arrows can't be stored in objects"],
+          "answer": 1,
+          "explain": "Arrow functions use the this of the code around them, not the object they sit in."
+        }
+      ],
+      "tryIt": {
+        "task": "Give the bank account a deposit(amount) method that adds to balance and prints the new balance, and a show() method that prints the owner and balance.",
+        "js": "const account = {\n  owner: 'Meera',\n  balance: 500,\n  show() {\n    console.log(this.owner + ' has ' + this.balance);\n  }\n  // add deposit(amount) here\n};\n\naccount.show();"
+      },
+      "remember": "A method is a function inside an object; this is whoever is before the dot.",
+      "related": ["js-objects-intro", "js-function-this", "js-object-constructors"]
+    },
+    {
+      "id": "js-object-display",
+      "title": "Showing objects and looping over them",
+      "covers": ["Object Display", "Object Iterations"],
+      "level": "beginner",
+      "minutes": 9,
+      "intro": "Printing an object on a web page shows the useless text [object Object]. To see what's inside you either loop over its properties, turn it into a string with JSON.stringify, or list its keys and values with Object.keys, Object.values and Object.entries.",
+      "analogy": {
+        "icon": "📦",
+        "title": "Unpacking a tiffin box",
+        "text": "Say \"show me the tiffin\" and someone holds up a closed box. Not helpful. You have to open it and take out each compartment: rice, dal, sabzi. Looping over an object is opening each compartment and looking at what's in it."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "Three ways to unpack one object",
+          "html": "<div class='src'>{ name: 'Asha', age: 14 }</div><div class='outs'><div class='o a'><b>Object.keys</b><code>['name', 'age']</code></div><div class='o b'><b>Object.values</b><code>['Asha', 14]</code></div><div class='o c'><b>Object.entries</b><code>[['name','Asha'], ['age',14]]</code></div></div>",
+          "css": "body{margin:0;font:14px system-ui;display:grid;place-items:center;align-content:center;gap:14px;height:100vh;background:#faf8ff}.src{background:#fff;border:3px solid #7c5cff;border-radius:12px;padding:10px 16px;font:600 14px ui-monospace,monospace}.outs{display:flex;gap:10px}.o{border-radius:12px;padding:10px;text-align:center;display:flex;flex-direction:column;gap:6px;min-width:120px}.o code{font:12px ui-monospace,monospace;background:#fff;padding:4px 6px;border-radius:6px}.a{background:#ffe7a8}.b{background:#d9f7f0}.c{background:#ffd9e1}",
+          "caption": "keys gives the labels, values gives the facts, entries gives [label, fact] pairs.",
+          "height": 230
+        },
+        {
+          "kind": "example",
+          "heading": "Loop with for...in",
+          "js": "const asha = { name: 'Asha', age: 14, city: 'Pune' };\n\nfor (const key in asha) {\n  console.log(key + ': ' + asha[key]);\n}",
+          "explain": "Prints name: Asha, age: 14, city: Pune, one per line. for...in hands you each key in turn; use brackets to get its value, because key is a variable.",
+          "notes": [
+            { "line": 3, "text": "key becomes 'name', then 'age', then 'city'" },
+            { "line": 4, "text": "Brackets, not asha.key" }
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "Object.entries with for...of",
+          "js": "const prices = { tea: 10, samosa: 15, vada: 12 };\n\nconsole.log(Object.keys(prices));\nconsole.log(Object.values(prices));\n\nfor (const [item, cost] of Object.entries(prices)) {\n  console.log(item + ' costs Rs ' + cost);\n}\n\nconst total = Object.values(prices).reduce((a, b) => a + b, 0);\nconsole.log('Total: ' + total);",
+          "explain": "Prints [ 'tea', 'samosa', 'vada' ], then [ 10, 15, 12 ], then tea costs Rs 10, samosa costs Rs 15, vada costs Rs 12, and Total: 37. These three give you plain arrays, so every array tool works on them.",
+          "notes": [
+            { "line": 3, "text": "An array of the keys" },
+            { "line": 6, "text": "Each entry is a [key, value] pair" },
+            { "line": 10, "text": "values is an array, so reduce works" }
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "Show it as a string",
+          "js": "const ravi = { name: 'Ravi', marks: [80, 92] };\n\nconsole.log('Student: ' + ravi);\nconsole.log('Student: ' + JSON.stringify(ravi));\nconsole.log(JSON.stringify(ravi, null, 2));",
+          "explain": "First line prints Student: [object Object], which is what you'd see on a web page. JSON.stringify prints Student: {\"name\":\"Ravi\",\"marks\":[80,92]}. Adding null, 2 spreads it over several lines with 2-space indents."
+        },
+        {
+          "kind": "table",
+          "heading": "Ways to display an object",
+          "columns": ["Way", "Gives you", "Good for"],
+          "rows": [
+            ["console.log(obj)", "an expandable view in the console", "quick debugging"],
+            ["JSON.stringify(obj)", "one string of text", "putting it on the page, saving it"],
+            ["for (const k in obj)", "each key in turn", "simple loops"],
+            ["Object.keys(obj)", "array of keys", "counting properties"],
+            ["Object.values(obj)", "array of values", "totals, searching"],
+            ["Object.entries(obj)", "array of [key, value]", "looping with both"]
+          ]
+        },
+        {
+          "kind": "note",
+          "tone": "tip",
+          "text": "Need to know how many properties an object has? `Object.keys(obj).length`. Objects don't have a .length of their own."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "[object Object] is the most famous useless message in web development. Every developer has proudly shipped it onto a page at least once."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "for (const key in asha) {\n  console.log(asha.key);\n}",
+          "right": "for (const key in asha) {\n  console.log(asha[key]);\n}",
+          "why": "asha.key looks for a property literally named key. Brackets use the value of the variable."
+        },
+        {
+          "wrong": "for (const item of prices) { }",
+          "right": "for (const item of Object.entries(prices)) { }",
+          "why": "Plain objects aren't iterable, so for...of throws a TypeError. Turn them into an array first."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "What does this print?",
+          "code": "const s = { a: 1, b: 2, c: 3 };\nconsole.log(Object.keys(s).length);",
+          "options": ["undefined", "3", "6", "['a','b','c']"],
+          "answer": 1,
+          "explain": "Object.keys gives ['a','b','c'], an array of length 3."
+        },
+        {
+          "question": "Which turns an object into readable text for a web page?",
+          "options": ["String(obj)", "obj.toText()", "JSON.stringify(obj)", "obj + ''"],
+          "answer": 2,
+          "explain": "String(obj) and obj + '' both give [object Object]. JSON.stringify shows the contents."
+        }
+      ],
+      "tryIt": {
+        "task": "Loop over the marks object and print each subject with its mark. Then print the average mark.",
+        "js": "const marks = { maths: 88, science: 92, english: 79 };\n\nfor (const [subject, mark] of Object.entries(marks)) {\n  // print subject and mark\n}\n\n// print the average here"
+      },
+      "remember": "Objects print as [object Object]; open them with for...in, Object.entries or JSON.stringify.",
+      "related": ["js-objects-intro", "js-loops", "js-destructuring"]
+    },
+    {
+      "id": "js-object-constructors",
+      "title": "Constructors: a mould for many objects",
+      "covers": ["Object Constructors"],
+      "level": "intermediate",
+      "minutes": 9,
+      "intro": "When you need lots of objects with the same shape, like fifty students, writing each by hand is slow and error-prone. A constructor function is a mould: call it with new and it builds a fresh object, fills in the properties, and hands it back.",
+      "analogy": {
+        "icon": "🍪",
+        "title": "A cookie cutter",
+        "text": "You don't sculpt each cookie by hand. You make one cutter and press it into the dough again and again. Every cookie has the same shape, but you can sprinkle each one differently. The constructor is the cutter, new is pressing it, and the arguments are the sprinkles."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "One mould, many objects",
+          "html": "<div class='wrap'><div class='mould'>function Student(name, age)<small>the mould</small></div><div class='arrows'>▶<br>▶<br>▶</div><div class='outs'><div class='o'>{ name: 'Asha', age: 14 }</div><div class='o'>{ name: 'Ravi', age: 15 }</div><div class='o'>{ name: 'Meera', age: 13 }</div></div></div><div class='lbl'>new Student('Asha', 14) ...</div>",
+          "css": "body{margin:0;font:14px system-ui;display:grid;place-items:center;align-content:center;gap:10px;height:100vh;background:#fff9ec}.wrap{display:flex;align-items:center;gap:14px}.mould{background:#ffb547;color:#4a2c00;border-radius:14px;padding:16px;font:700 13px ui-monospace,monospace;display:flex;flex-direction:column;gap:4px;text-align:center}.mould small{font:12px system-ui}.arrows{color:#ff6b8b;font-size:20px;line-height:1.6}.outs{display:flex;flex-direction:column;gap:8px}.o{background:#fff;border:2px solid #22c3a6;border-radius:10px;padding:6px 10px;font:12px ui-monospace,monospace}.lbl{font:12px ui-monospace,monospace;color:#7c5cff}",
+          "caption": "Each new call presses out a separate object with its own values.",
+          "height": 240
+        },
+        {
+          "kind": "example",
+          "heading": "Build objects with new",
+          "js": "function Student(name, age) {\n  this.name = name;\n  this.age = age;\n  this.hello = function () {\n    console.log('Hi, I am ' + this.name);\n  };\n}\n\nconst asha = new Student('Asha', 14);\nconst ravi = new Student('Ravi', 15);\n\nasha.hello();\nravi.hello();\nconsole.log(ravi.age);",
+          "explain": "Prints Hi, I am Asha, then Hi, I am Ravi, then 15. Each call with new makes a brand-new object, and this inside the constructor points to that new object.",
+          "notes": [
+            { "line": 1, "text": "Capital letter: a constructor by convention" },
+            { "line": 2, "text": "this = the new object being built" },
+            { "line": 9, "text": "new creates, fills and returns it" }
+          ]
+        },
+        {
+          "kind": "steps",
+          "heading": "What new does behind the scenes",
+          "items": [
+            { "label": "Makes an empty object {}", "detail": "A blank card, ready to fill." },
+            { "label": "Points this at it", "detail": "Inside the constructor, this is that blank card." },
+            { "label": "Runs your constructor code", "detail": "this.name = name writes properties onto the card." },
+            { "label": "Returns the object", "detail": "You didn't write return, but new does it for you." }
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "Built-in constructors you already know",
+          "js": "const today = new Date(2026, 0, 26);\nconsole.log(today.getFullYear());\n\nconst seen = new Set(['tea', 'tea', 'coffee']);\nconsole.log(seen.size);\n\nconst asha = new Object();\nasha.name = 'Asha';\nconsole.log(asha);",
+          "explain": "Prints 2026, then 2 (a Set keeps only unique values), then { name: 'Asha' }. Date and Set are constructors built into JavaScript. new Object() works but {} is shorter, so nobody uses it."
+        },
+        {
+          "kind": "note",
+          "tone": "tip",
+          "text": "Modern JavaScript has a neater way to write moulds: the class keyword. It does exactly the same job underneath. Learn the constructor idea here, then see JS Classes for the tidy syntax most code uses today."
+        },
+        {
+          "kind": "note",
+          "tone": "warn",
+          "text": "For simple values, skip the constructors: write 'hi' not new String('hi'), 42 not new Number(42), [] not new Array(). The new versions make wrapper objects that compare in surprising ways."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "const asha = Student('Asha', 14);",
+          "right": "const asha = new Student('Asha', 14);",
+          "why": "Without new, no object is made, the function returns undefined, and this points somewhere unexpected (or throws in strict mode)."
+        },
+        {
+          "wrong": "function Student(name) {\n  name = name;\n}",
+          "right": "function Student(name) {\n  this.name = name;\n}",
+          "why": "Properties must be written onto this. name = name just assigns the parameter to itself."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "What prints?",
+          "code": "function Pet(kind) {\n  this.kind = kind;\n}\nconst p = new Pet('dog');\nconsole.log(p.kind);",
+          "options": ["undefined", "kind", "dog", "Pet"],
+          "answer": 2,
+          "explain": "new makes an object, this.kind = 'dog' fills it, and it's returned into p."
+        },
+        {
+          "question": "Why do constructor names start with a capital letter?",
+          "options": ["JavaScript requires it", "It's a convention that says: call me with new", "Capitals run faster", "Lowercase names can't use this"],
+          "answer": 1,
+          "explain": "It's only a habit, but a very useful one: Student vs student tells readers to use new."
+        }
+      ],
+      "tryIt": {
+        "task": "Write a Book constructor with title, author and pages. Make two books with new and print a sentence about each.",
+        "js": "function Book(title, author, pages) {\n  // fill in this.title, this.author, this.pages\n}\n\nconst b1 = new Book('Malgudi Days', 'R. K. Narayan', 250);\n\nconsole.log(b1);"
+      },
+      "remember": "A constructor is a mould; new presses out a fresh object and this is that object.",
+      "related": ["js-classes", "js-prototypes", "js-object-methods"]
+    }
+  ]
+}

@@ -1,0 +1,230 @@
+{
+  "subject": "css",
+  "id": "css-margins-chapter",
+  "title": "CSS Margins",
+  "order": 8,
+  "blurb": "The empty space outside a box that pushes its neighbours away.",
+  "topics": [
+    {
+      "id": "css-margins",
+      "title": "Margins: space outside the box",
+      "covers": ["CSS Margins"],
+      "level": "beginner",
+      "minutes": 9,
+      "day": 7,
+      "intro": "A margin is empty space around the outside of an element. It pushes other elements away so things don't feel crammed together. Margins are always see-through, and margin: auto has a famous trick: it centres a box.",
+      "analogy": {
+        "icon": "🚶",
+        "title": "Personal space in a queue",
+        "text": "In a ticket queue, everyone keeps a little gap so they're not stepping on each other's toes. That gap isn't part of any person, it's the space between people. Margin is each box's personal space."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "Margin lives outside the border",
+          "html": "<div class='wrap'><div class='m'><span class='lbl'>margin (see-through space)</span><div class='box'>content + padding + border</div></div><div class='side'>◀ pushes neighbours away ▶</div></div>",
+          "css": "body{margin:0;font:13px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.wrap{text-align:center}.m{position:relative;padding:34px;border:2px dashed #ffb547;background:repeating-linear-gradient(45deg,#fff3d6 0 8px,#fffaf0 8px 16px);border-radius:12px}.lbl{position:absolute;top:8px;left:0;right:0;font:600 12px ui-monospace,monospace;color:#b07400}.box{border:4px solid #7c5cff;background:#e9e3ff;padding:18px 26px;border-radius:6px;font-weight:600;color:#3b2a8f}.side{margin-top:10px;font:600 12px ui-monospace,monospace;color:#b07400}",
+          "caption": "The striped amber area is margin: it belongs to the box, but nothing is painted there."
+        },
+        {
+          "kind": "example",
+          "heading": "Breathing room between cards",
+          "html": "<div class='card'>Asha</div>\n<div class='card'>Ravi</div>\n<div class='card'>Meera</div>",
+          "css": ".card {\n  background: #e9e3ff;\n  padding: 10px;\n  margin: 16px;\n  font-family: system-ui;\n}",
+          "explain": "Each card has 16px of space on every side. Try changing 16px to 0 and watch the cards stick together.",
+          "notes": [{ "line": 1, "text": "Three identical cards, spaced only by margin" }]
+        },
+        {
+          "kind": "table",
+          "heading": "Margin values, clockwise",
+          "columns": ["You write", "Meaning"],
+          "rows": [
+            ["margin: 20px", "20px on all four sides"],
+            ["margin: 10px 30px", "10px top and bottom, 30px left and right"],
+            ["margin: 10px 30px 0", "10px top, 30px left and right, 0 bottom"],
+            ["margin: 5px 10px 15px 20px", "top, right, bottom, left"],
+            ["margin-top: 8px (and -right, -bottom, -left)", "one side only"],
+            ["margin: 0 auto", "no top/bottom margin, centre horizontally"]
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "margin: auto centres a box",
+          "html": "<div class='page'>Kabir's blog, nicely centred</div>",
+          "css": ".page {\n  width: 260px;\n  margin: 20px auto;\n  padding: 14px;\n  background: #d9f7f0;\n  border: 2px solid #22c3a6;\n  font-family: system-ui;\n}",
+          "explain": "With a fixed width, auto on the left and right splits the leftover space equally, so the box sits in the middle.",
+          "notes": [{ "line": 1, "text": "Needs a width, otherwise the box already fills the row" }]
+        },
+        {
+          "kind": "text",
+          "heading": "Negative margins and percentages",
+          "body": "Margins can be negative. `margin-top: -10px` pulls an element up so it overlaps whatever is above. Use it rarely, it's a power tool.\n\nPercentages are measured from the width of the parent, even for top and bottom. That surprises everyone the first time.\n\nRemember: margin is outside the border, so a background colour never fills it. If you want coloured space, you want padding."
+        },
+        {
+          "kind": "compare",
+          "heading": "Margin or padding?",
+          "left": {
+            "label": "margin: 20px",
+            "code": ".btn {\n  background: teal;\n  margin: 20px;\n}",
+            "note": "Space OUTSIDE. The teal stays tight around the text; neighbours move away."
+          },
+          "right": {
+            "label": "padding: 20px",
+            "code": ".btn {\n  background: teal;\n  padding: 20px;\n}",
+            "note": "Space INSIDE. The teal area grows bigger around the text."
+          }
+        },
+        {
+          "kind": "note",
+          "tone": "tip",
+          "text": "Browsers add default margins to body, headings, p and ul. If something has mystery space, open DevTools and look at the orange margin area. Many people start with body { margin: 0; }."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "margin: auto is the only time in life that saying \"I don't care, you decide\" gives a perfectly balanced result."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": ".box { margin: 0 auto; } /* no width */",
+          "right": ".box { width: 300px; margin: 0 auto; }",
+          "why": "A block box fills the whole row by default, so there's no leftover space to split. Give it a width (or max-width)."
+        },
+        {
+          "wrong": ".box { margin: 20px; background: pink; } /* expecting a bigger pink area */",
+          "right": ".box { padding: 20px; background: pink; }",
+          "why": "Margins are always transparent. Use padding for coloured space inside."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "margin: 10px 40px; gives the top how much space?",
+          "options": ["40px", "10px", "50px", "0"],
+          "answer": 1,
+          "explain": "Two values: the first is top and bottom, the second is left and right."
+        },
+        {
+          "question": "Which centres a 300px-wide block horizontally?",
+          "options": ["margin: center", "text-align: middle", "margin: 0 auto", "padding: auto"],
+          "answer": 2,
+          "explain": "Auto left and right margins share the leftover space equally."
+        },
+        {
+          "question": "What colour is a margin?",
+          "options": ["The background colour", "The border colour", "Always transparent", "White"],
+          "answer": 2,
+          "explain": "Margins are see-through; the parent's background shows through."
+        }
+      ],
+      "tryIt": {
+        "task": "Give each note 12px of space below it, then centre the whole board by giving it margin: 0 auto.",
+        "html": "<div class='board'>\n  <div class='note'>Buy milk</div>\n  <div class='note'>Call Priya</div>\n  <div class='note'>Finish CSS</div>\n</div>",
+        "css": ".board { width: 220px; background: #faf8ff; padding: 10px; }\n.note { background: #ffe7a8; padding: 8px; font-family: system-ui; }"
+      },
+      "remember": "Margin is see-through space outside the border; margin: 0 auto centres a box with a width.",
+      "related": ["css-margin-collapse", "css-padding", "css-box-model"]
+    },
+    {
+      "id": "css-margin-collapse",
+      "title": "Margin collapse",
+      "covers": ["Margin Collapse"],
+      "level": "intermediate",
+      "minutes": 8,
+      "intro": "When two vertical margins meet, they don't add up. The bigger one wins and the smaller one disappears into it. This is called margin collapse, and once you know it, a lot of 'mystery spacing' suddenly makes sense.",
+      "analogy": {
+        "icon": "🧍",
+        "title": "Two people who each want space",
+        "text": "Ravi wants 2 metres of space. Meera wants 3 metres. Standing in line, they don't need 5 metres between them. 3 metres keeps both happy. The bigger wish covers the smaller one. That's margin collapse."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "What you expect vs what you get",
+          "html": "<div class='two'><div class='side'><div class='h'>You might expect</div><div class='b'>Box A (margin-bottom 20px)</div><div class='g g20'>20px</div><div class='g g30'>30px</div><div class='b'>Box B (margin-top 30px)</div><div class='sum'>gap = 50px ✗</div></div><div class='arrow'>▶</div><div class='side'><div class='h'>What happens</div><div class='b'>Box A (margin-bottom 20px)</div><div class='g g30 win'>30px (bigger wins)</div><div class='b'>Box B (margin-top 30px)</div><div class='sum ok'>gap = 30px ✓</div></div></div>",
+          "css": "body{margin:0;font:13px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.two{display:flex;gap:24px;align-items:center}.side{width:220px;text-align:center}.h{font-weight:700;margin-bottom:8px;color:#3b2a8f}.b{background:#e9e3ff;border:2px solid #7c5cff;border-radius:8px;padding:8px;font-size:12px}.g{display:grid;place-items:center;font:600 11px ui-monospace,monospace;border-left:2px dashed;border-right:2px dashed}.g20{height:20px;background:#fff3d6;color:#b07400}.g30{height:30px;background:#ffe0e7;color:#c2334f}.win{background:#d9f7f0;color:#129b84}.sum{margin-top:8px;font:700 12px ui-monospace,monospace;color:#c2334f}.ok{color:#129b84}.arrow{font-size:22px;color:#7c5cff}",
+          "caption": "Vertical margins between siblings collapse to the larger of the two.",
+          "height": 260
+        },
+        {
+          "kind": "example",
+          "heading": "See it happen",
+          "html": "<p class='a'>Asha (margin-bottom: 20px)</p>\n<p class='b'>Ravi (margin-top: 30px)</p>",
+          "css": "p { background: #e9e3ff; padding: 8px; margin: 0; font-family: system-ui; }\n.a { margin-bottom: 20px; }\n.b { margin-top: 30px; }",
+          "explain": "The gap between the two paragraphs is 30px, not 50px. Change 30px to 10px and the gap becomes 20px, because now Asha's margin is the bigger one.",
+          "notes": [{ "line": 2, "text": "Ravi's 30px swallows Asha's 20px" }]
+        },
+        {
+          "kind": "text",
+          "heading": "The rules, plainly",
+          "body": "Margin collapse only happens with vertical margins (top and bottom) of normal block elements. Left and right margins never collapse; they always add up.\n\nIt happens in three places: between neighbouring siblings, between a parent and its first or last child (when nothing separates them), and on an empty box whose own top and bottom margins touch.\n\nIt does NOT happen inside flex or grid containers, which is one reason those layouts feel more predictable."
+        },
+        {
+          "kind": "example",
+          "heading": "The parent-child surprise",
+          "html": "<div class='card'>\n  <h3>Meera's recipe</h3>\n</div>",
+          "css": "body { font-family: system-ui; }\n.card { background: #d9f7f0; }\nh3 { margin-top: 30px; }",
+          "explain": "You'd expect 30px of teal above the heading. Instead the margin leaks out of the card and pushes the whole card down. The child's margin collapsed through the parent.",
+          "notes": [{ "line": 2, "text": "The h3's top margin escapes the card" }]
+        },
+        {
+          "kind": "compare",
+          "heading": "Stopping the leak",
+          "left": {
+            "label": "Leaks",
+            "code": ".card { background: #d9f7f0; }\nh3 { margin-top: 30px; }",
+            "note": "Nothing between the card's top and the h3's margin, so they collapse."
+          },
+          "right": {
+            "label": "Fixed",
+            "code": ".card {\n  background: #d9f7f0;\n  padding-top: 1px; /* or a border, or display: flow-root */\n}\nh3 { margin-top: 30px; }",
+            "note": "Any padding or border separates them. display: flow-root also works."
+          }
+        },
+        {
+          "kind": "note",
+          "tone": "tip",
+          "text": "A simple habit avoids most surprises: give elements margin in only one direction, usually margin-bottom. Then there's never a top and a bottom margin meeting."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "Margin collapse is the CSS version of two friends both offering to pay for chai, and only the bigger offer counts."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "h2 { margin-bottom: 20px; }\np { margin-top: 20px; } /* expecting 40px */",
+          "right": "h2 { margin-bottom: 40px; }\np { margin-top: 0; }",
+          "why": "The two 20px margins collapse to 20px. Put the full space on one side."
+        },
+        {
+          "wrong": "/* child margin escapes the coloured parent */\n.box { background: pink; }\n.box p { margin-top: 20px; }",
+          "right": ".box { background: pink; padding: 20px; }\n.box p { margin-top: 0; }",
+          "why": "Use padding on the parent for space inside it; it stops the collapse and keeps the colour."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Box A has margin-bottom: 40px, box B below it has margin-top: 15px. What's the gap?",
+          "options": ["55px", "40px", "15px", "25px"],
+          "answer": 1,
+          "explain": "Vertical margins collapse to the larger one: 40px."
+        },
+        {
+          "question": "Do left and right margins collapse?",
+          "options": ["Yes, always", "No, horizontal margins add up", "Only in tables", "Only when negative"],
+          "answer": 1,
+          "explain": "Collapse is only for vertical margins of block boxes."
+        }
+      ],
+      "tryIt": {
+        "task": "The heading's margin is leaking out of the purple box. Fix it by adding padding to .box, then set the h2's margin-top to 0.",
+        "html": "<div class='box'>\n  <h2>Arjun's notes</h2>\n  <p>Margins can be sneaky.</p>\n</div>",
+        "css": "body { font-family: system-ui; }\n.box { background: #e9e3ff; }\nh2 { margin-top: 30px; }"
+      },
+      "remember": "Vertical margins don't add up: the bigger one wins.",
+      "related": ["css-margins", "css-box-model"]
+    }
+  ]
+}

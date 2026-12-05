@@ -1,0 +1,349 @@
+{
+  "subject": "js",
+  "id": "js-conditions",
+  "title": "JS Conditions",
+  "order": 4,
+  "blurb": "Teach your code to make decisions: if this, do that; otherwise, something else.",
+  "topics": [
+    {
+      "id": "js-if-else",
+      "title": "if, else if, else and the ternary",
+      "covers": [
+        "JS Conditional",
+        "JS If",
+        "JS If Else",
+        "JS Ternary"
+      ],
+      "level": "beginner",
+      "minutes": 11,
+      "day": 20,
+      "intro": "Conditionals let your code choose. if runs a block only when a condition is true. else gives a plan B, and else if lets you check several possibilities in order. The ternary ? : is a one-line shortcut for picking between two values.",
+      "analogy": {
+        "icon": "🛣️",
+        "title": "A fork in the road",
+        "text": "You walk to a fork and read the sign: \"if it's raining, take the covered path; otherwise take the park path\". You only walk one of them. Your code does the same: check the condition, take one branch, skip the others."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "The code takes exactly one road",
+          "html": "<div class='f'><div class='start'>marks = 82</div><div class='down'>▼</div><div class='q'>marks &gt;= 90 ?</div><div class='row'><span class='no'>no ▶</span><div class='q'>marks &gt;= 60 ?</div><span class='yes'>yes ▶</span><div class='r hit'>'Good job!'</div></div><div class='row2'><span class='lbl'>A+ branch skipped</span><span class='lbl'>else branch skipped</span></div></div>",
+          "css": "body{margin:0;font:14px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff;color:#2a2340}.f{display:flex;flex-direction:column;align-items:center;gap:6px}.start{background:#7c5cff;color:#fff;padding:8px 14px;border-radius:10px;font:700 14px ui-monospace,monospace}.down{color:#7c5cff}.q{background:#fff7e6;border:3px solid #ffb547;padding:10px 14px;border-radius:12px;font:600 14px ui-monospace,monospace}.row{display:flex;align-items:center;gap:10px}.no{color:#e0466a;font-weight:700;font-size:13px}.yes{color:#129b84;font-weight:700;font-size:13px}.r{padding:10px 14px;border-radius:12px;font:600 14px ui-monospace,monospace}.hit{background:#d8f7f0;border:3px solid #22c3a6}.row2{display:flex;gap:30px}.lbl{font-size:12px;color:#9a93b3;text-decoration:line-through}",
+          "caption": "Conditions are checked top to bottom. The first true one wins; every other branch is skipped."
+        },
+        {
+          "kind": "example",
+          "heading": "if on its own",
+          "js": "const temperature = 38;\n\nif (temperature > 35) {\n  console.log('Too hot! Drink water.');\n}\nconsole.log('Have a nice day');",
+          "explain": "38 is more than 35, so the block runs. Prints Too hot! Drink water. then Have a nice day. Change temperature to 25 and only the last line prints.",
+          "notes": [
+            {
+              "line": 3,
+              "text": "Condition goes in ( ) brackets"
+            },
+            {
+              "line": 4,
+              "text": "Runs only when the condition is true"
+            },
+            {
+              "line": 6,
+              "text": "Outside the block: always runs"
+            }
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "else and else if",
+          "js": "const marks = 82;\n\nif (marks >= 90) {\n  console.log('A+ Superstar!');\n} else if (marks >= 60) {\n  console.log('Good job!');\n} else if (marks >= 40) {\n  console.log('Passed');\n} else {\n  console.log('Let us practise together');\n}",
+          "explain": "JavaScript checks from the top. 82 >= 90 is false, 82 >= 60 is true, so it prints Good job! and skips everything below, even though 82 >= 40 is also true.",
+          "notes": [
+            {
+              "line": 3,
+              "text": "Checked first"
+            },
+            {
+              "line": 5,
+              "text": "Only checked if the one above was false"
+            },
+            {
+              "line": 9,
+              "text": "else: when nothing above matched"
+            }
+          ]
+        },
+        {
+          "kind": "steps",
+          "heading": "How an if/else if/else chain runs",
+          "items": [
+            {
+              "label": "Check the first condition",
+              "detail": "If it is true, run its block and jump to the end of the whole chain."
+            },
+            {
+              "label": "Otherwise check the next else if",
+              "detail": "Repeat, top to bottom, until one is true."
+            },
+            {
+              "label": "If nothing matched, run else",
+              "detail": "else has no condition: it is the catch-all."
+            },
+            {
+              "label": "Carry on after the chain",
+              "detail": "Exactly one block ran (or none, if there is no else)."
+            }
+          ]
+        },
+        {
+          "kind": "text",
+          "heading": "The ternary: a one-line choice",
+          "body": "When you just need to pick one of two values, an if/else feels long. The ternary operator does it in one line:\n\n`condition ? valueIfTrue : valueIfFalse`\n\nRead the ? as \"then\" and the : as \"otherwise\". `age >= 18 ? 'adult' : 'child'` reads \"is age 18 or more? then 'adult', otherwise 'child'\".\n\nUse it for choosing a value. For running several statements, stick with if/else: it's easier to read."
+        },
+        {
+          "kind": "example",
+          "heading": "Ternary in action",
+          "js": "const age = 15;\nconst ticket = age >= 18 ? 'Adult ₹200' : 'Child ₹100';\nconsole.log(ticket);\n\nconst stock = 0;\nconsole.log(stock > 0 ? 'In stock' : 'Sold out');",
+          "explain": "Prints Child ₹100 (15 is not 18 or more) and Sold out (0 is not more than 0).",
+          "notes": [
+            {
+              "line": 2,
+              "text": "condition ? if true : if false"
+            }
+          ]
+        },
+        {
+          "kind": "compare",
+          "heading": "if/else vs ternary for the same choice",
+          "left": {
+            "label": "if / else",
+            "code": "let msg;\nif (isLoggedIn) {\n  msg = 'Welcome back';\n} else {\n  msg = 'Please log in';\n}",
+            "note": "Five lines, and msg has to be a let."
+          },
+          "right": {
+            "label": "Ternary",
+            "code": "const msg = isLoggedIn\n  ? 'Welcome back'\n  : 'Please log in';",
+            "note": "One expression, msg can be a const."
+          }
+        },
+        {
+          "kind": "note",
+          "tone": "warn",
+          "text": "Order matters in an else if chain. Put the strictest check first. If you test marks >= 40 before marks >= 90, a 95 would just say \"Passed\" and never reach the A+ branch."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "Nesting ternaries inside ternaries is legal: `a ? b : c ? d : e`. It's also how programmers lose friends. Use else if instead."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "if (marks = 100) {\n  console.log('Perfect');\n}",
+          "right": "if (marks === 100) {\n  console.log('Perfect');\n}",
+          "why": "A single = stores 100 in marks instead of comparing, and the block always runs. Compare with ===."
+        },
+        {
+          "wrong": "if (score > 50);\n{\n  console.log('Win');\n}",
+          "right": "if (score > 50) {\n  console.log('Win');\n}",
+          "why": "The semicolon ends the if right there with an empty statement, so the block below always runs. No ; after the condition."
+        },
+        {
+          "wrong": "} else (marks >= 40) {",
+          "right": "} else if (marks >= 40) {",
+          "why": "else never takes a condition. To test another condition, use else if."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "What does this print?",
+          "code": "const n = 7;\nif (n > 10) {\n  console.log('big');\n} else if (n > 5) {\n  console.log('medium');\n} else {\n  console.log('small');\n}",
+          "options": [
+            "big",
+            "medium",
+            "small",
+            "medium small"
+          ],
+          "answer": 1,
+          "explain": "7 > 10 is false, 7 > 5 is true, so medium prints and the rest is skipped."
+        },
+        {
+          "question": "What is result?",
+          "code": "const result = 3 > 4 ? 'yes' : 'no';",
+          "options": [
+            "'yes'",
+            "'no'",
+            "true",
+            "false"
+          ],
+          "answer": 1,
+          "explain": "3 > 4 is false, so the ternary gives the value after the colon."
+        },
+        {
+          "question": "How many blocks can run in one if / else if / else chain?",
+          "options": [
+            "All that are true",
+            "Exactly one, or none without else",
+            "Always two"
+          ],
+          "answer": 1,
+          "explain": "The first true branch runs and the rest are skipped. With an else, exactly one always runs."
+        }
+      ],
+      "tryIt": {
+        "task": "Write a chain that prints \"Good morning\" before 12, \"Good afternoon\" before 17, and \"Good evening\" otherwise. Then rewrite the \"day or night\" line as a ternary.",
+        "js": "const hour = 15;\n\nif (hour < 12) {\n  console.log('Good morning');\n}\n\nconsole.log(hour < 19 ? 'Day' : 'Night');"
+      },
+      "remember": "if checks, else if checks again, else catches the rest; the first true branch wins. condition ? a : b picks a value.",
+      "related": [
+        "js-switch",
+        "js-comparisons",
+        "js-logical",
+        "js-loops"
+      ]
+    },
+    {
+      "id": "js-switch",
+      "title": "switch: one value, many cases",
+      "covers": [
+        "JS Switch"
+      ],
+      "level": "beginner",
+      "minutes": 8,
+      "intro": "When you compare one value against a list of exact options, a long else if chain gets repetitive. switch looks at a value once and jumps to the case that matches it. Each case ends with break, and default handles anything not on the list.",
+      "analogy": {
+        "icon": "🛗",
+        "title": "Buttons in a lift",
+        "text": "Press 3 and the lift goes straight to floor 3; it doesn't stop to ask \"is it 1? is it 2?\". switch is the lift panel: one value, jump to the matching floor. break is the doors opening so you step out, and default is the ground floor if you press a button that doesn't exist."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "switch jumps to the matching case",
+          "html": "<div class='g'><div class='v'>day = 'Sat'</div><div class='cases'><div class='c'>case 'Mon': ...</div><div class='c'>case 'Fri': ...</div><div class='c hit'>case 'Sat': 'Cricket!' <b>break ⏹</b></div><div class='c'>case 'Sun': ...</div><div class='c d'>default: ...</div></div></div>",
+          "css": "body{margin:0;font:14px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff;color:#2a2340}.g{display:flex;align-items:center;gap:18px}.v{background:#7c5cff;color:#fff;padding:12px 16px;border-radius:12px;font:700 15px ui-monospace,monospace;position:relative}.v:after{content:'▶';position:absolute;right:-18px;color:#7c5cff}.cases{display:flex;flex-direction:column;gap:6px}.c{background:#fff;border:2px solid #e4ddff;border-radius:10px;padding:7px 12px;font:13px ui-monospace,monospace;color:#9a93b3}.hit{border:3px solid #22c3a6;background:#d8f7f0;color:#0f6f5f;font-weight:700}.hit b{background:#ff6b8b;color:#fff;padding:2px 6px;border-radius:6px;margin-left:6px;font-size:11px}.d{border-style:dashed}",
+          "caption": "The value is compared with each case using ===. On a match the code runs until break."
+        },
+        {
+          "kind": "example",
+          "heading": "A weekly plan",
+          "js": "const day = 'Sat';\n\nswitch (day) {\n  case 'Mon':\n    console.log('Maths test');\n    break;\n  case 'Sat':\n    console.log('Cricket!');\n    break;\n  case 'Sun':\n    console.log('Sleep in');\n    break;\n  default:\n    console.log('Normal school day');\n}",
+          "explain": "day is 'Sat', so JavaScript jumps to that case, prints Cricket! and break exits the switch. Try 'Wed' and default prints Normal school day.",
+          "notes": [
+            {
+              "line": 3,
+              "text": "The value to check, once"
+            },
+            {
+              "line": 7,
+              "text": "Matches with ==="
+            },
+            {
+              "line": 9,
+              "text": "break: leave the switch"
+            },
+            {
+              "line": 13,
+              "text": "default: no case matched"
+            }
+          ]
+        },
+        {
+          "kind": "text",
+          "heading": "Why break matters (fall-through)",
+          "body": "Without break, a matching case doesn't stop at its own lines. It \"falls through\" and keeps running the next case's code too, until it hits a break or the end.\n\nThat's usually a bug. But it can be useful on purpose: stack several cases on top of each other to share one block, like Saturday and Sunday both being the weekend."
+        },
+        {
+          "kind": "example",
+          "heading": "Sharing a block on purpose",
+          "js": "const fruit = 'mango';\n\nswitch (fruit) {\n  case 'mango':\n  case 'banana':\n  case 'chikoo':\n    console.log('Sweet fruit');\n    break;\n  case 'lemon':\n    console.log('Sour fruit');\n    break;\n  default:\n    console.log('Not sure');\n}",
+          "explain": "mango matches the first case, which is empty, so it falls through to the shared block. Prints Sweet fruit.",
+          "notes": [
+            {
+              "line": 4,
+              "text": "Three cases share one block"
+            }
+          ]
+        },
+        {
+          "kind": "compare",
+          "heading": "else if chain vs switch",
+          "left": {
+            "label": "else if",
+            "code": "if (size === 'S') {\n  price = 100;\n} else if (size === 'M') {\n  price = 150;\n} else if (size === 'L') {\n  price = 200;\n}",
+            "note": "Repeats size === every time."
+          },
+          "right": {
+            "label": "switch",
+            "code": "switch (size) {\n  case 'S': price = 100; break;\n  case 'M': price = 150; break;\n  case 'L': price = 200; break;\n}",
+            "note": "Names the value once, lists the options."
+          }
+        },
+        {
+          "kind": "note",
+          "tone": "tip",
+          "text": "switch is best for exact matches on one value. For ranges like marks >= 90, if/else is clearer. (switch uses ===, so case '5' won't match the number 5.)"
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "Forgetting a break is so common that code editors have a warning just for it. Even experienced developers leave the lift on the wrong floor sometimes."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "switch (n) {\n  case 1:\n    console.log('one');\n  case 2:\n    console.log('two');\n}",
+          "right": "switch (n) {\n  case 1:\n    console.log('one');\n    break;\n  case 2:\n    console.log('two');\n    break;\n}",
+          "why": "Without break, n = 1 prints one AND two because the code falls through into the next case."
+        },
+        {
+          "wrong": "switch (marks) {\n  case marks >= 90:\n    ...\n}",
+          "right": "if (marks >= 90) {\n  ...\n}",
+          "why": "Each case is compared with the value using ===. A comparison inside case gives true or false, which will not equal the number in marks. Use if for ranges."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "What does this print?",
+          "code": "const x = 2;\nswitch (x) {\n  case 1: console.log('A');\n  case 2: console.log('B');\n  case 3: console.log('C');\n}",
+          "options": [
+            "B",
+            "B C",
+            "A B C",
+            "Nothing"
+          ],
+          "answer": 1,
+          "explain": "It matches case 2 and, with no break, falls through to case 3 as well."
+        },
+        {
+          "question": "When does default run?",
+          "options": [
+            "Always, first",
+            "When no case matches",
+            "Only after a break"
+          ],
+          "answer": 1,
+          "explain": "default is the catch-all for values no case matched."
+        },
+        {
+          "question": "Does case '7' match the number 7?",
+          "options": [
+            "Yes",
+            "No, switch uses ===",
+            "Only with default"
+          ],
+          "answer": 1,
+          "explain": "switch compares strictly, and '7' (string) is not === 7 (number)."
+        }
+      ],
+      "tryIt": {
+        "task": "Finish the switch so 'red' prints Stop, 'yellow' prints Wait, 'green' prints Go, and anything else prints Broken light. Don't forget the breaks!",
+        "js": "const light = 'yellow';\n\nswitch (light) {\n  case 'red':\n    console.log('Stop');\n    break;\n  default:\n    console.log('Broken light');\n}"
+      },
+      "remember": "switch checks one value against many cases with ===; end each case with break, and default catches the rest.",
+      "related": [
+        "js-if-else",
+        "js-break-continue",
+        "js-comparisons"
+      ]
+    }
+  ]
+}

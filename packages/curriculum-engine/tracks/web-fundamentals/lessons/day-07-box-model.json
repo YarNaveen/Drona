@@ -509,11 +509,128 @@
     ]
   },
   "starter": {
-    "index.html": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <title>Asha | Portfolio</title>\n  <link rel=\"stylesheet\" href=\"styles.css\">\n</head>\n<body>\n  <header>\n    <nav>\n      <a href=\"#\">Home</a>\n      <a href=\"#about\">About</a>\n      <a href=\"#projects\">Projects</a>\n      <a href=\"#contact\">Contact</a>\n    </nav>\n  </header>\n  <main>\n    <section id=\"about\">\n      <h1>Asha Rao</h1>\n      <p>Hi! I'm learning to build websites, one day at a time. This page is my first real project.</p>\n      <h2>Skills I'm learning</h2>\n      <ul>\n        <li>HTML</li>\n        <li>CSS</li>\n        <li>JavaScript</li>\n        <li>Git</li>\n      </ul>\n      <img src=\"https://picsum.photos/seed/portrait/400/400\" alt=\"Portrait of Asha smiling\">\n    </section>\n    <section id=\"projects\">\n      <h2>Projects</h2>\n      <article class=\"card\">\n        <h3>Navigation bar</h3>\n        <p>My first navbar, built with HTML and Flexbox.</p>\n        <a href=\"#\">View project</a>\n      </article>\n      <article class=\"card\">\n        <h3>Recipe page</h3>\n        <p>A tidy recipe page with lists, images and headings.</p>\n        <a href=\"#\">View project</a>\n      </article>\n      <article class=\"card\">\n        <h3>Task list</h3>\n        <p>A to-do app I am building with JavaScript.</p>\n        <a href=\"#\">View project</a>\n      </article>\n    </section>\n    <section id=\"contact\">\n      <h2>Contact</h2>\n      <p>Want to say hello or work together? Send me an email.</p>\n      <a href=\"mailto:asha@example.com\">Email me</a>\n    </section>\n  </main>\n  <footer>\n    <p>© 2026 Asha Rao</p>\n  </footer>\n</body>\n</html>\n",
-    "styles.css": "nav {\n  display: flex;\n  justify-content: space-between;\n  padding: 16px 24px;\n  background: #f6f3ff;\n}\n\na {\n  color: #6d28d9;\n}\n\nbody {\n  font-family: system-ui, sans-serif;\n  color: #1f2937;\n}\n\nh1,\nh2 {\n  color: #6d28d9;\n}\n\n.card {\n  background: #f6f3ff;\n}\n\n#contact {\n  text-align: center;\n}\n\nnav a {\n  text-decoration: none;\n}\n\nnav a:hover {\n  text-decoration: underline;\n}\n\nfooter {\n  text-align: center;\n}\n\n#about li {\n  font-weight: 600;\n}\n\n.card h3 {\n  color: #4c1d95;\n}\n\nfooter p {\n  color: #6b7280;\n}\n"
+    "index.html": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <meta name=\"description\" content=\"Asha's portfolio: projects, skills and how to say hello.\">\n  <meta name=\"author\" content=\"Asha\">\n  <title>Asha | Portfolio</title>\n  <link rel=\"stylesheet\" href=\"styles.css\">\n</head>\n<body>\n  <header>\n    <nav aria-label=\"Main\">\n      <a href=\"#\">Home</a>\n      <a href=\"#about\">About</a>\n      <a href=\"#projects\">Projects</a>\n      <a href=\"#contact\">Contact</a>\n    </nav>\n  </header>\n  <main>\n    <section id=\"about\">\n      <h1>Hi, I'm Asha</h1>\n      <img src=\"https://picsum.photos/seed/portrait/400/400\" alt=\"Asha smiling at the camera\" width=\"200\">\n      <p>I'm a <strong>beginner web developer</strong> who loves turning ideas into pages. I learn <em>one small step at a time</em>. Peek at my <a href=\"#skills\">skills</a> or <a href=\"#contact\">say hello</a>.</p>\n      <a href=\"about.html\">More about me</a>\n      <h2 id=\"skills\">Skills I'm learning</h2>\n      <ul>\n        <li><a href=\"https://developer.mozilla.org/en-US/docs/Web/HTML\" target=\"_blank\" rel=\"noopener\">HTML</a></li>\n        <li>CSS</li>\n        <li>Git and GitHub</li>\n        <li>JavaScript</li>\n      </ul>\n      <h3>My learning plan</h3>\n      <ol>\n        <li>Build pages with HTML</li>\n        <li>Style them with CSS</li>\n        <li>Make them interactive with JavaScript</li>\n      </ol>\n    </section>\n    <section id=\"projects\">\n      <h2>Projects</h2>\n      <article class=\"card\">\n        <h3>Task list app</h3>\n        <p>A to-do list that remembers your tasks. Coming later in this course!</p>\n        <a href=\"#\">View project</a>\n      </article>\n      <article class=\"card\">\n        <h3>This portfolio</h3>\n        <p>The site you are looking at, built line by line from scratch.</p>\n        <a href=\"#\">View project</a>\n      </article>\n      <article class=\"card\">\n        <h3>Recipe page</h3>\n        <p>My favourite chai recipe as a tidy, printable web page.</p>\n        <a href=\"#\">View project</a>\n      </article>\n    </section>\n    <section id=\"contact\">\n      <h2>Say hello</h2>\n      <p>Email me at <a href=\"mailto:asha@example.com\">asha@example.com</a></p>\n      <p>Or call me: <a href=\"tel:+15551234567\">+1 555 123 4567</a></p>\n      <p><a href=\"https://github.com\" target=\"_blank\" rel=\"noopener\">Find me on GitHub</a></p>\n    </section>\n  </main>\n  <footer>\n    <p>© 2026 Asha. Built from scratch. <a href=\"#\">Back to top</a></p>\n  </footer>\n</body>\n</html>\n",
+    "styles.css": "nav {\n  display: flex;\n  justify-content: space-between;\n  padding: 16px 24px;\n  background: #f6f3ff;\n}\n\na {\n  color: #6d28d9;\n}\n\nbody {\n  font-family: system-ui, sans-serif;\n  color: #1f2937;\n}\n\nh1,\nh2 {\n  color: #6d28d9;\n}\n\n.card {\n  background: #f6f3ff;\n}\n\n#contact {\n  text-align: center;\n}\n\nnav a {\n  text-decoration: none;\n}\n\nnav a:hover {\n  text-decoration: underline;\n}\n\nfooter {\n  text-align: center;\n}\n\n#about li {\n  font-weight: 600;\n}\n\n.card h3 {\n  color: #4c1d95;\n}\n\nfooter p {\n  color: #6b7280;\n}\n",
+    "about.html": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <meta name=\"description\" content=\"A little about Asha, a new web developer.\">\n  <title>About | Asha</title>\n  <link rel=\"stylesheet\" href=\"styles.css\">\n</head>\n<body>\n  <header>\n    <nav>\n      <a href=\"index.html\">Home</a>\n      <a href=\"index.html#projects\">Projects</a>\n      <a href=\"index.html#contact\">Contact</a>\n    </nav>\n  </header>\n  <main>\n    <h1>About me</h1>\n    <img src=\"https://picsum.photos/seed/desk/600/400\" alt=\"My desk with a laptop and a cup of chai\" width=\"300\">\n    <p>Hi! I'm learning to build websites, one day at a time.</p>\n    <h2>Fun facts</h2>\n    <ul>\n      <li>I drink too much chai</li>\n      <li>I name my plants</li>\n    </ul>\n  </main>\n  <footer>\n    <p>© 2026 Asha</p>\n  </footer>\n</body>\n</html>\n"
   },
   "solution": {
-    "index.html": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <title>Asha | Portfolio</title>\n  <link rel=\"stylesheet\" href=\"styles.css\">\n</head>\n<body>\n  <header>\n    <nav>\n      <a href=\"#\">Home</a>\n      <a href=\"#about\">About</a>\n      <a href=\"#projects\">Projects</a>\n      <a href=\"#contact\">Contact</a>\n    </nav>\n  </header>\n  <main>\n    <section id=\"about\">\n      <h1>Asha Rao</h1>\n      <p>Hi! I'm learning to build websites, one day at a time. This page is my first real project.</p>\n      <h2>Skills I'm learning</h2>\n      <ul>\n        <li>HTML</li>\n        <li>CSS</li>\n        <li>JavaScript</li>\n        <li>Git</li>\n      </ul>\n      <img src=\"https://picsum.photos/seed/portrait/400/400\" alt=\"Portrait of Asha smiling\">\n    </section>\n    <section id=\"projects\">\n      <h2>Projects</h2>\n      <article class=\"card\">\n        <h3>Navigation bar</h3>\n        <p>My first navbar, built with HTML and Flexbox.</p>\n        <a href=\"#\">View project</a>\n      </article>\n      <article class=\"card\">\n        <h3>Recipe page</h3>\n        <p>A tidy recipe page with lists, images and headings.</p>\n        <a href=\"#\">View project</a>\n      </article>\n      <article class=\"card\">\n        <h3>Task list</h3>\n        <p>A to-do app I am building with JavaScript.</p>\n        <a href=\"#\">View project</a>\n      </article>\n    </section>\n    <section id=\"contact\">\n      <h2>Contact</h2>\n      <p>Want to say hello or work together? Send me an email.</p>\n      <a href=\"mailto:asha@example.com\">Email me</a>\n    </section>\n  </main>\n  <footer>\n    <p>© 2026 Asha Rao</p>\n  </footer>\n</body>\n</html>\n",
-    "styles.css": "*,\n*::before,\n*::after {\n  box-sizing: border-box;\n}\n\nnav {\n  display: flex;\n  justify-content: space-between;\n  padding: 16px 24px;\n  background: #f6f3ff;\n}\n\na {\n  color: #6d28d9;\n}\n\nbody {\n  margin: 0;\n  font-family: system-ui, sans-serif;\n  color: #1f2937;\n}\n\nh1,\nh2 {\n  color: #6d28d9;\n}\n\nmain {\n  max-width: 960px;\n  margin: 0 auto;\n  padding: 24px;\n}\n\n.card {\n  background: #f6f3ff;\n  padding: 24px;\n  border: 1px solid #ddd6fe;\n  border-radius: 12px;\n  margin: 16px 0;\n}\n\n#contact {\n  text-align: center;\n}\n\nnav a {\n  text-decoration: none;\n}\n\nnav a:hover {\n  text-decoration: underline;\n}\n\nfooter {\n  text-align: center;\n  padding: 24px;\n}\n\n#about li {\n  font-weight: 600;\n}\n\n.card h3 {\n  color: #4c1d95;\n}\n\nfooter p {\n  color: #6b7280;\n}\n\nimg {\n  width: 200px;\n  border-radius: 50%;\n}\n\nsection {\n  margin-bottom: 48px;\n}\n"
-  }
+    "index.html": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <meta name=\"description\" content=\"Asha's portfolio: projects, skills and how to say hello.\">\n  <meta name=\"author\" content=\"Asha\">\n  <title>Asha | Portfolio</title>\n  <link rel=\"stylesheet\" href=\"styles.css\">\n</head>\n<body>\n  <header>\n    <nav aria-label=\"Main\">\n      <a href=\"#\">Home</a>\n      <a href=\"#about\">About</a>\n      <a href=\"#projects\">Projects</a>\n      <a href=\"#contact\">Contact</a>\n    </nav>\n  </header>\n  <main>\n    <section id=\"about\">\n      <h1>Hi, I'm Asha</h1>\n      <img src=\"https://picsum.photos/seed/portrait/400/400\" alt=\"Asha smiling at the camera\" width=\"200\">\n      <p>I'm a <strong>beginner web developer</strong> who loves turning ideas into pages. I learn <em>one small step at a time</em>. Peek at my <a href=\"#skills\">skills</a> or <a href=\"#contact\">say hello</a>.</p>\n      <a href=\"about.html\">More about me</a>\n      <h2 id=\"skills\">Skills I'm learning</h2>\n      <ul>\n        <li><a href=\"https://developer.mozilla.org/en-US/docs/Web/HTML\" target=\"_blank\" rel=\"noopener\">HTML</a></li>\n        <li>CSS</li>\n        <li>Git and GitHub</li>\n        <li>JavaScript</li>\n      </ul>\n      <h3>My learning plan</h3>\n      <ol>\n        <li>Build pages with HTML</li>\n        <li>Style them with CSS</li>\n        <li>Make them interactive with JavaScript</li>\n      </ol>\n    </section>\n    <section id=\"projects\">\n      <h2>Projects</h2>\n      <article class=\"card\">\n        <h3>Task list app</h3>\n        <p>A to-do list that remembers your tasks. Coming later in this course!</p>\n        <a href=\"#\">View project</a>\n      </article>\n      <article class=\"card\">\n        <h3>This portfolio</h3>\n        <p>The site you are looking at, built line by line from scratch.</p>\n        <a href=\"#\">View project</a>\n      </article>\n      <article class=\"card\">\n        <h3>Recipe page</h3>\n        <p>My favourite chai recipe as a tidy, printable web page.</p>\n        <a href=\"#\">View project</a>\n      </article>\n    </section>\n    <section id=\"contact\">\n      <h2>Say hello</h2>\n      <p>Email me at <a href=\"mailto:asha@example.com\">asha@example.com</a></p>\n      <p>Or call me: <a href=\"tel:+15551234567\">+1 555 123 4567</a></p>\n      <p><a href=\"https://github.com\" target=\"_blank\" rel=\"noopener\">Find me on GitHub</a></p>\n    </section>\n  </main>\n  <footer>\n    <p>© 2026 Asha. Built from scratch. <a href=\"#\">Back to top</a></p>\n  </footer>\n</body>\n</html>\n",
+    "styles.css": "*,\n*::before,\n*::after {\n  box-sizing: border-box;\n}\n\nnav {\n  display: flex;\n  justify-content: space-between;\n  padding: 16px 24px;\n  background: #f6f3ff;\n}\n\na {\n  color: #6d28d9;\n}\n\nbody {\n  margin: 0;\n  font-family: system-ui, sans-serif;\n  color: #1f2937;\n}\n\nh1,\nh2 {\n  color: #6d28d9;\n}\n\nmain {\n  max-width: 960px;\n  margin: 0 auto;\n  padding: 24px;\n}\n\n.card {\n  background: #f6f3ff;\n  padding: 24px;\n  border: 1px solid #ddd6fe;\n  border-radius: 12px;\n  margin: 16px 0;\n}\n\n#contact {\n  text-align: center;\n}\n\nnav a {\n  text-decoration: none;\n}\n\nnav a:hover {\n  text-decoration: underline;\n}\n\nfooter {\n  text-align: center;\n  padding: 24px;\n}\n\n#about li {\n  font-weight: 600;\n}\n\n.card h3 {\n  color: #4c1d95;\n}\n\nfooter p {\n  color: #6b7280;\n}\n\nimg {\n  width: 200px;\n  border-radius: 50%;\n}\n\nsection {\n  margin-bottom: 48px;\n}\n",
+    "about.html": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <meta name=\"description\" content=\"A little about Asha, a new web developer.\">\n  <title>About | Asha</title>\n  <link rel=\"stylesheet\" href=\"styles.css\">\n</head>\n<body>\n  <header>\n    <nav>\n      <a href=\"index.html\">Home</a>\n      <a href=\"index.html#projects\">Projects</a>\n      <a href=\"index.html#contact\">Contact</a>\n    </nav>\n  </header>\n  <main>\n    <h1>About me</h1>\n    <img src=\"https://picsum.photos/seed/desk/600/400\" alt=\"My desk with a laptop and a cup of chai\" width=\"300\">\n    <p>Hi! I'm learning to build websites, one day at a time.</p>\n    <h2>Fun facts</h2>\n    <ul>\n      <li>I drink too much chai</li>\n      <li>I name my plants</li>\n    </ul>\n  </main>\n  <footer>\n    <p>© 2026 Asha</p>\n  </footer>\n</body>\n</html>\n"
+  },
+  "practice": [
+    {
+      "id": "padding-is-mat",
+      "question": "In the framed-photo analogy, what is the padding?",
+      "options": [
+        "The empty wall between frames",
+        "The frame itself",
+        "The mat around the photo, inside the frame",
+        "The photo itself"
+      ],
+      "answer": 2,
+      "explain": "Padding is the mat inside the frame, between the content and the border. The frame is the border, and the empty wall outside is the margin.",
+      "level": "easy",
+      "ask": "during"
+    },
+    {
+      "id": "margin-outside",
+      "question": "Which property pushes neighbouring boxes away from the outside of a card?",
+      "options": [
+        "padding",
+        "margin",
+        "border",
+        "border-radius"
+      ],
+      "answer": 1,
+      "explain": "Margin is space outside the border. Padding is space inside it, which gives the text room to breathe but doesn't move the neighbours.",
+      "level": "easy",
+      "ask": "recap"
+    },
+    {
+      "id": "border-radius",
+      "question": "What does line 3 add to the card?",
+      "code": ".card {\n  border: 1px solid #ddd6fe;\n  border-radius: 12px;\n}",
+      "options": [
+        "Rounded corners",
+        "A thicker border",
+        "12px of space inside",
+        "A soft shadow"
+      ],
+      "answer": 0,
+      "explain": "border radius rounds the corners, and 8 to 16 pixels is the friendly sweet spot. The border thickness is the 1px on line 2.",
+      "level": "easy",
+      "ask": "during"
+    },
+    {
+      "id": "box-grows",
+      "question": "Without the box-sizing reset, how wide is this box on screen?",
+      "code": ".box {\n  width: 300px;\n  padding: 24px;\n  border: 2px solid;\n}",
+      "options": [
+        "300px",
+        "324px",
+        "352px",
+        "348px"
+      ],
+      "answer": 2,
+      "explain": "By default, width is only the content. Add 24 pixels of padding on each side and 2 pixels of border on each side: 300 plus 48 plus 4 is 352. border box fixes the surprise.",
+      "level": "hard"
+    },
+    {
+      "id": "clock-shorthand",
+      "question": "Which side gets 8px of margin here?",
+      "code": ".card {\n  margin: 0 8px 16px 24px;\n}",
+      "options": [
+        "Top",
+        "Right",
+        "Bottom",
+        "Left"
+      ],
+      "answer": 1,
+      "explain": "Four values go clockwise, like a clock: top, right, bottom, left. So top is 0, right is 8, bottom is 16 and left is 24.",
+      "level": "medium",
+      "ask": "recap"
+    },
+    {
+      "id": "margin-auto",
+      "question": "What does `margin: 0 auto;` do to a `main` with a `max-width`?",
+      "options": [
+        "Removes every bit of margin",
+        "Stretches it to the full window width",
+        "Adds space only on top",
+        "Centres it by sharing leftover space equally left and right"
+      ],
+      "answer": 3,
+      "explain": "Zero is top and bottom. auto tells the browser to share the leftover space, so left and right get equal halves and the column sits in the middle.",
+      "level": "medium",
+      "ask": "during"
+    },
+    {
+      "id": "max-width-why",
+      "question": "Why use `max-width: 960px` instead of `width: 960px` for `main`?",
+      "options": [
+        "max-width can shrink on small screens; width forces sideways scrolling",
+        "They behave exactly the same",
+        "width is not a real CSS property",
+        "max-width makes the text bigger"
+      ],
+      "answer": 0,
+      "explain": "width says always exactly 960, which is too wide for a phone. max-width says up to 960, so on small screens the column simply shrinks.",
+      "level": "hard"
+    },
+    {
+      "id": "body-margin",
+      "question": "Before `body { margin: 0; }`, why did your navbar never quite touch the window edges?",
+      "options": [
+        "The nav had an invisible border",
+        "Browsers give the body 8px of margin by default",
+        "The box-sizing reset added space",
+        "display: flex added a gap"
+      ],
+      "answer": 1,
+      "explain": "Browsers add 8 pixels of margin around the body by default. Setting it to zero lets you control every pixel yourself.",
+      "level": "medium",
+      "ask": "recap"
+    }
+  ]
 }

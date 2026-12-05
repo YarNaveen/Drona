@@ -5,7 +5,7 @@
  */
 import { explainTerm } from '@mentor/curriculum-engine/glossary';
 
-const OLLAMA = 'http://127.0.0.1:11434';
+export const OLLAMA = 'http://127.0.0.1:11434';
 const PREFERRED = [/^qwen3/, /^qwen2\.5-coder/, /^llama3/, /^gemma/, /^mistral/, /^phi/];
 
 export interface Answer {
@@ -13,7 +13,7 @@ export interface Answer {
   source: 'local-ai' | 'glossary' | 'offline';
 }
 
-async function pickModel(signal: AbortSignal): Promise<string | null> {
+export async function pickModel(signal: AbortSignal): Promise<string | null> {
   const res = await fetch(`${OLLAMA}/api/tags`, { signal });
   if (!res.ok) return null;
   const { models = [] } = (await res.json()) as { models?: { name: string }[] };

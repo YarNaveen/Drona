@@ -1,0 +1,731 @@
+{
+  "subject": "html",
+  "id": "html-web-apis",
+  "title": "Web APIs",
+  "order": 70,
+  "blurb": "The browser's built-in superpowers: location, drag and drop, pop-ups, saving data, background work and live updates.",
+  "topics": [
+    {
+      "id": "html-web-apis-intro",
+      "title": "What are Web APIs?",
+      "covers": ["Web APIs"],
+      "level": "intermediate",
+      "minutes": 8,
+      "intro": "An API (Application Programming Interface) is a set of ready-made tools you can call from your code. The browser comes packed with them, called Web APIs: find the user's location, save data, play sound, copy to the clipboard, run code in the background. You don't install anything; you just call them from JavaScript.",
+      "analogy": {
+        "icon": "🧑‍🍳",
+        "title": "A restaurant menu",
+        "text": "You don't walk into the kitchen to cook your dosa. You read the menu, tell the waiter \"one masala dosa\", and it arrives. You don't need to know how the kitchen works. A Web API is the menu: navigator.geolocation.getCurrentPosition() is you ordering \"my location, please\", and the browser does all the hard work behind the kitchen door."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "The browser's toolbox",
+          "html": "<div class='w'><div class='you'>Your JavaScript</div><div class='ar'>▶ asks ▶</div><div class='box'><b>The browser</b><div class='g'><span>📍 Geolocation</span><span>✋ Drag and Drop</span><span>💬 Popover</span><span>💾 Web Storage</span><span>👷 Web Workers</span><span>📡 Server-Sent Events</span><span>📋 Clipboard</span><span>🔔 Notifications</span><span>🌐 fetch</span></div></div></div>",
+          "css": "body{margin:0;font:12px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.w{display:flex;align-items:center;gap:10px}.you{background:#7c5cff;color:#fff;border-radius:12px;padding:14px;font-weight:700}.ar{color:#ff6b8b;font-weight:700}.box{background:#fff;border-radius:14px;padding:12px;box-shadow:0 2px 6px #0001}.box b{color:#7c5cff}.g{display:grid;grid-template-columns:repeat(3,auto);gap:6px;margin-top:8px}.g span{background:#e8f0ff;border-radius:8px;padding:6px 8px}.g span:nth-child(3n+1){background:#d6f7f0}.g span:nth-child(3n+2){background:#ffe7a8}",
+          "caption": "Every browser ships these tools. Your code just asks for them.",
+          "height": 220
+        },
+        {
+          "kind": "example",
+          "heading": "Asking the browser a few simple things",
+          "html": "<button id=\"ask\">Ask the browser</button>",
+          "js": "document.querySelector('#ask').addEventListener('click', () => {\n  console.log('Language:', navigator.language);\n  console.log('Online?', navigator.onLine);\n  console.log('Screen width:', screen.width + 'px');\n  console.log('Window width:', innerWidth + 'px');\n  console.log('Prefers dark mode?', matchMedia('(prefers-color-scheme: dark)').matches);\n  console.log('Today, the Indian way:', new Intl.DateTimeFormat('en-IN', { dateStyle: 'full' }).format(new Date()));\n});",
+          "explain": "navigator, screen, matchMedia and Intl are all Web APIs. None of this is JavaScript the language; it's the browser offering information about itself and the device."
+        },
+        {
+          "kind": "example",
+          "heading": "Feature detection: check before you use",
+          "html": "<button id=\"check\">Which APIs does this browser have?</button>",
+          "js": "const apis = {\n  'Geolocation': 'geolocation' in navigator,\n  'Web Storage': 'localStorage' in window,\n  'Web Workers': 'Worker' in window,\n  'Server-Sent Events': 'EventSource' in window,\n  'Popover': HTMLElement.prototype.hasOwnProperty('popover'),\n  'Clipboard': 'clipboard' in navigator,\n  'Vibration': 'vibrate' in navigator,\n};\ndocument.querySelector('#check').addEventListener('click', () => {\n  for (const [name, ok] of Object.entries(apis)) {\n    console.log((ok ? '✅ ' : '❌ ') + name);\n  }\n});",
+          "explain": "Not every browser has every API (desktop computers rarely vibrate!). Check that it exists first, and offer something else if it doesn't. This is called feature detection."
+        },
+        {
+          "kind": "table",
+          "heading": "Web APIs in this chapter",
+          "columns": ["API", "Lets you", "Lives at"],
+          "rows": [
+            ["Geolocation", "find where the device is (with permission)", "navigator.geolocation"],
+            ["Drag and Drop", "drag elements and files around", "draggable, dragstart, drop events"],
+            ["Popover", "show pop-up boxes with no JavaScript", "popover attribute"],
+            ["Web Storage", "save small data in the browser", "localStorage, sessionStorage"],
+            ["Web Workers", "run heavy code without freezing the page", "new Worker()"],
+            ["Server-Sent Events", "receive live updates from a server", "new EventSource()"]
+          ]
+        },
+        {
+          "kind": "steps",
+          "heading": "Using any Web API",
+          "items": [
+            { "label": "Check it exists", "detail": "if ('geolocation' in navigator) { ... }" },
+            { "label": "Ask for permission if needed", "detail": "Location, camera, notifications: the browser asks the user." },
+            { "label": "Call it and wait for the answer", "detail": "Many APIs answer later, through a callback, an event or a Promise." },
+            { "label": "Handle the 'no'", "detail": "The user might refuse, or the device might not support it." }
+          ]
+        },
+        {
+          "kind": "note",
+          "tone": "warn",
+          "text": "Powerful APIs (location, camera, microphone, notifications, clipboard reading) only work on secure https:// pages, and always ask the user first. That's why some examples in this chapter use a simulation: this practice sandbox isn't allowed to ask for permissions."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "There are hundreds of Web APIs. One lets a web page talk to a USB device, one reads a phone's battery level, one can even ask the phone to vibrate in Morse code. You'll never need them all, but it's fun to know the toolbox is that big."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "navigator.vibrate(200); // crashes on some browsers",
+          "right": "if ('vibrate' in navigator) navigator.vibrate(200);",
+          "why": "Not every browser has every API. Check first, so your page doesn't break."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "What is a Web API?",
+          "options": ["A website about APIs", "A tool built into the browser that JavaScript can call", "A JavaScript library you download", "A type of HTML tag"],
+          "answer": 1,
+          "explain": "Web APIs are features the browser provides, like geolocation and storage."
+        },
+        {
+          "question": "What's feature detection?",
+          "options": ["Finding bugs", "Checking an API exists before using it", "Detecting the user's device brand", "Measuring page speed"],
+          "answer": 1,
+          "explain": "Check with something like 'geolocation' in navigator, then use it or fall back."
+        }
+      ],
+      "tryIt": {
+        "task": "Add checks for 'Notification' in window and 'share' in navigator to the list, and print a friendly sentence for each one that's missing.",
+        "html": "<button id=\"check\">Check</button>",
+        "js": "const apis = {\n  'Geolocation': 'geolocation' in navigator,\n  'Web Workers': 'Worker' in window,\n};\ndocument.querySelector('#check').onclick = () => {\n  for (const [name, ok] of Object.entries(apis)) console.log((ok ? '✅ ' : '❌ ') + name);\n};"
+      },
+      "remember": "Web APIs are the browser's menu: check it's there, ask nicely, handle the no.",
+      "related": ["html-geolocation", "html-web-storage", "html-web-workers"]
+    },
+    {
+      "id": "html-geolocation",
+      "title": "Geolocation API: where am I?",
+      "covers": ["Geolocation API"],
+      "level": "intermediate",
+      "minutes": 10,
+      "intro": "The Geolocation API tells your page where the device is: latitude and longitude, using GPS, Wi-Fi or mobile towers. Think \"find restaurants near me\" or \"track my morning run\". The browser always asks the user first, and they can say no.",
+      "analogy": {
+        "icon": "📍",
+        "title": "Asking a friend to share their live location",
+        "text": "On a chat app, you can't just see where a friend is. You ask, and they choose to share. Then you get a pin on a map. Geolocation works the same: your page asks, the browser shows a permission popup, and only if the user taps Allow do you get the pin."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "Asking for a location",
+          "html": "<div class='w'><div class='s'>getCurrentPosition()<small>your page asks</small></div><span>▶</span><div class='pop'><b>example.com wants to</b><br>📍 Know your location<div class='bt'><i>Block</i><i class='ok'>Allow</i></div></div><span>▶</span><div class='res'><div class='good'>✅ success(position)<code>lat 18.52, lng 73.86</code></div><div class='bad'>❌ error(err)<code>PERMISSION_DENIED</code></div></div></div>",
+          "css": "body{margin:0;font:12px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.w{display:flex;align-items:center;gap:10px}.w>span{color:#7c5cff;font-size:18px}.s{background:#e9e2ff;border-radius:12px;padding:12px;font:600 12px ui-monospace,monospace;display:grid}.s small{font:11px system-ui;color:#555}.pop{background:#fff;border-radius:12px;padding:12px;box-shadow:0 4px 14px #0002;line-height:1.6}.bt{display:flex;gap:6px;margin-top:6px}.bt i{font-style:normal;border:1px solid #ccc;border-radius:6px;padding:3px 10px}.bt .ok{background:#7c5cff;color:#fff;border-color:#7c5cff}.res{display:grid;gap:8px}.res div{border-radius:10px;padding:8px;display:grid;gap:3px;font-weight:600}.res code{font-weight:400}.good{background:#d6f7f0}.bad{background:#ffd6df}",
+          "caption": "One call, two possible endings: a position, or an error.",
+          "height": 220
+        },
+        {
+          "kind": "compare",
+          "heading": "Real code vs the practice version",
+          "left": { "label": "On your own https site", "code": "navigator.geolocation.getCurrentPosition(\n  (pos) => console.log(pos.coords.latitude),\n  (err) => console.log(err.message)\n);", "note": "The browser shows a permission popup, then calls one of your two functions." },
+          "right": { "label": "In this sandbox", "code": "const geo = fakeGeolocation;\ngeo.getCurrentPosition(\n  (pos) => console.log(pos.coords.latitude),\n  (err) => console.log(err.message)\n);", "note": "This sandbox can't ask for permissions, so a pretend geolocation with exactly the same shape answers instead." }
+        },
+        {
+          "kind": "example",
+          "heading": "Getting the position (simulated)",
+          "html": "<button id=\"find\">📍 Where am I?</button>\n<p id=\"out\"></p>",
+          "css": "body { font: 14px system-ui; }\n#out { font-weight: 700; color: #129b84; }",
+          "js": "// Pretend geolocation for this sandbox: answers like the real one, from Pune.\nconst fakeGeolocation = {\n  getCurrentPosition(success) {\n    setTimeout(() => success({\n      coords: { latitude: 18.5204, longitude: 73.8567, accuracy: 25 },\n      timestamp: Date.now(),\n    }), 800);\n  },\n};\nconst geo = fakeGeolocation; // real site: navigator.geolocation\n\ndocument.querySelector('#find').addEventListener('click', () => {\n  document.querySelector('#out').textContent = 'Finding you...';\n  geo.getCurrentPosition((pos) => {\n    const { latitude, longitude, accuracy } = pos.coords;\n    document.querySelector('#out').textContent =\n      `You're at ${latitude.toFixed(4)}, ${longitude.toFixed(4)} (within ${accuracy} m)`;\n    console.log('Map link: https://www.openstreetmap.org/?mlat=' + latitude + '&mlon=' + longitude);\n  });\n});",
+          "explain": "The answer comes later, not straight away, so you pass a function that runs when it's ready. pos.coords holds latitude, longitude and accuracy (how sure it is, in metres)."
+        },
+        {
+          "kind": "example",
+          "heading": "Handling 'no' and other errors",
+          "html": "<button id=\"allow\">User taps Allow</button>\n<button id=\"block\">User taps Block</button>\n<p id=\"out\"></p>",
+          "css": "body { font: 14px system-ui; }",
+          "js": "function fakeGeo(allowed) {\n  return {\n    getCurrentPosition(success, error) {\n      setTimeout(() => allowed\n        ? success({ coords: { latitude: 28.6139, longitude: 77.209, accuracy: 40 } })\n        : error({ code: 1, message: 'User denied Geolocation' }), 500);\n    },\n  };\n}\nfunction locate(geo) {\n  geo.getCurrentPosition(\n    (pos) => (document.querySelector('#out').textContent = 'Found you in Delhi: ' + pos.coords.latitude),\n    (err) => {\n      const why = { 1: 'You said no. You can type your city instead.', 2: 'Position unavailable.', 3: 'Took too long.' };\n      document.querySelector('#out').textContent = why[err.code];\n      console.log('error code', err.code, err.message);\n    },\n    { timeout: 10000, enableHighAccuracy: false }\n  );\n}\ndocument.querySelector('#allow').onclick = () => locate(fakeGeo(true));\ndocument.querySelector('#block').onclick = () => locate(fakeGeo(false));",
+          "explain": "Always pass the second (error) function. Code 1 means permission denied, 2 means the position couldn't be found, 3 means timeout. The third argument holds options: a timeout, and enableHighAccuracy for GPS-level precision (slower, uses more battery)."
+        },
+        {
+          "kind": "table",
+          "heading": "Geolocation reference",
+          "columns": ["Name", "What it does"],
+          "rows": [
+            ["getCurrentPosition(ok, err, options)", "get the position once"],
+            ["watchPosition(ok, err, options)", "keep calling ok every time the position changes; returns an id"],
+            ["clearWatch(id)", "stop watching"],
+            ["coords.latitude / longitude", "the position in degrees"],
+            ["coords.accuracy", "how accurate, in metres"],
+            ["coords.speed / heading", "speed in m/s and direction (if moving)"],
+            ["enableHighAccuracy", "option: use GPS if possible"],
+            ["timeout / maximumAge", "option: how long to wait / how old a cached position may be"]
+          ]
+        },
+        {
+          "kind": "note",
+          "tone": "warn",
+          "text": "Location is personal. Only ask when the user does something that needs it (like pressing \"Find shops near me\"), never the moment the page opens. People say no to surprise popups, and the browser remembers that no."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "Latitude lines run flat like the rungs of a ladder (\"ladder-tude\"), longitude lines run long from pole to pole. Pune is about 18.5° north and 73.9° east. Now you know your coordinates are just two numbers."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "const pos = navigator.geolocation.getCurrentPosition();\nconsole.log(pos.coords);",
+          "right": "navigator.geolocation.getCurrentPosition((pos) => {\n  console.log(pos.coords);\n});",
+          "why": "It doesn't return the position. It calls your function later, once the user agrees and the device finds itself."
+        },
+        {
+          "wrong": "navigator.geolocation.getCurrentPosition(show);",
+          "right": "navigator.geolocation.getCurrentPosition(show, showError);",
+          "why": "Without an error function, nothing happens when the user says no, and they're left waiting."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "What does error code 1 mean?",
+          "options": ["Timeout", "Permission denied", "Position unavailable", "Success"],
+          "answer": 1,
+          "explain": "Code 1 is PERMISSION_DENIED: the user said no."
+        },
+        {
+          "question": "Which method keeps giving you updates as the device moves?",
+          "options": ["getCurrentPosition", "watchPosition", "trackPosition", "setInterval"],
+          "answer": 1,
+          "explain": "watchPosition calls your function every time the position changes. Stop it with clearWatch."
+        },
+        {
+          "question": "When should a page ask for location?",
+          "options": ["As soon as it loads", "When the user does something that needs it", "Never", "Every minute"],
+          "answer": 1,
+          "explain": "Ask in context, like after pressing \"Shops near me\". Users understand why and are more likely to allow it."
+        }
+      ],
+      "tryIt": {
+        "task": "Make the fake location update every second (like watchPosition) by moving the latitude a tiny bit each time, and print each new position. Add a Stop button that clears the timer.",
+        "html": "<button id=\"start\">Start my walk</button>\n<button id=\"stop\">Stop</button>",
+        "js": "let lat = 19.076;\nconst lng = 72.8777;\nlet timer;\ndocument.querySelector('#start').onclick = () => {\n  // every second: lat += 0.0001, then console.log the position\n};\ndocument.querySelector('#stop').onclick = () => {\n  // stop the timer\n};"
+      },
+      "remember": "Ask in context, pass a success AND an error function, and the answer comes later.",
+      "related": ["html-web-apis-intro", "html-web-storage"]
+    },
+    {
+      "id": "html-drag-drop",
+      "title": "Drag and Drop API",
+      "covers": ["Drag and Drop API"],
+      "level": "intermediate",
+      "minutes": 11,
+      "intro": "Drag and drop lets users pick something up with the mouse and drop it somewhere else: moving cards on a task board, sorting a list, dropping a photo to upload it. You mark things draggable, then listen for a few events on the thing being dragged and on the place it lands.",
+      "analogy": {
+        "icon": "🧺",
+        "title": "Sorting fruit into baskets",
+        "text": "Picking up a mango (dragstart), carrying it over a basket (dragover), and letting go (drop). The basket has to agree to take it, and you write a little label on the way (\"this is the mango\") so the basket knows what landed. That label is dataTransfer."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "The events, in order",
+          "html": "<div class='w'><div class='col'><b>On the thing you drag</b><span class='e a'>dragstart<small>pick it up, write a label</small></span><span class='e a'>dragend<small>let go, anywhere</small></span></div><div class='mid'>🥭 ➜ ➜ ➜</div><div class='col'><b>On the drop zone</b><span class='e b'>dragenter<small>arrives over it</small></span><span class='e b'>dragover<small>hovering: preventDefault() = \"you may drop here\"</small></span><span class='e b'>dragleave<small>moves away</small></span><span class='e c'>drop<small>let go here: read the label</small></span></div></div>",
+          "css": "body{margin:0;font:12px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.w{display:flex;align-items:center;gap:14px}.col{display:grid;gap:6px;width:200px}.col b{color:#7c5cff}.e{border-radius:10px;padding:6px 10px;font:600 12px ui-monospace,monospace;display:grid}.e small{font:11px system-ui;color:#444}.a{background:#ffe7a8}.b{background:#d6f7f0}.c{background:#ffd6df}.mid{font-size:20px;color:#ff6b8b}",
+          "caption": "No preventDefault() in dragover means no drop. That's the number one gotcha.",
+          "height": 250
+        },
+        {
+          "kind": "example",
+          "heading": "Fruit into the basket",
+          "html": "<div class=\"shelf\">\n  <span id=\"mango\" draggable=\"true\">🥭</span>\n  <span id=\"banana\" draggable=\"true\">🍌</span>\n  <span id=\"grapes\" draggable=\"true\">🍇</span>\n</div>\n<div id=\"basket\">🧺 Drop fruit here</div>",
+          "css": ".shelf span { font-size: 36px; cursor: grab; }\n#basket { margin-top: 12px; padding: 20px; min-height: 50px; border: 3px dashed #22c3a6; border-radius: 14px; font: 15px system-ui; font-size: 30px; }\n#basket.over { background: #d6f7f0; }",
+          "js": "document.querySelectorAll('[draggable]').forEach((fruit) => {\n  fruit.addEventListener('dragstart', (e) => {\n    e.dataTransfer.setData('text/plain', fruit.id); // the label\n  });\n});\n\nconst basket = document.querySelector('#basket');\nbasket.addEventListener('dragover', (e) => {\n  e.preventDefault(); // \"yes, you may drop here\"\n  basket.classList.add('over');\n});\nbasket.addEventListener('dragleave', () => basket.classList.remove('over'));\nbasket.addEventListener('drop', (e) => {\n  e.preventDefault();\n  basket.classList.remove('over');\n  const id = e.dataTransfer.getData('text/plain');\n  basket.append(document.getElementById(id)); // move it in\n  console.log(id + ' is in the basket');\n});",
+          "explain": "Drag a fruit with your mouse and drop it in the basket. dragstart writes the fruit's id on the label, dragover says the basket accepts drops (and lights it up), drop reads the label and moves that exact element into the basket.",
+          "notes": [
+            { "line": 2, "text": "draggable=\"true\" lets it be picked up" },
+            { "line": 6, "text": "The drop zone" }
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "A to-do board: move cards between columns",
+          "html": "<div class=\"board\">\n  <div class=\"col\" data-name=\"To do\">\n    <h3>To do</h3>\n    <p class=\"card\" id=\"c1\" draggable=\"true\">Buy notebooks</p>\n    <p class=\"card\" id=\"c2\" draggable=\"true\">Practise flexbox</p>\n  </div>\n  <div class=\"col\" data-name=\"Done\">\n    <h3>Done</h3>\n  </div>\n</div>",
+          "css": ".board { display: flex; gap: 10px; font: 14px system-ui; }\n.col { flex: 1; background: #f3efff; border-radius: 10px; padding: 8px; min-height: 140px; }\nh3 { margin: 0 0 6px; font-size: 14px; }\n.card { background: white; border-radius: 8px; padding: 8px; margin: 6px 0; cursor: grab; box-shadow: 0 1px 3px #0002; }\n.card.dragging { opacity: 0.4; }",
+          "js": "document.querySelectorAll('.card').forEach((card) => {\n  card.addEventListener('dragstart', (e) => {\n    e.dataTransfer.setData('text/plain', card.id);\n    card.classList.add('dragging');\n  });\n  card.addEventListener('dragend', () => card.classList.remove('dragging'));\n});\ndocument.querySelectorAll('.col').forEach((col) => {\n  col.addEventListener('dragover', (e) => e.preventDefault());\n  col.addEventListener('drop', (e) => {\n    const card = document.getElementById(e.dataTransfer.getData('text/plain'));\n    col.append(card);\n    console.log('\"' + card.textContent + '\" moved to ' + col.dataset.name);\n  });\n});",
+          "explain": "The same three events, used on two columns. dragend fires on the card when the drag finishes, wherever it ends, so it's the right place to undo the faded \"dragging\" look."
+        },
+        {
+          "kind": "table",
+          "heading": "Drag and drop reference",
+          "columns": ["Name", "Where", "Job"],
+          "rows": [
+            ["draggable=\"true\"", "attribute on the item", "allow picking it up (links and images are draggable already)"],
+            ["dragstart", "item", "set the data to carry"],
+            ["drag", "item", "fires constantly while dragging"],
+            ["dragend", "item", "drag finished (dropped or cancelled)"],
+            ["dragenter / dragleave", "drop zone", "item arrives over / leaves"],
+            ["dragover", "drop zone", "must call preventDefault() to allow dropping"],
+            ["drop", "drop zone", "read the data and do the move"],
+            ["dataTransfer.setData(type, value)", "in dragstart", "write the label"],
+            ["dataTransfer.getData(type)", "in drop", "read the label"],
+            ["dataTransfer.files", "in drop", "files dropped from the computer"]
+          ]
+        },
+        {
+          "kind": "note",
+          "tone": "warn",
+          "text": "Drag and drop needs a mouse; the built-in API doesn't work with touch on many phones or with the keyboard. Always offer another way too, like Move to Done buttons, so everyone can do the same thing."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "Forgetting preventDefault() in dragover is such a classic mistake that almost every developer has stared at a drop zone, dropping things on it over and over, wondering why it ignores them. Now you won't."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "zone.addEventListener('drop', handleDrop);",
+          "right": "zone.addEventListener('dragover', (e) => e.preventDefault());\nzone.addEventListener('drop', handleDrop);",
+          "why": "By default, elements refuse drops. preventDefault() in dragover is what makes the drop event fire."
+        },
+        {
+          "wrong": "<div class=\"card\">Buy notebooks</div>",
+          "right": "<div class=\"card\" draggable=\"true\">Buy notebooks</div>",
+          "why": "Most elements can't be dragged until you add draggable=\"true\"."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Your drop zone never receives the drop event. What's the most likely fix?",
+          "options": ["Add draggable to the zone", "Call preventDefault() in the dragover handler", "Use click instead", "Add an id"],
+          "answer": 1,
+          "explain": "dragover must call preventDefault() to tell the browser dropping is allowed."
+        },
+        {
+          "question": "How does the drop zone know WHAT was dropped?",
+          "options": ["It guesses", "dataTransfer.getData() reads what dragstart set", "event.target", "A global variable is required"],
+          "answer": 1,
+          "explain": "dragstart writes data with setData; drop reads it back with getData."
+        }
+      ],
+      "tryIt": {
+        "task": "Add a third column, Doing, and make cards movable into it. Bonus: add a Move to Done button on each card for keyboard users.",
+        "html": "<div class=\"board\">\n  <div class=\"col\"><h3>To do</h3>\n    <p class=\"card\" id=\"c1\" draggable=\"true\">Read chapter 3</p>\n  </div>\n  <div class=\"col\"><h3>Done</h3></div>\n</div>",
+        "css": ".board { display: flex; gap: 10px; font: 14px system-ui; }\n.col { flex: 1; background: #f3efff; border-radius: 10px; padding: 8px; min-height: 120px; }\n.card { background: white; padding: 8px; border-radius: 8px; cursor: grab; }",
+        "js": "document.querySelectorAll('.card').forEach((card) => {\n  card.addEventListener('dragstart', (e) => e.dataTransfer.setData('text/plain', card.id));\n});\ndocument.querySelectorAll('.col').forEach((col) => {\n  col.addEventListener('dragover', (e) => e.preventDefault());\n  col.addEventListener('drop', (e) => col.append(document.getElementById(e.dataTransfer.getData('text/plain'))));\n});"
+      },
+      "remember": "draggable on the item, setData on dragstart, preventDefault on dragover, getData on drop.",
+      "related": ["html-web-apis-intro", "html-focus-tabindex"]
+    },
+    {
+      "id": "html-popover",
+      "title": "Popover API: pop-ups with no JavaScript",
+      "covers": ["Popover API"],
+      "level": "intermediate",
+      "minutes": 9,
+      "intro": "Menus, tooltips, little info boxes: things that pop up over the page and disappear when you click away. The popover attribute gives you all of that in plain HTML. The browser handles showing, hiding, the Esc key, clicking outside, and keeping it on top of everything.",
+      "analogy": {
+        "icon": "🗒️",
+        "title": "A sticky note on the fridge",
+        "text": "A sticky note appears on top of everything when you need it, and you peel it off when you're done. You don't rebuild the fridge to add one. A popover is a sticky note for your page: one attribute to make it, one button to show it."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "Button and popover, linked by an id",
+          "html": "<div class='w'><code class='b'>&lt;button <u>popovertarget=\"tip\"</u>&gt;</code><span class='ar'>▶ opens ▶</span><code class='p'>&lt;div <u>id=\"tip\"</u> popover&gt;</code></div><div class='scene'><span class='btn'>What is chai?</span><div class='pop'>☕ Tea boiled with milk and spices.<small>Esc or click outside to close</small></div></div>",
+          "css": "body{margin:0;font:12px system-ui;display:grid;place-content:center;gap:16px;height:100vh;background:#faf8ff}.w{display:flex;align-items:center;gap:10px}code{border-radius:8px;padding:6px 10px;font:12px ui-monospace,monospace}code u{text-decoration-color:#ff6b8b;text-decoration-thickness:2px}.b{background:#e9e2ff}.p{background:#d6f7f0}.ar{color:#7c5cff;font-weight:700}.scene{position:relative;height:110px;background:#fff;border-radius:14px;box-shadow:0 2px 6px #0001}.btn{position:absolute;left:20px;top:16px;background:#7c5cff;color:#fff;border-radius:8px;padding:6px 12px}.pop{position:absolute;left:110px;top:44px;background:#fff;border:2px solid #22c3a6;border-radius:10px;padding:10px;box-shadow:0 6px 16px #0002;display:grid;gap:4px}.pop small{color:#888}",
+          "caption": "popovertarget on the button matches the id of the popover.",
+          "height": 230
+        },
+        {
+          "kind": "example",
+          "heading": "Your first popover",
+          "html": "<button popovertarget=\"tip\">What is chai? ☕</button>\n\n<div id=\"tip\" popover>\n  <b>Chai</b> is tea boiled with milk, sugar and spices\n  like ginger and cardamom.\n  <p>Press Esc or click outside to close.</p>\n</div>",
+          "css": "body { font: 14px system-ui; }\n[popover] { border: 2px solid #22c3a6; border-radius: 12px; padding: 14px; max-width: 240px; }\n[popover]::backdrop { background: rgb(0 0 0 / 0.15); }",
+          "explain": "Not a single line of JavaScript. Click the button to open, then click outside or press Esc. The popover sits in a special \"top layer\" above everything else on the page. ::backdrop styles the space behind it.",
+          "notes": [
+            { "line": 1, "text": "Points at the popover's id" },
+            { "line": 3, "text": "popover makes it hidden until opened" }
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "Show, hide, manual and JavaScript",
+          "html": "<button popovertarget=\"menu\">☰ Menu</button>\n<div id=\"menu\" popover>\n  <a href=\"#\">Profile</a><br><a href=\"#\">Settings</a>\n</div>\n\n<button popovertarget=\"toast\" popovertargetaction=\"show\">Save</button>\n<div id=\"toast\" popover=\"manual\">\n  ✅ Saved!\n  <button popovertarget=\"toast\" popovertargetaction=\"hide\">✕</button>\n</div>",
+          "css": "body { font: 14px system-ui; }\n[popover] { border: 0; border-radius: 10px; padding: 12px; box-shadow: 0 6px 20px #0003; }\n#toast { margin: 0; inset: auto 16px 16px auto; background: #d6f7f0; }",
+          "js": "const toast = document.querySelector('#toast');\ntoast.addEventListener('toggle', (e) => {\n  console.log('toast is now', e.newState);\n  if (e.newState === 'open') setTimeout(() => toast.hidePopover(), 3000);\n});",
+          "explain": "An auto popover (the menu) closes when you click outside or open another auto popover. popover=\"manual\" (the toast) stays until it's told to close: by its ✕ button, or by JavaScript's hidePopover() after 3 seconds. popovertargetaction can be toggle (the default), show or hide.",
+          "notes": [
+            { "line": 2, "text": "auto: light-dismiss, one at a time" },
+            { "line": 7, "text": "manual: stays until closed" },
+            { "line": 9, "text": "A button that only hides" }
+          ]
+        },
+        {
+          "kind": "table",
+          "heading": "Popover reference",
+          "columns": ["Name", "Kind", "What it does"],
+          "rows": [
+            ["popover / popover=\"auto\"", "attribute", "closes on Esc, outside click, or when another opens"],
+            ["popover=\"manual\"", "attribute", "only closes when told to"],
+            ["popovertarget=\"id\"", "attribute on a button", "which popover this button controls"],
+            ["popovertargetaction", "attribute on a button", "toggle, show or hide"],
+            ["showPopover() / hidePopover()", "method", "open / close from JavaScript"],
+            ["togglePopover()", "method", "flip between open and closed"],
+            ["toggle", "event", "after it opens or closes (e.newState)"],
+            [":popover-open", "CSS", "style it while it's open"],
+            ["::backdrop", "CSS", "style the area behind it"]
+          ]
+        },
+        {
+          "kind": "compare",
+          "heading": "Popover or <dialog>?",
+          "left": { "label": "popover", "code": "<div id=\"help\" popover>\n  Tip: drag cards to sort.\n</div>", "note": "Light, non-blocking extras: menus, tooltips, toasts. The rest of the page still works." },
+          "right": { "label": "<dialog> with showModal()", "code": "<dialog id=\"confirm\">\n  Delete this photo?\n  <button>Yes</button>\n</dialog>", "note": "A question the user must answer first. Blocks the rest of the page until closed." }
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "Before popover, a simple dropdown menu needed about 40 lines of JavaScript to handle outside clicks, the Esc key and stacking order. Now it's one attribute. Somewhere, a thousand old menu libraries are quietly retiring."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "<button popovertarget=\"#tip\">?</button>\n<div id=\"tip\" popover>...</div>",
+          "right": "<button popovertarget=\"tip\">?</button>\n<div id=\"tip\" popover>...</div>",
+          "why": "popovertarget takes the bare id, not a CSS selector. No # sign."
+        },
+        {
+          "wrong": "<div popover id=\"tip\" style=\"display:block\">...</div>",
+          "right": "<div popover id=\"tip\">...</div>",
+          "why": "Setting display yourself fights the browser's hide and show. Let the popover attribute control visibility."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "How do you link a button to the popover with id=\"info\"?",
+          "options": ["onclick=\"info\"", "popovertarget=\"info\"", "href=\"#info\"", "for=\"info\""],
+          "answer": 1,
+          "explain": "popovertarget takes the id of the popover to toggle."
+        },
+        {
+          "question": "Which popover stays open when you click elsewhere?",
+          "options": ["popover", "popover=\"auto\"", "popover=\"manual\"", "None can"],
+          "answer": 2,
+          "explain": "Manual popovers ignore outside clicks and Esc; you close them yourself."
+        }
+      ],
+      "tryIt": {
+        "task": "Add a second auto popover, a Help box with two tips, opened by a ❓ button. Notice that opening one auto popover closes the other.",
+        "html": "<button popovertarget=\"menu\">☰ Menu</button>\n<div id=\"menu\" popover>\n  <a href=\"#\">Home</a><br><a href=\"#\">Lessons</a>\n</div>",
+        "css": "body { font: 14px system-ui; }\n[popover] { border-radius: 10px; padding: 12px; }"
+      },
+      "remember": "popover on the box, popovertarget on the button: the browser does the rest.",
+      "related": ["html-aria", "html-focus-tabindex"]
+    },
+    {
+      "id": "html-web-storage",
+      "title": "Web Storage API: localStorage and sessionStorage",
+      "covers": ["Web Storage API"],
+      "level": "intermediate",
+      "minutes": 11,
+      "day": 25,
+      "intro": "Web Storage lets a page remember things in the browser: a dark-mode choice, a to-do list, the last score. localStorage keeps data forever (until cleared), sessionStorage keeps it only until the tab closes. Both store text by key, like labelled jars.",
+      "analogy": {
+        "icon": "🫙",
+        "title": "Labelled jars in the kitchen",
+        "text": "Every jar has a label (the key) and something inside (the value): \"sugar\" holds sugar, \"theme\" holds \"dark\". localStorage is the kitchen shelf: the jars stay there tomorrow. sessionStorage is your lunch box: emptied when you get home, which is when the tab closes."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "Two shelves of jars",
+          "html": "<div class='w'><div class='shelf'><b>localStorage</b><small>stays after closing the browser</small><div class='jars'><span>theme<i>\"dark\"</i></span><span>name<i>\"Asha\"</i></span><span>tasks<i>'[\"Read\",\"Run\"]'</i></span></div></div><div class='shelf s'><b>sessionStorage</b><small>emptied when the tab closes</small><div class='jars'><span>step<i>\"2\"</i></span><span>draft<i>\"Dear Ravi...\"</i></span></div></div></div><p class='k'>key ▶ value · values are always <b>text</b></p>",
+          "css": "body{margin:0;font:12px system-ui;display:grid;place-content:center;gap:10px;height:100vh;background:#faf8ff}.w{display:flex;gap:14px}.shelf{background:#fff;border-radius:14px;padding:12px;display:grid;gap:6px;box-shadow:0 2px 6px #0001;border-bottom:6px solid #c9a36b}.shelf b{color:#7c5cff;font:600 13px ui-monospace,monospace}.shelf.s b{color:#129b84}.shelf small{color:#666}.jars{display:flex;gap:8px}.jars span{background:#e9e2ff;border-radius:10px 10px 14px 14px;padding:6px 8px;display:grid;justify-items:center;font:600 11px ui-monospace,monospace}.s .jars span{background:#d6f7f0}.jars i{font:11px ui-monospace,monospace;color:#555;font-style:normal}.k{text-align:center;color:#444;margin:0}",
+          "caption": "Same methods on both. The only difference is how long the jars last.",
+          "height": 220
+        },
+        {
+          "kind": "example",
+          "heading": "Save, read, remove",
+          "html": "<input id=\"name\" placeholder=\"Your name\">\n<button id=\"save\">Save</button>\n<button id=\"forget\">Forget me</button>\n<p id=\"hello\"></p>",
+          "css": "body { font: 14px system-ui; }\n#hello { font-size: 18px; font-weight: 700; color: #7c5cff; }",
+          "js": "// Safety net for this practice sandbox only: if real storage is blocked here,\n// use a stand-in with the same methods. Leave this out on your own site.\ntry { localStorage.getItem('x'); } catch {\n  const d = {};\n  Object.defineProperty(window, 'localStorage', { value: { getItem: (k) => (k in d ? d[k] : null), setItem: (k, v) => { d[k] = String(v); }, removeItem: (k) => { delete d[k]; }, clear: () => Object.keys(d).forEach((k) => delete d[k]) } });\n}\n\nfunction greet() {\n  const name = localStorage.getItem('name'); // null if never saved\n  document.querySelector('#hello').textContent = name ? 'Welcome back, ' + name + '!' : 'Hello, stranger!';\n}\ndocument.querySelector('#save').addEventListener('click', () => {\n  localStorage.setItem('name', document.querySelector('#name').value);\n  greet();\n});\ndocument.querySelector('#forget').addEventListener('click', () => {\n  localStorage.removeItem('name');\n  greet();\n});\ngreet();",
+          "explain": "setItem(key, value) saves, getItem(key) reads (null if nothing's there), removeItem(key) deletes. On a real site, save your name and reload the page: it still says Welcome back."
+        },
+        {
+          "kind": "example",
+          "heading": "Storing lists and objects with JSON",
+          "html": "<input id=\"task\" placeholder=\"New task\">\n<button id=\"add\">Add</button>\n<ul id=\"list\"></ul>",
+          "css": "body { font: 14px system-ui; }",
+          "js": "try { localStorage.getItem('x'); } catch { const d = {}; Object.defineProperty(window, 'localStorage', { value: { getItem: (k) => (k in d ? d[k] : null), setItem: (k, v) => { d[k] = String(v); } } }); }\n\n// Read: text ▶ array (or start empty)\nconst tasks = JSON.parse(localStorage.getItem('tasks')) || [];\n\nfunction show() {\n  document.querySelector('#list').innerHTML = tasks.map((t) => `<li>${t}</li>`).join('');\n}\ndocument.querySelector('#add').addEventListener('click', () => {\n  tasks.push(document.querySelector('#task').value);\n  localStorage.setItem('tasks', JSON.stringify(tasks)); // Save: array ▶ text\n  console.log('Stored text:', localStorage.getItem('tasks'));\n  show();\n});\nshow();",
+          "explain": "Storage only holds text. To save an array or object, turn it into text with JSON.stringify. To get it back, JSON.parse turns the text into a real array again. The console shows the actual text sitting in the jar."
+        },
+        {
+          "kind": "compare",
+          "heading": "Why you need JSON",
+          "left": { "label": "Without JSON", "code": "localStorage.setItem('tasks', ['Read', 'Run']);\nlocalStorage.getItem('tasks');\n// \"Read,Run\"  (just text!)", "note": "The array gets squashed into a plain string. You can't loop over it any more." },
+          "right": { "label": "With JSON", "code": "localStorage.setItem('tasks', JSON.stringify(['Read', 'Run']));\nJSON.parse(localStorage.getItem('tasks'));\n// ['Read', 'Run']", "note": "stringify on the way in, parse on the way out: the array survives." }
+        },
+        {
+          "kind": "table",
+          "heading": "Web Storage reference",
+          "columns": ["Method / property", "What it does"],
+          "rows": [
+            ["setItem(key, value)", "save (value becomes text)"],
+            ["getItem(key)", "read, or null if missing"],
+            ["removeItem(key)", "delete one item"],
+            ["clear()", "delete everything for this site"],
+            ["key(i) / length", "loop over all saved keys"],
+            ["localStorage", "lasts until cleared, shared by all tabs of the site"],
+            ["sessionStorage", "lasts until the tab closes, one tab only"],
+            ["storage event", "fires in OTHER tabs when localStorage changes"]
+          ]
+        },
+        {
+          "kind": "note",
+          "tone": "warn",
+          "text": "Never store passwords, card numbers or secret tokens in Web Storage. Any JavaScript on the page can read it. It's also small (about 5 MB per site) and only for text. It's perfect for preferences and small lists."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "Open DevTools ▶ Application ▶ Local Storage on any website and you'll see its jars. Many news sites store a little note saying how many free articles you've read. Clearing it is the oldest trick in the book."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "const tasks = localStorage.getItem('tasks');\ntasks.push('Run');",
+          "right": "const tasks = JSON.parse(localStorage.getItem('tasks')) || [];\ntasks.push('Run');",
+          "why": "getItem gives back text, not an array. Parse it, and fall back to [] when nothing has been saved yet."
+        },
+        {
+          "wrong": "localStorage.setItem('count', 5);\nlocalStorage.getItem('count') + 1; // \"51\"",
+          "right": "Number(localStorage.getItem('count')) + 1; // 6",
+          "why": "Numbers come back as text, so + joins them. Convert with Number() first."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Which storage is emptied when the tab closes?",
+          "options": ["localStorage", "sessionStorage", "Both", "Neither"],
+          "answer": 1,
+          "explain": "sessionStorage lasts for one tab session. localStorage stays until cleared."
+        },
+        {
+          "question": "What does getItem return for a key that was never saved?",
+          "options": ["undefined", "\"\" (empty text)", "null", "An error"],
+          "answer": 2,
+          "explain": "getItem returns null for missing keys, which is why `|| []` is a handy fallback."
+        },
+        {
+          "question": "How do you save an object?",
+          "options": ["setItem('user', user)", "setItem('user', JSON.stringify(user))", "setItem(user)", "setObject('user', user)"],
+          "answer": 1,
+          "explain": "Turn it into text with JSON.stringify, and JSON.parse it when reading."
+        }
+      ],
+      "tryIt": {
+        "task": "Make a dark mode switch that remembers: when clicked, toggle a 'dark' class on body and save 'dark' or 'light' in localStorage. On page load, read it and apply it.",
+        "html": "<button id=\"toggle\">🌓 Dark mode</button>\n<p>Kabir's reading list</p>",
+        "css": "body { font: 15px system-ui; transition: 0.3s; }\nbody.dark { background: #1d1b2e; color: #eee; }",
+        "js": "try { localStorage.getItem('x'); } catch { const d = {}; Object.defineProperty(window, 'localStorage', { value: { getItem: (k) => (k in d ? d[k] : null), setItem: (k, v) => { d[k] = String(v); } } }); }\n\n// 1. on load: read 'theme' and apply it\n// 2. on click: toggle the class and save the new theme"
+      },
+      "remember": "setItem to save, getItem to read, JSON for anything that isn't text, never secrets.",
+      "related": ["html-web-apis-intro", "html-advanced-forms", "html-security"]
+    },
+    {
+      "id": "html-web-workers",
+      "title": "Web Workers API: work without freezing",
+      "covers": ["Web Workers API"],
+      "level": "advanced",
+      "minutes": 11,
+      "intro": "JavaScript on a page normally does one thing at a time. If it's busy crunching numbers for three seconds, the page freezes: buttons don't respond, animations stop. A Web Worker is a helper that runs code on a separate thread, in the background, and sends the answer back when it's done.",
+      "analogy": {
+        "icon": "👷",
+        "title": "A shopkeeper and a helper",
+        "text": "A small shop with one shopkeeper: if he goes to the back to count a whole sack of rice, the queue at the counter waits. Hire a helper to count the rice in the back room and the shopkeeper keeps serving customers. When the helper is done, he shouts the number through the door. That shout is postMessage."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "Main thread and worker talk by messages",
+          "html": "<div class='w'><div class='t m'><b>Main thread</b><small>clicks, drawing, animations</small><span>🙂 stays responsive</span></div><div class='msgs'><div class='msg r'>postMessage(3000000) ▶</div><div class='msg l'>◀ postMessage(216816)</div></div><div class='t k'><b>Worker</b><small>heavy maths, in the back room</small><span>🧮 counting...</span></div></div>",
+          "css": "body{margin:0;font:12px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.w{display:flex;align-items:center;gap:12px}.t{border-radius:14px;padding:14px;display:grid;gap:6px;width:150px}.t b{font:600 13px ui-monospace,monospace}.t small{color:#444}.m{background:#e9e2ff}.k{background:#ffe7a8}.msgs{display:grid;gap:10px}.msg{font:600 11px ui-monospace,monospace;background:#fff;border-radius:20px;padding:6px 10px;box-shadow:0 1px 4px #0002}.r{color:#7c5cff}.l{color:#b37400}",
+          "caption": "They don't share variables. They only pass messages back and forth.",
+          "height": 200
+        },
+        {
+          "kind": "example",
+          "heading": "Feel the freeze, then fix it",
+          "html": "<div class=\"spinner\">🌀</div>\n<button id=\"main\">Count primes on the main thread</button>\n<button id=\"worker\">Count primes in a worker</button>",
+          "css": "body { font: 14px system-ui; display: grid; gap: 8px; justify-items: start; }\n.spinner { font-size: 40px; animation: spin 1s linear infinite; }\n@keyframes spin { to { transform: rotate(360deg); } }",
+          "js": "function countPrimes(limit) {\n  let count = 0;\n  for (let n = 2; n < limit; n++) {\n    let prime = true;\n    for (let d = 2; d * d <= n; d++) if (n % d === 0) { prime = false; break; }\n    if (prime) count++;\n  }\n  return count;\n}\n\ndocument.querySelector('#main').addEventListener('click', () => {\n  console.log('Main thread: counting (watch the spinner freeze)...');\n  setTimeout(() => console.log('Main thread found', countPrimes(3000000), 'primes'), 50);\n});\n\n// The worker's code, turned into a file in memory (a real site would use worker.js)\nconst code = countPrimes.toString() + '\\nonmessage = (e) => postMessage(countPrimes(e.data));';\nconst worker = new Worker(URL.createObjectURL(new Blob([code], { type: 'text/javascript' })));\nworker.onmessage = (e) => console.log('Worker found', e.data, 'primes');\n\ndocument.querySelector('#worker').addEventListener('click', () => {\n  console.log('Worker: counting (the spinner keeps going)...');\n  worker.postMessage(3000000);\n});",
+          "explain": "Press the first button: the spinner stops dead for a second or so, because the page is too busy to draw. Press the second: the same maths runs in a worker and the spinner never stops. Normally the worker's code lives in its own file, new Worker('worker.js'); here we build that file in memory with a Blob so it works offline."
+        },
+        {
+          "kind": "compare",
+          "heading": "The two files of a real worker",
+          "left": { "label": "main.js", "code": "const worker = new Worker('worker.js');\n\nworker.postMessage({ marks: [78, 92, 85] });\n\nworker.onmessage = (e) => {\n  console.log('Average:', e.data);\n};", "note": "Creates the worker, sends it a job, listens for the answer." },
+          "right": { "label": "worker.js", "code": "onmessage = (e) => {\n  const { marks } = e.data;\n  const sum = marks.reduce((a, b) => a + b, 0);\n  postMessage(sum / marks.length);\n};", "note": "Waits for a job, does the work, posts the result back." }
+        },
+        {
+          "kind": "table",
+          "heading": "Worker reference",
+          "columns": ["Name", "Where", "What it does"],
+          "rows": [
+            ["new Worker('file.js')", "main", "start a worker"],
+            ["worker.postMessage(data)", "main", "send data to the worker"],
+            ["worker.onmessage", "main", "receive the worker's answers"],
+            ["worker.terminate()", "main", "stop the worker immediately"],
+            ["onmessage", "worker", "receive jobs"],
+            ["postMessage(data)", "worker", "send an answer back"],
+            ["self.close()", "worker", "the worker stops itself"],
+            ["error event", "main", "the worker crashed"]
+          ]
+        },
+        {
+          "kind": "text",
+          "heading": "What a worker can and can't do",
+          "body": "A worker can do maths, loop over big arrays, use fetch, timers and many other APIs.\n\nA worker can't touch the page: no `document`, no `querySelector`, no changing elements. Only the main thread may do that. So the pattern is always the same: the worker calculates, sends the result, and the main thread puts it on screen.\n\nMessages are copied, not shared. If you send an object and the worker changes it, your original stays the same."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "Your phone probably has 6 or 8 processor cores, and an ordinary web page uses roughly one of them for its JavaScript. Workers let you finally hire the rest of the staff."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "// inside worker.js\ndocument.querySelector('#result').textContent = total;",
+          "right": "// inside worker.js\npostMessage(total);\n// main.js\nworker.onmessage = (e) => (result.textContent = e.data);",
+          "why": "Workers have no access to the page. Send the result back and let the main thread update the screen."
+        },
+        {
+          "wrong": "const answer = worker.postMessage(1000);",
+          "right": "worker.postMessage(1000);\nworker.onmessage = (e) => console.log(e.data);",
+          "why": "postMessage doesn't return the answer. It arrives later, through the message event."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Why use a Web Worker?",
+          "options": ["To make the page prettier", "To run heavy code without freezing the page", "To store data", "To access the DOM faster"],
+          "answer": 1,
+          "explain": "Workers run on a separate thread, so the page keeps responding."
+        },
+        {
+          "question": "Can a worker change an element on the page?",
+          "options": ["Yes, with document.querySelector", "No, it must send a message to the main thread", "Only with innerHTML", "Only if it's an image"],
+          "answer": 1,
+          "explain": "Workers can't touch the DOM. They post messages; the main thread updates the page."
+        }
+      ],
+      "tryIt": {
+        "task": "Write a worker that receives an array of numbers and posts back their sum. Send it [10, 20, 30, 40] and log the answer.",
+        "html": "<button id=\"go\">Add them up in a worker</button>",
+        "js": "const code = `\n  onmessage = (e) => {\n    // add up e.data and postMessage the total\n  };\n`;\nconst worker = new Worker(URL.createObjectURL(new Blob([code], { type: 'text/javascript' })));\nworker.onmessage = (e) => console.log('Total:', e.data);\ndocument.querySelector('#go').onclick = () => worker.postMessage([10, 20, 30, 40]);"
+      },
+      "remember": "Heavy work goes to a worker; it talks only by postMessage and never touches the page.",
+      "related": ["html-web-apis-intro", "html-server-sent-events"]
+    },
+    {
+      "id": "html-server-sent-events",
+      "title": "Server-Sent Events: live updates from the server",
+      "covers": ["Server-Sent Events API"],
+      "level": "advanced",
+      "minutes": 10,
+      "intro": "Normally a page asks the server for something and gets one answer. With Server-Sent Events (SSE), the page opens one connection and the server keeps pushing new messages down it whenever it likes: live cricket scores, news tickers, delivery tracking, an AI writing its reply word by word.",
+      "analogy": {
+        "icon": "📻",
+        "title": "Live radio commentary",
+        "text": "You don't phone the stadium every minute to ask the score. You tune in to the radio once and the commentator tells you every ball as it happens. EventSource is tuning the radio; each message event is the commentator's next line."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "One connection, many messages, one direction",
+          "html": "<div class='w'><div class='box s'>🖥️ Server<small>/score-stream</small></div><div class='pipe'><span>data: IND 12/0 ▶</span><span>data: IND 18/1 ▶</span><span>event: wicket ▶</span><span>data: IND 24/1 ▶</span></div><div class='box b'>🌐 Browser<small>new EventSource(...)</small></div></div><p class='k'>Server ▶ browser only. For two-way chat, use WebSockets.</p>",
+          "css": "body{margin:0;font:12px system-ui;display:grid;place-content:center;gap:10px;height:100vh;background:#faf8ff}.w{display:flex;align-items:center;gap:10px}.box{border-radius:14px;padding:14px;display:grid;gap:4px;font-weight:700;font-size:14px}.box small{font:11px ui-monospace,monospace;color:#444}.s{background:#ffe7a8}.b{background:#e9e2ff}.pipe{display:grid;gap:5px;background:#fff;border:2px dashed #22c3a6;border-radius:12px;padding:8px}.pipe span{font:11px ui-monospace,monospace;background:#d6f7f0;border-radius:6px;padding:3px 8px}.k{text-align:center;color:#555;margin:0}",
+          "caption": "The connection stays open and the server writes a new message whenever something happens.",
+          "height": 220
+        },
+        {
+          "kind": "compare",
+          "heading": "Real code vs the practice version",
+          "left": { "label": "On a real site", "code": "const source = new EventSource('/score-stream');\nsource.onmessage = (e) => {\n  console.log(e.data);\n};", "note": "Needs a server that keeps the connection open and writes messages." },
+          "right": { "label": "In this sandbox", "code": "const source = new FakeEventSource('/score-stream');\nsource.onmessage = (e) => {\n  console.log(e.data);\n};", "note": "There's no server here, so a pretend EventSource with the same shape sends scores on a timer." }
+        },
+        {
+          "kind": "example",
+          "heading": "A live cricket scoreboard (simulated stream)",
+          "html": "<div class=\"board\">\n  <b>IND vs AUS</b>\n  <p id=\"score\">Waiting for the first ball...</p>\n  <small id=\"state\">connecting</small>\n</div>",
+          "css": ".board { font: 15px system-ui; background: #0f5132; color: #fff; padding: 14px; border-radius: 12px; max-width: 240px; }\n#score { font-size: 26px; font-weight: 800; margin: 6px 0; }\nsmall { color: #b6f0d0; }",
+          "js": "// Pretend server stream: same events as a real EventSource, sent on a timer.\nclass FakeEventSource {\n  constructor(url) {\n    const balls = ['IND 4/0', 'IND 10/0', 'IND 10/1', 'IND 16/1', 'IND 22/1'];\n    setTimeout(() => this.onopen?.({}), 300);\n    this.timer = setInterval(() => {\n      if (!balls.length) return this.close();\n      this.onmessage?.({ data: balls.shift() });\n    }, 1200);\n  }\n  close() { clearInterval(this.timer); console.log('stream closed'); }\n}\n\nconst source = new FakeEventSource('/score-stream'); // real: new EventSource(...)\nsource.onopen = () => (document.querySelector('#state').textContent = '🟢 live');\nsource.onmessage = (e) => {\n  document.querySelector('#score').textContent = e.data;\n  console.log('message:', e.data);\n};",
+          "explain": "Each message's data replaces the score. With a real EventSource the code below the class is exactly the same, and the browser even reconnects by itself if the connection drops."
+        },
+        {
+          "kind": "example",
+          "heading": "What the server actually sends",
+          "html": "<pre id=\"raw\"></pre>",
+          "css": "pre { background: #1d1b2e; color: #d6f7f0; padding: 12px; border-radius: 10px; font-size: 13px; }",
+          "js": "// The stream is plain text. Each message ends with a blank line.\nconst stream = 'data: IND 4/0\\n\\n' +\n  'event: wicket\\ndata: Smith c Kohli b Bumrah\\n\\n' +\n  'id: 42\\ndata: {\"runs\": 10, \"wickets\": 1}\\n\\n';\ndocument.querySelector('#raw').textContent = stream;\n\n// How the browser reads it: split on blank lines, then read each field\nfor (const block of stream.trim().split('\\n\\n')) {\n  const msg = { event: 'message' };\n  for (const line of block.split('\\n')) {\n    const [field, ...rest] = line.split(': ');\n    msg[field] = rest.join(': ');\n  }\n  console.log('fires a \"' + msg.event + '\" event with data:', msg.data);\n}",
+          "explain": "The server writes lines of plain text: data: is the message, event: gives it a custom name (so you'd listen with source.addEventListener('wicket', ...)), and id: lets the browser say where it got up to if it reconnects. A blank line ends each message."
+        },
+        {
+          "kind": "table",
+          "heading": "EventSource reference",
+          "columns": ["Name", "What it does"],
+          "rows": [
+            ["new EventSource(url)", "open the stream"],
+            ["onmessage", "a message with no event: name arrives"],
+            ["addEventListener('name', fn)", "a message with event: name arrives"],
+            ["onopen / onerror", "connected / something went wrong (it retries itself)"],
+            ["e.data", "the message text (JSON.parse it if it's JSON)"],
+            ["e.lastEventId", "the id: of the message"],
+            ["close()", "hang up for good"],
+            ["readyState", "0 connecting, 1 open, 2 closed"]
+          ]
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "When an AI chatbot types its answer word by word, that's very often a stream of server-sent events, one small chunk of text per message. You're watching data: lines arrive."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "source.onmessage = (e) => show(e.data.runs);",
+          "right": "source.onmessage = (e) => show(JSON.parse(e.data).runs);",
+          "why": "e.data is always text. If the server sends JSON, parse it first."
+        },
+        {
+          "wrong": "source.onmessage = (e) => { ... }; // for 'event: wicket' messages",
+          "right": "source.addEventListener('wicket', (e) => { ... });",
+          "why": "Messages with a custom event: name don't go to onmessage. Listen for that name."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Which direction do Server-Sent Events flow?",
+          "options": ["Browser to server only", "Server to browser only", "Both ways", "Browser to browser"],
+          "answer": 1,
+          "explain": "SSE is one-way, server to browser. For two-way, use WebSockets or fetch."
+        },
+        {
+          "question": "What ends one message in the stream?",
+          "options": ["A semicolon", "A blank line", "The word END", "A closing tag"],
+          "answer": 1,
+          "explain": "Each message is one or more field lines followed by a blank line."
+        }
+      ],
+      "tryIt": {
+        "task": "Add a 'wicket' event to the fake stream: give the class an addEventListener(name, fn) method that stores listeners, fire 'wicket' after the third ball, and show \"🏏 WICKET!\" when it arrives.",
+        "html": "<p id=\"score\">...</p>",
+        "js": "class FakeEventSource {\n  constructor() {\n    const balls = ['IND 4/0', 'IND 10/0', 'IND 10/1'];\n    this.timer = setInterval(() => {\n      if (!balls.length) return clearInterval(this.timer);\n      this.onmessage?.({ data: balls.shift() });\n    }, 1000);\n  }\n}\nconst source = new FakeEventSource();\nsource.onmessage = (e) => (document.querySelector('#score').textContent = e.data);"
+      },
+      "remember": "new EventSource(url) tunes in; the server pushes data: lines; you listen.",
+      "related": ["html-web-workers", "html-web-apis-intro"]
+    }
+  ]
+}

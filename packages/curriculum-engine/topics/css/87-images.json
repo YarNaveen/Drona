@@ -1,0 +1,1047 @@
+{
+  "subject": "css",
+  "id": "css-advanced-images",
+  "title": "CSS Images",
+  "order": 87,
+  "blurb": "Round them, frame them, filter them, cut them into shapes, crop them neatly and pop them open full screen.",
+  "topics": [
+    {
+      "id": "css-image-styling",
+      "title": "Styling images: rounded, circles, cards and centring",
+      "covers": [
+        "CSS Image Styling",
+        "CSS Image Centering"
+      ],
+      "level": "beginner",
+      "minutes": 9,
+      "intro": "Out of the box an image is a plain rectangle sitting in a line of text. A few lines of CSS turn it into a rounded photo, a round profile picture, a framed thumbnail or a little polaroid card. And once it looks good, you'll want it in the middle, so we'll learn the three easy ways to centre an image too.",
+      "analogy": {
+        "icon": "🖼️",
+        "title": "Framing a photo at the studio",
+        "text": "The photo itself never changes. At the frame shop you choose the frame: rounded corners, an oval cut-out, a white border, a little shadow on the wall. CSS is your frame shop: the picture stays the same, and you pick how it's presented and where it hangs."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "Same picture, four frames",
+          "html": "<div class='row'><div class='f'><i class='r'></i><b>border-radius: 16px</b></div><div class='f'><i class='c'></i><b>border-radius: 50%</b></div><div class='f'><i class='t'></i><b>border + padding</b></div><div class='f'><i class='p'></i><b>polaroid card</b></div></div>",
+          "css": "body{margin:0;font:13px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff;color:#2a2340}.row{display:flex;gap:22px;align-items:flex-end}.f{display:flex;flex-direction:column;align-items:center;gap:10px}.f b{font:600 12px ui-monospace,monospace;color:#5a3fd6;background:#efeaff;padding:4px 8px;border-radius:6px}i{display:block;width:96px;height:96px;background:radial-gradient(circle at 74% 30%,#ffb547 0 11%,transparent 12%),linear-gradient(to top,#22c3a6 0 24%,transparent 24%),linear-gradient(135deg,#ffd3b6 0 52%,#7c5cff 52%)}.r{border-radius:16px}.c{border-radius:50%}.t{border-radius:6px;border:1px solid #ccc;outline:5px solid #fff;outline-offset:-6px;box-shadow:0 0 0 1px #ddd}.p{border:8px solid #fff;border-bottom-width:24px;box-shadow:0 6px 16px rgba(0,0,0,.18);transform:rotate(-4deg)}",
+          "caption": "The image is the same every time. Only the CSS frame around it changes.",
+          "height": 200
+        },
+        {
+          "kind": "example",
+          "heading": "Rounded, circle and thumbnail",
+          "html": "<img class=\"rounded\" src=\"data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='240' viewBox='0 0 400 240' preserveAspectRatio='none'><rect width='400' height='240' fill='%23ffd3b6'/><circle cx='300' cy='70' r='34' fill='%23ffb547'/><path d='M0 190 110 80 210 190M150 200 280 95 400 200' fill='%237c5cff'/><rect y='180' width='400' height='60' fill='%2322c3a6'/></svg>\" alt=\"Hills at sunset\">\n<img class=\"circle\" src=\"data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='240' viewBox='0 0 400 240' preserveAspectRatio='none'><rect width='400' height='240' fill='%23ffd3b6'/><circle cx='300' cy='70' r='34' fill='%23ffb547'/><path d='M0 190 110 80 210 190M150 200 280 95 400 200' fill='%237c5cff'/><rect y='180' width='400' height='60' fill='%2322c3a6'/></svg>\" alt=\"Hills at sunset\">\n<img class=\"thumb\" src=\"data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='240' viewBox='0 0 400 240' preserveAspectRatio='none'><rect width='400' height='240' fill='%23ffd3b6'/><circle cx='300' cy='70' r='34' fill='%23ffb547'/><path d='M0 190 110 80 210 190M150 200 280 95 400 200' fill='%237c5cff'/><rect y='180' width='400' height='60' fill='%2322c3a6'/></svg>\" alt=\"Hills at sunset\">",
+          "css": "body { display: flex; gap: 16px; padding: 16px; background: #faf8ff; }\nimg { width: 130px; height: 130px; object-fit: cover; }\n.rounded { border-radius: 16px; }\n.circle { border-radius: 50%; }\n.thumb {\n  border: 1px solid #ddd;\n  border-radius: 6px;\n  padding: 5px;\n  background: white;\n}",
+          "explain": "The long src is just a tiny drawing written as text, so the example works offline. A square image plus border-radius: 50% gives a perfect circle, which is how every profile picture on the internet is made. object-fit: cover stops the picture from squashing when we force it square (it has its own topic).",
+          "notes": [
+            {
+              "line": 1,
+              "text": "Rounded corners"
+            },
+            {
+              "line": 2,
+              "text": "A circle: square + 50% radius"
+            },
+            {
+              "line": 3,
+              "text": "Thumbnail: border with padding inside"
+            }
+          ],
+          "height": 180
+        },
+        {
+          "kind": "text",
+          "heading": "Images that fit any screen",
+          "body": "A photo that's 1200 pixels wide will burst out of a phone screen that's only 400 pixels wide. The fix is two lines you'll write on almost every website:\n\n`img { max-width: 100%; height: auto; }`\n\n`max-width: 100%` says \"never be wider than your box\". `height: auto` says \"keep your shape while you shrink\". The image can still be smaller than its box, it just never overflows."
+        },
+        {
+          "kind": "example",
+          "heading": "A polaroid card that straightens on hover",
+          "html": "<figure class=\"polaroid\">\n  <img src=\"data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='240' viewBox='0 0 400 240' preserveAspectRatio='none'><rect width='400' height='240' fill='%23ffd3b6'/><circle cx='300' cy='70' r='34' fill='%23ffb547'/><path d='M0 190 110 80 210 190M150 200 280 95 400 200' fill='%237c5cff'/><rect y='180' width='400' height='60' fill='%2322c3a6'/></svg>\" alt=\"Hills at sunset\">\n  <figcaption>Asha's trip to Munnar</figcaption>\n</figure>",
+          "css": "body { margin: 0; display: grid; place-items: center; height: 100vh; background: #faf8ff; font-family: system-ui; }\n.polaroid {\n  width: 220px;\n  margin: 0;\n  padding: 10px 10px 16px;\n  background: white;\n  box-shadow: 0 8px 24px rgb(0 0 0 / 0.15);\n  transform: rotate(-4deg);\n  transition: transform 0.3s;\n}\n.polaroid:hover { transform: rotate(0) scale(1.06); }\n.polaroid img { max-width: 100%; height: auto; display: block; }\nfigcaption { text-align: center; margin-top: 10px; color: #444; }",
+          "explain": "figure and figcaption are the proper HTML pair for a picture with a caption. The white padding is the polaroid border, the shadow lifts it off the page, and a small rotate makes it look casually dropped on a table. Hover over it.",
+          "notes": [
+            {
+              "line": 1,
+              "text": "figure: a picture with its caption"
+            },
+            {
+              "line": 3,
+              "text": "figcaption: the words under it"
+            }
+          ],
+          "height": 300
+        },
+        {
+          "kind": "text",
+          "heading": "Why centring an image feels strange",
+          "body": "An img is an inline element: the browser treats it like a big word in a sentence. That's why `margin: auto` alone does nothing to it, and why `text-align: center` on its parent does work (it centres the \"word\").\n\nSo you have three choices: centre it like text, turn it into a block and give it auto margins, or make the parent a grid or flex box and centre in both directions."
+        },
+        {
+          "kind": "example",
+          "heading": "Three ways to centre",
+          "html": "<div class=\"a\"><img src=\"data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='240' viewBox='0 0 400 240' preserveAspectRatio='none'><rect width='400' height='240' fill='%23ffd3b6'/><circle cx='300' cy='70' r='34' fill='%23ffb547'/><path d='M0 190 110 80 210 190M150 200 280 95 400 200' fill='%237c5cff'/><rect y='180' width='400' height='60' fill='%2322c3a6'/></svg>\" alt=\"Hills\"></div>\n<img class=\"b\" src=\"data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='240' viewBox='0 0 400 240' preserveAspectRatio='none'><rect width='400' height='240' fill='%23ffd3b6'/><circle cx='300' cy='70' r='34' fill='%23ffb547'/><path d='M0 190 110 80 210 190M150 200 280 95 400 200' fill='%237c5cff'/><rect y='180' width='400' height='60' fill='%2322c3a6'/></svg>\" alt=\"Hills\">\n<div class=\"c\"><img src=\"data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='240' viewBox='0 0 400 240' preserveAspectRatio='none'><rect width='400' height='240' fill='%23ffd3b6'/><circle cx='300' cy='70' r='34' fill='%23ffb547'/><path d='M0 190 110 80 210 190M150 200 280 95 400 200' fill='%237c5cff'/><rect y='180' width='400' height='60' fill='%2322c3a6'/></svg>\" alt=\"Hills\"></div>",
+          "css": "body { font-family: system-ui; margin: 10px; }\nimg { width: 110px; }\n.a { text-align: center; background: #e8f0ff; padding: 6px; }\n.b { display: block; margin: 10px auto; }\n.c {\n  display: grid;\n  place-items: center;\n  height: 140px;\n  background: #ffe7f0;\n}",
+          "notes": [
+            {
+              "line": 1,
+              "text": "Inline image, centred like text"
+            },
+            {
+              "line": 2,
+              "text": "Block + auto margins"
+            },
+            {
+              "line": 3,
+              "text": "Grid parent: centred both ways"
+            }
+          ],
+          "height": 360
+        },
+        {
+          "kind": "table",
+          "heading": "Centring at a glance",
+          "columns": [
+            "Way",
+            "CSS",
+            "Centres",
+            "Good for"
+          ],
+          "rows": [
+            [
+              "Like text",
+              "parent: text-align: center",
+              "left-right",
+              "an image inside a paragraph or card"
+            ],
+            [
+              "Block + auto",
+              "img: display: block; margin: 0 auto",
+              "left-right",
+              "a single big image in an article"
+            ],
+            [
+              "Grid parent",
+              "parent: display: grid; place-items: center",
+              "both ways",
+              "a hero box or a modal"
+            ],
+            [
+              "Flex parent",
+              "parent: display: flex; justify-content: center; align-items: center",
+              "both ways",
+              "a row of images"
+            ]
+          ]
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "border-radius: 50% on a rectangle gives an oval, not a circle. Every \"why is my profile picture an egg?\" question on the internet ends with \"make it square first\"."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "img { margin: 0 auto; }",
+          "right": "img { display: block; margin: 0 auto; }",
+          "why": "An img is inline by default, and inline things ignore auto margins. Make it a block first."
+        },
+        {
+          "wrong": "img { width: 300px; height: 200px; }",
+          "right": "img { max-width: 100%; height: auto; }",
+          "why": "Fixing both sides squashes any photo that has a different shape. Let the height follow the width, or use object-fit when you really need both."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Which turns a square image into a circle?",
+          "options": [
+            "border-radius: 50%",
+            "shape: circle",
+            "border: round",
+            "radius: 100%"
+          ],
+          "answer": 0,
+          "explain": "Rounding every corner by half the width meets in the middle and makes a circle."
+        },
+        {
+          "question": "Why does this image stay on the left?",
+          "code": "img { width: 200px; margin: 0 auto; }",
+          "options": [
+            "200px is too wide",
+            "img is inline, so auto margins are ignored",
+            "margin needs four values",
+            "You must use padding"
+          ],
+          "answer": 1,
+          "explain": "Add display: block and the auto margins share the space equally."
+        },
+        {
+          "question": "What does max-width: 100% do to an image?",
+          "options": [
+            "Always stretches it to fill its box",
+            "Stops it from ever being wider than its box",
+            "Makes it 100px wide",
+            "Hides the overflow"
+          ],
+          "answer": 1,
+          "explain": "It's a ceiling, not a target. Small images stay small; big ones shrink to fit."
+        }
+      ],
+      "tryIt": {
+        "task": "Make the picture a circle profile photo (square + 50% radius), add a 4px white border and a soft shadow, and centre it in the card.",
+        "html": "<div class=\"card\">\n  <img src=\"data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='240' viewBox='0 0 400 240' preserveAspectRatio='none'><rect width='400' height='240' fill='%23ffd3b6'/><circle cx='300' cy='70' r='34' fill='%23ffb547'/><path d='M0 190 110 80 210 190M150 200 280 95 400 200' fill='%237c5cff'/><rect y='180' width='400' height='60' fill='%2322c3a6'/></svg>\" alt=\"Ravi\">\n  <h3>Ravi Kumar</h3>\n</div>",
+        "css": "body { font-family: system-ui; background: #f3efff; padding: 20px; }\n.card { background: white; border-radius: 16px; padding: 20px; width: 220px; }\nimg { width: 100px; }"
+      },
+      "remember": "Round with border-radius, shrink with max-width: 100%, centre with block + auto margins or a grid parent.",
+      "related": [
+        "css-object-fit",
+        "css-image-effects",
+        "css-image-shapes",
+        "css-rounded-corners"
+      ]
+    },
+    {
+      "id": "css-image-effects",
+      "title": "Image effects and hover overlays",
+      "covers": [
+        "Image Effects",
+        "Hover Overlays"
+      ],
+      "level": "intermediate",
+      "minutes": 11,
+      "intro": "Hover over a photo on a travel or food site and a coloured layer fades in with the place's name, or a caption slides up, or the picture gently zooms. These are hover overlays and image effects. They all use the same small trick: stack a layer on top of the image and show it when the mouse arrives.",
+      "analogy": {
+        "icon": "🪟",
+        "title": "A tinted glass sheet over a photo",
+        "text": "Put a photo in a frame, then slide a sheet of tinted glass with words painted on it in front. Normally the glass is invisible. When someone walks up, the glass slowly tints and the words appear. The photo never moved; the glass did all the work."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "An overlay is a layer stacked on the image",
+          "html": "<div class='row'><div class='c'><i></i><b>1. the image</b></div><span>+</span><div class='c'><i class='ov'>Munnar</i><b>2. overlay on top<br>position: absolute; inset: 0</b></div><span>+</span><div class='c'><i class='h'>Munnar</i><b>3. on hover<br>opacity: 0 ▶ 1</b></div></div>",
+          "css": "body{margin:0;font:13px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff;color:#2a2340}.row{display:flex;align-items:center;gap:14px}.c{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}.c b{font:600 11px ui-monospace,monospace;color:#5a3fd6;line-height:1.5}span{font:700 24px system-ui;color:#ff6b8b}i{display:grid;place-items:center;width:120px;height:86px;border-radius:12px;background:radial-gradient(circle at 74% 30%,#ffb547 0 11%,transparent 12%),linear-gradient(to top,#22c3a6 0 24%,transparent 24%),linear-gradient(135deg,#ffd3b6 0 52%,#7c5cff 52%);font:700 15px system-ui;font-style:normal;color:#fff}.ov{background:repeating-linear-gradient(45deg,#efeaff 0 8px,#fff 8px 16px);color:#7c5cff;border:2px dashed #7c5cff}.h{background:linear-gradient(rgba(124,92,255,.78),rgba(124,92,255,.78)),radial-gradient(circle at 74% 30%,#ffb547 0 11%,transparent 12%),linear-gradient(to top,#22c3a6 0 24%,transparent 24%),linear-gradient(135deg,#ffd3b6 0 52%,#7c5cff 52%)}",
+          "caption": "The parent is position: relative, the overlay is absolutely placed over it, and hover changes its opacity.",
+          "height": 200
+        },
+        {
+          "kind": "example",
+          "heading": "A colour overlay that fades in",
+          "html": "<div class=\"card\">\n  <img src=\"data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='240' viewBox='0 0 400 240' preserveAspectRatio='none'><rect width='400' height='240' fill='%23ffd3b6'/><circle cx='300' cy='70' r='34' fill='%23ffb547'/><path d='M0 190 110 80 210 190M150 200 280 95 400 200' fill='%237c5cff'/><rect y='180' width='400' height='60' fill='%2322c3a6'/></svg>\" alt=\"Hills at sunset\">\n  <div class=\"overlay\">Munnar, Kerala 🌄</div>\n</div>",
+          "css": "body { margin: 0; display: grid; place-items: center; height: 100vh; background: #faf8ff; font-family: system-ui; }\n.card {\n  position: relative;\n  width: 260px;\n  border-radius: 14px;\n  overflow: hidden;\n}\n.card img { width: 100%; display: block; }\n.overlay {\n  position: absolute;\n  inset: 0;\n  display: grid;\n  place-items: center;\n  background: rgb(124 92 255 / 0.75);\n  color: white;\n  font: 600 20px system-ui;\n  opacity: 0;\n  transition: opacity 0.4s;\n}\n.card:hover .overlay { opacity: 1; }",
+          "explain": "Hover the picture. `inset: 0` is a shortcut for top, right, bottom and left all being 0, so the overlay covers the card exactly. The overlay always exists; it's just fully see-through until you hover.",
+          "notes": [
+            {
+              "line": 1,
+              "text": "The parent: it gets position: relative"
+            },
+            {
+              "line": 3,
+              "text": "The overlay layer, stretched over the image"
+            }
+          ],
+          "height": 240
+        },
+        {
+          "kind": "example",
+          "heading": "A caption that slides up",
+          "html": "<div class=\"card\">\n  <img src=\"data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='240' viewBox='0 0 400 240' preserveAspectRatio='none'><rect width='400' height='240' fill='%23ffd3b6'/><circle cx='300' cy='70' r='34' fill='%23ffb547'/><path d='M0 190 110 80 210 190M150 200 280 95 400 200' fill='%237c5cff'/><rect y='180' width='400' height='60' fill='%2322c3a6'/></svg>\" alt=\"Hills at sunset\">\n  <div class=\"caption\">\n    <b>Sunset point</b><br>Shot by Meera, 6:12 pm\n  </div>\n</div>",
+          "css": "body { margin: 0; display: grid; place-items: center; height: 100vh; background: #faf8ff; font-family: system-ui; }\n.card { position: relative; width: 260px; border-radius: 14px; overflow: hidden; }\n.card img { width: 100%; display: block; }\n.caption {\n  position: absolute;\n  left: 0;\n  right: 0;\n  bottom: 0;\n  padding: 14px;\n  background: linear-gradient(transparent, rgb(0 0 0 / 0.8));\n  color: white;\n  transform: translateY(100%);\n  transition: transform 0.4s ease;\n}\n.card:hover .caption { transform: translateY(0); }",
+          "explain": "translateY(100%) pushes the caption down by its own height, so it hides below the card (overflow: hidden cuts it off). On hover it slides back to 0. The gradient keeps white text readable on any photo.",
+          "height": 240
+        },
+        {
+          "kind": "example",
+          "heading": "Zoom and tilt inside the frame",
+          "html": "<div class=\"frame\">\n  <img src=\"data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='240' viewBox='0 0 400 240' preserveAspectRatio='none'><rect width='400' height='240' fill='%23ffd3b6'/><circle cx='300' cy='70' r='34' fill='%23ffb547'/><path d='M0 190 110 80 210 190M150 200 280 95 400 200' fill='%237c5cff'/><rect y='180' width='400' height='60' fill='%2322c3a6'/></svg>\" alt=\"Hills at sunset\">\n</div>",
+          "css": "body { margin: 0; display: grid; place-items: center; height: 100vh; background: #faf8ff; font-family: system-ui; }\n.frame {\n  width: 260px;\n  border-radius: 14px;\n  overflow: hidden;\n  box-shadow: 0 10px 30px rgb(124 92 255 / 0.3);\n}\n.frame img {\n  width: 100%;\n  display: block;\n  transition: transform 0.6s ease;\n}\n.frame:hover img { transform: scale(1.2) rotate(3deg); }",
+          "explain": "The picture grows, but the frame stays the same size and hides what spills out. That's what overflow: hidden is for: it turns a zoom into a smooth \"camera moving closer\" feel.",
+          "height": 240
+        },
+        {
+          "kind": "compare",
+          "heading": "Hiding the overlay: display vs opacity",
+          "left": {
+            "label": "Snaps on and off",
+            "code": ".overlay { display: none; }\n.card:hover .overlay { display: grid; }",
+            "note": "display can't be animated, so the overlay pops in with no fade."
+          },
+          "right": {
+            "label": "Fades smoothly",
+            "code": ".overlay { opacity: 0; transition: opacity 0.4s; }\n.card:hover .overlay { opacity: 1; }",
+            "note": "opacity has in-between values, so the transition can glide through them."
+          }
+        },
+        {
+          "kind": "note",
+          "tone": "tip",
+          "text": "Phones have no hover. If the overlay holds important words, also show it with `.card:focus-within .overlay`, or just keep the caption visible on small screens. Hover effects should be a bonus, never the only way to see something."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "Food delivery apps love the slow zoom. Studies on menus suggest a moving picture of biryani makes people hungrier. Use this power responsibly."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": ".card { width: 260px; }\n.overlay { position: absolute; inset: 0; }",
+          "right": ".card { width: 260px; position: relative; }\n.overlay { position: absolute; inset: 0; }",
+          "why": "An absolute element positions itself against the nearest positioned ancestor. Without position: relative on the card, the overlay covers the whole page."
+        },
+        {
+          "wrong": ".frame:hover img { transform: scale(1.2); }\n/* no overflow: hidden on .frame */",
+          "right": ".frame { overflow: hidden; }\n.frame:hover img { transform: scale(1.2); }",
+          "why": "Without overflow: hidden the zoomed picture spills over its neighbours instead of zooming inside the frame."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "What does inset: 0 do on an absolutely positioned overlay?",
+          "options": [
+            "Removes its padding",
+            "Sets top, right, bottom and left to 0 so it covers its parent",
+            "Moves it behind the image",
+            "Makes it invisible"
+          ],
+          "answer": 1,
+          "explain": "inset is the shorthand for all four offsets. 0 on every side means \"stretch to fill\"."
+        },
+        {
+          "question": "Your overlay pops in without fading. Which line is the culprit?",
+          "code": ".overlay { display: none; transition: all 0.4s; }\n.card:hover .overlay { display: grid; }",
+          "options": [
+            "transition: all",
+            "display: none / display: grid",
+            "The 0.4s duration",
+            ":hover on .card"
+          ],
+          "answer": 1,
+          "explain": "display has no in-between values. Hide with opacity: 0 instead and the fade works."
+        }
+      ],
+      "tryIt": {
+        "task": "Make the overlay slide in from the left instead of fading: start it at transform: translateX(-100%) and move it to 0 on hover. Then change its colour to teal (#22c3a6).",
+        "html": "<div class=\"card\">\n  <img src=\"data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='240' viewBox='0 0 400 240' preserveAspectRatio='none'><rect width='400' height='240' fill='%23ffd3b6'/><circle cx='300' cy='70' r='34' fill='%23ffb547'/><path d='M0 190 110 80 210 190M150 200 280 95 400 200' fill='%237c5cff'/><rect y='180' width='400' height='60' fill='%2322c3a6'/></svg>\" alt=\"Hills at sunset\">\n  <div class=\"overlay\">View trip ✈️</div>\n</div>",
+        "css": "body { margin: 0; display: grid; place-items: center; height: 100vh; background: #faf8ff; font-family: system-ui; }\n.card { position: relative; width: 260px; border-radius: 14px; overflow: hidden; }\n.card img { width: 100%; display: block; }\n.overlay {\n  position: absolute;\n  inset: 0;\n  display: grid;\n  place-items: center;\n  background: rgb(124 92 255 / 0.75);\n  color: white;\n  font: 600 20px system-ui;\n  opacity: 0;\n  transition: opacity 0.4s;\n}\n.card:hover .overlay { opacity: 1; }"
+      },
+      "remember": "Relative parent, absolute overlay with inset: 0, and animate opacity or transform on hover.",
+      "related": [
+        "css-image-filters",
+        "css-transitions",
+        "css-translate-rotate",
+        "css-image-styling"
+      ]
+    },
+    {
+      "id": "css-image-filters",
+      "title": "Image filters: blur, grayscale, sepia and friends",
+      "covers": [
+        "CSS Image Filters"
+      ],
+      "level": "intermediate",
+      "minutes": 10,
+      "intro": "The `filter` property gives you photo-app effects in one line of CSS: black and white, old-photo sepia, blur, brighter, more colourful, even a shadow that follows the shape of a cut-out. No image editor needed, and you can animate between them on hover.",
+      "analogy": {
+        "icon": "🕶️",
+        "title": "Sunglasses for your pictures",
+        "text": "Put on yellow sunglasses and the whole world looks warm. Take them off and it's normal again. A CSS filter is a pair of glasses you put on an element: the picture itself never changes, only how it's seen. You can even wear several pairs at once."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "One picture, many glasses",
+          "html": "<div class='g'><p><i></i>none</p><p><i style='filter:grayscale(1)'></i>grayscale(1)</p><p><i style='filter:sepia(1)'></i>sepia(1)</p><p><i style='filter:blur(3px)'></i>blur(3px)</p><p><i style='filter:hue-rotate(140deg)'></i>hue-rotate(140deg)</p><p><i style='filter:saturate(2.5) contrast(1.2)'></i>saturate + contrast</p></div>",
+          "css": "body{margin:0;font:13px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff;color:#2a2340}.g{display:grid;grid-template-columns:repeat(3,auto);gap:14px 18px}p{margin:0;display:flex;flex-direction:column;align-items:center;gap:6px;font:600 11px ui-monospace,monospace;color:#5a3fd6}i{display:block;width:104px;height:70px;border-radius:10px;background:radial-gradient(circle at 74% 30%,#ffb547 0 11%,transparent 12%),linear-gradient(to top,#22c3a6 0 24%,transparent 24%),linear-gradient(135deg,#ffd3b6 0 52%,#7c5cff 52%)}",
+          "caption": "The same drawing six times. Only the filter changes.",
+          "height": 230
+        },
+        {
+          "kind": "example",
+          "heading": "A filter gallery",
+          "html": "<div class=\"row\">\n  <p><i class=\"pic\"></i>none</p>\n  <p><i class=\"pic\" style=\"filter: grayscale(1)\"></i>grayscale</p>\n  <p><i class=\"pic\" style=\"filter: sepia(1)\"></i>sepia</p>\n  <p><i class=\"pic\" style=\"filter: blur(3px)\"></i>blur</p>\n  <p><i class=\"pic\" style=\"filter: brightness(1.4)\"></i>brightness</p>\n  <p><i class=\"pic\" style=\"filter: invert(1)\"></i>invert</p>\n</div>",
+          "css": "body { font-family: system-ui; margin: 12px; }\n.row { display: flex; flex-wrap: wrap; gap: 12px; }\np { margin: 0; text-align: center; font-size: 13px; }\n.pic { display: block; width: 110px; height: 78px; border-radius: 10px; background: url(\"data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='240' viewBox='0 0 400 240' preserveAspectRatio='none'><rect width='400' height='240' fill='%23ffd3b6'/><circle cx='300' cy='70' r='34' fill='%23ffb547'/><path d='M0 190 110 80 210 190M150 200 280 95 400 200' fill='%237c5cff'/><rect y='180' width='400' height='60' fill='%2322c3a6'/></svg>\") center / cover; }",
+          "explain": "To keep the code short, the picture is a background set once in CSS. Filters work exactly the same on an img, a video, text or a whole div.",
+          "height": 250
+        },
+        {
+          "kind": "table",
+          "heading": "The filter functions",
+          "columns": [
+            "Function",
+            "Example",
+            "What it does"
+          ],
+          "rows": [
+            [
+              "grayscale()",
+              "grayscale(1)",
+              "removes colour; 1 (or 100%) is fully black and white"
+            ],
+            [
+              "sepia()",
+              "sepia(0.8)",
+              "warm brown, like an old photo"
+            ],
+            [
+              "blur()",
+              "blur(4px)",
+              "softens; needs a length unit"
+            ],
+            [
+              "brightness()",
+              "brightness(1.3)",
+              "below 1 darker, above 1 brighter"
+            ],
+            [
+              "contrast()",
+              "contrast(1.5)",
+              "makes darks darker and lights lighter"
+            ],
+            [
+              "saturate()",
+              "saturate(2)",
+              "more (or less) colourful"
+            ],
+            [
+              "hue-rotate()",
+              "hue-rotate(90deg)",
+              "spins every colour around the colour wheel"
+            ],
+            [
+              "invert()",
+              "invert(1)",
+              "a photo negative"
+            ],
+            [
+              "opacity()",
+              "opacity(0.5)",
+              "see-through, like the opacity property"
+            ],
+            [
+              "drop-shadow()",
+              "drop-shadow(4px 6px 6px #0005)",
+              "a shadow that follows the shape, not the box"
+            ]
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "Stack filters and animate them",
+          "html": "<img class=\"old\" src=\"data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='240' viewBox='0 0 400 240' preserveAspectRatio='none'><rect width='400' height='240' fill='%23ffd3b6'/><circle cx='300' cy='70' r='34' fill='%23ffb547'/><path d='M0 190 110 80 210 190M150 200 280 95 400 200' fill='%237c5cff'/><rect y='180' width='400' height='60' fill='%2322c3a6'/></svg>\" alt=\"Hills\">\n<img class=\"pop\" src=\"data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='240' viewBox='0 0 400 240' preserveAspectRatio='none'><rect width='400' height='240' fill='%23ffd3b6'/><circle cx='300' cy='70' r='34' fill='%23ffb547'/><path d='M0 190 110 80 210 190M150 200 280 95 400 200' fill='%237c5cff'/><rect y='180' width='400' height='60' fill='%2322c3a6'/></svg>\" alt=\"Hills\">",
+          "css": "body { display: flex; gap: 14px; padding: 16px; background: #1d1830; }\nimg { width: 170px; border-radius: 12px; transition: filter 0.5s; }\n.old { filter: grayscale(1) brightness(0.8); }\n.old:hover { filter: none; }\n.pop:hover { filter: saturate(1.8) contrast(1.2); }",
+          "explain": "Hover each picture. List several filters in one line, separated by spaces, and they're applied in order. The first one wakes up from black and white into colour, the second gets an \"Insta\" boost.",
+          "notes": [
+            {
+              "line": 1,
+              "text": "Starts grey, colours in on hover"
+            },
+            {
+              "line": 2,
+              "text": "Normal, pops on hover"
+            }
+          ],
+          "height": 170
+        },
+        {
+          "kind": "text",
+          "heading": "drop-shadow vs box-shadow",
+          "body": "`box-shadow` always draws a rectangle, because it shadows the element's box. `filter: drop-shadow()` looks at the actual pixels and shadows only the visible shape. For an emoji, a cut-out PNG or an SVG icon, that's the difference between a sticker and a sticker stuck on a square of cardboard."
+        },
+        {
+          "kind": "example",
+          "heading": "A shadow that hugs the shape",
+          "html": "<span class=\"box\">🦜</span>\n<span class=\"drop\">🦜</span>",
+          "css": "body { display: flex; gap: 40px; padding: 30px; font-size: 80px; background: #fff8ec; }\n.box { box-shadow: 8px 8px 12px rgb(0 0 0 / 0.35); }\n.drop { filter: drop-shadow(8px 8px 6px rgb(0 0 0 / 0.35)); }",
+          "notes": [
+            {
+              "line": 1,
+              "text": "box-shadow: a rectangle"
+            },
+            {
+              "line": 2,
+              "text": "drop-shadow: follows the parrot"
+            }
+          ],
+          "height": 170
+        },
+        {
+          "kind": "example",
+          "heading": "Frosted glass with backdrop-filter",
+          "html": "<div class=\"scene\">\n  <div class=\"glass\">Good evening, Priya ✨</div>\n</div>",
+          "css": "body { margin: 0; padding: 16px; font-family: system-ui; }\n.scene {\n  height: 200px;\n  display: grid;\n  place-items: center;\n  border-radius: 16px;\n  background: url(\"data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='240' viewBox='0 0 400 240' preserveAspectRatio='none'><rect width='400' height='240' fill='%23ffd3b6'/><circle cx='300' cy='70' r='34' fill='%23ffb547'/><path d='M0 190 110 80 210 190M150 200 280 95 400 200' fill='%237c5cff'/><rect y='180' width='400' height='60' fill='%2322c3a6'/></svg>\") center / cover;\n}\n.glass {\n  padding: 18px 26px;\n  border-radius: 14px;\n  border: 1px solid rgb(255 255 255 / 0.6);\n  background: rgb(255 255 255 / 0.25);\n  backdrop-filter: blur(8px);\n  font-weight: 600;\n  color: #2a2340;\n}",
+          "explain": "`filter` changes the element itself. `backdrop-filter` changes whatever is behind it. A see-through background plus a blurred backdrop gives the frosted-glass card you see on phone lock screens.",
+          "height": 240
+        },
+        {
+          "kind": "note",
+          "tone": "warn",
+          "text": "Big blurs on big areas make phones work hard and can make scrolling stutter. Use blur on small cards, not on whole-page backgrounds that move."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "img {\n  filter: grayscale(1);\n  filter: blur(2px);\n}",
+          "right": "img { filter: grayscale(1) blur(2px); }",
+          "why": "The second filter line replaces the first, like any repeated property. To combine filters, list them in one value separated by spaces."
+        },
+        {
+          "wrong": "img { filter: blur(5); }",
+          "right": "img { filter: blur(5px); }",
+          "why": "blur needs a length with a unit. Without it the whole filter is ignored."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Which filter turns a colour photo black and white?",
+          "options": [
+            "sepia(1)",
+            "grayscale(1)",
+            "invert(1)",
+            "contrast(0)"
+          ],
+          "answer": 1,
+          "explain": "grayscale removes colour. sepia makes it brown, invert makes a negative."
+        },
+        {
+          "question": "You want a shadow around a star-shaped PNG, not around its square box. What do you use?",
+          "options": [
+            "box-shadow",
+            "text-shadow",
+            "filter: drop-shadow()",
+            "outline"
+          ],
+          "answer": 2,
+          "explain": "drop-shadow follows the visible pixels, so the shadow is star shaped."
+        },
+        {
+          "question": "What does backdrop-filter: blur(8px) blur?",
+          "options": [
+            "The element itself",
+            "Whatever is behind the element",
+            "Only the text",
+            "The whole page"
+          ],
+          "answer": 1,
+          "explain": "backdrop means the stuff behind. Give the element a see-through background to see it."
+        }
+      ],
+      "tryIt": {
+        "task": "Make the picture start in sepia and blurred (sepia(1) blur(2px)), then become sharp and full colour on hover with a 0.6s transition.",
+        "html": "<img src=\"data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='240' viewBox='0 0 400 240' preserveAspectRatio='none'><rect width='400' height='240' fill='%23ffd3b6'/><circle cx='300' cy='70' r='34' fill='%23ffb547'/><path d='M0 190 110 80 210 190M150 200 280 95 400 200' fill='%237c5cff'/><rect y='180' width='400' height='60' fill='%2322c3a6'/></svg>\" alt=\"Hills at sunset\">",
+        "css": "body { display: grid; place-items: center; height: 100vh; margin: 0; }\nimg {\n  width: 260px;\n  border-radius: 14px;\n}"
+      },
+      "remember": "filter changes how an element looks; list several separated by spaces, and use drop-shadow for shapes.",
+      "related": [
+        "css-image-effects",
+        "css-box-shadow",
+        "css-transitions",
+        "css-image-shapes"
+      ]
+    },
+    {
+      "id": "css-image-shapes",
+      "title": "Image shapes with clip-path and shape-outside",
+      "covers": [
+        "CSS Image Shapes"
+      ],
+      "level": "intermediate",
+      "minutes": 10,
+      "intro": "Pictures don't have to be rectangles. `clip-path` cuts an image into a circle, a hexagon, a speech bubble, any polygon you like. And `shape-outside` makes the text around a floated image wrap along that shape, like a magazine layout.",
+      "analogy": {
+        "icon": "✂️",
+        "title": "Cookie cutters on a sheet of dough",
+        "text": "Roll out dough, press a star cutter in, and you get a star cookie. The dough was rectangular; the cutter decided the shape. clip-path is the cutter: whatever is outside the shape simply isn't shown."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "The cutters",
+          "html": "<div class='row'><p><i style='clip-path:circle(50%)'></i>circle(50%)</p><p><i style='clip-path:ellipse(50% 35%)'></i>ellipse(50% 35%)</p><p><i style='clip-path:polygon(50% 0,100% 100%,0 100%)'></i>polygon: triangle</p><p><i style='clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%)'></i>polygon: hexagon</p><p><i style='clip-path:inset(12% round 18px)'></i>inset(12% round 18px)</p></div>",
+          "css": "body{margin:0;font:13px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff;color:#2a2340}.row{display:flex;gap:16px}p{margin:0;display:flex;flex-direction:column;align-items:center;gap:8px;font:600 11px ui-monospace,monospace;color:#5a3fd6}i{display:block;width:92px;height:92px;background:radial-gradient(circle at 74% 30%,#ffb547 0 11%,transparent 12%),linear-gradient(to top,#22c3a6 0 24%,transparent 24%),linear-gradient(135deg,#ffd3b6 0 52%,#7c5cff 52%)}",
+          "caption": "Everything outside the shape is cut away. The element still takes up its full square of space.",
+          "height": 190
+        },
+        {
+          "kind": "example",
+          "heading": "Cutting pictures into shapes",
+          "html": "<div class=\"shape circle\"></div>\n<div class=\"shape hexagon\"></div>\n<div class=\"shape bubble\"></div>",
+          "css": "body { display: flex; gap: 18px; padding: 20px; background: #faf8ff; }\n.shape { width: 120px; height: 120px; background: url(\"data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='240' viewBox='0 0 400 240' preserveAspectRatio='none'><rect width='400' height='240' fill='%23ffd3b6'/><circle cx='300' cy='70' r='34' fill='%23ffb547'/><path d='M0 190 110 80 210 190M150 200 280 95 400 200' fill='%237c5cff'/><rect y='180' width='400' height='60' fill='%2322c3a6'/></svg>\") center / cover; }\n.circle { clip-path: circle(50%); }\n.hexagon {\n  clip-path: polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%);\n}\n.bubble {\n  clip-path: polygon(0 0, 100% 0, 100% 75%, 40% 75%, 15% 100%, 20% 75%, 0 75%);\n}",
+          "explain": "Each pair of numbers in polygon() is one corner: how far across, then how far down. The browser joins the dots in order and keeps what's inside. Same thing works on an img.",
+          "height": 170
+        },
+        {
+          "kind": "table",
+          "heading": "clip-path shapes",
+          "columns": [
+            "Shape",
+            "Example",
+            "Cuts out"
+          ],
+          "rows": [
+            [
+              "circle()",
+              "circle(40% at 50% 50%)",
+              "a circle; radius, then centre"
+            ],
+            [
+              "ellipse()",
+              "ellipse(50% 30%)",
+              "an oval; two radii"
+            ],
+            [
+              "inset()",
+              "inset(10px round 20px)",
+              "a smaller rectangle, optionally rounded"
+            ],
+            [
+              "polygon()",
+              "polygon(50% 0, 100% 100%, 0 100%)",
+              "any straight-edged shape, corner by corner"
+            ],
+            [
+              "path()",
+              "path('M0 0 L100 0 ...')",
+              "any shape drawn with SVG path commands"
+            ]
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "A reveal that grows on hover",
+          "html": "<div class=\"reveal\">\n  <div class=\"shape big\"></div>\n  <p>Hover me 👀</p>\n</div>",
+          "css": "body { display: grid; place-items: center; height: 100vh; margin: 0; font-family: system-ui; }\n.shape { width: 120px; height: 120px; background: url(\"data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='240' viewBox='0 0 400 240' preserveAspectRatio='none'><rect width='400' height='240' fill='%23ffd3b6'/><circle cx='300' cy='70' r='34' fill='%23ffb547'/><path d='M0 190 110 80 210 190M150 200 280 95 400 200' fill='%237c5cff'/><rect y='180' width='400' height='60' fill='%2322c3a6'/></svg>\") center / cover; }\n.big {\n  width: 240px;\n  height: 160px;\n  border-radius: 14px;\n  clip-path: circle(18% at 50% 50%);\n  transition: clip-path 0.6s ease;\n}\n.reveal:hover .big { clip-path: circle(75% at 50% 50%); }\np { text-align: center; color: #7c5cff; font-weight: 600; }",
+          "explain": "clip-path can be animated as long as both shapes use the same function (circle to circle, or polygons with the same number of points). The peephole opens into the full picture.",
+          "height": 240
+        },
+        {
+          "kind": "text",
+          "heading": "Making text flow around a shape",
+          "body": "clip-path only changes what you see. The text nearby still wraps around the image's rectangle, leaving an awkward gap.\n\n`shape-outside` fixes that. On a floated image, `shape-outside: circle(50%)` tells the text \"this thing is round, hug it\". It only works on floated elements, and it needs a width and height to know how big the shape is."
+        },
+        {
+          "kind": "example",
+          "heading": "Text that hugs a round photo",
+          "html": "<p>\n  <img src=\"data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='240' viewBox='0 0 400 240' preserveAspectRatio='none'><rect width='400' height='240' fill='%23ffd3b6'/><circle cx='300' cy='70' r='34' fill='%23ffb547'/><path d='M0 190 110 80 210 190M150 200 280 95 400 200' fill='%237c5cff'/><rect y='180' width='400' height='60' fill='%2322c3a6'/></svg>\" alt=\"Hills at sunset\">\n  Kabir climbed the hill at five in the morning just to see this.\n  The sky went from purple to orange in about ten minutes, and the\n  tea stall at the top had already sold out of samosas. He says it\n  was worth it anyway, and he has made everyone in the class look\n  at this photo at least three times since. Notice how the words\n  curve neatly around the picture instead of stopping in a\n  straight line.\n</p>",
+          "css": "body { font: 15px/1.6 system-ui; margin: 16px; color: #333; }\nimg {\n  float: left;\n  width: 150px;\n  height: 150px;\n  object-fit: cover;\n  border-radius: 50%;\n  shape-outside: circle(50%);\n  shape-margin: 12px;\n}",
+          "notes": [
+            {
+              "line": 2,
+              "text": "A floated, round image"
+            },
+            {
+              "line": 3,
+              "text": "The text wraps along the curve"
+            }
+          ],
+          "height": 260
+        },
+        {
+          "kind": "compare",
+          "heading": "border-radius or clip-path?",
+          "left": {
+            "label": "border-radius",
+            "code": "img { border-radius: 50%; }",
+            "note": "Only rounded corners and circles, but it keeps borders and box-shadows. Best for avatars."
+          },
+          "right": {
+            "label": "clip-path",
+            "code": "img { clip-path: polygon(...); }",
+            "note": "Any shape at all, and it animates. But it also clips away borders and shadows."
+          }
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "Want odd shapes without doing maths? Draw on graph paper with 0 to 100 on each edge, read off the corners, and add % signs. You've just written a polygon()."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "clip-path: polygon(50% 0 100% 100% 0 100%);",
+          "right": "clip-path: polygon(50% 0, 100% 100%, 0 100%);",
+          "why": "Each corner is an x y pair, and pairs are separated by commas. Without commas the browser cannot tell which numbers belong together."
+        },
+        {
+          "wrong": "img { shape-outside: circle(50%); }",
+          "right": "img { float: left; width: 150px; height: 150px; shape-outside: circle(50%); }",
+          "why": "shape-outside only affects text wrapping around a float. A non-floated image ignores it."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "What does this shape look like?",
+          "code": "clip-path: polygon(50% 0, 100% 100%, 0 100%);",
+          "options": [
+            "A square",
+            "A triangle pointing up",
+            "A diamond",
+            "A circle"
+          ],
+          "answer": 1,
+          "explain": "Three corners: top middle, bottom right, bottom left. That is a triangle."
+        },
+        {
+          "question": "Which property makes nearby text wrap around a round floated image?",
+          "options": [
+            "clip-path",
+            "border-radius",
+            "shape-outside",
+            "text-wrap"
+          ],
+          "answer": 2,
+          "explain": "clip-path changes what you see; shape-outside changes how text flows."
+        }
+      ],
+      "tryIt": {
+        "task": "Turn the picture into a diamond: polygon(50% 0, 100% 50%, 50% 100%, 0 50%). Then make it grow into the full square on hover with a transition.",
+        "html": "<img src=\"data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='240' viewBox='0 0 400 240' preserveAspectRatio='none'><rect width='400' height='240' fill='%23ffd3b6'/><circle cx='300' cy='70' r='34' fill='%23ffb547'/><path d='M0 190 110 80 210 190M150 200 280 95 400 200' fill='%237c5cff'/><rect y='180' width='400' height='60' fill='%2322c3a6'/></svg>\" alt=\"Hills at sunset\">",
+        "css": "body { display: grid; place-items: center; height: 100vh; margin: 0; }\nimg {\n  width: 200px;\n  height: 200px;\n  object-fit: cover;\n}"
+      },
+      "remember": "clip-path cuts what you see; shape-outside bends the text around a float.",
+      "related": [
+        "css-image-styling",
+        "css-masking",
+        "css-image-filters"
+      ]
+    },
+    {
+      "id": "css-object-fit",
+      "title": "object-fit and object-position",
+      "covers": [
+        "CSS object-fit",
+        "CSS object-position"
+      ],
+      "level": "beginner",
+      "minutes": 9,
+      "day": 14,
+      "intro": "Cards, galleries and avatars need every picture to be the same size, but real photos come in every shape. Force a wide photo into a square and it squashes. `object-fit` decides how the picture fills its box: squash, shrink to fit, or crop. `object-position` decides which part stays in view when it crops.",
+      "analogy": {
+        "icon": "🧳",
+        "title": "Packing a wide painting into a square box",
+        "text": "You can squash the painting until it fits (it looks wrong), shrink it until it fits with empty space around it, or let it stick out and only show the middle through the box's window. object-fit is that choice; object-position slides the painting left or right behind the window."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "A wide picture in a square box",
+          "html": "<div class='row'><p><i class='fill'></i>fill<br><small>squashed</small></p><p><i class='contain'></i>contain<br><small>all of it, with bars</small></p><p><i class='cover'></i>cover<br><small>fills, crops edges</small></p><p><i class='none'></i>none<br><small>real size, cropped</small></p></div>",
+          "css": "body{margin:0;font:13px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff;color:#2a2340}.row{display:flex;gap:18px}p{margin:0;text-align:center;font:600 13px ui-monospace,monospace;color:#5a3fd6;line-height:1.4}small{font:12px system-ui;color:#777}i{display:block;width:100px;height:100px;margin-bottom:8px;border:2px dashed #7c5cff;border-radius:8px;background:#fff url(\"data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='200' viewBox='0 0 400 200' preserveAspectRatio='none'><rect width='400' height='200' fill='%23ffd3b6'/><circle cx='200' cy='100' r='70' fill='%237c5cff'/></svg>\") center no-repeat}.fill{background-size:100% 100%}.contain{background-size:contain}.cover{background-size:cover}.none{background-size:400px 200px}",
+          "caption": "The purple sun is a circle. Watch what each value does to it.",
+          "height": 200
+        },
+        {
+          "kind": "example",
+          "heading": "The four values side by side",
+          "html": "<img class=\"fill\" src=\"data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='200' viewBox='0 0 400 200' preserveAspectRatio='none'><rect width='400' height='200' fill='%23ffd3b6'/><circle cx='200' cy='100' r='70' fill='%237c5cff'/></svg>\" alt=\"Sun\">\n<img class=\"contain\" src=\"data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='200' viewBox='0 0 400 200' preserveAspectRatio='none'><rect width='400' height='200' fill='%23ffd3b6'/><circle cx='200' cy='100' r='70' fill='%237c5cff'/></svg>\" alt=\"Sun\">\n<img class=\"cover\" src=\"data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='200' viewBox='0 0 400 200' preserveAspectRatio='none'><rect width='400' height='200' fill='%23ffd3b6'/><circle cx='200' cy='100' r='70' fill='%237c5cff'/></svg>\" alt=\"Sun\">\n<img class=\"none\" src=\"data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='200' viewBox='0 0 400 200' preserveAspectRatio='none'><rect width='400' height='200' fill='%23ffd3b6'/><circle cx='200' cy='100' r='70' fill='%237c5cff'/></svg>\" alt=\"Sun\">",
+          "css": "body { display: flex; gap: 12px; padding: 16px; }\nimg {\n  width: 120px;\n  height: 120px;\n  border: 2px dashed #7c5cff;\n  border-radius: 8px;\n}\n.fill { object-fit: fill; }\n.contain { object-fit: contain; }\n.cover { object-fit: cover; }\n.none { object-fit: none; }",
+          "explain": "Every img is forced to 120 by 120. fill (the default) squashes the round sun into an egg. contain shows everything with empty bands. cover fills the box and trims the sides. none keeps the real size and shows the middle.",
+          "notes": [
+            {
+              "line": 1,
+              "text": "fill: the default, squashes"
+            },
+            {
+              "line": 3,
+              "text": "cover: the one you will use most"
+            }
+          ],
+          "height": 170
+        },
+        {
+          "kind": "table",
+          "heading": "object-fit values",
+          "columns": [
+            "Value",
+            "Keeps its shape?",
+            "Fills the box?",
+            "Use it for"
+          ],
+          "rows": [
+            [
+              "fill",
+              "no",
+              "yes",
+              "almost never (it is the default)"
+            ],
+            [
+              "contain",
+              "yes",
+              "no, leaves gaps",
+              "logos and products you must see whole"
+            ],
+            [
+              "cover",
+              "yes",
+              "yes, crops edges",
+              "cards, avatars, hero banners, galleries"
+            ],
+            [
+              "none",
+              "yes",
+              "shows real size",
+              "rarely; showing a detail"
+            ],
+            [
+              "scale-down",
+              "yes",
+              "like none or contain, whichever is smaller",
+              "small icons that must never grow"
+            ]
+          ]
+        },
+        {
+          "kind": "text",
+          "heading": "object-position: which part to keep",
+          "body": "When cover crops, it keeps the centre by default. If the interesting part is on the side (a face, the sun, a product) it might get cut off.\n\n`object-position` moves the picture inside its box. It takes the same values as background-position: keywords like `left`, `right`, `top`, or percentages like `80% 20%` (across, then down)."
+        },
+        {
+          "kind": "example",
+          "heading": "Keep the sun in view",
+          "html": "<img class=\"left\" src=\"data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='240' viewBox='0 0 400 240' preserveAspectRatio='none'><rect width='400' height='240' fill='%23ffd3b6'/><circle cx='300' cy='70' r='34' fill='%23ffb547'/><path d='M0 190 110 80 210 190M150 200 280 95 400 200' fill='%237c5cff'/><rect y='180' width='400' height='60' fill='%2322c3a6'/></svg>\" alt=\"Hills, left side\">\n<img class=\"right\" src=\"data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='240' viewBox='0 0 400 240' preserveAspectRatio='none'><rect width='400' height='240' fill='%23ffd3b6'/><circle cx='300' cy='70' r='34' fill='%23ffb547'/><path d='M0 190 110 80 210 190M150 200 280 95 400 200' fill='%237c5cff'/><rect y='180' width='400' height='60' fill='%2322c3a6'/></svg>\" alt=\"Hills, sun side\">",
+          "css": "body { display: flex; gap: 16px; padding: 16px; font-family: system-ui; }\nimg {\n  width: 140px;\n  height: 160px;\n  object-fit: cover;\n  border-radius: 12px;\n}\n.left { object-position: left; }\n.right { object-position: right; }",
+          "notes": [
+            {
+              "line": 1,
+              "text": "Shows the left hills"
+            },
+            {
+              "line": 2,
+              "text": "Slides over to show the sun"
+            }
+          ],
+          "height": 200
+        },
+        {
+          "kind": "example",
+          "heading": "A slow pan on hover",
+          "html": "<img class=\"pan\" src=\"data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='240' viewBox='0 0 400 240' preserveAspectRatio='none'><rect width='400' height='240' fill='%23ffd3b6'/><circle cx='300' cy='70' r='34' fill='%23ffb547'/><path d='M0 190 110 80 210 190M150 200 280 95 400 200' fill='%237c5cff'/><rect y='180' width='400' height='60' fill='%2322c3a6'/></svg>\" alt=\"Hills at sunset\">",
+          "css": "body { display: grid; place-items: center; height: 100vh; margin: 0; }\n.pan {\n  width: 150px;\n  height: 180px;\n  object-fit: cover;\n  object-position: left;\n  border-radius: 14px;\n  transition: object-position 2s ease-in-out;\n}\n.pan:hover { object-position: right; }",
+          "explain": "object-position can be animated. Hover and the camera slowly pans across the landscape, a classic documentary trick.",
+          "height": 220
+        },
+        {
+          "kind": "note",
+          "tone": "tip",
+          "text": "object-fit works on video too. `video { width: 100%; height: 300px; object-fit: cover; }` is how sites play a full-width background video with no black bars."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "img { width: 200px; object-fit: cover; }",
+          "right": "img { width: 200px; height: 200px; object-fit: cover; }",
+          "why": "object-fit only matters when the box has a different shape from the picture. With just a width, the height follows the picture and there's nothing to crop."
+        },
+        {
+          "wrong": "img { background-size: cover; }",
+          "right": "img { object-fit: cover; }",
+          "why": "background-size is for background images. The picture in an img tag is its content, controlled by object-fit."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "You want every gallery photo to fill a square without squashing. Which value?",
+          "options": [
+            "fill",
+            "contain",
+            "cover",
+            "none"
+          ],
+          "answer": 2,
+          "explain": "cover keeps the shape and fills the box, trimming whatever sticks out."
+        },
+        {
+          "question": "A logo must always be fully visible inside its box. Which value?",
+          "options": [
+            "cover",
+            "contain",
+            "fill",
+            "none"
+          ],
+          "answer": 1,
+          "explain": "contain shrinks it until the whole thing fits, leaving empty space if needed."
+        },
+        {
+          "question": "With object-fit: cover, someone's face on the right side is cut off. What helps?",
+          "options": [
+            "object-position: right",
+            "object-fit: fill",
+            "float: right",
+            "text-align: right"
+          ],
+          "answer": 0,
+          "explain": "object-position slides the picture inside its box so the right side stays in view."
+        }
+      ],
+      "tryIt": {
+        "task": "Make all three photos fill their 150 by 150 boxes without squashing. Then show the sun side of the last one with object-position.",
+        "html": "<img src=\"data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='240' viewBox='0 0 400 240' preserveAspectRatio='none'><rect width='400' height='240' fill='%23ffd3b6'/><circle cx='300' cy='70' r='34' fill='%23ffb547'/><path d='M0 190 110 80 210 190M150 200 280 95 400 200' fill='%237c5cff'/><rect y='180' width='400' height='60' fill='%2322c3a6'/></svg>\" alt=\"Hills 1\">\n<img src=\"data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='200' viewBox='0 0 400 200' preserveAspectRatio='none'><rect width='400' height='200' fill='%23ffd3b6'/><circle cx='200' cy='100' r='70' fill='%237c5cff'/></svg>\" alt=\"Sun\">\n<img src=\"data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='240' viewBox='0 0 400 240' preserveAspectRatio='none'><rect width='400' height='240' fill='%23ffd3b6'/><circle cx='300' cy='70' r='34' fill='%23ffb547'/><path d='M0 190 110 80 210 190M150 200 280 95 400 200' fill='%237c5cff'/><rect y='180' width='400' height='60' fill='%2322c3a6'/></svg>\" alt=\"Hills 2\">",
+        "css": "body { display: flex; gap: 12px; padding: 16px; }\nimg {\n  width: 150px;\n  height: 150px;\n  border-radius: 12px;\n}"
+      },
+      "remember": "object-fit: cover fills without squashing; object-position picks what stays in view.",
+      "related": [
+        "css-image-styling",
+        "css-backgrounds-advanced",
+        "css-image-effects"
+      ]
+    },
+    {
+      "id": "css-image-modal",
+      "title": "An image modal (click to enlarge)",
+      "covers": [
+        "CSS Image Modal"
+      ],
+      "level": "intermediate",
+      "minutes": 12,
+      "intro": "Click a small photo and it opens big in the middle of a darkened screen; click again and it's gone. That pop-up is called a modal or lightbox. CSS does almost all the work (the dark layer, the centring, the zoom animation). A few lines of JavaScript just switch it on and off.",
+      "analogy": {
+        "icon": "🎬",
+        "title": "The cinema lights going down",
+        "text": "When the film starts, the hall goes dark and the screen is the only bright thing, so everyone looks at it. A modal dims the whole page and puts one big picture in the spotlight. When it ends, the lights come back and you're exactly where you were."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "Page, then modal on top",
+          "html": "<div class='row'><div class='page'><div class='bar'></div><i class='th'></i><div class='ln'></div><div class='ln s'></div></div><span>click ▶</span><div class='page'><div class='bar'></div><i class='th'></i><div class='ln'></div><div class='ln s'></div><div class='dim'><b>×</b><i class='big'></i><em>caption</em></div></div></div><p class='k'><span class='a'>.modal</span> position: fixed; inset: 0 &nbsp; <span class='b'>.open</span> display: grid</p>",
+          "css": "body{margin:0;font:13px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff;color:#2a2340}body{grid-auto-flow:row;align-content:center;gap:14px}.row{display:flex;align-items:center;gap:16px}span{font:700 13px system-ui;color:#ff6b8b}.page{position:relative;width:190px;height:140px;background:#fff;border:2px solid #e3dcff;border-radius:12px;padding:10px;box-sizing:border-box;overflow:hidden}.bar{height:12px;border-radius:6px;background:#efeaff;margin-bottom:10px}.th{display:block;width:60px;height:40px;border-radius:6px;background:radial-gradient(circle at 74% 30%,#ffb547 0 11%,transparent 12%),linear-gradient(to top,#22c3a6 0 24%,transparent 24%),linear-gradient(135deg,#ffd3b6 0 52%,#7c5cff 52%);margin-bottom:10px}.ln{height:8px;border-radius:4px;background:#eee;margin-bottom:6px}.ln.s{width:60%}.dim{position:absolute;inset:0;background:rgba(20,15,40,.85);display:grid;place-items:center;align-content:center;gap:4px}.dim b{position:absolute;top:2px;right:8px;color:#fff;font-size:18px}.big{display:block;width:120px;height:78px;border-radius:8px;background:radial-gradient(circle at 74% 30%,#ffb547 0 11%,transparent 12%),linear-gradient(to top,#22c3a6 0 24%,transparent 24%),linear-gradient(135deg,#ffd3b6 0 52%,#7c5cff 52%)}.dim em{color:#fff;font:11px system-ui}.k{margin:0;font:600 12px ui-monospace,monospace}.a{color:#7c5cff}.b{color:#129b84}",
+          "caption": "The modal always exists, hidden. Adding the class open shows it over everything.",
+          "height": 240
+        },
+        {
+          "kind": "steps",
+          "heading": "How it works",
+          "items": [
+            {
+              "label": "A thumbnail on the page",
+              "detail": "A normal small img with a zoom-in cursor so people know it can be clicked."
+            },
+            {
+              "label": "A hidden modal",
+              "detail": "A div with position: fixed and inset: 0 covers the whole window with a dark background. display: none hides it."
+            },
+            {
+              "label": "Click shows it",
+              "detail": "JavaScript copies the thumbnail into the big img and adds a class, open, which switches display to grid."
+            },
+            {
+              "label": "CSS centres and animates",
+              "detail": "Grid centring puts the photo in the middle; a keyframe animation zooms it in."
+            },
+            {
+              "label": "Click (or Escape) hides it",
+              "detail": "Removing the class hides the modal again."
+            }
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "Click the photo",
+          "html": "<img id=\"thumb\" class=\"thumb\" src=\"data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='240' viewBox='0 0 400 240' preserveAspectRatio='none'><rect width='400' height='240' fill='%23ffd3b6'/><circle cx='300' cy='70' r='34' fill='%23ffb547'/><path d='M0 190 110 80 210 190M150 200 280 95 400 200' fill='%237c5cff'/><rect y='180' width='400' height='60' fill='%2322c3a6'/></svg>\" alt=\"Sunset over the hills of Munnar\">\n\n<div id=\"modal\" class=\"modal\">\n  <span class=\"close\">&times;</span>\n  <img id=\"big\" class=\"big\" alt=\"\">\n  <p id=\"caption\" class=\"caption\"></p>\n</div>",
+          "css": "body { margin: 0; padding: 16px; font-family: system-ui; }\n.thumb { width: 160px; border-radius: 10px; cursor: zoom-in; transition: opacity 0.3s; }\n.thumb:hover { opacity: 0.8; }\n.modal {\n  position: fixed;\n  inset: 0;\n  display: none;\n  place-items: center;\n  align-content: center;\n  background: rgb(20 15 40 / 0.88);\n}\n.modal.open { display: grid; }\n.big { max-width: 85%; max-height: 70vh; border-radius: 12px; animation: zoom 0.35s ease; }\n.caption { color: white; margin: 12px 0 0; }\n.close { position: absolute; top: 8px; right: 18px; color: white; font-size: 36px; cursor: pointer; }\n@keyframes zoom { from { transform: scale(0.6); opacity: 0; } }",
+          "js": "const modal = document.getElementById('modal');\nconst thumb = document.getElementById('thumb');\nconst big = document.getElementById('big');\n\nthumb.addEventListener('click', () => {\n  big.src = thumb.src;\n  big.alt = thumb.alt;\n  document.getElementById('caption').textContent = thumb.alt;\n  modal.classList.add('open');\n  console.log('Modal opened');\n});\n\nmodal.addEventListener('click', () => {\n  modal.classList.remove('open');\n  console.log('Modal closed');\n});",
+          "explain": "Click the thumbnail, then click anywhere to close. The JavaScript only adds and removes one class; every visual part (dark layer, centring, zoom) is CSS. The alt text doubles as the caption.",
+          "notes": [
+            {
+              "line": 1,
+              "text": "The thumbnail people click"
+            },
+            {
+              "line": 3,
+              "text": "The modal: hidden until it has class open"
+            },
+            {
+              "line": 5,
+              "text": "Empty big image, filled in by JS"
+            }
+          ],
+          "height": 340
+        },
+        {
+          "kind": "compare",
+          "heading": "Pop in, or fade in and out?",
+          "left": {
+            "label": "display: none ▶ grid",
+            "code": ".modal { display: none; }\n.modal.open { display: grid; }",
+            "note": "Simple. Opening can use a keyframe animation, but closing just vanishes."
+          },
+          "right": {
+            "label": "opacity + visibility",
+            "code": ".modal {\n  display: grid;\n  opacity: 0;\n  visibility: hidden;\n  transition: opacity 0.3s, visibility 0.3s;\n}\n.modal.open { opacity: 1; visibility: visible; }",
+            "note": "Fades both ways. visibility: hidden also stops the invisible modal from catching clicks."
+          }
+        },
+        {
+          "kind": "example",
+          "heading": "Fade both ways and close with Escape",
+          "html": "<img id=\"thumb\" class=\"thumb\" src=\"data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='240' viewBox='0 0 400 240' preserveAspectRatio='none'><rect width='400' height='240' fill='%23ffd3b6'/><circle cx='300' cy='70' r='34' fill='%23ffb547'/><path d='M0 190 110 80 210 190M150 200 280 95 400 200' fill='%237c5cff'/><rect y='180' width='400' height='60' fill='%2322c3a6'/></svg>\" alt=\"Hills at sunset, by Arjun\">\n\n<div id=\"modal\" class=\"modal\">\n  <img id=\"big\" class=\"big\" alt=\"\">\n</div>",
+          "css": "body { margin: 0; padding: 16px; font-family: system-ui; }\n.thumb { width: 160px; border-radius: 10px; cursor: zoom-in; }\n.modal {\n  position: fixed;\n  inset: 0;\n  display: grid;\n  place-items: center;\n  background: rgb(20 15 40 / 0.88);\n  opacity: 0;\n  visibility: hidden;\n  transition: opacity 0.3s, visibility 0.3s;\n}\n.modal.open { opacity: 1; visibility: visible; }\n.big { max-width: 85%; border-radius: 12px; transform: scale(0.8); transition: transform 0.3s; }\n.modal.open .big { transform: scale(1); }",
+          "js": "const modal = document.getElementById('modal');\nconst thumb = document.getElementById('thumb');\nconst big = document.getElementById('big');\n\nfunction toggle(open) {\n  modal.classList.toggle('open', open);\n  console.log(open ? 'opened' : 'closed');\n}\n\nthumb.addEventListener('click', () => {\n  big.src = thumb.src;\n  big.alt = thumb.alt;\n  toggle(true);\n});\nmodal.addEventListener('click', () => toggle(false));\ndocument.addEventListener('keydown', (e) => {\n  if (e.key === 'Escape') toggle(false);\n});",
+          "explain": "Now the photo zooms and fades in, and fades out on close. Press Escape while it's open too (click inside the preview first so it has keyboard focus).",
+          "height": 320
+        },
+        {
+          "kind": "text",
+          "heading": "Being kind to every visitor",
+          "body": "Always write real alt text: it becomes the caption and it's what a screen reader says. Let people close the modal three ways: a close button, a click on the dark area, and the Escape key.\n\nFor bigger pop-ups with buttons and forms, look at HTML's own `<dialog>` element. It handles focus and Escape for you, and you can style its dark backdrop with `::backdrop`."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "Designers call this a lightbox, after the glowing tables photographers once used to look at slides. Same job, much less squinting."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": ".modal { position: absolute; top: 0; left: 0; }",
+          "right": ".modal { position: fixed; inset: 0; }",
+          "why": "absolute scrolls away with the page and may only cover part of it. fixed is pinned to the window, so the dark layer always covers the whole screen."
+        },
+        {
+          "wrong": ".modal { opacity: 0; }\n.modal.open { opacity: 1; }",
+          "right": ".modal { opacity: 0; visibility: hidden; }\n.modal.open { opacity: 1; visibility: visible; }",
+          "why": "An invisible modal at opacity 0 still sits on top and swallows every click on the page. visibility: hidden lets clicks through."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Which position makes the dark layer cover the whole window even after scrolling?",
+          "options": [
+            "relative",
+            "absolute",
+            "fixed",
+            "static"
+          ],
+          "answer": 2,
+          "explain": "fixed is positioned against the window, not the page, so it stays put."
+        },
+        {
+          "question": "In our modal, what is JavaScript's main job?",
+          "options": [
+            "Drawing the dark background",
+            "Centring the image",
+            "Adding and removing the open class",
+            "Animating the zoom"
+          ],
+          "answer": 2,
+          "explain": "CSS does all the looks. JavaScript flips one class on click."
+        }
+      ],
+      "tryIt": {
+        "task": "Add a white caption under the big image (copy thumb.alt into it), and make the modal background purple-tinted: rgb(60 30 120 / 0.85).",
+        "html": "<img id=\"thumb\" class=\"thumb\" src=\"data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='240' viewBox='0 0 400 240' preserveAspectRatio='none'><rect width='400' height='240' fill='%23ffd3b6'/><circle cx='300' cy='70' r='34' fill='%23ffb547'/><path d='M0 190 110 80 210 190M150 200 280 95 400 200' fill='%237c5cff'/><rect y='180' width='400' height='60' fill='%2322c3a6'/></svg>\" alt=\"Meera's sunset photo\">\n\n<div id=\"modal\" class=\"modal\">\n  <img id=\"big\" class=\"big\" alt=\"\">\n</div>",
+        "css": "body { margin: 0; padding: 16px; font-family: system-ui; }\n.thumb { width: 160px; border-radius: 10px; cursor: zoom-in; }\n.modal { position: fixed; inset: 0; display: none; place-items: center; background: rgb(0 0 0 / 0.85); }\n.modal.open { display: grid; }\n.big { max-width: 85%; border-radius: 12px; }",
+        "js": "const modal = document.getElementById('modal');\nconst thumb = document.getElementById('thumb');\nconst big = document.getElementById('big');\n\nthumb.addEventListener('click', () => {\n  big.src = thumb.src;\n  modal.classList.add('open');\n});\nmodal.addEventListener('click', () => modal.classList.remove('open'));"
+      },
+      "remember": "A fixed, full-screen layer hidden by default; one class shows it, CSS makes it beautiful.",
+      "related": [
+        "css-image-styling",
+        "css-animations",
+        "css-image-effects"
+      ]
+    }
+  ]
+}

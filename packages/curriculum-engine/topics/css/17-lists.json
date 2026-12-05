@@ -1,0 +1,115 @@
+{
+  "subject": "css",
+  "id": "css-lists-chapter",
+  "title": "CSS Lists",
+  "order": 17,
+  "blurb": "Change the bullets, move them, swap them for pictures, or hide them to build a menu.",
+  "topics": [
+    {
+      "id": "css-lists",
+      "title": "Styling lists and their markers",
+      "covers": ["CSS Lists", "Styling Lists"],
+      "level": "beginner",
+      "minutes": 10,
+      "day": 1,
+      "intro": "Lists come with little markers: dots for ul, numbers for ol. CSS lets you change the marker's shape, swap numbers for Roman numerals or letters, use an emoji or picture, or remove markers completely, which is how navigation bars are made.",
+      "analogy": {
+        "icon": "🛒",
+        "title": "Your mother's shopping list",
+        "text": "Some people put a dash before each item, some number them, some tick boxes. The items (milk, rice, dal) stay the same; only the marker changes. list-style is how you choose the marker."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "Marker types side by side",
+          "html": "<div class='g'><div class='c'><b>disc</b><ul style='list-style-type:disc'><li>Milk</li><li>Rice</li></ul></div><div class='c'><b>circle</b><ul style='list-style-type:circle'><li>Milk</li><li>Rice</li></ul></div><div class='c'><b>square</b><ul style='list-style-type:square'><li>Milk</li><li>Rice</li></ul></div><div class='c'><b>decimal</b><ol style='list-style-type:decimal'><li>Milk</li><li>Rice</li></ol></div><div class='c'><b>upper-roman</b><ol style='list-style-type:upper-roman'><li>Milk</li><li>Rice</li></ol></div><div class='c'><b>lower-alpha</b><ol style='list-style-type:lower-alpha'><li>Milk</li><li>Rice</li></ol></div><div class='c'><b>\"✅ \"</b><ul style='list-style-type:\"✅ \"'><li>Milk</li><li>Rice</li></ul></div><div class='c'><b>none</b><ul style='list-style-type:none;padding-left:0'><li>Milk</li><li>Rice</li></ul></div></div>",
+          "css": "body{margin:0;font:14px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.g{display:grid;grid-template-columns:repeat(4,120px);gap:10px}.c{background:#fff;border:2px solid #e3dcff;border-radius:12px;padding:8px 10px}.c b{font:600 11px ui-monospace,monospace;color:#7c5cff}.c ul,.c ol{margin:6px 0 0;padding-left:22px}.c li::marker{color:#ff6b8b;font-weight:700}",
+          "caption": "Same two items, eight different markers.",
+          "height": 260
+        },
+        {
+          "kind": "example",
+          "heading": "Changing the marker",
+          "html": "<ul class=\"squares\">\n  <li>Bat</li>\n  <li>Ball</li>\n</ul>\n<ol class=\"roman\">\n  <li>Warm up</li>\n  <li>Practice</li>\n</ol>\n<ul class=\"stars\">\n  <li>Asha</li>\n  <li>Arjun</li>\n</ul>",
+          "css": "body { font: 17px system-ui; }\n.squares { list-style-type: square; }\n.roman { list-style-type: upper-roman; }\n.stars { list-style-type: \"⭐ \"; }",
+          "explain": "list-style-type takes a keyword or any text in quotes, even an emoji.",
+          "notes": [
+            { "line": 1, "text": "square bullets" },
+            { "line": 5, "text": "I, II, III instead of 1, 2, 3" },
+            { "line": 9, "text": "a star emoji as the bullet" }
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "No markers: the start of every navbar",
+          "html": "<ul class=\"nav\">\n  <li><a href=\"#\">Home</a></li>\n  <li><a href=\"#\">Classes</a></li>\n  <li><a href=\"#\">Contact</a></li>\n</ul>",
+          "css": "body { font-family: system-ui; }\n.nav {\n  list-style: none;\n  margin: 0;\n  padding: 0;\n  display: flex;\n  gap: 16px;\n}\n.nav a { color: #7c5cff; text-decoration: none; }",
+          "explain": "list-style: none removes the bullets. The browser also adds left padding to lists, so set padding: 0 too. Then flex lines the items up in a row."
+        },
+        {
+          "kind": "example",
+          "heading": "Colouring the marker with ::marker",
+          "html": "<ol>\n  <li>Wake up</li>\n  <li>Brush teeth</li>\n  <li>Code!</li>\n</ol>",
+          "css": "body { font: 17px system-ui; }\nli::marker {\n  color: #22c3a6;\n  font-weight: bold;\n}\nli { padding-left: 6px; }",
+          "explain": "::marker targets just the bullet or number, so you can colour it without changing the text."
+        },
+        {
+          "kind": "table",
+          "heading": "List properties",
+          "columns": ["Property", "Values", "Does"],
+          "rows": [
+            ["list-style-type", "disc, circle, square, decimal, upper-roman, lower-alpha, \"text\", none", "the marker's shape"],
+            ["list-style-position", "outside (default), inside", "marker outside or inside the text box"],
+            ["list-style-image", "url(star.svg)", "a picture as the marker"],
+            ["list-style", "shorthand, e.g. square inside", "all three at once"],
+            ["::marker", "color, font-size, content", "style the marker itself"]
+          ]
+        },
+        {
+          "kind": "compare",
+          "heading": "list-style-position",
+          "left": { "label": "outside (default)", "code": "ul { list-style-position: outside; }", "note": "Bullets hang in the margin. Wrapped lines line up neatly under the text." },
+          "right": { "label": "inside", "code": "ul { list-style-position: inside; }", "note": "Bullets sit inside the box, like the first letter. Wrapped lines go under the bullet." }
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "Feeling dramatic? list-style-type: devanagari counts १, २, ३ and there are dozens of other number systems built into CSS."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "ul { list-style: none; }  /* items still pushed right */",
+          "right": "ul { list-style: none; padding: 0; margin: 0; }",
+          "why": "Browsers give lists left padding for the bullets. Remove it too, or the items stay oddly indented."
+        },
+        {
+          "wrong": "li { color: red; }  /* only wanted red bullets */",
+          "right": "li::marker { color: red; }",
+          "why": "color on li changes the text too. ::marker changes only the bullet."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Which value shows I, II, III?",
+          "options": ["roman", "upper-roman", "decimal", "upper-alpha"],
+          "answer": 1,
+          "explain": "upper-roman. lower-roman gives i, ii, iii."
+        },
+        {
+          "question": "What do you need to remove bullets AND the indent?",
+          "options": ["list-style: none only", "padding: 0 only", "list-style: none and padding: 0", "display: none"],
+          "answer": 2,
+          "explain": "list-style removes the markers, padding: 0 removes the space reserved for them."
+        }
+      ],
+      "tryIt": {
+        "task": "Give the to-do list a \"👉 \" marker, make the numbers in the steps list pink and bold, and turn the menu into a row with no bullets.",
+        "html": "<ul class=\"todo\">\n  <li>Homework</li>\n  <li>Cricket</li>\n</ul>\n<ol class=\"steps\">\n  <li>Open editor</li>\n  <li>Type code</li>\n</ol>\n<ul class=\"menu\">\n  <li>Home</li>\n  <li>About</li>\n</ul>",
+        "css": "body { font: 17px system-ui; }\n.todo { }\n.steps li::marker { }\n.menu { }"
+      },
+      "remember": "list-style-type picks the marker, ::marker styles it, none plus padding: 0 clears it.",
+      "related": ["css-styling-links", "css-padding", "css-table-basics"]
+    }
+  ]
+}

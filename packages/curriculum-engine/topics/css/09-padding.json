@@ -1,0 +1,120 @@
+{
+  "subject": "css",
+  "id": "css-padding-chapter",
+  "title": "CSS Padding",
+  "order": 9,
+  "blurb": "The cushion of space inside a box, between its content and its border.",
+  "topics": [
+    {
+      "id": "css-padding",
+      "title": "Padding and box-sizing",
+      "covers": ["CSS Padding", "Padding box-sizing"],
+      "level": "beginner",
+      "minutes": 10,
+      "day": 7,
+      "intro": "Padding is space inside an element, between the content and the border. It gives text room to breathe and makes buttons easy to tap. Padding is filled by the background colour. One catch: by default padding makes the box bigger, and box-sizing is how you fix that.",
+      "analogy": {
+        "icon": "🎒",
+        "title": "Bubble wrap in a parcel",
+        "text": "When you post a gift, you wrap it in bubble wrap before closing the box. The bubble wrap is inside the box, around the gift. Padding is that bubble wrap: it sits inside the border and keeps the content from touching the edges."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "Padding sits between content and border",
+          "html": "<div class='border'><span class='lbl b'>border</span><div class='pad'><span class='lbl p'>padding (background shows here)</span><div class='content'>content: \"Hello, Asha\"</div></div></div>",
+          "css": "body{margin:0;font:13px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.border{position:relative;border:8px solid #7c5cff;border-radius:10px;padding:0;background:#fff}.pad{position:relative;padding:36px 44px;background:#d9f7f0}.content{background:#fff;border:2px dashed #3b2a8f;padding:10px 16px;font-weight:600;color:#3b2a8f}.lbl{position:absolute;font:600 11px ui-monospace,monospace}.b{top:-26px;left:0;color:#7c5cff}.p{top:10px;left:0;right:0;text-align:center;color:#129b84}",
+          "caption": "Teal is padding: inside the border, painted with the element's background."
+        },
+        {
+          "kind": "example",
+          "heading": "Padding makes things comfortable",
+          "html": "<button class='tight'>Tight</button>\n<button class='comfy'>Comfy</button>",
+          "css": "button {\n  background: #7c5cff;\n  color: white;\n  border: none;\n  font: 16px system-ui;\n}\n.tight { padding: 0; }\n.comfy { padding: 12px 24px; border-radius: 8px; }",
+          "explain": "Same button, same text. The padded one looks clickable and is much easier to tap on a phone.",
+          "notes": [{ "line": 2, "text": "12px top/bottom, 24px left/right" }]
+        },
+        {
+          "kind": "table",
+          "heading": "Padding values (same clockwise rule as margin)",
+          "columns": ["You write", "Meaning"],
+          "rows": [
+            ["padding: 16px", "16px on every side"],
+            ["padding: 8px 20px", "8px top and bottom, 20px left and right"],
+            ["padding: 8px 20px 4px", "8px top, 20px sides, 4px bottom"],
+            ["padding: 1px 2px 3px 4px", "top, right, bottom, left"],
+            ["padding-left: 12px (and -top, -right, -bottom)", "one side only"]
+          ]
+        },
+        {
+          "kind": "text",
+          "heading": "The surprise: padding adds to width",
+          "body": "Say you write `width: 200px; padding: 20px; border: 5px solid`. How wide is the box on screen? Not 200px. It's 200 + 20 + 20 + 5 + 5 = 250px.\n\nThat's because by default `width` only measures the content. Padding and border are added on top. This is called `box-sizing: content-box`, and it breaks layouts all the time.\n\nThe fix is `box-sizing: border-box`. Now `width: 200px` means the whole box, border included, and the content shrinks to make room for padding."
+        },
+        {
+          "kind": "visual",
+          "heading": "content-box vs border-box",
+          "html": "<div class='cmp'><div class='col'><div class='t'>content-box (default)</div><div class='box cb'>width: 200px</div><div class='ruler r1'>250px on screen 😬</div></div><div class='col'><div class='t'>border-box</div><div class='box bb'>width: 200px</div><div class='ruler r2'>200px on screen 😊</div></div></div>",
+          "css": "body{margin:0;font:13px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.cmp{display:flex;gap:30px}.col{text-align:center}.t{font-weight:700;margin-bottom:8px;color:#3b2a8f}.box{width:200px;padding:20px;border:5px solid #7c5cff;background:#d9f7f0;font:600 12px ui-monospace,monospace}.cb{box-sizing:content-box}.bb{box-sizing:border-box}.ruler{margin-top:8px;border-top:2px solid;padding-top:4px;font:600 12px ui-monospace,monospace}.r1{width:250px;color:#c2334f}.r2{width:200px;margin-left:auto;margin-right:auto;color:#129b84}",
+          "caption": "Both say width: 200px with 20px padding and a 5px border. Only border-box keeps its promise."
+        },
+        {
+          "kind": "example",
+          "heading": "The one-line fix most sites use",
+          "html": "<div class='a'>content-box</div>\n<div class='b'>border-box</div>",
+          "css": "div { width: 200px; padding: 20px; border: 5px solid #7c5cff; margin: 8px 0; font-family: system-ui; }\n.a { box-sizing: content-box; background: #ffe0e7; }\n.b { box-sizing: border-box; background: #d9f7f0; }",
+          "explain": "The pink box is wider than you asked for. The teal one is exactly 200px. Many developers put *, *::before, *::after { box-sizing: border-box; } at the top of every stylesheet."
+        },
+        {
+          "kind": "note",
+          "tone": "tip",
+          "text": "Padding can't be negative and never collapses (unlike margin). If you need coloured space inside, padding. If you need empty space between boxes, margin."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "Padding is the reason your favourite apps feel calm. Take it away and every button looks like it's holding its breath."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": ".col { width: 50%; padding: 20px; } /* two columns wrap onto two lines */",
+          "right": ".col { width: 50%; padding: 20px; box-sizing: border-box; }",
+          "why": "With content-box, 50% plus padding is more than half, so two columns don't fit side by side."
+        },
+        {
+          "wrong": ".box { padding: -10px; }",
+          "right": ".box { padding: 0; margin: -10px; } /* if you really need to pull it */",
+          "why": "Negative padding isn't allowed; the browser ignores the whole declaration."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "width: 100px; padding: 10px; border: 2px solid; with the default box-sizing. How wide is it on screen?",
+          "options": ["100px", "112px", "124px", "120px"],
+          "answer": 2,
+          "explain": "100 + 10 + 10 + 2 + 2 = 124px, because content-box adds padding and border."
+        },
+        {
+          "question": "Which box-sizing makes width include padding and border?",
+          "options": ["content-box", "border-box", "padding-box", "inherit"],
+          "answer": 1,
+          "explain": "border-box: the width you set is the width you see."
+        },
+        {
+          "question": "Is padding filled by the background colour?",
+          "options": ["Yes", "No, it's transparent like margin", "Only with border-box", "Only on buttons"],
+          "answer": 0,
+          "explain": "The background paints under the content and the padding (up to the border)."
+        }
+      ],
+      "tryIt": {
+        "task": "Give the price tag padding of 6px top/bottom and 14px left/right. Then add box-sizing: border-box to the card and check that it really is 220px wide.",
+        "html": "<div class='card'>\n  <h3>Masala dosa</h3>\n  <span class='tag'>₹60</span>\n</div>",
+        "css": ".card { width: 220px; padding: 20px; border: 3px solid #22c3a6; font-family: system-ui; }\n.tag { background: #ffb547; border-radius: 999px; }"
+      },
+      "remember": "Padding is the cushion inside the border; box-sizing: border-box keeps width honest.",
+      "related": ["css-margins", "css-box-model", "css-height-width"]
+    }
+  ]
+}

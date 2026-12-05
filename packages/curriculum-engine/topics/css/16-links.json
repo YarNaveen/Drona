@@ -1,0 +1,199 @@
+{
+  "subject": "css",
+  "id": "css-links-chapter",
+  "title": "CSS Links",
+  "order": 16,
+  "blurb": "Make links look clickable, react when touched, and even dress up as buttons.",
+  "topics": [
+    {
+      "id": "css-styling-links",
+      "title": "Styling links and their four states",
+      "covers": ["CSS Links", "Styling Links"],
+      "level": "beginner",
+      "minutes": 9,
+      "day": 10,
+      "intro": "A link can be styled like any text: colour, font, underline. But links also have states: never visited, already visited, the mouse hovering over it, and the moment it's being clicked. CSS gives each state its own selector so the link can react.",
+      "analogy": {
+        "icon": "🔔",
+        "title": "A doorbell button",
+        "text": "Before you touch it, it just sits there. When your finger gets close, it seems to glow. When you press, it sinks in. After you've rung it, you remember you've been to that house. Links have exactly these moods: link, hover, active and visited."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "The four states of a link",
+          "html": "<div class='g'><div class='c'><b>a:link</b><span class='a1'>Home</span><i>never clicked</i></div><div class='c'><b>a:visited</b><span class='a2'>Home</span><i>already been there</i></div><div class='c'><b>a:hover</b><span class='a3'>Home &#128070;</span><i>mouse is over it</i></div><div class='c'><b>a:active</b><span class='a4'>Home</span><i>being clicked</i></div></div><p class='tip'>Order to write them: <b>L</b>o<b>V</b>e <b>HA</b>te</p>",
+          "css": "body{margin:0;font:14px system-ui;display:grid;place-items:center;align-content:center;height:100vh;background:#faf8ff}.g{display:flex;gap:10px}.c{background:#fff;border:2px solid #e3dcff;border-radius:14px;padding:10px;width:110px;text-align:center}.c b{display:block;font:600 12px ui-monospace,monospace;color:#7c5cff;margin-bottom:8px}.c span{display:block;font-size:17px;text-decoration:underline;padding:4px;border-radius:6px}.c i{display:block;font-style:normal;color:#777;font-size:11px;margin-top:6px}.a1{color:#2f6bff}.a2{color:#8a3ffc}.a3{color:#ff6b8b;background:#ffe3ea}.a4{color:#fff;background:#d43d63}.tip{margin:12px 0 0;text-align:center;color:#555}",
+          "caption": "Each state can have its own look. Write them in the order link, visited, hover, active.",
+          "height": 220
+        },
+        {
+          "kind": "example",
+          "heading": "Giving each state a style",
+          "html": "<p>Read <a href=\"#\">Asha's story</a> or <a href=\"#\">Ravi's poem</a>.</p>",
+          "css": "body { font: 18px system-ui; }\na:link { color: #2f6bff; }\na:visited { color: #8a3ffc; }\na:hover { color: #ff6b8b; text-decoration: none; }\na:active { color: #d43d63; }",
+          "explain": "Hover over a link to see it turn pink and lose its underline. Press and hold to see the active colour.",
+          "notes": [
+            { "line": 1, "text": "Two links share the same rules" }
+          ]
+        },
+        {
+          "kind": "steps",
+          "heading": "Why the order LoVe HAte matters",
+          "items": [
+            { "label": "All four rules have the same strength", "detail": "When two match, the later one wins." },
+            { "label": "A hovered link is also a link or visited link", "detail": "So hover must come after link and visited, or it never shows." },
+            { "label": "A clicked link is also hovered", "detail": "So active comes last of all." }
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "A modern link style",
+          "html": "<p>Check the <a href=\"#\">exam timetable</a> before Monday.</p>",
+          "css": "body { font: 18px system-ui; }\na {\n  color: #7c5cff;\n  text-decoration: underline 2px;\n  text-underline-offset: 4px;\n  transition: color 0.2s;\n}\na:hover { color: #22c3a6; }\na:focus-visible { outline: 2px solid #22c3a6; }",
+          "explain": "Styling plain a covers every state at once. text-underline-offset lifts the line off the letters. focus-visible shows a ring for people using the keyboard."
+        },
+        {
+          "kind": "note",
+          "tone": "tip",
+          "text": "Phones have no hover. Make sure your links look clickable even before anyone touches them: a colour that stands out, an underline, or both."
+        },
+        {
+          "kind": "note",
+          "tone": "warn",
+          "text": "For privacy, browsers only let :visited change colours. You can't make visited links bigger or hide them."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "Blue underlined links date back to the very first web browsers in the early 1990s. Thirty-plus years later, blue still means \"click me\"."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "a:hover { color: red; }\na:link { color: blue; }",
+          "right": "a:link { color: blue; }\na:hover { color: red; }",
+          "why": "a:link comes later and wins, so the hover colour never appears. Keep the LoVe HAte order."
+        },
+        {
+          "wrong": "a { text-decoration: none; color: inherit; }",
+          "right": "a { color: #7c5cff; text-decoration: underline; }",
+          "why": "A link that looks exactly like normal text is invisible. Keep at least a colour or an underline."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Which selector styles a link while the mouse is over it?",
+          "options": ["a:active", "a:hover", "a:over", "a:focus"],
+          "answer": 1,
+          "explain": "a:hover."
+        },
+        {
+          "question": "Which order should the four link states be written in?",
+          "options": ["hover, link, active, visited", "link, visited, hover, active", "active, hover, visited, link", "Any order works"],
+          "answer": 1,
+          "explain": "LoVe HAte: link, visited, hover, active. Otherwise later rules hide earlier ones."
+        }
+      ],
+      "tryIt": {
+        "task": "Make the links teal, remove the underline only on hover, and turn them amber while being clicked.",
+        "html": "<p>Visit <a href=\"#\">Meera's garden</a> or <a href=\"#\">Kabir's kites</a>.</p>",
+        "css": "body { font: 18px system-ui; }\na:link { }\na:visited { }\na:hover { }\na:active { }"
+      },
+      "remember": "Links have four moods: link, visited, hover, active. LoVe HAte keeps them in order.",
+      "related": ["css-link-buttons", "css-text-decoration", "css-outline"]
+    },
+    {
+      "id": "css-link-buttons",
+      "title": "Turning links into buttons",
+      "covers": ["Link Buttons"],
+      "level": "beginner",
+      "minutes": 8,
+      "day": 10,
+      "intro": "Many \"Sign up\" or \"Download\" buttons on websites are really links dressed as buttons. Add padding, a background colour, rounded corners and remove the underline, and a plain link becomes a big, friendly target that's easy to tap.",
+      "analogy": {
+        "icon": "🎟️",
+        "title": "A paper ticket vs a ticket counter",
+        "text": "Both get you on the train. But a big, bright counter with a sign is far easier to find than a small slip of paper. A link button is the same link, just given a counter: padding to make it big, colour to make it stand out."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "From plain link to button",
+          "html": "<div class='flow'><div class='st'><span class='s0'>Join club</span><i>plain link</i></div><b>&#9654;</b><div class='st'><span class='s1'>Join club</span><i>+ padding + background</i></div><b>&#9654;</b><div class='st'><span class='s2'>Join club</span><i>+ no underline + rounded</i></div><b>&#9654;</b><div class='st'><span class='s3'>Join club</span><i>:hover darker, lifted</i></div></div>",
+          "css": "body{margin:0;font:14px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.flow{display:flex;align-items:center;gap:8px}.flow b{color:#7c5cff}.st{text-align:center}.st i{display:block;font-style:normal;color:#777;font-size:11px;margin-top:10px;width:110px}.st span{display:inline-block;font-size:15px}.s0{color:#2f6bff;text-decoration:underline}.s1{color:#fff;background:#7c5cff;padding:8px 14px;text-decoration:underline}.s2{color:#fff;background:#7c5cff;padding:8px 14px;border-radius:10px}.s3{color:#fff;background:#5a3ad6;padding:8px 14px;border-radius:10px;transform:translateY(-2px);box-shadow:0 4px 10px rgba(90,58,214,.35)}",
+          "caption": "Four small CSS changes and a link looks like a button.",
+          "height": 200
+        },
+        {
+          "kind": "example",
+          "heading": "A link button",
+          "html": "<a href=\"#\" class=\"btn\">Join the coding club</a>\n<a href=\"#\" class=\"btn ghost\">Learn more</a>",
+          "css": "body { font-family: system-ui; padding: 20px; }\n.btn {\n  display: inline-block;\n  padding: 10px 20px;\n  background: #7c5cff;\n  color: white;\n  text-decoration: none;\n  border-radius: 10px;\n  border: 2px solid #7c5cff;\n}\n.btn:hover { background: #5a3ad6; }\n.ghost { background: transparent; color: #7c5cff; }\n.ghost:hover { background: #f3efff; }",
+          "explain": "display: inline-block lets padding push other things away properly. The ghost button is an outline version for less important actions.",
+          "notes": [
+            { "line": 1, "text": "main button: filled" },
+            { "line": 2, "text": "second button: outline (ghost)" }
+          ]
+        },
+        {
+          "kind": "table",
+          "heading": "The recipe",
+          "columns": ["Property", "Why"],
+          "rows": [
+            ["display: inline-block", "padding and margin work properly on all sides"],
+            ["padding", "makes a big tap target (aim for about 44px tall)"],
+            ["background + color", "makes it stand out; keep good contrast"],
+            ["text-decoration: none", "buttons don't have underlines"],
+            ["border-radius", "soft, friendly corners"],
+            [":hover and :focus-visible", "shows it reacts to the mouse and keyboard"]
+          ]
+        },
+        {
+          "kind": "compare",
+          "heading": "Link button or real button?",
+          "left": { "label": "Goes somewhere: use <a>", "code": "<a href=\"/signup\" class=\"btn\">Sign up</a>", "note": "Opens a new page or jumps to a section." },
+          "right": { "label": "Does something: use <button>", "code": "<button class=\"btn\">Add to cart</button>", "note": "Runs JavaScript or submits a form, staying on the page." }
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "Designers argue for hours about button corner radius. 8px? 12px? Fully round pills? The good news: your users will happily click any of them."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "a.btn { padding: 10px 20px; }  /* stays display: inline */",
+          "right": "a.btn { display: inline-block; padding: 10px 20px; }",
+          "why": "On an inline link, top and bottom padding overlap nearby lines instead of making space. inline-block fixes it."
+        },
+        {
+          "wrong": "<a class=\"btn\" onclick=\"save()\">Save</a>",
+          "right": "<button class=\"btn\" onclick=\"save()\">Save</button>",
+          "why": "Actions belong on a button. A link without href can't be reached with the keyboard."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Why add display: inline-block to a link button?",
+          "options": ["To make it blue", "So its padding takes up real space", "To remove the underline", "To make it open in a new tab"],
+          "answer": 1,
+          "explain": "Inline elements ignore vertical space for layout. inline-block respects padding on every side."
+        },
+        {
+          "question": "A \"Download PDF\" control that opens the file should be...",
+          "options": ["<a href=\"report.pdf\">", "<div onclick>", "<span>", "<p>"],
+          "answer": 0,
+          "explain": "It goes somewhere (to a file), so it's a link. Style it as a button if you like."
+        }
+      ],
+      "tryIt": {
+        "task": "Turn the link into a teal pill-shaped button (border-radius: 999px) that gets darker on hover.",
+        "html": "<a href=\"#\" class=\"btn\">Book a seat</a>",
+        "css": "body { font-family: system-ui; padding: 20px; }\n.btn {\n  \n}\n.btn:hover { }"
+      },
+      "remember": "inline-block + padding + background + no underline = link button.",
+      "related": ["css-styling-links", "css-padding", "css-rounded-borders"]
+    }
+  ]
+}

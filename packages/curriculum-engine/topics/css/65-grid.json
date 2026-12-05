@@ -1,0 +1,1149 @@
+{
+  "subject": "css",
+  "id": "css-grid",
+  "title": "CSS Grid",
+  "order": 65,
+  "blurb": "Rows and columns at the same time: page layouts, galleries and dashboards drawn on graph paper.",
+  "topics": [
+    {
+      "id": "css-grid-intro",
+      "title": "Grid: the grid container",
+      "covers": [
+        "Grid Intro",
+        "Grid Container"
+      ],
+      "level": "beginner",
+      "minutes": 10,
+      "day": 13,
+      "intro": "CSS Grid lays things out in rows and columns at the same time. You draw the grid on the parent with display: grid and grid-template-columns, and the children drop into the cells in order. Flexbox does one line; Grid does the whole sheet.",
+      "analogy": {
+        "icon": "🧇",
+        "title": "An ice-cube tray (or a waffle)",
+        "text": "The tray already has its pockets before you pour any water. You decide how many pockets across and down, and how big they are. Then you pour, and each pocket fills in turn. The grid container is the tray; the children are the water."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "Flexbox is a line, Grid is a sheet",
+          "html": "<div class='wrap'><div class='side'><div class='t'>Flexbox: one direction</div><div class='flex'><b>1</b><b>2</b><b>3</b><b>4</b></div><div class='ar'>▶ ▶ ▶</div></div><div class='side'><div class='t'>Grid: rows and columns</div><div class='grid'><b>1</b><b>2</b><b>3</b><b>4</b><b>5</b><b>6</b></div><div class='ar'>▶ and ▼</div></div></div>",
+          "css": "body{margin:0;font:13px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.wrap{display:flex;gap:30px;align-items:flex-start}.side{text-align:center}.t{font:700 12px ui-monospace,monospace;color:#7c5cff;margin-bottom:8px}.flex{display:flex;gap:6px;border:3px dashed #7c5cff;border-radius:10px;padding:6px;background:#fff}.grid{display:grid;grid-template-columns:repeat(3,40px);gap:6px;border:3px dashed #7c5cff;border-radius:10px;padding:6px;background:#fff}b{background:#ccf3ea;border-radius:6px;padding:10px 0;width:40px}.grid b:nth-child(even){background:#ffe7a8}.ar{color:#ff6b8b;font-weight:700;margin-top:8px}",
+          "caption": "Use flexbox for a row of things. Use grid when rows and columns both matter.",
+          "height": 210
+        },
+        {
+          "kind": "example",
+          "heading": "Your first grid",
+          "html": "<div class=\"grid\">\n  <b>1</b><b>2</b><b>3</b>\n  <b>4</b><b>5</b><b>6</b>\n</div>",
+          "css": ".grid {\n  display: grid;\n  grid-template-columns: 1fr 1fr 1fr;\n  gap: 10px;\n}\nb{background:#e8fbf6;border:2px solid #22c3a6;border-radius:8px;padding:12px;font-family:system-ui;text-align:center}",
+          "explain": "grid-template-columns: 1fr 1fr 1fr draws three equal columns. Six children fill them in reading order: 1, 2, 3 on the first row, 4, 5, 6 on the next. Rows are created automatically as needed.",
+          "notes": [
+            {
+              "line": 1,
+              "text": "The grid container: display: grid"
+            },
+            {
+              "line": 2,
+              "text": "Children fill the cells left to right, top to bottom"
+            }
+          ]
+        },
+        {
+          "kind": "text",
+          "heading": "What does fr mean?",
+          "body": "`fr` means \"fraction of the free space\". 1fr 1fr 1fr splits the width into three equal shares. 2fr 1fr gives the first column twice as much as the second.\n\nYou can mix units: `200px 1fr` is a fixed 200px sidebar and a main column that takes the rest."
+        },
+        {
+          "kind": "example",
+          "heading": "Mixing fixed and flexible columns",
+          "html": "<div class=\"page\">\n  <aside>Menu</aside>\n  <main>Today's lesson</main>\n</div>",
+          "css": ".page {\n  display: grid;\n  grid-template-columns: 120px 1fr;\n  gap: 10px;\n  font-family: system-ui;\n}\naside { background: #f3efff; padding: 16px; }\nmain { background: #e8fbf6; padding: 16px; }",
+          "explain": "The first column is always 120px. The second column (1fr) takes whatever width is left, on any screen."
+        },
+        {
+          "kind": "table",
+          "heading": "Grid container properties",
+          "columns": [
+            "Property",
+            "Example",
+            "What it does"
+          ],
+          "rows": [
+            [
+              "display",
+              "grid | inline-grid",
+              "turns the element into a grid container"
+            ],
+            [
+              "grid-template-columns",
+              "200px 1fr",
+              "how many columns and how wide"
+            ],
+            [
+              "grid-template-rows",
+              "80px auto",
+              "how many rows and how tall"
+            ],
+            [
+              "gap",
+              "10px 20px",
+              "space between rows and columns"
+            ],
+            [
+              "grid-template-areas",
+              "\"head head\" \"side main\"",
+              "names regions of the grid"
+            ],
+            [
+              "justify-items / align-items",
+              "center",
+              "line items up inside their cells"
+            ],
+            [
+              "justify-content / align-content",
+              "center",
+              "move the whole grid inside the container"
+            ],
+            [
+              "grid-auto-rows",
+              "minmax(100px, auto)",
+              "size of rows created automatically"
+            ]
+          ]
+        },
+        {
+          "kind": "note",
+          "tone": "tip",
+          "text": "Open your browser DevTools, click the little \"grid\" badge next to a grid element, and the browser draws the grid lines over your page. It is the fastest way to understand what your grid is doing."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "Newspapers have used grids for over a hundred years. CSS Grid finally let web pages do what a 1920s newspaper editor did with a ruler."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": ".grid {\n  display: grid;\n}\n/* still one column */",
+          "right": ".grid {\n  display: grid;\n  grid-template-columns: 1fr 1fr 1fr;\n}",
+          "why": "display: grid alone makes a single column. You need grid-template-columns to draw more columns."
+        },
+        {
+          "wrong": ".grid b { grid-template-columns: 1fr 1fr; }",
+          "right": ".grid { grid-template-columns: 1fr 1fr; }",
+          "why": "Columns are drawn on the container, not on the items."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "How many columns does this create?",
+          "code": ".g { display: grid; grid-template-columns: 100px 1fr 2fr; }",
+          "options": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": 2,
+          "explain": "One size per column: 100px, 1fr and 2fr, so three columns."
+        },
+        {
+          "question": "In 1fr 3fr, how much of the free space does the second column get?",
+          "options": [
+            "A quarter",
+            "A third",
+            "Three quarters",
+            "All of it"
+          ],
+          "answer": 2,
+          "explain": "Total shares are 4. The second column has 3 of them: three quarters."
+        }
+      ],
+      "tryIt": {
+        "task": "Turn this list of eight photos into a grid of four equal columns with 8px gaps. Then try 2fr 1fr 1fr 1fr.",
+        "html": "<div class=\"photos\">\n  <b>🌄</b><b>🏏</b><b>🐘</b><b>🍛</b>\n  <b>🚂</b><b>🌊</b><b>🪁</b><b>🌸</b>\n</div>",
+        "css": ".photos {\n  /* add display: grid, columns and gap */\n}\nb {\n  background: #fff3d6;\n  font-size: 32px;\n  padding: 16px;\n  text-align: center;\n  border-radius: 8px;\n}"
+      },
+      "remember": "display: grid draws the tray; grid-template-columns decides the pockets.",
+      "related": [
+        "css-grid-tracks-gaps",
+        "css-grid-items",
+        "css-flexbox-intro"
+      ]
+    },
+    {
+      "id": "css-grid-tracks-gaps",
+      "title": "Grid tracks and gaps",
+      "covers": [
+        "Grid Tracks",
+        "Grid Gaps"
+      ],
+      "level": "beginner",
+      "minutes": 10,
+      "day": 13,
+      "intro": "A track is one row or one column of the grid. You size tracks with px, %, fr, auto, repeat() and minmax(). Gaps are the gutters between tracks. Master these and you can draw almost any layout, including grids that adapt to the screen with no media query.",
+      "analogy": {
+        "icon": "🛤️",
+        "title": "Railway tracks and platforms",
+        "text": "Each column is a track running down the station, each row a track running across. The gap is the platform between the tracks: nothing can stand on it, it just keeps the trains apart."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "Tracks, cells and gaps",
+          "html": "<div class='wrap'><div class='g'><b></b><b class='col'></b><b></b><b></b><b class='col'></b><b></b></div><div class='keys'><div><i class='k1'></i>a column track</div><div><i class='k2'></i>a cell</div><div><i class='k3'></i>the gap (gutter)</div></div></div>",
+          "css": "body{margin:0;font:13px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.wrap{display:flex;gap:24px;align-items:center}.g{display:grid;grid-template-columns:repeat(3,60px);grid-template-rows:repeat(2,50px);gap:14px;background:repeating-linear-gradient(45deg,#ffd3dc 0 6px,#fff 6px 12px);padding:0;border:3px solid #7c5cff;border-radius:8px}b{background:#e8f0ff;border-radius:4px}.col{background:#ccf3ea;outline:3px solid #22c3a6}.keys div{display:flex;align-items:center;gap:8px;margin:6px 0}.keys i{width:20px;height:16px;border-radius:4px;display:inline-block}.k1{background:#ccf3ea;outline:2px solid #22c3a6}.k2{background:#e8f0ff}.k3{background:repeating-linear-gradient(45deg,#ffd3dc 0 4px,#fff 4px 8px)}",
+          "caption": "The highlighted middle column is one track. Striped pink is the gap: empty space no item can use.",
+          "height": 210
+        },
+        {
+          "kind": "example",
+          "heading": "repeat() saves typing",
+          "html": "<div class=\"grid\">\n  <b>1</b><b>2</b><b>3</b><b>4</b>\n  <b>5</b><b>6</b><b>7</b><b>8</b>\n</div>",
+          "css": ".grid {\n  display: grid;\n  grid-template-columns: repeat(4, 1fr);\n  grid-template-rows: 60px 40px;\n  column-gap: 16px;\n  row-gap: 6px;\n}\nb{background:#e8fbf6;border:2px solid #22c3a6;border-radius:8px;padding:12px;font-family:system-ui;text-align:center}",
+          "explain": "repeat(4, 1fr) is the same as 1fr 1fr 1fr 1fr. The two rows have their own heights. column-gap and row-gap set the gutters separately.",
+          "notes": [
+            {
+              "line": 1,
+              "text": "Four columns from repeat(4, 1fr)"
+            }
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "The magic line: auto-fit + minmax",
+          "html": "<div class=\"cards\">\n  <b>HTML</b><b>CSS</b><b>JS</b>\n  <b>Git</b><b>Deploy</b>\n</div>",
+          "css": ".cards {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));\n  gap: 10px;\n}\nb{background:#e8fbf6;border:2px solid #22c3a6;border-radius:8px;padding:12px;font-family:system-ui;text-align:center}",
+          "explain": "minmax(110px, 1fr) means each column is at least 110px but can grow. auto-fit fits as many such columns as the width allows. Narrow the preview: columns drop off one by one, no media query needed."
+        },
+        {
+          "kind": "table",
+          "heading": "Track sizes",
+          "columns": [
+            "Size",
+            "Means"
+          ],
+          "rows": [
+            [
+              "200px",
+              "exactly 200 pixels"
+            ],
+            [
+              "25%",
+              "a quarter of the container width"
+            ],
+            [
+              "1fr",
+              "one share of the free space"
+            ],
+            [
+              "auto",
+              "as big as the content needs"
+            ],
+            [
+              "minmax(100px, 1fr)",
+              "never smaller than 100px, never bigger than 1fr"
+            ],
+            [
+              "repeat(3, 1fr)",
+              "shortcut for 1fr 1fr 1fr"
+            ],
+            [
+              "repeat(auto-fit, minmax(150px, 1fr))",
+              "as many 150px+ columns as fit"
+            ]
+          ]
+        },
+        {
+          "kind": "compare",
+          "heading": "Margins on items vs gap",
+          "left": {
+            "label": "Margins",
+            "code": ".item { margin: 10px; }",
+            "note": "Adds space on the outside edges too, and the maths gets messy."
+          },
+          "right": {
+            "label": "gap",
+            "code": ".grid { gap: 10px; }",
+            "note": "Space only between tracks. Edges stay flush. One line."
+          }
+        },
+        {
+          "kind": "note",
+          "tone": "tip",
+          "text": "You may see grid-gap, grid-row-gap and grid-column-gap in older code. They are the old names. Today just write gap, row-gap and column-gap."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "repeat(auto-fit, minmax(200px, 1fr)) is probably the most copy-pasted line of CSS on the planet. Now you actually know what it does."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "grid-template-columns: repeat(3 1fr);",
+          "right": "grid-template-columns: repeat(3, 1fr);",
+          "why": "repeat() needs a comma between the count and the size."
+        },
+        {
+          "wrong": "grid-template-columns: 33% 33% 33%;\ngap: 20px; /* overflows */",
+          "right": "grid-template-columns: repeat(3, 1fr);\ngap: 20px;",
+          "why": "Percentages ignore the gaps, so 99% + 40px is wider than the box. fr shares only the space left after gaps."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "What does minmax(150px, 1fr) mean for a column?",
+          "options": [
+            "Exactly 150px",
+            "At least 150px, can grow to one share",
+            "At most 150px",
+            "150 columns"
+          ],
+          "answer": 1,
+          "explain": "The first value is the minimum, the second the maximum."
+        },
+        {
+          "question": "Which is the same as 1fr 1fr 1fr 1fr?",
+          "options": [
+            "repeat(1fr, 4)",
+            "repeat(4, 1fr)",
+            "4fr",
+            "auto-fit(4)"
+          ],
+          "answer": 1,
+          "explain": "repeat(count, size). 4fr would be one single wide column."
+        }
+      ],
+      "tryIt": {
+        "task": "Make the cards responsive with repeat(auto-fit, minmax(120px, 1fr)). Then set row-gap to 4px and column-gap to 20px.",
+        "html": "<div class=\"cards\">\n  <b>Asha</b><b>Ravi</b><b>Meera</b>\n  <b>Arjun</b><b>Priya</b><b>Kabir</b>\n</div>",
+        "css": ".cards {\n  display: grid;\n  grid-template-columns: 1fr 1fr;\n  gap: 10px;\n}\nb {\n  background: #f3efff;\n  padding: 20px;\n  border-radius: 10px;\n  font-family: system-ui;\n}"
+      },
+      "remember": "Tracks are rows and columns; gap is the platform between them.",
+      "related": [
+        "css-grid-intro",
+        "css-grid-align"
+      ]
+    },
+    {
+      "id": "css-grid-align",
+      "title": "Aligning a grid: items in cells, grid in its box",
+      "covers": [
+        "Grid Align"
+      ],
+      "level": "intermediate",
+      "minutes": 9,
+      "day": 13,
+      "intro": "Grid has two kinds of alignment. justify-items and align-items move each item inside its own cell. justify-content and align-content move the whole set of tracks inside the container when the grid is smaller than its box.",
+      "analogy": {
+        "icon": "🏨",
+        "title": "Guests in hotel rooms",
+        "text": "align-items is where each guest stands inside their own room: by the window, in the middle, by the door. justify-content is where the whole hotel sits on its plot of land: in the middle, on the left, or with gardens spread between the buildings."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "Inside the cell vs the whole grid",
+          "html": "<div class='wrap'><div class='side'><div class='t'>justify-items / align-items: center</div><div class='g a'><span><b></b></span><span><b></b></span><span><b></b></span><span><b></b></span></div><div class='cap'>each item centred in its own cell</div></div><div class='side'><div class='t'>justify-content / align-content: center</div><div class='box'><div class='g c'><span></span><span></span><span></span><span></span></div></div><div class='cap'>the whole grid centred in the box</div></div></div>",
+          "css": "body{margin:0;font:13px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.wrap{display:flex;gap:30px}.side{text-align:center}.t{font:700 11px ui-monospace,monospace;color:#7c5cff;margin-bottom:6px}.cap{font-size:11px;color:#666;margin-top:6px}.g{display:grid;gap:4px}.a{grid-template-columns:repeat(2,70px);grid-template-rows:repeat(2,60px)}.a span{border:2px dashed #22c3a6;border-radius:6px;display:grid;place-items:center}.a b{width:24px;height:20px;background:#ffb547;border-radius:4px}.box{width:170px;height:130px;border:3px dashed #7c5cff;border-radius:10px;display:grid;place-content:center;background:#fff}.c{grid-template-columns:repeat(2,36px);grid-template-rows:repeat(2,30px)}.c span{background:#ff6b8b;border-radius:4px}",
+          "caption": "-items moves things inside cells. -content moves the tracks inside the container.",
+          "height": 220
+        },
+        {
+          "kind": "example",
+          "heading": "Centre items inside their cells",
+          "html": "<div class=\"grid\">\n  <b>A</b><b>B</b><b>C</b>\n</div>",
+          "css": ".grid {\n  display: grid;\n  grid-template-columns: repeat(3, 1fr);\n  grid-auto-rows: 100px;\n  justify-items: center;\n  align-items: center;\n  background: #f3efff;\n  gap: 8px;\n}\nb{background:#e8fbf6;border:2px solid #22c3a6;border-radius:8px;padding:12px;font-family:system-ui;text-align:center}",
+          "explain": "Each cell is wide and 100px tall, but the items shrink to their content and sit in the middle of their cell. Without these two lines they would stretch to fill each cell (the default)."
+        },
+        {
+          "kind": "example",
+          "heading": "place-content: centre the whole grid",
+          "html": "<div class=\"board\">\n  <b>♟</b><b>♞</b>\n  <b>♝</b><b>♜</b>\n</div>",
+          "css": ".board {\n  display: grid;\n  grid-template-columns: repeat(2, 50px);\n  grid-template-rows: repeat(2, 50px);\n  place-content: center;\n  height: 180px;\n  background: #fff3d6;\n  border-radius: 12px;\n}\nb {\n  font-size: 26px;\n  display: grid;\n  place-items: center;\n  background: white;\n}",
+          "explain": "The tracks only add up to 100px by 100px, but the box is bigger. place-content: center (short for align-content + justify-content) puts the little board in the middle."
+        },
+        {
+          "kind": "table",
+          "heading": "Which property does what",
+          "columns": [
+            "Property",
+            "Axis",
+            "Moves"
+          ],
+          "rows": [
+            [
+              "justify-items",
+              "row (inline) axis",
+              "every item inside its cell"
+            ],
+            [
+              "align-items",
+              "column (block) axis",
+              "every item inside its cell"
+            ],
+            [
+              "place-items",
+              "both",
+              "shorthand: align-items justify-items"
+            ],
+            [
+              "justify-content",
+              "row axis",
+              "all the columns inside the container"
+            ],
+            [
+              "align-content",
+              "column axis",
+              "all the rows inside the container"
+            ],
+            [
+              "place-content",
+              "both",
+              "shorthand: align-content justify-content"
+            ]
+          ]
+        },
+        {
+          "kind": "note",
+          "tone": "tip",
+          "text": "The shortest centring trick in CSS: display: grid; place-items: center; on the parent. One child, dead centre."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "justify = sideways, align = up and down (in normal left-to-right text). Grid gives you both on both levels, which makes six properties. Breathe. They all follow one pattern."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": ".grid { grid-template-columns: repeat(3, 1fr); justify-content: center; }\n/* nothing happens */",
+          "right": ".grid { grid-template-columns: repeat(3, 1fr); justify-items: center; }",
+          "why": "fr columns already fill all the width, so there is no spare space for justify-content to move. To move items within their cells, use justify-items."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "You want every item centred inside its own cell. Which line?",
+          "options": [
+            "place-content: center",
+            "place-items: center",
+            "text-align: center",
+            "justify-content: center"
+          ],
+          "answer": 1,
+          "explain": "-items aligns each item inside its cell. -content moves the tracks as a group."
+        },
+        {
+          "question": "What is the default value of justify-items and align-items in a grid?",
+          "options": [
+            "center",
+            "start",
+            "stretch",
+            "end"
+          ],
+          "answer": 2,
+          "explain": "Items stretch to fill their cell unless you say otherwise."
+        }
+      ],
+      "tryIt": {
+        "task": "Put the trophy in the dead centre of the box with just one extra line. Then try place-items: end start.",
+        "html": "<div class=\"box\">\n  <span>🏆</span>\n</div>",
+        "css": ".box {\n  display: grid;\n  height: 180px;\n  background: #f3efff;\n  border-radius: 12px;\n  font-size: 40px;\n}"
+      },
+      "remember": "-items: inside each cell. -content: the whole grid in its box.",
+      "related": [
+        "css-grid-tracks-gaps",
+        "css-grid-item-align-order"
+      ]
+    },
+    {
+      "id": "css-grid-items",
+      "title": "Placing grid items with line numbers",
+      "covers": [
+        "Grid Items"
+      ],
+      "level": "intermediate",
+      "minutes": 11,
+      "day": 13,
+      "intro": "By default items fill cells one by one. But you can tell any item exactly where to go and how many cells to cover, using the numbered lines between tracks. That is how a header spans the whole top, or a photo takes up a 2 by 2 block.",
+      "analogy": {
+        "icon": "🗺️",
+        "title": "A chessboard with numbered lines",
+        "text": "Imagine the lines of a chessboard are numbered 1, 2, 3 from the edge. To place a carpet you say \"from line 1 to line 3 across, from line 2 to line 4 down\". You are not counting squares, you are naming the fences between them."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "Lines are numbered, starting at 1",
+          "html": "<div class='stage'><div class='nums top'><i>1</i><i>2</i><i>3</i><i>4</i></div><div class='nums left'><i>1</i><i>2</i><i>3</i></div><div class='g'><b class='span'>grid-column: 1 / 3</b><b></b><b></b><b></b><b></b></div></div>",
+          "css": "body{margin:0;font:13px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.stage{position:relative;padding:26px 0 0 26px}.g{display:grid;grid-template-columns:repeat(3,80px);grid-template-rows:repeat(2,60px);border-left:3px solid #7c5cff;border-top:3px solid #7c5cff;background:#fff}.g b{border-right:3px solid #7c5cff;border-bottom:3px solid #7c5cff;background:#e8f0ff}.g .span{grid-column:1/3;background:#ffe7a8;display:grid;place-items:center;font:700 12px ui-monospace,monospace}.nums{position:absolute;color:#ff6b8b;font:700 13px ui-monospace,monospace}.nums i{position:absolute;font-style:normal}.top{top:4px;left:22px}.top i:nth-child(1){left:0}.top i:nth-child(2){left:80px}.top i:nth-child(3){left:160px}.top i:nth-child(4){left:240px}.left{left:6px;top:24px}.left i:nth-child(1){top:0}.left i:nth-child(2){top:60px}.left i:nth-child(3){top:120px}",
+          "caption": "Three columns have four lines. The amber item starts at column line 1 and ends at line 3, covering two cells.",
+          "height": 220
+        },
+        {
+          "kind": "example",
+          "heading": "A header that spans every column",
+          "html": "<div class=\"grid\">\n  <b class=\"head\">Header</b>\n  <b>1</b><b>2</b><b>3</b>\n</div>",
+          "css": ".grid {\n  display: grid;\n  grid-template-columns: repeat(3, 1fr);\n  gap: 8px;\n}\n.head {\n  grid-column: 1 / -1;\n  background: #ffe7a8;\n}\nb{background:#e8fbf6;border:2px solid #22c3a6;border-radius:8px;padding:12px;font-family:system-ui;text-align:center}",
+          "explain": "grid-column: 1 / -1 means from the first line to the last line. -1 always means the last line, however many columns you have.",
+          "notes": [
+            {
+              "line": 2,
+              "text": "This item spans from line 1 to line -1"
+            }
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "span: cover cells without counting lines",
+          "html": "<div class=\"gallery\">\n  <b class=\"big\">Big photo</b>\n  <b>1</b><b>2</b><b>3</b><b>4</b>\n</div>",
+          "css": ".gallery {\n  display: grid;\n  grid-template-columns: repeat(4, 1fr);\n  grid-auto-rows: 60px;\n  gap: 8px;\n}\n.big {\n  grid-column: span 2;\n  grid-row: span 2;\n  background: #ffd3dc;\n}\nb{background:#e8fbf6;border:2px solid #22c3a6;border-radius:8px;padding:12px;font-family:system-ui;text-align:center}",
+          "explain": "span 2 says \"cover two tracks from wherever you start\". The big photo takes a 2 by 2 block, and the small ones flow into the free cells around it."
+        },
+        {
+          "kind": "table",
+          "heading": "Placement properties",
+          "columns": [
+            "Property",
+            "Example",
+            "Means"
+          ],
+          "rows": [
+            [
+              "grid-column-start",
+              "2",
+              "start at column line 2"
+            ],
+            [
+              "grid-column-end",
+              "4",
+              "end at column line 4"
+            ],
+            [
+              "grid-column",
+              "2 / 4",
+              "shorthand: start / end"
+            ],
+            [
+              "grid-column",
+              "1 / -1",
+              "full width, first line to last"
+            ],
+            [
+              "grid-column",
+              "span 2",
+              "cover two columns"
+            ],
+            [
+              "grid-row",
+              "1 / 3",
+              "from row line 1 to row line 3"
+            ],
+            [
+              "grid-area",
+              "1 / 1 / 3 / 3",
+              "row-start / col-start / row-end / col-end"
+            ]
+          ]
+        },
+        {
+          "kind": "note",
+          "tone": "warn",
+          "text": "Counting lines, not cells, trips everyone up. An item in the first column only goes from line 1 to line 2. So \"cover columns 1 and 2\" is 1 / 3, not 1 / 2."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "Negative line numbers count from the end, like a cricket scoreboard reading the last over first. -1 is the last line, -2 the one before."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": ".head { grid-column: 1 / 3; }\n/* in a 3-column grid, why only two? */",
+          "right": ".head { grid-column: 1 / 4; } /* or 1 / -1 */",
+          "why": "Three columns have four lines. To span all three, end at line 4, or use -1."
+        },
+        {
+          "wrong": ".big { grid-column: 2; grid-column-span: 2; }",
+          "right": ".big { grid-column: 2 / span 2; }",
+          "why": "There is no grid-column-span property. Use span inside grid-column."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "A grid has 4 columns. How many column lines does it have?",
+          "options": [
+            "3",
+            "4",
+            "5",
+            "8"
+          ],
+          "answer": 2,
+          "explain": "There is always one more line than tracks: a line on each side of every column."
+        },
+        {
+          "question": "What does this do?",
+          "code": ".banner { grid-column: 1 / -1; }",
+          "options": [
+            "Hides the banner",
+            "Makes it span the full width",
+            "Puts it in the last column only",
+            "Reverses the columns"
+          ],
+          "answer": 1,
+          "explain": "From the first line (1) to the last line (-1): the full width."
+        },
+        {
+          "question": "Which makes an item two rows tall?",
+          "options": [
+            "grid-row: 2",
+            "grid-row: span 2",
+            "grid-rows: 2",
+            "row-span: 2"
+          ],
+          "answer": 1,
+          "explain": "grid-row: span 2 covers two row tracks. grid-row: 2 just places it on row line 2."
+        }
+      ],
+      "tryIt": {
+        "task": "Make the \"Today\" card span 2 columns and 2 rows. Then make the footer card span the whole width with 1 / -1.",
+        "html": "<div class=\"dash\">\n  <b class=\"today\">Today</b>\n  <b>Streak</b><b>XP</b><b>Badges</b><b>Next</b>\n  <b class=\"foot\">Footer</b>\n</div>",
+        "css": ".dash {\n  display: grid;\n  grid-template-columns: repeat(4, 1fr);\n  grid-auto-rows: 60px;\n  gap: 8px;\n}\nb {\n  background: #e8fbf6;\n  border-radius: 8px;\n  padding: 10px;\n  font-family: system-ui;\n}"
+      },
+      "remember": "Place items by the lines between cells: grid-column: start / end, or span N.",
+      "related": [
+        "css-grid-named-areas",
+        "css-grid-12-column"
+      ]
+    },
+    {
+      "id": "css-grid-named-areas",
+      "title": "Named grid areas: draw your layout in words",
+      "covers": [
+        "Grid Item Named"
+      ],
+      "level": "intermediate",
+      "minutes": 10,
+      "day": 13,
+      "intro": "Instead of line numbers, you can give each item a name and then literally draw the layout as a little text picture with grid-template-areas. It is the most readable way to build a whole page layout.",
+      "analogy": {
+        "icon": "🏠",
+        "title": "A floor plan of a house",
+        "text": "An architect writes \"kitchen\", \"hall\", \"bedroom\" on the plan, not coordinates. You do the same: write \"head head\", \"side main\", \"foot foot\", and each room (item) moves into the space with its name."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "The text picture becomes the page",
+          "html": "<div class='wrap'><pre class='code'>\"head head\"\n\"side main\"\n\"foot foot\"</pre><div class='ar'>▶</div><div class='g'><b class='h'>head</b><b class='s'>side</b><b class='m'>main</b><b class='f'>foot</b></div></div>",
+          "css": "body{margin:0;font:13px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.wrap{display:flex;align-items:center;gap:20px}.code{font:700 14px ui-monospace,monospace;background:#1e1b3a;color:#ffe7a8;padding:14px 16px;border-radius:10px;margin:0;line-height:1.8}.ar{font-size:26px;color:#ffb547}.g{display:grid;grid-template-columns:60px 130px;grid-template-rows:36px 80px 30px;grid-template-areas:'h h' 's m' 'f f';gap:5px}.g b{border-radius:8px;display:grid;place-items:center;font:700 12px ui-monospace,monospace}.h{grid-area:h;background:#d9cfff}.s{grid-area:s;background:#ffe7a8}.m{grid-area:m;background:#ccf3ea}.f{grid-area:f;background:#ffd3dc}",
+          "caption": "Each word is one cell. Repeating a name across cells makes that area span them.",
+          "height": 220
+        },
+        {
+          "kind": "example",
+          "heading": "A whole page in ten lines",
+          "html": "<div class=\"page\">\n  <header>Header</header>\n  <aside>Menu</aside>\n  <main>Lesson</main>\n  <footer>Footer</footer>\n</div>",
+          "css": ".page {\n  display: grid;\n  grid-template-columns: 100px 1fr;\n  grid-template-areas:\n    \"head head\"\n    \"side main\"\n    \"foot foot\";\n  gap: 8px;\n  font-family: system-ui;\n}\nheader { grid-area: head; background: #d9cfff; }\naside  { grid-area: side; background: #ffe7a8; }\nmain   { grid-area: main; background: #ccf3ea; height: 80px; }\nfooter { grid-area: foot; background: #ffd3dc; }\n.page > * { padding: 10px; border-radius: 8px; }",
+          "explain": "Each item gets a name with grid-area. The container draws the plan with grid-template-areas. Header and footer repeat their name across both columns, so they span the full width.",
+          "notes": [
+            {
+              "line": 2,
+              "text": "grid-area: head on this one"
+            },
+            {
+              "line": 4,
+              "text": "main sits next to the menu"
+            }
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "Rearrange for phones by redrawing",
+          "html": "<div class=\"page\">\n  <header>Header</header>\n  <aside>Menu</aside>\n  <main>Lesson</main>\n</div>",
+          "css": ".page {\n  display: grid;\n  grid-template-areas: \"head head\" \"side main\";\n  grid-template-columns: 100px 1fr;\n  gap: 8px;\n  font-family: system-ui;\n}\n@media (max-width: 500px) {\n  .page {\n    grid-template-areas: \"head\" \"main\" \"side\";\n    grid-template-columns: 1fr;\n  }\n}\nheader { grid-area: head; background: #d9cfff; }\naside { grid-area: side; background: #ffe7a8; }\nmain { grid-area: main; background: #ccf3ea; }",
+          "explain": "On narrow screens the media query redraws the plan as one column, with the menu moved under the lesson. The HTML did not change at all."
+        },
+        {
+          "kind": "steps",
+          "heading": "Building a named layout",
+          "items": [
+            {
+              "label": "Name each item",
+              "detail": "header { grid-area: head; }"
+            },
+            {
+              "label": "Set the columns",
+              "detail": "grid-template-columns: 200px 1fr;"
+            },
+            {
+              "label": "Draw the plan",
+              "detail": "one quoted string per row, one word per cell"
+            },
+            {
+              "label": "Use a dot for an empty cell",
+              "detail": "\"head head\" \". main\""
+            }
+          ]
+        },
+        {
+          "kind": "note",
+          "tone": "warn",
+          "text": "Areas must be rectangles. A plan like \"a a\" \"a b\" makes an L shape, and the browser throws the whole grid-template-areas away. Every row also needs the same number of words."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "grid-template-areas is the only place in CSS where you are allowed to draw ASCII art and call it work."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "header { grid-area: \"head\"; }",
+          "right": "header { grid-area: head; }",
+          "why": "The item's name has no quotes. Only the rows inside grid-template-areas are quoted strings."
+        },
+        {
+          "wrong": "grid-template-areas: \"head head\" \"side\";",
+          "right": "grid-template-areas: \"head head\" \"side main\";",
+          "why": "Every row must have the same number of cells. Use a dot (.) for an empty one."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "How do you leave a cell empty in grid-template-areas?",
+          "options": [
+            "Write empty",
+            "Write a dot (.)",
+            "Leave a space",
+            "Write none"
+          ],
+          "answer": 1,
+          "explain": "A single dot (or several dots together) marks an unnamed, empty cell."
+        },
+        {
+          "question": "Which plan is invalid?",
+          "options": [
+            "\"a a\" \"b c\"",
+            "\"a b\" \"a c\"",
+            "\"a a\" \"a b\"",
+            "\"a . \" \"b b\""
+          ],
+          "answer": 2,
+          "explain": "\"a a\" \"a b\" makes an L-shaped area a. Areas must be rectangles."
+        }
+      ],
+      "tryIt": {
+        "task": "Give each part a grid-area name and draw a layout with the header on top, the menu on the right (not left!), and the footer across the bottom.",
+        "html": "<div class=\"page\">\n  <header>Header</header>\n  <main>Lesson</main>\n  <aside>Menu</aside>\n  <footer>Footer</footer>\n</div>",
+        "css": ".page {\n  display: grid;\n  grid-template-columns: 1fr 100px;\n  gap: 8px;\n  font-family: system-ui;\n}\n.page > * {\n  background: #f3efff;\n  padding: 12px;\n  border-radius: 8px;\n}"
+      },
+      "remember": "Name the items, draw the plan in quotes, and the page builds itself.",
+      "related": [
+        "css-grid-items",
+        "css-grid-12-column"
+      ]
+    },
+    {
+      "id": "css-grid-item-align-order",
+      "title": "One item at a time: justify-self, align-self, order",
+      "covers": [
+        "Grid Item Align",
+        "Grid Item Order"
+      ],
+      "level": "intermediate",
+      "minutes": 8,
+      "day": 13,
+      "intro": "Sometimes one item needs to behave differently from the rest: sit in the corner of its cell, or appear earlier in the grid. justify-self and align-self move one item inside its cell, and order changes when an auto-placed item gets its turn.",
+      "analogy": {
+        "icon": "🎒",
+        "title": "One student, special seat",
+        "text": "The class rule is \"sit in the middle of your desk\". Kabir has a sore arm, so the teacher lets him sit at the left edge of his desk (justify-self). And Priya, who needs to see the board, gets called to choose her desk first (order)."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "Self-alignment in one cell",
+          "html": "<div class='g'><span><b style='justify-self:start;align-self:start'></b><code>start / start</code></span><span><b style='justify-self:center;align-self:start'></b><code>center / start</code></span><span><b style='justify-self:end;align-self:start'></b><code>end / start</code></span><span><b style='justify-self:start;align-self:center'></b><code>start / center</code></span><span><b style='justify-self:center;align-self:center'></b><code>center / center</code></span><span><b style='justify-self:end;align-self:center'></b><code>end / center</code></span><span><b style='justify-self:start;align-self:end'></b><code>start / end</code></span><span><b style='justify-self:center;align-self:end'></b><code>center / end</code></span><span><b style='justify-self:end;align-self:end'></b><code>end / end</code></span></div>",
+          "css": "body{margin:0;font:13px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.g{display:grid;grid-template-columns:repeat(3,110px);gap:6px}.g span{display:grid;height:60px;border:2px dashed #22c3a6;border-radius:8px;background:#fff;position:relative;padding:4px}.g b{width:22px;height:18px;background:#ff6b8b;border-radius:4px;grid-area:1/1}.g code{grid-area:1/1;align-self:center;justify-self:center;font-size:10px;color:#7c5cff}",
+          "caption": "justify-self moves left and right, align-self moves up and down, inside the item's own cell.",
+          "height": 230
+        },
+        {
+          "kind": "example",
+          "heading": "One item breaks the rule",
+          "html": "<div class=\"grid\">\n  <b>A</b>\n  <b class=\"corner\">B</b>\n  <b>C</b>\n</div>",
+          "css": ".grid {\n  display: grid;\n  grid-template-columns: repeat(3, 1fr);\n  grid-auto-rows: 100px;\n  gap: 8px;\n  background: #f3efff;\n}\n.corner {\n  justify-self: end;\n  align-self: end;\n  background: #ffe7a8;\n}\nb{background:#e8fbf6;border:2px solid #22c3a6;border-radius:8px;padding:12px;font-family:system-ui;text-align:center}",
+          "explain": "A and C stretch to fill their cells (the default). B shrinks to its content and sits in the bottom-right corner of its own cell.",
+          "notes": [
+            {
+              "line": 3,
+              "text": "Only this item moves to its corner"
+            }
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "order: change who goes first",
+          "html": "<div class=\"grid\">\n  <b>1</b>\n  <b>2</b>\n  <b class=\"star\">3 ⭐</b>\n  <b>4</b>\n</div>",
+          "css": ".grid {\n  display: grid;\n  grid-template-columns: repeat(4, 1fr);\n  gap: 8px;\n}\n.star {\n  order: -1;\n  background: #ffe7a8;\n}\nb{background:#e8fbf6;border:2px solid #22c3a6;border-radius:8px;padding:12px;font-family:system-ui;text-align:center}",
+          "explain": "All items start with order 0. Item 3 has order -1, so the grid places it first. Items with the same order keep their HTML order."
+        },
+        {
+          "kind": "table",
+          "heading": "Per-item properties",
+          "columns": [
+            "Property",
+            "Values",
+            "Effect"
+          ],
+          "rows": [
+            [
+              "justify-self",
+              "start | center | end | stretch",
+              "this item, left to right in its cell"
+            ],
+            [
+              "align-self",
+              "start | center | end | stretch",
+              "this item, top to bottom in its cell"
+            ],
+            [
+              "place-self",
+              "center | end start",
+              "shorthand: align-self justify-self"
+            ],
+            [
+              "order",
+              "-1, 0, 1, 2 ...",
+              "when the item is auto-placed; lower goes first"
+            ]
+          ]
+        },
+        {
+          "kind": "note",
+          "tone": "warn",
+          "text": "Like in flexbox, order only changes the picture. Keyboard users tabbing through links and screen readers still follow your HTML. If the order matters for meaning, fix the HTML."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "place-self: center is the polite version of shouting \"I want the middle seat!\" It only affects you, not the rest of the row."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": ".grid { justify-self: center; }",
+          "right": ".grid { justify-items: center; }\n/* or on one item: */\n.item { justify-self: center; }",
+          "why": "-self goes on an item. To set all items at once, use -items on the container."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Which property moves only one grid item to the right edge of its cell?",
+          "options": [
+            "justify-items: end",
+            "justify-self: end",
+            "justify-content: end",
+            "text-align: right"
+          ],
+          "answer": 1,
+          "explain": "justify-self is per item. justify-items would move every item."
+        },
+        {
+          "question": "Three items have order 0, 0 and -1 (in that HTML order). Which shows first?",
+          "options": [
+            "The first",
+            "The second",
+            "The third",
+            "They stay in HTML order"
+          ],
+          "answer": 2,
+          "explain": "The lowest order value is placed first, so the third item (order -1) goes to the front."
+        }
+      ],
+      "tryIt": {
+        "task": "Put the bell in the top-right corner of its cell with justify-self and align-self. Then give the \"Urgent\" card order: -1.",
+        "html": "<div class=\"grid\">\n  <b>Notes</b>\n  <b class=\"bell\">🔔</b>\n  <b class=\"urgent\">Urgent</b>\n</div>",
+        "css": ".grid {\n  display: grid;\n  grid-template-columns: repeat(3, 1fr);\n  grid-auto-rows: 90px;\n  gap: 8px;\n}\nb {\n  background: #e8fbf6;\n  border-radius: 8px;\n  padding: 10px;\n  font-family: system-ui;\n}"
+      },
+      "remember": "-self is for one item; -items is for all of them. order picks who gets placed first.",
+      "related": [
+        "css-grid-align",
+        "css-flex-items"
+      ]
+    },
+    {
+      "id": "css-grid-12-column",
+      "title": "The 12-column layout",
+      "covers": [
+        "Grid 12-column Layout"
+      ],
+      "level": "intermediate",
+      "minutes": 10,
+      "day": 13,
+      "intro": "Most big websites quietly sit on a 12-column grid. Twelve divides nicely into halves, thirds, quarters and sixths, so you can make almost any layout by deciding how many columns each part spans.",
+      "analogy": {
+        "icon": "🍫",
+        "title": "A chocolate bar with 12 squares",
+        "text": "Twelve squares can be shared fairly between 2, 3, 4 or 6 friends. A layout works the same: the sidebar gets 3 squares, the article 9; or three cards get 4 squares each."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "One grid, many layouts",
+          "html": "<div class='wrap'><div class='nums'><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i><i>10</i><i>11</i><i>12</i></div><div class='row'><b style='grid-column:span 12'>12</b></div><div class='row'><b style='grid-column:span 6'>6</b><b style='grid-column:span 6'>6</b></div><div class='row'><b style='grid-column:span 4'>4</b><b style='grid-column:span 4'>4</b><b style='grid-column:span 4'>4</b></div><div class='row'><b style='grid-column:span 3'>3</b><b style='grid-column:span 9'>9</b></div><div class='row'><b style='grid-column:span 3'>3</b><b style='grid-column:span 3'>3</b><b style='grid-column:span 3'>3</b><b style='grid-column:span 3'>3</b></div><div class='row'><b style='grid-column:span 8'>8</b><b style='grid-column:span 4'>4</b></div></div>",
+          "css": "body{margin:0;font:13px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.wrap{width:360px}.nums,.row{display:grid;grid-template-columns:repeat(12,1fr);gap:4px;margin:4px 0}.nums i{font:700 10px ui-monospace,monospace;color:#ff6b8b;text-align:center;font-style:normal;border-bottom:2px solid #ffd3dc}.row b{background:#ccf3ea;border-radius:5px;text-align:center;padding:4px 0;font:700 11px system-ui}.row b:nth-child(2){background:#ffe7a8}.row b:nth-child(3){background:#d9cfff}.row b:nth-child(4){background:#ffd3dc}",
+          "caption": "Every row adds up to 12. Halves, thirds, quarters and a sidebar layout, all from one grid.",
+          "height": 240
+        },
+        {
+          "kind": "example",
+          "heading": "Build the 12-column grid",
+          "html": "<div class=\"grid\">\n  <b class=\"s12\">Header</b>\n  <b class=\"s3\">Menu</b>\n  <b class=\"s9\">Article</b>\n  <b class=\"s4\">Card</b><b class=\"s4\">Card</b><b class=\"s4\">Card</b>\n</div>",
+          "css": ".grid {\n  display: grid;\n  grid-template-columns: repeat(12, 1fr);\n  gap: 8px;\n}\n.s12 { grid-column: span 12; }\n.s9  { grid-column: span 9; }\n.s4  { grid-column: span 4; }\n.s3  { grid-column: span 3; }\nb{background:#e8fbf6;border:2px solid #22c3a6;border-radius:8px;padding:12px;font-family:system-ui;text-align:center}",
+          "explain": "The container has 12 equal columns. Small helper classes say how many each item spans. 3 + 9 = 12 and 4 + 4 + 4 = 12, so every row fits exactly.",
+          "notes": [
+            {
+              "line": 3,
+              "text": "3 columns for the menu"
+            },
+            {
+              "line": 4,
+              "text": "9 for the article: 3 + 9 = 12"
+            }
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "Make it responsive",
+          "html": "<div class=\"grid\">\n  <b class=\"card\">HTML</b>\n  <b class=\"card\">CSS</b>\n  <b class=\"card\">JS</b>\n</div>",
+          "css": ".grid {\n  display: grid;\n  grid-template-columns: repeat(12, 1fr);\n  gap: 8px;\n}\n.card { grid-column: span 12; }\n@media (min-width: 500px) {\n  .card { grid-column: span 4; }\n}\nb{background:#e8fbf6;border:2px solid #22c3a6;border-radius:8px;padding:12px;font-family:system-ui;text-align:center}",
+          "explain": "Mobile first: on phones each card spans all 12 columns (stacked). From 500px wide, each spans 4, so three sit in a row."
+        },
+        {
+          "kind": "table",
+          "heading": "Handy spans",
+          "columns": [
+            "Span",
+            "Share of the row",
+            "Typical use"
+          ],
+          "rows": [
+            [
+              "12",
+              "all",
+              "header, footer, phone layouts"
+            ],
+            [
+              "6",
+              "half",
+              "two columns side by side"
+            ],
+            [
+              "4",
+              "a third",
+              "three cards"
+            ],
+            [
+              "3",
+              "a quarter",
+              "sidebar, four cards"
+            ],
+            [
+              "8 + 4",
+              "two thirds + a third",
+              "article and sidebar"
+            ]
+          ]
+        },
+        {
+          "kind": "note",
+          "tone": "tip",
+          "text": "Frameworks like Bootstrap made the 12-column idea famous with classes such as col-4. With CSS Grid you can build the same thing yourself in a few lines."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "Why not 10 columns? Ten splits into halves and fifths but not thirds or quarters. Twelve is the friendliest number in design, which is also why a dozen eggs are easy to share."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": ".side { grid-column: span 4; }\n.main { grid-column: span 9; }\n/* main drops to a new row */",
+          "right": ".side { grid-column: span 3; }\n.main { grid-column: span 9; }",
+          "why": "Spans in a row must add up to 12 or less. 4 + 9 = 13 does not fit, so main wraps."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "In a 12-column grid, how many columns should each of three equal cards span?",
+          "options": [
+            "3",
+            "4",
+            "6",
+            "12"
+          ],
+          "answer": 1,
+          "explain": "12 ÷ 3 = 4."
+        },
+        {
+          "question": "Which pair fills one row exactly?",
+          "options": [
+            "span 5 + span 8",
+            "span 4 + span 8",
+            "span 6 + span 7",
+            "span 3 + span 3"
+          ],
+          "answer": 1,
+          "explain": "4 + 8 = 12. The others add up to 13, 13 and 6."
+        }
+      ],
+      "tryIt": {
+        "task": "Build this on the 12-column grid: a full-width header, then a 8 + 4 article and sidebar, then four equal cards.",
+        "html": "<div class=\"grid\">\n  <b>Header</b>\n  <b>Article</b><b>Sidebar</b>\n  <b>1</b><b>2</b><b>3</b><b>4</b>\n</div>",
+        "css": ".grid {\n  display: grid;\n  grid-template-columns: repeat(12, 1fr);\n  gap: 8px;\n}\nb {\n  background: #f3efff;\n  padding: 12px;\n  border-radius: 8px;\n  font-family: system-ui;\n}"
+      },
+      "remember": "Twelve columns, and every row adds up to twelve.",
+      "related": [
+        "css-grid-items",
+        "css-grid-named-areas"
+      ]
+    },
+    {
+      "id": "css-supports",
+      "title": "@supports: ask the browser first",
+      "covers": [
+        "CSS @supports"
+      ],
+      "level": "advanced",
+      "minutes": 7,
+      "intro": "@supports lets you ask the browser \"do you understand this CSS?\" and apply some rules only if the answer is yes. You write a safe layout for everyone, then upgrade it for browsers that know the newer feature.",
+      "analogy": {
+        "icon": "🍽️",
+        "title": "Asking the waiter before ordering",
+        "text": "\"Do you have mango lassi?\" If yes, you order it. If not, you stick with water. You never order something the kitchen cannot make. @supports is that question, asked to the browser."
+      },
+      "sections": [
+        {
+          "kind": "steps",
+          "heading": "How a browser reads @supports",
+          "items": [
+            {
+              "label": "Reads the condition",
+              "detail": "@supports (display: grid)"
+            },
+            {
+              "label": "Checks: do I understand this property and value?",
+              "detail": "yes or no, nothing in between"
+            },
+            {
+              "label": "Yes: applies the rules inside",
+              "detail": "the upgraded layout"
+            },
+            {
+              "label": "No: skips the whole block",
+              "detail": "the safe rules you wrote outside still apply"
+            }
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "A fallback, then an upgrade",
+          "html": "<div class=\"cards\">\n  <b>One</b><b>Two</b><b>Three</b>\n</div>",
+          "css": ".cards b {\n  display: inline-block;\n  width: 30%;\n}\n@supports (display: grid) {\n  .cards {\n    display: grid;\n    grid-template-columns: repeat(3, 1fr);\n    gap: 8px;\n  }\n  .cards b { width: auto; }\n}\nb {\n  background: #e8fbf6;\n  padding: 12px;\n  border-radius: 8px;\n  font-family: system-ui;\n}",
+          "explain": "Every browser gets inline-block cards first. Browsers that understand grid (all modern ones) switch to a proper grid with gaps."
+        },
+        {
+          "kind": "table",
+          "heading": "Condition syntax",
+          "columns": [
+            "Write",
+            "Means"
+          ],
+          "rows": [
+            [
+              "@supports (display: grid)",
+              "if this property: value works"
+            ],
+            [
+              "@supports not (display: grid)",
+              "if it does NOT work"
+            ],
+            [
+              "@supports (a) and (b)",
+              "both must work"
+            ],
+            [
+              "@supports (a) or (b)",
+              "at least one works"
+            ],
+            [
+              "@supports selector(:has(a))",
+              "if this selector is understood"
+            ]
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "Testing a newer feature",
+          "html": "<p class=\"msg\">Your browser understands :has()</p>\n<p class=\"old\">Your browser does not know :has()</p>",
+          "css": ".msg { display: none; color: #129b84; }\n.old { color: #c2410c; }\n@supports selector(:has(a)) {\n  .msg { display: block; }\n  .old { display: none; }\n}\np { font-family: system-ui; }",
+          "explain": "selector() checks whether a selector is understood. Only one of the two messages will show, depending on the browser."
+        },
+        {
+          "kind": "note",
+          "tone": "tip",
+          "text": "The condition needs parentheses and a full declaration: (display: grid), not display: grid and not just (grid)."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "Grid works in every modern browser today, so @supports (display: grid) is mostly a history lesson. But the same trick is perfect for the brand-new features that arrive every year."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "@supports display: grid {\n  ...\n}",
+          "right": "@supports (display: grid) {\n  ...\n}",
+          "why": "The condition must be wrapped in parentheses."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "What happens in a browser that does not understand the condition?",
+          "code": "@supports (display: grid) {\n  .a { display: grid; }\n}",
+          "options": [
+            "The page breaks",
+            "The whole block is skipped",
+            "It shows an error",
+            "It applies the rules anyway"
+          ],
+          "answer": 1,
+          "explain": "The block is simply ignored. Your rules outside it still work."
+        },
+        {
+          "question": "How do you apply rules only when a feature is missing?",
+          "options": [
+            "@supports missing (x: y)",
+            "@supports not (x: y)",
+            "@unsupports (x: y)",
+            "@supports !(x: y)"
+          ],
+          "answer": 1,
+          "explain": "not flips the condition."
+        }
+      ],
+      "tryIt": {
+        "task": "Wrap the grid rules in @supports (display: grid). Then add an @supports not (display: grid) block that gives the cards a pink background, and notice it never shows in your browser.",
+        "html": "<div class=\"cards\">\n  <b>Asha</b><b>Ravi</b><b>Meera</b>\n</div>",
+        "css": ".cards {\n  display: grid;\n  grid-template-columns: repeat(3, 1fr);\n  gap: 8px;\n}\nb {\n  background: #f3efff;\n  padding: 12px;\n  font-family: system-ui;\n}"
+      },
+      "remember": "@supports (feature) { upgrade } — safe for everyone, better for most.",
+      "related": [
+        "css-grid-intro"
+      ]
+    }
+  ]
+}

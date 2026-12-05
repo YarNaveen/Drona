@@ -1,0 +1,341 @@
+{
+  "subject": "html",
+  "id": "html-buttons-iframes-js",
+  "title": "Buttons, Iframes and JavaScript",
+  "order": 18,
+  "blurb": "Things you click, pages inside pages, and the script tag that brings a page to life.",
+  "topics": [
+    {
+      "id": "html-buttons",
+      "title": "Buttons",
+      "covers": ["HTML Buttons"],
+      "level": "beginner",
+      "minutes": 8,
+      "day": 10,
+      "intro": "The button element makes something clickable that does an action: save, send, add to cart, open a menu. It works with the mouse, the keyboard (Tab and Enter) and screen readers, all for free.",
+      "analogy": {
+        "icon": "🛎️",
+        "title": "The bell on a shop counter",
+        "text": "A bell does one job: ring it and something happens. A link is more like a signboard pointing to another shop. Doing something? Button. Going somewhere? Link."
+      },
+      "sections": [
+        {
+          "kind": "compare",
+          "heading": "Button or link?",
+          "left": { "label": "<a> goes somewhere", "code": "<a href=\"/menu.html\">See the menu</a>", "note": "Changes the page or jumps to a place. Opens in a new tab with a right-click." },
+          "right": { "label": "<button> does something", "code": "<button>Add to cart</button>", "note": "Runs an action on this page: submit a form, open a popup, like a post." }
+        },
+        {
+          "kind": "example",
+          "heading": "A plain button, then a styled one",
+          "html": "<button>Plain</button>\n<button class=\"btn\">Order chai</button>\n<button class=\"btn\" disabled>Sold out</button>",
+          "css": "body { font-family: system-ui; }\n.btn {\n  background: #7c5cff;\n  color: white;\n  border: none;\n  padding: 10px 18px;\n  border-radius: 10px;\n  cursor: pointer;\n}\n.btn:hover { background: #5a3fd6; }\n.btn:disabled { background: #ccc; cursor: not-allowed; }",
+          "explain": "The browser gives buttons a grey default look. CSS turns it into anything you like. disabled makes it unclickable.",
+          "notes": [
+            { "line": 1, "text": "Default browser style" },
+            { "line": 3, "text": "disabled: greyed out, can't be clicked" }
+          ]
+        },
+        {
+          "kind": "visual",
+          "heading": "A button's states",
+          "html": "<div class='row'><div class='c'><b class='b'>Order</b><span>normal</span></div><div class='c'><b class='b h'>Order</b><span>:hover</span></div><div class='c'><b class='b f'>Order</b><span>:focus (Tab key)</span></div><div class='c'><b class='b a'>Order</b><span>:active (pressed)</span></div><div class='c'><b class='b d'>Order</b><span>disabled</span></div></div>",
+          "css": "body{margin:0;font:12px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.row{display:flex;gap:14px}.c{display:flex;flex-direction:column;align-items:center;gap:8px;color:#555}.b{background:#7c5cff;color:#fff;padding:10px 16px;border-radius:10px;font-size:14px}.h{background:#5a3fd6}.f{outline:3px solid #ffb547;outline-offset:2px}.a{background:#4a2fc0;transform:scale(.94)}.d{background:#ccc;color:#777}",
+          "caption": "Style each state so people can see what's happening.",
+          "height": 180
+        },
+        {
+          "kind": "table",
+          "heading": "The type attribute",
+          "columns": ["type", "What it does", "When"],
+          "rows": [
+            ["submit", "sends the form (the default inside a form!)", "a Send or Sign up button"],
+            ["button", "does nothing by itself; JavaScript decides", "toggles, menus, counters"],
+            ["reset", "clears every field in the form", "rarely; users hit it by accident"]
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "Making a button do something",
+          "html": "<button type=\"button\" id=\"like\">👍 Like</button>",
+          "js": "let likes = 0;\nconst btn = document.getElementById('like');\nbtn.addEventListener('click', () => {\n  likes++;\n  btn.textContent = '👍 Like (' + likes + ')';\n  console.log('Likes:', likes);\n});",
+          "explain": "Click the button a few times. JavaScript listens for the click and updates the count. You'll learn this properly on Day 23."
+        },
+        {
+          "kind": "note",
+          "tone": "warn",
+          "text": "A button inside a form submits it by default, which reloads the page. If a button is only for JavaScript, always write `type=\"button\"`."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "A div with an onclick looks like a button but can't be reached with Tab or pressed with Enter. That's a costume, not a button."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "<div class=\"btn\" onclick=\"save()\">Save</div>",
+          "right": "<button type=\"button\" class=\"btn\" onclick=\"save()\">Save</button>",
+          "why": "A real button works with the keyboard and screen readers automatically. A div doesn't."
+        },
+        {
+          "wrong": "<form>\n  <button onclick=\"showTip()\">Tip</button>\n</form>",
+          "right": "<form>\n  <button type=\"button\" onclick=\"showTip()\">Tip</button>\n</form>",
+          "why": "Without type=\"button\", a button in a form submits it and the page reloads."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "What is a button's default type inside a form?",
+          "options": ["button", "submit", "reset", "click"],
+          "answer": 1,
+          "explain": "It's submit, so clicking it sends the form unless you say type=\"button\"."
+        },
+        {
+          "question": "A \"Read our blog\" control takes you to blog.html. What should it be?",
+          "options": ["<button>", "<a href=\"blog.html\">", "<div onclick>", "<input type=\"reset\">"],
+          "answer": 1,
+          "explain": "Going somewhere is a link's job. Buttons do actions on the current page."
+        }
+      ],
+      "tryIt": {
+        "task": "Style the button pink with rounded corners, add a darker :hover colour, and make clicking it log \"Ordered!\".",
+        "html": "<button type=\"button\" id=\"order\">Order now</button>",
+        "css": "#order {\n  padding: 10px 18px;\n}",
+        "js": "const order = document.getElementById('order');\n// add a click listener here\n"
+      },
+      "remember": "Button does, link goes; and say type=\"button\" when it's not submitting a form.",
+      "related": ["html-links", "html-javascript", "html-global-attributes"]
+    },
+    {
+      "id": "html-iframes",
+      "title": "Iframes: a page inside a page",
+      "covers": ["HTML Iframes"],
+      "level": "intermediate",
+      "minutes": 8,
+      "intro": "An iframe is a window in your page that shows another web page. It's how sites embed YouTube videos, Google Maps or a payment form. The page inside lives separately, with its own HTML, CSS and scripts.",
+      "analogy": {
+        "icon": "🖼️",
+        "title": "A TV in your living room",
+        "text": "Your room is your page. The TV on the wall shows a completely different place, a cricket stadium, but it's still in your room. You choose where the TV goes and how big it is; you don't control what the channel shows."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "Your page, with a window into another",
+          "html": "<div class='page'><div class='bar'>yoursite.com</div><div class='line'></div><div class='line s'></div><div class='frame'><div class='bar2'>&lt;iframe src=\"other page\"&gt;</div><div class='inside'>🏏 another page lives here</div></div><div class='line'></div></div>",
+          "css": "body{margin:0;font:13px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.page{width:340px;background:#fff;border:3px solid #7c5cff;border-radius:14px;padding:12px}.bar{font:600 12px ui-monospace,monospace;color:#7c5cff;margin-bottom:8px}.line{height:10px;background:#eee;border-radius:5px;margin:6px 0}.s{width:60%}.frame{border:3px solid #22c3a6;border-radius:10px;margin:10px 0;overflow:hidden}.bar2{background:#e3fbf6;font:12px ui-monospace,monospace;color:#129b84;padding:4px 8px}.inside{padding:20px;text-align:center;background:#fff4dc;color:#9a6200;font-weight:600}",
+          "caption": "The teal window shows a separate document inside yours.",
+          "height": 250
+        },
+        {
+          "kind": "example",
+          "heading": "A small iframe (using srcdoc so it works offline)",
+          "html": "<p>This is my page.</p>\n<iframe\n  title=\"Welcome note\"\n  width=\"260\"\n  height=\"90\"\n  srcdoc=\"<h3 style='font-family:system-ui;color:#7c5cff'>Hello from inside!</h3>\"\n></iframe>\n<p>My page continues below.</p>",
+          "css": "body { font-family: system-ui; }\niframe { border: 2px solid #22c3a6; border-radius: 10px; }",
+          "explain": "Normally you'd write src=\"https://...\" to load a real page. Here srcdoc holds a tiny page's HTML directly, so it works without the internet.",
+          "notes": [
+            { "line": 3, "text": "title describes it for screen readers" },
+            { "line": 4, "text": "width and height in pixels" },
+            { "line": 6, "text": "srcdoc: the inner page's HTML" }
+          ]
+        },
+        {
+          "kind": "table",
+          "heading": "Useful iframe attributes",
+          "columns": ["Attribute", "Purpose"],
+          "rows": [
+            ["src", "address of the page to show"],
+            ["srcdoc", "HTML written right here instead of a URL"],
+            ["title", "describes the frame (needed for accessibility)"],
+            ["width / height", "size of the window"],
+            ["name", "lets a link open inside the frame with target=\"name\""],
+            ["loading=\"lazy\"", "only load it when scrolled near"],
+            ["sandbox", "locks down what the inner page may do"],
+            ["allow / allowfullscreen", "grant features like full screen video"]
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "Opening a link inside an iframe",
+          "html": "<a href=\"data:text/html,<h3>Page one</h3>\" target=\"viewer\">Page one</a>\n<a href=\"data:text/html,<h3>Page two</h3>\" target=\"viewer\">Page two</a>\n<br>\n<iframe name=\"viewer\" title=\"Viewer\" width=\"260\" height=\"90\"></iframe>",
+          "css": "body { font-family: system-ui; }\niframe { border: 2px dashed #7c5cff; margin-top: 8px; }",
+          "explain": "When a link's target matches the iframe's name, the page opens inside the frame instead of replacing yours.",
+          "notes": [
+            { "line": 1, "text": "target=\"viewer\" points at the frame" },
+            { "line": 4, "text": "name=\"viewer\" is the frame's name" }
+          ]
+        },
+        {
+          "kind": "text",
+          "heading": "Embedding real things",
+          "body": "YouTube, Google Maps and many other services give you a ready-made iframe code under a Share or Embed button. Paste it in your HTML and the video or map appears.\n\nSome sites refuse to be shown in iframes (banks, many big sites) to protect their users. If your frame stays blank, that's usually why."
+        },
+        {
+          "kind": "note",
+          "tone": "warn",
+          "text": "An iframe of someone else's site runs their code. Embed only from places you trust, and add `sandbox` when you can to limit what it may do."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "You're probably reading this inside an iframe right now: the live result boxes in Drona are iframes. Pages all the way down."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "<iframe src=\"map.html\"></iframe>",
+          "right": "<iframe src=\"map.html\" title=\"Map to our school\"></iframe>",
+          "why": "Without a title, screen reader users just hear \"frame\" and don't know what's inside."
+        },
+        {
+          "wrong": "<iframe src=\"page.html\" />",
+          "right": "<iframe src=\"page.html\"></iframe>",
+          "why": "iframe isn't self-closing; it needs a closing tag."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "What does an iframe do?",
+          "options": ["Adds a picture frame border", "Shows another web page inside yours", "Makes a form", "Creates a pop-up alert"],
+          "answer": 1,
+          "explain": "An iframe is an inline frame: a window holding a separate document."
+        },
+        {
+          "question": "Which attribute lets you write the inner page's HTML directly?",
+          "options": ["src", "html", "srcdoc", "content"],
+          "answer": 2,
+          "explain": "srcdoc takes HTML as text. src takes an address."
+        }
+      ],
+      "tryIt": {
+        "task": "Make the iframe 300 by 120, give it a title, and change the srcdoc text to a greeting with your name. Then add loading=\"lazy\".",
+        "html": "<iframe srcdoc=\"<p>Hi!</p>\"></iframe>",
+        "css": "iframe { border: 2px solid #22c3a6; border-radius: 10px; }"
+      },
+      "remember": "An iframe is a TV on your wall: you pick its size and title, the page inside is its own world.",
+      "related": ["html-links", "html-javascript", "html-attributes"]
+    },
+    {
+      "id": "html-javascript",
+      "title": "Adding JavaScript to HTML",
+      "covers": ["HTML JavaScript"],
+      "level": "beginner",
+      "minutes": 9,
+      "day": 15,
+      "intro": "HTML gives a page structure, CSS gives it looks, and JavaScript makes it do things: react to clicks, change text, check forms. You bring JavaScript into a page with the script tag, either written inside it or loaded from a .js file.",
+      "analogy": {
+        "icon": "🎭",
+        "title": "A school play",
+        "text": "HTML is the stage and the props. CSS is the costumes and lights. JavaScript is the actors: they move, speak and react to the audience. The script tag is where you hand the actors their script."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "Three languages, three jobs",
+          "html": "<div class='row'><div class='c h'><b>HTML</b><span>structure</span><i>&lt;button&gt;Like&lt;/button&gt;</i></div><div class='plus'>+</div><div class='c s'><b>CSS</b><span>looks</span><i>button { color: pink }</i></div><div class='plus'>+</div><div class='c j'><b>JS</b><span>behaviour</span><i>on click ▶ count++</i></div></div>",
+          "css": "body{margin:0;font:13px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.row{display:flex;align-items:center;gap:10px}.c{display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px;border-radius:14px;width:120px;background:#fff;border:3px solid}.c b{font-size:18px}.c span{color:#555}.c i{font:11px ui-monospace,monospace;font-style:normal;background:#f5f5f5;border-radius:6px;padding:4px 6px;text-align:center}.h{border-color:#ff6b8b}.s{border-color:#7c5cff}.j{border-color:#ffb547}.plus{font-size:22px;color:#999}",
+          "caption": "JavaScript is the part that reacts.",
+          "height": 200
+        },
+        {
+          "kind": "example",
+          "heading": "A script inside the page",
+          "html": "<h2 id=\"greet\">Hello!</h2>\n<script>\n  const name = 'Priya';\n  document.getElementById('greet').textContent = 'Hello, ' + name + '!';\n  console.log('Script ran for', name);\n</script>",
+          "explain": "The code between script tags runs when the browser reaches it. It finds the heading and changes its text. console.log prints a message underneath, a programmer's notebook.",
+          "notes": [
+            { "line": 2, "text": "Opening script tag" },
+            { "line": 4, "text": "Change the heading's text" },
+            { "line": 5, "text": "Print to the console" }
+          ]
+        },
+        {
+          "kind": "compare",
+          "heading": "Inline script vs external file",
+          "left": { "label": "Inside the HTML", "code": "<script>\n  console.log('Hi');\n</script>", "note": "Fine for tiny experiments. Gets messy as code grows." },
+          "right": { "label": "External .js file", "code": "<script src=\"app.js\" defer></script>", "note": "Keeps code in its own file, reusable on many pages. The way real sites do it." }
+        },
+        {
+          "kind": "steps",
+          "heading": "Why defer matters",
+          "items": [
+            { "label": "The browser reads HTML top to bottom", "detail": "It builds elements as it goes." },
+            { "label": "A plain script in the head runs immediately", "detail": "The body doesn't exist yet, so getElementById finds nothing." },
+            { "label": "defer says \"download now, run later\"", "detail": "The script waits until all the HTML is read." },
+            { "label": "Your code finds every element", "detail": "Same result as putting the script at the end of body." }
+          ]
+        },
+        {
+          "kind": "table",
+          "heading": "Script tag cheat sheet",
+          "columns": ["Code", "Meaning"],
+          "rows": [
+            ["<script>...</script>", "JavaScript written right here"],
+            ["<script src=\"app.js\"></script>", "load code from a file (tag stays empty)"],
+            ["defer", "run after the HTML is fully read, in order"],
+            ["async", "run as soon as it downloads (order not guaranteed)"],
+            ["type=\"module\"", "modern JS modules with import/export (deferred automatically)"],
+            ["<noscript>...</noscript>", "shown only if JavaScript is switched off"]
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "Script in the head with defer, plus noscript",
+          "html": "<!-- In a real file this would be <script src=\"app.js\" defer> -->\n<p id=\"msg\">Waiting...</p>\n<noscript>Please turn on JavaScript to use this page.</noscript>\n<script>\n  document.getElementById('msg').textContent = 'JavaScript is on!';\n  console.log('Page ready');\n</script>",
+          "explain": "Your browser has JavaScript on, so you see the changed text and the noscript message stays hidden.",
+          "notes": [
+            { "line": 1, "text": "How you'd link a separate file" },
+            { "line": 3, "text": "Only shown when JS is off" }
+          ]
+        },
+        {
+          "kind": "note",
+          "tone": "tip",
+          "text": "Press F12 (or right-click, Inspect) and open the Console tab in any browser to see console.log messages and errors from your own pages."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "JavaScript has nothing to do with Java. The name was a marketing trick from 1995. It's like car and carpet."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "<script src=\"app.js\" />",
+          "right": "<script src=\"app.js\"></script>",
+          "why": "script always needs a closing tag, even when it loads a file."
+        },
+        {
+          "wrong": "<head>\n  <script src=\"app.js\"></script>\n</head>",
+          "right": "<head>\n  <script src=\"app.js\" defer></script>\n</head>",
+          "why": "Without defer, a script in the head runs before the body exists and can't find your elements."
+        },
+        {
+          "wrong": "<script src=\"app.js\">\n  console.log('extra');\n</script>",
+          "right": "<script src=\"app.js\"></script>\n<script>\n  console.log('extra');\n</script>",
+          "why": "When a script has src, the code written inside it is ignored. Use a separate script tag."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Which line loads JavaScript from a file and runs it after the HTML is read?",
+          "options": ["<script href=\"app.js\">", "<script src=\"app.js\" defer></script>", "<js src=\"app.js\">", "<link rel=\"script\" href=\"app.js\">"],
+          "answer": 1,
+          "explain": "script uses src (not href), and defer waits for the HTML."
+        },
+        {
+          "question": "When is the content of noscript shown?",
+          "options": ["Always", "When JavaScript has an error", "When JavaScript is turned off", "Only on phones"],
+          "answer": 2,
+          "explain": "noscript is a fallback for browsers with JavaScript disabled."
+        }
+      ],
+      "tryIt": {
+        "task": "Change the name to yours, then add a second console.log that prints how many letters your name has (hint: name.length).",
+        "html": "<h2 id=\"hi\">Hi</h2>\n<script>\n  const name = 'Arjun';\n  document.getElementById('hi').textContent = 'Hi, ' + name;\n  console.log('Hello', name);\n</script>"
+      },
+      "remember": "Script brings the actors: src for files, defer so they wait for the stage.",
+      "related": ["html-buttons", "html-head", "html-id"]
+    }
+  ]
+}

@@ -1,0 +1,375 @@
+{
+  "subject": "css",
+  "id": "css-advanced-transitions-animations",
+  "title": "CSS Transitions and Animations",
+  "order": 85,
+  "blurb": "Make changes glide instead of jump, and make things move all on their own.",
+  "topics": [
+    {
+      "id": "css-transitions",
+      "title": "Transitions: smooth changes",
+      "covers": ["CSS Transitions", "Transition Timing"],
+      "level": "beginner",
+      "minutes": 10,
+      "day": 10,
+      "intro": "Normally, when a style changes (say a button turns purple on hover), it snaps instantly. A transition tells the browser: don't jump, glide there over a little time. One line of CSS makes a page feel smooth and polished.",
+      "analogy": {
+        "icon": "💡",
+        "title": "A dimmer switch instead of a light switch",
+        "text": "A normal switch flicks the light from off to on, click. A dimmer switch turns it up slowly. Without a transition, CSS changes are the normal switch. With a transition, they're the dimmer: same start, same end, but you see the journey in between."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "Snap vs glide",
+          "html": "<div class='w'><div class='row'><b>no transition</b><div class='track'><span class='a'></span><span class='b'></span></div><i>0s · jumps</i></div><div class='row'><b>transition: 0.5s</b><div class='track'><span class='a'></span><span class='m m1'></span><span class='m m2'></span><span class='m m3'></span><span class='b'></span></div><i>glides</i></div></div>",
+          "css": "body{margin:0;font:13px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.w{display:grid;gap:18px;background:#fff;padding:20px 24px;border-radius:16px;box-shadow:0 2px 10px #0001}.row{display:grid;grid-template-columns:120px 260px 80px;align-items:center;gap:12px}b{font:600 12px ui-monospace,monospace;color:#7c5cff}i{color:#888}.track{position:relative;height:36px;border-bottom:2px dashed #ddd}.track span{position:absolute;top:4px;width:28px;height:28px;border-radius:8px}.a{left:0;background:#7c5cff}.b{right:0;background:#ff6b8b}.m{background:#b78bff}.m1{left:58px;opacity:.35;background:#9c74ff}.m2{left:116px;opacity:.5;background:#c66fc5}.m3{left:174px;opacity:.7;background:#e66da4}",
+          "caption": "Without a transition there is no in-between. With one, the browser draws all the frames in the middle for you.",
+          "height": 200
+        },
+        {
+          "kind": "example",
+          "heading": "Your first transition",
+          "html": "<button class=\"snap\">No transition</button>\n<button class=\"glide\">With transition</button>",
+          "css": "body { font-family: system-ui; display: flex; gap: 16px; justify-content: center; padding: 50px; }\nbutton {\n  padding: 14px 22px;\n  font-size: 16px;\n  border: none;\n  border-radius: 12px;\n  color: white;\n  background: #7c5cff;\n}\nbutton:hover {\n  background: #ff6b8b;\n  transform: translateY(-4px);\n}\n.glide {\n  transition: background 0.4s, transform 0.4s;\n}",
+          "explain": "Hover both buttons. They change to exactly the same pink and lift by the same 4px. The first snaps; the second glides because it has a transition. Notice the transition goes on the normal state, so it also glides back when you move away.",
+          "notes": [
+            { "line": 2, "text": "Only this button has the transition" }
+          ],
+          "height": 150
+        },
+        {
+          "kind": "table",
+          "heading": "The four transition properties",
+          "columns": ["Property", "Means", "Example"],
+          "rows": [
+            ["transition-property", "which property to animate", "background, transform, all"],
+            ["transition-duration", "how long it takes", "0.3s, 300ms"],
+            ["transition-timing-function", "the speed curve: how it speeds up and slows down", "ease, linear, ease-in-out"],
+            ["transition-delay", "wait before starting", "0.2s"],
+            ["transition (shorthand)", "all of them in one line", "transition: transform 0.3s ease-out 0.1s"]
+          ]
+        },
+        {
+          "kind": "text",
+          "heading": "Transition timing: the speed curve",
+          "body": "Duration says how long. The timing function says how the speed changes along the way.\n\n`linear` moves at the same speed the whole time, like a conveyor belt. `ease` (the default) starts quickly and gently slows down. `ease-in` starts slow and speeds up, like a car leaving a signal. `ease-out` starts fast and slows to a stop, like a car parking. `ease-in-out` is slow, fast, slow.\n\nFor custom curves there's `cubic-bezier()`, and `steps(n)` jumps in n equal steps, like a ticking clock."
+        },
+        {
+          "kind": "example",
+          "heading": "Race the timing functions",
+          "html": "<div class=\"track\">\n  <div class=\"car\" style=\"transition-timing-function: linear\">linear</div>\n  <div class=\"car\" style=\"transition-timing-function: ease\">ease</div>\n  <div class=\"car\" style=\"transition-timing-function: ease-in\">ease-in</div>\n  <div class=\"car\" style=\"transition-timing-function: ease-out\">ease-out</div>\n  <div class=\"car\" style=\"transition-timing-function: cubic-bezier(.5,-0.6,.5,1.6)\">bouncy</div>\n  <div class=\"car\" style=\"transition-timing-function: steps(5)\">steps(5)</div>\n</div>",
+          "css": "body { font-family: system-ui; margin: 0; padding: 14px; }\n.track { border-left: 3px solid #22c3a6; border-right: 3px solid #ff6b8b; padding: 4px 0; }\n.track::before { content: 'Hover the track to start the race 🏁'; display: block; font-size: 13px; color: #777; margin: 0 0 6px 8px; }\n.car {\n  width: 90px; margin: 5px 0; padding: 5px;\n  font: 600 12px ui-monospace, monospace; color: white; text-align: center;\n  border-radius: 8px; background: #7c5cff;\n  transition-property: transform;\n  transition-duration: 2s;\n}\n.track:hover .car { transform: translateX(calc(100vw - 140px)); }",
+          "explain": "All six cars travel the same distance in the same 2 seconds. Only the speed curve is different. Watch ease-in lag behind and catch up at the end, the bouncy one overshoot, and steps(5) hop like a frog.",
+          "notes": [
+            { "line": 2, "text": "Same distance, same time, different curve" },
+            { "line": 6, "text": "A custom curve that overshoots and springs back" }
+          ],
+          "height": 280
+        },
+        {
+          "kind": "compare",
+          "heading": "transition: all vs naming the property",
+          "left": {
+            "label": "Lazy",
+            "code": ".card {\n  transition: all 0.3s;\n}",
+            "note": "Animates every change, even ones you didn't mean to, like a width change when the screen resizes."
+          },
+          "right": {
+            "label": "Precise",
+            "code": ".card {\n  transition: transform 0.3s ease-out,\n              box-shadow 0.3s ease-out;\n}",
+            "note": "Only what you chose glides. Faster for the browser and no surprises."
+          }
+        },
+        {
+          "kind": "note",
+          "tone": "tip",
+          "text": "Good hover transitions are short: 150 to 300 milliseconds. Longer than half a second and the page starts to feel slow and sleepy."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "transition: background 10s on a button is a great prank. Your friend hovers, nothing seems to happen, and ten seconds later it's quietly turned pink."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "button:hover {\n  background: pink;\n  transition: background 0.3s;\n}",
+          "right": "button {\n  transition: background 0.3s;\n}\nbutton:hover {\n  background: pink;\n}",
+          "why": "Put the transition on the normal state. If it's only on :hover, the change glides in but snaps back when the mouse leaves."
+        },
+        {
+          "wrong": ".box { transition: 0.3s background; display: none; }\n.box.show { display: block; }",
+          "right": ".box { transition: opacity 0.3s; opacity: 0; }\n.box.show { opacity: 1; }",
+          "why": "display can't fade, it's either on or off. Transition opacity (or transform) for fade-in effects."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Where should the transition property usually go?",
+          "options": ["Only on :hover", "On the element's normal state", "On the body", "Inside @keyframes"],
+          "answer": 1,
+          "explain": "On the normal state it works both ways: gliding into the hover style and gliding back out."
+        },
+        {
+          "question": "Which timing function starts slow and speeds up?",
+          "options": ["ease-out", "ease-in", "linear", "steps(1)"],
+          "answer": 1,
+          "explain": "ease-in eases in at the start (slow) then speeds up. ease-out is the opposite."
+        },
+        {
+          "question": "What does this line mean?",
+          "code": "transition: transform 0.5s ease-in-out 0.2s;",
+          "options": ["Wait 0.5s, then animate for 0.2s", "Animate transform for 0.5s, slow-fast-slow, after a 0.2s wait", "Animate everything for 0.7s", "Repeat 0.5 times"],
+          "answer": 1,
+          "explain": "The first time is the duration, the second is the delay. ease-in-out is the speed curve."
+        }
+      ],
+      "tryIt": {
+        "task": "Make the card glide: add a transition for transform and box-shadow (0.3s, ease-out). Then try linear and a bouncy cubic-bezier(.5,-0.6,.5,1.6).",
+        "html": "<div class=\"card\">Hover me, Priya!</div>",
+        "css": "body { display: grid; place-items: center; height: 220px; margin: 0; font-family: system-ui; background: #faf8ff; }\n.card {\n  padding: 30px 40px;\n  background: white;\n  border-radius: 16px;\n  box-shadow: 0 2px 6px #0002;\n}\n.card:hover {\n  transform: translateY(-8px);\n  box-shadow: 0 14px 28px #7c5cff55;\n}"
+      },
+      "remember": "A transition goes on the normal state: what to change, how long, and the speed curve.",
+      "related": ["css-animations", "css-animation-timing", "css-button-hover-effects"]
+    },
+    {
+      "id": "css-animations",
+      "title": "Animations with @keyframes",
+      "covers": ["CSS Animations", "Animation Properties"],
+      "level": "intermediate",
+      "minutes": 12,
+      "intro": "A transition needs a trigger, like a hover, and only goes from A to B. An animation runs by itself, can have as many steps as you like, and can loop forever. You describe the steps in @keyframes and then attach them to an element with the animation property.",
+      "analogy": {
+        "icon": "📒",
+        "title": "A flip book in the corner of your notebook",
+        "text": "Kabir draws a stick figure on the corner of every page, moving a tiny bit each time. Flip the pages and it dances. @keyframes are the important pages of that flip book (0%, 50%, 100%), and the browser draws all the pages in between for you."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "Two parts: the recipe and the order",
+          "html": "<div class='w'><div class='box k'><div class='h'>@keyframes bounce</div><div class='kf'><span>0%</span>on the floor</div><div class='kf'><span>50%</span>in the air</div><div class='kf'><span>100%</span>back on the floor</div><div class='s'>the steps (the recipe)</div></div><div class='arr'>▶</div><div class='box a'><div class='h'>.ball { animation: ... }</div><div class='kf'><span>name</span>bounce</div><div class='kf'><span>time</span>1s</div><div class='kf'><span>repeat</span>infinite</div><div class='s'>who uses it, and how</div></div></div>",
+          "css": "body{margin:0;font:13px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.w{display:flex;align-items:center;gap:16px}.box{background:#fff;border-radius:14px;padding:12px 14px;width:210px;box-shadow:0 2px 10px #0001}.k{border-top:5px solid #7c5cff}.a{border-top:5px solid #22c3a6}.h{font:700 13px ui-monospace,monospace;margin-bottom:8px}.k .h{color:#7c5cff}.a .h{color:#129b84}.kf{display:flex;gap:10px;padding:5px 0;border-bottom:1px dashed #eee}.kf span{font:600 12px ui-monospace,monospace;width:52px;color:#d98a00}.s{margin-top:8px;font-size:12px;color:#888}.arr{font-size:22px;color:#ff6b8b}",
+          "caption": "@keyframes describes the movement once. The animation property puts it on an element.",
+          "height": 220
+        },
+        {
+          "kind": "example",
+          "heading": "A bouncing ball",
+          "html": "<div class=\"floor\">\n  <div class=\"ball\"></div>\n</div>",
+          "css": "body { margin: 0; display: grid; place-items: center; height: 220px; }\n.floor { width: 200px; height: 170px; border-bottom: 4px solid #22c3a6; display: flex; justify-content: center; align-items: flex-end; }\n.ball {\n  width: 50px; height: 50px; border-radius: 50%;\n  background: radial-gradient(circle at 30% 30%, #ffd27a, #ff6b8b);\n  animation: bounce 0.8s ease-in infinite alternate;\n}\n@keyframes bounce {\n  from { transform: translateY(-110px); }\n  to   { transform: translateY(0) scale(1.1, 0.9); }\n}",
+          "explain": "from is 0% and to is 100%. alternate plays it forwards, then backwards, so the ball goes up and down without a jump. ease-in makes it speed up as it falls, like real gravity, and it squashes a little when it lands.",
+          "notes": [
+            { "line": 2, "text": "This div gets the animation" }
+          ],
+          "height": 220
+        },
+        {
+          "kind": "example",
+          "heading": "More steps: a loading dots animation",
+          "html": "<div class=\"dots\">\n  <span></span>\n  <span></span>\n  <span></span>\n</div>",
+          "css": "body { margin: 0; display: grid; place-items: center; height: 140px; }\n.dots { display: flex; gap: 10px; }\n.dots span {\n  width: 18px; height: 18px; border-radius: 50%;\n  background: #7c5cff;\n  animation: pulse 1.2s ease-in-out infinite;\n}\n.dots span:nth-child(2) { animation-delay: 0.2s; background: #22c3a6; }\n.dots span:nth-child(3) { animation-delay: 0.4s; background: #ff6b8b; }\n@keyframes pulse {\n  0%, 100% { transform: translateY(0); opacity: 0.4; }\n  30%      { transform: translateY(-16px); opacity: 1; }\n  60%      { transform: translateY(0); opacity: 0.4; }\n}",
+          "explain": "Percent keyframes let you add as many steps as you want. All three dots use the same animation; a small animation-delay on each makes them go one after another, like a wave in a cricket stadium.",
+          "height": 140
+        },
+        {
+          "kind": "table",
+          "heading": "The animation properties",
+          "columns": ["Property", "Means", "Example"],
+          "rows": [
+            ["animation-name", "which @keyframes to use", "bounce"],
+            ["animation-duration", "how long one cycle takes", "2s"],
+            ["animation-timing-function", "speed curve of each step", "ease-in-out, linear"],
+            ["animation-delay", "wait before starting (negative starts part way through)", "0.5s, -1s"],
+            ["animation-iteration-count", "how many times", "3, infinite"],
+            ["animation-direction", "which way it plays", "normal, reverse, alternate"],
+            ["animation-fill-mode", "keep the first or last frame outside the run", "forwards, backwards, both"],
+            ["animation-play-state", "pause or play", "paused, running"],
+            ["animation (shorthand)", "all in one line", "animation: bounce 1s ease-in infinite alternate"]
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "fill-mode: stay at the end",
+          "html": "<div class=\"toast a\">Saved ✅ (no fill-mode)</div>\n<div class=\"toast b\">Saved ✅ (forwards)</div>",
+          "css": "body { font-family: system-ui; padding: 20px; }\n.toast {\n  width: 220px; margin: 10px 0; padding: 12px 16px;\n  color: white; border-radius: 12px; background: #22c3a6;\n  opacity: 0;\n  animation: slideIn 0.6s ease-out 0.5s;\n}\n.b { animation-fill-mode: forwards; }\n@keyframes slideIn {\n  from { opacity: 0; transform: translateX(-40px); }\n  to   { opacity: 1; transform: translateX(0); }\n}",
+          "explain": "Both toasts slide in once. When it ends, the first one jumps back to its normal style, opacity 0, and vanishes. The second keeps the last keyframe because of forwards. (Press Run again to replay.)",
+          "notes": [
+            { "line": 2, "text": "This one keeps the final frame" }
+          ],
+          "height": 150
+        },
+        {
+          "kind": "compare",
+          "heading": "Transition or animation?",
+          "left": {
+            "label": "Transition",
+            "code": ".btn { transition: transform 0.2s; }\n.btn:hover { transform: scale(1.1); }",
+            "note": "Needs a trigger (hover, class change). Only A to B. Perfect for hover effects."
+          },
+          "right": {
+            "label": "Animation",
+            "code": ".btn { animation: wiggle 1s infinite; }\n@keyframes wiggle {\n  50% { transform: rotate(5deg); }\n}",
+            "note": "Starts on its own, many steps, can loop. Perfect for loaders, attention grabbers, intros."
+          }
+        },
+        {
+          "kind": "note",
+          "tone": "warn",
+          "text": "Some people feel dizzy from motion. Wrap big or endless animations in @media (prefers-reduced-motion: no-preference) { ... } so they only run for people who are fine with them."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": ".ball { animation-name: bounce; }",
+          "right": ".ball { animation: bounce 1s infinite; }",
+          "why": "The default duration is 0s, so nothing visible happens. Always give a duration."
+        },
+        {
+          "wrong": "@keyframes spin { to { transform: rotate(360deg) } }\n.icon { animation: Spin 2s linear infinite; }",
+          "right": "@keyframes spin { to { transform: rotate(360deg) } }\n.icon { animation: spin 2s linear infinite; }",
+          "why": "Keyframe names are case sensitive. Spin and spin are different names, so the animation is never found."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "What is the difference between a transition and an animation?",
+          "options": ["There is none", "An animation can run on its own with many steps; a transition needs a trigger and goes A to B", "Transitions can loop, animations can't", "Animations only work on hover"],
+          "answer": 1,
+          "explain": "Transitions react to a change. Animations are scripted with keyframes and can start themselves and repeat."
+        },
+        {
+          "question": "Which value makes an animation go forwards, then backwards, then forwards again?",
+          "options": ["animation-direction: reverse", "animation-direction: alternate", "animation-fill-mode: both", "animation-iteration-count: 2"],
+          "answer": 1,
+          "explain": "alternate flips the direction on every cycle, which is great for things that go back and forth."
+        },
+        {
+          "question": "An element fades in, then disappears again when the animation ends. What fixes it?",
+          "options": ["animation-fill-mode: forwards", "animation-delay: 0", "animation-play-state: paused", "transition: all"],
+          "answer": 0,
+          "explain": "forwards keeps the styles of the last keyframe after the animation finishes."
+        }
+      ],
+      "tryIt": {
+        "task": "Make the bell ring: write @keyframes ring that rotates to 15deg at 25%, -15deg at 75% and 0 at 100%. Run it 3 times with a 1s duration, then try infinite.",
+        "html": "<div class=\"bell\">🔔</div>",
+        "css": "body { display: grid; place-items: center; height: 200px; margin: 0; }\n.bell {\n  font-size: 70px;\n  transform-origin: top center;\n  /* add the animation here */\n}\n\n@keyframes ring {\n  0% { transform: rotate(0); }\n}"
+      },
+      "remember": "@keyframes is the flip book, animation is the play button: name, duration, and how many times.",
+      "related": ["css-transitions", "css-animation-timing", "css-at-property"]
+    },
+    {
+      "id": "css-animation-timing",
+      "title": "Animation timing: easing, delays and steps",
+      "covers": ["Animation Timing"],
+      "level": "intermediate",
+      "minutes": 9,
+      "intro": "Two animations can move the same distance in the same time and still feel completely different. Timing is the difference: how the speed changes, when it starts, and whether it moves smoothly or in jumps. Good timing makes motion feel natural, like real objects with weight.",
+      "analogy": {
+        "icon": "🏏",
+        "title": "A bowler's run-up",
+        "text": "A fast bowler doesn't run at full speed from the first step. He starts slow, builds up, and bursts at the crease. A ball rolling to the boundary does the opposite: fast at first, slowing down until it stops. In CSS, ease-in is the run-up and ease-out is the rolling ball."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "Speed curves at a glance",
+          "html": "<div class='g'><div class='c'><div class='plot'><svg viewBox='0 0 100 100'><path d='M0 100 L100 0' /></svg></div><b>linear</b><i>same speed</i></div><div class='c'><div class='plot'><svg viewBox='0 0 100 100'><path d='M0 100 C42 100 100 100 100 0' /></svg></div><b>ease-in</b><i>slow ▶ fast</i></div><div class='c'><div class='plot'><svg viewBox='0 0 100 100'><path d='M0 100 C0 0 58 0 100 0' /></svg></div><b>ease-out</b><i>fast ▶ slow</i></div><div class='c'><div class='plot'><svg viewBox='0 0 100 100'><path d='M0 100 C42 100 58 0 100 0' /></svg></div><b>ease-in-out</b><i>slow ▶ fast ▶ slow</i></div><div class='c'><div class='plot'><svg viewBox='0 0 100 100'><path d='M0 100 H25 V75 H50 V50 H75 V25 H100 V0' /></svg></div><b>steps(4)</b><i>jumps</i></div></div>",
+          "css": "body{margin:0;font:12px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.g{display:flex;gap:16px;background:#fff;padding:18px;border-radius:16px;box-shadow:0 2px 10px #0001}.c{display:flex;flex-direction:column;align-items:center;gap:4px}.plot{width:80px;height:80px;border-left:2px solid #ccc;border-bottom:2px solid #ccc;padding:4px;background:#f6f3ff;border-radius:4px}svg{width:100%;height:100%;overflow:visible}path{fill:none;stroke:#7c5cff;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}b{font:700 12px ui-monospace,monospace;color:#333;margin-top:4px}i{color:#888;font-style:normal}",
+          "caption": "Left to right is time, bottom to top is progress. Steep means fast, flat means slow.",
+          "height": 200
+        },
+        {
+          "kind": "example",
+          "heading": "Same animation, different timing",
+          "html": "<div class=\"lane\"><span class=\"b\" style=\"animation-timing-function: linear\"></span>linear</div>\n<div class=\"lane\"><span class=\"b\" style=\"animation-timing-function: ease-in\"></span>ease-in</div>\n<div class=\"lane\"><span class=\"b\" style=\"animation-timing-function: ease-out\"></span>ease-out</div>\n<div class=\"lane\"><span class=\"b\" style=\"animation-timing-function: ease-in-out\"></span>ease-in-out</div>",
+          "css": "body { font: 12px ui-monospace, monospace; padding: 10px 16px; margin: 0; }\n.lane { position: relative; height: 34px; margin: 6px 0; padding-left: 4px; line-height: 34px; color: #999; border-bottom: 1px dashed #ddd; text-align: right; }\n.b {\n  position: absolute; left: 0; top: 4px;\n  width: 26px; height: 26px; border-radius: 50%;\n  background: #7c5cff;\n  animation: go 2.4s infinite alternate;\n}\n@keyframes go {\n  to { left: calc(100% - 26px); background: #ff6b8b; }\n}",
+          "explain": "Four balls, one animation, same 2.4 seconds. Watch them leave and arrive at the same moment but move differently in the middle. ease-out feels like stopping a cycle; ease-in feels like pushing off.",
+          "height": 200
+        },
+        {
+          "kind": "example",
+          "heading": "steps(): a ticking clock and a typing effect",
+          "html": "<div class=\"clock\"><div class=\"hand\"></div></div>\n<p class=\"type\">Hello, Meera!</p>",
+          "css": "body { font-family: system-ui; display: flex; gap: 40px; align-items: center; justify-content: center; height: 180px; margin: 0; }\n.clock { width: 100px; height: 100px; border-radius: 50%; border: 5px solid #7c5cff; position: relative; }\n.hand {\n  position: absolute; left: 48px; top: 10px; width: 4px; height: 42px;\n  background: #ff6b8b; border-radius: 2px; transform-origin: bottom;\n  animation: tick 12s steps(12) infinite;\n}\n@keyframes tick { to { transform: rotate(360deg); } }\n.type {\n  font: 700 22px ui-monospace, monospace;\n  width: 13ch; overflow: hidden; white-space: nowrap;\n  border-right: 3px solid #22c3a6;\n  animation: typing 2.6s steps(13) infinite alternate;\n}\n@keyframes typing { from { width: 0; } }",
+          "explain": "steps(12) splits the spin into 12 jumps, so the hand ticks like a real clock. The text grows one character at a time (13 characters, 13 steps), which looks like someone typing.",
+          "notes": [
+            { "line": 1, "text": "The hand jumps 12 times per lap" },
+            { "line": 2, "text": "13 characters, so steps(13)" }
+          ],
+          "height": 180
+        },
+        {
+          "kind": "table",
+          "heading": "Timing values",
+          "columns": ["Value", "Feels like", "Use it for"],
+          "rows": [
+            ["ease (default)", "quick start, soft landing", "most small changes"],
+            ["linear", "a machine, constant speed", "spinners, scrolling tickers"],
+            ["ease-in", "speeding up", "things leaving the screen"],
+            ["ease-out", "slowing to a stop", "things arriving on screen"],
+            ["ease-in-out", "a calm swing", "back and forth loops"],
+            ["cubic-bezier(x1, y1, x2, y2)", "anything you design, even bouncy", "playful, springy motion"],
+            ["steps(n)", "n separate jumps", "clocks, typing, sprite sheets"]
+          ]
+        },
+        {
+          "kind": "text",
+          "heading": "Delays, and the negative delay trick",
+          "body": "`animation-delay: 1s` waits one second before starting. Give each item in a list a slightly bigger delay and they appear one after another, like dominoes.\n\nA negative delay is a neat trick: `animation-delay: -1s` starts the animation as if it had already been running for one second. That's how you make several spinning items start at different positions instead of all lined up.\n\nTiming functions can also go inside a keyframe: `50% { animation-timing-function: ease-in; }` changes the curve for the next stretch only."
+        },
+        {
+          "kind": "note",
+          "tone": "tip",
+          "text": "Things coming in should ease-out (arrive and settle). Things going away should ease-in (gather speed and leave). Follow that one rule and your animations will feel professional."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "cubic-bezier numbers above 1 or below 0 make things overshoot, like a cartoon character running past the door and sliding back."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": ".spinner { animation: spin 1s infinite; }",
+          "right": ".spinner { animation: spin 1s linear infinite; }",
+          "why": "The default ease slows down at the end of every lap, so a spinner stutters. Spinners need linear for a smooth, endless turn."
+        },
+        {
+          "wrong": ".type { width: 12ch; animation: typing 2s steps(5); }",
+          "right": ".type { width: 12ch; animation: typing 2s steps(12); }",
+          "why": "For a typing effect, the number of steps should match the number of characters, or letters appear cut in half."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Which timing function suits a loading spinner?",
+          "options": ["ease", "linear", "ease-in", "steps(1)"],
+          "answer": 1,
+          "explain": "linear keeps a constant speed, so each lap flows into the next without slowing down."
+        },
+        {
+          "question": "What does animation-delay: -2s do?",
+          "options": ["It's an error", "Starts the animation as if 2 seconds had already passed", "Plays it backwards for 2 seconds", "Waits 2 seconds"],
+          "answer": 1,
+          "explain": "A negative delay jumps into the middle of the animation straight away."
+        },
+        {
+          "question": "A card slides onto the screen. Which curve feels most natural?",
+          "options": ["ease-in", "ease-out", "linear", "steps(3)"],
+          "answer": 1,
+          "explain": "Arriving things should slow down and settle, which is ease-out."
+        }
+      ],
+      "tryIt": {
+        "task": "Give the three cards a staggered entrance: animation-delay 0s, 0.2s and 0.4s. Then switch ease-out to a bouncy cubic-bezier(.3,1.6,.6,1).",
+        "html": "<div class=\"card\">Asha</div>\n<div class=\"card\">Ravi</div>\n<div class=\"card\">Meera</div>",
+        "css": "body { font-family: system-ui; padding: 20px; }\n.card {\n  width: 180px; margin: 8px 0; padding: 12px 16px;\n  border-radius: 12px; background: #ece6ff;\n  animation: pop 0.6s ease-out both;\n}\n@keyframes pop {\n  from { opacity: 0; transform: translateY(20px) scale(0.9); }\n}"
+      },
+      "remember": "Same distance, same time, different feel: ease-out to arrive, ease-in to leave, linear to spin, steps to tick.",
+      "related": ["css-animations", "css-transitions"]
+    }
+  ]
+}

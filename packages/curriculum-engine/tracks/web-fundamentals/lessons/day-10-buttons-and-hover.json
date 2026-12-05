@@ -277,9 +277,9 @@
       "targetApp": "vscode",
       "stepId": "add-btn-class",
       "title": "Mark the contact link as a button",
-      "instruction": "In index.html, add class=\"btn\" to the Email me link in the contact section.",
+      "instruction": "In index.html, add class=\"btn\" to the email link (the one that says asha@example.com) in the contact section.",
       "file": "index.html",
-      "expectedCode": "<a href=\"mailto:asha@example.com\" class=\"btn\">Email me</a>",
+      "expectedCode": "<a href=\"mailto:asha@example.com\" class=\"btn\">asha@example.com</a>",
       "whyTitle": "Why a link and not a <button>?",
       "whyExplanation": "It takes you somewhere (your email app), so it is a link. A <button> is for actions on the page, like submitting a form. The .btn class only changes how it looks, not what it is.",
       "check": {
@@ -516,7 +516,7 @@
       {
         "id": "reuse-btn",
         "text": "Turn the \"View project\" link in each of your three project cards into a button, reusing the class you made today.",
-        "hint": "No new CSS needed! Add the same class attribute you gave the contact link to each link inside the articles.",
+        "hint": "No new CSS needed! Add the same class attribute you gave the email link to each link inside the articles.",
         "file": "index.html",
         "check": {
           "kind": "htmlElement",
@@ -568,11 +568,127 @@
     ]
   },
   "starter": {
-    "index.html": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <title>Asha | Portfolio</title>\n  <link rel=\"stylesheet\" href=\"styles.css\">\n</head>\n<body>\n  <header>\n    <a href=\"#\" class=\"logo\">Asha</a>\n    <nav>\n      <a href=\"#\">Home</a>\n      <a href=\"#about\">About</a>\n      <a href=\"#projects\">Projects</a>\n      <a href=\"#contact\">Contact</a>\n    </nav>\n  </header>\n  <main>\n    <section id=\"about\">\n      <h1>Asha Rao</h1>\n      <p>Hi! I'm learning to build websites, one day at a time. This page is my first real project.</p>\n      <h2>Skills I'm learning</h2>\n      <ul>\n        <li>HTML</li>\n        <li>CSS</li>\n        <li>JavaScript</li>\n        <li>Git</li>\n      </ul>\n      <img src=\"https://picsum.photos/seed/portrait/400/400\" alt=\"Portrait of Asha smiling\">\n    </section>\n    <section id=\"projects\">\n      <h2>Projects</h2>\n      <div class=\"projects\">\n        <article class=\"card\">\n          <h3>Navigation bar</h3>\n          <p>My first navbar, built with HTML and Flexbox.</p>\n          <a href=\"#\">View project</a>\n        </article>\n        <article class=\"card\">\n          <h3>Recipe page</h3>\n          <p>A tidy recipe page with lists, images and headings.</p>\n          <a href=\"#\">View project</a>\n        </article>\n        <article class=\"card\">\n          <h3>Task list</h3>\n          <p>A to-do app I am building with JavaScript.</p>\n          <a href=\"#\">View project</a>\n        </article>\n      </div>\n    </section>\n    <section id=\"contact\">\n      <h2>Contact</h2>\n      <p>Want to say hello or work together? Send me an email.</p>\n      <a href=\"mailto:asha@example.com\">Email me</a>\n    </section>\n  </main>\n  <footer>\n    <p>© 2026 Asha Rao</p>\n  </footer>\n</body>\n</html>\n",
-    "styles.css": "*,\n*::before,\n*::after {\n  box-sizing: border-box;\n}\n\n:root {\n  --brand: #6d28d9;\n  --text: #1f2937;\n  --muted: #6b7280;\n  --bg: #faf7ff;\n  --card: #ffffff;\n}\n\nheader {\n  display: flex;\n  justify-content: space-between;\n  align-items: center;\n  padding: 0 24px;\n  background: var(--card);\n}\n\nnav {\n  display: flex;\n  justify-content: space-between;\n  gap: 24px;\n  padding: 16px 24px;\n  background: var(--card);\n}\n\na {\n  color: var(--brand);\n}\n\n.logo {\n  font-size: 1.5rem;\n  font-weight: 800;\n  text-decoration: none;\n}\n\nbody {\n  margin: 0;\n  font-family: system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif;\n  line-height: 1.6;\n  color: var(--text);\n  background: var(--bg);\n}\n\nh1,\nh2 {\n  color: var(--brand);\n}\n\nmain {\n  max-width: 960px;\n  margin: 0 auto;\n  padding: 24px;\n}\n\n.projects {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 24px;\n}\n\n.card {\n  flex: 1 1 240px;\n  background: var(--card);\n  padding: 24px;\n  border: 1px solid #ddd6fe;\n  border-radius: 12px;\n  margin: 0;\n}\n\n.card p {\n  color: var(--muted);\n}\n\n#contact {\n  display: flex;\n  flex-direction: column;\n  align-items: center;\n  text-align: center;\n}\n\nnav a {\n  text-decoration: none;\n}\n\nnav a:hover {\n  text-decoration: underline;\n}\n\nul {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 12px;\n  padding: 0;\n  list-style: none;\n}\n\nfooter {\n  display: flex;\n  justify-content: center;\n  text-align: center;\n  padding: 24px;\n}\n\n#about li {\n  font-weight: 600;\n}\n\n.card h3 {\n  color: #4c1d95;\n}\n\nfooter p {\n  color: #6b7280;\n}\n\nimg {\n  width: 200px;\n  border-radius: 50%;\n}\n\nsection {\n  margin-bottom: 48px;\n}\n"
+    "index.html": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <meta name=\"description\" content=\"Asha's portfolio: projects, skills and how to say hello.\">\n  <meta name=\"author\" content=\"Asha\">\n  <title>Asha | Portfolio</title>\n  <link rel=\"stylesheet\" href=\"styles.css\">\n</head>\n<body>\n  <header>\n    <a href=\"#\" class=\"logo\">Asha</a>\n    <nav aria-label=\"Main\">\n      <a href=\"#\">Home</a>\n      <a href=\"#about\">About</a>\n      <a href=\"#projects\">Projects</a>\n      <a href=\"#contact\">Contact</a>\n    </nav>\n  </header>\n  <main>\n    <section id=\"about\">\n      <h1>Hi, I'm Asha</h1>\n      <img src=\"https://picsum.photos/seed/portrait/400/400\" alt=\"Asha smiling at the camera\" width=\"200\">\n      <p>I'm a <strong>beginner web developer</strong> who loves turning ideas into pages. I learn <em>one small step at a time</em>. Peek at my <a href=\"#skills\">skills</a> or <a href=\"#contact\">say hello</a>.</p>\n      <a href=\"about.html\">More about me</a>\n      <h2 id=\"skills\">Skills I'm learning</h2>\n      <ul>\n        <li><a href=\"https://developer.mozilla.org/en-US/docs/Web/HTML\" target=\"_blank\" rel=\"noopener\">HTML</a></li>\n        <li>CSS</li>\n        <li>Git and GitHub</li>\n        <li>JavaScript</li>\n      </ul>\n      <h3>My learning plan</h3>\n      <ol>\n        <li>Build pages with HTML</li>\n        <li>Style them with CSS</li>\n        <li>Make them interactive with JavaScript</li>\n      </ol>\n    </section>\n    <section id=\"projects\">\n      <h2>Projects</h2>\n      <div class=\"projects\">\n        <article class=\"card\">\n          <h3>Task list app</h3>\n          <p>A to-do list that remembers your tasks. Coming later in this course!</p>\n          <a href=\"#\">View project</a>\n        </article>\n        <article class=\"card\">\n          <h3>This portfolio</h3>\n          <p>The site you are looking at, built line by line from scratch.</p>\n          <a href=\"#\">View project</a>\n        </article>\n        <article class=\"card\">\n          <h3>Recipe page</h3>\n          <p>My favourite chai recipe as a tidy, printable web page.</p>\n          <a href=\"#\">View project</a>\n        </article>\n      </div>\n    </section>\n    <section id=\"contact\">\n      <h2>Say hello</h2>\n      <p>Email me at <a href=\"mailto:asha@example.com\">asha@example.com</a></p>\n      <p>Or call me: <a href=\"tel:+15551234567\">+1 555 123 4567</a></p>\n      <p><a href=\"https://github.com\" target=\"_blank\" rel=\"noopener\">Find me on GitHub</a></p>\n    </section>\n  </main>\n  <footer>\n    <p>© 2026 Asha. Built from scratch. <a href=\"#\">Back to top</a></p>\n  </footer>\n</body>\n</html>\n",
+    "styles.css": "*,\n*::before,\n*::after {\n  box-sizing: border-box;\n}\n\n:root {\n  --brand: #6d28d9;\n  --text: #1f2937;\n  --muted: #6b7280;\n  --bg: #faf7ff;\n  --card: #ffffff;\n}\n\nheader {\n  display: flex;\n  justify-content: space-between;\n  align-items: center;\n  padding: 0 24px;\n  background: var(--card);\n}\n\nnav {\n  display: flex;\n  justify-content: space-between;\n  gap: 24px;\n  padding: 16px 24px;\n  background: var(--card);\n}\n\na {\n  color: var(--brand);\n}\n\n.logo {\n  font-size: 1.5rem;\n  font-weight: 800;\n  text-decoration: none;\n}\n\nbody {\n  margin: 0;\n  font-family: system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif;\n  line-height: 1.6;\n  color: var(--text);\n  background: var(--bg);\n}\n\nh1,\nh2 {\n  color: var(--brand);\n}\n\nmain {\n  max-width: 960px;\n  margin: 0 auto;\n  padding: 24px;\n}\n\n.projects {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 24px;\n}\n\n.card {\n  flex: 1 1 240px;\n  background: var(--card);\n  padding: 24px;\n  border: 1px solid #ddd6fe;\n  border-radius: 12px;\n  margin: 0;\n}\n\n.card p {\n  color: var(--muted);\n}\n\n#contact {\n  display: flex;\n  flex-direction: column;\n  align-items: center;\n  text-align: center;\n}\n\nnav a {\n  text-decoration: none;\n}\n\nnav a:hover {\n  text-decoration: underline;\n}\n\nul {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 12px;\n  padding: 0;\n  list-style: none;\n}\n\nfooter {\n  display: flex;\n  justify-content: center;\n  text-align: center;\n  padding: 24px;\n}\n\n#about li {\n  font-weight: 600;\n}\n\n.card h3 {\n  color: #4c1d95;\n}\n\nfooter p {\n  color: #6b7280;\n}\n\nimg {\n  width: 200px;\n  border-radius: 50%;\n}\n\nsection {\n  margin-bottom: 48px;\n}\n",
+    "about.html": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <meta name=\"description\" content=\"A little about Asha, a new web developer.\">\n  <title>About | Asha</title>\n  <link rel=\"stylesheet\" href=\"styles.css\">\n</head>\n<body>\n  <header>\n    <nav>\n      <a href=\"index.html\">Home</a>\n      <a href=\"index.html#projects\">Projects</a>\n      <a href=\"index.html#contact\">Contact</a>\n    </nav>\n  </header>\n  <main>\n    <h1>About me</h1>\n    <img src=\"https://picsum.photos/seed/desk/600/400\" alt=\"My desk with a laptop and a cup of chai\" width=\"300\">\n    <p>Hi! I'm learning to build websites, one day at a time.</p>\n    <h2>Fun facts</h2>\n    <ul>\n      <li>I drink too much chai</li>\n      <li>I name my plants</li>\n    </ul>\n  </main>\n  <footer>\n    <p>© 2026 Asha</p>\n  </footer>\n</body>\n</html>\n"
   },
   "solution": {
-    "index.html": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <title>Asha | Portfolio</title>\n  <link rel=\"stylesheet\" href=\"styles.css\">\n</head>\n<body>\n  <header>\n    <a href=\"#\" class=\"logo\">Asha</a>\n    <nav>\n      <a href=\"#\">Home</a>\n      <a href=\"#about\">About</a>\n      <a href=\"#projects\">Projects</a>\n      <a href=\"#contact\">Contact</a>\n    </nav>\n  </header>\n  <main>\n    <section id=\"about\">\n      <h1>Asha Rao</h1>\n      <p>Hi! I'm learning to build websites, one day at a time. This page is my first real project.</p>\n      <h2>Skills I'm learning</h2>\n      <ul>\n        <li>HTML</li>\n        <li>CSS</li>\n        <li>JavaScript</li>\n        <li>Git</li>\n      </ul>\n      <img src=\"https://picsum.photos/seed/portrait/400/400\" alt=\"Portrait of Asha smiling\">\n    </section>\n    <section id=\"projects\">\n      <h2>Projects</h2>\n      <div class=\"projects\">\n        <article class=\"card\">\n          <h3>Navigation bar</h3>\n          <p>My first navbar, built with HTML and Flexbox.</p>\n          <a href=\"#\" class=\"btn\">View project</a>\n        </article>\n        <article class=\"card\">\n          <h3>Recipe page</h3>\n          <p>A tidy recipe page with lists, images and headings.</p>\n          <a href=\"#\" class=\"btn\">View project</a>\n        </article>\n        <article class=\"card\">\n          <h3>Task list</h3>\n          <p>A to-do app I am building with JavaScript.</p>\n          <a href=\"#\" class=\"btn\">View project</a>\n        </article>\n      </div>\n    </section>\n    <section id=\"contact\">\n      <h2>Contact</h2>\n      <p>Want to say hello or work together? Send me an email.</p>\n      <a href=\"mailto:asha@example.com\" class=\"btn\">Email me</a>\n    </section>\n  </main>\n  <footer>\n    <p>© 2026 Asha Rao</p>\n  </footer>\n</body>\n</html>\n",
-    "styles.css": "*,\n*::before,\n*::after {\n  box-sizing: border-box;\n}\n\n:root {\n  --brand: #6d28d9;\n  --text: #1f2937;\n  --muted: #6b7280;\n  --bg: #faf7ff;\n  --card: #ffffff;\n  --brand-dark: #5b21b6;\n}\n\nheader {\n  display: flex;\n  justify-content: space-between;\n  align-items: center;\n  padding: 0 24px;\n  background: var(--card);\n  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);\n}\n\nnav {\n  display: flex;\n  justify-content: space-between;\n  gap: 24px;\n  padding: 16px 24px;\n  background: var(--card);\n}\n\na {\n  color: var(--brand);\n}\n\n.logo {\n  font-size: 1.5rem;\n  font-weight: 800;\n  text-decoration: none;\n}\n\nbody {\n  margin: 0;\n  font-family: system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif;\n  line-height: 1.6;\n  color: var(--text);\n  background: var(--bg);\n}\n\nh1,\nh2 {\n  color: var(--brand);\n}\n\nmain {\n  max-width: 960px;\n  margin: 0 auto;\n  padding: 24px;\n}\n\n.projects {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 24px;\n}\n\n.card {\n  flex: 1 1 240px;\n  background: var(--card);\n  padding: 24px;\n  border: 1px solid #ddd6fe;\n  border-radius: 12px;\n  margin: 0;\n  transition: transform 0.2s ease, box-shadow 0.2s ease;\n}\n\n.card:hover {\n  transform: translateY(-2px);\n  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);\n}\n\n.card p {\n  color: var(--muted);\n}\n\n#contact {\n  display: flex;\n  flex-direction: column;\n  align-items: center;\n  text-align: center;\n}\n\nnav a {\n  text-decoration: none;\n}\n\nnav a:hover {\n  text-decoration: underline;\n}\n\nul {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 12px;\n  padding: 0;\n  list-style: none;\n}\n\nfooter {\n  display: flex;\n  justify-content: center;\n  text-align: center;\n  padding: 24px;\n}\n\n#about li {\n  font-weight: 600;\n}\n\n.card h3 {\n  color: #4c1d95;\n}\n\nfooter p {\n  color: #6b7280;\n}\n\nimg {\n  width: 200px;\n  border-radius: 50%;\n}\n\nsection {\n  margin-bottom: 48px;\n}\n\n.btn {\n  display: inline-block;\n  padding: 12px 24px;\n  background: var(--brand);\n  color: #ffffff;\n  border-radius: 8px;\n  text-decoration: none;\n  font-weight: 600;\n  transition: background 0.2s ease, transform 0.2s ease;\n}\n\n.btn:hover {\n  background: var(--brand-dark);\n}\n\n.btn:focus-visible {\n  outline: 3px solid var(--text);\n  outline-offset: 2px;\n}\n\n.btn:active {\n  transform: translateY(1px);\n}\n"
-  }
+    "index.html": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <meta name=\"description\" content=\"Asha's portfolio: projects, skills and how to say hello.\">\n  <meta name=\"author\" content=\"Asha\">\n  <title>Asha | Portfolio</title>\n  <link rel=\"stylesheet\" href=\"styles.css\">\n</head>\n<body>\n  <header>\n    <a href=\"#\" class=\"logo\">Asha</a>\n    <nav aria-label=\"Main\">\n      <a href=\"#\">Home</a>\n      <a href=\"#about\">About</a>\n      <a href=\"#projects\">Projects</a>\n      <a href=\"#contact\">Contact</a>\n    </nav>\n  </header>\n  <main>\n    <section id=\"about\">\n      <h1>Hi, I'm Asha</h1>\n      <img src=\"https://picsum.photos/seed/portrait/400/400\" alt=\"Asha smiling at the camera\" width=\"200\">\n      <p>I'm a <strong>beginner web developer</strong> who loves turning ideas into pages. I learn <em>one small step at a time</em>. Peek at my <a href=\"#skills\">skills</a> or <a href=\"#contact\">say hello</a>.</p>\n      <a href=\"about.html\">More about me</a>\n      <h2 id=\"skills\">Skills I'm learning</h2>\n      <ul>\n        <li><a href=\"https://developer.mozilla.org/en-US/docs/Web/HTML\" target=\"_blank\" rel=\"noopener\">HTML</a></li>\n        <li>CSS</li>\n        <li>Git and GitHub</li>\n        <li>JavaScript</li>\n      </ul>\n      <h3>My learning plan</h3>\n      <ol>\n        <li>Build pages with HTML</li>\n        <li>Style them with CSS</li>\n        <li>Make them interactive with JavaScript</li>\n      </ol>\n    </section>\n    <section id=\"projects\">\n      <h2>Projects</h2>\n      <div class=\"projects\">\n        <article class=\"card\">\n          <h3>Task list app</h3>\n          <p>A to-do list that remembers your tasks. Coming later in this course!</p>\n          <a href=\"#\" class=\"btn\">View project</a>\n        </article>\n        <article class=\"card\">\n          <h3>This portfolio</h3>\n          <p>The site you are looking at, built line by line from scratch.</p>\n          <a href=\"#\" class=\"btn\">View project</a>\n        </article>\n        <article class=\"card\">\n          <h3>Recipe page</h3>\n          <p>My favourite chai recipe as a tidy, printable web page.</p>\n          <a href=\"#\" class=\"btn\">View project</a>\n        </article>\n      </div>\n    </section>\n    <section id=\"contact\">\n      <h2>Say hello</h2>\n      <p>Email me at <a href=\"mailto:asha@example.com\" class=\"btn\">asha@example.com</a></p>\n      <p>Or call me: <a href=\"tel:+15551234567\">+1 555 123 4567</a></p>\n      <p><a href=\"https://github.com\" target=\"_blank\" rel=\"noopener\">Find me on GitHub</a></p>\n    </section>\n  </main>\n  <footer>\n    <p>© 2026 Asha. Built from scratch. <a href=\"#\">Back to top</a></p>\n  </footer>\n</body>\n</html>\n",
+    "styles.css": "*,\n*::before,\n*::after {\n  box-sizing: border-box;\n}\n\n:root {\n  --brand: #6d28d9;\n  --text: #1f2937;\n  --muted: #6b7280;\n  --bg: #faf7ff;\n  --card: #ffffff;\n  --brand-dark: #5b21b6;\n}\n\nheader {\n  display: flex;\n  justify-content: space-between;\n  align-items: center;\n  padding: 0 24px;\n  background: var(--card);\n  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);\n}\n\nnav {\n  display: flex;\n  justify-content: space-between;\n  gap: 24px;\n  padding: 16px 24px;\n  background: var(--card);\n}\n\na {\n  color: var(--brand);\n}\n\n.logo {\n  font-size: 1.5rem;\n  font-weight: 800;\n  text-decoration: none;\n}\n\nbody {\n  margin: 0;\n  font-family: system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif;\n  line-height: 1.6;\n  color: var(--text);\n  background: var(--bg);\n}\n\nh1,\nh2 {\n  color: var(--brand);\n}\n\nmain {\n  max-width: 960px;\n  margin: 0 auto;\n  padding: 24px;\n}\n\n.projects {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 24px;\n}\n\n.card {\n  flex: 1 1 240px;\n  background: var(--card);\n  padding: 24px;\n  border: 1px solid #ddd6fe;\n  border-radius: 12px;\n  margin: 0;\n  transition: transform 0.2s ease, box-shadow 0.2s ease;\n}\n\n.card:hover {\n  transform: translateY(-2px);\n  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);\n}\n\n.card p {\n  color: var(--muted);\n}\n\n#contact {\n  display: flex;\n  flex-direction: column;\n  align-items: center;\n  text-align: center;\n}\n\nnav a {\n  text-decoration: none;\n}\n\nnav a:hover {\n  text-decoration: underline;\n}\n\nul {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 12px;\n  padding: 0;\n  list-style: none;\n}\n\nfooter {\n  display: flex;\n  justify-content: center;\n  text-align: center;\n  padding: 24px;\n}\n\n#about li {\n  font-weight: 600;\n}\n\n.card h3 {\n  color: #4c1d95;\n}\n\nfooter p {\n  color: #6b7280;\n}\n\nimg {\n  width: 200px;\n  border-radius: 50%;\n}\n\nsection {\n  margin-bottom: 48px;\n}\n\n.btn {\n  display: inline-block;\n  padding: 12px 24px;\n  background: var(--brand);\n  color: #ffffff;\n  border-radius: 8px;\n  text-decoration: none;\n  font-weight: 600;\n  transition: background 0.2s ease, transform 0.2s ease;\n}\n\n.btn:hover {\n  background: var(--brand-dark);\n}\n\n.btn:focus-visible {\n  outline: 3px solid var(--text);\n  outline-offset: 2px;\n}\n\n.btn:active {\n  transform: translateY(1px);\n}\n",
+    "about.html": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <meta name=\"description\" content=\"A little about Asha, a new web developer.\">\n  <title>About | Asha</title>\n  <link rel=\"stylesheet\" href=\"styles.css\">\n</head>\n<body>\n  <header>\n    <nav>\n      <a href=\"index.html\">Home</a>\n      <a href=\"index.html#projects\">Projects</a>\n      <a href=\"index.html#contact\">Contact</a>\n    </nav>\n  </header>\n  <main>\n    <h1>About me</h1>\n    <img src=\"https://picsum.photos/seed/desk/600/400\" alt=\"My desk with a laptop and a cup of chai\" width=\"300\">\n    <p>Hi! I'm learning to build websites, one day at a time.</p>\n    <h2>Fun facts</h2>\n    <ul>\n      <li>I drink too much chai</li>\n      <li>I name my plants</li>\n    </ul>\n  </main>\n  <footer>\n    <p>© 2026 Asha</p>\n  </footer>\n</body>\n</html>\n"
+  },
+  "practice": [
+    {
+      "id": "transition-glide",
+      "question": "What does `transition: background 0.2s ease;` do?",
+      "options": [
+        "Makes the colour change glide over 0.2s instead of snapping",
+        "Delays every click by 0.2 seconds",
+        "Changes the background every 0.2 seconds",
+        "Hides the button for 0.2 seconds"
+      ],
+      "answer": 0,
+      "explain": "A transition turns a light switch into a dimmer. The change still happens on hover, it just glides for two tenths of a second instead of snapping.",
+      "level": "easy",
+      "ask": "during"
+    },
+    {
+      "id": "focus-ring-who",
+      "question": "Who relies on a visible focus ring?",
+      "options": [
+        "Only mouse users",
+        "Search engines",
+        "People who move around the page with the Tab key",
+        "Nobody, it's decoration"
+      ],
+      "answer": 2,
+      "explain": "Keyboard users, including many people with motor disabilities and screen reader users, need the ring to see where they are. Mouse users can already see their pointer.",
+      "level": "easy",
+      "ask": "recap"
+    },
+    {
+      "id": "translate-up",
+      "question": "Which way does the card move on hover?",
+      "code": ".card:hover {\n  transform: translateY(-2px);\n}",
+      "options": [
+        "Down 2px",
+        "Up 2px",
+        "Left 2px",
+        "It grows 2px bigger"
+      ],
+      "answer": 1,
+      "explain": "translate Y moves up and down, and negative means up. So the card lifts by two pixels without pushing its neighbours around.",
+      "level": "easy",
+      "ask": "during"
+    },
+    {
+      "id": "outline-none",
+      "question": "What's wrong with this rule?",
+      "code": ".btn:focus {\n  outline: none;\n}",
+      "options": [
+        "Nothing, outlines are ugly anyway",
+        "It should say outline: 0 instead",
+        "It stops the hover colour working",
+        "It hides keyboard focus; style :focus-visible instead"
+      ],
+      "answer": 3,
+      "explain": "Removing the outline leaves keyboard users lost. Never hide focus, style it. focus visible shows the ring for keyboards without bothering mouse clicks.",
+      "level": "medium",
+      "ask": "recap"
+    },
+    {
+      "id": "link-not-button",
+      "question": "Why is the email link an `a` with `class=\"btn\"` rather than a `<button>`?",
+      "options": [
+        "It takes you somewhere, so it's a link; .btn only changes the look",
+        "Buttons can't contain text",
+        "Links load faster than buttons",
+        "Buttons always need JavaScript"
+      ],
+      "answer": 0,
+      "explain": "Links go places, buttons do actions on the page, like submitting a form. The btn class is just a costume: it changes how the link looks, not what it is.",
+      "level": "medium"
+    },
+    {
+      "id": "inline-block",
+      "question": "Why does `.btn` get `display: inline-block`?",
+      "options": [
+        "So it stretches across the whole width",
+        "So vertical padding pushes properly while it still sits in a line",
+        "So it disappears on phones",
+        "Because hover only works on blocks"
+      ],
+      "answer": 1,
+      "explain": "Links are inline, like words, and their top and bottom padding doesn't push things away properly. inline block makes a solid little box that still sits in a line of text.",
+      "level": "medium",
+      "ask": "during"
+    },
+    {
+      "id": "transition-both-ways",
+      "question": "Why put the `transition` on `.card` and not on `.card:hover`?",
+      "options": [
+        "On .card it glides both ways: up on hover, back down on leave",
+        "Transitions aren't allowed inside :hover",
+        "It makes the shadow darker",
+        "No reason, both behave the same"
+      ],
+      "answer": 0,
+      "explain": "On the card itself, the transition applies all the time, so the lift glides in and glides back out. On hover only, it would glide up and then snap back down.",
+      "level": "hard",
+      "ask": "recap"
+    },
+    {
+      "id": "btn-specificity",
+      "question": "An `<a class=\"btn\">` matches both rules. What colour is its text?",
+      "code": "a { color: purple; }\n.btn { color: white; }",
+      "options": [
+        "Purple, because it's a link",
+        "Purple, because the a rule comes first",
+        "White, because a class beats a tag selector"
+      ],
+      "answer": 2,
+      "explain": "Specificity from day six. A class is worth 10 points, a tag only 1, so the btn rule wins whatever the order. That's why the button text turns white.",
+      "level": "hard"
+    }
+  ]
 }

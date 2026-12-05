@@ -1,0 +1,1023 @@
+{
+  "subject": "js",
+  "id": "js-regexp",
+  "title": "JS Regular Expressions",
+  "order": 36,
+  "blurb": "Patterns that find, check and replace text: phone numbers, PIN codes, hashtags and more.",
+  "topics": [
+    {
+      "id": "js-regexp-intro",
+      "title": "Regular expressions and flags",
+      "covers": [
+        "JS RegExp",
+        "JS RegExp Flags"
+      ],
+      "level": "intermediate",
+      "minutes": 11,
+      "intro": "A regular expression (regex for short) is a pattern for searching text. Instead of looking for one exact word, you describe a shape: \"six digits\", \"a word starting with #\", \"anything that looks like an email\". JavaScript writes them between slashes, like /cat/, and flags after the last slash change how the search behaves.",
+      "analogy": {
+        "icon": "🔍",
+        "title": "A highlighter with a rule",
+        "text": "Imagine giving a friend a highlighter and a rule: \"mark every price in this bill\" or \"mark every name that starts with A\". They do not need the exact words, just the rule. A regex is that rule, written in a tiny language the computer understands."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "A regex highlights whatever fits the pattern",
+          "html": "<div class='w'><div class='row'><span class='pat'>/cat/</span><span class='txt'>The <mark>cat</mark> sat on the con<mark>cat</mark>enate key</span></div><div class='row'><span class='pat'>/cat/gi</span><span class='txt'><mark class='t'>Cat</mark>s and <mark class='t'>CAT</mark>s and <mark class='t'>cat</mark>s</span></div><div class='row'><span class='pat'>/\\d+/g</span><span class='txt'>Dosa ₹<mark class='p'>60</mark>, Idli ₹<mark class='p'>40</mark>, Tea ₹<mark class='p'>15</mark></span></div><div class='row'><span class='pat'>/#\\w+/g</span><span class='txt'>Loving <mark class='v'>#coding</mark> with <mark class='v'>#Drona</mark> today</span></div></div>",
+          "css": "body{margin:0;font:14px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.w{display:flex;flex-direction:column;gap:10px;align-items:stretch;max-width:620px}.row{display:flex;align-items:center;gap:12px;background:#fff;border-radius:12px;padding:8px 12px}.pat{font:700 14px ui-monospace,monospace;color:#7c5cff;min-width:120px}.txt{font:15px ui-monospace,monospace;color:#444}mark{background:#ffe7a8;border-radius:4px;padding:1px 2px;color:#111;box-shadow:0 2px 0 #ffb547}mark.t{background:#c9f5ea;box-shadow:0 2px 0 #22c3a6}mark.p{background:#ffd6e0;box-shadow:0 2px 0 #ff6b8b}mark.v{background:#e3dbff;box-shadow:0 2px 0 #7c5cff}.cap{font-size:12px;color:#888}",
+          "caption": "Without the g flag, only the first match is found. With i, upper and lower case are treated the same.",
+          "height": 260
+        },
+        {
+          "kind": "example",
+          "heading": "Your first patterns",
+          "js": "const sentence = 'The cat sat on the mat with another cat.';\n\nconsole.log(/cat/.test(sentence));            // is there a match?\nconsole.log(/dog/.test(sentence));\n\nconsole.log(sentence.replace(/cat/, 'dog'));  // first one only\nconsole.log(sentence.replace(/cat/g, 'dog')); // g = every one\n\nconsole.log(sentence.match(/[cm]at/g));       // cat, mat or cat\nconsole.log(sentence.search(/mat/));          // position of the match",
+          "explain": "test() answers true or false. replace() swaps matches for new text. match() with the g flag gives an array of every match. search() gives the position of the first match, or -1. [cm] means \"c or m\", a taste of what is coming.",
+          "notes": [
+            {
+              "line": 3,
+              "text": "Slashes make a regex literal"
+            },
+            {
+              "line": 6,
+              "text": "Without g: only the first match"
+            },
+            {
+              "line": 7,
+              "text": "g flag: every match"
+            },
+            {
+              "line": 9,
+              "text": "cat or mat"
+            }
+          ]
+        },
+        {
+          "kind": "table",
+          "heading": "Flags: letters after the last slash",
+          "columns": [
+            "Flag",
+            "Name",
+            "Effect"
+          ],
+          "rows": [
+            [
+              "g",
+              "global",
+              "find every match, not just the first"
+            ],
+            [
+              "i",
+              "ignore case",
+              "A and a count as the same"
+            ],
+            [
+              "m",
+              "multiline",
+              "^ and $ match at the start and end of every line"
+            ],
+            [
+              "s",
+              "dotAll",
+              ". also matches newline characters"
+            ],
+            [
+              "u",
+              "unicode",
+              "treats emoji and other characters properly; enables \\p{...}"
+            ],
+            [
+              "v",
+              "unicodeSets",
+              "an upgraded u with set tricks in [ ] (use u or v, not both)"
+            ],
+            [
+              "d",
+              "indices",
+              "match results include start and end positions"
+            ],
+            [
+              "y",
+              "sticky",
+              "match only exactly at lastIndex, no searching ahead"
+            ]
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "Flags in action",
+          "js": "const shout = 'Drona DRONA drona';\nconsole.log(shout.match(/drona/g));   // case matters\nconsole.log(shout.match(/drona/gi));  // i: any case\n\nconst poem = 'roses are red\\nviolets are blue';\nconsole.log(poem.match(/^\\w+/g));     // start of the whole text\nconsole.log(poem.match(/^\\w+/gm));    // m: start of every line\n\nconsole.log(/a.b/.test('a\\nb'), /a.b/s.test('a\\nb'));\n\nconsole.log('😀😀'.match(/./g).length, '😀😀'.match(/./gu).length);\n\nconst r = /drona/gi;\nconsole.log(r.flags, r.global, r.ignoreCase);",
+          "explain": "You can combine flags in any order: gi, gm, gu. Without u, an emoji is seen as two halves, so the dot counts 4 characters instead of 2. Every regex can tell you its flags.",
+          "notes": [
+            {
+              "line": 3,
+              "text": "g and i together"
+            },
+            {
+              "line": 7,
+              "text": "Two lines, so two starts"
+            },
+            {
+              "line": 9,
+              "text": "s lets . match the newline"
+            },
+            {
+              "line": 11,
+              "text": "u: each emoji is one character"
+            }
+          ]
+        },
+        {
+          "kind": "compare",
+          "heading": "Two ways to make a regex",
+          "left": {
+            "label": "Literal (most common)",
+            "code": "const pin = /^\\d{6}$/;\npin.test('560001'); // true",
+            "note": "Written directly between slashes. Use this when you know the pattern while writing the code."
+          },
+          "right": {
+            "label": "Constructor",
+            "code": "const word = 'chai';\nconst r = new RegExp(word, 'gi');\n'Chai chai'.match(r); // ['Chai', 'chai']",
+            "note": "Built from a string at run time, e.g. from what a user typed. Flags go in the second argument."
+          }
+        },
+        {
+          "kind": "steps",
+          "heading": "Reading a regex, left to right",
+          "items": [
+            {
+              "label": "Slashes mark the edges",
+              "detail": "/ ... / holds the pattern, like quotes hold a string."
+            },
+            {
+              "label": "Plain letters match themselves",
+              "detail": "/chai/ matches the exact letters c, h, a, i in a row."
+            },
+            {
+              "label": "Special characters have powers",
+              "detail": "\\d (a digit), . (any character), + (one or more) and friends. Next topic!"
+            },
+            {
+              "label": "Flags come last",
+              "detail": "/chai/gi: g for every match, i for any case."
+            }
+          ]
+        },
+        {
+          "kind": "note",
+          "tone": "tip",
+          "text": "Test patterns as you write them. Paste a few sample strings into a console and try them with test() and match(). Regex is much easier to learn by poking than by reading."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "A famous programmer joke: \"Some people, when they face a problem, think: I know, I will use regular expressions. Now they have two problems.\" Used wisely, though, one line of regex can replace twenty lines of code."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "'a-b-c'.replace(/-/, ' ')\n// 'a b-c'",
+          "right": "'a-b-c'.replace(/-/g, ' ')\n// 'a b c'\n// or 'a-b-c'.replaceAll('-', ' ')",
+          "why": "Without the g flag, replace only changes the first match."
+        },
+        {
+          "wrong": "const r = new RegExp('/chai/i');",
+          "right": "const r = new RegExp('chai', 'i');\n// or simply /chai/i",
+          "why": "With the constructor, do not include the slashes, and pass flags as the second argument."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "What does this print?",
+          "code": "console.log(/hello/i.test('HELLO world'));",
+          "options": [
+            "true",
+            "false",
+            "'Hello'",
+            "An error"
+          ],
+          "answer": 0,
+          "explain": "The i flag ignores case, so HELLO matches hello."
+        },
+        {
+          "question": "Which flag finds every match instead of just the first?",
+          "options": [
+            "i",
+            "m",
+            "g",
+            "s"
+          ],
+          "answer": 2,
+          "explain": "g stands for global."
+        },
+        {
+          "question": "What does this print?",
+          "code": "console.log('a-b-c'.replace(/-/, '+'));",
+          "options": [
+            "'a+b-c'",
+            "'a+b+c'",
+            "'a-b+c'",
+            "'a+b-c+'"
+          ],
+          "answer": 0,
+          "explain": "Without the g flag, only the first dash is replaced."
+        }
+      ],
+      "tryIt": {
+        "task": "Make the replace change every \"chai\" to \"coffee\", whatever its case. Then use match to count how many times \"chai\" appears.",
+        "js": "const order = 'Chai for Asha, chai for Ravi, and CHAI for Meera.';\n\nconsole.log(order.replace(/chai/, 'coffee'));\nconsole.log(/chai/i.test(order));"
+      },
+      "remember": "A regex is a pattern between slashes; flags like g and i go after the last slash.",
+      "related": [
+        "js-regexp-classes",
+        "js-regexp-methods"
+      ]
+    },
+    {
+      "id": "js-regexp-classes",
+      "title": "Character classes, metacharacters and quantifiers",
+      "covers": [
+        "JS RegExp Classes",
+        "JS RegExp Metachars",
+        "JS RegExp Quantifiers"
+      ],
+      "level": "intermediate",
+      "minutes": 13,
+      "intro": "This is where regex gets its power. Character classes say which characters are allowed at one spot (\"any digit\", \"a vowel\"). Metacharacters are shortcuts with special meanings, like \\d for a digit or . for anything. Quantifiers say how many times: once, many, or exactly six.",
+      "analogy": {
+        "icon": "🎫",
+        "title": "Filling in a form with boxes",
+        "text": "A PIN code box on a form has six little squares, and each square only accepts a digit. A character class is the rule for one square (\"digits only\"), and a quantifier is how many squares there are (\"exactly 6\"). Put them together and you get \\d{6}."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "Building blocks, highlighted",
+          "html": "<div class='w'><div class='row'><span class='pat'>/[aeiou]/g</span><span class='txt'>R<mark>a</mark>v<mark>i</mark> l<mark>o</mark>v<mark>e</mark>s m<mark>a</mark>ng<mark>o</mark>s</span></div><div class='row'><span class='pat'>/\\d{6}/</span><span class='txt'>Pune <mark class='t'>411001</mark>, India</span></div><div class='row'><span class='pat'>/\\s+/g</span><span class='txt'>too<mark class='p'>&nbsp;&nbsp;&nbsp;</mark>many<mark class='p'>&nbsp;&nbsp;</mark>spaces</span></div><div class='row'><span class='pat'>/colou?r/g</span><span class='txt'><mark class='v'>color</mark> or <mark class='v'>colour</mark>, both fine</span></div><div class='row'><span class='pat'>/[^0-9]/g</span><span class='txt'><mark>A</mark>4<mark>-</mark>2<mark>b</mark>7</span></div></div>",
+          "css": "body{margin:0;font:14px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.w{display:flex;flex-direction:column;gap:10px;align-items:stretch;max-width:620px}.row{display:flex;align-items:center;gap:12px;background:#fff;border-radius:12px;padding:8px 12px}.pat{font:700 14px ui-monospace,monospace;color:#7c5cff;min-width:120px}.txt{font:15px ui-monospace,monospace;color:#444}mark{background:#ffe7a8;border-radius:4px;padding:1px 2px;color:#111;box-shadow:0 2px 0 #ffb547}mark.t{background:#c9f5ea;box-shadow:0 2px 0 #22c3a6}mark.p{background:#ffd6e0;box-shadow:0 2px 0 #ff6b8b}mark.v{background:#e3dbff;box-shadow:0 2px 0 #7c5cff}.cap{font-size:12px;color:#888}",
+          "caption": "[ ] picks from a set, \\d means a digit, {6} means exactly six, ? means optional, ^ inside [ ] means NOT.",
+          "height": 300
+        },
+        {
+          "kind": "example",
+          "heading": "Character classes: [ ] picks one character from a set",
+          "js": "const name = 'Ravi loves mangos';\nconsole.log(name.match(/[aeiou]/g).length, 'vowels');\n\nconsole.log('A4-2b7'.match(/[0-9]/g));      // a range\nconsole.log('A4-2b7'.match(/[^0-9]/g));     // ^ inside = NOT\nconsole.log('Hello World'.match(/[A-Z]/g)); // capital letters\nconsole.log('#7c5cff'.match(/[0-9a-f]/gi).length);",
+          "explain": "Square brackets match exactly one character from the set inside. A dash makes a range: [a-z], [0-9]. A ^ just inside the opening bracket flips it to \"anything except these\".",
+          "notes": [
+            {
+              "line": 2,
+              "text": "Any one vowel"
+            },
+            {
+              "line": 4,
+              "text": "Ranges with a dash"
+            },
+            {
+              "line": 5,
+              "text": "Anything that is not a digit"
+            },
+            {
+              "line": 7,
+              "text": "Mix ranges: hex colour digits"
+            }
+          ]
+        },
+        {
+          "kind": "table",
+          "heading": "Metacharacters (shortcuts)",
+          "columns": [
+            "Shortcut",
+            "Matches",
+            "Opposite"
+          ],
+          "rows": [
+            [
+              ".",
+              "any single character except a newline",
+              "(use the s flag to include newlines)"
+            ],
+            [
+              "\\d",
+              "a digit, 0 to 9",
+              "\\D anything but a digit"
+            ],
+            [
+              "\\w",
+              "a word character: letter, digit or _",
+              "\\W anything else"
+            ],
+            [
+              "\\s",
+              "whitespace: space, tab, newline",
+              "\\S anything but whitespace"
+            ],
+            [
+              "\\b",
+              "a word boundary (an edge, not a character)",
+              "\\B not at an edge"
+            ],
+            [
+              "\\n, \\t",
+              "a newline, a tab",
+              ""
+            ],
+            [
+              "\\p{L}",
+              "any letter in any language (needs u or v)",
+              "\\P{L}"
+            ],
+            [
+              "\\. \\? \\( ...",
+              "the actual character, \"escaped\" with a backslash",
+              ""
+            ]
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "Metacharacters in action",
+          "js": "const bill = 'Dosa 60, Idli 40, Tea 15';\nconsole.log(bill.match(/\\d+/g));          // runs of digits\n\nconsole.log('too   many  spaces'.replace(/\\s+/g, ' '));\nconsole.log('user_name 42!'.match(/\\w+/g));\nconsole.log('c.t cat cut'.match(/c.t/g));  // . = any one character\nconsole.log('c.t cat cut'.match(/c\\.t/g)); // \\. = a real dot\nconsole.log('नमस्ते Asha'.match(/[\\p{L}\\p{M}]+/gu));",
+          "explain": "Shortcuts make patterns short. To match a character that normally has a special meaning (like a dot or a question mark), put a backslash before it. \\p{L} (letters) and \\p{M} (vowel signs and accents) with the u flag understand every script, including Hindi.",
+          "notes": [
+            {
+              "line": 2,
+              "text": "One or more digits"
+            },
+            {
+              "line": 4,
+              "text": "Squash runs of spaces into one"
+            },
+            {
+              "line": 6,
+              "text": "Matches c.t, cat and cut"
+            },
+            {
+              "line": 7,
+              "text": "Only the literal c.t"
+            },
+            {
+              "line": 8,
+              "text": "Letters (and their vowel marks) in any language"
+            }
+          ]
+        },
+        {
+          "kind": "table",
+          "heading": "Quantifiers: how many?",
+          "columns": [
+            "Quantifier",
+            "Means",
+            "Example"
+          ],
+          "rows": [
+            [
+              "?",
+              "0 or 1 (optional)",
+              "/colou?r/ matches color and colour"
+            ],
+            [
+              "*",
+              "0 or more",
+              "/ha*/ matches h, ha, haaaa"
+            ],
+            [
+              "+",
+              "1 or more",
+              "/\\d+/ matches 7, 42, 2026"
+            ],
+            [
+              "{n}",
+              "exactly n",
+              "/\\d{6}/ a six-digit PIN code"
+            ],
+            [
+              "{n,}",
+              "n or more",
+              "/\\w{8,}/ at least 8 characters"
+            ],
+            [
+              "{n,m}",
+              "between n and m",
+              "/\\d{2,4}/ 2 to 4 digits"
+            ],
+            [
+              "add ? after any of these",
+              "lazy: as few as possible",
+              "/<.+?>/ one tag, not the whole line"
+            ]
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "Quantifiers, greedy and lazy",
+          "js": "console.log('Pune 411001, Delhi 110001'.match(/\\d{6}/g));\nconsole.log('color colour'.match(/colou?r/g));\nconsole.log('hm haa haaaa'.match(/ha+/g));\nconsole.log(/^\\d{10}$/.test('9876543210'));\n\nconst html = '<b>bold</b> and <i>italic</i>';\nconsole.log(html.match(/<.+>/)[0]);   // greedy: grabs as much as it can\nconsole.log(html.match(/<.+?>/g));    // lazy: as little as it can",
+          "explain": "A quantifier applies to the thing right before it. By default quantifiers are greedy: .+ swallows as much as possible and then backs off just enough. Add ? after it to make it lazy, taking as little as possible.",
+          "notes": [
+            {
+              "line": 1,
+              "text": "Exactly six digits"
+            },
+            {
+              "line": 2,
+              "text": "u is optional"
+            },
+            {
+              "line": 4,
+              "text": "^ and $: the WHOLE string must be 10 digits"
+            },
+            {
+              "line": 7,
+              "text": "Greedy: from the first < to the last >"
+            },
+            {
+              "line": 8,
+              "text": "Lazy: each tag separately"
+            }
+          ]
+        },
+        {
+          "kind": "note",
+          "tone": "warn",
+          "text": "Inside square brackets most special characters lose their powers: [.] is just a dot. But outside brackets, characters like . ? + * ( ) [ ] { } ^ $ | \\ / must be escaped with a backslash to match them literally."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "\\w stands for \"word character\", but it thinks the underscore is a letter and does not count ñ or é. It was invented for English programming names, not for poetry."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "/\\d{6}/.test('5600011') // true!",
+          "right": "/^\\d{6}$/.test('5600011') // false",
+          "why": "Without ^ and $, the pattern only needs to appear somewhere inside the text. Anchor it to check the whole string."
+        },
+        {
+          "wrong": "'price: $5.00'.match(/$5.00/)",
+          "right": "'price: $5.00'.match(/\\$5\\.00/)",
+          "why": "$ means \"end of text\" and . means \"any character\". Escape them with a backslash to match the real symbols."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Which pattern matches exactly three digits in a row?",
+          "options": [
+            "/\\d3/",
+            "/\\d{3}/",
+            "/[3]/",
+            "/d{3}/"
+          ],
+          "answer": 1,
+          "explain": "\\d is a digit and {3} means exactly three of them."
+        },
+        {
+          "question": "What does [^aeiou] match?",
+          "options": [
+            "Text starting with a vowel",
+            "Any one character that is not a vowel",
+            "Only vowels",
+            "Nothing"
+          ],
+          "answer": 1,
+          "explain": "A ^ right after [ means NOT."
+        },
+        {
+          "question": "What does this print?",
+          "code": "console.log('<a><b>'.match(/<.+>/));",
+          "options": [
+            "['<a>']",
+            "['<a><b>']",
+            "['<a>', '<b>']",
+            "null"
+          ],
+          "answer": 1,
+          "explain": ".+ is greedy, so it runs from the first < all the way to the last >."
+        }
+      ],
+      "tryIt": {
+        "task": "Write patterns that: find every 4-digit year in the text, find every word that starts with a capital letter, and squash double spaces into one.",
+        "js": "const story = 'Asha  moved to  Pune in 2019 and to Delhi in 2024.';\n\nconsole.log(story.match(/\\d/g));"
+      },
+      "remember": "[ ] = one character from a set, \\d \\w \\s = shortcuts, ? * + {n} = how many.",
+      "related": [
+        "js-regexp-groups",
+        "js-regexp-intro"
+      ]
+    },
+    {
+      "id": "js-regexp-groups",
+      "title": "Groups and assertions",
+      "covers": [
+        "JS RegExp Groups",
+        "JS RegExp Assertions"
+      ],
+      "level": "intermediate",
+      "minutes": 12,
+      "intro": "Groups let you treat part of a pattern as one unit and pull out pieces of a match: the day, month and year from a date, or the name and domain from an email. Assertions check what is around a position without using up any characters: start of text, end of a word, \"followed by ₹\".",
+      "analogy": {
+        "icon": "🧺",
+        "title": "Sorting the shopping into labelled bags",
+        "text": "A full match is the whole shopping trip. Groups are labelled bags: \"fruit\", \"veg\", \"snacks\". After the match you can open just the bag you need. Assertions are like the shop rules on the door: \"only after 9 am\", \"not before the till\". They check, but you do not carry them home."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "Groups capture the parts you want",
+          "html": "<div class='w'><div class='row'><span class='pat'>/(\\d{2})-(\\d{2})-(\\d{4})/</span></div><div class='row big'><span class='txt'>Exam on <mark class='t'>15</mark>-<mark class='p'>03</mark>-<mark class='v'>2026</mark></span></div><div class='grid'><div><mark class='t'>15</mark><small>group 1: day</small></div><div><mark class='p'>03</mark><small>group 2: month</small></div><div><mark class='v'>2026</mark><small>group 3: year</small></div></div><div class='row'><span class='pat'>/\\bcat\\b/g</span><span class='txt'><mark>cat</mark> concat <mark>cat</mark>s? no, just <mark>cat</mark></span></div></div>",
+          "css": "body{margin:0;font:14px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.w{display:flex;flex-direction:column;gap:10px;align-items:stretch;max-width:620px}.row{display:flex;align-items:center;gap:12px;background:#fff;border-radius:12px;padding:8px 12px}.pat{font:700 14px ui-monospace,monospace;color:#7c5cff;min-width:120px}.txt{font:15px ui-monospace,monospace;color:#444}mark{background:#ffe7a8;border-radius:4px;padding:1px 2px;color:#111;box-shadow:0 2px 0 #ffb547}mark.t{background:#c9f5ea;box-shadow:0 2px 0 #22c3a6}mark.p{background:#ffd6e0;box-shadow:0 2px 0 #ff6b8b}mark.v{background:#e3dbff;box-shadow:0 2px 0 #7c5cff}.cap{font-size:12px;color:#888}.big .txt{font-size:18px}.grid{display:flex;gap:10px;justify-content:center}.grid div{background:#fff;border-radius:10px;padding:8px 14px;display:flex;flex-direction:column;align-items:center;gap:4px;font:15px ui-monospace,monospace}.grid small{font:11px system-ui;color:#777}",
+          "caption": "Each ( ) group is numbered from left to right. \\b only matches at the edge of a word.",
+          "height": 300
+        },
+        {
+          "kind": "example",
+          "heading": "Capturing groups",
+          "js": "const text = 'Exam on 15-03-2026';\nconst result = text.match(/(\\d{2})-(\\d{2})-(\\d{4})/);\n\nconsole.log('Whole match:', result[0]);\nconsole.log('Day:', result[1], 'Month:', result[2], 'Year:', result[3]);\n\n// Groups in replace: $1, $2, $3\nconsole.log(text.replace(/(\\d{2})-(\\d{2})-(\\d{4})/, '$3/$2/$1'));\n\n// A group as one unit for a quantifier\nconsole.log('hahaha!'.match(/(ha)+/)[0]);",
+          "explain": "Round brackets capture whatever they match. In the result, index 0 is the whole match and 1, 2, 3 are the groups in order of their opening bracket. In replace, $1, $2, $3 drop the groups into the new text. A group also lets a quantifier repeat several characters together.",
+          "notes": [
+            {
+              "line": 2,
+              "text": "Three groups: day, month, year"
+            },
+            {
+              "line": 5,
+              "text": "Group 1"
+            },
+            {
+              "line": 8,
+              "text": "Rearranged to year/month/day"
+            },
+            {
+              "line": 11,
+              "text": "+ repeats the whole group"
+            }
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "Named groups, non-capturing groups and |",
+          "js": "const email = 'meera.k@school.in';\nconst { groups } = email.match(/(?<user>[\\w.]+)@(?<domain>[\\w.]+)/);\nconsole.log(groups.user, 'at', groups.domain);\n\nconst r = /(?:Mr|Ms|Dr)\\. (\\w+)/;\nconsole.log('Dr. Kabir'.match(r)[1]);\n\nconsole.log('I like tea, coffee and lassi'.match(/tea|coffee|lassi/g));\n\nconsole.log('hello hello world'.replace(/\\b(\\w+) \\1\\b/, '$1'));",
+          "explain": "(?<name>...) gives a group a name, so you read it as groups.name instead of counting brackets. (?:...) groups without capturing, handy with | which means OR. \\1 refers back to whatever group 1 matched, which finds a doubled word.",
+          "notes": [
+            {
+              "line": 2,
+              "text": "Named group: groups.user"
+            },
+            {
+              "line": 5,
+              "text": "Group for |, but do not capture it"
+            },
+            {
+              "line": 8,
+              "text": "| means OR"
+            },
+            {
+              "line": 10,
+              "text": "Back-reference: the same word again"
+            }
+          ]
+        },
+        {
+          "kind": "table",
+          "heading": "Assertions: checks that match a position, not a character",
+          "columns": [
+            "Assertion",
+            "Means"
+          ],
+          "rows": [
+            [
+              "^",
+              "start of the text (or of a line with the m flag)"
+            ],
+            [
+              "$",
+              "end of the text (or of a line with the m flag)"
+            ],
+            [
+              "\\b",
+              "a word boundary: between a word character and a non-word character"
+            ],
+            [
+              "\\B",
+              "not a word boundary"
+            ],
+            [
+              "x(?=y)",
+              "lookahead: x, only if followed by y"
+            ],
+            [
+              "x(?!y)",
+              "negative lookahead: x, only if NOT followed by y"
+            ],
+            [
+              "(?<=y)x",
+              "lookbehind: x, only if after y"
+            ],
+            [
+              "(?<!y)x",
+              "negative lookbehind: x, only if NOT after y"
+            ]
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "Assertions in action",
+          "js": "console.log(/^Hi/.test('Hi Asha'), /^Hi/.test('Oh Hi'));\nconsole.log(/end$/.test('the end'), /end$/.test('endless'));\n\nconsole.log('cat concat cats cat'.match(/\\bcat\\b/g));\n\nconst prices = 'Tea ₹15, Cake ₹80, 3 pens';\nconsole.log(prices.match(/(?<=₹)\\d+/g));      // digits after ₹\nconsole.log(prices.match(/\\b\\d+(?! *pens)\\b/g)); // not followed by pens\n\nconst pass = 'chai2026';\nconsole.log('Has a digit:', /(?=.*\\d)/.test(pass));",
+          "explain": "Assertions never become part of the match. \\b finds whole words only. Lookbehind (?<=₹) checks that a rupee sign comes before, without including it. Lookaheads are popular for password rules like \"must contain a digit\".",
+          "notes": [
+            {
+              "line": 1,
+              "text": "Must be at the very start"
+            },
+            {
+              "line": 2,
+              "text": "Must be at the very end"
+            },
+            {
+              "line": 4,
+              "text": "Whole word cat only"
+            },
+            {
+              "line": 7,
+              "text": "After ₹, but ₹ is not in the result"
+            },
+            {
+              "line": 8,
+              "text": "Skip numbers followed by \"pens\""
+            }
+          ]
+        },
+        {
+          "kind": "compare",
+          "heading": "Matching a whole input",
+          "left": {
+            "label": "Leaky check",
+            "code": "const pin = /\\d{6}/;\npin.test('abc560001xyz'); // true",
+            "note": "The six digits just have to appear somewhere. Rubbish around them still passes."
+          },
+          "right": {
+            "label": "Strict check",
+            "code": "const pin = /^\\d{6}$/;\npin.test('abc560001xyz'); // false\npin.test('560001');       // true",
+            "note": "^ and $ pin the pattern to both ends, so the whole input must fit."
+          }
+        },
+        {
+          "kind": "note",
+          "tone": "tip",
+          "text": "For form validation, always anchor with ^ and $. For searching inside text, leave them off and use the g flag."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "Lookbehind (?<=...) arrived in JavaScript in 2018, decades after other languages had it. JavaScript developers spent years \"looking behind\" with envy."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "'2026-03-15'.match(/\\d{4}-\\d{2}-\\d{2}/)[1]\n// undefined",
+          "right": "'2026-03-15'.match(/(\\d{4})-(\\d{2})-(\\d{2})/)[1]\n// '2026'",
+          "why": "Without round brackets there are no groups, only the whole match at index 0."
+        },
+        {
+          "wrong": "'x'.match(/(a)|(x)/g)[1]",
+          "right": "const m = 'x'.match(/(a)|(x)/);\nconsole.log(m[2]); // 'x'",
+          "why": "With the g flag, match returns only whole matches, no groups. Drop g, or use matchAll to get groups for every match."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "In a match result, what is at index 0?",
+          "options": [
+            "Group 1",
+            "The whole match",
+            "The position",
+            "The flags"
+          ],
+          "answer": 1,
+          "explain": "Index 0 is the full match; groups start at index 1."
+        },
+        {
+          "question": "What does this print?",
+          "code": "console.log('cat concat cat'.match(/\\bcat\\b/g));",
+          "options": [
+            "['cat', 'cat']",
+            "['cat', 'cat', 'cat']",
+            "['cat']",
+            "null"
+          ],
+          "answer": 0,
+          "explain": "\\b only matches at word edges, so \"concat\" is skipped and the two standalone cats match."
+        },
+        {
+          "question": "What does (?:abc) do?",
+          "options": [
+            "Captures abc as group 1",
+            "Groups abc without capturing it",
+            "Matches abc only at the start",
+            "Makes abc optional"
+          ],
+          "answer": 1,
+          "explain": "?: makes a non-capturing group: it groups but is not numbered."
+        }
+      ],
+      "tryIt": {
+        "task": "Use named groups to pull the hours and minutes out of the time, then print them as \"18 h 45 min\". Bonus: use replace to swap \"Asha Rao\" into \"Rao, Asha\".",
+        "js": "const notice = 'The quiz starts at 18:45 sharp.';\nconst match = notice.match(/(\\d{2}):(\\d{2})/);\n\nconsole.log(match[0]);"
+      },
+      "remember": "( ) captures, (?<name> ) names it, | means or; ^ $ \\b and lookarounds check position.",
+      "related": [
+        "js-regexp-methods",
+        "js-regexp-classes"
+      ]
+    },
+    {
+      "id": "js-regexp-methods",
+      "title": "RegExp objects, methods and useful patterns",
+      "covers": [
+        "JS RegExp Objects",
+        "JS RegExp Methods",
+        "JS RegExp Patterns"
+      ],
+      "level": "intermediate",
+      "minutes": 13,
+      "intro": "Every regex is a RegExp object with properties you can read, like its source and flags. Regexes and strings share a set of methods for testing, finding, replacing and splitting. Once you know which method does what, you can collect a small toolkit of tried-and-tested patterns for everyday checks.",
+      "analogy": {
+        "icon": "🧰",
+        "title": "A stencil and the tools that use it",
+        "text": "A regex is like a stencil. On its own it just sits there. The methods are the tools: test holds the stencil up and says \"fits or not\", match traces every shape it finds, replace paints over the matches, and split cuts the paper wherever the stencil fits."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "Which method do I need?",
+          "html": "<div class='w'><div class='q'>Does it match? <code>regex.test(str)</code> → true / false</div><div class='q'>Where is it? <code>str.search(regex)</code> → index or -1</div><div class='q'>What matched? <code>str.match(regex)</code> → first match + groups, or every match with g</div><div class='q'>Every match with groups? <code>str.matchAll(regex)</code> → iterator of results</div><div class='q'>Change it? <code>str.replace(regex, new)</code> / <code>replaceAll</code></div><div class='q'>Cut it up? <code>str.split(regex)</code> → array of pieces</div></div>",
+          "css": "body{margin:0;font:14px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.w{display:flex;flex-direction:column;gap:7px}.q{background:#fff;border-radius:10px;padding:8px 12px;font-size:13px;border-left:5px solid #7c5cff}.q:nth-child(2n){border-color:#22c3a6}.q:nth-child(3n){border-color:#ffb547}.q code{font:600 12px ui-monospace,monospace;background:#f4f1ff;border-radius:6px;padding:2px 6px;color:#5b3fd6}",
+          "caption": "Pick the method by the question you are asking.",
+          "height": 260
+        },
+        {
+          "kind": "example",
+          "heading": "The RegExp object",
+          "js": "const pin = /^\\d{6}$/;\nconsole.log(pin.source, '|', pin instanceof RegExp);\n\nconst search = 'Chai';\nconst r = new RegExp(search, 'gi');\nconsole.log(r.source, r.flags, '→', 'chai or CHAI?'.match(r));\n\nconst userInput = 'price (₹)';\nconst safe = typeof RegExp.escape === 'function'\n  ? RegExp.escape(userInput)\n  : userInput.replace(/[.*+?^${}()|[\\]\\\\]/g, '\\\\$&');\nconsole.log(new RegExp(safe).test('The price (₹) is low'));",
+          "explain": "A regex literal and new RegExp both make a RegExp object. source is the pattern text, flags are its flags. When building a pattern from user input, escape special characters first, or a bracket typed by the user breaks your pattern. Newer browsers have RegExp.escape; the fallback does the same job by hand.",
+          "notes": [
+            {
+              "line": 2,
+              "text": "The pattern as text: '^\\d{6}$'"
+            },
+            {
+              "line": 5,
+              "text": "Build a pattern from a variable"
+            },
+            {
+              "line": 9,
+              "text": "Feature-check: new in 2025"
+            },
+            {
+              "line": 11,
+              "text": "Fallback: put a backslash before each special character"
+            }
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "test, exec and lastIndex",
+          "js": "const hashtag = /#(\\w+)/g;\nconst post = 'Loving #coding and #chai today';\n\nlet found;\nwhile ((found = hashtag.exec(post)) !== null) {\n  console.log(found[1], 'at index', found.index, '| next search from', hashtag.lastIndex);\n}\n\nconst g = /a/g;\nconsole.log(g.test('a'), g.test('a'), g.test('a')); // surprise!",
+          "explain": "exec returns one match at a time with its groups and index. With the g flag, the regex remembers where it stopped in lastIndex and continues from there on the next call. That memory also explains the surprise: test with a g regex alternates true and false when reused on the same text.",
+          "notes": [
+            {
+              "line": 5,
+              "text": "One match per call, null at the end"
+            },
+            {
+              "line": 6,
+              "text": "Where the match starts"
+            },
+            {
+              "line": 6,
+              "text": "Where the next search will begin"
+            },
+            {
+              "line": 10,
+              "text": "true, false, true: lastIndex at work"
+            }
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "String methods that take a regex",
+          "js": "const marks = 'Asha: 92, Ravi: 85, Meera: 78';\n\nfor (const m of marks.matchAll(/(\\w+): (\\d+)/g)) {\n  console.log(m[1], 'scored', m[2]);\n}\n\nconsole.log(marks.replace(/\\d+/g, (n) => n >= 80 ? 'A' : 'B'));\nconsole.log(marks.replaceAll(/: /g, ' = '));\n\nconsole.log('a, b;c  d'.split(/[,;\\s]+/));\nconsole.log(marks.search(/Ravi/));",
+          "explain": "matchAll gives every match with its groups (it needs the g flag). replace can take a function instead of a string: it receives each match and returns the replacement. split with a regex can cut on several different separators at once.",
+          "notes": [
+            {
+              "line": 3,
+              "text": "Every match, with groups"
+            },
+            {
+              "line": 7,
+              "text": "Decide each replacement with a function"
+            },
+            {
+              "line": 10,
+              "text": "Split on commas, semicolons or spaces"
+            }
+          ]
+        },
+        {
+          "kind": "table",
+          "heading": "All the regex methods",
+          "columns": [
+            "Method",
+            "Belongs to",
+            "Returns"
+          ],
+          "rows": [
+            [
+              "test(str)",
+              "RegExp",
+              "true / false"
+            ],
+            [
+              "exec(str)",
+              "RegExp",
+              "one match array (with groups, index) or null"
+            ],
+            [
+              "match(regex)",
+              "String",
+              "without g: first match + groups; with g: all matches; or null"
+            ],
+            [
+              "matchAll(regex)",
+              "String",
+              "iterator of every match with groups (g required)"
+            ],
+            [
+              "search(regex)",
+              "String",
+              "index of the first match, or -1"
+            ],
+            [
+              "replace(regex, newText or fn)",
+              "String",
+              "new string"
+            ],
+            [
+              "replaceAll(regex, newText or fn)",
+              "String",
+              "new string (g required)"
+            ],
+            [
+              "split(regex)",
+              "String",
+              "array of pieces"
+            ]
+          ]
+        },
+        {
+          "kind": "table",
+          "heading": "Handy patterns (Indian examples)",
+          "columns": [
+            "Checks for",
+            "Pattern",
+            "Matches"
+          ],
+          "rows": [
+            [
+              "6-digit PIN code",
+              "/^[1-9]\\d{5}$/",
+              "560001"
+            ],
+            [
+              "10-digit mobile",
+              "/^[6-9]\\d{9}$/",
+              "9876543210"
+            ],
+            [
+              "Simple email shape",
+              "/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/",
+              "asha@school.in"
+            ],
+            [
+              "Hex colour",
+              "/^#([0-9a-f]{3}|[0-9a-f]{6})$/i",
+              "#7c5cff"
+            ],
+            [
+              "Date YYYY-MM-DD",
+              "/^\\d{4}-\\d{2}-\\d{2}$/",
+              "2026-03-15"
+            ],
+            [
+              "Hashtags",
+              "/#\\w+/g",
+              "#coding"
+            ],
+            [
+              "Strong password",
+              "/^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d).{8,}$/",
+              "Chai2026!"
+            ],
+            [
+              "Extra spaces",
+              "/\\s+/g",
+              "replace with one space"
+            ]
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "Using patterns for form checks",
+          "js": "const checks = {\n  pin: /^[1-9]\\d{5}$/,\n  mobile: /^[6-9]\\d{9}$/,\n  email: /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/,\n  colour: /^#([0-9a-f]{3}|[0-9a-f]{6})$/i,\n};\n\nconst tryValues = { pin: '560001', mobile: '12345', email: 'asha@school.in', colour: '#7C5CFF' };\n\nfor (const [field, value] of Object.entries(tryValues)) {\n  const ok = checks[field].test(value);\n  console.log(field.padEnd(7), value.padEnd(16), ok ? '✓ valid' : '✗ invalid');\n}",
+          "explain": "Keep your patterns in one object and test each input against its rule. These are simple shape checks: they catch typos, but an email that passes might still not exist. Real sites also confirm by sending a code.",
+          "notes": [
+            {
+              "line": 2,
+              "text": "PIN codes never start with 0"
+            },
+            {
+              "line": 3,
+              "text": "Indian mobiles start with 6, 7, 8 or 9"
+            },
+            {
+              "line": 11,
+              "text": "Run the matching rule"
+            }
+          ]
+        },
+        {
+          "kind": "note",
+          "tone": "warn",
+          "text": "Do not try to write the \"perfect\" email regex. The official rules are so complex that a full pattern is pages long. A simple shape check plus a confirmation email is the professional approach."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "The g flag gives a regex a memory (lastIndex). It is the only object in JavaScript that can give you a different answer to the exact same question asked twice in a row."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "const r = /x/g;\nif (r.test(a) && r.test(a)) { }\n// second test can fail",
+          "right": "const r = /x/;\nif (r.test(a)) { }",
+          "why": "A g regex remembers lastIndex between calls. Leave g off for yes/no checks."
+        },
+        {
+          "wrong": "'a.b.c'.split('.') // fine\n'a.b.c'.split(/./) // ['', '', '', '', '', '']",
+          "right": "'a.b.c'.split(/\\./)\n// ['a', 'b', 'c']",
+          "why": "Inside a regex, . means any character. Escape it as \\. to split on a real dot."
+        },
+        {
+          "wrong": "const r = new RegExp(userText);\n// userText = 'C++'  → SyntaxError",
+          "right": "const r = new RegExp(RegExp.escape(userText));\n// or escape special characters by hand",
+          "why": "User input can contain special characters. Escape it before turning it into a pattern."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Which method returns every match with its groups?",
+          "options": [
+            "match with g",
+            "matchAll",
+            "search",
+            "test"
+          ],
+          "answer": 1,
+          "explain": "match with g loses the groups. matchAll keeps them for every match."
+        },
+        {
+          "question": "What does this print?",
+          "code": "console.log('1-2-3'.split(/-/));",
+          "options": [
+            "['1', '2', '3']",
+            "['1-2-3']",
+            "['1', '-', '2']",
+            "['', '']"
+          ],
+          "answer": 0,
+          "explain": "split cuts the string wherever the pattern (a dash) appears."
+        },
+        {
+          "question": "Which property tells you where a g regex will search next?",
+          "options": [
+            "index",
+            "source",
+            "lastIndex",
+            "flags"
+          ],
+          "answer": 2,
+          "explain": "lastIndex stores the position after the previous match."
+        }
+      ],
+      "tryIt": {
+        "task": "Add a \"username\" rule to checks: 3 to 15 characters, only letters, digits and underscores. Test it on a good and a bad name.",
+        "js": "const checks = {\n  pin: /^[1-9]\\d{5}$/,\n  mobile: /^[6-9]\\d{9}$/,\n};\n\nconsole.log('PIN ok?', checks.pin.test('411001'));\nconsole.log('Mobile ok?', checks.mobile.test('9876543210'));"
+      },
+      "remember": "test to check, match/matchAll to collect, replace to change, split to cut, and escape user input.",
+      "related": [
+        "js-regexp-intro",
+        "js-regexp-groups"
+      ]
+    }
+  ]
+}

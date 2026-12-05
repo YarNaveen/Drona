@@ -1,0 +1,1029 @@
+{
+  "subject": "js",
+  "id": "js-temporal",
+  "title": "JS Temporal",
+  "order": 31,
+  "blurb": "The new, much friendlier way to handle dates, times, time zones and durations.",
+  "topics": [
+    {
+      "id": "js-temporal-intro",
+      "title": "Temporal: what it is, why it beats Date, and Temporal.Now",
+      "covers": [
+        "Temporal Intro",
+        "Temporal vs Date",
+        "Temporal Now"
+      ],
+      "level": "intermediate",
+      "minutes": 10,
+      "intro": "Temporal is a new built-in toolbox for dates and times. It fixes the old Date object's headaches: months start at 1, values never change behind your back, and time zones are handled properly. It is arriving in browsers now, so in our examples we always check it exists first.",
+      "analogy": {
+        "icon": "🧰",
+        "title": "A labelled toolbox instead of one rusty spanner",
+        "text": "The old Date is one spanner you use for every job, and it slips. Temporal is a toolbox with a labelled tool for each job: one for a calendar date (a birthday), one for a wall-clock time (school starts at 9), one for an exact moment (a rocket launch), and one for a length of time (a 90-minute film)."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "One tool per job",
+          "html": "<div class='g'><div class='t a'><b>PlainDate</b><span>a calendar day</span><i>🎂 2026-08-20</i></div><div class='t b'><b>PlainTime</b><span>a wall-clock time</span><i>🔔 09:00</i></div><div class='t c'><b>PlainDateTime</b><span>both, no zone</span><i>📅 2026-08-20 09:00</i></div><div class='t d'><b>ZonedDateTime</b><span>date + time + zone</span><i>✈️ 09:00 Asia/Kolkata</i></div><div class='t e'><b>Instant</b><span>one exact moment</span><i>🚀 2026-08-20T03:30Z</i></div><div class='t f'><b>Duration</b><span>a length of time</span><i>⏳ 1 h 30 min</i></div></div><div class='now'><code>Temporal.Now</code> gives any of these for this very moment</div>",
+          "css": "body{margin:0;font:14px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}body{flex-direction:column}.g{display:grid;grid-template-columns:repeat(3,170px);gap:10px}.t{background:#fff;border-radius:12px;padding:10px;border-left:6px solid;display:flex;flex-direction:column;gap:3px}.t b{font:700 14px ui-monospace,monospace}.t span{font-size:12px;color:#666}.t i{font-style:normal;font-size:12px;background:#f4f1ff;border-radius:6px;padding:3px 6px}.a{border-color:#22c3a6}.b{border-color:#5aa0ff}.c{border-color:#7c5cff}.d{border-color:#ff6b8b}.e{border-color:#ffb547}.f{border-color:#a07cff}.now{margin-top:12px;text-align:center;font-size:13px;color:#555}.now code{background:#7c5cff;color:#fff;border-radius:6px;padding:2px 6px}",
+          "caption": "Plain types have no time zone. ZonedDateTime and Instant pin a real moment. Duration measures a gap.",
+          "height": 270
+        },
+        {
+          "kind": "compare",
+          "heading": "Date vs Temporal",
+          "left": {
+            "label": "Old Date",
+            "code": "const d = new Date(2026, 2, 15);\n// month 2 = March (!)\nd.setDate(20);\n// d itself changed\n// time zone: only yours or UTC",
+            "note": "Months from 0, objects change in place, only two time zones, string parsing is a guessing game."
+          },
+          "right": {
+            "label": "Temporal",
+            "code": "const d = Temporal.PlainDate.from('2026-03-15');\n// d.month is 3\nconst later = d.with({ day: 20 });\n// d is unchanged, later is new\n// any time zone you like",
+            "note": "Months from 1, values never change (you get a new one), every time zone, strict parsing that throws on nonsense."
+          }
+        },
+        {
+          "kind": "example",
+          "heading": "Check it exists, then ask Temporal.Now",
+          "js": "if (typeof Temporal === 'undefined') {\n  console.log('Temporal is not in this browser yet. Try the latest Chrome or Firefox.');\n} else {\n  const today = Temporal.Now.plainDateISO();\n  const clock = Temporal.Now.plainTimeISO();\n  const zone = Temporal.Now.timeZoneId();\n\n  console.log('Today:', today.toString());\n  console.log('Month (from 1!):', today.month);\n  console.log('Clock:', clock.toString().slice(0, 5));\n  console.log('My time zone:', zone);\n  console.log('Exact moment:', Temporal.Now.instant().toString());\n}",
+          "explain": "Temporal.Now is the \"right now\" desk. plainDateISO gives today's date, plainTimeISO the wall-clock time, timeZoneId your zone name, and instant() the exact moment in UTC. ISO just means the normal Gregorian calendar.",
+          "notes": [
+            {
+              "line": 1,
+              "text": "Feature check: older browsers do not have it yet"
+            },
+            {
+              "line": 4,
+              "text": "Today's date, no time attached"
+            },
+            {
+              "line": 9,
+              "text": "March is 3. Finally!"
+            },
+            {
+              "line": 6,
+              "text": "Your zone's name, e.g. 'Asia/Kolkata'"
+            }
+          ]
+        },
+        {
+          "kind": "table",
+          "heading": "Everything on Temporal.Now",
+          "columns": [
+            "Call",
+            "Gives you",
+            "Example output"
+          ],
+          "rows": [
+            [
+              "Temporal.Now.instant()",
+              "the exact moment, in UTC",
+              "2026-12-05T04:30:12.345Z"
+            ],
+            [
+              "Temporal.Now.plainDateISO()",
+              "today's date where you are",
+              "2026-12-05"
+            ],
+            [
+              "Temporal.Now.plainTimeISO()",
+              "the wall-clock time where you are",
+              "10:00:12.345"
+            ],
+            [
+              "Temporal.Now.plainDateTimeISO()",
+              "both together",
+              "2026-12-05T10:00:12.345"
+            ],
+            [
+              "Temporal.Now.zonedDateTimeISO()",
+              "date, time and your zone",
+              "2026-12-05T10:00:12+05:30[Asia/Kolkata]"
+            ],
+            [
+              "Temporal.Now.timeZoneId()",
+              "the name of your time zone",
+              "Asia/Kolkata"
+            ]
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "Values never change behind your back",
+          "js": "if (typeof Temporal === 'undefined') {\n  console.log('Temporal is not in this browser yet. Try the latest Chrome or Firefox.');\n} else {\n  const exam = Temporal.PlainDate.from('2026-03-15');\n  const reminder = exam.subtract({ days: 7 });\n\n  console.log('Exam:', exam.toString());\n  console.log('Reminder:', reminder.toString());\n}\n\n// Compare with the old Date, which changes in place:\nconst old = new Date(2026, 2, 15);\nconst oldReminder = old;\noldReminder.setDate(8);\nconsole.log('Old exam date got changed too:', old.getDate());",
+          "explain": "Temporal objects are immutable: every change hands you a brand-new value and leaves the original alone. With Date, two variables can point at the same object, so changing one changes \"both\". That bug has ruined many calendars.",
+          "notes": [
+            {
+              "line": 5,
+              "text": "Gives a new date; exam is untouched"
+            },
+            {
+              "line": 14,
+              "text": "Same object, so old changes too"
+            }
+          ]
+        },
+        {
+          "kind": "steps",
+          "heading": "Moving from Date to Temporal",
+          "items": [
+            {
+              "label": "Feature-detect",
+              "detail": "if (typeof Temporal !== 'undefined') before using it, until every browser your users have supports it."
+            },
+            {
+              "label": "Pick the right type",
+              "detail": "Birthday? PlainDate. Alarm time? PlainTime. Meeting across countries? ZonedDateTime. Timestamp for a log? Instant."
+            },
+            {
+              "label": "Convert old Dates",
+              "detail": "Temporal.Instant.fromEpochMilliseconds(date.getTime()) turns any Date into an Instant."
+            },
+            {
+              "label": "Save as strings",
+              "detail": "Every Temporal value has toString() giving a standard ISO string, and Type.from(string) reads it back."
+            }
+          ]
+        },
+        {
+          "kind": "note",
+          "tone": "warn",
+          "text": "Temporal is brand new. Recent Chrome and Firefox have it, but some browsers your users run may not yet. Always feature-check, or load a polyfill, before relying on it in a real site."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "Temporal took about seven years of committee work. Getting time right is hard enough that the people designing it had to agree on things like what \"add one month to 31 January\" should mean. (Answer: 28 or 29 February, it clamps.)"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "const today = Temporal.Now.plainDateISO();\n// crashes in older browsers",
+          "right": "if (typeof Temporal !== 'undefined') {\n  const today = Temporal.Now.plainDateISO();\n}",
+          "why": "In a browser without Temporal, the name does not exist and your script stops. Check first."
+        },
+        {
+          "wrong": "const d = Temporal.PlainDate.from('2026-03-15');\nd.add({ days: 1 });\nconsole.log(d.toString()); // still the 15th",
+          "right": "let d = Temporal.PlainDate.from('2026-03-15');\nd = d.add({ days: 1 });\nconsole.log(d.toString()); // the 16th",
+          "why": "add() returns a new value, it never changes the old one. Keep the result."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "In Temporal, which number is March?",
+          "options": [
+            "2",
+            "3",
+            "0",
+            "It uses names only"
+          ],
+          "answer": 1,
+          "explain": "Temporal months start at 1, like a normal calendar."
+        },
+        {
+          "question": "What does this print?",
+          "code": "const d = Temporal.PlainDate.from('2026-01-01');\nd.add({ days: 1 });\nconsole.log(d.toString());",
+          "options": [
+            "2026-01-02",
+            "2026-01-01",
+            "An error",
+            "undefined"
+          ],
+          "answer": 1,
+          "explain": "add returns a new date, and the result was thrown away. d is unchanged."
+        },
+        {
+          "question": "Which call gives the name of your time zone?",
+          "options": [
+            "Temporal.Now.zone()",
+            "Temporal.Now.timeZoneId()",
+            "new Date().zone",
+            "Temporal.TimeZone()"
+          ],
+          "answer": 1,
+          "explain": "Temporal.Now.timeZoneId() returns a name like Asia/Kolkata."
+        }
+      ],
+      "tryIt": {
+        "task": "Print what day of the week today is. Hint: today.dayOfWeek gives 1 for Monday up to 7 for Sunday, so look it up in the list.",
+        "js": "const names = ['', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];\n\nif (typeof Temporal === 'undefined') {\n  console.log('No Temporal here yet. Old way:', new Date().toDateString());\n} else {\n  const today = Temporal.Now.plainDateISO();\n  console.log('Today is', today.toString());\n}"
+      },
+      "remember": "Temporal: months from 1, values never change, one clear type for every job.",
+      "related": [
+        "js-temporal-plain",
+        "js-temporal-instant-zoned",
+        "js-dates-create"
+      ]
+    },
+    {
+      "id": "js-temporal-plain",
+      "title": "PlainDate, PlainTime and PlainDateTime",
+      "covers": [
+        "Temporal PlainDate",
+        "Temporal PlainTime",
+        "Temporal PlainDateTime"
+      ],
+      "level": "intermediate",
+      "minutes": 10,
+      "intro": "The \"plain\" types hold a date, a time, or both, with no time zone attached. They are exactly what people write on a calendar or a timetable: \"my birthday is 20 August\", \"school starts at 9:00\". Use them whenever the zone does not matter or is understood.",
+      "analogy": {
+        "icon": "📒",
+        "title": "Writing in a paper diary",
+        "text": "When you write \"20 Aug, dentist 4:30\" in your diary, you do not add \"India Standard Time\". Everyone reading it knows it means 4:30 wherever you are. That is a PlainDateTime: a calendar day and a clock time, with no zone."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "Three plain types, built from the same pieces",
+          "html": "<div class='w'><div class='row'><div class='box d'><small>PlainDate</small><b>2026-08-20</b><span>year · month · day</span></div><div class='plus'>+</div><div class='box t'><small>PlainTime</small><b>16:30</b><span>hour · minute · second</span></div><div class='plus'>=</div><div class='box dt'><small>PlainDateTime</small><b>2026-08-20T16:30</b><span>no zone attached</span></div></div><div class='tag'>📒 like writing in a diary: \"20 Aug, dentist 4:30\"</div></div>",
+          "css": "body{margin:0;font:14px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.w{display:flex;flex-direction:column;align-items:center;gap:16px}.row{display:flex;align-items:center;gap:10px}.box{background:#fff;border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:4px;align-items:center;border:3px solid}.box small{font-weight:700;font-size:12px}.box b{font:700 16px ui-monospace,monospace}.box span{font-size:11px;color:#777}.d{border-color:#22c3a6}.d small{color:#129b84}.t{border-color:#5aa0ff}.t small{color:#2f78e0}.dt{border-color:#7c5cff}.dt small{color:#7c5cff}.plus{font-size:26px;color:#aaa;font-weight:700}.tag{background:#ffe7a8;border-radius:10px;padding:6px 12px;font-size:13px}",
+          "caption": "A PlainDateTime is simply a PlainDate and a PlainTime together.",
+          "height": 220
+        },
+        {
+          "kind": "example",
+          "heading": "PlainDate: a calendar day",
+          "js": "if (typeof Temporal === 'undefined') {\n  console.log('Temporal is not in this browser yet. Try the latest Chrome or Firefox.');\n} else {\n  const bday = Temporal.PlainDate.from('2026-08-20');\n  const same = new Temporal.PlainDate(2026, 8, 20); // month 8 = August\n\n  console.log(bday.toString(), same.toString());\n  console.log('Day of week (1 = Mon):', bday.dayOfWeek);\n  console.log('Days in this month:', bday.daysInMonth);\n  console.log('Leap year?', bday.inLeapYear);\n  console.log('First of month:', bday.with({ day: 1 }).toString());\n}",
+          "explain": "Make one from an ISO string with from(), or from numbers with new. Then read handy properties directly: year, month, day, dayOfWeek, daysInMonth, inLeapYear. with() gives a copy with some parts swapped.",
+          "notes": [
+            {
+              "line": 4,
+              "text": "From an ISO string"
+            },
+            {
+              "line": 5,
+              "text": "From numbers. 8 really is August"
+            },
+            {
+              "line": 8,
+              "text": "1 = Monday ... 7 = Sunday"
+            },
+            {
+              "line": 11,
+              "text": "Copy with the day changed"
+            }
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "PlainTime: a wall-clock time",
+          "js": "if (typeof Temporal === 'undefined') {\n  console.log('Temporal is not in this browser yet. Try the latest Chrome or Firefox.');\n} else {\n  const bell = Temporal.PlainTime.from('09:00');\n  const lunch = bell.add({ hours: 3, minutes: 45 });\n  const late = Temporal.PlainTime.from('23:30').add({ hours: 1 });\n\n  console.log('Bell:', bell.toString());\n  console.log('Lunch:', lunch.toString(), '| hour is', lunch.hour);\n  console.log('An hour after 23:30:', late.toString());\n}",
+          "explain": "A PlainTime is just a time on a clock face. Adding time wraps around midnight like a real clock, because a PlainTime has no date to roll into.",
+          "notes": [
+            {
+              "line": 4,
+              "text": "Hours and minutes; seconds are optional"
+            },
+            {
+              "line": 5,
+              "text": "Add any mix of units"
+            },
+            {
+              "line": 6,
+              "text": "Wraps to 00:30"
+            }
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "PlainDateTime: both together",
+          "js": "if (typeof Temporal === 'undefined') {\n  console.log('Temporal is not in this browser yet. Try the latest Chrome or Firefox.');\n} else {\n  const dentist = Temporal.PlainDateTime.from('2026-08-20T16:30');\n\n  console.log('Appointment:', dentist.toString());\n  console.log('Just the date:', dentist.toPlainDate().toString());\n  console.log('Just the time:', dentist.toPlainTime().toString());\n\n  const date = Temporal.PlainDate.from('2026-08-21');\n  const combined = date.toPlainDateTime(Temporal.PlainTime.from('10:15'));\n  console.log('Combined:', combined.toString());\n}",
+          "explain": "You can split a PlainDateTime into its date and time, or join a PlainDate with a PlainTime to make one. The letter T in the string simply separates the date from the time.",
+          "notes": [
+            {
+              "line": 4,
+              "text": "T separates date and time"
+            },
+            {
+              "line": 7,
+              "text": "Keep only the date part"
+            },
+            {
+              "line": 11,
+              "text": "Glue a time onto a date"
+            }
+          ]
+        },
+        {
+          "kind": "table",
+          "heading": "Useful properties on plain types",
+          "columns": [
+            "Property",
+            "On",
+            "Gives"
+          ],
+          "rows": [
+            [
+              "year, month, day",
+              "PlainDate, PlainDateTime",
+              "the numbers you expect (month 1-12)"
+            ],
+            [
+              "hour, minute, second",
+              "PlainTime, PlainDateTime",
+              "clock parts"
+            ],
+            [
+              "dayOfWeek",
+              "dates",
+              "1 (Monday) to 7 (Sunday)"
+            ],
+            [
+              "dayOfYear",
+              "dates",
+              "1 to 366"
+            ],
+            [
+              "daysInMonth / daysInYear",
+              "dates",
+              "28-31 / 365 or 366"
+            ],
+            [
+              "inLeapYear",
+              "dates",
+              "true or false"
+            ],
+            [
+              "monthCode",
+              "dates",
+              "'M08', a calendar-safe month id"
+            ]
+          ]
+        },
+        {
+          "kind": "note",
+          "tone": "tip",
+          "text": "Ask yourself \"would this value change if I flew to another country?\" A birthday would not, so it is a PlainDate. A live video call would, so it needs a ZonedDateTime."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "A PlainTime has no idea what day it is, so adding 25 hours to 09:00 gives 10:00. It is the goldfish of the Temporal family, and that is exactly its job."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "Temporal.PlainDate.from('20-08-2026')",
+          "right": "Temporal.PlainDate.from('2026-08-20')",
+          "why": "Temporal is strict: it only reads ISO strings (year-month-day) and throws a RangeError for anything else. That is a good thing, it never silently guesses."
+        },
+        {
+          "wrong": "new Temporal.PlainDate(2026, 7, 20) // meant August",
+          "right": "new Temporal.PlainDate(2026, 8, 20) // August",
+          "why": "Old Date habits die hard. Temporal months start at 1, so do not subtract one."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Which type fits \"the library opens at 10:00 every day\"?",
+          "options": [
+            "PlainDate",
+            "PlainTime",
+            "Instant",
+            "Duration"
+          ],
+          "answer": 1,
+          "explain": "It is a time on the clock with no specific date, so PlainTime."
+        },
+        {
+          "question": "What does this print?",
+          "code": "Temporal.PlainTime.from('20:00').add({ hours: 5 }).toString()",
+          "options": [
+            "01:00",
+            "25:00",
+            "1:00 next day",
+            "An error"
+          ],
+          "answer": 0,
+          "explain": "PlainTime wraps around midnight like a clock face."
+        },
+        {
+          "question": "What is dayOfWeek for a Sunday?",
+          "options": [
+            "0",
+            "1",
+            "7",
+            "'Sun'"
+          ],
+          "answer": 2,
+          "explain": "Temporal counts Monday as 1 and Sunday as 7, the international standard."
+        }
+      ],
+      "tryIt": {
+        "task": "Change the date to your birthday. Then print how many days are in that month and the date one week later.",
+        "js": "if (typeof Temporal === 'undefined') {\n  console.log('Temporal is not here yet. Try a newer browser!');\n} else {\n  const bday = Temporal.PlainDate.from('2026-08-20');\n  console.log('Birthday:', bday.toString());\n  console.log('Weekday number:', bday.dayOfWeek);\n}"
+      },
+      "remember": "Plain types are diary entries: a date, a time, or both, and no zone.",
+      "related": [
+        "js-temporal-instant-zoned",
+        "js-temporal-duration"
+      ]
+    },
+    {
+      "id": "js-temporal-instant-zoned",
+      "title": "Instant and ZonedDateTime: exact moments and time zones",
+      "covers": [
+        "Temporal Instant",
+        "Temporal ZonedDate"
+      ],
+      "level": "intermediate",
+      "minutes": 11,
+      "intro": "Some times are the same moment everywhere: a cricket final starts at one instant, even if it is 7:30 pm in Mumbai and 2 pm in London. Instant is that single exact moment. ZonedDateTime is a moment plus a place, so it can tell you the local date and clock time there.",
+      "analogy": {
+        "icon": "🌍",
+        "title": "One match, many living-room clocks",
+        "text": "The first ball of the match is bowled at one instant. Fans in Mumbai, London and New York all see it live, but each of their wall clocks shows a different time. Instant is the ball being bowled. ZonedDateTime is that moment as seen on one particular wall clock."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "One instant, three wall clocks",
+          "html": "<div class='w'><div class='ball'>🏏 Instant<br><code>2026-03-15T14:00:00Z</code></div><div class='arrows'>▼ &nbsp; ▼ &nbsp; ▼</div><div class='clocks'><div class='ck'><b>19:30</b><span>Asia/Kolkata</span><small>+05:30</small></div><div class='ck'><b>14:00</b><span>Europe/London</span><small>+00:00</small></div><div class='ck'><b>10:00</b><span>America/New_York</span><small>-04:00</small></div></div><div class='lbl'>each clock = a ZonedDateTime</div></div>",
+          "css": "body{margin:0;font:14px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.w{display:flex;flex-direction:column;align-items:center;gap:8px}.ball{background:#ffb547;border-radius:14px;padding:10px 18px;text-align:center;font-weight:700}.ball code{font:13px ui-monospace,monospace;font-weight:400}.arrows{color:#7c5cff;font-size:18px;letter-spacing:40px}.clocks{display:flex;gap:12px}.ck{background:#fff;border:3px solid #7c5cff;border-radius:50%;width:110px;height:110px;display:flex;flex-direction:column;align-items:center;justify-content:center}.ck b{font:700 22px ui-monospace,monospace;color:#7c5cff}.ck span{font-size:11px;color:#333}.ck small{font-size:11px;color:#22a08a}.lbl{font-size:12px;color:#777}",
+          "caption": "An Instant is the same everywhere. A ZonedDateTime shows it on one zone's wall clock.",
+          "height": 270
+        },
+        {
+          "kind": "example",
+          "heading": "Instant: the exact moment",
+          "js": "if (typeof Temporal === 'undefined') {\n  console.log('Temporal is not in this browser yet. Try the latest Chrome or Firefox.');\n} else {\n  const firstBall = Temporal.Instant.from('2026-03-15T14:00:00Z');\n\n  console.log('Instant:', firstBall.toString());\n  console.log('Milliseconds since 1970:', firstBall.epochMilliseconds);\n\n  const fromOldDate = Temporal.Instant.fromEpochMilliseconds(Date.now());\n  console.log('From an old Date:', fromOldDate.toString().slice(0, 10));\n\n  const later = firstBall.add({ hours: 3, minutes: 30 });\n  console.log('Match ends about:', later.toString());\n}",
+          "explain": "An Instant is basically what a Date always was underneath: a point on the universal timeline. It prints in UTC (the Z). You can add hours and minutes to it, but not days or months, because how long a \"day\" is depends on the place.",
+          "notes": [
+            {
+              "line": 4,
+              "text": "Z (or an offset) is required: it must be exact"
+            },
+            {
+              "line": 7,
+              "text": "Same number a Date would hold"
+            },
+            {
+              "line": 9,
+              "text": "Bridge from old Date values"
+            },
+            {
+              "line": 12,
+              "text": "Instants accept hours and smaller units"
+            }
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "ZonedDateTime: the moment, on a local clock",
+          "js": "if (typeof Temporal === 'undefined') {\n  console.log('Temporal is not in this browser yet. Try the latest Chrome or Firefox.');\n} else {\n  const mumbai = Temporal.ZonedDateTime.from('2026-03-15T19:30[Asia/Kolkata]');\n  const london = mumbai.withTimeZone('Europe/London');\n  const newYork = mumbai.withTimeZone('America/New_York');\n\n  console.log('Mumbai  ', mumbai.toPlainTime().toString(), mumbai.offset);\n  console.log('London  ', london.toPlainTime().toString(), london.offset);\n  console.log('New York', newYork.toPlainTime().toString(), newYork.offset);\n  console.log('Same moment?', mumbai.equals(newYork.withTimeZone('Asia/Kolkata')));\n}",
+          "explain": "A ZonedDateTime knows its zone by name, like Asia/Kolkata. withTimeZone() shows the same moment on another country's clock. Daylight saving rules are built in: New York is at -04:00 in March, not -05:00, and Temporal knows that.",
+          "notes": [
+            {
+              "line": 4,
+              "text": "The zone name goes in square brackets"
+            },
+            {
+              "line": 5,
+              "text": "Same moment, different wall clock"
+            },
+            {
+              "line": 8,
+              "text": "How far from UTC, e.g. '+05:30'"
+            }
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "Turning a diary entry into a real moment",
+          "js": "if (typeof Temporal === 'undefined') {\n  console.log('Temporal is not in this browser yet. Try the latest Chrome or Firefox.');\n} else {\n  const call = Temporal.PlainDateTime.from('2026-06-01T18:00');\n  const inIndia = call.toZonedDateTime('Asia/Kolkata');\n\n  console.log('Zoned:', inIndia.toString());\n  console.log('As an instant:', inIndia.toInstant().toString());\n  console.log('Priya in Sydney sees:', inIndia.withTimeZone('Australia/Sydney').toPlainDateTime().toString());\n}",
+          "explain": "A plain date-time becomes a real moment once you say which zone it belongs to. From there you can get the Instant, or show it in any other zone.",
+          "notes": [
+            {
+              "line": 5,
+              "text": "\"6 pm in India\" is now an exact moment"
+            },
+            {
+              "line": 8,
+              "text": "Strip the zone, keep the moment"
+            }
+          ]
+        },
+        {
+          "kind": "table",
+          "heading": "Which one do I need?",
+          "columns": [
+            "Type",
+            "Knows",
+            "Use it for"
+          ],
+          "rows": [
+            [
+              "Instant",
+              "the exact moment only",
+              "timestamps, logs, \"created at\" in a database"
+            ],
+            [
+              "ZonedDateTime",
+              "exact moment + zone + calendar",
+              "meetings, flights, anything shown on a local clock"
+            ],
+            [
+              "PlainDateTime",
+              "date + time, no zone",
+              "a diary entry when the zone is understood"
+            ],
+            [
+              "PlainDate",
+              "date only",
+              "birthdays, holidays, due dates"
+            ]
+          ]
+        },
+        {
+          "kind": "steps",
+          "heading": "Booking a call across countries",
+          "items": [
+            {
+              "label": "Start local",
+              "detail": "Asha writes the time she means: PlainDateTime '2026-06-01T18:00'."
+            },
+            {
+              "label": "Pin it to her zone",
+              "detail": "toZonedDateTime('Asia/Kolkata') makes it an exact moment."
+            },
+            {
+              "label": "Save the moment",
+              "detail": "Store toInstant().toString(), or the zoned string, in the database."
+            },
+            {
+              "label": "Show it to Kabir",
+              "detail": "withTimeZone('Europe/London') displays it on his clock: 13:30."
+            }
+          ]
+        },
+        {
+          "kind": "note",
+          "tone": "warn",
+          "text": "Never store a meeting as a PlainDateTime if people in different zones will see it. \"6 pm\" means a different moment in every city. Pin it to a zone first."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "India uses one time zone, +05:30, for the whole country. China, which is about as wide, also uses just one. Russia, on the other hand, has eleven. Temporal knows them all so you do not have to."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "Temporal.Instant.from('2026-03-15T14:00')",
+          "right": "Temporal.Instant.from('2026-03-15T14:00Z')",
+          "why": "An Instant must be exact, so its string needs a Z or an offset like +05:30. Without one Temporal throws instead of guessing."
+        },
+        {
+          "wrong": "instant.add({ days: 1 })",
+          "right": "zoned.add({ days: 1 })",
+          "why": "Instants only accept hours and smaller. A day can be 23 or 25 hours when clocks change, so day maths needs a ZonedDateTime."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Which type is the same no matter where you are?",
+          "options": [
+            "PlainTime",
+            "PlainDateTime",
+            "Instant",
+            "ZonedDateTime"
+          ],
+          "answer": 2,
+          "explain": "An Instant is one point on the universal timeline."
+        },
+        {
+          "question": "What does withTimeZone() do?",
+          "options": [
+            "Changes the moment",
+            "Shows the same moment in another zone",
+            "Converts to a PlainDate",
+            "Sets your computer zone"
+          ],
+          "answer": 1,
+          "explain": "It keeps the exact moment and changes the wall clock it is viewed on."
+        },
+        {
+          "question": "Where does the zone name go in a ZonedDateTime string?",
+          "options": [
+            "After a Z",
+            "In square brackets",
+            "In round brackets",
+            "Before the date"
+          ],
+          "answer": 1,
+          "explain": "Like '2026-03-15T19:30+05:30[Asia/Kolkata]'."
+        }
+      ],
+      "tryIt": {
+        "task": "The school quiz final is at 18:00 in Delhi. Add a line showing the time for a friend in Tokyo (Asia/Tokyo).",
+        "js": "if (typeof Temporal === 'undefined') {\n  console.log('Temporal is not here yet. Try a newer browser!');\n} else {\n  const final = Temporal.ZonedDateTime.from('2026-09-10T18:00[Asia/Kolkata]');\n  const london = final.withTimeZone('Europe/London');\n  console.log('London:', london.toPlainTime().toString());\n}"
+      },
+      "remember": "Instant = one moment for the whole world; ZonedDateTime = that moment on one city's clock.",
+      "related": [
+        "js-temporal-plain",
+        "js-temporal-compare-format"
+      ]
+    },
+    {
+      "id": "js-temporal-duration",
+      "title": "Durations and date arithmetic",
+      "covers": [
+        "Temporal Duration",
+        "Temporal Arithmetic"
+      ],
+      "level": "intermediate",
+      "minutes": 10,
+      "intro": "A Duration is a length of time: 90 minutes, 3 weeks, 1 year and 2 months. Temporal uses durations to add and subtract time, and to measure the gap between two dates. It handles the awkward bits for you, like months of different lengths.",
+      "analogy": {
+        "icon": "🧵",
+        "title": "A measuring tape for time",
+        "text": "A date is a spot on the floor. A Duration is a measuring tape. You can lay the tape from a spot to find a new spot (add), or stretch it between two spots to see how far apart they are (until and since)."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "Add, subtract, and measure",
+          "html": "<div class='w'><div class='line'><div class='dot a'>15 Mar</div><div class='tape'>+ { days: 10 } ▶</div><div class='dot b'>25 Mar</div></div><div class='line'><div class='dot b'>25 Mar</div><div class='tape back'>◀ subtract { weeks: 2 }</div><div class='dot a'>11 Mar</div></div><div class='line'><div class='dot a'>1 Jan</div><div class='tape gap'>◀ until() = P45D ▶</div><div class='dot c'>15 Feb</div></div></div>",
+          "css": "body{margin:0;font:14px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.w{display:flex;flex-direction:column;gap:12px}.line{display:flex;align-items:center;gap:8px}.dot{background:#fff;border:3px solid;border-radius:999px;padding:6px 12px;font-weight:700;font-size:13px;min-width:62px;text-align:center}.a{border-color:#7c5cff;color:#7c5cff}.b{border-color:#22c3a6;color:#129b84}.c{border-color:#ff6b8b;color:#e04a6c}.tape{background:repeating-linear-gradient(90deg,#ffe7a8 0 10px,#ffd474 10px 12px);border-radius:6px;padding:6px 14px;font:600 12px ui-monospace,monospace;min-width:190px;text-align:center}.back{background:repeating-linear-gradient(90deg,#e8f0ff 0 10px,#c9dbff 10px 12px)}.gap{background:repeating-linear-gradient(90deg,#ffe0e8 0 10px,#ffc2d1 10px 12px)}",
+          "caption": "add and subtract move along the timeline; until and since measure the gap as a Duration.",
+          "height": 220
+        },
+        {
+          "kind": "example",
+          "heading": "Making a Duration",
+          "js": "if (typeof Temporal === 'undefined') {\n  console.log('Temporal is not in this browser yet. Try the latest Chrome or Firefox.');\n} else {\n  const film = Temporal.Duration.from({ hours: 2, minutes: 45 });\n  console.log('As a string:', film.toString());\n  console.log('Hours part:', film.hours, '| minutes part:', film.minutes);\n  console.log('Total minutes:', film.total({ unit: 'minutes' }));\n\n  const messy = Temporal.Duration.from({ minutes: 150 });\n  console.log('Tidied:', messy.round({ largestUnit: 'hours' }).toString());\n  console.log('From a string:', Temporal.Duration.from('P1Y2M').months, 'months');\n}",
+          "explain": "Build a Duration from an object of units, or from an ISO duration string. P starts a duration, T starts the time part: PT2H45M is 2 hours 45 minutes. total() converts the whole thing to one unit, round() tidies 150 minutes into 2 h 30 min.",
+          "notes": [
+            {
+              "line": 4,
+              "text": "Any mix of years, months, weeks, days, hours..."
+            },
+            {
+              "line": 7,
+              "text": "165 minutes in all"
+            },
+            {
+              "line": 10,
+              "text": "Balance minutes up into hours"
+            }
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "Arithmetic: add, subtract, until, since",
+          "js": "if (typeof Temporal === 'undefined') {\n  console.log('Temporal is not in this browser yet. Try the latest Chrome or Firefox.');\n} else {\n  const start = Temporal.PlainDate.from('2026-01-31');\n\n  console.log('Plus 1 month:', start.add({ months: 1 }).toString());\n  console.log('Minus 2 weeks:', start.subtract({ weeks: 2 }).toString());\n\n  const exam = Temporal.PlainDate.from('2026-04-15');\n  const gap = start.until(exam);\n  console.log('Gap:', gap.toString(), '=', gap.days, 'days');\n\n  const nice = start.until(exam, { largestUnit: 'months' });\n  console.log('In months:', nice.months, 'months', nice.days, 'days');\n  console.log('Since:', exam.since(start).days, 'days');\n}",
+          "explain": "31 January plus one month cannot be 31 February, so Temporal clamps to the last real day, 28 February. until() measures from this date to another; by default it counts in days. Ask for largestUnit months to get a human-style answer.",
+          "notes": [
+            {
+              "line": 6,
+              "text": "Clamps to 2026-02-28"
+            },
+            {
+              "line": 10,
+              "text": "Duration from start to exam"
+            },
+            {
+              "line": 13,
+              "text": "2 months and 15 days"
+            },
+            {
+              "line": 15,
+              "text": "until, but measured backwards"
+            }
+          ]
+        },
+        {
+          "kind": "table",
+          "heading": "Duration units and the ISO string",
+          "columns": [
+            "Unit",
+            "Property",
+            "In the string"
+          ],
+          "rows": [
+            [
+              "years",
+              "years",
+              "P1Y"
+            ],
+            [
+              "months",
+              "months",
+              "P2M"
+            ],
+            [
+              "weeks",
+              "weeks",
+              "P3W"
+            ],
+            [
+              "days",
+              "days",
+              "P4D"
+            ],
+            [
+              "hours",
+              "hours",
+              "PT5H (T comes before time units)"
+            ],
+            [
+              "minutes",
+              "minutes",
+              "PT6M"
+            ],
+            [
+              "seconds",
+              "seconds",
+              "PT7S"
+            ],
+            [
+              "a mix",
+              "any of the above",
+              "P1Y2M3DT4H5M"
+            ]
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "A countdown in hours and minutes",
+          "js": "if (typeof Temporal === 'undefined') {\n  console.log('Temporal is not in this browser yet. Try the latest Chrome or Firefox.');\n} else {\n  const now = Temporal.PlainDateTime.from('2026-12-31T21:15');\n  const midnight = Temporal.PlainDateTime.from('2027-01-01T00:00');\n\n  const left = now.until(midnight, { largestUnit: 'hours' });\n  console.log(`New Year in ${left.hours} h ${left.minutes} min`);\n  console.log('Negated:', left.negated().toString());\n}",
+          "explain": "until() works on every type: dates, times, date-times and zoned ones. Pick largestUnit to get the shape of answer you want.",
+          "notes": [
+            {
+              "line": 7,
+              "text": "Otherwise you would get days too"
+            },
+            {
+              "line": 9,
+              "text": "Flip the sign: -PT2H45M"
+            }
+          ]
+        },
+        {
+          "kind": "note",
+          "tone": "tip",
+          "text": "For \"how many days until\" questions on PlainDates, until() is perfect and needs no dividing by 86400000. That magic number disappears from your code forever."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "A Duration can be negative. \"Minus 2 hours 45 minutes\" is a perfectly valid Duration, which is the closest JavaScript gets to a time machine."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "const d = Temporal.Duration.from({ minutes: 90 });\nconsole.log(d.hours); // expecting 1",
+          "right": "const d = Temporal.Duration.from({ minutes: 90 })\n  .round({ largestUnit: 'hours' });\nconsole.log(d.hours, d.minutes); // 1 30",
+          "why": "Durations keep units exactly as you gave them. Use round with largestUnit to balance them, or total() to convert."
+        },
+        {
+          "wrong": "const gap = a.until(b);\nconsole.log(gap.months); // 0",
+          "right": "const gap = a.until(b, { largestUnit: 'months' });\nconsole.log(gap.months);",
+          "why": "For dates, until() counts in days unless you ask for bigger units."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "What is 31 January 2026 plus one month?",
+          "options": [
+            "3 March",
+            "28 February",
+            "31 February",
+            "An error"
+          ],
+          "answer": 1,
+          "explain": "There is no 31 February, so Temporal clamps to the last day of February."
+        },
+        {
+          "question": "What does PT1H30M mean?",
+          "options": [
+            "1 year 30 months",
+            "1 hour 30 minutes",
+            "1 day 30 minutes",
+            "Period type 1"
+          ],
+          "answer": 1,
+          "explain": "P starts a duration and T starts the time part: 1 hour 30 minutes."
+        },
+        {
+          "question": "What does this print?",
+          "code": "Temporal.Duration.from({ hours: 1, minutes: 30 }).total({ unit: 'minutes' })",
+          "options": [
+            "1",
+            "90",
+            "1.5",
+            "0"
+          ],
+          "answer": 1,
+          "explain": "total converts the whole duration into one unit: 1 h 30 min is 90 minutes."
+        }
+      ],
+      "tryIt": {
+        "task": "Work out how many months and days you have until your next birthday. Change the dates and try largestUnit: \"weeks\" too.",
+        "js": "if (typeof Temporal === 'undefined') {\n  console.log('Temporal is not here yet. Try a newer browser!');\n} else {\n  const today = Temporal.PlainDate.from('2026-12-05');\n  const bday = Temporal.PlainDate.from('2027-08-20');\n  const gap = today.until(bday, { largestUnit: 'months' });\n  console.log(gap.months + ' months and ' + gap.days + ' days to go');\n}"
+      },
+      "remember": "add and subtract move along time; until and since measure it; a Duration is the tape.",
+      "related": [
+        "js-temporal-compare-format",
+        "js-date-get-set"
+      ]
+    },
+    {
+      "id": "js-temporal-compare-format",
+      "title": "Comparing and formatting Temporal values",
+      "covers": [
+        "Temporal Compare",
+        "Temporal Formats"
+      ],
+      "level": "intermediate",
+      "minutes": 8,
+      "intro": "Two common jobs: \"which date comes first?\" and \"show this date nicely to a person\". Temporal gives every type an equals() method and a compare() function for sorting, plus toString() for computers and toLocaleString() for humans.",
+      "analogy": {
+        "icon": "🏃",
+        "title": "Lining up for the school photo",
+        "text": "compare() is the teacher who looks at two children and says who goes first. Do that for every pair and the whole line is sorted. Then toLocaleString() is the caption under the photo, written in each family's own language."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "compare() answers with -1, 0 or 1",
+          "html": "<div class='w'><div class='r'><code>compare(10 Mar, 20 Mar)</code><span class='v neg'>-1</span><em>first one is earlier</em></div><div class='r'><code>compare(20 Mar, 20 Mar)</code><span class='v zero'>0</span><em>same</em></div><div class='r'><code>compare(25 Mar, 20 Mar)</code><span class='v pos'>1</span><em>first one is later</em></div></div>",
+          "css": "body{margin:0;font:14px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.w{display:flex;flex-direction:column;gap:10px}.r{display:flex;align-items:center;gap:12px;background:#fff;border-radius:12px;padding:8px 14px}.r code{font:13px ui-monospace,monospace;min-width:210px}.v{font:700 18px ui-monospace,monospace;width:44px;text-align:center;border-radius:8px;padding:4px}.neg{background:#e8f0ff;color:#2f78e0}.zero{background:#e6fbf6;color:#129b84}.pos{background:#ffe0e8;color:#e04a6c}em{font-size:12px;color:#666;font-style:normal}",
+          "caption": "Exactly what sort() wants, so you can pass Temporal.PlainDate.compare straight in.",
+          "height": 200
+        },
+        {
+          "kind": "example",
+          "heading": "equals, compare and sorting",
+          "js": "if (typeof Temporal === 'undefined') {\n  console.log('Temporal is not in this browser yet. Try the latest Chrome or Firefox.');\n} else {\n  const a = Temporal.PlainDate.from('2026-03-10');\n  const b = Temporal.PlainDate.from('2026-03-10');\n  console.log('equals:', a.equals(b));\n  console.log('compare:', Temporal.PlainDate.compare(a, '2026-03-20'));\n\n  const dates = ['2026-12-25', '2026-01-26', '2026-08-15']\n    .map((s) => Temporal.PlainDate.from(s));\n  dates.sort(Temporal.PlainDate.compare);\n  console.log('Sorted:', dates.map(String).join(', '));\n}",
+          "explain": "equals() is true when two values mean the same thing. Each type has a static compare(a, b) that returns -1, 0 or 1, and it accepts ISO strings too. Hand it to sort() and your dates line up in order.",
+          "notes": [
+            {
+              "line": 6,
+              "text": "Use this, not ===, to test sameness"
+            },
+            {
+              "line": 7,
+              "text": "-1: a is earlier"
+            },
+            {
+              "line": 11,
+              "text": "compare is a ready-made sort function"
+            }
+          ]
+        },
+        {
+          "kind": "note",
+          "tone": "warn",
+          "text": "Do not use < or > on Temporal values. They deliberately throw an error when turned into numbers, so you cannot accidentally compare them wrongly. Use compare() or equals()."
+        },
+        {
+          "kind": "example",
+          "heading": "Formats: toString for computers, toLocaleString for people",
+          "js": "if (typeof Temporal === 'undefined') {\n  console.log('Temporal is not in this browser yet. Try the latest Chrome or Firefox.');\n} else {\n  const d = Temporal.PlainDate.from('2026-08-15');\n  const t = Temporal.PlainTime.from('18:45');\n\n  console.log(d.toString());\n  console.log(d.toLocaleString('en-IN', { dateStyle: 'full' }));\n  console.log(d.toLocaleString('ta-IN', { month: 'long', day: 'numeric' }));\n  console.log(t.toLocaleString('en-US', { timeStyle: 'short' }));\n\n  const z = Temporal.ZonedDateTime.from('2026-08-15T18:45[Asia/Kolkata]');\n  console.log(z.toString());\n  console.log(z.toString({ timeZoneName: 'never', offset: 'never' }));\n}",
+          "explain": "toString() always gives the standard ISO form: perfect for saving and sending. toLocaleString() takes the same language and options as Intl.DateTimeFormat, so dates read naturally in any language. toString() also has options to trim parts.",
+          "notes": [
+            {
+              "line": 8,
+              "text": "Saturday, 15 August 2026"
+            },
+            {
+              "line": 9,
+              "text": "Same date, in Tamil"
+            },
+            {
+              "line": 14,
+              "text": "Trim the zone off the string"
+            }
+          ]
+        },
+        {
+          "kind": "table",
+          "heading": "Formatting options you will use most",
+          "columns": [
+            "Option",
+            "Values",
+            "Example"
+          ],
+          "rows": [
+            [
+              "dateStyle",
+              "'full', 'long', 'medium', 'short'",
+              "Saturday, 15 August 2026"
+            ],
+            [
+              "timeStyle",
+              "'full', 'long', 'medium', 'short'",
+              "6:45 pm"
+            ],
+            [
+              "weekday",
+              "'long', 'short', 'narrow'",
+              "Saturday / Sat / S"
+            ],
+            [
+              "month",
+              "'long', 'short', 'numeric', '2-digit'",
+              "August / Aug / 8 / 08"
+            ],
+            [
+              "day, year",
+              "'numeric', '2-digit'",
+              "15 / 2026"
+            ],
+            [
+              "hour12",
+              "true or false",
+              "18:45 vs 6:45 pm"
+            ]
+          ]
+        },
+        {
+          "kind": "steps",
+          "heading": "The golden rule of dates in apps",
+          "items": [
+            {
+              "label": "Save",
+              "detail": "Store value.toString(): ISO, sortable, unambiguous."
+            },
+            {
+              "label": "Load",
+              "detail": "Read it back with Temporal.PlainDate.from(string) (or the matching type)."
+            },
+            {
+              "label": "Compare",
+              "detail": "Use Type.compare(a, b) or a.equals(b)."
+            },
+            {
+              "label": "Show",
+              "detail": "Display with toLocaleString(language, options) at the very last moment."
+            }
+          ]
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "ISO date strings sort correctly even as plain text, because they go from biggest (year) to smallest (day). \"2026-01-26\" comes before \"2026-08-15\" alphabetically and by date. Tidy people designed that."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "if (dateA < dateB) { ... }",
+          "right": "if (Temporal.PlainDate.compare(dateA, dateB) < 0) { ... }",
+          "why": "Temporal values refuse to turn into numbers, so < throws a TypeError. compare() is the safe way."
+        },
+        {
+          "wrong": "if (dateA === dateB) { ... }",
+          "right": "if (dateA.equals(dateB)) { ... }",
+          "why": "=== checks if two variables point to the same object, not if they hold the same date."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "What does Temporal.PlainDate.compare(a, b) return when a is later than b?",
+          "options": [
+            "-1",
+            "0",
+            "1",
+            "true"
+          ],
+          "answer": 2,
+          "explain": "Positive 1 means the first argument comes after the second."
+        },
+        {
+          "question": "Which is best for showing a date to a person?",
+          "options": [
+            "toString()",
+            "toLocaleString()",
+            "toJSON()",
+            "valueOf()"
+          ],
+          "answer": 1,
+          "explain": "toLocaleString formats the date in the reader's language and style."
+        },
+        {
+          "question": "How do you sort an array of PlainDates?",
+          "options": [
+            "dates.sort()",
+            "dates.sort(Temporal.PlainDate.compare)",
+            "dates.sort((a, b) => a - b)",
+            "Temporal.sort(dates)"
+          ],
+          "answer": 1,
+          "explain": "compare is shaped exactly like a sort function. a - b would throw."
+        }
+      ],
+      "tryIt": {
+        "task": "Add two more festival dates to the list, sort them, then print each one in full style with toLocaleString.",
+        "js": "if (typeof Temporal === 'undefined') {\n  console.log('Temporal is not here yet. Try a newer browser!');\n} else {\n  const days = ['2026-11-08', '2026-03-04'].map((s) => Temporal.PlainDate.from(s));\n  days.sort(Temporal.PlainDate.compare);\n  for (const d of days) console.log(d.toString());\n}"
+      },
+      "remember": "compare() to order, equals() to match, toString() to save, toLocaleString() to show.",
+      "related": [
+        "js-temporal-duration",
+        "js-array-sort"
+      ]
+    }
+  ]
+}

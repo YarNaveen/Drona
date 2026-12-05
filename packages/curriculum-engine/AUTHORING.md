@@ -116,6 +116,34 @@ The lab is an in-browser editor with files, a live preview, and Drona checking e
   corners of 12px"), `hint` nudges ("Look for the property whose name sounds like 'border' and
   'radius'…"). Tasks should make them apply the day's idea in a slightly new way.
 
+## Practice questions: 8 per lesson
+
+`practice` is the lesson's question bank. The app uses it for the Quiz and Exam pages and for
+"Drona asks you a question" moments in class (type: `PracticeQuestion` in `src/types.ts`).
+
+```jsonc
+{ "id": "flex-row",                                   // kebab-case, unique in the lesson
+  "question": "What does this rule do to the links inside the nav?",   // ≤ 140 chars
+  "code": "nav {\n  display: flex;\n}",               // optional: ≤ 8 lines, ≤ 56 chars per line
+  "options": ["Lines them up in a row", "Stacks them", "Hides them"],  // 3–4, each ≤ 70 chars
+  "answer": 0,                                        // index of the one correct option
+  "explain": "display flex turns the nav into a flex container …",     // ≤ 220 chars, spoken
+  "level": "medium",                                  // easy | medium | hard
+  "ask": "during" }                                   // optional: during | recap
+```
+
+- **Mix per lesson:** 8 questions: 3 easy, 3 medium, 2 hard. At least 2 `"ask": "during"` (good to
+  ask mid-lecture in this class), at least 2 `"ask": "recap"` (good for "remember yesterday?" at the
+  start of the next class), and at least 3 with a `code` snippet ("What will console.log print?",
+  "Which line has the bug?").
+- **Test understanding of that day**, using the lecture boards, the steps' `whyExplanation` and the
+  homework. No trivia. Don't just copy the lecture's quiz board.
+- **Wrong options are real beginner mistakes** (the missing dot on a class, `href="#"` for another
+  page, brackets in `addEventListener("click", go())`). Move the correct answer around between questions.
+- `explain` is read aloud: plain words, no markdown or backticks. Say why the right answer is right
+  and name the trap in the tempting wrong one. `question` and `options` may use backticks for code.
+- Run every JS output question for real before you commit it.
+
 ## Files
 
 `tracks/web-fundamentals/lessons/day-NN-short-slug.json`, `"id": "web-fundamentals-day-NN"`,

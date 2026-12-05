@@ -1,0 +1,964 @@
+{
+  "subject": "html",
+  "id": "html-forms",
+  "title": "HTML Forms",
+  "order": 50,
+  "blurb": "Boxes to type in, buttons to press: how a web page asks people questions and collects the answers.",
+  "topics": [
+    {
+      "id": "html-forms-basics",
+      "title": "Forms: asking the user questions",
+      "covers": ["HTML Forms", "HTML Form Attributes"],
+      "level": "beginner",
+      "minutes": 10,
+      "day": 24,
+      "intro": "A form is the part of a page where the visitor talks back: a login box, a search bar, a sign-up page. You wrap the questions in a <form>, give every answer box a name, and add a button. When the button is pressed, the browser collects every name and answer and sends them off together.",
+      "analogy": {
+        "icon": "📝",
+        "title": "A railway reservation slip",
+        "text": "At the station you fill a printed slip: Name ____, From ____, To ____, then hand it at the counter. The slip is the form. Each blank has a printed label so you know what to write. The counter you hand it to is the form's action, and how you hand it over (openly, or sealed in an envelope) is its method."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "What a form is made of",
+          "html": "<div class='wrap'><div class='form'><div class='tag'>&lt;form action=\"/join\" method=\"get\"&gt;</div><div class='row'><span class='lab'>&lt;label&gt; Name</span><span class='inp'>Asha<small>name=\"name\"</small></span></div><div class='row'><span class='lab'>&lt;label&gt; City</span><span class='inp'>Pune<small>name=\"city\"</small></span></div><div class='btn'>&lt;button&gt; Join</div></div><div class='arrow'>▶<small>press Join</small></div><div class='server'><b>/join</b><code>name=Asha</code><code>city=Pune</code><small>name = answer pairs arrive</small></div></div>",
+          "css": "body{margin:0;font:14px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.wrap{display:flex;align-items:center;gap:14px}.form{border:3px dashed #7c5cff;border-radius:14px;padding:12px;background:#fff;display:grid;gap:8px}.tag{font:600 12px ui-monospace,monospace;color:#7c5cff}.row{display:flex;gap:8px;align-items:center}.lab{font:12px ui-monospace,monospace;background:#ffe7a8;padding:6px 8px;border-radius:8px;width:92px}.inp{border:2px solid #22c3a6;border-radius:8px;padding:4px 10px;min-width:110px;display:grid}.inp small{font:10px ui-monospace,monospace;color:#129b84}.btn{justify-self:start;background:#7c5cff;color:#fff;border-radius:8px;padding:6px 14px;font:12px ui-monospace,monospace}.arrow{color:#ff6b8b;font-size:26px;display:grid;justify-items:center}.arrow small{font-size:11px;color:#555}.server{background:#e8f0ff;border-radius:14px;padding:12px;display:grid;gap:6px;min-width:130px}.server code{background:#fff;border-radius:6px;padding:4px 8px;font-size:12px}.server small{color:#555;font-size:11px}",
+          "caption": "Labels tell people what to type. Names tell the server what each answer is.",
+          "height": 260
+        },
+        {
+          "kind": "example",
+          "heading": "Your first form",
+          "html": "<form id=\"signup\" action=\"/join\" method=\"get\">\n  <label for=\"name\">Name</label>\n  <input id=\"name\" name=\"name\" value=\"Asha\">\n\n  <label for=\"city\">City</label>\n  <input id=\"city\" name=\"city\" value=\"Pune\">\n\n  <button type=\"submit\">Join</button>\n</form>",
+          "css": "form { display: grid; gap: 6px; max-width: 220px; font-family: system-ui; }\ninput { padding: 6px; border: 1px solid #bbb; border-radius: 6px; }\nbutton { margin-top: 6px; padding: 8px; background: #7c5cff; color: white; border: 0; border-radius: 6px; }",
+          "js": "const form = document.querySelector('#signup');\nform.addEventListener('submit', (event) => {\n  event.preventDefault(); // stay on this page for the demo\n  const answers = new URLSearchParams(new FormData(form));\n  console.log('The browser would go to: /join?' + answers);\n});",
+          "explain": "Change the answers and press Join. A real form would leave the page and visit /join?name=Asha&city=Pune. We stop that with one line of JavaScript so you can see exactly what would be sent.",
+          "notes": [
+            { "line": 1, "text": "action = where answers go, method = how" },
+            { "line": 2, "text": "for=\"name\" points at the input with id=\"name\"" },
+            { "line": 3, "text": "name=\"name\" is the label the server sees" },
+            { "line": 8, "text": "A submit button sends the form" }
+          ]
+        },
+        {
+          "kind": "text",
+          "heading": "Two kinds of label: one for people, one for computers",
+          "body": "The `<label>` is for people. It's the words next to the box. Link it to its input with `for` (matching the input's `id`) and two good things happen: clicking the words puts the cursor in the box, and screen readers read the label aloud when the box gets focus.\n\nThe `name` is for the computer receiving the form. Without a name, an input is never sent, no matter what the user types. Think of it as the printed word on the slip next to the blank: the counter clerk needs it to know which answer is which."
+        },
+        {
+          "kind": "steps",
+          "heading": "What happens when you press Submit",
+          "items": [
+            { "label": "The browser checks the answers", "detail": "Required boxes filled? Emails look like emails? If not, it stops and shows a message." },
+            { "label": "It collects name=value pairs", "detail": "Only inputs that have a name and aren't disabled." },
+            { "label": "It packs them using the method", "detail": "GET puts them in the address bar. POST tucks them inside the request." },
+            { "label": "It sends them to the action URL", "detail": "No action? It sends them back to the same page." },
+            { "label": "The server replies with a new page", "detail": "\"Thanks for joining, Asha!\" (or an error)." }
+          ]
+        },
+        {
+          "kind": "compare",
+          "heading": "method=\"get\" vs method=\"post\"",
+          "left": { "label": "GET: a postcard", "code": "<form action=\"/search\" method=\"get\">\n  <input name=\"q\">\n</form>\n\n<!-- visits /search?q=mango -->", "note": "Answers show in the address bar. Great for searches you might bookmark or share. Never for passwords." },
+          "right": { "label": "POST: a sealed envelope", "code": "<form action=\"/login\" method=\"post\">\n  <input name=\"user\">\n  <input name=\"pass\" type=\"password\">\n</form>", "note": "Answers travel inside the request, not in the URL. Use it for logins, sign-ups, anything that changes data." }
+        },
+        {
+          "kind": "table",
+          "heading": "Attributes you can put on <form>",
+          "columns": ["Attribute", "What it does", "Example"],
+          "rows": [
+            ["action", "the URL that receives the answers", "action=\"/join\""],
+            ["method", "get (in the URL) or post (in the request body)", "method=\"post\""],
+            ["target", "where the reply opens: _self (same tab) or _blank (new tab)", "target=\"_blank\""],
+            ["autocomplete", "on lets the browser suggest saved answers, off asks it not to", "autocomplete=\"off\""],
+            ["novalidate", "skip the browser's built-in checks", "novalidate"],
+            ["enctype", "how POST data is packed; multipart/form-data is needed to upload files", "enctype=\"multipart/form-data\""],
+            ["name", "a name for the form itself, handy in JavaScript", "name=\"signup\""],
+            ["accept-charset", "the text encoding to send in (almost always UTF-8)", "accept-charset=\"UTF-8\""],
+            ["rel", "relationship of the target page, e.g. noopener", "rel=\"noopener\""]
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "Reading a form's attributes",
+          "html": "<form id=\"upload\" action=\"/photos\" method=\"post\"\n      enctype=\"multipart/form-data\"\n      target=\"_blank\" autocomplete=\"off\" novalidate>\n  <input name=\"title\" placeholder=\"Photo title\">\n  <input name=\"photo\" type=\"file\">\n  <button>Upload</button>\n</form>",
+          "js": "const f = document.querySelector('#upload');\nconsole.log('action:', f.action);\nconsole.log('method:', f.method);\nconsole.log('enctype:', f.enctype);\nconsole.log('target:', f.target);\nconsole.log('autocomplete:', f.autocomplete);\nconsole.log('novalidate:', f.noValidate);\nf.addEventListener('submit', (e) => e.preventDefault());",
+          "explain": "A file upload form needs method=\"post\" and enctype=\"multipart/form-data\", or the file never leaves the computer. JavaScript can read every attribute as a property.",
+          "notes": [
+            { "line": 2, "text": "Needed for file uploads" },
+            { "line": 3, "text": "Reply opens in a new tab; no autofill; no checks" }
+          ]
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "A form without a name on its inputs is like posting a parcel with no address label. It looks lovely, and goes absolutely nowhere."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "<input id=\"email\" type=\"email\">",
+          "right": "<input id=\"email\" name=\"email\" type=\"email\">",
+          "why": "Only inputs with a name are sent. The id is for labels, CSS and JavaScript; the name is for the server."
+        },
+        {
+          "wrong": "Email <input name=\"email\">",
+          "right": "<label for=\"email\">Email</label>\n<input id=\"email\" name=\"email\">",
+          "why": "Plain text next to a box isn't connected to it. A real label is clickable and is read out by screen readers."
+        },
+        {
+          "wrong": "<form action=\"/login\" method=\"get\">",
+          "right": "<form action=\"/login\" method=\"post\">",
+          "why": "GET puts the password in the address bar and browser history. Use POST for anything private."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Which attribute decides WHERE the answers are sent?",
+          "options": ["method", "action", "name", "target"],
+          "answer": 1,
+          "explain": "action is the URL that receives the answers. method decides how they travel."
+        },
+        {
+          "question": "Ravi types \"Delhi\" in this box and submits. What does the server receive?",
+          "code": "<input id=\"city\" value=\"\">",
+          "options": ["city=Delhi", "id=Delhi", "Nothing for this box", "Delhi"],
+          "answer": 2,
+          "explain": "There's no name attribute, so the box isn't sent at all. Add name=\"city\"."
+        },
+        {
+          "question": "You're uploading a profile picture. Which form setup is right?",
+          "options": ["method=\"get\"", "method=\"post\" enctype=\"multipart/form-data\"", "target=\"_blank\"", "novalidate"],
+          "answer": 1,
+          "explain": "Files can only travel in a POST request packed as multipart/form-data."
+        }
+      ],
+      "tryIt": {
+        "task": "Add a third question, Favourite fruit, with a proper label and a name. Press Join and check the console shows all three answers. Then change method to post and notice nothing would show in the address bar.",
+        "html": "<form id=\"signup\" action=\"/join\" method=\"get\">\n  <label for=\"name\">Name</label>\n  <input id=\"name\" name=\"name\" value=\"Meera\">\n\n  <label for=\"city\">City</label>\n  <input id=\"city\" name=\"city\" value=\"Chennai\">\n\n  <button type=\"submit\">Join</button>\n</form>",
+        "css": "form { display: grid; gap: 6px; max-width: 220px; font-family: system-ui; }\ninput { padding: 6px; }",
+        "js": "const form = document.querySelector('#signup');\nform.addEventListener('submit', (event) => {\n  event.preventDefault();\n  console.log('Would send: ' + new URLSearchParams(new FormData(form)));\n});"
+      },
+      "remember": "label for people, name for the server, action says where, method says how.",
+      "related": ["html-form-elements", "html-input-types", "html-form-validation"]
+    },
+    {
+      "id": "html-form-elements",
+      "title": "Form elements: the full toolbox",
+      "covers": ["HTML Form Elements"],
+      "level": "beginner",
+      "minutes": 10,
+      "day": 24,
+      "intro": "Not every question is a one-line answer. Sometimes you pick from a list, write a long message, or tick a few options. HTML has a different element for each kind of question: input, select, textarea, button, fieldset, datalist and output.",
+      "analogy": {
+        "icon": "🧰",
+        "title": "A school admission form",
+        "text": "One admission form has short blanks (name), a long box (\"Tell us about yourself\"), a drop-down of classes, and a bordered section titled \"Parent details\". Each part is a different shape because each question is a different kind. HTML form elements are those shapes."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "Pick the element by the kind of answer",
+          "html": "<div class='g'><div class='c'><b>&lt;input&gt;</b><span class='box'>Asha</span><small>a short answer</small></div><div class='c'><b>&lt;textarea&gt;</b><span class='box tall'>I love painting and...</span><small>a long answer</small></div><div class='c'><b>&lt;select&gt;</b><span class='box'>Class 7 ▾</span><small>pick from a list</small></div><div class='c'><b>&lt;button&gt;</b><span class='bt'>Send</span><small>do something</small></div><div class='c'><b>&lt;fieldset&gt;</b><span class='fs'><i>Parent</i>▭ ▭</span><small>group questions</small></div><div class='c'><b>&lt;datalist&gt;</b><span class='box'>Ma|<em>Mango<br>Mangosteen</em></span><small>type with suggestions</small></div></div>",
+          "css": "body{margin:0;font:13px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.g{display:grid;grid-template-columns:repeat(3,150px);gap:10px}.c{background:#fff;border-radius:12px;padding:10px;display:grid;gap:6px;box-shadow:0 2px 6px #0001}.c b{font:600 12px ui-monospace,monospace;color:#7c5cff}.c small{color:#666}.box{border:2px solid #22c3a6;border-radius:6px;padding:4px 6px;font-size:12px}.box em{display:block;font-style:normal;background:#e8f0ff;margin-top:4px;padding:2px 4px;border-radius:4px}.tall{height:34px}.bt{background:#ff6b8b;color:#fff;border-radius:6px;padding:5px;text-align:center}.fs{border:2px solid #ffb547;border-radius:6px;padding:4px 6px}.fs i{display:block;font-size:11px;color:#b37400}",
+          "caption": "Six shapes of question, six elements.",
+          "height": 280
+        },
+        {
+          "kind": "example",
+          "heading": "Drop-downs and long answers",
+          "html": "<label for=\"cls\">Class</label>\n<select id=\"cls\" name=\"cls\">\n  <option value=\"\">Choose one</option>\n  <optgroup label=\"Middle school\">\n    <option>Class 6</option>\n    <option selected>Class 7</option>\n  </optgroup>\n  <optgroup label=\"High school\">\n    <option>Class 9</option>\n    <option>Class 10</option>\n  </optgroup>\n</select>\n\n<label for=\"about\">About you</label>\n<textarea id=\"about\" name=\"about\" rows=\"3\">I like cricket.</textarea>",
+          "css": "body { font-family: system-ui; display: grid; gap: 6px; max-width: 260px; }\nselect, textarea { padding: 6px; border-radius: 6px; border: 1px solid #bbb; font: inherit; }",
+          "explain": "select shows a list; each option is one choice. optgroup puts a bold heading over a group of options. textarea is a box that can hold many lines, and its starting text goes between the tags, not in a value attribute.",
+          "notes": [
+            { "line": 3, "text": "An empty value: \"nothing picked yet\"" },
+            { "line": 4, "text": "optgroup = a labelled group of options" },
+            { "line": 6, "text": "selected = chosen at the start" },
+            { "line": 15, "text": "rows = visible height in lines" }
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "Grouping with fieldset and legend",
+          "html": "<fieldset>\n  <legend>Parent details</legend>\n  <label>Name <input name=\"parent\"></label>\n  <label>Phone <input name=\"phone\" type=\"tel\"></label>\n</fieldset>\n\n<fieldset>\n  <legend>Lunch choice</legend>\n  <label><input type=\"radio\" name=\"lunch\" checked> Veg</label>\n  <label><input type=\"radio\" name=\"lunch\"> Non-veg</label>\n</fieldset>",
+          "css": "body { font-family: system-ui; }\nfieldset { border: 2px solid #ffb547; border-radius: 10px; margin-bottom: 10px; }\nlegend { font-weight: 700; padding: 0 6px; }\nlabel { display: block; margin: 4px 0; }",
+          "explain": "fieldset draws a box around related questions and legend gives it a title. Screen readers say the legend before each question inside, so \"Veg\" becomes \"Lunch choice, Veg\". Notice the other way to link a label: wrap the input inside it, no for or id needed.",
+          "notes": [
+            { "line": 2, "text": "legend = the fieldset's title" },
+            { "line": 3, "text": "A label can wrap its input" }
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "Suggestions with datalist, results with output",
+          "html": "<label for=\"fruit\">Favourite fruit</label>\n<input id=\"fruit\" list=\"fruits\" placeholder=\"Start typing...\">\n<datalist id=\"fruits\">\n  <option value=\"Mango\">\n  <option value=\"Banana\">\n  <option value=\"Guava\">\n  <option value=\"Jackfruit\">\n</datalist>\n\n<p>\n  <input id=\"a\" type=\"number\" value=\"4\"> +\n  <input id=\"b\" type=\"number\" value=\"5\"> =\n  <output id=\"sum\" for=\"a b\">9</output>\n</p>",
+          "css": "body { font-family: system-ui; }\ninput { padding: 5px; }\n#a, #b { width: 50px; }\noutput { font-weight: 700; color: #7c5cff; font-size: 20px; }",
+          "js": "const a = document.querySelector('#a');\nconst b = document.querySelector('#b');\nconst sum = document.querySelector('#sum');\nfunction add() {\n  sum.value = Number(a.value) + Number(b.value);\n}\na.addEventListener('input', add);\nb.addEventListener('input', add);",
+          "explain": "Click the fruit box and type \"Ma\": the browser suggests from the datalist, but you can still type anything. Change the numbers and the output updates. output is the right home for a calculated result.",
+          "notes": [
+            { "line": 2, "text": "list=\"fruits\" connects to the datalist id" },
+            { "line": 13, "text": "output shows a result; for names its inputs" }
+          ]
+        },
+        {
+          "kind": "table",
+          "heading": "Every form element",
+          "columns": ["Element", "Use it for", "Notes"],
+          "rows": [
+            ["<form>", "wraps the whole set of questions", "has action and method"],
+            ["<input>", "short answers, ticks, dates, colours, files...", "the type attribute changes it completely"],
+            ["<label>", "the words that name a control", "link with for/id or by wrapping"],
+            ["<select>", "a drop-down list", "add multiple to pick several"],
+            ["<option>", "one choice inside select or datalist", "value is what gets sent"],
+            ["<optgroup>", "a titled group of options", "label=\"...\" is the title"],
+            ["<textarea>", "long, multi-line answers", "rows and cols set its size"],
+            ["<button>", "a clickable button", "type: submit, reset or button"],
+            ["<fieldset>", "a box around related controls", "disabled on it disables everything inside"],
+            ["<legend>", "the title of a fieldset", "first child of the fieldset"],
+            ["<datalist>", "suggestions for an input", "the user may still type anything"],
+            ["<output>", "the result of a calculation", "set it with .value in JavaScript"]
+          ]
+        },
+        {
+          "kind": "note",
+          "tone": "warn",
+          "text": "A <button> inside a form is a submit button unless you say otherwise. If a button only does something on the page (like \"Show password\"), write type=\"button\", or every click will send the form."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "textarea is the only form box that refuses a value attribute. It wants its text between the tags, like a diary that only accepts handwriting inside the cover."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "<textarea value=\"Hello\"></textarea>",
+          "right": "<textarea>Hello</textarea>",
+          "why": "textarea has no value attribute. Its starting text goes between the opening and closing tags."
+        },
+        {
+          "wrong": "<form>\n  <button onclick=\"togglePassword()\">Show</button>\n</form>",
+          "right": "<form>\n  <button type=\"button\" onclick=\"togglePassword()\">Show</button>\n</form>",
+          "why": "Buttons in a form submit it by default. type=\"button\" makes it an ordinary button."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Kabir needs a box for a 200-word essay. Which element?",
+          "options": ["<input>", "<textarea>", "<select>", "<output>"],
+          "answer": 1,
+          "explain": "textarea holds many lines of text. input is for one line."
+        },
+        {
+          "question": "What does a datalist do?",
+          "options": ["Forces the user to pick from a list", "Shows suggestions while still allowing any text", "Displays a table of data", "Stores the form data"],
+          "answer": 1,
+          "explain": "datalist offers suggestions. Unlike select, the user can still type something not on the list."
+        },
+        {
+          "question": "What's the job of a legend?",
+          "options": ["It titles a fieldset", "It explains an error", "It labels one input", "It holds the submit button"],
+          "answer": 0,
+          "explain": "legend is the title of the fieldset box it lives in."
+        }
+      ],
+      "tryIt": {
+        "task": "Build a small pizza order: a select for size (Small, Medium, Large), a fieldset titled Toppings with three checkboxes, and a textarea for delivery notes.",
+        "html": "<form>\n  <label for=\"size\">Size</label>\n  <select id=\"size\" name=\"size\">\n    <option>Small</option>\n  </select>\n\n  <!-- add a fieldset with a legend here -->\n\n  <button>Order</button>\n</form>",
+        "css": "form { font-family: system-ui; display: grid; gap: 8px; max-width: 260px; }\nfieldset { border-radius: 8px; }"
+      },
+      "remember": "input for short, textarea for long, select for a list, fieldset to group, output for results.",
+      "related": ["html-forms-basics", "html-input-types", "html-input-attributes"]
+    },
+    {
+      "id": "html-input-types",
+      "title": "Every input type, live",
+      "covers": ["HTML Input Types"],
+      "level": "beginner",
+      "minutes": 12,
+      "day": 24,
+      "intro": "One tag, more than twenty shapes. Change an input's type and it becomes a date picker, a colour wheel, a slider or a checkbox. Picking the right type gives people the right keyboard on their phone and lets the browser check answers for free.",
+      "analogy": {
+        "icon": "🔌",
+        "title": "One socket, many appliances",
+        "text": "The socket on the wall is always the same, but plug in a fan, a kettle or a phone charger and you get a completely different thing. <input> is the socket. The type attribute decides which appliance you've plugged in."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "The type changes the phone keyboard too",
+          "html": "<div class='row'><div class='ph'><b>type=\"text\"</b><div class='kb'>q w e r t y<br>a s d f g h<br>z x c v b</div></div><div class='ph'><b>type=\"email\"</b><div class='kb'>q w e r t y<br>a s d f g h<br><span>@</span> <span>.</span> z x c</div></div><div class='ph'><b>type=\"tel\"</b><div class='kb big'>1 2 3<br>4 5 6<br>7 8 9<br>* 0 #</div></div><div class='ph'><b>type=\"url\"</b><div class='kb'>q w e r t y<br>a s d f g h<br><span>/</span> <span>.com</span> z x</div></div></div>",
+          "css": "body{margin:0;font:13px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.row{display:flex;gap:12px}.ph{width:120px;border:3px solid #333;border-radius:18px;padding:10px 8px;background:#fff;display:grid;gap:8px}.ph b{font:600 11px ui-monospace,monospace;color:#7c5cff;text-align:center}.kb{background:#eef;border-radius:8px;padding:8px 4px;text-align:center;font:12px/1.9 ui-monospace,monospace}.kb.big{font-size:15px;line-height:1.6}.kb span{background:#ffb547;border-radius:4px;padding:0 4px}",
+          "caption": "On phones, email shows @, tel shows a number pad, url shows / and .com.",
+          "height": 240
+        },
+        {
+          "kind": "example",
+          "heading": "Typing types: text, password, email, number, tel, url, search",
+          "html": "<label>text <input type=\"text\" value=\"Asha\"></label>\n<label>password <input type=\"password\" value=\"secret\"></label>\n<label>email <input type=\"email\" value=\"asha@example.com\"></label>\n<label>number <input type=\"number\" value=\"7\" min=\"1\" max=\"10\"></label>\n<label>tel <input type=\"tel\" value=\"98765 43210\"></label>\n<label>url <input type=\"url\" value=\"https://example.com\"></label>\n<label>search <input type=\"search\" value=\"mango lassi\"></label>",
+          "css": "body { font: 14px system-ui; display: grid; gap: 6px; }\nlabel { display: grid; grid-template-columns: 80px 1fr; align-items: center; font-family: ui-monospace, monospace; }\ninput { padding: 5px; font: 14px system-ui; }\ninput:invalid { border: 2px solid #ff6b8b; }",
+          "explain": "They all look like boxes, but each behaves differently: password hides letters, number gets up/down arrows, search gets a little clear button in some browsers. Try typing \"hello\" in the email box: it turns pink because it isn't a valid email.",
+          "notes": [
+            { "line": 2, "text": "Dots instead of letters" },
+            { "line": 3, "text": "Must contain an @ to be valid" },
+            { "line": 4, "text": "Only numbers, with arrows" }
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "Dates and times: date, time, datetime-local, month, week",
+          "html": "<label>date <input type=\"date\" value=\"2025-08-15\"></label>\n<label>time <input type=\"time\" value=\"09:30\"></label>\n<label>datetime-local <input type=\"datetime-local\" value=\"2025-08-15T09:30\"></label>\n<label>month <input type=\"month\" value=\"2025-08\"></label>\n<label>week <input type=\"week\" value=\"2025-W33\"></label>",
+          "css": "body { font: 14px system-ui; display: grid; gap: 6px; }\nlabel { display: grid; grid-template-columns: 130px 1fr; align-items: center; font-family: ui-monospace, monospace; }\ninput { padding: 5px; font: 14px system-ui; }",
+          "explain": "Click any of them to open the browser's own picker. Whatever the display looks like in your country, the value sent is always in one fixed format: year-month-day, 24-hour time.",
+          "notes": [
+            { "line": 1, "text": "value is always YYYY-MM-DD" },
+            { "line": 3, "text": "Date and time together, with a T between" },
+            { "line": 5, "text": "Week 33 of 2025" }
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "Choosing: checkbox, radio, range, color, file",
+          "html": "<label><input type=\"checkbox\" checked> Send me updates</label>\n\n<p>Tea or coffee?</p>\n<label><input type=\"radio\" name=\"drink\" checked> Tea</label>\n<label><input type=\"radio\" name=\"drink\"> Coffee</label>\n\n<label>Volume <input type=\"range\" min=\"0\" max=\"10\" value=\"6\"></label>\n<label>Colour <input type=\"color\" value=\"#7c5cff\"></label>\n<label>Photo <input type=\"file\" accept=\"image/*\"></label>",
+          "css": "body { font: 14px system-ui; display: grid; gap: 6px; justify-items: start; }\np { margin: 6px 0 0; font-weight: 700; }",
+          "js": "document.querySelectorAll('input').forEach((input) => {\n  input.addEventListener('change', () => {\n    const v = input.type === 'checkbox' || input.type === 'radio' ? input.checked : input.value;\n    console.log(input.type + ' is now:', v);\n  });\n});",
+          "explain": "Play with each one and watch the console. Checkboxes are independent: tick as many as you like. Radios with the same name are a team: picking one un-picks the others.",
+          "notes": [
+            { "line": 4, "text": "Same name = only one can be picked" },
+            { "line": 7, "text": "A slider between min and max" },
+            { "line": 9, "text": "accept limits which files show" }
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "Buttons and hidden: submit, reset, button, image, hidden",
+          "html": "<form id=\"f\">\n  <input name=\"city\" value=\"Mumbai\">\n  <input type=\"hidden\" name=\"source\" value=\"homepage\">\n  <input type=\"submit\" value=\"Send\">\n  <input type=\"reset\" value=\"Start over\">\n  <input type=\"button\" value=\"Just a button\" id=\"plain\">\n  <input type=\"image\" alt=\"Go\" width=\"32\" height=\"32\"\n    src=\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%2322c3a6'/%3E%3Cpath d='M12 9l9 7-9 7z' fill='white'/%3E%3C/svg%3E\">\n</form>",
+          "css": "form { font: 14px system-ui; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }\ninput { padding: 5px; }",
+          "js": "const f = document.querySelector('#f');\nf.addEventListener('submit', (e) => {\n  e.preventDefault();\n  console.log('Sent: ' + new URLSearchParams(new FormData(f)));\n});\nf.addEventListener('reset', () => console.log('Form reset to starting values'));\ndocument.querySelector('#plain').addEventListener('click', () => console.log('A plain button does nothing by itself'));",
+          "explain": "Edit the city, press Start over, then press Send or the green image button. Notice source=homepage is sent too, though you never saw it: that's the hidden input. The image button also sends the x and y of where you clicked on it.",
+          "notes": [
+            { "line": 3, "text": "Invisible, but still sent" },
+            { "line": 5, "text": "Puts every box back to its starting value" },
+            { "line": 7, "text": "A picture that works as a submit button" }
+          ]
+        },
+        {
+          "kind": "table",
+          "heading": "All the input types",
+          "columns": ["type", "Shows", "Sent value looks like"],
+          "rows": [
+            ["text", "a one-line box (the default)", "Asha"],
+            ["password", "a box that hides what you type", "secret"],
+            ["email", "a box that expects an email", "asha@example.com"],
+            ["number", "a box with up/down arrows", "7"],
+            ["tel", "a box with a phone number pad on mobile", "98765 43210"],
+            ["url", "a box that expects a web address", "https://example.com"],
+            ["search", "a search box, sometimes with a clear button", "mango lassi"],
+            ["date", "a calendar picker", "2025-08-15"],
+            ["time", "a time picker", "09:30"],
+            ["datetime-local", "date and time picker", "2025-08-15T09:30"],
+            ["month", "a month picker", "2025-08"],
+            ["week", "a week picker", "2025-W33"],
+            ["checkbox", "a tick box (on/off)", "on (or its value)"],
+            ["radio", "one choice from a group", "its value"],
+            ["range", "a slider", "6"],
+            ["color", "a colour picker", "#7c5cff"],
+            ["file", "a Choose file button", "the file itself"],
+            ["hidden", "nothing at all", "whatever you set"],
+            ["submit", "a button that sends the form", "nothing (unless it has a name)"],
+            ["reset", "a button that clears changes", "nothing"],
+            ["button", "a button that does nothing by itself", "nothing"],
+            ["image", "a picture that submits the form", "x and y of the click"]
+          ]
+        },
+        {
+          "kind": "note",
+          "tone": "tip",
+          "text": "Give every radio and checkbox a value, like value=\"tea\". Otherwise the server just receives drink=on and has no idea which one was picked."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "If you misspell a type, like type=\"emial\", the browser doesn't complain. It shrugs and gives you a plain text box. Browsers are very forgiving, which also means they never tell you about typos."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "<input type=\"radio\" name=\"size1\"> Small\n<input type=\"radio\" name=\"size2\"> Large",
+          "right": "<input type=\"radio\" name=\"size\" value=\"small\"> Small\n<input type=\"radio\" name=\"size\" value=\"large\"> Large",
+          "why": "Radios only work as a group when they share one name. Different names means you can pick both."
+        },
+        {
+          "wrong": "<input type=\"text\" name=\"phone\">",
+          "right": "<input type=\"tel\" name=\"phone\">",
+          "why": "type=\"tel\" opens a number pad on phones. It's a tiny change that makes typing much easier."
+        },
+        {
+          "wrong": "<input type=\"number\" name=\"pincode\">",
+          "right": "<input type=\"text\" name=\"pincode\" inputmode=\"numeric\">",
+          "why": "number is for amounts you might add up. PIN codes, card numbers and phone numbers aren't amounts (leading zeros vanish, arrows make no sense)."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Which type lets the user pick only ONE option from a group?",
+          "options": ["checkbox", "radio", "range", "select"],
+          "answer": 1,
+          "explain": "Radios that share a name form a group where only one can be picked. (select isn't an input type.)"
+        },
+        {
+          "question": "What value does this send if the user picks 15 August 2025?",
+          "code": "<input type=\"date\" name=\"trip\">",
+          "options": ["15/08/2025", "08/15/2025", "2025-08-15", "15 Aug 2025"],
+          "answer": 2,
+          "explain": "Dates are always sent as YYYY-MM-DD, whatever the picker shows."
+        },
+        {
+          "question": "Priya wants to send a tracking code with the form that users never see. Which type?",
+          "options": ["password", "hidden", "text with no label", "search"],
+          "answer": 1,
+          "explain": "type=\"hidden\" isn't shown on the page but is sent with the form. (It's still visible in the page source, so never hide secrets there.)"
+        }
+      ],
+      "tryIt": {
+        "task": "Build a birthday party RSVP: a date for the party, a time, a number of guests (1 to 5), a colour for your balloon, and radios for Veg or Non-veg.",
+        "html": "<form>\n  <label>Your name <input type=\"text\" name=\"name\"></label>\n  <!-- add the other inputs here -->\n  <button>RSVP</button>\n</form>",
+        "css": "form { font: 14px system-ui; display: grid; gap: 8px; max-width: 280px; }"
+      },
+      "remember": "One <input>, many types: pick the type that matches the answer.",
+      "related": ["html-input-attributes", "html-form-elements", "html-form-validation"]
+    },
+    {
+      "id": "html-input-attributes",
+      "title": "Input attributes and input form attributes",
+      "covers": ["HTML Input Attributes", "Input Form Attributes"],
+      "level": "beginner",
+      "minutes": 11,
+      "intro": "Attributes are the settings on an input: its starting value, a hint inside the box, a limit on length, whether it can be edited. A second family, the form* attributes, lets one button or input change how the form is sent, or belong to a form it isn't even inside.",
+      "analogy": {
+        "icon": "🎛️",
+        "title": "The settings on a ceiling fan regulator",
+        "text": "A fan is a fan, but its regulator decides the speed, the minimum and the maximum. Input attributes are the regulator: min, max, step, maxlength, readonly. They don't change what the input is, they change how it behaves."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "One input, many settings",
+          "html": "<div class='w'><div class='inp'>&lt;input</div><div class='list'><span class='a p'>type=\"number\"</span><span class='a t'>name=\"tickets\"</span><span class='a a2'>value=\"2\"</span><span class='a p'>min=\"1\" max=\"6\" step=\"1\"</span><span class='a t'>placeholder=\"How many?\"</span><span class='a k'>required</span><span class='a a2'>readonly / disabled</span></div><div class='inp'>&gt;</div><div class='side'><b>what</b> type, name<br><b>start</b> value, placeholder<br><b>limits</b> min, max, step<br><b>rules</b> required, pattern<br><b>locks</b> readonly, disabled</div></div>",
+          "css": "body{margin:0;font:13px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.w{display:flex;align-items:center;gap:8px}.inp{font:700 18px ui-monospace,monospace;color:#7c5cff}.list{display:grid;gap:5px}.a{font:12px ui-monospace,monospace;border-radius:8px;padding:5px 9px}.p{background:#e9e2ff}.t{background:#d6f7f0}.a2{background:#ffe7a8}.k{background:#ffd6df}.side{margin-left:18px;background:#fff;border-radius:12px;padding:10px 14px;line-height:1.9;box-shadow:0 2px 6px #0001}.side b{color:#7c5cff}",
+          "caption": "Attributes are settings written inside the opening tag.",
+          "height": 240
+        },
+        {
+          "kind": "example",
+          "heading": "value, placeholder, size, maxlength, min, max, step",
+          "html": "<label>Name <input value=\"Arjun\" size=\"10\"></label>\n<label>PIN <input placeholder=\"6 digits\" maxlength=\"6\"></label>\n<label>Age <input type=\"number\" min=\"5\" max=\"18\" value=\"12\"></label>\n<label>Price <input type=\"number\" step=\"0.5\" value=\"9.5\"></label>\n<label>Rating <input type=\"range\" min=\"0\" max=\"100\" step=\"25\"></label>\n<label>Emails <input type=\"email\" multiple placeholder=\"a@x.com, b@y.com\"></label>",
+          "css": "body { font: 14px system-ui; display: grid; gap: 8px; }\nlabel { display: grid; grid-template-columns: 70px auto; align-items: center; justify-content: start; }\ninput { padding: 5px; }",
+          "explain": "value is the real starting answer. placeholder is just a grey hint that vanishes when you type, and is never sent. Try typing a 7th digit in PIN, or arrowing Age past 18.",
+          "notes": [
+            { "line": 1, "text": "size = width in characters" },
+            { "line": 2, "text": "maxlength stops typing after 6" },
+            { "line": 4, "text": "step=\"0.5\" allows halves" },
+            { "line": 6, "text": "multiple allows a comma-separated list" }
+          ]
+        },
+        {
+          "kind": "compare",
+          "heading": "readonly vs disabled",
+          "left": { "label": "readonly", "code": "<input name=\"roll\" value=\"A-17\" readonly>", "note": "Can't be edited, but can be focused, copied, and IS sent with the form. Use it for values the user should see but not change." },
+          "right": { "label": "disabled", "code": "<input name=\"roll\" value=\"A-17\" disabled>", "note": "Greyed out, can't be focused, and is NOT sent. Use it for options that don't apply right now." }
+        },
+        {
+          "kind": "example",
+          "heading": "See the difference for yourself",
+          "html": "<form id=\"f\">\n  <label>Roll no <input name=\"roll\" value=\"A-17\" readonly></label>\n  <label>House <input name=\"house\" value=\"Blue\" disabled></label>\n  <label>Name <input name=\"name\" value=\"Kabir\" autofocus autocomplete=\"name\"></label>\n  <button>Send</button>\n</form>",
+          "css": "form { font: 14px system-ui; display: grid; gap: 8px; max-width: 260px; }\ninput { padding: 5px; }",
+          "js": "const f = document.querySelector('#f');\nf.addEventListener('submit', (e) => {\n  e.preventDefault();\n  console.log('Sent: ' + new URLSearchParams(new FormData(f)));\n});",
+          "explain": "Press Send: roll and name arrive, house doesn't, because disabled inputs are skipped. autofocus put the cursor in Name as soon as the page loaded, and autocomplete=\"name\" tells the browser which saved answer to suggest.",
+          "notes": [
+            { "line": 2, "text": "readonly: locked but sent" },
+            { "line": 3, "text": "disabled: locked and NOT sent" },
+            { "line": 4, "text": "autofocus: cursor starts here" }
+          ]
+        },
+        {
+          "kind": "text",
+          "heading": "Input form attributes: buttons that change the rules",
+          "body": "Sometimes one form needs two buttons that do different things. An email draft might have Send and Save draft. The form attributes on a submit button override the form's own settings, just for that button: `formaction`, `formmethod`, `formenctype`, `formtarget` and `formnovalidate`.\n\nAnd the `form` attribute lets an input belong to a form even when it sits somewhere else on the page. Give the form an id, then write `form=\"that-id\"` on the input."
+        },
+        {
+          "kind": "example",
+          "heading": "Two buttons, two destinations, one input outside",
+          "html": "<form id=\"mail\" action=\"/send\" method=\"post\">\n  <input name=\"to\" type=\"email\" required placeholder=\"To\">\n  <button>Send</button>\n  <button formaction=\"/drafts\" formnovalidate>Save draft</button>\n  <button formaction=\"/preview\" formmethod=\"get\" formtarget=\"_blank\">Preview</button>\n</form>\n\n<p>Way down the page...</p>\n<input name=\"subject\" form=\"mail\" value=\"Picnic on Sunday\">",
+          "css": "body { font: 14px system-ui; }\ninput, button { padding: 6px; margin: 3px; }\np { color: #888; }",
+          "js": "const f = document.querySelector('#mail');\nf.addEventListener('submit', (e) => {\n  e.preventDefault();\n  const b = e.submitter;\n  console.log(b.textContent + ' -> ' + b.formAction + ' via ' + b.formMethod.toUpperCase());\n  console.log('  data: ' + new URLSearchParams(new FormData(f, b)));\n});",
+          "explain": "Click each button with the To box empty. Send is blocked by required. Save draft goes through anyway (formnovalidate) and to a different URL. Notice subject is sent every time, even though it lives outside the form.",
+          "notes": [
+            { "line": 4, "text": "Different URL, and skip the checks" },
+            { "line": 5, "text": "Different URL, method and target" },
+            { "line": 9, "text": "form=\"mail\" joins the form from outside" }
+          ]
+        },
+        {
+          "kind": "table",
+          "heading": "Input attributes reference",
+          "columns": ["Attribute", "What it does"],
+          "rows": [
+            ["value", "the starting answer (sent if unchanged)"],
+            ["placeholder", "a grey hint shown while empty, never sent"],
+            ["readonly", "can't edit, but focusable and sent"],
+            ["disabled", "can't edit or focus, not sent"],
+            ["size", "visible width in characters"],
+            ["maxlength / minlength", "most / fewest characters allowed"],
+            ["min / max", "smallest / largest number or date"],
+            ["step", "allowed jumps, e.g. 5 or 0.01 (step=\"any\" for no limit)"],
+            ["multiple", "allow several emails or files"],
+            ["pattern", "a regular expression the text must match"],
+            ["required", "can't submit while empty"],
+            ["autofocus", "cursor starts here when the page loads"],
+            ["autocomplete", "which saved answer to suggest (name, email, off...)"],
+            ["list", "the id of a datalist with suggestions"],
+            ["height / width", "size of an image-type input"],
+            ["form", "the id of the form this input belongs to"],
+            ["formaction", "on a submit button: send to this URL instead"],
+            ["formmethod", "on a submit button: use this method instead"],
+            ["formenctype", "on a submit button: pack the data this way instead"],
+            ["formtarget", "on a submit button: open the reply here instead"],
+            ["formnovalidate", "on a submit button: skip validation for this button"]
+          ]
+        },
+        {
+          "kind": "note",
+          "tone": "warn",
+          "text": "A placeholder is not a label. It disappears the moment someone types, so they forget what the box was for, and many screen readers skip it. Always keep a real label and use the placeholder only for an example, like \"e.g. 411001\"."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "<input placeholder=\"Email\">",
+          "right": "<label for=\"em\">Email</label>\n<input id=\"em\" placeholder=\"e.g. meera@example.com\">",
+          "why": "Placeholders vanish while typing and aren't reliable labels. Use both: a label for the name, a placeholder for an example."
+        },
+        {
+          "wrong": "<input name=\"total\" value=\"450\" disabled>",
+          "right": "<input name=\"total\" value=\"450\" readonly>",
+          "why": "If you want a locked value to still reach the server, it must be readonly. Disabled values are left out."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Which locked input is still sent with the form?",
+          "options": ["disabled", "readonly", "hidden by CSS display:none and disabled", "Neither"],
+          "answer": 1,
+          "explain": "readonly inputs are sent. disabled ones are skipped."
+        },
+        {
+          "question": "What does formnovalidate on a button do?",
+          "options": ["Removes the button's validation styles", "Submits with that button without running the browser's checks", "Makes the whole form invalid", "Disables the button"],
+          "answer": 1,
+          "explain": "It skips validation, but only when that particular button is used. Perfect for Save draft."
+        },
+        {
+          "question": "An input sits outside any form. How do you make it part of the form with id=\"order\"?",
+          "options": ["formaction=\"order\"", "form=\"order\"", "name=\"order\"", "list=\"order\""],
+          "answer": 1,
+          "explain": "The form attribute takes the id of the form the input should belong to."
+        }
+      ],
+      "tryIt": {
+        "task": "Make the Tickets box accept only 1 to 6, add a readonly Price box showing 250, and add a second button Save for later that sends to /later without checking required.",
+        "html": "<form id=\"f\" action=\"/book\">\n  <label>Name <input name=\"name\" required></label>\n  <label>Tickets <input name=\"tickets\" type=\"number\"></label>\n  <button>Book</button>\n</form>",
+        "css": "form { font: 14px system-ui; display: grid; gap: 8px; max-width: 260px; }",
+        "js": "const f = document.querySelector('#f');\nf.addEventListener('submit', (e) => {\n  e.preventDefault();\n  console.log(e.submitter.formAction, '' + new URLSearchParams(new FormData(f)));\n});"
+      },
+      "remember": "Attributes are an input's settings; form* attributes let one button change the form's rules.",
+      "related": ["html-input-types", "html-form-validation", "html-forms-basics"]
+    },
+    {
+      "id": "html-form-validation",
+      "title": "Form validation: catching mistakes early",
+      "covers": ["HTML Form Validation"],
+      "level": "intermediate",
+      "minutes": 12,
+      "day": 24,
+      "intro": "Validation means checking answers before they're sent: is the box filled, is the email real-looking, is the age a number between 5 and 18? HTML does most of this for free with a few attributes, CSS can colour boxes red or green, and JavaScript can add your own rules.",
+      "analogy": {
+        "icon": "🛂",
+        "title": "The ticket checker at the gate",
+        "text": "Before you enter the stadium, a checker glances at your ticket: right date, right gate, not torn. It saves you a long walk to the wrong seat. Browser validation is that friendly checker. But the stadium still scans every ticket inside, because some people sneak past. That inner scan is the server, which must always check too."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "Three layers of checking",
+          "html": "<div class='w'><div class='l a'><b>1. HTML attributes</b><span>required · type=\"email\" · min · max · minlength · pattern</span><small>free, no code</small></div><div class='ar'>▼</div><div class='l b'><b>2. CSS states</b><span>:valid · :invalid · :user-invalid</span><small>show red or green</small></div><div class='ar'>▼</div><div class='l c'><b>3. JavaScript</b><span>checkValidity() · validity · setCustomValidity()</span><small>your own rules and messages</small></div><div class='srv'>🛡️ and the server checks again, always</div></div>",
+          "css": "body{margin:0;font:13px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.w{display:grid;justify-items:center;gap:4px}.l{width:360px;border-radius:12px;padding:8px 14px;display:grid;gap:3px}.l span{font:12px ui-monospace,monospace}.l small{color:#555}.a{background:#e9e2ff}.b{background:#d6f7f0}.c{background:#ffe7a8}.ar{color:#7c5cff}.srv{margin-top:8px;background:#ffd6df;border-radius:10px;padding:6px 12px;font-weight:600}",
+          "caption": "Browser checks help the user. Server checks protect you.",
+          "height": 280
+        },
+        {
+          "kind": "example",
+          "heading": "Built-in rules with red and green boxes",
+          "html": "<form id=\"f\">\n  <label>Name <input name=\"name\" required minlength=\"2\"></label>\n  <label>Email <input name=\"email\" type=\"email\" required></label>\n  <label>Age <input name=\"age\" type=\"number\" min=\"5\" max=\"18\"></label>\n  <label>PIN code\n    <input name=\"pin\" pattern=\"[0-9]{6}\" title=\"Six digits, like 411001\">\n  </label>\n  <button type=\"button\" id=\"check\">Check my answers</button>\n</form>",
+          "css": "form { font: 14px system-ui; display: grid; gap: 8px; max-width: 260px; }\nlabel { display: grid; gap: 2px; }\ninput { padding: 6px; border: 2px solid #ccc; border-radius: 6px; }\ninput:user-invalid { border-color: #ff6b8b; background: #fff0f3; }\ninput:valid { border-color: #22c3a6; }",
+          "js": "const f = document.querySelector('#f');\ndocument.querySelector('#check').addEventListener('click', () => {\n  const ok = f.reportValidity(); // shows the browser's bubble\n  console.log(ok ? 'All good, ready to send!' : 'Something needs fixing');\n});",
+          "explain": "Type in a box and leave it: wrong answers turn pink, right ones teal. :user-invalid waits until the person has interacted, so the form doesn't shout at them before they start. Press the button to see the browser's own message bubble.",
+          "notes": [
+            { "line": 2, "text": "Must be filled, at least 2 letters" },
+            { "line": 3, "text": "Must look like an email" },
+            { "line": 4, "text": "Must be 5 to 18 if filled" },
+            { "line": 6, "text": "Exactly six digits; title explains the rule" }
+          ]
+        },
+        {
+          "kind": "table",
+          "heading": "Validation attributes",
+          "columns": ["Attribute", "Rule", "Example"],
+          "rows": [
+            ["required", "can't be empty", "<input required>"],
+            ["type", "email, url, number, date must be the right shape", "type=\"email\""],
+            ["min / max", "number or date range", "min=\"1\" max=\"10\""],
+            ["step", "only these jumps are valid", "step=\"5\""],
+            ["minlength / maxlength", "length of the text", "minlength=\"8\""],
+            ["pattern", "text must match a regular expression", "pattern=\"[A-Z]{3}\""],
+            ["title", "extra hint shown with a pattern error", "title=\"3 capital letters\""],
+            ["novalidate (on form)", "turn the browser checks off", "<form novalidate>"]
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "Asking an input what's wrong",
+          "html": "<input id=\"age\" type=\"number\" min=\"5\" max=\"18\" required value=\"25\">\n<button id=\"why\">What's wrong?</button>",
+          "css": "body { font: 14px system-ui; }\ninput { padding: 6px; width: 80px; }",
+          "js": "const age = document.querySelector('#age');\ndocument.querySelector('#why').addEventListener('click', () => {\n  const v = age.validity;\n  console.log('valid?', v.valid);\n  console.log('empty (valueMissing)?', v.valueMissing);\n  console.log('too small (rangeUnderflow)?', v.rangeUnderflow);\n  console.log('too big (rangeOverflow)?', v.rangeOverflow);\n  console.log('message:', age.validationMessage);\n});",
+          "explain": "Every input carries a validity report card. Try 25, then 3, then empty it and press the button each time. validationMessage is the sentence the browser would show, in the user's own language."
+        },
+        {
+          "kind": "example",
+          "heading": "Your own rule: passwords must match",
+          "html": "<form id=\"f\">\n  <label>Password <input id=\"p1\" type=\"password\" minlength=\"6\" required></label>\n  <label>Again <input id=\"p2\" type=\"password\" required></label>\n  <button>Create account</button>\n</form>",
+          "css": "form { font: 14px system-ui; display: grid; gap: 8px; max-width: 240px; }\ninput { padding: 6px; }\ninput:user-invalid { outline: 2px solid #ff6b8b; }",
+          "js": "const p1 = document.querySelector('#p1');\nconst p2 = document.querySelector('#p2');\nfunction compare() {\n  p2.setCustomValidity(p1.value === p2.value ? '' : 'The passwords do not match yet');\n}\np1.addEventListener('input', compare);\np2.addEventListener('input', compare);\ndocument.querySelector('#f').addEventListener('submit', (e) => {\n  e.preventDefault();\n  console.log('Passwords match. Account created (pretend)!');\n});",
+          "explain": "setCustomValidity('some message') marks the input as invalid with your message. Passing an empty string '' marks it valid again. Forget to clear it and the box stays invalid forever.",
+          "notes": [
+            { "line": 3, "text": "This box gets the custom rule" }
+          ]
+        },
+        {
+          "kind": "steps",
+          "heading": "What the browser does on submit",
+          "items": [
+            { "label": "Checks every input's rules", "detail": "Skipped entirely if the form has novalidate or the button has formnovalidate." },
+            { "label": "Finds the first problem", "detail": "Scrolls to it and puts the cursor in it." },
+            { "label": "Shows a bubble message", "detail": "Your setCustomValidity message, or the browser's own." },
+            { "label": "Refuses to send", "detail": "No submit event fires until every input is valid." }
+          ]
+        },
+        {
+          "kind": "note",
+          "tone": "warn",
+          "text": "Browser validation is a convenience, not a lock. Anyone can open DevTools, delete required, and submit. Your server must check every answer again before trusting it."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "The pattern attribute uses regular expressions, a mini-language that looks like a cat walked across the keyboard: [A-Z]{2}[0-9]{2}. It's powerful once you can read it, and everyone googles it anyway."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "input:invalid { border-color: red; }",
+          "right": "input:user-invalid { border-color: red; }",
+          "why": ":invalid matches empty required boxes the moment the page loads, so the form starts covered in red. :user-invalid waits until the user has touched the box."
+        },
+        {
+          "wrong": "p2.setCustomValidity('No match');",
+          "right": "p2.setCustomValidity(p1.value === p2.value ? '' : 'No match');",
+          "why": "A custom error sticks until you clear it with an empty string. Always set '' when the answer becomes right."
+        },
+        {
+          "wrong": "<input pattern=\"[0-9]{6}\">",
+          "right": "<input pattern=\"[0-9]{6}\" title=\"Six digits, like 411001\">",
+          "why": "Without a title, the error just says \"match the requested format\" and nobody knows what format that is."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Which attribute stops a form being sent while a box is empty?",
+          "options": ["placeholder", "required", "readonly", "pattern"],
+          "answer": 1,
+          "explain": "required means the box must have something in it."
+        },
+        {
+          "question": "Why must the server validate too?",
+          "options": ["Browsers are slow", "Users can easily switch off or bypass browser checks", "HTML validation doesn't work on phones", "It doesn't need to"],
+          "answer": 1,
+          "explain": "Browser checks are helpful hints. Anyone can bypass them, so the server must check again."
+        },
+        {
+          "question": "What does this do?",
+          "code": "input.setCustomValidity('');",
+          "options": ["Shows an empty error bubble", "Marks the input as valid again", "Clears what the user typed", "Removes the required attribute"],
+          "answer": 1,
+          "explain": "An empty message means \"no custom problem\", so the input is valid as far as your rule is concerned."
+        }
+      ],
+      "tryIt": {
+        "task": "Add validation: username must be required and 3 to 12 characters, the email must be an email, and the team code must be 2 capital letters then 2 digits (like MI07). Add a title that explains the code.",
+        "html": "<form id=\"f\">\n  <label>Username <input name=\"user\"></label>\n  <label>Email <input name=\"email\"></label>\n  <label>Team code <input name=\"team\"></label>\n  <button>Join team</button>\n</form>",
+        "css": "form { font: 14px system-ui; display: grid; gap: 8px; max-width: 240px; }\ninput { padding: 6px; border: 2px solid #ccc; }\ninput:user-invalid { border-color: #ff6b8b; }\ninput:user-valid { border-color: #22c3a6; }",
+        "js": "document.querySelector('#f').addEventListener('submit', (e) => {\n  e.preventDefault();\n  console.log('All valid, joining!');\n});"
+      },
+      "remember": "HTML checks for free, CSS shows it, JavaScript adds rules, and the server always checks again.",
+      "related": ["html-input-attributes", "html-advanced-forms", "html-forms-basics"]
+    },
+    {
+      "id": "html-progress-meter",
+      "title": "Progress and meter bars",
+      "covers": ["HTML Progress and Meter"],
+      "level": "beginner",
+      "minutes": 7,
+      "intro": "Two little bars with two different jobs. <progress> shows how far a task has got: a download, a quiz, a form with five steps. <meter> shows a measurement inside a known range: battery level, disk space, a test score. Both need zero JavaScript to draw.",
+      "analogy": {
+        "icon": "🔋",
+        "title": "A loading bar vs a fuel gauge",
+        "text": "When a game loads, the bar crawls from empty to full and then it's done: that's progress. A scooter's fuel gauge isn't heading anywhere, it just tells you how much is in the tank, and turns red when it's low: that's a meter."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "Moving forward vs measuring",
+          "html": "<div class='w'><div class='card'><b>&lt;progress&gt;</b><div class='bar'><i style='width:65%'></i></div><small>Downloading... 65%</small><em>a task moving towards done</em></div><div class='card'><b>&lt;meter&gt;</b><div class='zones'><span class='r'>low</span><span class='y'>medium</span><span class='g'>high</span></div><div class='bar'><i class='m' style='width:80%'></i></div><small>Battery 80%</small><em>a value in a range, with good and bad zones</em></div></div>",
+          "css": "body{margin:0;font:13px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.w{display:flex;gap:16px}.card{width:220px;background:#fff;border-radius:14px;padding:14px;display:grid;gap:8px;box-shadow:0 2px 6px #0001}.card b{font:600 13px ui-monospace,monospace;color:#7c5cff}.bar{height:16px;background:#eee;border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:#7c5cff}.bar i.m{background:#22c3a6}.zones{display:flex;font-size:10px}.zones span{flex:1;text-align:center;padding:2px;color:#333}.r{background:#ffd6df}.y{background:#ffe7a8}.g{background:#d6f7f0}em{color:#666;font-size:12px}",
+          "caption": "progress: how far along. meter: how much, and is that good?",
+          "height": 230
+        },
+        {
+          "kind": "example",
+          "heading": "Progress bars",
+          "html": "<label for=\"dl\">Downloading song</label>\n<progress id=\"dl\" value=\"65\" max=\"100\">65%</progress>\n\n<label for=\"quiz\">Quiz: question 3 of 5</label>\n<progress id=\"quiz\" value=\"3\" max=\"5\"></progress>\n\n<label for=\"wait\">Connecting...</label>\n<progress id=\"wait\"></progress>",
+          "css": "body { font: 14px system-ui; display: grid; gap: 4px; max-width: 260px; }\nprogress { width: 100%; height: 16px; margin-bottom: 10px; }",
+          "explain": "value is how much is done, max is the total (1 if you leave it out). Leave value off completely and you get an \"indeterminate\" bar that animates back and forth: we're working, but don't know how long it'll take.",
+          "notes": [
+            { "line": 2, "text": "Text inside shows only in very old browsers" },
+            { "line": 5, "text": "3 out of 5 = 60% full" },
+            { "line": 8, "text": "No value: busy, time unknown" }
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "Moving a progress bar with JavaScript",
+          "html": "<progress id=\"bar\" value=\"0\" max=\"100\"></progress>\n<span id=\"pct\">0%</span>\n<button id=\"go\">Start download</button>",
+          "css": "body { font: 14px system-ui; }\nprogress { width: 200px; height: 18px; vertical-align: middle; }",
+          "js": "const bar = document.querySelector('#bar');\nconst pct = document.querySelector('#pct');\ndocument.querySelector('#go').addEventListener('click', () => {\n  bar.value = 0;\n  const timer = setInterval(() => {\n    bar.value += 5;\n    pct.textContent = bar.value + '%';\n    if (bar.value >= bar.max) {\n      clearInterval(timer);\n      console.log('Download finished!');\n    }\n  }, 100);\n});",
+          "explain": "There's no real download here; a timer adds 5 every tenth of a second so you can watch the bar fill."
+        },
+        {
+          "kind": "example",
+          "heading": "Meters with good and bad zones",
+          "html": "<p>Battery\n  <meter min=\"0\" max=\"100\" low=\"20\" high=\"80\" optimum=\"100\" value=\"90\">90%</meter></p>\n<p>Battery\n  <meter min=\"0\" max=\"100\" low=\"20\" high=\"80\" optimum=\"100\" value=\"50\">50%</meter></p>\n<p>Battery\n  <meter min=\"0\" max=\"100\" low=\"20\" high=\"80\" optimum=\"100\" value=\"10\">10%</meter></p>\n<p>Disk used\n  <meter min=\"0\" max=\"100\" low=\"60\" high=\"90\" optimum=\"0\" value=\"95\">95%</meter></p>",
+          "css": "body { font: 14px system-ui; }\nmeter { width: 180px; height: 18px; vertical-align: middle; }",
+          "explain": "low and high split the range into three zones. optimum says which zone is good. For a battery, high is good (optimum=100), so 90 is green, 50 yellow, 10 red. For disk space, empty is good (optimum=0), so 95 used turns red.",
+          "notes": [
+            { "line": 2, "text": "High battery = green" },
+            { "line": 6, "text": "Low battery = red" },
+            { "line": 8, "text": "optimum=0: here, less is better" }
+          ]
+        },
+        {
+          "kind": "table",
+          "heading": "Attributes",
+          "columns": ["Element", "Attribute", "Meaning"],
+          "rows": [
+            ["progress", "value", "how much is done (leave out for indeterminate)"],
+            ["progress", "max", "the total amount of work (default 1)"],
+            ["meter", "value", "the measurement (required)"],
+            ["meter", "min / max", "the ends of the range (default 0 and 1)"],
+            ["meter", "low / high", "where the low and high zones start"],
+            ["meter", "optimum", "the best value; decides which zone is green"]
+          ]
+        },
+        {
+          "kind": "compare",
+          "heading": "Which one?",
+          "left": { "label": "progress", "code": "<progress value=\"40\" max=\"100\"></progress>", "note": "Uploading, loading, steps completed. It's heading to 100% and then disappears." },
+          "right": { "label": "meter", "code": "<meter value=\"7\" min=\"0\" max=\"10\"></meter>", "note": "Scores, ratings, storage, temperature. A value that just is, with no finish line." }
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "Fun test: if the number could go down and that's normal (battery, signal, marks), it's a meter. If going down would be very weird (a download un-downloading), it's progress."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "<p>Exam score</p>\n<progress value=\"72\" max=\"100\"></progress>",
+          "right": "<p>Exam score</p>\n<meter value=\"72\" min=\"0\" max=\"100\" low=\"35\" optimum=\"100\"></meter>",
+          "why": "A score isn't a task moving forward, it's a measurement. Use meter, and it can even turn red below the pass mark."
+        },
+        {
+          "wrong": "<progress value=\"3\"></progress>",
+          "right": "<progress value=\"3\" max=\"5\"></progress>",
+          "why": "max defaults to 1, so value 3 is just a full bar. Set max to the total."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Which element for \"Wi-Fi signal strength\"?",
+          "options": ["<progress>", "<meter>", "<output>", "<range>"],
+          "answer": 1,
+          "explain": "Signal strength is a measurement in a range, not a task in progress."
+        },
+        {
+          "question": "How do you show \"busy, but we don't know how long\"?",
+          "options": ["<progress value=\"0\">", "<progress> with no value", "<meter value=\"50\">", "<progress max=\"0\">"],
+          "answer": 1,
+          "explain": "A progress with no value is indeterminate and animates to show work is happening."
+        }
+      ],
+      "tryIt": {
+        "task": "Show a reading challenge: Meera has read 12 of 20 books (progress). Then show her phone storage, 45 GB used of 64 GB, as a meter that goes red above 56.",
+        "html": "<p>Books read</p>\n<progress></progress>\n\n<p>Phone storage</p>\n<meter></meter>",
+        "css": "body { font: 14px system-ui; }\nprogress, meter { width: 220px; height: 18px; }"
+      },
+      "remember": "progress = how far a task has got; meter = how much, and whether that's good.",
+      "related": ["html-form-elements", "html-input-types"]
+    },
+    {
+      "id": "html-advanced-forms",
+      "title": "Advanced forms: JavaScript, FormData and smart inputs",
+      "covers": ["Advanced Forms"],
+      "level": "advanced",
+      "minutes": 14,
+      "intro": "Most modern forms never leave the page. JavaScript catches the submit, gathers every answer with FormData, sends it in the background, shows a spinner, and then a thank-you message. Add the right keyboard hints and autofill tokens and the form feels like an app.",
+      "analogy": {
+        "icon": "🍽️",
+        "title": "Ordering at a restaurant table vs at the counter",
+        "text": "A classic form is walking up to the counter: you hand over your order and wait there for the reply page. A JavaScript form is a waiter at your table: they take the order, walk off to the kitchen, and you keep chatting until the food arrives. Same order, no getting up."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "The life of a JavaScript form",
+          "html": "<div class='w'><div class='s a'>submit<br><small>user presses Send</small></div><span>▶</span><div class='s b'>preventDefault()<br><small>stay on the page</small></div><span>▶</span><div class='s c'>new FormData(form)<br><small>collect answers</small></div><span>▶</span><div class='s d'>fetch(...)<br><small>send in background<br>fieldset disabled</small></div><span>▶</span><div class='s e'>✅ Thanks!<br><small>show the result</small></div></div>",
+          "css": "body{margin:0;font:12px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.w{display:flex;align-items:center;gap:6px}.w>span{color:#7c5cff;font-size:18px}.s{border-radius:12px;padding:10px;min-width:96px;text-align:center;font:600 12px ui-monospace,monospace}.s small{font:11px system-ui;color:#444}.a{background:#e9e2ff}.b{background:#ffe7a8}.c{background:#d6f7f0}.d{background:#e8f0ff}.e{background:#ffd6df}",
+          "caption": "Catch it, collect it, send it, show it. The page never reloads.",
+          "height": 200
+        },
+        {
+          "kind": "example",
+          "heading": "FormData and form.elements",
+          "html": "<form id=\"f\">\n  <input name=\"name\" value=\"Priya\">\n  <select name=\"house\">\n    <option>Red</option>\n    <option selected>Green</option>\n  </select>\n  <label><input type=\"checkbox\" name=\"sports\" value=\"chess\" checked> Chess</label>\n  <label><input type=\"checkbox\" name=\"sports\" value=\"kabaddi\" checked> Kabaddi</label>\n  <button>Save</button>\n</form>",
+          "css": "form { font: 14px system-ui; display: grid; gap: 6px; max-width: 220px; }",
+          "js": "const f = document.querySelector('#f');\nf.addEventListener('submit', (e) => {\n  e.preventDefault();\n  const data = new FormData(f);\n  console.log('name:', data.get('name'));\n  console.log('all sports:', data.getAll('sports'));\n  console.log('as an object:', Object.fromEntries(data));\n  console.log('by name:', f.elements.house.value);\n});",
+          "explain": "FormData reads every named control exactly like a real submit would. get() returns one value, getAll() returns every value for a name (two checkboxes share sports). Object.fromEntries keeps only the last value per name, so use getAll for multi-pick fields. form.elements lets you grab any control by its name.",
+          "notes": [
+            { "line": 7, "text": "Two checkboxes with the same name..." },
+            { "line": 8, "text": "...so use getAll('sports')" }
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "Sending in the background, with a loading state",
+          "html": "<form id=\"f\">\n  <fieldset id=\"box\">\n    <label>Email <input name=\"email\" type=\"email\" required value=\"ravi@example.com\"></label>\n    <button id=\"send\">Subscribe</button>\n  </fieldset>\n  <p id=\"msg\" role=\"status\"></p>\n</form>",
+          "css": "form { font: 14px system-ui; max-width: 280px; }\nfieldset { border: 0; padding: 0; display: grid; gap: 6px; }\nfieldset:disabled { opacity: 0.5; }\n#msg { font-weight: 700; color: #129b84; }",
+          "js": "// A pretend server so this works offline: replies after 1.5 seconds\nconst fakeFetch = (data) => new Promise((ok) =>\n  setTimeout(() => ok({ ok: true, email: data.get('email') }), 1500));\n\nconst f = document.querySelector('#f');\nconst box = document.querySelector('#box');\nconst msg = document.querySelector('#msg');\nf.addEventListener('submit', async (e) => {\n  e.preventDefault();\n  box.disabled = true; // lock every input at once\n  msg.textContent = 'Sending...';\n  const reply = await fakeFetch(new FormData(f));\n  msg.textContent = 'Subscribed ' + reply.email + '!';\n  box.disabled = false;\n  f.reset();\n});",
+          "explain": "In real life you'd write fetch('/subscribe', { method: 'POST', body: new FormData(f) }). Here a fake fetch waits 1.5 seconds so you can see the loading state. Disabling the fieldset locks every control inside it at once, so nobody double-clicks Subscribe. role=\"status\" makes screen readers announce the message.",
+          "notes": [
+            { "line": 2, "text": "Disable this one box to lock everything" },
+            { "line": 6, "text": "role=\"status\" is read out when it changes" }
+          ]
+        },
+        {
+          "kind": "table",
+          "heading": "Form events",
+          "columns": ["Event", "Fires when", "Good for"],
+          "rows": [
+            ["input", "every keystroke or change", "live character counts, live previews"],
+            ["change", "the user finishes changing (leaves the box, picks an option)", "saving a setting"],
+            ["submit", "the form is about to be sent (after validation passes)", "sending with JavaScript"],
+            ["reset", "the form is reset", "clearing your own messages"],
+            ["invalid", "an input fails validation on submit", "custom error displays"],
+            ["focus / blur", "a control gains / loses the cursor", "showing help text"]
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "Smart keyboards and autofill",
+          "html": "<form autocomplete=\"on\">\n  <label>Full name <input name=\"n\" autocomplete=\"name\"></label>\n  <label>Email <input name=\"e\" type=\"email\" autocomplete=\"email\"></label>\n  <label>OTP <input name=\"otp\" inputmode=\"numeric\" autocomplete=\"one-time-code\" maxlength=\"6\"></label>\n  <label>PIN code <input name=\"pin\" inputmode=\"numeric\" autocomplete=\"postal-code\"></label>\n  <label>Search <input name=\"q\" type=\"search\" enterkeyhint=\"search\"></label>\n  <label>New password <input name=\"pw\" type=\"password\" autocomplete=\"new-password\"></label>\n</form>",
+          "css": "form { font: 14px system-ui; display: grid; gap: 6px; max-width: 280px; }\nlabel { display: grid; }\ninput { padding: 6px; }",
+          "explain": "inputmode picks the phone keyboard without changing the type (numeric for OTPs and PIN codes). autocomplete tokens tell the browser and password manager exactly what each box is: one-time-code even lets phones paste the code from an SMS. enterkeyhint changes the label on the keyboard's Enter key.",
+          "notes": [
+            { "line": 4, "text": "Number pad + SMS code autofill" },
+            { "line": 6, "text": "Enter key says Search" },
+            { "line": 7, "text": "Password manager offers a strong password" }
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "Adding fields on the fly",
+          "html": "<form id=\"f\">\n  <div id=\"list\">\n    <input name=\"friend\" placeholder=\"Friend 1\">\n  </div>\n  <button type=\"button\" id=\"add\">+ Add a friend</button>\n  <button>Invite</button>\n</form>",
+          "css": "form { font: 14px system-ui; }\n#list { display: grid; gap: 4px; max-width: 200px; margin-bottom: 6px; }\ninput { padding: 5px; }",
+          "js": "const list = document.querySelector('#list');\ndocument.querySelector('#add').addEventListener('click', () => {\n  const n = list.children.length + 1;\n  const input = document.createElement('input');\n  input.name = 'friend';\n  input.placeholder = 'Friend ' + n;\n  list.append(input);\n  input.focus();\n});\ndocument.querySelector('#f').addEventListener('submit', (e) => {\n  e.preventDefault();\n  console.log('Inviting:', new FormData(e.target).getAll('friend'));\n});",
+          "explain": "New inputs join the form as soon as they're added, and FormData picks them up automatically. Notice the add button has type=\"button\" so it doesn't submit."
+        },
+        {
+          "kind": "note",
+          "tone": "tip",
+          "text": "Prefer form.requestSubmit() over form.submit() when you trigger sending from code. requestSubmit runs validation and fires the submit event, exactly like a real click. submit() skips both."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "autocomplete=\"one-time-code\" is why your phone sometimes offers \"From Messages: 482913\" right above the keyboard. One attribute, and nobody has to squint at an SMS again."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "button.addEventListener('click', send);",
+          "right": "form.addEventListener('submit', send);",
+          "why": "Listen for submit on the form, not click on the button. submit also fires when someone presses Enter, and only after validation passes."
+        },
+        {
+          "wrong": "Object.fromEntries(new FormData(form)).sports",
+          "right": "new FormData(form).getAll('sports')",
+          "why": "Object.fromEntries keeps only the last value for a repeated name, so ticked checkboxes go missing."
+        },
+        {
+          "wrong": "form.submit();",
+          "right": "form.requestSubmit();",
+          "why": "submit() skips validation and your submit listener. requestSubmit() behaves like a real button press."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Which method returns every value for a repeated name in FormData?",
+          "options": ["get()", "getAll()", "values()", "entries()"],
+          "answer": 1,
+          "explain": "getAll('name') returns an array of every value with that name."
+        },
+        {
+          "question": "Why disable the fieldset while sending?",
+          "options": ["It looks nicer", "It stops double submits and edits while waiting, with one line", "FormData needs it", "It speeds up fetch"],
+          "answer": 1,
+          "explain": "A disabled fieldset locks every control inside it, so the user can't press Send twice. (Read the FormData before you disable it, because disabled inputs aren't collected.)"
+        },
+        {
+          "question": "What does inputmode=\"numeric\" do?",
+          "options": ["Only allows numbers to be submitted", "Shows a number keyboard on phones without changing the type", "Turns the input into type=number", "Adds up/down arrows"],
+          "answer": 1,
+          "explain": "inputmode is just a keyboard hint. It doesn't validate or change the type."
+        }
+      ],
+      "tryIt": {
+        "task": "Make the feedback form send with the fake server: disable the fieldset while waiting, show \"Thanks, <name>!\" afterwards, and add a live character counter under the textarea using the input event.",
+        "html": "<form id=\"f\">\n  <fieldset id=\"box\">\n    <input name=\"name\" placeholder=\"Your name\" required>\n    <textarea name=\"msg\" maxlength=\"120\"></textarea>\n    <small id=\"count\">0 / 120</small>\n    <button>Send feedback</button>\n  </fieldset>\n  <p id=\"out\" role=\"status\"></p>\n</form>",
+        "css": "form { font: 14px system-ui; max-width: 280px; }\nfieldset { display: grid; gap: 6px; border: 0; padding: 0; }\nfieldset:disabled { opacity: 0.5; }",
+        "js": "const fakeFetch = (data) => new Promise((ok) => setTimeout(() => ok(data.get('name')), 1000));\nconst f = document.querySelector('#f');\n// your code here"
+      },
+      "remember": "Catch submit, read FormData, lock the fieldset, send, then say thanks.",
+      "related": ["html-form-validation", "html-forms-basics", "html-web-storage"]
+    }
+  ]
+}

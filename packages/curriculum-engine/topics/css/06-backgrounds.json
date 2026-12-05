@@ -1,0 +1,336 @@
+{
+  "subject": "css",
+  "id": "css-backgrounds-chapter",
+  "title": "CSS Backgrounds",
+  "order": 6,
+  "blurb": "Fill boxes with colour, pictures and patterns, and decide how they repeat and scroll.",
+  "topics": [
+    {
+      "id": "css-background-color",
+      "title": "Backgrounds and background-color",
+      "covers": ["CSS Backgrounds", "Background Color"],
+      "level": "beginner",
+      "minutes": 7,
+      "day": 9,
+      "intro": "Every element is a box, and every box has a background you can fill. The simplest fill is a solid colour with background-color. CSS also lets you put images behind content, control how they repeat, and stick them in place while the page scrolls.",
+      "analogy": {
+        "icon": "🖼️",
+        "title": "Chart paper behind your project",
+        "text": "For the school exhibition, Priya sticks her drawings on coloured chart paper. The chart paper is the background; the drawings are the content on top. Change the chart paper from yellow to blue and the drawings stay exactly the same."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "The background sits behind the content",
+          "html": "<div class='scene'><div class='layer bg'><span>background-color</span></div><div class='layer txt'><span>text and content</span></div></div><div class='cap2'>The background fills the content and padding area, and runs under the border.</div>",
+          "css": "body{margin:0;font:13px system-ui;display:grid;place-items:center;align-content:center;gap:14px;height:100vh;background:#faf8ff}.scene{position:relative;width:300px;height:140px;perspective:600px}.layer{position:absolute;inset:0;border-radius:14px;display:flex;align-items:flex-end;padding:10px;font-weight:700}.bg{background:#ffe7a8;transform:translate(30px,18px);color:#a8660a;border:2px solid #ffb547}.txt{background:#fff8;border:2px dashed #7c5cff;color:#5b3fd6;align-items:flex-start;transform:translate(-20px,-14px);backdrop-filter:blur(1px)}.cap2{font-size:12px;color:#666}",
+          "caption": "Think of two layers: the background at the back, your content on top.",
+          "height": 230
+        },
+        {
+          "kind": "example",
+          "heading": "Colouring the page and its boxes",
+          "html": "<header>Ravi's Cricket Club</header>\n<main>\n  <p class=\"note\">Match on Sunday!</p>\n  <p>Bring your own bat.</p>\n</main>",
+          "css": "body {\n  background-color: #f3efff;\n  font-family: system-ui;\n  margin: 0;\n}\nheader {\n  background-color: #7c5cff;\n  color: white;\n  padding: 12px;\n}\n.note {\n  background-color: #ffe7a8;\n  padding: 6px 10px;\n}",
+          "explain": "The body colours the whole page. The header and the .note paragraph get their own backgrounds on top. Any element can have one.",
+          "notes": [
+            { "line": 1, "text": "header: purple background" },
+            { "line": 3, "text": ".note: yellow highlight box" }
+          ]
+        },
+        {
+          "kind": "table",
+          "heading": "The background family",
+          "columns": ["Property", "What it sets", "Example"],
+          "rows": [
+            ["background-color", "a solid fill colour", "background-color: #ffe7a8;"],
+            ["background-image", "a picture or gradient", "background-image: url(\"sky.png\");"],
+            ["background-repeat", "whether the image tiles", "background-repeat: no-repeat;"],
+            ["background-position", "where the image sits", "background-position: center;"],
+            ["background-attachment", "does it scroll with the page?", "background-attachment: fixed;"],
+            ["background", "shorthand for all of the above", "background: #fff url(\"a.png\") no-repeat center;"]
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "See-through backgrounds",
+          "html": "<div class=\"photo\">\n  <p class=\"solid\">Solid white label</p>\n  <p class=\"glass\">Half see-through label</p>\n</div>",
+          "css": ".photo {\n  background-color: #22c3a6;\n  padding: 12px;\n  font-family: system-ui;\n}\n.solid {\n  background-color: white;\n  padding: 8px;\n}\n.glass {\n  background-color: rgba(255, 255, 255, 0.5);\n  padding: 8px;\n}",
+          "explain": "Use an alpha colour (rgba, hsla or 8-digit HEX) to tint a box while letting what's behind show through. Unlike opacity, the text stays fully solid.",
+          "notes": [
+            { "line": 3, "text": "Only the background is see-through, not the text" }
+          ]
+        },
+        {
+          "kind": "compare",
+          "heading": "opacity vs a transparent background",
+          "left": { "label": "opacity: 0.5", "code": ".label {\n  background-color: white;\n  opacity: 0.5;\n}", "note": "Fades EVERYTHING, text included. Often too faint to read." },
+          "right": { "label": "rgba background", "code": ".label {\n  background-color: rgba(255, 255, 255, 0.5);\n}", "note": "Only the background fades. The text stays crisp." }
+        },
+        {
+          "kind": "note",
+          "tone": "tip",
+          "text": "The default background of almost every element is `transparent`, which is why boxes seem to have no background until you give them one: you're seeing the parent's background through them."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "Debugging trick used by professionals: give a mystery box `background-color: hotpink;`. Suddenly you can see exactly how big it is. Nobody's layout survives the hotpink test unnoticed."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "p {\n  bgcolor: yellow;\n}",
+          "right": "p {\n  background-color: yellow;\n}",
+          "why": "bgcolor was an old HTML attribute. In CSS the property is background-color."
+        },
+        {
+          "wrong": ".card {\n  background-color: white;\n  opacity: 0.6;\n}",
+          "right": ".card {\n  background-color: rgba(255, 255, 255, 0.6);\n}",
+          "why": "opacity fades the whole element including text. Use an alpha colour to fade just the background."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Which property gives a box a solid fill colour?",
+          "options": ["color", "background-color", "fill", "bgcolor"],
+          "answer": 1,
+          "explain": "background-color fills the box. color is for the text."
+        },
+        {
+          "question": "You want a dark tint behind white text, but the photo should show through. Which works best?",
+          "options": ["opacity: 0.5", "background-color: rgba(0, 0, 0, 0.5)", "color: black", "background-color: black"],
+          "answer": 1,
+          "explain": "An alpha background tints only the background, so the text stays fully white."
+        }
+      ],
+      "tryIt": {
+        "task": "Give the page a soft background, the header a strong colour with white text, and the .sale box a half-transparent yellow using rgba.",
+        "html": "<header>Asha's Book Shop</header>\n<p class=\"sale\">50% off all comics this week!</p>\n<p>Open 10 am to 8 pm.</p>",
+        "css": "body {\n  font-family: system-ui;\n  margin: 0;\n}\nheader {\n  padding: 12px;\n}\n.sale {\n  padding: 8px 12px;\n}"
+      },
+      "remember": "background-color fills the box behind the content; use an alpha colour to tint without fading text.",
+      "related": ["css-background-image", "css-colors", "css-rgb-hex"]
+    },
+    {
+      "id": "css-background-image",
+      "title": "Background images and repeat",
+      "covers": ["Background Image", "Background Repeat"],
+      "level": "beginner",
+      "minutes": 9,
+      "intro": "background-image puts a picture behind an element's content. By default a small image tiles like floor tiles until the box is full. background-repeat controls that: tile everywhere, only across, only down, or just once.",
+      "analogy": {
+        "icon": "🧱",
+        "title": "Tiles on the bathroom floor",
+        "text": "One small tile is repeated across and down until the whole floor is covered. That's repeat. A border of tiles along one wall is repeat-x. A single painted tile in the middle of the floor is no-repeat."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "The four repeat values side by side",
+          "html": "<div class='g'><div class='c'><div class='b r1'></div><code>repeat</code></div><div class='c'><div class='b r2'></div><code>repeat-x</code></div><div class='c'><div class='b r3'></div><code>repeat-y</code></div><div class='c'><div class='b r4'></div><code>no-repeat</code></div></div>",
+          "css": "body{margin:0;font:13px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.g{display:flex;gap:14px}.c{display:flex;flex-direction:column;align-items:center;gap:6px}.c code{font:600 12px ui-monospace,monospace;color:#5b3fd6;background:#efe9ff;padding:3px 8px;border-radius:6px}.b{width:120px;height:120px;border-radius:12px;border:2px solid #d9d1ff;background-color:#fff;background-image:radial-gradient(circle at 50% 50%,#ff6b8b 0 9px,transparent 10px),linear-gradient(#ffe7a8,#ffe7a8);background-size:30px 30px,30px 30px}.r1{background-repeat:repeat}.r2{background-repeat:repeat-x}.r3{background-repeat:repeat-y}.r4{background-repeat:no-repeat}",
+          "caption": "Same small tile each time; only background-repeat changes.",
+          "height": 220
+        },
+        {
+          "kind": "example",
+          "heading": "A tiled image",
+          "html": "<div class=\"banner\">\n  <h2>Meera's Flower Market</h2>\n</div>",
+          "css": ".banner {\n  background-image: url(\"data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='40' height='40'><text x='6' y='28' font-size='24'>🌸</text></svg>\");\n  background-color: #fff0f5;\n  padding: 40px 16px;\n  font-family: system-ui;\n  text-align: center;\n}",
+          "explain": "url(...) points at the image. Here it's a tiny inline SVG so it works offline; normally it'd be a file path like url(\"images/flower.png\"). The image is small, so it repeats in both directions by default.",
+          "notes": [
+            { "line": 2, "text": "The heading sits on top of the tiles" }
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "Once, in a chosen spot",
+          "html": "<div class=\"card\">\n  <h3>Kabir's Kites</h3>\n  <p>Flying high since 2015.</p>\n</div>",
+          "css": ".card {\n  background-image: url(\"data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='70' height='70'><text y='56' font-size='56'>🪁</text></svg>\");\n  background-repeat: no-repeat;\n  background-position: right 12px center;\n  background-color: #e8f7ff;\n  padding: 16px 100px 16px 16px;\n  font-family: system-ui;\n  border-radius: 12px;\n}",
+          "explain": "no-repeat shows the image once. background-position places it: here 12px from the right edge, centred top to bottom. Extra right padding keeps the text off the kite.",
+          "notes": [
+            { "line": 2, "text": "Text stays left; the kite sits right" }
+          ]
+        },
+        {
+          "kind": "table",
+          "heading": "background-repeat values",
+          "columns": ["Value", "Result"],
+          "rows": [
+            ["repeat", "tiles across and down (the default)"],
+            ["repeat-x", "one row across the top"],
+            ["repeat-y", "one column down the left"],
+            ["no-repeat", "shows once"],
+            ["space", "tiles without cutting any off, adding gaps between them"],
+            ["round", "tiles without cutting any off, stretching them slightly to fit"]
+          ]
+        },
+        {
+          "kind": "text",
+          "heading": "Images behind text: keep it readable",
+          "body": "A busy photo behind text can make it impossible to read. Two easy fixes: pick a calm image, or lay a see-through colour over it. A gradient counts as an image, so you can stack one on top of the photo:\n\n`background-image: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url(\"beach.jpg\");`\n\nThe first image listed sits on top. Also always set a background-color too, so there's something sensible to show while the image loads, or if it fails."
+        },
+        {
+          "kind": "compare",
+          "heading": "Decoration vs content",
+          "left": { "label": "background-image", "code": ".hero {\n  background-image: url(\"waves.png\");\n}", "note": "For decoration: patterns, textures, hero pictures. Screen readers ignore it." },
+          "right": { "label": "<img>", "code": "<img src=\"team.jpg\"\n  alt=\"Our team at the finals\">", "note": "For pictures that ARE content, with alt text everyone can access." }
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "A background image is like the wallpaper in your room: it sets the mood, but if someone asks what's in the room, you don't list the wallpaper. Real content goes in <img>."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": ".hero {\n  background-image: \"sky.jpg\";\n}",
+          "right": ".hero {\n  background-image: url(\"sky.jpg\");\n}",
+          "why": "An image needs url(...) around the path. A bare string isn't an image."
+        },
+        {
+          "wrong": "/* style.css is in a css/ folder */\nbackground-image: url(\"images/sky.jpg\");",
+          "right": "/* style.css is in a css/ folder */\nbackground-image: url(\"../images/sky.jpg\");",
+          "why": "A path in a CSS file is relative to the CSS file, not the HTML page. Go up a folder with ../ to reach images/."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "What does a small background image do by default?",
+          "options": ["Shows once in the top-left", "Stretches to fill the box", "Repeats across and down", "Nothing until you set repeat"],
+          "answer": 2,
+          "explain": "The default is repeat, so it tiles in both directions."
+        },
+        {
+          "question": "Which value makes a pattern run along the top only?",
+          "options": ["repeat-y", "repeat-x", "no-repeat", "round"],
+          "answer": 1,
+          "explain": "x is the horizontal direction, so repeat-x tiles one row across."
+        }
+      ],
+      "tryIt": {
+        "task": "Make the star show once, in the top-right corner. Then try repeat-x and repeat-y and watch how the stars line up.",
+        "html": "<div class=\"box\">\n  <h3>Arjun's Star Chart</h3>\n  <p>Gold stars for good work.</p>\n</div>",
+        "css": ".box {\n  background-image: url(\"data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='36' height='36'><text y='28' font-size='26'>⭐</text></svg>\");\n  background-color: #fffbea;\n  padding: 20px;\n  min-height: 120px;\n  font-family: system-ui;\n}"
+      },
+      "remember": "background-image: url(...) adds the picture; background-repeat decides if it tiles, and which way.",
+      "related": ["css-background-color", "css-background-attachment"]
+    },
+    {
+      "id": "css-background-attachment",
+      "title": "Background attachment and the background shorthand",
+      "covers": ["Background Attachment", "Background Shorthand"],
+      "level": "beginner",
+      "minutes": 8,
+      "intro": "background-attachment decides whether a background image scrolls along with the content or stays put like a window view. And once you know all the background properties, the background shorthand lets you write them in one line.",
+      "analogy": {
+        "icon": "🚆",
+        "title": "Looking out of a train window",
+        "text": "Stickers on the train window move with you: that's scroll. The distant mountains seem to stay still while the train moves: that's fixed. Ravi scrolls the page, and a fixed background stays where it is like those mountains."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "scroll vs fixed",
+          "html": "<div class='w'><div class='col'><div class='frame'><div class='bgs moved'>🌄</div><div class='ct'><i></i><i></i><i></i></div></div><b>scroll</b><span>image moves up with the text</span></div><div class='col'><div class='frame'><div class='bgs'>🌄</div><div class='ct'><i></i><i></i><i></i></div></div><b>fixed</b><span>image stays, text slides over it</span></div></div>",
+          "css": "body{margin:0;font:12px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.w{display:flex;gap:30px}.col{display:flex;flex-direction:column;align-items:center;gap:4px}.col b{font-size:14px;color:#5b3fd6;font-family:ui-monospace,monospace}.col span{color:#777}.frame{position:relative;width:150px;height:130px;border:3px solid #7c5cff;border-radius:12px;overflow:hidden;background:#e8f4ff}.bgs{position:absolute;left:0;right:0;top:30px;text-align:center;font-size:56px}.bgs.moved{top:-24px}.ct{position:absolute;left:12px;right:12px;top:42px}.ct i{display:block;height:10px;background:#fffd;border-radius:4px;margin:8px 0;box-shadow:0 1px 3px #0002}",
+          "caption": "Both pages have been scrolled the same distance. Only the fixed background stayed in place.",
+          "height": 220
+        },
+        {
+          "kind": "example",
+          "heading": "Scroll inside this box and compare",
+          "html": "<div class=\"box scroll\">\n  <p>scroll (default)</p>\n  <p>Scroll me...</p><p>...more...</p><p>...and more.</p>\n</div>\n<div class=\"box local\">\n  <p>local</p>\n  <p>Scroll me...</p><p>...more...</p><p>...and more.</p>\n</div>",
+          "css": ".box {\n  height: 90px;\n  overflow: auto;\n  margin: 8px 0;\n  font-family: system-ui;\n  background-image: linear-gradient(#ffe7a8 50%, #d6f7f0 50%);\n  background-size: 100% 40px;\n}\n.scroll { background-attachment: scroll; }\n.local { background-attachment: local; }\np { margin: 12px; }",
+          "explain": "Both boxes scroll their own content. With scroll, the stripes stay put relative to the box. With local, the stripes travel with the content inside the box. (fixed pins the image to the whole browser window instead.)",
+          "notes": [
+            { "line": 1, "text": "Scroll inside the first box..." },
+            { "line": 5, "text": "...then inside the second" }
+          ]
+        },
+        {
+          "kind": "table",
+          "heading": "background-attachment values",
+          "columns": ["Value", "The image..."],
+          "rows": [
+            ["scroll", "moves with the page (the default)"],
+            ["fixed", "stays still relative to the browser window, content slides over it"],
+            ["local", "moves with the element's own scrolling content"]
+          ]
+        },
+        {
+          "kind": "text",
+          "heading": "The shorthand: one line for everything",
+          "body": "Writing five background lines gets long. The `background` shorthand takes them all in one go, separated by spaces:\n\n`background: #e8f4ff url(\"hills.png\") no-repeat center fixed;`\n\nThe order is flexible, but a common habit is colour, image, repeat, position, attachment. Anything you leave out goes back to its default value."
+        },
+        {
+          "kind": "compare",
+          "heading": "Longhand vs shorthand",
+          "left": { "label": "Five properties", "code": ".hero {\n  background-color: #e8f4ff;\n  background-image: url(\"hills.png\");\n  background-repeat: no-repeat;\n  background-position: center;\n  background-attachment: fixed;\n}", "note": "Clear, but long." },
+          "right": { "label": "One shorthand", "code": ".hero {\n  background: #e8f4ff url(\"hills.png\")\n    no-repeat center fixed;\n}", "note": "Exactly the same result in one declaration." }
+        },
+        {
+          "kind": "example",
+          "heading": "Shorthand in action",
+          "html": "<div class=\"hero\">\n  <h2>Priya's Travel Diary</h2>\n  <p>Mountains, trains and too much chai.</p>\n</div>",
+          "css": ".hero {\n  background: #dff3ff url(\"data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='90' height='90'><text y='72' font-size='70'>🏔️</text></svg>\") no-repeat right 10px bottom 6px;\n  padding: 20px 110px 20px 16px;\n  font-family: system-ui;\n  border-radius: 12px;\n}",
+          "explain": "Colour, image, repeat and position all in one declaration: a light blue box with one mountain in the bottom-right corner.",
+          "notes": [
+            { "line": 1, "text": "All background styling comes from one line" }
+          ]
+        },
+        {
+          "kind": "note",
+          "tone": "warn",
+          "text": "The shorthand resets anything you don't mention. If you write `background-image: url(\"a.png\");` and later `background: yellow;`, the image is gone, because the shorthand set image back to none."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "Fixed backgrounds create that fancy \"parallax\" look on landing pages: the text glides over a still photo, like actors walking in front of a painted stage set."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": ".hero {\n  background-image: url(\"sky.jpg\");\n  background: navy;\n}",
+          "right": ".hero {\n  background: navy url(\"sky.jpg\");\n}",
+          "why": "The later shorthand wiped out the image. Put everything in the shorthand, or set the shorthand first and longhands after."
+        },
+        {
+          "wrong": "background-attachment: still;",
+          "right": "background-attachment: fixed;",
+          "why": "The only values are scroll, fixed and local. Anything else is ignored."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Which value keeps a background image still while the page scrolls?",
+          "options": ["scroll", "fixed", "static", "no-repeat"],
+          "answer": 1,
+          "explain": "fixed pins the image to the browser window."
+        },
+        {
+          "question": "What colour is the background, and is the image still there?",
+          "code": "div {\n  background-image: url(\"dots.png\");\n  background: pink;\n}",
+          "options": ["Pink with dots", "Pink, and the image is gone", "Dots only", "White"],
+          "answer": 1,
+          "explain": "The background shorthand resets background-image to none."
+        },
+        {
+          "question": "Which is a valid shorthand?",
+          "options": ["background: url(\"a.png\") yellow no-repeat;", "background = yellow;", "background-all: yellow;", "bg: yellow;"],
+          "answer": 0,
+          "explain": "The shorthand accepts its values in a flexible order, separated by spaces."
+        }
+      ],
+      "tryIt": {
+        "task": "Replace the four background lines with a single background shorthand that gives the same result. Then add the word fixed at the end and scroll the page.",
+        "html": "<div class=\"page\">\n  <h2>Meera's Garden Blog</h2>\n  <p>Scroll down...</p>\n  <p style=\"margin-top: 300px\">The sunflower should behave differently once it's fixed.</p>\n</div>",
+        "css": ".page {\n  background-color: #f2ffe8;\n  background-image: url(\"data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='80' height='80'><text y='64' font-size='60'>🌻</text></svg>\");\n  background-repeat: no-repeat;\n  background-position: right top;\n  padding: 16px;\n  font-family: system-ui;\n}"
+      },
+      "remember": "scroll moves with the page, fixed stays put, local follows the box; background sets them all in one line.",
+      "related": ["css-background-image", "css-background-color"]
+    }
+  ]
+}

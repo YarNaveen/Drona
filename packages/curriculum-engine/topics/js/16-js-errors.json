@@ -1,0 +1,346 @@
+{
+  "subject": "js",
+  "id": "js-errors-chapter",
+  "title": "JS Errors",
+  "order": 16,
+  "blurb": "Things will go wrong. Here is how to catch errors, throw your own, and spot the bugs that never make a sound.",
+  "topics": [
+    {
+      "id": "js-errors",
+      "title": "Errors: try, catch, finally and throw",
+      "covers": [
+        "JS Errors",
+        "JS Error Statements",
+        "JS Error Object"
+      ],
+      "level": "beginner",
+      "minutes": 11,
+      "intro": "When JavaScript hits something it can't do, like calling a function that doesn't exist, it \"throws\" an error and stops running your code. With try and catch you can catch that error, handle it calmly and keep going. With throw you can raise your own errors when something is wrong, like a negative price.",
+      "analogy": {
+        "icon": "🏏",
+        "title": "The fielder at slip",
+        "text": "The batter (your code in try) swings. Most balls are fine. When one flies off the edge (an error), the slip fielder (catch) is standing there to take it, so the ball doesn't race away to the boundary and end the over. finally is the umpire who signals at the end of every ball, edge or no edge."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "How try / catch / finally flows",
+          "html": "<div class='w'><div class='b try'><b>try { }</b><small>run the risky code</small></div><div class='split'><div class='lane ok'><span>no error ▼</span><div class='b skip'>catch is skipped</div></div><div class='lane bad'><span>error thrown ▼</span><div class='b catch'><b>catch (err) { }</b><small>handle it, err tells you what happened</small></div></div></div><div class='b fin'><b>finally { }</b><small>always runs, either way</small></div><div class='b next'>…the rest of your program carries on ✓</div></div>",
+          "css": "body{margin:0;font:14px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.w{display:grid;gap:8px;justify-items:center}.b{background:#fff;border:3px solid;border-radius:12px;padding:8px 14px;text-align:center;min-width:200px}.b b{font:700 14px ui-monospace,monospace}small{display:block;color:#666;font-size:12px}.try{border-color:#7c5cff}.split{display:flex;gap:16px}.lane{display:grid;gap:4px;justify-items:center}.lane span{font-size:12px;font-weight:700}.ok span{color:#129b84}.bad span{color:#c2264c}.skip{border-color:#ccc;color:#999;border-style:dashed}.catch{border-color:#ff6b8b}.fin{border-color:#ffb547}.next{border-color:#22c3a6;font-weight:600}",
+          "caption": "Without try/catch, an error stops everything. With it, you decide what happens next.",
+          "height": 330
+        },
+        {
+          "kind": "example",
+          "heading": "Catching an error",
+          "js": "console.log('Start');\n\ntry {\n  const total = calculateBill(500);\n  console.log('Total is', total);\n} catch (err) {\n  console.log('Oops:', err.message);\n} finally {\n  console.log('Bill check finished');\n}\n\nconsole.log('The app keeps running');",
+          "explain": "It prints:\n\nStart\nOops: calculateBill is not defined\nBill check finished\nThe app keeps running\n\ncalculateBill doesn't exist, so line 4 throws. The rest of try is skipped, catch runs, then finally. Without try/catch, the last line would never run.",
+          "notes": [
+            {
+              "line": 4,
+              "text": "this line throws"
+            },
+            {
+              "line": 5,
+              "text": "skipped: try stops at the error"
+            },
+            {
+              "line": 8,
+              "text": "runs whether or not there was an error"
+            }
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "Throwing your own error",
+          "js": "function setPrice(price) {\n  if (typeof price !== 'number') {\n    throw new TypeError('Price must be a number');\n  }\n  if (price < 0) {\n    throw new RangeError('Price cannot be negative');\n  }\n  return 'Price set to ' + price;\n}\n\nfor (const p of [250, -10, 'free']) {\n  try {\n    console.log(setPrice(p));\n  } catch (err) {\n    console.log(err.name + ': ' + err.message);\n  }\n}",
+          "explain": "It prints:\n\nPrice set to 250\nRangeError: Price cannot be negative\nTypeError: Price must be a number\n\nthrow stops the function straight away and sends the error up to whoever called it. Throwing a real Error object (not just a string) gives you a name, a message and a stack trace.",
+          "notes": [
+            {
+              "line": 3,
+              "text": "throw ends the function here"
+            },
+            {
+              "line": 15,
+              "text": "every error has name and message"
+            }
+          ]
+        },
+        {
+          "kind": "text",
+          "heading": "The Error object",
+          "body": "The err you get in catch is an object with three useful properties:\n\n- `name`: the kind of error, like \"TypeError\"\n- `message`: a human description, like \"x is not a function\"\n- `stack`: the list of function calls that led here, with line numbers. Gold for debugging.\n\nJavaScript has a family of built-in error types. Knowing them tells you where to look before you even read the message."
+        },
+        {
+          "kind": "table",
+          "heading": "The built-in error family",
+          "columns": [
+            "Name",
+            "Means",
+            "Example that causes it"
+          ],
+          "rows": [
+            [
+              "ReferenceError",
+              "that name doesn't exist",
+              "console.log(scroe)"
+            ],
+            [
+              "TypeError",
+              "right name, wrong kind of value",
+              "null.length, or 5()"
+            ],
+            [
+              "SyntaxError",
+              "the code isn't valid JavaScript",
+              "JSON.parse('{bad}')"
+            ],
+            [
+              "RangeError",
+              "a number is out of the allowed range",
+              "(5).toFixed(500)"
+            ],
+            [
+              "URIError",
+              "a broken web address encoding",
+              "decodeURI('%')"
+            ],
+            [
+              "Error",
+              "the general parent of all of them",
+              "throw new Error('…')"
+            ]
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "Checking which error you caught",
+          "js": "const inputs = ['{\"name\":\"Ravi\"}', '{name: Ravi}', 'null'];\n\nfor (const text of inputs) {\n  try {\n    const data = JSON.parse(text);\n    console.log('Hello', data.name);\n  } catch (err) {\n    if (err instanceof SyntaxError) {\n      console.log('Bad JSON:', text);\n    } else {\n      console.log(err.name, '-', err.message);\n    }\n  }\n}",
+          "explain": "It prints:\n\nHello Ravi\nBad JSON: {name: Ravi}\nTypeError - Cannot read properties of null (reading 'name')\n\nThe second string isn't valid JSON (keys need double quotes), so JSON.parse throws a SyntaxError. The third parses fine to null, and reading .name of null is a TypeError. instanceof lets you handle each kind differently."
+        },
+        {
+          "kind": "note",
+          "tone": "warn",
+          "text": "Don't wrap everything in try/catch and stay silent: `catch (err) {}` hides bugs instead of fixing them. Catch errors you know how to handle, and at least console.log the rest."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "You can throw anything, even `throw 'pizza'`. You shouldn't. A string has no stack trace, so future-you gets a pizza and no idea where it came from."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "throw 'Something went wrong';",
+          "right": "throw new Error('Something went wrong');",
+          "why": "A plain string has no name or stack. An Error object tells you what happened and where."
+        },
+        {
+          "wrong": "try {\n  saveData();\n} catch (err) {}",
+          "right": "try {\n  saveData();\n} catch (err) {\n  console.log('Save failed:', err.message);\n}",
+          "why": "An empty catch swallows the error, so the bug becomes invisible. Always do something with it."
+        },
+        {
+          "wrong": "try {\n  setTimeout(() => { null.x; }, 100);\n} catch (err) { }",
+          "right": "setTimeout(() => {\n  try { null.x; } catch (err) { console.log(err.message); }\n}, 100);",
+          "why": "try/catch only catches errors while its block is running. The timer's code runs later, after try has finished, so the catch must go inside the callback."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "What prints?",
+          "code": "try {\n  console.log('A');\n  undefinedFn();\n  console.log('B');\n} catch (e) {\n  console.log('C');\n} finally {\n  console.log('D');\n}",
+          "options": [
+            "A B C D",
+            "A C D",
+            "A C",
+            "A D"
+          ],
+          "answer": 1,
+          "explain": "A prints, the call throws, so B is skipped. catch prints C and finally always prints D."
+        },
+        {
+          "question": "You call null.length. Which error is it?",
+          "options": [
+            "ReferenceError",
+            "TypeError",
+            "SyntaxError",
+            "RangeError"
+          ],
+          "answer": 1,
+          "explain": "null is a real value, it just isn't the right kind of value to have a length. That is a TypeError."
+        },
+        {
+          "question": "Which property holds the human-readable description?",
+          "options": [
+            "err.name",
+            "err.message",
+            "err.stack",
+            "err.text"
+          ],
+          "answer": 1,
+          "explain": "message is the description; name is the type; stack lists the calls."
+        }
+      ],
+      "tryIt": {
+        "task": "Make withdraw throw a RangeError when the amount is more than the balance, and catch it so the loop prints a friendly message instead of crashing.",
+        "js": "let balance = 1000;\n\nfunction withdraw(amount) {\n  // throw an error if amount > balance\n  balance = balance - amount;\n  return 'Left: ' + balance;\n}\n\nfor (const amt of [300, 900, 200]) {\n  console.log(withdraw(amt));\n}"
+      },
+      "remember": "try the risky part, catch what breaks, finally tidy up, and throw new Error() when something is wrong.",
+      "related": [
+        "js-errors-silent",
+        "js-debugging",
+        "js-debug-errors"
+      ]
+    },
+    {
+      "id": "js-errors-silent",
+      "title": "Silent errors: bugs that make no noise",
+      "covers": [
+        "JS Errors Silent"
+      ],
+      "level": "intermediate",
+      "minutes": 8,
+      "intro": "The worst bugs don't crash. JavaScript keeps running, prints no red message, and just gives you a wrong answer: undefined where a name should be, NaN instead of a total, a change that quietly didn't happen. Knowing where these silent errors hide is half the battle.",
+      "analogy": {
+        "icon": "🔇",
+        "title": "A smoke alarm with no battery",
+        "text": "A loud error is a smoke alarm going off: annoying, but you know exactly where the problem is. A silent error is the same fire with the alarm's battery removed. Nothing beeps. You only notice when the curtains are already burnt. Strict mode and careful checks put the battery back."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "Loud errors vs silent errors",
+          "html": "<div class='w'><div class='c loud'><h4>📢 Loud</h4><p>code stops</p><p>red message in the console</p><p>line number shown</p><code>scroe is not defined</code><b>easy to find</b></div><div class='c quiet'><h4>🔇 Silent</h4><p>code keeps running</p><p>no message at all</p><p>just a wrong result</p><code>Total: NaN</code><b>hard to find</b></div></div>",
+          "css": "body{margin:0;font:14px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.w{display:flex;gap:16px}.c{background:#fff;border:3px solid;border-radius:14px;padding:12px 16px;width:200px}.loud{border-color:#ff6b8b}.quiet{border-color:#9a94b5;border-style:dashed}h4{margin:0 0 8px;font-size:16px}p{margin:4px 0;font-size:13px}code{display:block;margin:10px 0 6px;font:12px ui-monospace,monospace;padding:6px 8px;border-radius:6px}.loud code{background:#ffe3ea;color:#c2264c}.quiet code{background:#f1f0f5;color:#555}.loud b{color:#c2264c}.quiet b{color:#555}",
+          "caption": "A crash at least tells you where. A silent error hides behind a wrong answer.",
+          "height": 240
+        },
+        {
+          "kind": "example",
+          "heading": "Five bugs that never complain",
+          "js": "const user = { name: 'Meera', city: 'Goa' };\nconsole.log('1:', user.nmae);\n\nconst price = '100' * 'two';\nconsole.log('2:', price + 50);\n\nconst bag = Object.freeze({ items: 2 });\nbag.items = 10;\nconsole.log('3:', bag.items);\n\nfunction area(w, h) {\n  w * h;\n}\nconsole.log('4:', area(3, 4));\n\nconsole.log('5:', [10, 1, 2].sort());",
+          "explain": "It prints:\n\n1: undefined\n2: NaN\n3: 2\n4: undefined\n5: [1, 10, 2]\n\nNone of these crash. 1: a typo reads a property that isn't there. 2: NaN spreads through maths. 3: writing to a frozen object is ignored (outside strict mode). 4: the function forgot return. 5: sort() compares as text by default, so \"10\" comes before \"2\".",
+          "notes": [
+            {
+              "line": 2,
+              "text": "typo: nmae"
+            },
+            {
+              "line": 8,
+              "text": "quietly ignored"
+            },
+            {
+              "line": 12,
+              "text": "missing return"
+            }
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "Strict mode turns silence into noise",
+          "js": "'use strict';\n\nconst bag = Object.freeze({ items: 2 });\ntry {\n  bag.items = 10;\n} catch (err) {\n  console.log(err.name + ':', err.message);\n}\n\ntry {\n  totl = 5; // typo, meant total\n} catch (err) {\n  console.log(err.name + ':', err.message);\n}",
+          "explain": "It prints:\n\nTypeError: Cannot assign to read only property 'items' of object '#<Object>'\nReferenceError: totl is not defined\n\nWith 'use strict' at the top, writing to a frozen object and assigning to an undeclared variable both throw real errors. Without it, the first is ignored and the second silently creates a global variable."
+        },
+        {
+          "kind": "steps",
+          "heading": "Your silent-error hunting kit",
+          "items": [
+            {
+              "label": "Turn on strict mode",
+              "detail": "Put 'use strict'; at the top of scripts (modules and classes already have it)."
+            },
+            {
+              "label": "Log the in-between values",
+              "detail": "console.log after each step until you find where the value turns wrong."
+            },
+            {
+              "label": "Check inputs early",
+              "detail": "Number.isNaN(), Array.isArray(), x === undefined: and throw if something is off."
+            },
+            {
+              "label": "Use === and convert on purpose",
+              "detail": "Stops coercion from quietly changing your values."
+            },
+            {
+              "label": "Read your editor's squiggles",
+              "detail": "VS Code underlines many typos before you even run the code."
+            }
+          ]
+        },
+        {
+          "kind": "compare",
+          "heading": "Stay quiet, or speak up",
+          "left": {
+            "label": "Fails silently",
+            "code": "function total(a, b) {\n  return a + b;\n}\ntotal(5, '5'); // '55'",
+            "note": "Wrong answer, no warning."
+          },
+          "right": {
+            "label": "Fails loudly",
+            "code": "function total(a, b) {\n  if (typeof a !== 'number' || typeof b !== 'number') {\n    throw new TypeError('total needs numbers');\n  }\n  return a + b;\n}",
+            "note": "Bad input is caught right where it enters."
+          }
+        },
+        {
+          "kind": "note",
+          "tone": "tip",
+          "text": "Use optional chaining to avoid crashes on purpose, not to hide bugs: `user?.address?.city` gives undefined instead of an error. Great when the data really can be missing, risky when it never should be."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "A loud bug is a crying baby: annoying, but you know where it is. A silent bug is a toddler who has gone very, very quiet. Go and check immediately."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "function double(n) {\n  n * 2;\n}",
+          "right": "function double(n) {\n  return n * 2;\n}",
+          "why": "Without return the function gives undefined, and nothing warns you."
+        },
+        {
+          "wrong": "[5, 25, 100].sort(); // [100, 25, 5]",
+          "right": "[5, 25, 100].sort((a, b) => a - b); // [5, 25, 100]",
+          "why": "sort() compares as strings by default. Pass a compare function for numbers."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Which of these crashes with an error (outside strict mode)?",
+          "options": [
+            "user.nmae (typo)",
+            "'a' * 2",
+            "undefinedVariable + 1",
+            "a function with no return"
+          ],
+          "answer": 2,
+          "explain": "Reading a variable that was never declared is a ReferenceError. The others just give undefined or NaN quietly."
+        },
+        {
+          "question": "What does this print?",
+          "code": "const settings = Object.freeze({ theme: 'dark' });\nsettings.theme = 'light';\nconsole.log(settings.theme);",
+          "options": [
+            "'light'",
+            "'dark'",
+            "undefined",
+            "a TypeError, always"
+          ],
+          "answer": 1,
+          "explain": "Frozen objects ignore changes. In sloppy mode the change is silently dropped; in strict mode it would throw."
+        }
+      ],
+      "tryIt": {
+        "task": "This bill prints NaN. Find the two silent bugs (one typo, one missing return) and fix them so it prints 270.",
+        "js": "const order = { price: 120, qty: 2, delivery: 30 };\n\nfunction subtotal(o) {\n  o.price * o.quantity;\n}\n\nconst bill = subtotal(order) + order.delivery;\nconsole.log(bill);"
+      },
+      "remember": "No error message doesn't mean no error: use strict mode, return, and log in-between values.",
+      "related": [
+        "js-errors",
+        "js-strict-mode",
+        "js-debugging",
+        "js-typeof"
+      ]
+    }
+  ]
+}

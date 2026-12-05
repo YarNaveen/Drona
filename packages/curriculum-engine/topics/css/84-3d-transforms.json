@@ -1,0 +1,433 @@
+{
+  "subject": "css",
+  "id": "css-advanced-3d-transforms",
+  "title": "CSS 3D Transforms",
+  "order": 84,
+  "blurb": "Give flat boxes real depth: flipping cards, spinning cubes and 3D carousels, all in CSS.",
+  "topics": [
+    {
+      "id": "css-3d-perspective",
+      "title": "3D transforms and perspective",
+      "covers": ["CSS 3D Transforms", "3D Perspective"],
+      "level": "advanced",
+      "minutes": 12,
+      "intro": "A web page is flat, but CSS can pretend it has depth. 3D transforms add a third direction, z, which points out of the screen towards you. rotateX, rotateY and translateZ move things in that space, and perspective decides how strong the 3D effect looks.",
+      "analogy": {
+        "icon": "🚂",
+        "title": "Railway tracks meeting in the distance",
+        "text": "Stand on a railway platform and look down the tracks: they seem to come together far away, even though they're always the same distance apart. That shrinking-with-distance look is perspective. In CSS, perspective is how far your eye is from the screen: close up (small number) the effect is dramatic, far away (big number) it's gentle."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "Three axes: x, y and z",
+          "html": "<div class='w'><div class='axes'><div class='x'><span>x ▶ left / right</span></div><div class='y'><span>y ▼ up / down</span></div><div class='z'><span>z ◉ towards you</span></div><div class='dot'></div></div><div class='side'><div class='r'><b class='p'>rotateX</b> tips forward, like a laptop lid</div><div class='r'><b class='t'>rotateY</b> turns sideways, like a door</div><div class='r'><b class='a'>rotateZ</b> spins flat, like a clock hand</div><div class='r'><b class='k'>translateZ</b> moves closer or further</div></div></div>",
+          "css": "body{margin:0;font:13px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.w{display:flex;gap:26px;align-items:center}.axes{position:relative;width:200px;height:170px;background:#fff;border-radius:14px;box-shadow:0 2px 10px #0001}.dot{position:absolute;left:60px;top:50px;width:12px;height:12px;border-radius:50%;background:#333}.x{position:absolute;left:66px;top:55px;width:120px;border-top:3px solid #7c5cff}.x span{position:absolute;top:4px;left:4px;color:#7c5cff;font-weight:600}.y{position:absolute;left:65px;top:56px;height:100px;border-left:3px solid #22c3a6}.y span{position:absolute;left:6px;bottom:0;color:#129b84;font-weight:600;white-space:nowrap}.z{position:absolute;left:20px;top:56px;width:62px;border-top:3px solid #ff6b8b;transform:rotate(-40deg);transform-origin:right}.z span{position:absolute;left:-70px;top:-18px;transform:rotate(40deg);color:#ff6b8b;font-weight:600;white-space:nowrap}.side{display:grid;gap:8px}.r{background:#fff;border-radius:10px;padding:8px 12px;box-shadow:0 1px 6px #0001}b{font-family:ui-monospace,monospace;margin-right:6px}.p{color:#7c5cff}.t{color:#129b84}.a{color:#d98a00}.k{color:#ff6b8b}",
+          "caption": "z is the new direction: straight out of the screen.",
+          "height": 230
+        },
+        {
+          "kind": "example",
+          "heading": "Without perspective it looks flat. With it, it looks real",
+          "html": "<div class=\"row\">\n  <div class=\"scene flat\"><div class=\"door\">no perspective</div></div>\n  <div class=\"scene deep\"><div class=\"door\">perspective: 300px</div></div>\n</div>",
+          "css": "body { font-family: system-ui; display: grid; place-items: center; height: 200px; margin: 0; }\n.row { display: flex; gap: 40px; }\n.deep { perspective: 300px; }\n.door {\n  width: 130px; height: 130px;\n  display: grid; place-items: center;\n  text-align: center; color: white; font-weight: 600;\n  border-radius: 12px;\n  background: linear-gradient(135deg, #7c5cff, #22c3a6);\n  animation: open 3s ease-in-out infinite alternate;\n}\n@keyframes open {\n  to { transform: rotateY(60deg); }\n}",
+          "explain": "Both doors run the same rotateY animation. The left one only gets thinner, like a squashed picture. The right one has a parent with perspective, so its far edge shrinks and its near edge grows. That's real depth.",
+          "notes": [
+            { "line": 3, "text": "The parent (the scene) gets perspective" }
+          ],
+          "height": 200
+        },
+        {
+          "kind": "text",
+          "heading": "Where perspective goes",
+          "body": "Put `perspective` on the parent (the stage), not on the thing that moves. Every child then shares one camera, so a group of cards looks like it's in the same room.\n\nSmaller numbers mean your eye is closer: `perspective: 200px` is dramatic, `perspective: 1000px` is subtle. Most real designs use something between 600px and 1200px.\n\n`perspective-origin` moves the eye left, right, up or down. `perspective-origin: top` is like looking down from a balcony."
+        },
+        {
+          "kind": "example",
+          "heading": "A tilt card that follows a hover",
+          "html": "<div class=\"stage\">\n  <div class=\"card\">\n    <h3>Asha's ticket</h3>\n    <p>Pune ▶ Goa · Seat 7A</p>\n  </div>\n</div>",
+          "css": "body { font-family: system-ui; display: grid; place-items: center; height: 220px; margin: 0; background: #faf8ff; }\n.stage { perspective: 700px; }\n.card {\n  width: 230px; padding: 22px;\n  color: white;\n  border-radius: 18px;\n  background: linear-gradient(135deg, #ff6b8b, #ffb547);\n  box-shadow: 0 12px 30px #ff6b8b55;\n  transform: rotateX(20deg) rotateY(-20deg);\n  transition: transform 0.6s;\n}\n.card:hover { transform: rotateX(0) rotateY(0) translateZ(40px); }\n.card h3 { margin: 0 0 6px; }",
+          "explain": "The card starts tilted back in 3D. On hover it straightens up and comes 40px towards you with translateZ, so it grows a little. translateZ only does something when there's perspective.",
+          "notes": [
+            { "line": 1, "text": "The stage holds the perspective" },
+            { "line": 2, "text": "Hover the card" }
+          ],
+          "height": 220
+        },
+        {
+          "kind": "table",
+          "heading": "The 3D toolbox",
+          "columns": ["Property / function", "What it does"],
+          "rows": [
+            ["perspective: 800px", "on the parent: how far the eye is from the scene"],
+            ["perspective-origin", "where the eye looks from (center, top, left...)"],
+            ["rotateX(a) / rotateY(a) / rotateZ(a)", "spin around one axis"],
+            ["translateZ(d)", "move towards (positive) or away (negative)"],
+            ["translate3d(x, y, z)", "move in all three directions at once"],
+            ["transform-style: preserve-3d", "lets children keep their own 3D positions (needed for cubes)"],
+            ["backface-visibility: hidden", "hides the back of an element when it's turned around"]
+          ]
+        },
+        {
+          "kind": "note",
+          "tone": "warn",
+          "text": "Each new box with a transform flattens its children back to 2D unless you add transform-style: preserve-3d. If your 3D object suddenly looks like a pile of flat paper, that's the reason."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "perspective: 50px is so close it's like pressing your nose against the screen. Try it once, just to see things go wild."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": ".card { transform: translateZ(80px); }",
+          "right": ".stage { perspective: 800px; }\n.card { transform: translateZ(80px); }",
+          "why": "Without perspective there is no depth to move in, so translateZ seems to do nothing. Give the parent a perspective."
+        },
+        {
+          "wrong": ".card { perspective: 800px; transform: rotateY(40deg); }",
+          "right": ".stage { perspective: 800px; }\n.card { transform: rotateY(40deg); }",
+          "why": "The perspective property affects the children of the element it's on. Put it on the parent, or use transform: perspective(800px) rotateY(40deg) on the element itself."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Which axis points out of the screen towards you?",
+          "options": ["x", "y", "z", "w"],
+          "answer": 2,
+          "explain": "x is left/right, y is up/down, z is towards and away from you."
+        },
+        {
+          "question": "Which perspective value gives the most dramatic 3D effect?",
+          "options": ["perspective: 200px", "perspective: 800px", "perspective: 2000px", "They all look the same"],
+          "answer": 0,
+          "explain": "A smaller value puts your eye closer to the object, so near parts look much bigger than far parts."
+        },
+        {
+          "question": "A door turns around like a hinge. Which function is that?",
+          "options": ["rotateX", "rotateY", "rotateZ", "skewY"],
+          "answer": 1,
+          "explain": "rotateY turns around the vertical axis, like a door or a revolving gate."
+        }
+      ],
+      "tryIt": {
+        "task": "Make the card tip forward like a laptop lid using rotateX(50deg) on hover. Then try perspective values of 200px and 1500px and compare.",
+        "html": "<div class=\"stage\">\n  <div class=\"card\">Hover me</div>\n</div>",
+        "css": "body { display: grid; place-items: center; height: 220px; margin: 0; font-family: system-ui; }\n.stage { perspective: 600px; }\n.card {\n  width: 160px; height: 110px;\n  display: grid; place-items: center;\n  color: white; font-weight: 700;\n  border-radius: 14px;\n  background: #7c5cff;\n  transition: transform 0.6s;\n}\n.card:hover {\n  transform: rotateY(40deg);\n}"
+      },
+      "remember": "z points at you; perspective on the parent decides how deep the world feels.",
+      "related": ["css-3d-card-flip", "css-3d-cube", "css-translate-rotate"]
+    },
+    {
+      "id": "css-3d-card-flip",
+      "title": "The 3D card flip",
+      "covers": ["3D Card Flip"],
+      "level": "advanced",
+      "minutes": 10,
+      "intro": "A flip card has a front and a back. On hover (or tap) it turns over in 3D to show the other side, like a playing card. It's a lovely way to show a photo on the front and details on the back, and it only needs four CSS ideas.",
+      "analogy": {
+        "icon": "🃏",
+        "title": "A flash card in your hand",
+        "text": "Meera studies with flash cards: a word on the front, its meaning on the back. She turns the card over and the front disappears behind it. The CSS flip card is the same: two faces glued back to back, and the whole card turns 180 degrees."
+      },
+      "sections": [
+        {
+          "kind": "steps",
+          "heading": "The recipe in four steps",
+          "items": [
+            { "label": "A stage with perspective", "detail": "The outer box gets perspective: 1000px so the turn looks 3D." },
+            { "label": "An inner card that turns", "detail": "It gets transform-style: preserve-3d and a transition on transform." },
+            { "label": "Two faces stacked on top of each other", "detail": "Both are position: absolute and inset: 0. Both get backface-visibility: hidden." },
+            { "label": "Pre-flip the back face", "detail": "The back starts at rotateY(180deg), facing away. When the card turns 180deg, the back now faces you." }
+          ]
+        },
+        {
+          "kind": "visual",
+          "heading": "How the two faces sit",
+          "html": "<div class='w'><div class='st'><div class='lbl'>stage · perspective</div><div class='card'><div class='lbl2'>card · preserve-3d</div><div class='f front'>FRONT<br><small>rotateY(0)</small></div><div class='f back'>BACK<br><small>rotateY(180deg)</small></div></div></div><div class='arr'>hover ▶ card turns 180deg</div></div>",
+          "css": "body{margin:0;font:13px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.w{display:flex;align-items:center;gap:20px}.st{border:3px dashed #7c5cff;border-radius:16px;padding:10px 16px 16px;background:#fff}.lbl{font:600 12px ui-monospace,monospace;color:#7c5cff;margin-bottom:6px}.card{border:2px solid #22c3a6;border-radius:12px;padding:8px;display:flex;gap:10px;flex-wrap:wrap;width:250px}.lbl2{width:100%;font:600 12px ui-monospace,monospace;color:#129b84}.f{flex:1;padding:16px 4px;text-align:center;border-radius:10px;color:#fff;font-weight:800}.front{background:#7c5cff}.back{background:#ff6b8b;opacity:.75}small{font:500 11px ui-monospace,monospace}.arr{color:#d98a00;font-weight:700}",
+          "caption": "In real life the faces are stacked on top of each other. They're drawn side by side here so you can see both.",
+          "height": 220
+        },
+        {
+          "kind": "example",
+          "heading": "A flip card (hover it)",
+          "html": "<div class=\"flip\">\n  <div class=\"card\">\n    <div class=\"face front\">🦁<b>Guess who?</b></div>\n    <div class=\"face back\">Lion<small>King of the jungle, sleeps 20 hours a day</small></div>\n  </div>\n</div>",
+          "css": "body { font-family: system-ui; display: grid; place-items: center; height: 260px; margin: 0; background: #faf8ff; }\n.flip { width: 180px; height: 220px; perspective: 1000px; }\n.card {\n  position: relative; width: 100%; height: 100%;\n  transform-style: preserve-3d;\n  transition: transform 0.8s;\n}\n.flip:hover .card { transform: rotateY(180deg); }\n.face {\n  position: absolute; inset: 0;\n  display: grid; place-content: center; gap: 8px;\n  text-align: center; padding: 16px; border-radius: 18px;\n  color: white; font-size: 18px;\n  backface-visibility: hidden;\n}\n.front { background: linear-gradient(135deg, #ffb547, #ff6b8b); font-size: 60px; }\n.front b { font-size: 18px; }\n.back { background: linear-gradient(135deg, #7c5cff, #22c3a6); transform: rotateY(180deg); }",
+          "explain": "Hover the outer box, not the card itself. If you used .card:hover, the card would wobble as it turns and the mouse falls off the edge. backface-visibility: hidden makes each face vanish when it points away from you.",
+          "notes": [
+            { "line": 1, "text": "Stage: hover this" },
+            { "line": 2, "text": "This part turns" },
+            { "line": 4, "text": "Starts turned away, revealed by the flip" }
+          ],
+          "height": 260
+        },
+        {
+          "kind": "example",
+          "heading": "Flip on its own: an auto-flipping card",
+          "html": "<div class=\"flip\">\n  <div class=\"card\">\n    <div class=\"face front\">2 + 2</div>\n    <div class=\"face back\">4 ✨</div>\n  </div>\n</div>",
+          "css": "body { font-family: system-ui; display: grid; place-items: center; height: 200px; margin: 0; }\n.flip { width: 160px; height: 120px; perspective: 800px; }\n.card {\n  position: relative; width: 100%; height: 100%;\n  transform-style: preserve-3d;\n  animation: turn 4s ease-in-out infinite;\n}\n@keyframes turn {\n  0%, 40%   { transform: rotateX(0); }\n  50%, 90%  { transform: rotateX(180deg); }\n  100%      { transform: rotateX(360deg); }\n}\n.face {\n  position: absolute; inset: 0; display: grid; place-items: center;\n  font-size: 30px; font-weight: 800; color: white; border-radius: 16px;\n  backface-visibility: hidden;\n}\n.front { background: #7c5cff; }\n.back { background: #22c3a6; transform: rotateX(180deg); }",
+          "explain": "This one flips top-to-bottom using rotateX, and an animation does it on a loop: question, pause, answer, pause. For a vertical flip, the back face must be pre-turned with rotateX too.",
+          "height": 200
+        },
+        {
+          "kind": "table",
+          "heading": "What each line is for",
+          "columns": ["Property", "On", "Why"],
+          "rows": [
+            ["perspective", "stage", "makes the turn look 3D, not just squashed"],
+            ["transform-style: preserve-3d", "card", "keeps the faces in 3D inside the turning card"],
+            ["transition: transform", "card", "turns smoothly instead of snapping"],
+            ["position: absolute; inset: 0", "faces", "stacks both faces exactly on top of each other"],
+            ["backface-visibility: hidden", "faces", "a face disappears when it points away from you"],
+            ["transform: rotateY(180deg)", "back face", "starts facing away, so it's hidden until the flip"]
+          ]
+        },
+        {
+          "kind": "note",
+          "tone": "tip",
+          "text": "Phones have no hover. Add a class with a tiny bit of JavaScript on click (card.classList.toggle('flipped')), or use :focus-within so tapping a button inside flips it."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "Forget backface-visibility and you get a mirror-writing card: the front text shows through backwards. It's how you accidentally invent a spy code."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": ".card:hover { transform: rotateY(180deg); }",
+          "right": ".flip:hover .card { transform: rotateY(180deg); }",
+          "why": "When the card itself is the hover target, it gets thinner as it turns, the mouse falls off, and it flickers back. Hover the steady outer box."
+        },
+        {
+          "wrong": ".back { backface-visibility: hidden; }",
+          "right": ".back { backface-visibility: hidden; transform: rotateY(180deg); }",
+          "why": "The back face must start already turned around. Otherwise it sits on top of the front and you see the back first."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "What does backface-visibility: hidden do?",
+          "options": ["Hides the element always", "Hides the element when its back is facing you", "Removes the shadow", "Stops the animation"],
+          "answer": 1,
+          "explain": "When a face turns more than 90 degrees away from you, it becomes invisible, so only the face pointing at you shows."
+        },
+        {
+          "question": "Why does the back face start with rotateY(180deg)?",
+          "options": ["So it's hidden at first and faces you after the card flips", "To make it upside down", "It's needed for perspective", "To make it load faster"],
+          "answer": 0,
+          "explain": "It starts turned away. When the whole card turns 180deg, 180 + 180 = 360, so the back now faces you."
+        },
+        {
+          "question": "Which property keeps the faces 3D inside the turning card?",
+          "options": ["perspective-origin", "transform-style: preserve-3d", "display: 3d", "z-index"],
+          "answer": 1,
+          "explain": "Without preserve-3d, the card flattens its children into one 2D picture and the flip trick breaks."
+        }
+      ],
+      "tryIt": {
+        "task": "Finish the flip card: add backface-visibility: hidden to both faces and pre-turn the back face. Then make it flip vertically with rotateX instead.",
+        "html": "<div class=\"flip\">\n  <div class=\"card\">\n    <div class=\"face front\">Kabir</div>\n    <div class=\"face back\">Loves cricket 🏏</div>\n  </div>\n</div>",
+        "css": "body { font-family: system-ui; display: grid; place-items: center; height: 240px; margin: 0; }\n.flip { width: 180px; height: 120px; perspective: 1000px; }\n.card {\n  position: relative; width: 100%; height: 100%;\n  transform-style: preserve-3d;\n  transition: transform 0.8s;\n}\n.flip:hover .card { transform: rotateY(180deg); }\n.face {\n  position: absolute; inset: 0;\n  display: grid; place-items: center;\n  color: white; font-weight: 700; border-radius: 14px;\n}\n.front { background: #7c5cff; }\n.back { background: #22c3a6; }"
+      },
+      "remember": "Stage with perspective, card with preserve-3d, two faces with hidden backs, and the back pre-turned 180deg.",
+      "related": ["css-3d-perspective", "css-3d-cube", "css-transitions"]
+    },
+    {
+      "id": "css-3d-cube",
+      "title": "Building a 3D cube",
+      "covers": ["3D Cube"],
+      "level": "advanced",
+      "minutes": 12,
+      "intro": "A cube is six squares, each turned to face a different way and pushed out from the centre. Put them in a box with preserve-3d, spin the box, and you have a real spinning dice made of nothing but CSS.",
+      "analogy": {
+        "icon": "🎲",
+        "title": "Folding a cardboard box",
+        "text": "Imagine Arjun cutting six squares of cardboard. He holds them all at the middle of the table, then turns each one to face its own direction (front, back, left, right, top, bottom) and slides it out by half the box's width. Six walls, one box. That's exactly what rotate and translateZ do."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "Each face: turn it, then push it out",
+          "html": "<div class='g'><div class='r h'><span>Face</span><span>Turn</span><span>Then push out</span></div><div class='r'><b class='a'>front</b><code>rotateY(0deg)</code><code>translateZ(60px)</code></div><div class='r'><b class='b'>right</b><code>rotateY(90deg)</code><code>translateZ(60px)</code></div><div class='r'><b class='c'>back</b><code>rotateY(180deg)</code><code>translateZ(60px)</code></div><div class='r'><b class='d'>left</b><code>rotateY(-90deg)</code><code>translateZ(60px)</code></div><div class='r'><b class='e'>top</b><code>rotateX(90deg)</code><code>translateZ(60px)</code></div><div class='r'><b class='f'>bottom</b><code>rotateX(-90deg)</code><code>translateZ(60px)</code></div></div>",
+          "css": "body{margin:0;font:13px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.g{background:#fff;border-radius:16px;padding:12px 16px;box-shadow:0 2px 10px #0001}.r{display:grid;grid-template-columns:70px 140px 140px;gap:10px;padding:5px 0;align-items:center}.h{font-weight:700;color:#777;border-bottom:1px solid #eee}code{font:12px ui-monospace,monospace;background:#f3efff;padding:3px 8px;border-radius:6px}b{color:#fff;text-align:center;padding:3px 0;border-radius:6px}.a{background:#7c5cff}.b{background:#22c3a6}.c{background:#ffb547}.d{background:#ff6b8b}.e{background:#4aa3ff}.f{background:#9b7bff}",
+          "caption": "The push-out distance is half the cube's size: a 120px cube uses translateZ(60px).",
+          "height": 260
+        },
+        {
+          "kind": "example",
+          "heading": "A spinning cube",
+          "html": "<div class=\"scene\">\n  <div class=\"cube\">\n    <div class=\"f front\">1</div>\n    <div class=\"f back\">6</div>\n    <div class=\"f right\">3</div>\n    <div class=\"f left\">4</div>\n    <div class=\"f top\">2</div>\n    <div class=\"f bottom\">5</div>\n  </div>\n</div>",
+          "css": "body { display: grid; place-items: center; height: 260px; margin: 0; background: #1d1838; font-family: system-ui; }\n.scene { width: 120px; height: 120px; perspective: 600px; }\n.cube {\n  position: relative; width: 100%; height: 100%;\n  transform-style: preserve-3d;\n  animation: spin 8s linear infinite;\n}\n@keyframes spin {\n  from { transform: rotateX(-20deg) rotateY(0); }\n  to   { transform: rotateX(-20deg) rotateY(360deg); }\n}\n.f {\n  position: absolute; inset: 0; display: grid; place-items: center;\n  font-size: 42px; font-weight: 800; color: white;\n  border: 2px solid #fff6; border-radius: 10px; opacity: 0.9;\n}\n.front  { background: #7c5cff; transform: rotateY(0deg)   translateZ(60px); }\n.right  { background: #22c3a6; transform: rotateY(90deg)  translateZ(60px); }\n.back   { background: #ffb547; transform: rotateY(180deg) translateZ(60px); }\n.left   { background: #ff6b8b; transform: rotateY(-90deg) translateZ(60px); }\n.top    { background: #4aa3ff; transform: rotateX(90deg)  translateZ(60px); }\n.bottom { background: #9b7bff; transform: rotateX(-90deg) translateZ(60px); }",
+          "explain": "The six faces are stacked in the middle, then each one is turned and pushed 60px out. The cube is tilted 20 degrees so you can see the top, and an animation spins it round and round forever.",
+          "notes": [
+            { "line": 1, "text": "Scene: the camera (perspective)" },
+            { "line": 2, "text": "Cube: preserve-3d, and it spins" },
+            { "line": 3, "text": "Six faces, each placed with its own transform" }
+          ],
+          "height": 260
+        },
+        {
+          "kind": "text",
+          "heading": "Why turn first, then push?",
+          "body": "Transforms run in the order you write them, and each one changes the direction for the next. After `rotateY(90deg)`, the face's own z direction points to the right. So `translateZ(60px)` pushes it right, out to where the right wall belongs.\n\nIf you wrote `translateZ(60px) rotateY(90deg)`, every face would go to the front first and then spin there. You'd get six squares sitting on top of each other at the front. Turn, then push."
+        },
+        {
+          "kind": "example",
+          "heading": "Show one face at a time on hover",
+          "html": "<div class=\"scene\">\n  <div class=\"cube\">\n    <div class=\"f front\">Hi!</div>\n    <div class=\"f right\">👋</div>\n  </div>\n</div>",
+          "css": "body { display: grid; place-items: center; height: 200px; margin: 0; font-family: system-ui; }\n.scene { width: 120px; height: 120px; perspective: 600px; }\n.cube {\n  position: relative; width: 100%; height: 100%;\n  transform-style: preserve-3d;\n  transform: translateZ(-60px);\n  transition: transform 0.8s;\n}\n.scene:hover .cube { transform: translateZ(-60px) rotateY(-90deg); }\n.f {\n  position: absolute; inset: 0; display: grid; place-items: center;\n  font-size: 32px; font-weight: 800; color: white; border-radius: 12px;\n}\n.front { background: #7c5cff; transform: translateZ(60px); }\n.right { background: #ff6b8b; transform: rotateY(90deg) translateZ(60px); }",
+          "explain": "Only two faces this time. Hover and the cube turns a quarter to the left, so the right face comes round to the front. The translateZ(-60px) on the cube pulls it back so the front face sits exactly where a flat box would be.",
+          "height": 200
+        },
+        {
+          "kind": "note",
+          "tone": "tip",
+          "text": "Change the cube size and you must change the push-out too. Make it easy with a variable: --size: 120px; and translateZ(calc(var(--size) / 2))."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "Tweak the keyframes to rotateX(360deg) rotateY(720deg) and your cube becomes a dice tumbling across a Ludo board."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": ".right { transform: translateZ(60px) rotateY(90deg); }",
+          "right": ".right { transform: rotateY(90deg) translateZ(60px); }",
+          "why": "Order matters. Turn the face first, then push it out along its new direction."
+        },
+        {
+          "wrong": ".cube { position: relative; animation: spin 8s infinite; }",
+          "right": ".cube { position: relative; transform-style: preserve-3d; animation: spin 8s infinite; }",
+          "why": "Without preserve-3d the faces are flattened onto the cube and it spins like a flat sticker, not a box."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "A cube is 200px wide. How far should each face be pushed out?",
+          "options": ["translateZ(200px)", "translateZ(100px)", "translateZ(50px)", "translateZ(400px)"],
+          "answer": 1,
+          "explain": "Half the size. The faces start in the middle, so they travel half the width to reach the edge."
+        },
+        {
+          "question": "Which transform places the top face?",
+          "options": ["rotateY(90deg) translateZ(60px)", "rotateX(90deg) translateZ(60px)", "translateY(-60px)", "rotateZ(90deg)"],
+          "answer": 1,
+          "explain": "rotateX tips the face so it lies flat, facing up, then translateZ pushes it to the top."
+        }
+      ],
+      "tryIt": {
+        "task": "Add the missing left, top and bottom faces so the cube is complete. Then make it spin faster by changing the animation time.",
+        "html": "<div class=\"scene\">\n  <div class=\"cube\">\n    <div class=\"f front\">A</div>\n    <div class=\"f back\">B</div>\n    <div class=\"f right\">C</div>\n  </div>\n</div>",
+        "css": "body { display: grid; place-items: center; height: 240px; margin: 0; font-family: system-ui; }\n.scene { width: 100px; height: 100px; perspective: 500px; }\n.cube {\n  position: relative; width: 100%; height: 100%;\n  transform-style: preserve-3d;\n  animation: spin 6s linear infinite;\n}\n@keyframes spin { to { transform: rotateX(360deg) rotateY(360deg); } }\n.f {\n  position: absolute; inset: 0; display: grid; place-items: center;\n  font-size: 30px; color: white; opacity: 0.85;\n}\n.front { background: #7c5cff; transform: translateZ(50px); }\n.back  { background: #ffb547; transform: rotateY(180deg) translateZ(50px); }\n.right { background: #22c3a6; transform: rotateY(90deg) translateZ(50px); }"
+      },
+      "remember": "Six faces, preserve-3d on the box: turn each face, then push it out by half the size.",
+      "related": ["css-3d-perspective", "css-3d-carousel", "css-animations"]
+    },
+    {
+      "id": "css-3d-carousel",
+      "title": "A 3D carousel",
+      "covers": ["3D Carousel"],
+      "level": "advanced",
+      "minutes": 12,
+      "intro": "A 3D carousel arranges cards in a ring, like horses on a merry-go-round, and spins the ring so each card comes to the front in turn. It uses the same trick as the cube: turn each card, push it out, spin the parent.",
+      "analogy": {
+        "icon": "🎠",
+        "title": "A merry-go-round at the fair",
+        "text": "Priya stands still and watches the merry-go-round turn. Each horse faces outwards, all at the same distance from the centre pole, evenly spaced around the circle. As the ring turns, one horse after another passes right in front of her. Each card in a 3D carousel is one horse."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "Seen from above: cards around a pole",
+          "html": "<div class='w'><div class='ring'><div class='pole'>pole</div><div class='c' style='--a:0deg'>1</div><div class='c' style='--a:60deg'>2</div><div class='c' style='--a:120deg'>3</div><div class='c' style='--a:180deg'>4</div><div class='c' style='--a:240deg'>5</div><div class='c' style='--a:300deg'>6</div></div><div class='eye'>👀 you<br>▲</div><div class='info'><b>6 cards</b> ▶ 360 / 6 = <b>60deg</b> apart<br>card n: <code>rotateY(n × 60deg)</code><br>then <code>translateZ(radius)</code></div></div>",
+          "css": "body{margin:0;font:13px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.w{display:grid;grid-template-columns:auto auto;gap:6px 28px;align-items:center}.ring{position:relative;width:170px;height:170px;border:2px dashed #b9a8ff;border-radius:50%}.pole{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:11px;color:#7c5cff;font-weight:700}.c{position:absolute;left:50%;top:50%;width:34px;height:12px;margin:-6px 0 0 -17px;background:#22c3a6;border-radius:4px;color:#fff;font-size:10px;line-height:12px;text-align:center;font-weight:700;transform:rotate(var(--a)) translateY(85px) rotate(180deg)}.eye{grid-row:2;text-align:center;color:#ff6b8b;font-weight:700;order:-1}.info{grid-row:1/3;grid-column:2;background:#fff;border-radius:12px;padding:12px 14px;line-height:1.9;box-shadow:0 2px 10px #0001}code{font:12px ui-monospace,monospace;background:#f3efff;padding:2px 6px;border-radius:5px}b{color:#7c5cff}",
+          "caption": "Same angle between every card, same distance from the centre. Spin the ring and each card passes the viewer.",
+          "height": 260
+        },
+        {
+          "kind": "example",
+          "heading": "A spinning carousel of six cards",
+          "html": "<div class=\"scene\">\n  <div class=\"ring\">\n    <div class=\"card\" style=\"--i:0\">🍎</div>\n    <div class=\"card\" style=\"--i:1\">🍌</div>\n    <div class=\"card\" style=\"--i:2\">🍇</div>\n    <div class=\"card\" style=\"--i:3\">🍉</div>\n    <div class=\"card\" style=\"--i:4\">🥭</div>\n    <div class=\"card\" style=\"--i:5\">🍓</div>\n  </div>\n</div>",
+          "css": "body { display: grid; place-items: center; height: 280px; margin: 0; background: linear-gradient(#1d1838, #3a2c6e); }\n.scene { width: 110px; height: 140px; perspective: 900px; }\n.ring {\n  position: relative; width: 100%; height: 100%;\n  transform-style: preserve-3d;\n  animation: spin 12s linear infinite;\n}\n.scene:hover .ring { animation-play-state: paused; }\n@keyframes spin { to { transform: rotateY(-360deg); } }\n.card {\n  position: absolute; inset: 0;\n  display: grid; place-items: center; font-size: 50px;\n  border-radius: 16px;\n  background: linear-gradient(135deg, #7c5cff, #ff6b8b);\n  border: 2px solid #fff5;\n  transform: rotateY(calc(var(--i) * 60deg)) translateZ(180px);\n}",
+          "explain": "Each card gets its number in --i. One CSS rule turns card number i by i × 60deg and pushes it 180px out, so all six spread around the ring. The ring spins forever, and pauses while you hover.",
+          "notes": [
+            { "line": 2, "text": "The ring spins, the cards ride along" },
+            { "line": 3, "text": "--i is the card's seat number around the ring" }
+          ],
+          "height": 280
+        },
+        {
+          "kind": "steps",
+          "heading": "Build any carousel",
+          "items": [
+            { "label": "Count the cards", "detail": "n cards means 360 / n degrees between them. 6 cards: 60deg. 8 cards: 45deg." },
+            { "label": "Give each card its angle", "detail": "rotateY(i × angle). A custom property like --i keeps the CSS to one rule." },
+            { "label": "Pick a radius and push out", "detail": "translateZ(radius). Too small and cards overlap; a bit more than the card width is a good start." },
+            { "label": "Spin the ring", "detail": "transform-style: preserve-3d on the ring, then animate rotateY, or turn it one step at a time with a class." }
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "Step from card to card instead of spinning",
+          "html": "<div class=\"scene\">\n  <div class=\"ring\">\n    <div class=\"card\" style=\"--i:0\">Mon</div>\n    <div class=\"card\" style=\"--i:1\">Tue</div>\n    <div class=\"card\" style=\"--i:2\">Wed</div>\n    <div class=\"card\" style=\"--i:3\">Thu</div>\n  </div>\n</div>",
+          "css": "body { display: grid; place-items: center; height: 220px; margin: 0; font-family: system-ui; }\n.scene { width: 100px; height: 80px; perspective: 700px; }\n.ring {\n  position: relative; width: 100%; height: 100%;\n  transform-style: preserve-3d;\n  animation: step 8s infinite;\n}\n@keyframes step {\n  0%, 20%   { transform: translateZ(-90px) rotateY(0); }\n  25%, 45%  { transform: translateZ(-90px) rotateY(-90deg); }\n  50%, 70%  { transform: translateZ(-90px) rotateY(-180deg); }\n  75%, 95%  { transform: translateZ(-90px) rotateY(-270deg); }\n  100%      { transform: translateZ(-90px) rotateY(-360deg); }\n}\n.card {\n  position: absolute; inset: 0; display: grid; place-items: center;\n  font-weight: 800; color: white; border-radius: 12px; background: #22c3a6;\n  transform: rotateY(calc(var(--i) * 90deg)) translateZ(90px);\n}",
+          "explain": "Four cards, 90 degrees apart. The keyframes turn the ring a quarter, pause, turn again, pause. That's how product sliders show one item at a time with a 3D swing.",
+          "height": 220
+        },
+        {
+          "kind": "note",
+          "tone": "tip",
+          "text": "A nice radius for n cards of width w is about w / (2 × tan(180deg / n)). For 6 cards 110px wide that's about 95px; push a bit further (like 180px) to leave gaps between them."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "Set the number of cards to 12 and label them with months, and you've built a calendar that spins like a Ferris wheel lying on its side."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": ".card:nth-child(2) { transform: rotateY(50deg) translateZ(180px); }",
+          "right": ".card { transform: rotateY(calc(var(--i) * 60deg)) translateZ(180px); }",
+          "why": "Hand-typed angles drift out of even spacing. Work it out from the card number: 360 divided by the number of cards, times the index."
+        },
+        {
+          "wrong": ".ring { animation: spin 12s linear infinite; }",
+          "right": ".ring { transform-style: preserve-3d; animation: spin 12s linear infinite; }",
+          "why": "Without preserve-3d the cards are flattened into the ring and you just see one squashed picture spinning."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "A carousel has 8 cards. How many degrees apart should they be?",
+          "options": ["8deg", "45deg", "60deg", "90deg"],
+          "answer": 1,
+          "explain": "A full circle is 360 degrees, and 360 / 8 = 45."
+        },
+        {
+          "question": "What makes the whole ring turn?",
+          "options": ["Animating rotateY on the ring", "Animating each card's translateZ", "Changing perspective", "Using rotateZ on the scene"],
+          "answer": 0,
+          "explain": "The cards are fixed in the ring. Turn the ring around its vertical axis and all the cards ride along."
+        },
+        {
+          "question": "What does animation-play-state: paused do on hover?",
+          "options": ["Restarts the animation", "Freezes it where it is", "Reverses it", "Removes it"],
+          "answer": 1,
+          "explain": "It freezes the spin at its current frame, and it carries on when the mouse leaves."
+        }
+      ],
+      "tryIt": {
+        "task": "Add two more cards (--i:4 and --i:5) and change the angle so all six are spaced evenly. Then make the ring spin the other way.",
+        "html": "<div class=\"scene\">\n  <div class=\"ring\">\n    <div class=\"card\" style=\"--i:0\">⚽</div>\n    <div class=\"card\" style=\"--i:1\">🏏</div>\n    <div class=\"card\" style=\"--i:2\">🏀</div>\n    <div class=\"card\" style=\"--i:3\">🎾</div>\n  </div>\n</div>",
+        "css": "body { display: grid; place-items: center; height: 260px; margin: 0; background: #1d1838; }\n.scene { width: 100px; height: 120px; perspective: 800px; }\n.ring {\n  position: relative; width: 100%; height: 100%;\n  transform-style: preserve-3d;\n  animation: spin 10s linear infinite;\n}\n@keyframes spin { to { transform: rotateY(360deg); } }\n.card {\n  position: absolute; inset: 0; display: grid; place-items: center;\n  font-size: 44px; border-radius: 14px; background: #7c5cff;\n  transform: rotateY(calc(var(--i) * 90deg)) translateZ(150px);\n}"
+      },
+      "remember": "Carousel = cards 360/n degrees apart, pushed out by a radius, inside a spinning preserve-3d ring.",
+      "related": ["css-3d-cube", "css-3d-perspective", "css-animations"]
+    }
+  ]
+}

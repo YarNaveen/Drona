@@ -1,0 +1,448 @@
+{
+  "subject": "css",
+  "id": "css-advanced-borders-backgrounds",
+  "title": "CSS Borders and Backgrounds, Advanced",
+  "order": 80,
+  "blurb": "Soft corners, picture-frame borders, layered backgrounds and colour words that do clever things.",
+  "topics": [
+    {
+      "id": "css-rounded-corners",
+      "title": "Rounded corners with border-radius",
+      "covers": ["CSS Rounded Corners"],
+      "level": "beginner",
+      "minutes": 8,
+      "intro": "border-radius rounds off the sharp corners of any box. One value rounds all four corners; four values round each corner on its own; a big enough value turns a square into a circle. It's the quickest way to make a page feel soft and friendly.",
+      "analogy": {
+        "icon": "🧼",
+        "title": "Sanding the corners of a wooden board",
+        "text": "A carpenter sands the corners of a table so nobody bumps into a sharp point. border-radius is your sandpaper: a little sanding gives a gentle curve, a lot of sanding turns a square tile into a round coaster."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "The radius is an invisible circle in each corner",
+          "html": "<div class='row'><div class='c'><div class='box r0'></div><b>0</b><i>sharp</i></div><div class='c'><div class='box r1'><span class='ring'></span></div><b>16px</b><i>soft</i></div><div class='c'><div class='box r2'></div><b>40px</b><i>pill-ish</i></div><div class='c'><div class='box r3'></div><b>50%</b><i>circle</i></div></div>",
+          "css": "body{margin:0;font:14px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.row{display:flex;gap:22px}.c{display:flex;flex-direction:column;align-items:center;gap:4px}.box{width:90px;height:90px;background:linear-gradient(135deg,#7c5cff,#22c3a6);position:relative}.r0{border-radius:0}.r1{border-radius:16px}.r2{border-radius:40px}.r3{border-radius:50%}.ring{position:absolute;left:0;top:0;width:32px;height:32px;border:2px dashed #ffb547;border-radius:50%}b{font:700 13px ui-monospace,monospace;color:#5a3fd6}i{font-style:normal;color:#777;font-size:12px}",
+          "caption": "The dashed circle shows the curve: border-radius: 16px puts a 16px-radius circle in the corner and trims along it.",
+          "height": 200
+        },
+        {
+          "kind": "example",
+          "heading": "Three cards, three amounts of rounding",
+          "html": "<div class='card a'>8px</div>\n<div class='card b'>24px</div>\n<div class='card c'>50%</div>",
+          "css": "body { display: flex; gap: 16px; font: 600 16px system-ui; padding: 20px; }\n.card {\n  width: 110px;\n  height: 110px;\n  display: grid;\n  place-items: center;\n  color: white;\n  background: linear-gradient(135deg, #7c5cff, #ff6b8b);\n}\n.a { border-radius: 8px; }\n.b { border-radius: 24px; }\n.c { border-radius: 50%; }",
+          "explain": "The same square, sanded three ways. 50% means \"half the width\", which is exactly enough to turn a square into a circle.",
+          "notes": [
+            { "line": 3, "text": "50% on a square = a perfect circle" }
+          ]
+        },
+        {
+          "kind": "text",
+          "heading": "One value, or one per corner",
+          "body": "With one value, all four corners match: `border-radius: 12px`.\n\nWith four values, they go clockwise from the top-left: top-left, top-right, bottom-right, bottom-left. A trick to remember: start at the top-left and walk around like a clock hand.\n\nTwo values mean \"top-left and bottom-right\" then \"top-right and bottom-left\", the diagonals. You can also set one corner by name, like `border-top-left-radius: 30px`."
+        },
+        {
+          "kind": "example",
+          "heading": "Chat bubbles: round three corners, keep one sharp",
+          "html": "<p class='msg them'>Asha: Done with the homework? 📚</p>\n<p class='msg me'>Ravi: Almost! 5 minutes 🙏</p>",
+          "css": "body { font: 15px system-ui; padding: 16px; display: flex; flex-direction: column; }\n.msg { padding: 10px 14px; max-width: 70%; margin: 6px 0; }\n.them {\n  background: #eef2ff;\n  border-radius: 18px 18px 18px 4px;\n}\n.me {\n  align-self: flex-end;\n  color: white;\n  background: #7c5cff;\n  border-radius: 18px 18px 4px 18px;\n}",
+          "explain": "Four values, clockwise from the top-left. The one small corner points at whoever sent the message, just like your favourite chat app.",
+          "notes": [
+            { "line": 1, "text": "small bottom-left corner points left" },
+            { "line": 2, "text": "small bottom-right corner points right" }
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "Fun shapes: pill, leaf and blob",
+          "html": "<button class='pill'>Pill button</button>\n<div class='leaf'></div>\n<div class='blob'></div>",
+          "css": "body { display: flex; gap: 20px; align-items: center; padding: 20px; }\n.pill {\n  padding: 12px 26px; border: 0; font: 600 15px system-ui;\n  color: white; background: #22c3a6;\n  border-radius: 999px;\n}\n.leaf {\n  width: 80px; height: 80px; background: #7cd992;\n  border-radius: 0 70% 0 70%;\n}\n.blob {\n  width: 90px; height: 90px; background: #ffb547;\n  border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;\n  animation: wobble 4s ease-in-out infinite alternate;\n}\n@keyframes wobble { to { border-radius: 30% 70% 70% 30% / 30% 50% 50% 70%; } }",
+          "explain": "999px makes a perfect pill whatever the button's height. The slash in the blob gives each corner a different width and height, so corners become ovals. Animate it and the blob wobbles like jelly."
+        },
+        {
+          "kind": "table",
+          "heading": "border-radius at a glance",
+          "columns": ["You write", "What you get"],
+          "rows": [
+            ["border-radius: 10px", "all four corners rounded the same"],
+            ["border-radius: 10px 30px", "top-left + bottom-right 10px, the other two 30px"],
+            ["border-radius: 4px 8px 16px 32px", "top-left, top-right, bottom-right, bottom-left"],
+            ["border-radius: 50%", "circle (square box) or ellipse (rectangle)"],
+            ["border-radius: 999px", "pill shape: fully round ends"],
+            ["border-top-left-radius: 20px", "just one corner"],
+            ["border-radius: 50% / 20%", "horizontal / vertical radius: oval corners"]
+          ]
+        },
+        {
+          "kind": "note",
+          "tone": "tip",
+          "text": "Rounded corners also clip what's inside if you add `overflow: hidden`. That's how photo cards get round corners on their image too."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "Before border-radius existed, people made rounded corners by slicing four tiny corner images in Photoshop and gluing them on. One line of CSS replaced a whole afternoon."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": ".avatar {\n  width: 120px;\n  height: 80px;\n  border-radius: 50%;\n}",
+          "right": ".avatar {\n  width: 120px;\n  height: 120px;\n  border-radius: 50%;\n}",
+          "why": "50% on a rectangle gives an oval, not a circle. Make the width and height equal first."
+        },
+        {
+          "wrong": ".card { border-radius: 16px; }\n/* the photo inside still has sharp corners */",
+          "right": ".card { border-radius: 16px; overflow: hidden; }",
+          "why": "border-radius rounds the box itself, but children can poke out of the corners. overflow: hidden trims them to the curve."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "In `border-radius: 2px 4px 6px 8px`, which corner gets 6px?",
+          "options": ["top-left", "top-right", "bottom-right", "bottom-left"],
+          "answer": 2,
+          "explain": "Clockwise from the top-left: top-left 2px, top-right 4px, bottom-right 6px, bottom-left 8px."
+        },
+        {
+          "question": "What's the easiest way to make a button into a pill, whatever its height?",
+          "options": ["border-radius: 10px", "border-radius: 999px", "border-radius: 50% 0", "border: round"],
+          "answer": 1,
+          "explain": "A huge radius is capped at half the height, so the ends are always perfect half-circles."
+        },
+        {
+          "question": "A 200px × 100px box gets `border-radius: 50%`. What shape is it?",
+          "options": ["A circle", "An oval (ellipse)", "A square", "A pill with flat sides"],
+          "answer": 1,
+          "explain": "50% of the width and 50% of the height differ, so each corner curve is an oval and the whole box becomes an ellipse."
+        }
+      ],
+      "tryIt": {
+        "task": "Turn the square into a circle, then try a chat-bubble shape with one sharp corner, then make your own blob with the slash syntax.",
+        "html": "<div class='shape'>🙂</div>",
+        "css": "body { padding: 30px; }\n.shape {\n  width: 140px;\n  height: 140px;\n  display: grid;\n  place-items: center;\n  font-size: 50px;\n  background: linear-gradient(135deg, #7c5cff, #22c3a6);\n  border-radius: 0;\n}"
+      },
+      "remember": "border-radius sands corners: one value for all, four go clockwise from top-left, 50% makes a circle.",
+      "related": ["css-border-images", "css-box-shadow", "css-image-shapes"]
+    },
+    {
+      "id": "css-border-images",
+      "title": "Border images: a picture as your border",
+      "covers": ["CSS Border Images"],
+      "level": "intermediate",
+      "minutes": 9,
+      "intro": "border-image lets you paint a border with an image or a gradient instead of a plain colour. The browser slices your image into nine pieces: four corners, four edges and a middle, then wraps the pieces around your box. Great for fancy frames, certificates and rainbow outlines.",
+      "analogy": {
+        "icon": "🖼️",
+        "title": "A photo frame cut from one long strip",
+        "text": "A framer takes one decorated strip of wood, keeps the four corner pieces exactly as they are, and stretches or repeats the straight bits to fit any size of photo. border-image does the same with your picture: corners stay, edges stretch or repeat."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "Nine slices: corners stay, edges fit",
+          "html": "<div class='wrap'><div class='g'><b class='k'>corner</b><b class='e'>edge ↔</b><b class='k'>corner</b><b class='e'>edge ↕</b><b class='m'>middle<br><small>(dropped unless fill)</small></b><b class='e'>edge ↕</b><b class='k'>corner</b><b class='e'>edge ↔</b><b class='k'>corner</b></div><div class='side'><p><span class='dot k'></span>corners: copied as they are</p><p><span class='dot e'></span>edges: stretched or repeated</p><p><span class='dot m'></span>middle: empty by default</p></div></div>",
+          "css": "body{margin:0;font:13px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.wrap{display:flex;gap:24px;align-items:center}.g{display:grid;grid-template-columns:60px 120px 60px;grid-template-rows:50px 90px 50px;gap:4px}.g b{display:grid;place-items:center;border-radius:8px;font-weight:600;font-size:12px;text-align:center}.k{background:#ffb547}.e{background:#c9bdff}.m{background:#eee;color:#888;border:2px dashed #ccc}small{font-weight:400}.side p{margin:8px 0;display:flex;gap:8px;align-items:center}.dot{width:14px;height:14px;border-radius:4px;display:inline-block}",
+          "caption": "border-image-slice tells the browser where to cut. The cuts make a noughts-and-crosses grid over your image.",
+          "height": 240
+        },
+        {
+          "kind": "example",
+          "heading": "A rainbow border from a gradient",
+          "html": "<div class='box'>Meera's certificate 🏆</div>",
+          "css": "body { padding: 24px; font: 600 18px system-ui; }\n.box {\n  padding: 24px;\n  text-align: center;\n  border: 12px solid;\n  border-image: linear-gradient(45deg, #7c5cff, #22c3a6, #ffb547, #ff6b8b) 1;\n}",
+          "explain": "A gradient is an image as far as CSS is concerned, so it can be a border image. The `1` at the end is the slice: with gradients, 1 simply means \"use the whole thing\".",
+          "notes": [
+            { "line": 1, "text": "the border's width comes from border: 12px" }
+          ]
+        },
+        {
+          "kind": "text",
+          "heading": "The parts of border-image",
+          "body": "`border-image` is a shorthand for five properties. You usually only need three:\n\n`border-image-source`: the picture or gradient.\n\n`border-image-slice`: how far in from each edge to cut. Numbers mean pixels of the image (no `px` unit!), or use percentages.\n\n`border-image-repeat`: what the edges do to fit: `stretch` (default), `repeat`, `round` (repeat, but resize so whole tiles fit) or `space`.\n\nThe box must have a `border` with a width, or there's nowhere to paint."
+        },
+        {
+          "kind": "example",
+          "heading": "A dotted frame drawn with an SVG image",
+          "html": "<div class='frame'>Kabir's comic strip 💥</div>",
+          "css": "body { padding: 24px; font: 700 18px system-ui; }\n.frame {\n  padding: 20px;\n  text-align: center;\n  border: 24px solid transparent;\n  border-image-source: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='30'%3E%3Crect width='30' height='30' fill='%237c5cff'/%3E%3Ccircle cx='15' cy='15' r='7' fill='%23ffb547'/%3E%3C/svg%3E\");\n  border-image-slice: 10;\n  border-image-repeat: round;\n}",
+          "explain": "The image is a 30×30 purple tile with an amber dot. We cut 10 in from every side, so the edges are the dot's middle strip, repeated with round so the dots fit neatly. Try changing round to stretch and watch the dots squash."
+        },
+        {
+          "kind": "compare",
+          "heading": "stretch versus round",
+          "left": { "label": "stretch (default)", "code": "border-image-repeat: stretch;", "note": "One edge piece pulled long like chewing gum. Fine for gradients, ugly for patterns." },
+          "right": { "label": "round", "code": "border-image-repeat: round;", "note": "Edge piece repeated, then gently resized so a whole number of tiles fits. Patterns stay neat." }
+        },
+        {
+          "kind": "table",
+          "heading": "The border-image properties",
+          "columns": ["Property", "What it sets", "Example"],
+          "rows": [
+            ["border-image-source", "the image or gradient", "url(frame.png)"],
+            ["border-image-slice", "where to cut (no px)", "30 or 25%"],
+            ["border-image-width", "how thick to draw it", "20px"],
+            ["border-image-outset", "push the image outside the box", "8px"],
+            ["border-image-repeat", "stretch, repeat, round, space", "round"],
+            ["border-image", "shorthand: source slice / width / outset repeat", "url(f.png) 30 round"]
+          ]
+        },
+        {
+          "kind": "note",
+          "tone": "warn",
+          "text": "border-image ignores border-radius. If you want a rounded gradient border, use a gradient background with background-clip instead (see Backgrounds, Advanced)."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": ".box {\n  border-image: linear-gradient(red, blue) 1;\n}",
+          "right": ".box {\n  border: 8px solid;\n  border-image: linear-gradient(red, blue) 1;\n}",
+          "why": "Without a border width there is nothing to paint on. Give the box a border first."
+        },
+        {
+          "wrong": "border-image-slice: 30px;",
+          "right": "border-image-slice: 30;",
+          "why": "Slice numbers are pixels of the image itself, written without a unit. Adding px makes the whole rule invalid."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Into how many pieces does border-image cut the image?",
+          "options": ["4", "8", "9", "12"],
+          "answer": 2,
+          "explain": "Four corners, four edges and a middle: a 3 by 3 grid."
+        },
+        {
+          "question": "Which repeat value tiles the edge but resizes the tiles so whole ones fit?",
+          "options": ["stretch", "repeat", "round", "fill"],
+          "answer": 2,
+          "explain": "round repeats, then scales a little so no tile is chopped in half."
+        }
+      ],
+      "tryIt": {
+        "task": "Change the gradient colours, make the border thicker, then swap the gradient for a repeating-linear-gradient to get candy stripes.",
+        "html": "<div class='box'>Priya's poster 🎨</div>",
+        "css": "body { padding: 24px; font: 600 18px system-ui; }\n.box {\n  padding: 24px;\n  text-align: center;\n  border: 10px solid;\n  border-image: linear-gradient(90deg, #7c5cff, #ff6b8b) 1;\n}"
+      },
+      "remember": "border-image slices a picture into nine: corners stay, edges stretch or repeat, and you need a border width to paint on.",
+      "related": ["css-rounded-corners", "css-linear-gradients", "css-backgrounds-advanced"]
+    },
+    {
+      "id": "css-backgrounds-advanced",
+      "title": "Backgrounds, advanced: layers, size, origin and clip",
+      "covers": ["Multiple Backgrounds", "Background Size", "Background Origin", "Background Clip"],
+      "level": "intermediate",
+      "minutes": 13,
+      "intro": "A box can have many background layers stacked on top of each other, and you control how big each one is, where it starts and where it gets cut off. These four tools turn plain boxes into hero banners, gradient text and fancy borders without a single extra element.",
+      "analogy": {
+        "icon": "🥪",
+        "title": "Making a layered sandwich",
+        "text": "You stack bread, cheese, tomato and lettuce. The first thing you list goes on top. background-size is how big you slice each layer, background-origin is where you start placing it, and background-clip is where you trim the crust."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "Three boxes inside every element",
+          "html": "<div class='bb'><span class='t t1'>border-box</span><div class='pb'><span class='t t2'>padding-box</span><div class='cb'>content-box</div></div></div>",
+          "css": "body{margin:0;font:13px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.bb{position:relative;border:22px dashed #ff6b8b;background:#ffe1e8;padding:0;border-radius:6px}.pb{position:relative;padding:30px;background:#fff1d6;outline:2px solid #ffb547}.cb{background:#d8f6ef;border:2px solid #22c3a6;padding:18px 34px;font-weight:600;color:#127a68}.t{position:absolute;font:700 11px ui-monospace,monospace;white-space:nowrap}.t1{top:-20px;left:4px;color:#c2385a}.t2{top:6px;left:8px;color:#b5770f}",
+          "caption": "origin chooses which box the background starts from; clip chooses which box it gets cut to.",
+          "height": 240
+        },
+        {
+          "kind": "example",
+          "heading": "Multiple backgrounds: the first one is on top",
+          "html": "<div class='hero'>Welcome, Arjun! ☀️</div>",
+          "css": "body { margin: 0; padding: 16px; }\n.hero {\n  height: 170px;\n  display: grid;\n  place-items: center;\n  font: 700 24px system-ui;\n  color: white;\n  border-radius: 16px;\n  background:\n    radial-gradient(circle at 85% 25%, #ffe08a 0 28px, transparent 30px),\n    linear-gradient(transparent 70%, #2e9e6b 70%),\n    linear-gradient(#7c5cff, #ff9fb5);\n}",
+          "explain": "Three layers separated by commas: a sun, green grass, and a sunset sky. The first layer listed is painted on top, like the top slice of the sandwich.",
+          "notes": [
+            { "line": 1, "text": "one element, three background layers" }
+          ]
+        },
+        {
+          "kind": "text",
+          "heading": "background-size: how big each layer is",
+          "body": "`auto` (default): the image's own size.\n\n`cover`: grow or shrink until the box is completely covered, even if some edges get cropped. Perfect for hero photos.\n\n`contain`: grow or shrink until the whole image fits inside. Nothing is cropped, but there may be empty space.\n\nYou can also give exact sizes: `200px 100px`, or `50% auto`. Small sizes plus repeating make patterns."
+        },
+        {
+          "kind": "example",
+          "heading": "cover versus contain, side by side",
+          "html": "<div class='box cover'>cover</div>\n<div class='box contain'>contain</div>",
+          "css": "body { display: flex; gap: 14px; padding: 16px; font: 700 14px system-ui; }\n.box {\n  width: 180px; height: 120px;\n  color: white; padding: 6px;\n  border: 2px solid #ccc; border-radius: 10px;\n  background: #eee no-repeat center url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='48' fill='%237c5cff'/%3E%3Ctext x='50' y='64' font-size='42' text-anchor='middle'%3E🐯%3C/text%3E%3C/svg%3E\");\n}\n.cover { background-size: cover; }\n.contain { background-size: contain; }",
+          "explain": "The picture is a square. cover stretches it until the wide box is full, so the top and bottom get cut. contain keeps the whole circle visible and leaves grey space at the sides."
+        },
+        {
+          "kind": "example",
+          "heading": "A pattern from a tiny tile",
+          "html": "<div class='dots'></div>",
+          "css": "body { padding: 16px; }\n.dots {\n  height: 150px;\n  border-radius: 14px;\n  background-color: #1e1b3a;\n  background-image: radial-gradient(#ffb547 2px, transparent 3px);\n  background-size: 20px 20px;\n  animation: drift 6s linear infinite;\n}\n@keyframes drift { to { background-position: 40px 40px; } }",
+          "explain": "background-size makes each tile 20px square, and the tile repeats. Animate background-position and the stars drift forever."
+        },
+        {
+          "kind": "text",
+          "heading": "background-origin and background-clip",
+          "body": "Both take the same three words: `border-box`, `padding-box`, `content-box`.\n\n`background-origin` decides where position 0,0 is: where the image starts. Default: `padding-box`.\n\n`background-clip` decides where painting stops. Default: `border-box`, which is why a dashed border shows the background through its gaps.\n\nAnd the star trick: `background-clip: text` cuts the background to the shape of the letters. Make the text colour transparent and you get gradient text."
+        },
+        {
+          "kind": "example",
+          "heading": "Gradient text and a rounded gradient border",
+          "html": "<h1 class='shiny'>Drona Academy</h1>\n<div class='fancy'>Rounded gradient border ✨</div>",
+          "css": "body { padding: 16px; font-family: system-ui; }\n.shiny {\n  font-size: 40px; margin: 0 0 16px;\n  background: linear-gradient(90deg, #7c5cff, #ff6b8b, #ffb547, #7c5cff);\n  background-size: 300% 100%;\n  background-clip: text;\n  color: transparent;\n  animation: shine 4s linear infinite;\n}\n@keyframes shine { to { background-position: 300% 0; } }\n.fancy {\n  padding: 18px; border-radius: 16px; font-weight: 600;\n  border: 4px solid transparent;\n  background:\n    linear-gradient(white, white) padding-box,\n    linear-gradient(135deg, #7c5cff, #22c3a6) border-box;\n}",
+          "explain": "The heading's gradient is clipped to the letters and slides along forever. The box has two layers: a white one clipped to the padding-box, and a gradient one that shows only in the transparent border. Unlike border-image, this keeps the rounded corners.",
+          "notes": [
+            { "line": 1, "text": "background-clip: text makes gradient letters" },
+            { "line": 2, "text": "two layers, two different clips" }
+          ]
+        },
+        {
+          "kind": "table",
+          "heading": "Quick reference",
+          "columns": ["Property", "Common values", "Default"],
+          "rows": [
+            ["background (many layers)", "layer1, layer2, layer3 (first on top)", "one layer"],
+            ["background-size", "auto, cover, contain, 50% auto, 20px 20px", "auto"],
+            ["background-origin", "border-box, padding-box, content-box", "padding-box"],
+            ["background-clip", "border-box, padding-box, content-box, text", "border-box"]
+          ]
+        },
+        {
+          "kind": "note",
+          "tone": "tip",
+          "text": "background-color is always the bottom layer, under every image. In the shorthand, put the colour only in the last layer."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "background: url(sky.svg);\nbackground: url(sun.svg);",
+          "right": "background: url(sun.svg), url(sky.svg);",
+          "why": "Two separate declarations: the second one replaces the first. Layers must be in one declaration, separated by commas."
+        },
+        {
+          "wrong": ".shiny {\n  background: linear-gradient(90deg, red, blue);\n  background-clip: text;\n}",
+          "right": ".shiny {\n  background: linear-gradient(90deg, red, blue);\n  background-clip: text;\n  color: transparent;\n}",
+          "why": "The gradient is there, but solid text colour is painted on top of it. Make the text transparent so the gradient shows through the letters."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "In `background: url(a.svg), url(b.svg);`, which image is on top?",
+          "options": ["a.svg", "b.svg", "Whichever loads first", "They blend 50/50"],
+          "answer": 0,
+          "explain": "The first layer listed is painted on top."
+        },
+        {
+          "question": "You want a photo to fill the whole banner even if its edges get cropped. Which value?",
+          "options": ["background-size: contain", "background-size: cover", "background-size: auto", "background-clip: text"],
+          "answer": 1,
+          "explain": "cover always covers the box completely, cropping as needed."
+        },
+        {
+          "question": "Which property makes gradient text possible?",
+          "options": ["background-origin: text", "background-clip: text", "text-gradient: on", "color: gradient"],
+          "answer": 1,
+          "explain": "background-clip: text trims the background to the letter shapes. Add color: transparent to see it."
+        }
+      ],
+      "tryIt": {
+        "task": "Add a fourth layer to the sky: a second, smaller sun (or a moon) on the left. Then change background-size on the dots to make them bigger.",
+        "html": "<div class='hero'>Good evening! 🌙</div>",
+        "css": "body { margin: 0; padding: 16px; }\n.hero {\n  height: 170px;\n  display: grid;\n  place-items: center;\n  font: 700 24px system-ui;\n  color: white;\n  border-radius: 16px;\n  background:\n    radial-gradient(circle at 80% 30%, #fff6c9 0 22px, transparent 24px),\n    radial-gradient(#fff 1px, transparent 2px) 0 0 / 24px 24px,\n    linear-gradient(#1e1b3a, #5a3fd6);\n}"
+      },
+      "remember": "Layers stack first-on-top; size scales them, origin says where they start, clip says where they stop.",
+      "related": ["css-linear-gradients", "css-radial-gradients", "css-text-effects", "css-border-images"]
+    },
+    {
+      "id": "css-color-keywords",
+      "title": "Color keywords: transparent, currentColor and inherit",
+      "covers": ["Color Keywords"],
+      "level": "beginner",
+      "minutes": 7,
+      "intro": "Besides names like red and teal, CSS has a few special colour words that do smart things. `transparent` is see-through, `currentColor` copies the element's text colour, and `inherit` copies the parent's value. Used well, they let you change one colour and have everything else follow.",
+      "analogy": {
+        "icon": "👕",
+        "title": "A school uniform rule",
+        "text": "The rule says \"your tie matches your shirt\". You don't name a colour: whatever shirt you wear, the tie follows. currentColor is that rule: borders and icons follow the text colour automatically."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "Three magic words",
+          "html": "<div class='row'><div class='card'><div class='sw tr'></div><b>transparent</b><span>see-through, shows what's behind</span></div><div class='card'><div class='sw cc'>Aa</div><b>currentColor</b><span>copies this element's text colour</span></div><div class='card'><div class='par'>parent<div class='kid'>child</div></div><b>inherit</b><span>copies the parent's value</span></div></div>",
+          "css": "body{margin:0;font:13px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.row{display:flex;gap:16px}.card{width:150px;background:#fff;border-radius:14px;padding:14px;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;box-shadow:0 4px 14px #7c5cff22}.card span{color:#777;font-size:12px}b{font:700 13px ui-monospace,monospace;color:#5a3fd6}.sw{width:70px;height:50px;border-radius:10px}.tr{background-image:linear-gradient(45deg,#ddd 25%,transparent 25% 75%,#ddd 75%),linear-gradient(45deg,#ddd 25%,transparent 25% 75%,#ddd 75%);background-size:14px 14px;background-position:0 0,7px 7px;border:2px dashed #aaa}.cc{color:#ff6b8b;border:4px solid currentColor;display:grid;place-items:center;font-weight:800;font-size:20px}.par{color:#22c3a6;border:2px solid #22c3a6;border-radius:10px;padding:4px 8px;font-weight:600}.kid{color:inherit;border:2px dashed currentColor;border-radius:8px;margin-top:4px}",
+          "caption": "The checkerboard is how design apps show \"nothing here\".",
+          "height": 220
+        },
+        {
+          "kind": "example",
+          "heading": "currentColor: one colour drives everything",
+          "html": "<button class='btn ok'>✔ Saved</button>\n<button class='btn warn'>⚠ Check</button>\n<button class='btn bad'>✖ Error</button>",
+          "css": "body { display: flex; gap: 12px; padding: 20px; }\n.btn {\n  font: 600 15px system-ui;\n  padding: 10px 18px;\n  background: white;\n  border: 2px solid currentColor;\n  border-radius: 10px;\n  box-shadow: 0 4px 0 currentColor;\n}\n.ok { color: #1a9e7a; }\n.warn { color: #d58b00; }\n.bad { color: #e0446a; }",
+          "explain": "Each button sets only color. The border and the shadow say currentColor, so they follow along. Want a new colour? Change one line.",
+          "notes": [
+            { "line": 1, "text": "only color differs between the buttons" }
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "transparent: fades and invisible borders",
+          "html": "<div class='fade'>Sunset fades into nothing 🌅</div>\n<button class='ghost'>Hover me</button>",
+          "css": "body { padding: 16px; font: 600 16px system-ui; background: #fff8ee; }\n.fade {\n  padding: 24px;\n  color: white;\n  background: linear-gradient(90deg, #ff6b8b, transparent);\n  border-radius: 12px;\n}\n.ghost {\n  margin-top: 16px; padding: 10px 18px; font: inherit;\n  background: transparent;\n  border: 2px solid transparent;\n  border-radius: 10px;\n  transition: border-color 0.3s;\n}\n.ghost:hover { border-color: #7c5cff; }",
+          "explain": "The gradient fades from pink to see-through. The button keeps an invisible 2px border all the time, so when it turns purple on hover, nothing jumps."
+        },
+        {
+          "kind": "table",
+          "heading": "The special colour words",
+          "columns": ["Keyword", "Means", "Typical use"],
+          "rows": [
+            ["transparent", "fully see-through (like rgba(0,0,0,0))", "fades, invisible borders"],
+            ["currentColor", "this element's color value", "borders, shadows, SVG icons that match text"],
+            ["inherit", "the parent's value for this property", "buttons and inputs that should use the page font/colour"],
+            ["initial", "the property's built-in default", "undo a style completely"],
+            ["unset", "inherit if the property normally inherits, else initial", "reset in one go"]
+          ]
+        },
+        {
+          "kind": "note",
+          "tone": "tip",
+          "text": "Inline SVG icons with `fill=\"currentColor\"` turn the same colour as the text around them. Put one in a link and it changes colour on hover for free."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "CSS has 148 named colours, including `papayawhip`, `rebeccapurple` and `lemonchiffon`. They sound like a dessert menu, but only the special keywords above actually think for themselves."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": ".btn { color: teal; border: 2px solid teal; }\n.btn.red { color: red; } /* border stays teal */",
+          "right": ".btn { color: teal; border: 2px solid currentColor; }\n.btn.red { color: red; }",
+          "why": "Repeating the colour means updating it in two places. currentColor follows the text colour automatically."
+        },
+        {
+          "wrong": ".fade { background: linear-gradient(red, none); }",
+          "right": ".fade { background: linear-gradient(red, transparent); }",
+          "why": "none is not a colour. The see-through colour is called transparent."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "A box has `color: purple; border: 3px solid currentColor;`. What colour is the border?",
+          "options": ["black", "purple", "transparent", "the parent's colour"],
+          "answer": 1,
+          "explain": "currentColor is the element's own color value: purple."
+        },
+        {
+          "question": "Which keyword copies the parent's value?",
+          "options": ["currentColor", "transparent", "inherit", "initial"],
+          "answer": 2,
+          "explain": "inherit takes the value from the parent element."
+        }
+      ],
+      "tryIt": {
+        "task": "Add a fourth button with a new colour, changing only its color. Then add `background: currentColor` to one and set the text colour of a span inside it to white.",
+        "html": "<button class='btn ok'>✔ Saved</button>\n<button class='btn bad'>✖ Error</button>",
+        "css": "body { display: flex; gap: 12px; padding: 20px; }\n.btn {\n  font: 600 15px system-ui;\n  padding: 10px 18px;\n  background: white;\n  border: 2px solid currentColor;\n  border-radius: 10px;\n  box-shadow: 0 4px 0 currentColor;\n}\n.ok { color: #1a9e7a; }\n.bad { color: #e0446a; }"
+      },
+      "remember": "transparent is see-through, currentColor follows the text, inherit copies the parent.",
+      "related": ["css-variables", "css-linear-gradients", "css-box-shadow"]
+    }
+  ]
+}

@@ -1,0 +1,206 @@
+{
+  "subject": "css",
+  "id": "css-align-chapter",
+  "title": "CSS Align",
+  "order": 43,
+  "blurb": "The famous question: how do I centre this? Here's every answer, sideways and up-down.",
+  "topics": [
+    {
+      "id": "css-align-horizontal",
+      "title": "Centring and horizontal alignment",
+      "covers": ["CSS Align", "Center Align", "Horizontal Align"],
+      "level": "beginner",
+      "minutes": 10,
+      "intro": "Aligning means lining things up: to the left, the right, or the centre. The trick is knowing what you are aligning. Text and inline things use text-align. A block box uses auto margins. Anything at all can be centred with Flexbox or Grid.",
+      "analogy": {
+        "icon": "🖼️",
+        "title": "Hanging a photo frame",
+        "text": "To centre a frame on a wall, you measure the empty space on both sides and make them equal. margin: auto does exactly that: it shares the leftover space equally on the left and right."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "Pick the tool by what you're centring",
+          "html": "<div class='g'><div class='c'><code>text-align: center</code><div class='box'><span class='txt'>Hello text</span></div><small>words, inline things</small></div><div class='c'><code>margin: 0 auto</code><div class='box'><span class='gap'>◀ auto ▶</span><div class='blk'>block</div></div><small>a block with a width</small></div><div class='c'><code>display: flex + justify-content</code><div class='box fl'><div class='blk sm'>any</div></div><small>anything</small></div></div>",
+          "css": "body{margin:0;font:12px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.g{display:flex;gap:14px}.c{width:170px;text-align:center}code{display:block;font:700 11px ui-monospace,monospace;color:#7c5cff;margin-bottom:6px;min-height:28px}.box{background:#fff;border:2px dashed #7c5cff;border-radius:10px;height:80px;padding:8px;position:relative}.txt{display:block;text-align:center;margin-top:22px;font-weight:700}.blk{width:70px;margin:6px auto 0;padding:8px;background:#22c3a6;color:#fff;border-radius:8px;font-weight:700}.gap{display:block;color:#ffb547;font:700 11px ui-monospace,monospace;margin-top:6px}.fl{display:flex;justify-content:center;align-items:center}.sm{margin:0}small{color:#777;display:block;margin-top:6px}",
+          "caption": "Text uses text-align, blocks use auto margins, Flexbox and Grid centre anything.",
+          "height": 220
+        },
+        {
+          "kind": "example",
+          "heading": "Centre text",
+          "html": "<h2>Welcome, Meera!</h2>\n<p>Your class starts at 10:00.</p>",
+          "css": "body { font-family: system-ui; }\nh2, p {\n  text-align: center;\n}",
+          "explain": "text-align centres the content inside the box: words, links, inline images, inline-block buttons. It does not move the box itself.",
+          "notes": [
+            { "line": 1, "text": "the h2 box is full width; its text is centred" }
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "Centre a block box with auto margins",
+          "html": "<div class=\"card\">I'm a centred card</div>",
+          "css": "body { font-family: system-ui; }\n.card {\n  width: 200px;\n  margin: 20px auto;\n  padding: 16px;\n  background: #f3efff;\n  border-radius: 12px;\n}",
+          "explain": "margin: 20px auto means 20px top and bottom, auto left and right. The browser splits the free space evenly, so the card sits in the middle. It needs a width (or max-width), or there's no free space to share."
+        },
+        {
+          "kind": "example",
+          "heading": "Left and right with position or float",
+          "html": "<div class=\"bar\">\n  <span class=\"logo\">Drona</span>\n  <span class=\"right\">Login</span>\n</div>",
+          "css": "body { font-family: system-ui; }\n.bar {\n  position: relative;\n  padding: 12px;\n  background: #d6f7ef;\n}\n.right {\n  position: absolute;\n  right: 12px;\n}",
+          "explain": "Absolute positioning with right: 12px pins Login to the right edge. float: right would also work. Flexbox with justify-content: space-between is the modern favourite for this."
+        },
+        {
+          "kind": "table",
+          "heading": "Horizontal alignment cheat sheet",
+          "columns": ["You want to align", "Use"],
+          "rows": [
+            ["text, links, inline images", "text-align: left | center | right"],
+            ["a block box with a width", "margin-left: auto; margin-right: auto"],
+            ["an image (inline by default)", "display: block; margin: 0 auto"],
+            ["a box to the right edge", "margin-left: auto, float: right, or position: absolute; right: 0"],
+            ["children of a container", "display: flex; justify-content: center"]
+          ]
+        },
+        {
+          "kind": "note",
+          "tone": "tip",
+          "text": "Centring an image? It's inline, so either text-align: center on its parent, or display: block plus margin: 0 auto on the image itself."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "'How to centre a div' is one of the most searched coding questions of all time. You now know three answers. Put it on your CV."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": ".card { text-align: center; }\n/* the card is still on the left */",
+          "right": ".card { width: 200px; margin: 0 auto; }",
+          "why": "text-align centres what's inside the box, not the box. Use auto margins to move a block."
+        },
+        {
+          "wrong": ".card { margin: 0 auto; }\n/* nothing happens */",
+          "right": ".card { max-width: 300px; margin: 0 auto; }",
+          "why": "A block without a width already fills the line, so there's no space left to share."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Which centres a 300px-wide div on the page?",
+          "options": ["text-align: center on the div", "margin: 0 auto on the div", "align: center", "float: center"],
+          "answer": 1,
+          "explain": "Auto left and right margins share the free space equally."
+        },
+        {
+          "question": "What does text-align: center centre?",
+          "options": ["The box itself", "The inline content inside the box", "Only images", "The whole page"],
+          "answer": 1,
+          "explain": "It aligns text and other inline content within the box."
+        }
+      ],
+      "tryIt": {
+        "task": "Centre the card on the page and centre the text inside it. Then try pushing the card to the right with margin-left: auto.",
+        "html": "<div class=\"card\">\n  <h3>Asha's score</h3>\n  <p>98 / 100</p>\n</div>",
+        "css": ".card {\n  width: 220px;\n  padding: 12px;\n  background: #ffe7a8;\n  border-radius: 12px;\n  font-family: system-ui;\n}"
+      },
+      "remember": "text-align moves the words; margin: auto moves the box.",
+      "related": ["css-align-vertical", "css-max-width", "css-flex-justify-content"]
+    },
+    {
+      "id": "css-align-vertical",
+      "title": "Vertical alignment: centring up and down",
+      "covers": ["Vertical Align"],
+      "level": "intermediate",
+      "minutes": 9,
+      "intro": "Centring up and down used to be the hardest thing in CSS. Not any more. Flexbox and Grid make it two lines. There's also the vertical-align property, but it only works on inline things and table cells, which surprises everyone once.",
+      "analogy": {
+        "icon": "🛗",
+        "title": "A lift stopping at the middle floor",
+        "text": "align-items: center is pressing the button for the middle floor of the building: the box stops exactly halfway between the top and the bottom of its container."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "Perfectly centred, both ways",
+          "html": "<div class='box'><span class='h'></span><span class='v'></span><div class='kid'>centred</div><code class='c1'>justify-content: center ◀▶</code><code class='c2'>align-items: center ▲▼</code></div>",
+          "css": "body{margin:0;font:12px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.box{position:relative;width:340px;height:180px;background:#fff;border:3px dashed #7c5cff;border-radius:14px;display:flex;justify-content:center;align-items:center}.h{position:absolute;left:10px;right:10px;top:50%;border-top:2px dotted #ffb547}.v{position:absolute;top:10px;bottom:10px;left:50%;border-left:2px dotted #ffb547}.kid{position:relative;background:#22c3a6;color:#fff;font-weight:700;padding:14px 18px;border-radius:10px}code{position:absolute;font:600 11px ui-monospace,monospace;color:#7c5cff}.c1{top:6px;left:10px}.c2{bottom:6px;right:10px}",
+          "caption": "On a flex container: justify-content centres sideways, align-items centres up and down."
+        },
+        {
+          "kind": "example",
+          "heading": "The Flexbox way",
+          "html": "<div class=\"hero\">\n  <p>Hi, I'm in the middle!</p>\n</div>",
+          "css": "body { font-family: system-ui; }\n.hero {\n  display: flex;\n  justify-content: center;\n  align-items: center;\n  height: 160px;\n  background: #f3efff;\n}",
+          "explain": "The container needs a height taller than its content, otherwise there's nothing to centre in.",
+          "notes": [
+            { "line": 1, "text": "the container: flex, with a height" }
+          ]
+        },
+        {
+          "kind": "compare",
+          "heading": "Flexbox or Grid",
+          "left": { "label": "Flexbox", "code": ".box {\n  display: flex;\n  justify-content: center;\n  align-items: center;\n}", "note": "Three lines, and the most common recipe." },
+          "right": { "label": "Grid", "code": ".box {\n  display: grid;\n  place-items: center;\n}", "note": "Two lines. place-items sets both directions at once." }
+        },
+        {
+          "kind": "example",
+          "heading": "vertical-align lines up inline things",
+          "html": "<p>\n  <span class=\"icon\">🌟</span> top\n  <span class=\"icon mid\">🌟</span> middle\n  <span class=\"icon bot\">🌟</span> bottom\n</p>",
+          "css": "body { font-family: system-ui; }\n.icon {\n  display: inline-block;\n  font-size: 40px;\n  vertical-align: top;\n}\n.mid { vertical-align: middle; }\n.bot { vertical-align: bottom; }",
+          "explain": "vertical-align moves an inline or inline-block item up or down within its line of text. It's great for icons next to text, and table cells use it too."
+        },
+        {
+          "kind": "table",
+          "heading": "Vertical centring options",
+          "columns": ["Method", "Works on", "Notes"],
+          "rows": [
+            ["display: flex; align-items: center", "children of the container", "the everyday choice"],
+            ["display: grid; place-items: center", "children of the container", "shortest, both directions"],
+            ["vertical-align: middle", "inline, inline-block, table cells", "lines things up in a text line"],
+            ["line-height = height", "one line of text", "old trick; breaks with two lines"],
+            ["position: absolute; top: 50%; transform: translateY(-50%)", "a positioned box", "useful for overlays"]
+          ]
+        },
+        {
+          "kind": "note",
+          "tone": "warn",
+          "text": "vertical-align: middle on a div does nothing. It's not a 'centre my block' switch. For blocks, reach for Flexbox or Grid."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": ".box { vertical-align: middle; }",
+          "right": ".box { display: flex; align-items: center; }",
+          "why": "vertical-align only affects inline-level boxes and table cells, not the children of a block."
+        },
+        {
+          "wrong": ".hero { display: flex; align-items: center; }\n/* no height, so no visible centring */",
+          "right": ".hero { display: flex; align-items: center; min-height: 200px; }",
+          "why": "A container exactly as tall as its content has no extra space to centre within."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Which two lines centre a child both ways?",
+          "options": ["display: grid; place-items: center;", "text-align: center; vertical-align: middle;", "margin: auto; float: center;", "position: static; top: 50%;"],
+          "answer": 0,
+          "explain": "place-items: center on a grid centres the child horizontally and vertically."
+        },
+        {
+          "question": "Where does vertical-align work?",
+          "options": ["On any block", "On inline / inline-block elements and table cells", "Only on images", "Only on flex containers"],
+          "answer": 1,
+          "explain": "It aligns things within a line of text or a table cell."
+        }
+      ],
+      "tryIt": {
+        "task": "Centre the moon in the sky both ways using Grid. Then do it again with Flexbox.",
+        "html": "<div class=\"sky\"><span class=\"moon\">🌙</span></div>",
+        "css": ".sky {\n  height: 180px;\n  background: #1d1b3a;\n  border-radius: 14px;\n}\n.moon { font-size: 50px; }"
+      },
+      "remember": "For up-and-down centring, think flex or grid, not vertical-align.",
+      "related": ["css-align-horizontal", "css-flex-align-items", "css-grid-align"]
+    }
+  ]
+}

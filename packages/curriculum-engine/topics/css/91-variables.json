@@ -1,0 +1,487 @@
+{
+  "subject": "css",
+  "id": "css-advanced-variables",
+  "title": "CSS Variables",
+  "order": 91,
+  "blurb": "Name a value once, use it everywhere, and change a whole theme with one line.",
+  "topics": [
+    {
+      "id": "css-variables",
+      "title": "CSS variables and var()",
+      "covers": ["CSS Variables", "The var() Function"],
+      "level": "beginner",
+      "minutes": 9,
+      "day": 9,
+      "intro": "A CSS variable is a value with a name, like --brand: #7c5cff. You write the value once and use it anywhere with var(--brand). Change it in one place and every button, heading and border that uses it changes too.",
+      "analogy": {
+        "icon": "🏷️",
+        "title": "The price list at a chai stall",
+        "text": "The chai stall doesn't paint \"Rs 15\" on every cup. It writes the price once on the board, and everyone reads the board. When the price goes up, the owner changes one number on the board, not five hundred cups. A CSS variable is that board: --brand is written once, and every rule just reads it."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "Define once, use everywhere",
+          "html": "<div class='w'><div class='jar'><b>:root</b><code>--brand: #7c5cff;</code><small>written once</small></div><div class='arr'>▶</div><div class='uses'><div class='u'><i class='sw b'></i><code>button { background: var(--brand) }</code></div><div class='u'><i class='sw t'></i><code>h2 { color: var(--brand) }</code></div><div class='u'><i class='sw r'></i><code>.card { border-color: var(--brand) }</code></div></div></div>",
+          "css": "body{margin:0;font:14px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.w{display:flex;align-items:center;gap:14px}.jar{display:flex;flex-direction:column;gap:6px;align-items:center;background:#fff;border:3px solid #7c5cff;border-radius:16px;padding:14px 16px}.jar b{color:#7c5cff}.jar code{background:#f3efff;padding:6px 10px;border-radius:8px;font:600 13px ui-monospace,monospace}.jar small{color:#777}.arr{font-size:26px;color:#7c5cff}.uses{display:flex;flex-direction:column;gap:10px}.u{display:flex;align-items:center;gap:10px;background:#fff;border:2px solid #e4dcff;border-radius:12px;padding:8px 12px}.u code{font:12px ui-monospace,monospace}.sw{display:inline-block;width:26px;height:26px;border-radius:8px}.b{background:#7c5cff}.t{background:linear-gradient(#fff,#fff) padding-box;border:0;color:#7c5cff;box-shadow:inset 0 -6px 0 #7c5cff}.r{border:4px solid #7c5cff;box-sizing:border-box}",
+          "caption": "One name in :root, read in three places. Change the board and all three follow.",
+          "height": 240
+        },
+        {
+          "kind": "example",
+          "heading": "A themed card in three variables",
+          "html": "<div class=\"card\">\n  <h2>Asha's Bakery</h2>\n  <p>Fresh pav every morning.</p>\n  <button>Order now</button>\n</div>",
+          "css": ":root {\n  --brand: #7c5cff;\n  --soft: #f3efff;\n  --radius: 14px;\n}\n.card {\n  background: var(--soft);\n  border: 2px solid var(--brand);\n  border-radius: var(--radius);\n  padding: 16px;\n  font-family: system-ui;\n}\nh2 { color: var(--brand); margin: 0 0 6px; }\nbutton {\n  background: var(--brand);\n  color: white;\n  border: 0;\n  border-radius: var(--radius);\n  padding: 8px 16px;\n}",
+          "explain": "The variables live in :root, which means the whole page. Now try it: change --brand to #22c3a6 and the border, heading and button all turn teal at once. Change --radius to 0 and every corner goes square.",
+          "notes": [
+            { "line": 2, "text": "Heading colour comes from --brand" },
+            { "line": 4, "text": "Button background and corners come from variables too" }
+          ]
+        },
+        {
+          "kind": "text",
+          "heading": "The rules of the game",
+          "body": "A variable name always starts with two dashes: `--brand`, `--gap`, `--card-shadow`. Use lowercase words joined by dashes and you'll never get confused.\n\nNames are case-sensitive. `--Brand` and `--brand` are two different variables, like two students called Ravi and RAVI on a register.\n\nYou define a variable inside a selector, just like any property. Putting it in `:root` makes it available on the whole page. Putting it in `.card` makes it available only inside cards.\n\nA variable can hold almost anything: a colour, a size, a whole shadow like `0 4px 12px #0002`, even a font list. You read it with `var(--name)`, and var() works only in the value part of a property, never in a property name or a selector."
+        },
+        {
+          "kind": "example",
+          "heading": "A fallback for missing variables",
+          "html": "<p class=\"a\">I use --accent, which exists.</p>\n<p class=\"b\">I ask for --missing, so my fallback wins.</p>",
+          "css": ":root { --accent: #ff6b8b; }\np { font: 600 18px system-ui; }\n.a { color: var(--accent); }\n.b { color: var(--missing, #22c3a6); }",
+          "explain": "var() takes an optional second value after a comma. If the variable doesn't exist, the browser uses the fallback. Here --missing was never defined, so the second line is teal.",
+          "notes": [
+            { "line": 2, "text": "var(--missing, #22c3a6): no --missing, so teal is used" }
+          ]
+        },
+        {
+          "kind": "table",
+          "heading": "The pieces at a glance",
+          "columns": ["You write", "What it does"],
+          "rows": [
+            ["--brand: #7c5cff;", "defines (or changes) a variable"],
+            [":root { ... }", "the top of the page: variables here work everywhere"],
+            ["var(--brand)", "reads the variable's value"],
+            ["var(--brand, purple)", "reads it, or uses purple if it doesn't exist"],
+            ["var(--a, var(--b, red))", "fallbacks can be other variables"]
+          ]
+        },
+        {
+          "kind": "compare",
+          "heading": "Copy-paste colours vs one variable",
+          "left": {
+            "label": "Without variables",
+            "code": "h2 { color: #7c5cff; }\nbutton { background: #7c5cff; }\n.card { border-color: #7c5cff; }\na { color: #7c5cff; }",
+            "note": "Want a new brand colour? Find and replace in every file, and hope you didn't miss one."
+          },
+          "right": {
+            "label": "With a variable",
+            "code": ":root { --brand: #7c5cff; }\nh2 { color: var(--brand); }\nbutton { background: var(--brand); }\n.card { border-color: var(--brand); }\na { color: var(--brand); }",
+            "note": "Change one line in :root and the whole site follows."
+          }
+        },
+        {
+          "kind": "note",
+          "tone": "tip",
+          "text": "Name variables by their job, not their look. --brand and --danger still make sense after a redesign. --purple is awkward the day your brand turns green."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "The official name is \"custom properties\". Everyone calls them CSS variables anyway, the way everyone calls it \"chai\" even when the menu says \"masala tea infusion\"."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "h2 { color: --brand; }",
+          "right": "h2 { color: var(--brand); }",
+          "why": "The name alone is just text to the browser. You must wrap it in var() to read its value."
+        },
+        {
+          "wrong": "--brand: #7c5cff;\n\nh2 { color: var(--brand); }",
+          "right": ":root { --brand: #7c5cff; }\n\nh2 { color: var(--brand); }",
+          "why": "A variable is a property, so it has to live inside a rule. :root is the usual home for page-wide ones."
+        },
+        {
+          "wrong": ":root { --mainColor: teal; }\np { color: var(--maincolor); }",
+          "right": ":root { --main-color: teal; }\np { color: var(--main-color); }",
+          "why": "Names are case-sensitive, so --mainColor and --maincolor are different. Lowercase-with-dashes avoids the trap."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "How do you use a variable called --gap as the padding?",
+          "options": ["padding: --gap;", "padding: var(--gap);", "padding: $gap;", "padding: var(gap);"],
+          "answer": 1,
+          "explain": "var() reads a variable, and the name keeps its two dashes: var(--gap)."
+        },
+        {
+          "question": "No variable called --nope exists. What colour is the text?",
+          "code": ".note { color: var(--nope, teal); }",
+          "options": ["Black (the default)", "Teal", "Nothing shows", "The word --nope"],
+          "answer": 1,
+          "explain": "The value after the comma is the fallback. --nope is missing, so teal is used."
+        },
+        {
+          "question": "Why put variables in :root?",
+          "options": ["It makes them faster", "So every element on the page can use them", "Variables only work there", "It hides them from JavaScript"],
+          "answer": 1,
+          "explain": ":root is the top of the page, and variables are inherited downwards, so every element can read them."
+        }
+      ],
+      "tryIt": {
+        "task": "Make this a mango theme: set --brand to #ffb547 and --soft to #fff6e3. Then add a --shadow variable holding 0 6px 16px #0002 and use it as the card's box-shadow.",
+        "html": "<div class=\"card\">\n  <h2>Ravi's Juice Corner</h2>\n  <p>Cold mango shake, Rs 60.</p>\n  <button>Add to order</button>\n</div>",
+        "css": ":root {\n  --brand: #7c5cff;\n  --soft: #f3efff;\n  --radius: 14px;\n}\n.card {\n  background: var(--soft);\n  border: 2px solid var(--brand);\n  border-radius: var(--radius);\n  padding: 16px;\n  font-family: system-ui;\n}\nh2 { color: var(--brand); margin: 0 0 6px; }\nbutton {\n  background: var(--brand);\n  color: white;\n  border: 0;\n  border-radius: var(--radius);\n  padding: 8px 16px;\n}"
+      },
+      "remember": "Write it once as --name in :root, read it anywhere with var(--name).",
+      "related": ["css-overriding-variables", "css-variables-js", "css-at-property"]
+    },
+    {
+      "id": "css-overriding-variables",
+      "title": "Overriding variables (and variables in media queries)",
+      "covers": ["Overriding Variables", "Variables in MQ"],
+      "level": "intermediate",
+      "minutes": 10,
+      "intro": "Variables flow down the page like colour does: children inherit them. Set a new value on any element and everything inside it uses the new value. That one trick gives you button variants, dark sections and whole responsive layouts by changing a few variables in a media query.",
+      "analogy": {
+        "icon": "🏫",
+        "title": "School rules and classroom rules",
+        "text": "The school says \"uniform colour: white\". Every class follows it. But the sports class says \"for us, uniform colour: blue\", and inside that class everyone wears blue. Nobody rewrote the school rule; the class just set its own, closer one. Redefining a variable on an element works the same way."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "The closest value wins",
+          "html": "<div class='root'><span class='tag'>:root &nbsp; --c: purple</span><div class='row'><div class='card'><span class='tag'>.card</span><b class='btn p'>uses purple</b></div><div class='card danger'><span class='tag'>.danger &nbsp; --c: pink</span><b class='btn k'>uses pink</b></div></div></div>",
+          "css": "body{margin:0;font:13px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.root{border:3px dashed #7c5cff;border-radius:16px;padding:12px 16px 16px;background:#fff}.tag{font:600 12px ui-monospace,monospace;color:#555;display:block;margin-bottom:8px}.root>.tag{color:#7c5cff}.row{display:flex;gap:14px}.card{border:2px solid #e4dcff;border-radius:12px;padding:10px 12px;width:150px}.danger{border-color:#ffc2cf;background:#fff4f6}.danger .tag{color:#e04a6c}.btn{display:block;text-align:center;color:#fff;border-radius:999px;padding:8px}.p{background:#7c5cff}.k{background:#ff6b8b}",
+          "caption": "Both buttons say background: var(--c). The pink one sits inside an element that redefined --c."
+        },
+        {
+          "kind": "example",
+          "heading": "Button variants by changing one variable",
+          "html": "<button class=\"btn\">Save</button>\n<button class=\"btn danger\">Delete</button>\n<button class=\"btn ok\">Done</button>",
+          "css": ":root { --c: #7c5cff; }\n.btn {\n  background: var(--c);\n  color: white;\n  border: 0;\n  padding: 10px 18px;\n  border-radius: 999px;\n  font: 600 15px system-ui;\n  box-shadow: 0 4px 0 color-mix(in srgb, var(--c), black 25%);\n  cursor: pointer;\n}\n.btn:active { transform: translateY(3px); box-shadow: none; }\n.danger { --c: #ff6b8b; }\n.ok { --c: #22c3a6; }",
+          "explain": "The .btn rule is written once. .danger and .ok don't repeat any of it; they only change --c. Even the darker 3D edge under each button follows, because it is mixed from the same variable. Press a button to see it sink.",
+          "notes": [
+            { "line": 1, "text": "Plain .btn reads --c from :root: purple" },
+            { "line": 2, "text": ".danger sets --c to pink for itself" },
+            { "line": 3, "text": ".ok sets --c to teal" }
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "A dark section that re-themes everything inside",
+          "html": "<div class=\"card\">Light card</div>\n<section class=\"night\">\n  <div class=\"card\">Same card, night section</div>\n</section>",
+          "css": ":root { --bg: #ffffff; --text: #2b2440; --line: #e4dcff; }\n.night {\n  --bg: #2b2440;\n  --text: #f3efff;\n  --line: #7c5cff;\n  background: #1d1830;\n  padding: 12px;\n  border-radius: 14px;\n}\n.card {\n  background: var(--bg);\n  color: var(--text);\n  border: 2px solid var(--line);\n  border-radius: 12px;\n  padding: 14px;\n  margin: 8px 0;\n  font: 600 15px system-ui;\n}",
+          "explain": "The .card rule never mentions dark mode. The night section just redefines three variables, and every card inside inherits them.",
+          "notes": [
+            { "line": 2, "text": "Variables set here apply to everything inside" }
+          ]
+        },
+        {
+          "kind": "text",
+          "heading": "Variables inside media queries",
+          "body": "A media query is a rule that only applies at certain screen sizes (or in dark mode, or when printing). You can redefine variables inside one.\n\nSo instead of rewriting font sizes and paddings in ten rules for big screens, you change the variables once in the media query, and every rule that reads them updates.\n\nOne catch: the media query condition itself can't use a variable. `@media (min-width: var(--bp))` does nothing. Write the number directly there, and use variables inside the braces."
+        },
+        {
+          "kind": "example",
+          "heading": "A layout that grows on wider screens",
+          "html": "<div class=\"box\">\n  <h3>Meera's Notes</h3>\n  <p>Drag the window wider than 500px and watch me grow.</p>\n</div>",
+          "css": ":root {\n  --size: 16px;\n  --pad: 10px;\n  --bg: #ffe7a8;\n}\n@media (min-width: 500px) {\n  :root {\n    --size: 22px;\n    --pad: 26px;\n    --bg: #d9f7ef;\n  }\n}\n.box {\n  font: var(--size) system-ui;\n  padding: var(--pad);\n  background: var(--bg);\n  border-radius: 16px;\n  transition: all 0.3s;\n}\nh3 { margin: 0 0 6px; }",
+          "explain": "Below 500px wide the box is amber and compact. At 500px or more, three variables change and the box becomes teal, roomy and bigger. If your preview is narrow, widen the window (or open it full screen) to cross the line.",
+          "notes": [
+            { "line": 1, "text": "The box rule only reads variables; the media query changes them" }
+          ],
+          "height": 200
+        },
+        {
+          "kind": "compare",
+          "heading": "Media query without and with variables",
+          "left": {
+            "label": "Repeat every rule",
+            "code": "@media (min-width: 800px) {\n  h1 { font-size: 40px; }\n  .card { padding: 32px; }\n  .hero { padding: 32px; }\n  .grid { gap: 32px; }\n}",
+            "note": "Every rule that should grow is copied and edited by hand."
+          },
+          "right": {
+            "label": "Change the variables",
+            "code": ":root { --space: 16px; --title: 28px; }\n@media (min-width: 800px) {\n  :root { --space: 32px; --title: 40px; }\n}\n/* rules use var(--space) and var(--title) */",
+            "note": "Two variables change, and every rule that reads them grows together."
+          }
+        },
+        {
+          "kind": "note",
+          "tone": "tip",
+          "text": "The same idea gives you automatic dark mode: redefine your colour variables inside @media (prefers-color-scheme: dark) { :root { ... } } and the whole site follows the phone's setting."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "Variables are like gossip: tell the parent, and every child, grandchild and great-grandchild hears it. Unless one of them says \"actually, in my house...\""
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": ":root { --bp: 600px; }\n@media (min-width: var(--bp)) { ... }",
+          "right": "@media (min-width: 600px) {\n  :root { --space: 24px; }\n}",
+          "why": "Media query conditions are checked before variables exist, so var() doesn't work there. Use the number in the condition and variables inside the braces."
+        },
+        {
+          "wrong": ".danger { background: #ff6b8b; box-shadow: 0 4px 0 #c94562; }",
+          "right": ".danger { --c: #ff6b8b; }",
+          "why": "If .btn is built from var(--c), a variant only needs to change the variable. Repeating properties loses the whole point."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "What colour is the button?",
+          "code": ":root { --c: purple; }\n.zone { --c: teal; }\nbutton { background: var(--c); }\n\n<div class=\"zone\"><button>Go</button></div>",
+          "options": ["Purple", "Teal", "No colour", "It depends on the browser"],
+          "answer": 1,
+          "explain": "The button inherits from its nearest ancestor that sets --c, which is .zone. So it's teal."
+        },
+        {
+          "question": "Which line works?",
+          "options": ["@media (min-width: var(--bp)) { }", "@media (min-width: 600px) { :root { --gap: 24px; } }", "@media var(--bp) { }", "@media (--gap: 24px) { }"],
+          "answer": 1,
+          "explain": "Variables can't go in the condition, but you can redefine them inside the media query."
+        }
+      ],
+      "tryIt": {
+        "task": "Add a fourth button class, .warn, that makes the button amber (#ffb547) by changing only --c. Then add a media query so that at 500px and wider, --pad becomes 14px 28px.",
+        "html": "<button class=\"btn\">Save</button>\n<button class=\"btn danger\">Delete</button>\n<button class=\"btn warn\">Careful</button>",
+        "css": ":root { --c: #7c5cff; --pad: 8px 14px; }\n.btn {\n  background: var(--c);\n  color: white;\n  border: 0;\n  padding: var(--pad);\n  border-radius: 999px;\n  font: 600 15px system-ui;\n}\n.danger { --c: #ff6b8b; }"
+      },
+      "remember": "Redefine a variable on an element and everything inside follows; redefine it in a media query and the whole layout follows.",
+      "related": ["css-variables", "css-media-queries", "css-variables-js"]
+    },
+    {
+      "id": "css-variables-js",
+      "title": "CSS variables and JavaScript",
+      "covers": ["Variables and JavaScript"],
+      "level": "intermediate",
+      "minutes": 10,
+      "intro": "JavaScript can read and change CSS variables while the page is running. Change one variable from JS and every rule that uses it updates instantly. That's how theme pickers, sliders and glow-follows-your-mouse effects are built with almost no code.",
+      "analogy": {
+        "icon": "🎛️",
+        "title": "The DJ's mixing desk",
+        "text": "The lights and speakers are already wired up (that's your CSS). The DJ doesn't rewire anything during the party; she just slides a knob, and the whole room changes colour. In JavaScript, setProperty is that knob, and the CSS variable is the wire it controls."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "JS turns the knob, CSS does the painting",
+          "html": "<div class='w'><div class='box js'><b>JavaScript</b><code>setProperty('--hue', 200)</code></div><div class='arr'>▶</div><div class='box var'><b>the variable</b><code>--hue: 200</code></div><div class='arr'>▶</div><div class='box css'><b>CSS rules</b><code>hsl(var(--hue) 80% 60%)</code><div class='dots'><i></i><i></i><i></i></div></div></div>",
+          "css": "body{margin:0;font:13px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.w{display:flex;align-items:center;gap:10px}.box{display:flex;flex-direction:column;gap:6px;align-items:center;background:#fff;border-radius:14px;padding:12px;border:3px solid}.box code{font:12px ui-monospace,monospace;background:#f5f5f8;padding:4px 8px;border-radius:6px}.js{border-color:#ffb547}.var{border-color:#7c5cff}.css{border-color:#22c3a6}.arr{font-size:22px;color:#aaa}.dots{display:flex;gap:6px}.dots i{width:20px;height:20px;border-radius:50%;background:hsl(200 80% 60%)}",
+          "caption": "JavaScript only changes one value. CSS already knows what to do with it."
+        },
+        {
+          "kind": "example",
+          "heading": "A theme picker",
+          "html": "<div class=\"card\">\n  <h3>Pick a theme, Priya</h3>\n  <button data-c=\"#7c5cff\">Grape</button>\n  <button data-c=\"#22c3a6\">Mint</button>\n  <button data-c=\"#ff6b8b\">Rose</button>\n</div>",
+          "css": ":root { --brand: #7c5cff; }\n.card {\n  font-family: system-ui;\n  border: 3px solid var(--brand);\n  border-radius: 16px;\n  padding: 14px;\n  transition: border-color 0.3s;\n}\nh3 { color: var(--brand); margin: 0 0 10px; }\nbutton {\n  background: var(--brand);\n  color: white;\n  border: 0;\n  border-radius: 999px;\n  padding: 8px 14px;\n  cursor: pointer;\n}",
+          "js": "const root = document.documentElement;\n\nfor (const btn of document.querySelectorAll('button')) {\n  btn.addEventListener('click', () => {\n    root.style.setProperty('--brand', btn.dataset.c);\n    const now = getComputedStyle(root).getPropertyValue('--brand');\n    console.log('--brand is now', now);\n  });\n}",
+          "explain": "document.documentElement is the html element, the same thing :root points at. Setting --brand there re-themes the whole page. getComputedStyle reads the current value back, which the console shows after each click.",
+          "notes": [
+            { "line": 3, "text": "data-c holds the colour each button will apply" }
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "A slider that paints with hue",
+          "html": "<input type=\"range\" min=\"0\" max=\"360\" value=\"260\">\n<div class=\"blob\">🎨</div>",
+          "css": ":root { --hue: 260; }\nbody { font-family: system-ui; text-align: center; }\ninput { width: 80%; }\n.blob {\n  width: 120px;\n  height: 120px;\n  margin: 12px auto;\n  border-radius: 40% 60% 55% 45%;\n  display: grid;\n  place-items: center;\n  font-size: 40px;\n  background: hsl(var(--hue) 80% 65%);\n  box-shadow: 0 10px 30px hsl(var(--hue) 80% 50% / 0.5);\n}",
+          "js": "const slider = document.querySelector('input');\n\nslider.addEventListener('input', () => {\n  document.documentElement.style.setProperty('--hue', slider.value);\n});\nconsole.log('Drag the slider!');",
+          "explain": "The slider sends a plain number, 0 to 360. The CSS turns it into a colour with hsl(), and uses the same number for the glow. JS never touches a colour at all.",
+          "height": 230
+        },
+        {
+          "kind": "example",
+          "heading": "A spotlight that follows your mouse",
+          "html": "<div class=\"spot\">Move your mouse over me</div>",
+          "css": ".spot {\n  --x: 50%;\n  --y: 50%;\n  height: 160px;\n  border-radius: 18px;\n  display: grid;\n  place-items: center;\n  color: white;\n  font: 600 18px system-ui;\n  background:\n    radial-gradient(circle at var(--x) var(--y), #ffb547, transparent 120px),\n    #2b2440;\n}",
+          "js": "const spot = document.querySelector('.spot');\n\nspot.addEventListener('mousemove', (e) => {\n  const box = spot.getBoundingClientRect();\n  spot.style.setProperty('--x', (e.clientX - box.left) + 'px');\n  spot.style.setProperty('--y', (e.clientY - box.top) + 'px');\n});",
+          "explain": "This time the variables live on .spot itself, and JS sets them on that one element. Notice the + 'px': the gradient needs a length, so JS adds the unit.",
+          "height": 200
+        },
+        {
+          "kind": "table",
+          "heading": "The JavaScript you need",
+          "columns": ["Code", "What it does"],
+          "rows": [
+            ["el.style.setProperty('--x', '10px')", "sets --x on that element (and its children inherit it)"],
+            ["document.documentElement.style.setProperty(...)", "sets it on :root, for the whole page"],
+            ["getComputedStyle(el).getPropertyValue('--x')", "reads the value the element really has right now"],
+            ["el.style.removeProperty('--x')", "removes the JS value, so the CSS value comes back"]
+          ]
+        },
+        {
+          "kind": "steps",
+          "heading": "The pattern every time",
+          "items": [
+            { "label": "Write the CSS with a variable", "detail": "background: hsl(var(--hue) 80% 60%), with a default in :root." },
+            { "label": "Listen for something", "detail": "A click, a slider input, a mouse move, a scroll." },
+            { "label": "Set the variable", "detail": "setProperty('--hue', value). Add a unit like 'px' if the CSS needs one." },
+            { "label": "Let CSS do the rest", "detail": "Every rule using the variable repaints. Transitions still work." }
+          ]
+        },
+        {
+          "kind": "note",
+          "tone": "tip",
+          "text": "This keeps the jobs clean: JavaScript decides the numbers, CSS decides the looks. A designer can restyle the whole effect without touching a single line of JS."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "root.style.--brand = 'teal';",
+          "right": "root.style.setProperty('--brand', 'teal');",
+          "why": "Variables aren't normal style properties in JS, and --brand isn't a valid JS name. setProperty is the way in."
+        },
+        {
+          "wrong": "root.style.setProperty('brand', 'teal');",
+          "right": "root.style.setProperty('--brand', 'teal');",
+          "why": "The two dashes are part of the name. Without them you're setting a property that doesn't exist."
+        },
+        {
+          "wrong": "el.style.setProperty('--size', 20);\n/* CSS: font-size: var(--size); */",
+          "right": "el.style.setProperty('--size', '20px');",
+          "why": "font-size: 20 is invalid, so it's ignored. Add the unit in JS, or write calc(var(--size) * 1px) in CSS."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Which line changes --brand for the whole page?",
+          "options": ["document.body.brand = 'red'", "document.documentElement.style.setProperty('--brand', 'red')", "css.set('--brand', 'red')", "document.style['brand'] = 'red'"],
+          "answer": 1,
+          "explain": "document.documentElement is the html element, which is :root. setProperty puts the variable there."
+        },
+        {
+          "question": "JS runs setProperty('--w', 200) and the CSS says width: var(--w). What happens?",
+          "options": ["Width becomes 200px", "Width becomes 200%", "The width rule is ignored because 200 has no unit", "JavaScript throws an error"],
+          "answer": 2,
+          "explain": "width: 200 isn't valid CSS, so the browser ignores it. Send '200px', or use calc(var(--w) * 1px)."
+        }
+      ],
+      "tryIt": {
+        "task": "Add a second slider that controls --size (from 60 to 200) and make the circle's width and height use it. Remember to add 'px' in JS.",
+        "html": "<input id=\"hue\" type=\"range\" min=\"0\" max=\"360\" value=\"180\">\n<div class=\"dot\"></div>",
+        "css": ":root { --hue: 180; --size: 100px; }\n.dot {\n  width: var(--size);\n  height: var(--size);\n  margin: 16px auto;\n  border-radius: 50%;\n  background: hsl(var(--hue) 80% 60%);\n}",
+        "js": "const hue = document.querySelector('#hue');\nhue.addEventListener('input', () => {\n  document.documentElement.style.setProperty('--hue', hue.value);\n});"
+      },
+      "remember": "JS sets the variable with setProperty, CSS decides what it looks like.",
+      "related": ["css-variables", "css-at-property", "css-overriding-variables"]
+    },
+    {
+      "id": "css-at-property",
+      "title": "@property: variables with a type",
+      "covers": ["CSS @property"],
+      "level": "advanced",
+      "minutes": 11,
+      "intro": "A normal CSS variable is just text to the browser, so it can't animate it smoothly. @property lets you register a variable and say what type it is: an angle, a colour, a length, a number. Once the browser knows the type, it can animate gradients, count numbers up and give the variable a safe default.",
+      "analogy": {
+        "icon": "🫙",
+        "title": "A sticky note vs a labelled jar",
+        "text": "A plain variable is a sticky note: it could say anything, so the browser can only swap one note for another. @property is a labelled jar: \"angles only, starts at 0deg\". Now the browser knows how to pour from 0deg to 360deg a little at a time, which is exactly what animation is."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "Why typing a variable matters",
+          "html": "<div class='w'><div class='col'><b class='h'>plain --angle</b><div class='strip'><i class='g a0'></i><span>jump!</span><i class='g a3'></i></div><small>browser sees text: \"0deg\" then \"360deg\"</small></div><div class='col'><b class='h ok'>@property --angle &lt;angle&gt;</b><div class='strip'><i class='g a0'></i><i class='g a1'></i><i class='g a2'></i><i class='g a3'></i></div><small>browser sees an angle and fills in the steps</small></div></div>",
+          "css": "body{margin:0;font:13px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.w{display:flex;gap:18px}.col{background:#fff;border:2px solid #e4dcff;border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:10px;align-items:center;width:230px}.h{font:600 12px ui-monospace,monospace;color:#e04a6c}.h.ok{color:#129b84}.strip{display:flex;gap:8px;align-items:center}.strip span{color:#e04a6c;font-weight:700}.g{width:38px;height:38px;border-radius:50%;display:block}.a0{background:conic-gradient(from 0deg,#7c5cff,#22c3a6,#ffb547,#7c5cff)}.a1{background:conic-gradient(from 90deg,#7c5cff,#22c3a6,#ffb547,#7c5cff)}.a2{background:conic-gradient(from 180deg,#7c5cff,#22c3a6,#ffb547,#7c5cff)}.a3{background:conic-gradient(from 270deg,#7c5cff,#22c3a6,#ffb547,#7c5cff)}small{color:#777;text-align:center}",
+          "caption": "Without a type the browser can only flip between values. With a type it can glide between them."
+        },
+        {
+          "kind": "example",
+          "heading": "A glowing border that spins forever",
+          "html": "<div class=\"ring\">\n  <div class=\"inner\">Kabir's Gaming Night 🎮</div>\n</div>",
+          "css": "@property --angle {\n  syntax: '<angle>';\n  inherits: false;\n  initial-value: 0deg;\n}\n.ring {\n  padding: 4px;\n  border-radius: 18px;\n  background: conic-gradient(from var(--angle),\n    #7c5cff, #22c3a6, #ffb547, #ff6b8b, #7c5cff);\n  animation: spin 3s linear infinite;\n}\n.inner {\n  background: #1d1830;\n  color: white;\n  border-radius: 14px;\n  padding: 28px;\n  text-align: center;\n  font: 600 18px system-ui;\n}\n@keyframes spin { to { --angle: 360deg; } }",
+          "explain": "The keyframes only animate --angle from 0deg to 360deg. Because --angle is registered as an angle, the browser works out every step in between, and the gradient border rotates. Delete the @property block and the animation stops working.",
+          "notes": [
+            { "line": 1, "text": ".ring is the spinning gradient, peeking out 4px around .inner" }
+          ]
+        },
+        {
+          "kind": "table",
+          "heading": "The three descriptors",
+          "columns": ["Descriptor", "Example", "Meaning"],
+          "rows": [
+            ["syntax", "'<color>'", "the type of value allowed (in quotes)"],
+            ["inherits", "false", "whether children get the parent's value (required)"],
+            ["initial-value", "0deg", "the default when nothing sets it (required unless syntax is '*')"]
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "A gradient button that changes smoothly on hover",
+          "html": "<button>Join the class</button>",
+          "css": "@property --c1 {\n  syntax: '<color>';\n  inherits: false;\n  initial-value: #7c5cff;\n}\n@property --c2 {\n  syntax: '<color>';\n  inherits: false;\n  initial-value: #22c3a6;\n}\nbutton {\n  background: linear-gradient(135deg, var(--c1), var(--c2));\n  transition: --c1 0.6s, --c2 0.6s;\n  color: white;\n  border: 0;\n  border-radius: 999px;\n  padding: 14px 26px;\n  font: 700 16px system-ui;\n}\nbutton:hover { --c1: #ff6b8b; --c2: #ffb547; }",
+          "explain": "Normally a gradient can't transition: on hover it just snaps to the new one. Here we transition the two colour variables instead, so the gradient melts from purple-teal to pink-amber."
+        },
+        {
+          "kind": "example",
+          "heading": "A number that counts up, with no JavaScript",
+          "html": "<p>Students taught: <span class=\"count\"></span></p>",
+          "css": "@property --num {\n  syntax: '<integer>';\n  inherits: false;\n  initial-value: 0;\n}\np { font: 600 22px system-ui; color: #2b2440; }\n.count {\n  color: #7c5cff;\n  font-size: 40px;\n  animation: up 3s ease-out forwards;\n  counter-reset: n var(--num);\n}\n.count::after { content: counter(n); }\n@keyframes up { to { --num: 1000; } }",
+          "explain": "--num is an integer, so the browser animates it 0, 1, 2 ... 1000. counter-reset copies it into a counter, and ::after prints the counter. Re-run the example to watch it count again."
+        },
+        {
+          "kind": "compare",
+          "heading": "Unregistered vs registered",
+          "left": {
+            "label": "Plain variable",
+            "code": ".box { --angle: 0deg;\n  transition: --angle 1s; }\n.box:hover { --angle: 180deg; }",
+            "note": "The browser doesn't know --angle is an angle, so on hover it jumps straight to 180deg."
+          },
+          "right": {
+            "label": "Registered with @property",
+            "code": "@property --angle {\n  syntax: '<angle>';\n  inherits: false;\n  initial-value: 0deg;\n}\n.box { transition: --angle 1s; }\n.box:hover { --angle: 180deg; }",
+            "note": "Now it's a real angle, so it glides from 0deg to 180deg over one second."
+          }
+        },
+        {
+          "kind": "text",
+          "heading": "Types you can use",
+          "body": "The common syntax types are `<length>` (like 10px), `<percentage>`, `<number>`, `<integer>`, `<color>`, `<angle>` (like 45deg) and `<time>`. Use `'*'` to mean \"anything\", which behaves like a plain variable.\n\nA bonus: if someone sets a registered variable to the wrong type, say `--c1: 20px` for a colour, the browser falls back to initial-value instead of breaking the rule. Your design stays safe.\n\nJavaScript can register the same thing with `CSS.registerProperty({ name: '--angle', syntax: '<angle>', inherits: false, initialValue: '0deg' })`."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "Before @property, people built spinning gradient borders with extra rotating pseudo-elements and overflow tricks. Now it's one registered angle. Progress!"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "@property --angle {\n  syntax: '<angle>';\n}",
+          "right": "@property --angle {\n  syntax: '<angle>';\n  inherits: false;\n  initial-value: 0deg;\n}",
+          "why": "inherits is required, and initial-value is required for any syntax other than '*'. Leave one out and the whole @property is ignored."
+        },
+        {
+          "wrong": "syntax: <color>;",
+          "right": "syntax: '<color>';",
+          "why": "The syntax value is a string, so it needs quotes."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Why does the spinning gradient need @property?",
+          "options": ["Gradients can't use variables otherwise", "So the browser knows --angle is an angle and can animate between values", "To make it load faster", "conic-gradient only works inside @property"],
+          "answer": 1,
+          "explain": "A plain variable is just text, so it can only jump. A typed variable can be interpolated, step by step."
+        },
+        {
+          "question": "Which descriptors must every typed @property have?",
+          "options": ["syntax only", "syntax, inherits and initial-value", "name and value", "type and default"],
+          "answer": 1,
+          "explain": "syntax says the type, inherits is always required, and initial-value is required for any real type."
+        }
+      ],
+      "tryIt": {
+        "task": "Make the ring spin the other way by animating --angle to -360deg. Then register a --glow colour and transition it so the inner text glows pink on hover.",
+        "html": "<div class=\"ring\">\n  <div class=\"inner\">Hover me</div>\n</div>",
+        "css": "@property --angle {\n  syntax: '<angle>';\n  inherits: false;\n  initial-value: 0deg;\n}\n.ring {\n  padding: 4px;\n  border-radius: 18px;\n  background: conic-gradient(from var(--angle), #7c5cff, #22c3a6, #ffb547, #7c5cff);\n  animation: spin 4s linear infinite;\n}\n.inner {\n  background: #1d1830;\n  color: white;\n  border-radius: 14px;\n  padding: 28px;\n  text-align: center;\n  font: 600 18px system-ui;\n}\n@keyframes spin { to { --angle: 360deg; } }"
+      },
+      "remember": "@property gives a variable a type, and a typed variable can animate.",
+      "related": ["css-variables", "css-variables-js", "css-conic-gradients", "css-animations"]
+    }
+  ]
+}

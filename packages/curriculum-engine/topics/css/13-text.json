@@ -1,0 +1,327 @@
+{
+  "subject": "css",
+  "id": "css-text-chapter",
+  "title": "CSS Text",
+  "order": 13,
+  "blurb": "Colour, line up, underline, shout, space out and shadow your words.",
+  "topics": [
+    {
+      "id": "css-text-color-align",
+      "title": "Text colour and alignment",
+      "covers": ["CSS Text", "Text Color", "Text Alignment"],
+      "level": "beginner",
+      "minutes": 8,
+      "intro": "CSS has a whole family of properties just for text. The first two you'll reach for are `color`, which paints the letters, and `text-align`, which decides whether a line hugs the left, the right, the middle, or stretches edge to edge.",
+      "analogy": {
+        "icon": "📰",
+        "title": "Laying out a school newspaper",
+        "text": "The editor picks an ink colour for each part: black for stories, red for the big headline. Then she decides how each block sits on the page: the headline in the middle, stories lined up on the left, a poem maybe on the right. color is the ink, text-align is where the words sit."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "The four ways a line can sit",
+          "html": "<div class='g'><div class='b'><span class='t'>text-align: left</span><p style='text-align:left'>Asha scored a century</p></div><div class='b'><span class='t'>text-align: center</span><p style='text-align:center'>Asha scored a century</p></div><div class='b'><span class='t'>text-align: right</span><p style='text-align:right'>Asha scored a century</p></div><div class='b'><span class='t'>text-align: justify</span><p style='text-align:justify'>Asha scored a century in the final over and the whole school cheered loudly for her.</p></div></div>",
+          "css": "body{margin:0;font:14px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.g{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:440px}.b{background:#fff;border:2px solid #e3dcff;border-radius:12px;padding:8px 10px}.t{font:600 11px ui-monospace,monospace;color:#7c5cff}.b p{margin:6px 0 0;background:#e8f0ff;border-left:3px solid #22c3a6;border-right:3px solid #22c3a6;padding:4px 6px}",
+          "caption": "The teal lines are the box edges. text-align moves the words inside the box, never the box itself.",
+          "height": 260
+        },
+        {
+          "kind": "example",
+          "heading": "Painting text with color",
+          "html": "<h1>Match Report</h1>\n<p class=\"win\">Kabir's team won!</p>\n<p class=\"soft\">Played on Sunday at the school ground.</p>",
+          "css": "body { font-family: system-ui; background: #fffdf5; }\nh1 { color: #7c5cff; }\n.win { color: rgb(34, 160, 120); }\n.soft { color: #888; }",
+          "explain": "color takes any CSS colour: a name, a hex code, rgb() or hsl(). It colours the letters only, not the background behind them.",
+          "notes": [
+            { "line": 1, "text": "Purple from the h1 rule" },
+            { "line": 2, "text": "Green, written as rgb()" },
+            { "line": 3, "text": "Grey for quieter text" }
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "Lining text up",
+          "html": "<h2 class=\"mid\">Annual Day</h2>\n<p class=\"right\">- Principal Meera</p>\n<p class=\"just\">Our annual day is on Friday. Every class will perform a short play, and parents are welcome to stay for snacks after the show.</p>",
+          "css": "body { font-family: system-ui; width: 300px; }\n.mid { text-align: center; }\n.right { text-align: right; color: #888; }\n.just { text-align: justify; }",
+          "explain": "center is great for headings, right for signatures and prices, justify makes both edges straight like a newspaper column."
+        },
+        {
+          "kind": "table",
+          "heading": "text-align values",
+          "columns": ["Value", "What it does", "Good for"],
+          "rows": [
+            ["left", "lines start at the left edge (the default for English)", "normal paragraphs"],
+            ["center", "lines sit in the middle", "titles, short captions"],
+            ["right", "lines end at the right edge", "prices, dates, signatures"],
+            ["justify", "stretches lines so both edges are straight", "narrow columns of long text"],
+            ["start / end", "left or right depending on the language direction", "sites in Arabic or Urdu too"]
+          ]
+        },
+        {
+          "kind": "note",
+          "tone": "warn",
+          "text": "text-align centres the text inside a box. It does not centre the box itself on the page. To centre a box, give it a width and use margin: 0 auto."
+        },
+        {
+          "kind": "note",
+          "tone": "tip",
+          "text": "Keep enough contrast: dark text on a light background (or the reverse). Light grey on white looks stylish to you and invisible to someone reading on a phone in the sun."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "CSS spells it color, the American way. Write colour and the browser just shrugs and ignores you."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "p { font-color: red; }",
+          "right": "p { color: red; }",
+          "why": "There is no font-color or text-color. The property is just color."
+        },
+        {
+          "wrong": "img { text-align: center; }",
+          "right": "div { text-align: center; } /* on the parent */",
+          "why": "text-align works on the contents of a block. Put it on the box that holds the inline image or text, not on the image."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Which property changes the colour of the letters?",
+          "options": ["text-color", "font-color", "color", "foreground"],
+          "answer": 2,
+          "explain": "Just color. It accepts names, hex, rgb() and hsl()."
+        },
+        {
+          "question": "You want both edges of a paragraph to line up straight. Which value?",
+          "options": ["center", "justify", "both", "stretch"],
+          "answer": 1,
+          "explain": "justify adds tiny gaps between words so every full line reaches both edges."
+        }
+      ],
+      "tryIt": {
+        "task": "Centre the heading, make the price line right-aligned and green, and turn the note grey.",
+        "html": "<h2>Ravi's Snack Stall</h2>\n<p class=\"price\">Samosa: Rs 15</p>\n<p class=\"note\">Open every day after school.</p>",
+        "css": "body { font-family: system-ui; width: 280px; }\nh2 { }\n.price { }\n.note { }"
+      },
+      "remember": "color paints the letters; text-align moves them inside their box.",
+      "related": ["css-text-decoration", "css-colors", "css-font-family"]
+    },
+    {
+      "id": "css-text-decoration",
+      "title": "Underlines and capital letters",
+      "covers": ["Text Decoration", "Text Decoration Styles", "Text Transformation"],
+      "level": "beginner",
+      "minutes": 9,
+      "intro": "`text-decoration` draws lines on text: under it, over it, or right through it, in any colour and style you like. `text-transform` changes letters to CAPITALS, small letters or Title Case without you retyping a thing.",
+      "analogy": {
+        "icon": "🖍️",
+        "title": "A teacher marking your notebook",
+        "text": "A straight underline for an important word, a wavy red line under a spelling mistake, a line through a wrong answer. Same words, different lines, different meaning. text-decoration lets CSS hold the pen."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "Every line, every style",
+          "html": "<div class='w'><div class='col'><b>line</b><p style='text-decoration:underline'>underline</p><p style='text-decoration:overline'>overline</p><p style='text-decoration:line-through'>line-through</p><p style='text-decoration:underline overline'>underline overline</p></div><div class='col'><b>style</b><p style='text-decoration:underline solid #7c5cff'>solid</p><p style='text-decoration:underline double #22c3a6'>double</p><p style='text-decoration:underline dotted #ffb547'>dotted</p><p style='text-decoration:underline dashed #ff6b8b'>dashed</p><p style='text-decoration:underline wavy #ff3b5c'>wavy</p></div></div>",
+          "css": "body{margin:0;font:16px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.w{display:flex;gap:16px}.col{background:#fff;border:2px solid #e3dcff;border-radius:14px;padding:10px 18px;min-width:170px}.col b{font:600 12px ui-monospace,monospace;color:#7c5cff}.col p{margin:8px 0;text-decoration-thickness:2px;text-underline-offset:3px}",
+          "caption": "Left: where the line goes. Right: the five line styles, each in its own colour.",
+          "height": 260
+        },
+        {
+          "kind": "example",
+          "heading": "Lines with a colour and a style",
+          "html": "<p class=\"spell\">Recieve</p>\n<p class=\"old\">Rs 499</p>\n<p class=\"new\">Rs 299 today only</p>\n<a href=\"#\" class=\"plain\">A link with no underline</a>",
+          "css": "body { font: 18px system-ui; }\n.spell { text-decoration: underline wavy red; }\n.old { text-decoration: line-through; color: #999; }\n.new { text-decoration: underline double #22c3a6; }\n.plain { text-decoration: none; }",
+          "explain": "The shorthand takes the line, then the style, then the colour, in any order. none removes a line, which is how sites take the underline off links.",
+          "notes": [
+            { "line": 1, "text": "wavy red, like a spell checker" },
+            { "line": 2, "text": "line-through for an old price" },
+            { "line": 4, "text": "none removes the link underline" }
+          ]
+        },
+        {
+          "kind": "table",
+          "heading": "The decoration properties",
+          "columns": ["Property", "Values", "Example"],
+          "rows": [
+            ["text-decoration-line", "none, underline, overline, line-through", "underline"],
+            ["text-decoration-style", "solid, double, dotted, dashed, wavy", "wavy"],
+            ["text-decoration-color", "any colour", "#ff6b8b"],
+            ["text-decoration-thickness", "a length or auto", "3px"],
+            ["text-decoration", "shorthand for all of the above", "underline wavy red 2px"]
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "text-transform: change the case",
+          "html": "<p class=\"up\">priya's birthday party</p>\n<p class=\"low\">PLEASE DON'T SHOUT</p>\n<p class=\"cap\">the jungle book</p>",
+          "css": "body { font: 18px system-ui; }\n.up { text-transform: uppercase; letter-spacing: 1px; }\n.low { text-transform: lowercase; }\n.cap { text-transform: capitalize; }",
+          "explain": "The HTML stays exactly as typed. Only the display changes, so you can switch a button to capitals later by editing one line of CSS."
+        },
+        {
+          "kind": "compare",
+          "heading": "Typing capitals vs asking CSS for them",
+          "left": { "label": "Typed in HTML", "code": "<button>BUY NOW</button>", "note": "Some screen readers spell it out letter by letter, and changing the style means editing every button." },
+          "right": { "label": "text-transform", "code": "<button>Buy now</button>\n\nbutton { text-transform: uppercase; }", "note": "Reads normally, looks like capitals, and one CSS line controls every button." }
+        },
+        {
+          "kind": "note",
+          "tone": "warn",
+          "text": "Don't underline text that isn't a link. People have learned that underlined words are clickable, and they'll click and click and wonder why nothing happens."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "capitalize only bumps the first letter of each word. It won't fix \"the LORD of the rings\" into proper title case. CSS is stylish, not an English teacher."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "a { text-decoration: no-underline; }",
+          "right": "a { text-decoration: none; }",
+          "why": "The value that removes lines is none. Anything else is ignored."
+        },
+        {
+          "wrong": "p { text-transform: capital; }",
+          "right": "p { text-transform: capitalize; }",
+          "why": "The values are uppercase, lowercase, capitalize and none, spelled exactly."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Which value draws a line through the middle of the text?",
+          "options": ["strike", "overline", "line-through", "middle"],
+          "answer": 2,
+          "explain": "line-through crosses the text out, perfect for an old price."
+        },
+        {
+          "question": "What does this show?",
+          "code": "<p style=\"text-transform: uppercase\">hello asha</p>",
+          "options": ["hello asha", "HELLO ASHA", "Hello Asha", "Hello asha"],
+          "answer": 1,
+          "explain": "uppercase displays every letter as a capital. The HTML itself still says hello asha."
+        },
+        {
+          "question": "Which is NOT a text-decoration-style?",
+          "options": ["wavy", "dotted", "zigzag", "double"],
+          "answer": 2,
+          "explain": "The five styles are solid, double, dotted, dashed and wavy."
+        }
+      ],
+      "tryIt": {
+        "task": "Cross out the old price, give the new price a double teal underline, and show the shop name in capitals.",
+        "html": "<h2 class=\"shop\">arjun's book corner</h2>\n<p class=\"old\">Rs 350</p>\n<p class=\"new\">Rs 200</p>",
+        "css": "body { font: 18px system-ui; }\n.shop { }\n.old { }\n.new { }"
+      },
+      "remember": "text-decoration draws the lines; text-transform changes the case; the HTML stays the same.",
+      "related": ["css-text-color-align", "css-text-spacing-shadow", "css-styling-links"]
+    },
+    {
+      "id": "css-text-spacing-shadow",
+      "title": "Spacing letters, words and lines, plus text shadow",
+      "covers": ["Text Spacing", "Text Shadow"],
+      "level": "beginner",
+      "minutes": 9,
+      "intro": "Good spacing is the secret ingredient of text that is easy to read. CSS lets you set the gap between letters, between words, between lines, and the indent at the start of a paragraph. Then `text-shadow` can add a soft glow or a bold drop shadow behind the letters.",
+      "analogy": {
+        "icon": "🚌",
+        "title": "Seating children on a school bus",
+        "text": "Squash everyone together and it's a mess; spread them too far and the bus looks empty. letter-spacing is the gap between children in a seat, word-spacing the gap between seats, and line-height the gap between rows."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "Which gap does which property change?",
+          "html": "<div class='card'><div class='r'><span class='k ls'>letter-spacing</span><span class='s' style='letter-spacing:8px'>CRICKET</span></div><div class='r'><span class='k ws'>word-spacing</span><span class='s' style='word-spacing:26px'>Play well today</span></div><div class='r'><span class='k lh'>line-height</span><span class='s lines'>First line here<br>second line here</span></div><div class='r'><span class='k ti'>text-indent</span><span class='s' style='text-indent:36px;display:block;width:180px'>Once upon a time in Pune...</span></div></div>",
+          "css": "body{margin:0;font:15px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.card{background:#fff;border-radius:14px;padding:12px 18px;border:2px solid #e3dcff}.r{display:flex;align-items:center;gap:14px;margin:8px 0}.k{font:600 12px ui-monospace,monospace;width:120px;padding:4px 8px;border-radius:8px}.ls{background:#efe9ff;color:#7c5cff}.ws{background:#dff7f2;color:#129b84}.lh{background:#fff1d6;color:#b07400}.ti{background:#ffe3ea;color:#d43d63}.s{background:#e8f0ff;padding:2px 6px;border-radius:6px}.lines{line-height:2.2}",
+          "caption": "Four spacing properties, four different gaps.",
+          "height": 250
+        },
+        {
+          "kind": "example",
+          "heading": "Spacing that makes text easy to read",
+          "html": "<h2>RESULTS DAY</h2>\n<p>Meera came first in the science fair. Her model of the solar system lit up, spun slowly and even played a tiny tune when you pressed the sun.</p>",
+          "css": "body { font-family: system-ui; width: 320px; }\nh2 { letter-spacing: 4px; }\np {\n  line-height: 1.6;\n  text-indent: 24px;\n  word-spacing: 2px;\n}",
+          "explain": "line-height 1.5 to 1.7 is the sweet spot for paragraphs. Use a plain number (no px): it then scales with the font size.",
+          "notes": [
+            { "line": 1, "text": "letters spread wide for a calm title" },
+            { "line": 2, "text": "roomy lines and an indented first line" }
+          ]
+        },
+        {
+          "kind": "table",
+          "heading": "Spacing properties",
+          "columns": ["Property", "Changes", "Typical value"],
+          "rows": [
+            ["letter-spacing", "gap between letters", "1px, 0.1em, -0.5px"],
+            ["word-spacing", "gap between words", "4px"],
+            ["line-height", "height of each line", "1.5 (no unit)"],
+            ["text-indent", "space before the first line", "2em"],
+            ["white-space", "whether spaces and line breaks are kept", "nowrap, pre"]
+          ]
+        },
+        {
+          "kind": "steps",
+          "heading": "Reading text-shadow: 2px 2px 4px gray",
+          "items": [
+            { "label": "2px", "detail": "how far the shadow moves right (negative moves left)" },
+            { "label": "2px", "detail": "how far it moves down (negative moves up)" },
+            { "label": "4px", "detail": "the blur: 0 is sharp, bigger is softer" },
+            { "label": "gray", "detail": "the shadow's colour" }
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "Three kinds of shadow",
+          "html": "<h1 class=\"drop\">Drop</h1>\n<h1 class=\"glow\">Glow</h1>\n<h1 class=\"pop\">Pop</h1>",
+          "css": "body { font-family: system-ui; background: #1d1b2f; color: white; }\nh1 { margin: 8px 0; font-size: 40px; }\n.drop { text-shadow: 3px 3px 0 #7c5cff; }\n.glow { text-shadow: 0 0 12px #22c3a6; }\n.pop { text-shadow: 2px 2px 0 #ff6b8b, 4px 4px 0 #ffb547; }",
+          "explain": "No blur gives a hard cartoon shadow. Zero offset and lots of blur gives a glow. Separate shadows with commas to stack them."
+        },
+        {
+          "kind": "note",
+          "tone": "tip",
+          "text": "Shadows on body text make it harder to read. Save them for big headings, and keep them subtle."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "Stack ten shadows each 1px further away and your heading turns into a chunky 3D block, like a cricket scoreboard number. Try it in the playground."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "p { line-height: 1.5px; }",
+          "right": "p { line-height: 1.5; }",
+          "why": "1.5px squashes every line into a sliver. A plain number means 1.5 times the font size."
+        },
+        {
+          "wrong": "h1 { text-shadow: gray; }",
+          "right": "h1 { text-shadow: 2px 2px 4px gray; }",
+          "why": "A shadow needs at least the two offsets. The colour alone is not enough."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Which property sets the space between lines of a paragraph?",
+          "options": ["letter-spacing", "line-height", "line-spacing", "text-indent"],
+          "answer": 1,
+          "explain": "line-height. There's no line-spacing in CSS."
+        },
+        {
+          "question": "In text-shadow: 0 0 10px gold, what does 10px control?",
+          "options": ["How far right", "How far down", "The blur", "The thickness of letters"],
+          "answer": 2,
+          "explain": "The third length is the blur. With zero offsets it makes a golden glow."
+        }
+      ],
+      "tryIt": {
+        "task": "Give the title 3px letter-spacing and a pink drop shadow, then give the paragraph comfortable line-height and a first-line indent.",
+        "html": "<h1>Kabir's Kite Club</h1>\n<p>We meet every Saturday on the terrace. Bring your own kite, or borrow one of ours. Strong wind days are the best days.</p>",
+        "css": "body { font-family: system-ui; width: 320px; }\nh1 { }\np { }"
+      },
+      "remember": "letter, word, line: three gaps to tune; text-shadow is right, down, blur, colour.",
+      "related": ["css-text-decoration", "css-font-style-size"]
+    }
+  ]
+}

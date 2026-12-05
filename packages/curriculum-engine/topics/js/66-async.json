@@ -1,0 +1,803 @@
+{
+  "subject": "js",
+  "id": "js-async",
+  "title": "JS Asynchronous",
+  "order": 66,
+  "blurb": "Waiting without freezing: callbacks, promises, async/await and the event loop, explained with a busy kitchen.",
+  "topics": [
+    {
+      "id": "js-async-intro",
+      "title": "Async programming and the event loop",
+      "covers": ["Async Programming", "Async Event Loop"],
+      "level": "intermediate",
+      "minutes": 12,
+      "intro": "Some jobs take time: a timer, loading data, reading a file. If JavaScript stood still waiting, the whole page would freeze. Instead it starts the slow job, carries on with other work, and comes back when the job is done. The event loop is the system that decides when \"come back\" happens.",
+      "analogy": {
+        "icon": "🍽️",
+        "title": "One chef, a busy restaurant",
+        "text": "The kitchen has one chef (JavaScript can only do one thing at a time). When a dish needs 20 minutes in the oven, the chef doesn't stare at the oven. He puts it in, sets a timer, and cooks the next order. When the oven beeps, the finished dish waits on the pass. The waiter (the event loop) keeps checking: is the chef's counter empty? Then he hands over the next ready dish."
+      },
+      "sections": [
+        {
+          "kind": "text",
+          "heading": "Synchronous vs asynchronous",
+          "body": "Synchronous code runs line by line. Each line waits for the one before it to finish. That's fine for quick jobs like adding numbers.\n\nAsynchronous code starts a job now and finishes it later. setTimeout, fetch, and clicks all work this way. Your code says \"when this is ready, run this function\", then moves on.\n\nThe big rule: JavaScript has one main thread. It never runs two of your functions at the same moment. Async is about clever waiting, not doing two things at once."
+        },
+        {
+          "kind": "visual",
+          "heading": "The kitchen: call stack, Web APIs, queues and the waiter",
+          "html": "<div class='k'><div class='col'><div class='box stack'><b>👨‍🍳 Chef's counter</b><small>call stack</small><span>console.log('hi')</span><span>main()</span></div></div><div class='col'><div class='box apis'><b>⏲️ Ovens and timers</b><small>Web APIs</small><span>setTimeout 2s</span><span>fetch(menu)</span></div><div class='down'>▼ when done</div><div class='box q'><b>🛎️ Dishes waiting</b><small>task queue</small><span>timer callback</span><span>click handler</span></div><div class='box mq'><b>⭐ VIP tokens</b><small>microtask queue (promises)</small><span>.then(...)</span></div></div><div class='waiter'><b>🧍 Waiter</b><small>event loop</small><i>Counter empty?<br>Serve VIP tokens first,<br>then the next dish ◀</i></div></div>",
+          "css": "body{margin:0;font:13px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.k{display:flex;gap:12px;align-items:center}.col{display:flex;flex-direction:column;gap:6px}.box{background:#fff;border-radius:12px;padding:8px 10px;border:3px solid;display:flex;flex-direction:column;gap:4px;width:170px}.box b{font-size:13px}.box small{color:#666;font-size:11px;margin-top:-3px}.box span{font:12px ui-monospace,monospace;border-radius:6px;padding:3px 6px}.stack{border-color:#7c5cff}.stack span{background:#f3efff}.apis{border-color:#ffb547}.apis span{background:#fff3d6}.q{border-color:#22c3a6}.q span{background:#d8f7ef}.mq{border-color:#ff6b8b}.mq span{background:#ffe0e7}.down{text-align:center;font-weight:700;color:#b07400;font-size:12px}.waiter{background:#7c5cff;color:#fff;border-radius:14px;padding:12px;width:150px;display:flex;flex-direction:column;gap:4px}.waiter small{opacity:.8}.waiter i{font-size:12px;background:rgba(255,255,255,.15);padding:6px;border-radius:8px}",
+          "caption": "Slow jobs go to the ovens. Finished ones wait in a queue. The waiter brings them to the chef only when the counter is empty.",
+          "height": 300
+        },
+        {
+          "kind": "example",
+          "heading": "Who prints first?",
+          "js": "console.log('1. Take Asha\\'s order');\n\nsetTimeout(() => {\n  console.log('3. Asha\\'s biryani is ready');\n}, 0);\n\nconsole.log('2. Take Ravi\\'s order');",
+          "explain": "Even with a 0 ms timer, line 4 prints last. setTimeout hands the callback to the oven, and it can only come back to the chef after all the current code (the whole script) has finished.",
+          "notes": [
+            { "line": 3, "text": "Goes to the timer, not run now" },
+            { "line": 7, "text": "Runs straight away" }
+          ]
+        },
+        {
+          "kind": "steps",
+          "heading": "One turn of the event loop",
+          "items": [
+            { "label": "Run all the normal code on the call stack", "detail": "Line by line until the stack is empty." },
+            { "label": "Slow jobs are handed to the browser", "detail": "Timers count down, fetch downloads, clicks are watched." },
+            { "label": "Finished jobs put their callbacks in a queue", "detail": "Promise callbacks go to the microtask queue, timers and events to the task queue." },
+            { "label": "Stack empty? Run ALL microtasks", "detail": "Every waiting .then and await continuation." },
+            { "label": "Then take ONE task from the task queue", "detail": "Run it, then go back to step 4." },
+            { "label": "Between tasks the browser repaints the screen", "detail": "That's why a long loop freezes the page: no gap to paint." }
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "Promises jump the queue",
+          "js": "console.log('A: normal code');\n\nsetTimeout(() => console.log('D: timer (task queue)'), 0);\n\nPromise.resolve().then(() => {\n  console.log('C: promise (microtask queue)');\n});\n\nconsole.log('B: normal code');",
+          "explain": "Normal code first (A, B). Then the waiter serves VIP microtasks (C). Only then the next task from the queue (D). Remember: sync, then microtasks, then tasks."
+        },
+        {
+          "kind": "table",
+          "heading": "Where does each thing go?",
+          "columns": ["Code", "Waits in", "Runs"],
+          "rows": [
+            ["console.log, maths, loops", "nowhere, the call stack", "right now"],
+            ["promise.then(...), code after await", "microtask queue", "as soon as the stack is empty"],
+            ["setTimeout, setInterval", "task queue", "after microtasks, one per turn"],
+            ["click, keydown, load handlers", "task queue", "when the event happens and the stack is free"]
+          ]
+        },
+        {
+          "kind": "note",
+          "tone": "warn",
+          "text": "A loop that runs for 5 seconds blocks everything: clicks, timers, even scrolling. The chef can't leave the counter mid-dish. Split huge work into chunks or move it to a Web Worker."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "setTimeout(fn, 1000) means \"at least 1 second\", not \"exactly\". If the chef is busy, the dish waits on the pass a little longer. Cold biryani, but still biryani."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "let data;\nsetTimeout(() => { data = 'ready'; }, 1000);\nconsole.log(data); // undefined",
+          "right": "setTimeout(() => {\n  const data = 'ready';\n  console.log(data);\n}, 1000);",
+          "why": "The line after setTimeout runs immediately, long before the timer. Use the value inside the callback (or with await)."
+        },
+        {
+          "wrong": "setTimeout(show, 0); // expecting it to run before the next line",
+          "right": "show(); // call it directly if you need it now",
+          "why": "A 0 ms timer still waits until all current code finishes. It's \"later\", just soon."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "What does this print?",
+          "code": "console.log('a');\nsetTimeout(() => console.log('b'), 0);\nconsole.log('c');",
+          "options": ["a b c", "a c b", "b a c", "c a b"],
+          "answer": 1,
+          "explain": "The timer callback waits in the queue until the normal code (a, c) is finished."
+        },
+        {
+          "question": "Which runs first after the normal code finishes?",
+          "options": ["A setTimeout callback", "A promise .then callback", "Whichever was written first", "A click handler"],
+          "answer": 1,
+          "explain": "Microtasks (promise callbacks) are all run before the next task (timers, events)."
+        },
+        {
+          "question": "How many of your functions can JavaScript run at the same instant on the main thread?",
+          "options": ["One", "Two", "As many as there are CPU cores", "Unlimited"],
+          "answer": 0,
+          "explain": "One chef, one counter. Async is about smart waiting, not parallel cooking."
+        }
+      ],
+      "tryIt": {
+        "task": "Predict the order, then run it. Add a second setTimeout with 0 ms and a second Promise.resolve().then. Were you right?",
+        "js": "console.log('start');\nsetTimeout(() => console.log('timeout'), 0);\nPromise.resolve().then(() => console.log('promise'));\nconsole.log('end');"
+      },
+      "remember": "One chef: sync code first, then promise microtasks, then one queued task at a time.",
+      "related": ["js-async-callbacks", "js-async-promises", "js-api-worker"]
+    },
+    {
+      "id": "js-async-callbacks",
+      "title": "Callbacks: \"call me when it's done\"",
+      "covers": ["Async Callbacks"],
+      "level": "intermediate",
+      "minutes": 8,
+      "intro": "A callback is a function you hand to another function, so it can call it later. It's the oldest way to deal with waiting in JavaScript: \"here's what to do when you're finished\". You already use callbacks with addEventListener and setTimeout.",
+      "analogy": {
+        "icon": "📞",
+        "title": "Leaving your number at the tailor",
+        "text": "The tailor says your kurta will take three days. You don't sit in the shop. You leave your phone number and go home. When it's ready, the tailor calls you. Your phone number is the callback: instructions for what to do when the work is done."
+      },
+      "sections": [
+        {
+          "kind": "example",
+          "heading": "A function that takes a function",
+          "js": "function cook(dish, whenDone) {\n  console.log('Cooking ' + dish + '...');\n  setTimeout(() => {\n    whenDone(dish + ' is ready!');\n  }, 1000);\n}\n\ncook('dosa', (message) => {\n  console.log(message);\n});\n\nconsole.log('Meanwhile, laying the table');",
+          "explain": "cook gets a function called whenDone and calls it after one second. Notice \"Meanwhile\" prints before the dosa is ready: the program kept going.",
+          "notes": [
+            { "line": 1, "text": "whenDone is the callback" },
+            { "line": 4, "text": "Called later, with the result" },
+            { "line": 8, "text": "We pass a function as the 2nd argument" }
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "Click for chai",
+          "html": "<button id=\"order\">☕ Order chai</button>\n<p id=\"out\">Waiting for your order.</p>",
+          "js": "const out = document.querySelector('#out');\n\nfunction makeChai(done) {\n  out.textContent = 'Boiling... ⏳';\n  setTimeout(() => done('Here is your chai ☕'), 1500);\n}\n\ndocument.querySelector('#order').addEventListener('click', () => {\n  makeChai((msg) => {\n    out.textContent = msg;\n  });\n});",
+          "explain": "Two callbacks work together: the click handler runs when you click, and the done callback runs when the chai is ready."
+        },
+        {
+          "kind": "compare",
+          "heading": "The problem: callback hell",
+          "left": {
+            "label": "Callbacks inside callbacks",
+            "code": "getUser(1, (user) => {\n  getOrders(user, (orders) => {\n    getItems(orders[0], (items) => {\n      getPrice(items, (price) => {\n        console.log(price);\n      });\n    });\n  });\n});",
+            "note": "Each step waits for the one before, so the code drifts right into a pyramid. Hard to read, harder to handle errors."
+          },
+          "right": {
+            "label": "The same with async/await",
+            "code": "const user = await getUser(1);\nconst orders = await getOrders(user);\nconst items = await getItems(orders[0]);\nconst price = await getPrice(items);\nconsole.log(price);",
+            "note": "Promises and await (next topics) flatten the pyramid into a straight list."
+          }
+        },
+        {
+          "kind": "text",
+          "heading": "Errors with callbacks",
+          "body": "With callbacks, errors can't be caught by a normal try/catch around the call, because the error happens later. So Node.js style callbacks pass the error first: `callback(error, result)`.\n\nYou then write `if (error) { ... }` at the top of every callback. It works, but it's easy to forget. That's one more reason promises were invented."
+        },
+        {
+          "kind": "visual",
+          "heading": "Hand over a function, get called back",
+          "html": "<div class='w'><div class='a'>Your code<br><code>cook('dosa', done)</code></div><div class='ar'>hands over <b>done</b> ▶</div><div class='b'>cook()<br><small>works... ⏳</small></div><div class='ar'>◀ calls <b>done(result)</b></div><div class='a'>done runs<br><code>'dosa is ready!'</code></div></div>",
+          "css": "body{margin:0;font:13px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.w{display:flex;align-items:center;gap:8px}.a,.b{padding:12px;border-radius:12px;text-align:center;background:#fff;border:3px solid #7c5cff}.b{border-color:#ffb547}.a code{font:12px ui-monospace,monospace;background:#f3efff;padding:2px 4px;border-radius:4px}.ar{font-size:12px;color:#129b84}.ar b{font-family:ui-monospace,monospace}",
+          "caption": "A callback is just a function passed as an argument and called later."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "\"Don't call us, we'll call you\" is the official motto of callbacks. Also of every job interview ever."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "setTimeout(sayHi(), 1000);",
+          "right": "setTimeout(sayHi, 1000);",
+          "why": "sayHi() runs the function right now and passes its result. Pass the function itself (no brackets) so it can be called later."
+        },
+        {
+          "wrong": "function load(done) {\n  setTimeout(() => {\n    return 'data';\n  }, 500);\n}",
+          "right": "function load(done) {\n  setTimeout(() => {\n    done('data');\n  }, 500);\n}",
+          "why": "Returning from inside the timer sends the value nowhere. Hand it to the callback instead."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "What is a callback?",
+          "options": ["A function that calls itself", "A function passed to another function to be called later", "A built-in browser method", "A way to stop a timer"],
+          "answer": 1,
+          "explain": "You give a function as an argument, and the other function calls it back when ready."
+        },
+        {
+          "question": "What's wrong here?",
+          "code": "button.addEventListener('click', handleClick());",
+          "options": ["Nothing", "handleClick() runs immediately instead of on click", "click should be onclick", "addEventListener needs three arguments"],
+          "answer": 1,
+          "explain": "Remove the brackets: addEventListener('click', handleClick)."
+        }
+      ],
+      "tryIt": {
+        "task": "Write a function boilEgg(minutes, done) that waits minutes * 300 ms and then calls done('Egg ready'). Call it and print the message.",
+        "js": "function boilEgg(minutes, done) {\n  // your code\n}\n\nboilEgg(5, (msg) => console.log(msg));"
+      },
+      "remember": "A callback is a function you pass now so it can be called later.",
+      "related": ["js-async-intro", "js-async-promises", "js-events-listener"]
+    },
+    {
+      "id": "js-async-promises",
+      "title": "Promises: an order token",
+      "covers": ["Async Promises"],
+      "level": "intermediate",
+      "minutes": 12,
+      "intro": "A promise is an object that stands for a value you'll get later. It starts pending, then either fulfils with a value or rejects with an error. You attach what to do next with .then, .catch and .finally, and promises chain neatly instead of nesting.",
+      "analogy": {
+        "icon": "🎟️",
+        "title": "The token at a food court",
+        "text": "You pay for a masala dosa and get a token with number 42. The token isn't food, it's a promise of food. Right now it's pending. Soon the screen shows 42: fulfilled, collect your dosa. Or the counter says \"sorry, batter finished\": rejected, get a refund. Either way, the token tells you exactly one outcome, exactly once."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "The three states of a promise",
+          "html": "<div class='w'><div class='tok p'>🎟️ #42<b>pending</b><small>cooking...</small></div><div class='fork'><div class='ar ok'>resolve(dosa) ▶</div><div class='ar no'>reject(error) ▶</div></div><div class='ends'><div class='tok f'>🥞 <b>fulfilled</b><small>.then(dosa => ...)</small></div><div class='tok r'>😞 <b>rejected</b><small>.catch(err => ...)</small></div></div></div>",
+          "css": "body{margin:0;font:14px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.w{display:flex;align-items:center;gap:10px}.tok{display:flex;flex-direction:column;align-items:center;gap:2px;padding:12px 16px;border-radius:14px;background:#fff;border:3px solid;font-size:20px}.tok b{font-size:14px}.tok small{font:12px ui-monospace,monospace;color:#555}.p{border-color:#ffb547;background:#fff8e6}.f{border-color:#22c3a6;background:#e9fbf6}.r{border-color:#ff6b8b;background:#fff0f3}.fork,.ends{display:flex;flex-direction:column;gap:30px}.ends{gap:12px}.ar{font:600 12px ui-monospace,monospace}.ok{color:#129b84}.no{color:#e0466a}",
+          "caption": "Pending becomes fulfilled or rejected, once, and never changes again. Either way, .finally runs."
+        },
+        {
+          "kind": "example",
+          "heading": "Making and using a promise",
+          "js": "const order = new Promise((resolve, reject) => {\n  console.log('Token 42: cooking...');\n  setTimeout(() => {\n    const batterLeft = true;\n    if (batterLeft) resolve('🥞 Masala dosa');\n    else reject(new Error('Batter finished'));\n  }, 1000);\n});\n\norder\n  .then((food) => console.log('Collected:', food))\n  .catch((err) => console.log('Refund!', err.message))\n  .finally(() => console.log('Token returned'));",
+          "explain": "new Promise gets a function with two buttons: resolve (success) and reject (failure). Whoever holds the promise reacts with .then and .catch. Change batterLeft to false and run again.",
+          "notes": [
+            { "line": 1, "text": "resolve and reject are given to you" },
+            { "line": 5, "text": "Success: fulfil with a value" },
+            { "line": 6, "text": "Failure: reject with an Error" },
+            { "line": 10, "text": "React to the outcome" }
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "Try your luck at the counter",
+          "html": "<button id=\"buy\">🎟️ Get a token</button>\n<p id=\"out\">No token yet.</p>",
+          "js": "const out = document.querySelector('#out');\n\nfunction orderSamosa() {\n  return new Promise((resolve, reject) => {\n    setTimeout(() => {\n      Math.random() > 0.3\n        ? resolve('🥟 Hot samosa!')\n        : reject(new Error('Sold out'));\n    }, 1200);\n  });\n}\n\ndocument.querySelector('#buy').onclick = () => {\n  out.textContent = '⏳ Pending...';\n  orderSamosa()\n    .then((food) => { out.textContent = '✅ Fulfilled: ' + food; })\n    .catch((err) => { out.textContent = '❌ Rejected: ' + err.message; });\n};",
+          "explain": "Click a few times. Each click gets a fresh promise that settles one way or the other. Functions that return promises are the normal pattern: fetch works exactly like orderSamosa."
+        },
+        {
+          "kind": "compare",
+          "heading": "Chaining instead of nesting",
+          "left": {
+            "label": "Nested callbacks",
+            "code": "getUser(1, (user) => {\n  getOrders(user, (orders) => {\n    show(orders);\n  });\n});",
+            "note": "Every step goes one level deeper."
+          },
+          "right": {
+            "label": "A promise chain",
+            "code": "getUser(1)\n  .then((user) => getOrders(user))\n  .then((orders) => show(orders))\n  .catch((err) => console.log(err));",
+            "note": "Return a promise from .then and the next .then waits for it. One .catch handles errors from any step."
+          }
+        },
+        {
+          "kind": "table",
+          "heading": "Promise toolbox",
+          "columns": ["Code", "What it does"],
+          "rows": [
+            ["new Promise((resolve, reject) => ...)", "creates a promise you control"],
+            [".then(fn)", "runs fn with the value when fulfilled; returns a new promise"],
+            [".catch(fn)", "runs fn with the error when rejected"],
+            [".finally(fn)", "runs fn either way (hide the spinner)"],
+            ["Promise.resolve(x)", "a promise already fulfilled with x"],
+            ["Promise.reject(err)", "a promise already rejected"]
+          ]
+        },
+        {
+          "kind": "note",
+          "tone": "tip",
+          "text": "Always reject with new Error('message'), not a plain string. Errors carry a stack trace that shows where the problem started."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "A promise can only settle once. Calling resolve twice is like the food court shouting your number twice: you still only get one dosa."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "getUser(1).then((user) => {\n  getOrders(user); // forgot return\n}).then((orders) => console.log(orders)); // undefined",
+          "right": "getUser(1)\n  .then((user) => getOrders(user))\n  .then((orders) => console.log(orders));",
+          "why": "The next .then gets whatever the previous one returns. Without return, it gets undefined and doesn't wait."
+        },
+        {
+          "wrong": "fetchScores().then(show);",
+          "right": "fetchScores().then(show).catch((err) => console.log(err.message));",
+          "why": "Without .catch, a rejection becomes an \"Uncaught (in promise)\" error and the user sees nothing."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "What are the three states of a promise?",
+          "options": ["start, middle, end", "pending, fulfilled, rejected", "waiting, done, failed, cancelled", "open, closed"],
+          "answer": 1,
+          "explain": "A promise starts pending and settles once as fulfilled or rejected."
+        },
+        {
+          "question": "What prints?",
+          "code": "Promise.reject(new Error('oops'))\n  .then(() => console.log('A'))\n  .catch(() => console.log('B'))\n  .finally(() => console.log('C'));",
+          "options": ["A C", "B C", "A B C", "C"],
+          "answer": 1,
+          "explain": ".then is skipped on rejection, .catch handles it, and .finally always runs."
+        },
+        {
+          "question": "Which runs whether the promise succeeds or fails?",
+          "options": [".then", ".catch", ".finally", ".always"],
+          "answer": 2,
+          "explain": ".finally is perfect for clean-up like hiding a loading spinner."
+        }
+      ],
+      "tryIt": {
+        "task": "Write rollDice() that returns a promise: after 500 ms it resolves with a number from 1 to 6, but rejects with new Error('Dropped the dice') if it rolls a 1. Handle both outcomes.",
+        "js": "function rollDice() {\n  return new Promise((resolve, reject) => {\n    // your code\n  });\n}\n\nrollDice()\n  .then((n) => console.log('Rolled', n))\n  .catch((e) => console.log(e.message));"
+      },
+      "remember": "A promise is a token: pending now, fulfilled or rejected later, handled with then, catch and finally.",
+      "related": ["js-async-await", "js-async-parallel", "js-async-callbacks"]
+    },
+    {
+      "id": "js-async-await",
+      "title": "async/await and fetch",
+      "covers": ["Async Await", "Async Fetch API"],
+      "level": "intermediate",
+      "minutes": 12,
+      "intro": "async and await let you write promise code that reads like normal step-by-step code. Put async before a function, then write await before a promise to pause that function until the promise settles. It's the modern, friendly way to use fetch.",
+      "analogy": {
+        "icon": "🧾",
+        "title": "Waiting at your table with a token",
+        "text": "await is you sitting with your token until your number is called. Only you wait: the rest of the restaurant keeps running, other people order, the chef keeps cooking. When the food comes, you carry on with the next line of your plan: eat, then pay."
+      },
+      "sections": [
+        {
+          "kind": "compare",
+          "heading": "Same job, two styles",
+          "left": {
+            "label": ".then chain",
+            "code": "function showUser() {\n  return fetch(url)\n    .then((res) => res.json())\n    .then((user) => console.log(user.name))\n    .catch((err) => console.log(err));\n}",
+            "note": "Works fine, but every step is a new arrow function."
+          },
+          "right": {
+            "label": "async/await",
+            "code": "async function showUser() {\n  try {\n    const res = await fetch(url);\n    const user = await res.json();\n    console.log(user.name);\n  } catch (err) {\n    console.log(err);\n  }\n}",
+            "note": "Reads top to bottom like a recipe. Errors use plain try/catch."
+          }
+        },
+        {
+          "kind": "example",
+          "heading": "Your first async function",
+          "js": "const wait = (ms) => new Promise((r) => setTimeout(r, ms));\n\nasync function makeTea() {\n  console.log('Boil water');\n  await wait(800);\n  console.log('Add tea leaves');\n  await wait(800);\n  console.log('Pour and serve ☕');\n  return 'tea';\n}\n\nmakeTea().then((drink) => console.log('Got', drink));\nconsole.log('Meanwhile, Meera sets the cups');",
+          "explain": "Each await pauses only makeTea. \"Meanwhile\" prints right after \"Boil water\" because the rest of the program carries on. An async function always returns a promise, so we can still use .then on it.",
+          "notes": [
+            { "line": 1, "text": "A tiny helper: a promise that waits" },
+            { "line": 3, "text": "async makes it return a promise" },
+            { "line": 5, "text": "await pauses here, not the whole page" }
+          ]
+        },
+        {
+          "kind": "steps",
+          "heading": "How fetch works",
+          "items": [
+            { "label": "const res = await fetch(url)", "detail": "Sends the request. Resolves when the headers arrive, with a Response object." },
+            { "label": "Check res.ok", "detail": "true for status 200-299. A 404 does NOT reject, so check it yourself." },
+            { "label": "const data = await res.json()", "detail": "Reads the body and parses the JSON. Also a promise, so await it." },
+            { "label": "Use the data", "detail": "Update the page." },
+            { "label": "Wrap it in try/catch", "detail": "Network failures and bad JSON land in catch." }
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "fetch with await (works offline)",
+          "html": "<button id=\"load\">Load student</button>\n<p id=\"out\">Not loaded.</p>",
+          "js": "// A data: URL holds the JSON inside the address itself,\n// so this works with no internet and no server.\nconst url = 'data:application/json,{\"name\":\"Asha\",\"city\":\"Pune\",\"score\":92}';\nconst out = document.querySelector('#out');\n\ndocument.querySelector('#load').onclick = async () => {\n  out.textContent = 'Loading...';\n  try {\n    const res = await fetch(url);\n    if (!res.ok) throw new Error('HTTP ' + res.status);\n    const student = await res.json();\n    out.textContent = `${student.name} from ${student.city} scored ${student.score}`;\n    console.log(student);\n  } catch (err) {\n    out.textContent = 'Could not load: ' + err.message;\n  }\n};",
+          "explain": "Real apps fetch from a server URL like https://api.example.com/student. Here a data: URL packs the JSON into the address, so the example runs offline in this preview. Everything else is exactly what you'd write for a real API.",
+          "notes": [
+            { "line": 1, "text": "Click to start the fetch" },
+            { "line": 2, "text": "The result lands here" }
+          ]
+        },
+        {
+          "kind": "table",
+          "heading": "Useful Response parts",
+          "columns": ["Code", "Gives you"],
+          "rows": [
+            ["res.ok", "true if status is 200-299"],
+            ["res.status", "the number, like 200 or 404"],
+            ["await res.json()", "the body parsed as JSON"],
+            ["await res.text()", "the body as plain text"],
+            ["fetch(url, { method: 'POST', body })", "sends data instead of just reading"]
+          ]
+        },
+        {
+          "kind": "note",
+          "tone": "warn",
+          "text": "await only works inside an async function (or at the top level of a module). Writing it in a normal function is a syntax error."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "await doesn't make the computer faster, it just makes your code look like it's waiting patiently. Very polite. Very Indian-railway-queue."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "const res = await fetch(url);\nconst data = await res.json(); // even for a 404 page",
+          "right": "const res = await fetch(url);\nif (!res.ok) throw new Error('HTTP ' + res.status);\nconst data = await res.json();",
+          "why": "fetch only rejects when the network fails. A 404 or 500 still resolves, so check res.ok."
+        },
+        {
+          "wrong": "const data = res.json();\nconsole.log(data.name); // undefined",
+          "right": "const data = await res.json();\nconsole.log(data.name);",
+          "why": "res.json() returns a promise too. Await it to get the actual object."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "What does an async function always return?",
+          "options": ["undefined", "A promise", "The value directly", "A callback"],
+          "answer": 1,
+          "explain": "Whatever you return is wrapped in a promise."
+        },
+        {
+          "question": "fetch gets a 404 Not Found. What happens?",
+          "options": ["fetch rejects and catch runs", "fetch resolves, res.ok is false", "The page reloads", "res.json() throws immediately"],
+          "answer": 1,
+          "explain": "HTTP errors still resolve. Check res.ok or res.status."
+        },
+        {
+          "question": "Where can you use await?",
+          "options": ["Anywhere", "Inside an async function or a module's top level", "Only inside loops", "Only with fetch"],
+          "answer": 1,
+          "explain": "await needs an async function around it (or a module)."
+        }
+      ],
+      "tryIt": {
+        "task": "Change the data: URL to hold a list of two students and print each name. Then break the JSON on purpose (remove a quote) and see the catch block run.",
+        "js": "const url = 'data:application/json,{\"name\":\"Ravi\",\"score\":85}';\n\nasync function load() {\n  try {\n    const res = await fetch(url);\n    const data = await res.json();\n    console.log(data);\n  } catch (err) {\n    console.log('Oops:', err.message);\n  }\n}\nload();"
+      },
+      "remember": "async on the function, await on the promise, try/catch around it, and check res.ok.",
+      "related": ["js-async-promises", "js-async-parallel", "js-json-fetch"]
+    },
+    {
+      "id": "js-async-parallel",
+      "title": "Running promises in parallel",
+      "covers": ["Async Parallel"],
+      "level": "advanced",
+      "minutes": 10,
+      "intro": "If three jobs don't depend on each other, there's no reason to wait for them one by one. Start them all, then wait for all of them together with Promise.all. It can turn a 3-second wait into a 1-second wait.",
+      "analogy": {
+        "icon": "🛒",
+        "title": "Sending three friends shopping",
+        "text": "You need milk, bread and fruit from three shops. Going yourself, one after another, takes 30 minutes. Send Asha, Ravi and Meera at the same time and it takes 10, as long as the slowest friend. Promise.all is you waiting at home until all three are back."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "One by one vs all together",
+          "html": "<div class='w'><div class='row'><b>One by one</b><div class='bars'><span class='a' style='width:90px'>milk 1s</span><span class='b' style='width:90px'>bread 1s</span><span class='c' style='width:90px'>fruit 1s</span></div><i>3 s</i></div><div class='row'><b>Promise.all</b><div class='bars col'><span class='a' style='width:90px'>milk 1s</span><span class='b' style='width:90px'>bread 1s</span><span class='c' style='width:90px'>fruit 1s</span></div><i>1 s 🚀</i></div></div>",
+          "css": "body{margin:0;font:13px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.w{display:flex;flex-direction:column;gap:16px;background:#fff;padding:16px;border-radius:14px;border:2px solid #e4ddff}.row{display:flex;align-items:center;gap:12px}.row b{width:90px}.bars{display:flex;gap:2px;width:280px}.bars.col{flex-direction:column}.bars span{display:block;padding:4px 6px;border-radius:6px;font:600 11px ui-monospace,monospace;color:#222}.a{background:#d8f7ef}.b{background:#ffe7a8}.c{background:#ffe0e7}.row i{font-weight:700;color:#7c5cff;font-style:normal}",
+          "caption": "Independent jobs can wait at the same time. Total time = the slowest one.",
+          "height": 240
+        },
+        {
+          "kind": "example",
+          "heading": "Timing the difference",
+          "js": "const shop = (item, ms) =>\n  new Promise((r) => setTimeout(() => r(item), ms));\n\nasync function oneByOne() {\n  const t = Date.now();\n  await shop('milk', 500);\n  await shop('bread', 500);\n  await shop('fruit', 500);\n  console.log('One by one:', Date.now() - t, 'ms');\n}\n\nasync function together() {\n  const t = Date.now();\n  const bag = await Promise.all([\n    shop('milk', 500), shop('bread', 500), shop('fruit', 500)\n  ]);\n  console.log('Together:', Date.now() - t, 'ms', bag);\n}\n\noneByOne().then(together);",
+          "explain": "oneByOne waits about 1500 ms. together starts all three before waiting, so it takes about 500 ms. Promise.all gives back an array of results in the same order you passed them in.",
+          "notes": [
+            { "line": 6, "text": "Each await waits before starting the next" },
+            { "line": 14, "text": "All three start at once" }
+          ]
+        },
+        {
+          "kind": "table",
+          "heading": "The four combinators",
+          "columns": ["Method", "Waits until", "If one fails"],
+          "rows": [
+            ["Promise.all([...])", "all fulfil", "rejects straight away with that error"],
+            ["Promise.allSettled([...])", "all settle (either way)", "never rejects; gives a report for each"],
+            ["Promise.race([...])", "the first one settles", "whatever the first one does"],
+            ["Promise.any([...])", "the first one fulfils", "only rejects if all fail"]
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "allSettled: a report card for every job",
+          "js": "const ok = (v) => Promise.resolve(v);\nconst fail = (msg) => Promise.reject(new Error(msg));\n\nasync function roll() {\n  const results = await Promise.allSettled([\n    ok('Asha: 92'),\n    fail('Ravi: absent'),\n    ok('Meera: 88')\n  ]);\n  for (const r of results) {\n    if (r.status === 'fulfilled') console.log('✅', r.value);\n    else console.log('❌', r.reason.message);\n  }\n}\nroll();",
+          "explain": "With Promise.all, Ravi's failure would throw away Asha's and Meera's results. allSettled keeps everything and tells you which worked: each result has a status, plus a value or a reason."
+        },
+        {
+          "kind": "compare",
+          "heading": "Sequential only when you must",
+          "left": {
+            "label": "Needs the order",
+            "code": "const user = await getUser(1);\nconst orders = await getOrders(user.id);",
+            "note": "getOrders needs the user first, so waiting in turn is correct."
+          },
+          "right": {
+            "label": "Independent",
+            "code": "const [weather, news] = await Promise.all([\n  getWeather(),\n  getNews()\n]);",
+            "note": "Weather doesn't need news. Start both, wait once."
+          }
+        },
+        {
+          "kind": "note",
+          "tone": "tip",
+          "text": "Promise.race is handy for timeouts: race the real job against a timer that rejects after 5 seconds. Whichever finishes first wins."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "Promise.all is a group trip: nobody goes home until everyone is back on the bus. And if one friend gets lost, the whole trip is called off."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "const a = await getA();\nconst b = await getB(); // b didn't need a",
+          "right": "const [a, b] = await Promise.all([getA(), getB()]);",
+          "why": "Awaiting independent jobs one by one adds their times together for no reason."
+        },
+        {
+          "wrong": "Promise.all([getA, getB]);",
+          "right": "Promise.all([getA(), getB()]);",
+          "why": "Promise.all needs promises. Call the functions so they start and return promises."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Three jobs take 1s, 2s and 3s. How long does Promise.all take?",
+          "options": ["1 s", "3 s", "6 s", "2 s"],
+          "answer": 1,
+          "explain": "They run together, so it's as long as the slowest: 3 seconds."
+        },
+        {
+          "question": "You want every result even if some fail. Which do you use?",
+          "options": ["Promise.all", "Promise.allSettled", "Promise.race", "Promise.any"],
+          "answer": 1,
+          "explain": "allSettled waits for all and reports status, value or reason for each."
+        },
+        {
+          "question": "What does Promise.all give back when all succeed?",
+          "options": ["The fastest result", "An array of results in the original order", "An object", "true"],
+          "answer": 1,
+          "explain": "Results line up with the promises you passed, no matter which finished first."
+        }
+      ],
+      "tryIt": {
+        "task": "Use Promise.race to make a 'timeout': race shop('pizza', 2000) against a promise that rejects after 1000 ms with new Error('Too slow'). Then change the timeout to 3000.",
+        "js": "const shop = (item, ms) => new Promise((r) => setTimeout(() => r(item), ms));\nconst timeout = (ms) => new Promise((_, reject) => setTimeout(() => reject(new Error('Too slow')), ms));\n\n// Promise.race([...]).then(...).catch(...)\n"
+      },
+      "remember": "Independent jobs: start them all, then await Promise.all once.",
+      "related": ["js-async-await", "js-async-promises", "js-async-mistakes"]
+    },
+    {
+      "id": "js-async-abort",
+      "title": "AbortController: cancelling async work",
+      "covers": ["Async AbortControl"],
+      "level": "advanced",
+      "minutes": 9,
+      "intro": "Sometimes you start a slow job and then don't want it any more: the user typed a new search, left the page, or got tired of waiting. AbortController lets you cancel fetch requests and your own async work cleanly.",
+      "analogy": {
+        "icon": "📵",
+        "title": "Cancelling a food delivery",
+        "text": "You order on an app, then your mother announces dinner is ready. You press \"Cancel order\". The app (the controller) sends a cancel signal to the restaurant (the job), which stops cooking. The controller has the button; the signal is the message that travels to the kitchen."
+      },
+      "sections": [
+        {
+          "kind": "steps",
+          "heading": "The pattern",
+          "items": [
+            { "label": "const controller = new AbortController()", "detail": "The remote control with a cancel button." },
+            { "label": "Pass controller.signal to the job", "detail": "fetch(url, { signal: controller.signal })" },
+            { "label": "Call controller.abort() to cancel", "detail": "From a Cancel button, a timeout, anything." },
+            { "label": "The job rejects with an AbortError", "detail": "Catch it and check err.name === 'AbortError'." },
+            { "label": "Make a new controller for the next job", "detail": "Once aborted, a signal stays aborted." }
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "Order, then cancel",
+          "html": "<button id=\"start\">🍛 Order biryani (3 s)</button>\n<button id=\"cancel\">Cancel order</button>\n<p id=\"out\">No order yet.</p>",
+          "js": "const out = document.querySelector('#out');\nlet controller;\n\nfunction slowOrder(signal) {\n  return new Promise((resolve, reject) => {\n    const timer = setTimeout(() => resolve('🍛 Biryani served!'), 3000);\n    signal.addEventListener('abort', () => {\n      clearTimeout(timer);\n      reject(new DOMException('Order cancelled', 'AbortError'));\n    });\n  });\n}\n\ndocument.querySelector('#start').onclick = async () => {\n  controller = new AbortController();\n  out.textContent = '👨‍🍳 Cooking...';\n  try {\n    out.textContent = await slowOrder(controller.signal);\n  } catch (err) {\n    out.textContent = err.name === 'AbortError' ? '❌ Order cancelled' : err.message;\n  }\n};\n\ndocument.querySelector('#cancel').onclick = () => controller?.abort();",
+          "explain": "slowOrder is a fake slow job that listens to the signal. Press Order, then Cancel within 3 seconds and the promise rejects with an AbortError. Let it run and the biryani arrives.",
+          "notes": [
+            { "line": 1, "text": "Starts a new job with a new controller" },
+            { "line": 2, "text": "Calls controller.abort()" }
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "Cancelling a real fetch",
+          "js": "const controller = new AbortController();\nconst url = 'data:application/json,{\"city\":\"Delhi\"}';\n\nasync function load() {\n  const request = fetch(url, { signal: controller.signal });\n  controller.abort(); // changed our mind instantly\n  try {\n    await request;\n  } catch (err) {\n    console.log(err.name, '-', 'the fetch was cancelled');\n  }\n}\nload();",
+          "explain": "fetch understands signals out of the box. We use an offline data: URL here and abort right away, so the request is cancelled before it finishes."
+        },
+        {
+          "kind": "visual",
+          "heading": "Controller and signal",
+          "html": "<div class='w'><div class='c'>🎮 controller<br><code>.abort()</code></div><div class='ar'>signal ⚡ ▶</div><div class='j'><div>📡 fetch(url, { signal })</div><div>🍳 your own async job</div></div><div class='ar'>▶</div><div class='e'>❌ AbortError<br><small>caught in catch</small></div></div>",
+          "css": "body{margin:0;font:13px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.w{display:flex;align-items:center;gap:10px}.c{background:#7c5cff;color:#fff;padding:14px;border-radius:14px;text-align:center;font-weight:700}.c code{font:12px ui-monospace,monospace;background:rgba(255,255,255,.2);padding:2px 6px;border-radius:6px}.ar{color:#b07400;font-weight:700}.j{display:flex;flex-direction:column;gap:6px}.j div{background:#fff;border:2px solid #ffb547;border-radius:10px;padding:8px;font:12px ui-monospace,monospace}.e{background:#fff0f3;border:3px solid #ff6b8b;border-radius:14px;padding:12px;text-align:center;font-weight:700}.e small{font-weight:400;color:#555}",
+          "caption": "One controller can cancel many jobs that share its signal."
+        },
+        {
+          "kind": "table",
+          "heading": "AbortController cheat sheet",
+          "columns": ["Code", "Does"],
+          "rows": [
+            ["new AbortController()", "makes a controller"],
+            ["controller.signal", "the signal to hand to jobs"],
+            ["controller.abort()", "cancels everything using that signal"],
+            ["signal.aborted", "true once cancelled"],
+            ["AbortSignal.timeout(5000)", "a ready-made signal that aborts after 5 s"]
+          ]
+        },
+        {
+          "kind": "note",
+          "tone": "tip",
+          "text": "Search boxes: abort the previous fetch every time the user types a new letter. Otherwise an old slow answer might arrive last and overwrite the new results."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "abort() is the only button in programming that's satisfying to press when you change your mind. Undo comes second."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "const c = new AbortController();\nc.abort();\nfetch(url, { signal: c.signal }); // fails instantly, every time",
+          "right": "let c = new AbortController();\n// ... later, for a new request:\nc = new AbortController();\nfetch(url, { signal: c.signal });",
+          "why": "An aborted signal stays aborted forever. Make a fresh controller for each new job."
+        },
+        {
+          "wrong": "catch (err) {\n  showError('Something broke!');\n}",
+          "right": "catch (err) {\n  if (err.name === 'AbortError') return; // we cancelled on purpose\n  showError('Something broke!');\n}",
+          "why": "Cancelling isn't a real error. Don't scare the user with an error message for it."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "How do you connect fetch to a controller?",
+          "options": ["fetch(url, controller)", "fetch(url, { signal: controller.signal })", "controller.fetch(url)", "fetch(url).abort()"],
+          "answer": 1,
+          "explain": "Pass the controller's signal in the options object."
+        },
+        {
+          "question": "What happens to the fetch promise when you call abort()?",
+          "options": ["It resolves with null", "It rejects with an AbortError", "It keeps going quietly", "The page reloads"],
+          "answer": 1,
+          "explain": "It rejects, and err.name is 'AbortError'."
+        }
+      ],
+      "tryIt": {
+        "task": "Use AbortSignal.timeout(1000) as the signal for slowOrder (instead of a controller) so the order cancels itself after one second. Print the error name.",
+        "js": "function slowOrder(signal) {\n  return new Promise((resolve, reject) => {\n    const t = setTimeout(() => resolve('served'), 3000);\n    signal.addEventListener('abort', () => {\n      clearTimeout(t);\n      reject(signal.reason);\n    });\n  });\n}\n\n// slowOrder(???).then(console.log).catch((e) => console.log(e.name));\n"
+      },
+      "remember": "The controller holds the cancel button; pass its signal to the job and catch the AbortError.",
+      "related": ["js-async-await", "js-async-mistakes"]
+    },
+    {
+      "id": "js-async-mistakes",
+      "title": "Common async mistakes",
+      "covers": ["Async Mistakes"],
+      "level": "intermediate",
+      "minutes": 10,
+      "intro": "Async code fails in sneaky ways: nothing crashes, you just get undefined, things happen in the wrong order, or errors vanish. Almost every bug comes from the same handful of mistakes. Learn to spot them and you'll fix most async bugs in seconds.",
+      "analogy": {
+        "icon": "🚂",
+        "title": "Leaving the station without your friend",
+        "text": "You told Kabir to buy samosas while you wait on the platform. If you board the train before he's back, you leave with an empty plate. Forgetting await is exactly that: your code moves on before the result has arrived."
+      },
+      "sections": [
+        {
+          "kind": "example",
+          "heading": "Mistake 1: forgetting await",
+          "js": "const getScore = () =>\n  new Promise((r) => setTimeout(() => r(92), 300));\n\nasync function show() {\n  const noWait = getScore();\n  console.log('Without await:', noWait);\n\n  const withWait = await getScore();\n  console.log('With await:', withWait);\n}\nshow();",
+          "explain": "Without await you get the token (a Promise object), not the food. If you see Promise { <pending> } or [object Promise] on screen, look for a missing await.",
+          "notes": [
+            { "line": 5, "text": "Bug: a promise, not 92" },
+            { "line": 8, "text": "Fixed: waits for the value" }
+          ]
+        },
+        {
+          "kind": "compare",
+          "heading": "Mistake 2: await inside forEach",
+          "left": {
+            "label": "Doesn't wait",
+            "code": "names.forEach(async (name) => {\n  await save(name);\n});\nconsole.log('All saved!'); // prints first!",
+            "note": "forEach ignores the promises your callback returns, so nothing waits."
+          },
+          "right": {
+            "label": "Waits properly",
+            "code": "for (const name of names) {\n  await save(name);\n}\nconsole.log('All saved!');\n\n// or, in parallel:\nawait Promise.all(names.map(save));",
+            "note": "Use for...of to go one by one, or map + Promise.all to go together."
+          }
+        },
+        {
+          "kind": "example",
+          "heading": "See the forEach trap live",
+          "js": "const save = (name) =>\n  new Promise((r) => setTimeout(() => { console.log('saved', name); r(); }, 200));\nconst names = ['Asha', 'Ravi'];\n\nnames.forEach(async (n) => { await save(n); });\nconsole.log('forEach says: done?');\n\nsetTimeout(async () => {\n  for (const n of names) await save(n);\n  console.log('for...of says: really done');\n}, 600);",
+          "explain": "\"done?\" prints before anything is saved. The for...of version prints its message only after both saves."
+        },
+        {
+          "kind": "compare",
+          "heading": "Mistake 3: swallowing errors",
+          "left": {
+            "label": "Errors disappear",
+            "code": "async function load() {\n  const res = await fetch(url);\n  return res.json();\n}\nload(); // if it fails: Uncaught (in promise)",
+            "note": "No try/catch and no .catch: the user sees a blank screen."
+          },
+          "right": {
+            "label": "Errors handled",
+            "code": "async function load() {\n  try {\n    const res = await fetch(url);\n    if (!res.ok) throw new Error(res.status);\n    return await res.json();\n  } catch (err) {\n    showMessage('Could not load. Try again.');\n  }\n}",
+            "note": "Catch it and tell the user something helpful."
+          }
+        },
+        {
+          "kind": "table",
+          "heading": "Symptom → likely cause",
+          "columns": ["You see", "Probably", "Fix"],
+          "rows": [
+            ["[object Promise] or Promise { <pending> }", "missing await", "add await (inside an async function)"],
+            ["undefined right after setTimeout or fetch", "using the value too early", "use it after await or inside .then"],
+            ["\"done\" prints before the work", "await inside forEach", "for...of or Promise.all with map"],
+            ["Uncaught (in promise)", "no catch", "try/catch or .catch"],
+            ["Slow page, jobs wait for each other", "sequential awaits of independent jobs", "Promise.all"],
+            ["await is only valid in async functions", "await in a normal function", "mark the function async"]
+          ]
+        },
+        {
+          "kind": "note",
+          "tone": "tip",
+          "text": "Debugging tip: put console.log before and after each await with a label. The order they print tells you exactly where the code waited, or didn't."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "\"It works when I add a setTimeout\" is the async version of \"it works when I hit the TV\". It's a sign of a missing await, not a fix."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "function load() {\n  const data = await fetch(url);\n}",
+          "right": "async function load() {\n  const data = await fetch(url);\n}",
+          "why": "await is only allowed inside async functions (or at the top level of a module)."
+        },
+        {
+          "wrong": "items.forEach(async (i) => await upload(i));\nconsole.log('done');",
+          "right": "await Promise.all(items.map((i) => upload(i)));\nconsole.log('done');",
+          "why": "forEach doesn't wait for async callbacks."
+        },
+        {
+          "wrong": "button.onclick = () => {\n  const user = getUser(); // returns a promise\n  title.textContent = user.name; // undefined\n};",
+          "right": "button.onclick = async () => {\n  const user = await getUser();\n  title.textContent = user.name;\n};",
+          "why": "An event handler can be async too. Mark it async and await the promise."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Your page shows \"[object Promise]\". What's the most likely bug?",
+          "options": ["The server is down", "A missing await", "Wrong CSS", "JSON syntax error"],
+          "answer": 1,
+          "explain": "You printed the promise itself instead of awaiting its value."
+        },
+        {
+          "question": "What prints first?",
+          "code": "[1, 2].forEach(async (n) => {\n  await wait(100);\n  console.log(n);\n});\nconsole.log('end');",
+          "options": ["1", "2", "end", "Nothing prints"],
+          "answer": 2,
+          "explain": "forEach doesn't wait, so 'end' prints first, then 1 and 2 after the waits."
+        },
+        {
+          "question": "Which loop waits for each await in turn?",
+          "options": ["forEach", "for...of", "map", "filter"],
+          "answer": 1,
+          "explain": "for...of inside an async function pauses at each await."
+        }
+      ],
+      "tryIt": {
+        "task": "This code has two bugs: a missing await and await inside forEach. Fix both so it prints each score, then 'Total: 177'.",
+        "js": "const getScore = (n) => new Promise((r) => setTimeout(() => r(n), 200));\n\nasync function run() {\n  let total = 0;\n  [92, 85].forEach(async (s) => {\n    total += await getScore(s);\n    console.log('score', s);\n  });\n  const extra = getScore(0);\n  console.log('Total:', total + extra);\n}\nrun();"
+      },
+      "remember": "Seeing a Promise, undefined or the wrong order? Look for a missing await or a forEach.",
+      "related": ["js-async-await", "js-async-parallel", "js-async-intro"]
+    }
+  ]
+}

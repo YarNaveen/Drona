@@ -1,0 +1,205 @@
+{
+  "subject": "css",
+  "id": "css-navbars-chapter",
+  "title": "CSS Navigation Bars",
+  "order": 47,
+  "blurb": "Turn a plain list of links into a menu, down the side or across the top.",
+  "topics": [
+    {
+      "id": "css-navbar-vertical",
+      "title": "Navigation bars and the vertical navbar",
+      "covers": ["CSS Navigation Bars", "Navbar Intro", "Vertical Navbar"],
+      "level": "beginner",
+      "minutes": 10,
+      "day": 1,
+      "intro": "A navigation bar is the menu that takes people around your site. Underneath, it's just a list of links inside a nav element. With a few lines of CSS that list becomes a neat menu. A vertical navbar runs down the side, like the menu in an app or a dashboard.",
+      "analogy": {
+        "icon": "🏬",
+        "title": "The directory board in a mall",
+        "text": "At a mall entrance, a board lists every floor: Food Court, Clothes, Games. Each line takes you somewhere. A navbar is the same board for your website, and a vertical one is the board standing tall by the door."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "From plain list to menu",
+          "html": "<div class='g'><div class='c'><code>plain ul</code><ul class='raw'><li><u>Home</u></li><li><u>Courses</u></li><li><u>About</u></li></ul></div><span class='arr'>▶</span><div class='c'><code>styled vertical navbar</code><div class='nav'><a class='on'>Home</a><a>Courses</a><a class='hov'>About</a></div></div></div>",
+          "css": "body{margin:0;font:13px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.g{display:flex;gap:20px;align-items:center}.c{background:#fff;border-radius:14px;padding:12px;box-shadow:0 2px 10px #7c5cff22;width:170px}code{display:block;font:700 12px ui-monospace,monospace;color:#7c5cff;margin-bottom:6px}.raw{margin:0;padding-left:20px;color:#2a5bd7}.arr{font-size:26px;color:#ffb547}.nav{background:#1d1b3a;border-radius:10px;overflow:hidden}.nav a{display:block;padding:10px 14px;color:#ddd}.nav a.on{background:#7c5cff;color:#fff}.nav a.hov{background:#2d2a55}",
+          "caption": "Same HTML. CSS removes the bullets, makes links blocks, and adds colours.",
+          "height": 200
+        },
+        {
+          "kind": "steps",
+          "heading": "The navbar recipe",
+          "items": [
+            { "label": "Write the HTML", "detail": "A nav containing a ul, with an li and an a for each link." },
+            { "label": "Remove the list look", "detail": "list-style: none; margin: 0; padding: 0; on the ul." },
+            { "label": "Make the links big targets", "detail": "display: block and padding on each a, so the whole row is clickable." },
+            { "label": "Add colours and states", "detail": "a background, :hover, and a class like .active for the current page." }
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "A vertical navbar",
+          "html": "<nav class=\"side\">\n  <ul>\n    <li><a class=\"active\" href=\"#\">Home</a></li>\n    <li><a href=\"#\">Courses</a></li>\n    <li><a href=\"#\">Homework</a></li>\n    <li><a href=\"#\">Profile</a></li>\n  </ul>\n</nav>",
+          "css": ".side ul {\n  list-style: none;\n  margin: 0;\n  padding: 0;\n  width: 180px;\n  background: #1d1b3a;\n  font-family: system-ui;\n}\n.side a {\n  display: block;\n  padding: 12px 16px;\n  color: #ddd;\n  text-decoration: none;\n}\n.side a:hover { background: #2d2a55; color: white; }\n.side a.active { background: #7c5cff; color: white; }",
+          "explain": "display: block makes each link fill the whole row, so you can click anywhere on it, not just on the word.",
+          "height": 220,
+          "notes": [
+            { "line": 1, "text": "nav tells everyone this is navigation" },
+            { "line": 3, "text": "the current page gets .active" }
+          ]
+        },
+        {
+          "kind": "text",
+          "heading": "Why a list inside nav?",
+          "body": "A menu really is a list of choices, so `<ul>` is the honest tag. Screen readers announce 'navigation, list, 4 items', which tells a blind user exactly what they're dealing with.\n\nThe `<nav>` wrapper marks it as the site's main navigation, so assistive tech can jump straight to it."
+        },
+        {
+          "kind": "example",
+          "heading": "A full-height side menu",
+          "html": "<nav class=\"side\">\n  <a href=\"#\">Dashboard</a>\n  <a href=\"#\">Classes</a>\n  <a href=\"#\">Settings</a>\n</nav>\n<main>Page content goes here.</main>",
+          "css": "body { margin: 0; font-family: system-ui; }\n.side {\n  position: fixed;\n  top: 0;\n  bottom: 0;\n  width: 150px;\n  background: #f3efff;\n}\n.side a { display: block; padding: 12px; color: #4b3aa8; }\nmain { margin-left: 150px; padding: 16px; }",
+          "explain": "position: fixed with top and bottom 0 makes the menu as tall as the screen. The main content gets a matching left margin so it doesn't hide underneath.",
+          "height": 200
+        },
+        {
+          "kind": "note",
+          "tone": "tip",
+          "text": "Mark the current page with aria-current=\"page\" on its link as well as a class. Screen readers will then say 'current page'."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "Every website you've ever visited has a navbar made of a list pretending not to be a list. Now you know the secret."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": ".side a { padding: 12px; }\n/* only the word is clickable */",
+          "right": ".side a { display: block; padding: 12px; }",
+          "why": "Links are inline. As blocks, they fill the row and the whole strip becomes clickable."
+        },
+        {
+          "wrong": "<div class=\"menu\">\n  <a href=\"#\">Home</a>\n</div>",
+          "right": "<nav>\n  <ul><li><a href=\"#\">Home</a></li></ul>\n</nav>",
+          "why": "nav and ul tell browsers and screen readers that this is the site menu."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Which CSS removes the bullets from a menu list?",
+          "options": ["text-decoration: none", "list-style: none", "display: none", "bullet: off"],
+          "answer": 1,
+          "explain": "list-style: none removes the list markers."
+        },
+        {
+          "question": "Why make navbar links display: block?",
+          "options": ["So they turn blue", "So the whole row is clickable", "So they hide", "So they open in a new tab"],
+          "answer": 1,
+          "explain": "A block link fills its row, giving a big, easy click target."
+        }
+      ],
+      "tryIt": {
+        "task": "Turn this list into a vertical navbar: no bullets, block links with padding, a hover colour, and make Courses the active page.",
+        "html": "<nav>\n  <ul>\n    <li><a href=\"#\">Home</a></li>\n    <li><a href=\"#\">Courses</a></li>\n    <li><a href=\"#\">Contact</a></li>\n  </ul>\n</nav>",
+        "css": "nav { font-family: system-ui; width: 180px; }\n/* your navbar styles */"
+      },
+      "remember": "A navbar is a list of links in a nav: remove the bullets, make the links blocks, add colour.",
+      "related": ["css-navbar-horizontal", "css-dropdowns", "css-display"]
+    },
+    {
+      "id": "css-navbar-horizontal",
+      "title": "The horizontal navbar",
+      "covers": ["Horizontal Navbar"],
+      "level": "beginner",
+      "minutes": 9,
+      "day": 1,
+      "intro": "A horizontal navbar runs across the top of the page, the most common menu on the web. You take the same list of links and lay them out in a row. Today Flexbox is the easiest way; inline-block and floats are older ways you'll still see.",
+      "analogy": {
+        "icon": "🚉",
+        "title": "Platform signs at a station",
+        "text": "Above the platforms, signs hang in one long row: 1, 2, 3, 4. You glance across and pick yours. A horizontal navbar puts your pages in a row the same way."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "A top bar, logo left and links right",
+          "html": "<div class='page'><div class='bar'><b class='logo'>🦉 Drona</b><div class='links'><a class='on'>Home</a><a>Courses</a><a>Pricing</a><a class='btn'>Login</a></div></div><div class='lbl'><span>◀ justify-content: space-between ▶</span></div><div class='body'></div></div>",
+          "css": "body{margin:0;font:13px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.page{width:460px;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 2px 10px #7c5cff22}.bar{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:#1d1b3a}.logo{color:#fff}.links{display:flex;gap:4px}.links a{color:#ccc;padding:6px 10px;border-radius:8px}.links a.on{color:#fff;background:#2d2a55}.btn{background:#22c3a6!important;color:#fff!important}.lbl{text-align:center;font:600 11px ui-monospace,monospace;color:#7c5cff;padding:6px}.body{height:60px;margin:0 14px 14px;background:repeating-linear-gradient(#eee 0 10px,#fff 10px 20px);border-radius:8px}",
+          "caption": "The nav is a flex row: logo on one side, links on the other."
+        },
+        {
+          "kind": "example",
+          "heading": "A Flexbox navbar",
+          "html": "<nav class=\"top\">\n  <a class=\"logo\" href=\"#\">Drona</a>\n  <ul>\n    <li><a href=\"#\">Home</a></li>\n    <li><a href=\"#\">Courses</a></li>\n    <li><a href=\"#\">About</a></li>\n  </ul>\n</nav>",
+          "css": ".top {\n  display: flex;\n  justify-content: space-between;\n  align-items: center;\n  padding: 0 16px;\n  background: #1d1b3a;\n  font-family: system-ui;\n}\n.top ul { display: flex; list-style: none; margin: 0; padding: 0; }\n.top a { display: block; padding: 14px; color: #ddd; text-decoration: none; }\n.top a:hover { background: #2d2a55; color: white; }\n.top .logo { font-weight: bold; color: white; }",
+          "explain": "The nav is a flex row that pushes the logo and the list apart. The ul is also a flex row, so the links sit side by side.",
+          "notes": [
+            { "line": 1, "text": "flex row: logo and list pushed apart" },
+            { "line": 3, "text": "another flex row for the links" }
+          ]
+        },
+        {
+          "kind": "compare",
+          "heading": "Old way vs new way",
+          "left": { "label": "inline-block (older)", "code": ".top li {\n  display: inline-block;\n}", "note": "Works, but leaves small gaps from the HTML whitespace, and aligning a logo to one side is fiddly." },
+          "right": { "label": "Flexbox (modern)", "code": ".top ul {\n  display: flex;\n  gap: 8px;\n}", "note": "No gaps to fight, easy spacing with gap, easy alignment." }
+        },
+        {
+          "kind": "example",
+          "heading": "A sticky top bar",
+          "html": "<nav class=\"bar\">Home · Courses · About</nav>\n<p>Scroll down.</p>\n<p style=\"height: 500px\">Lots of content...</p>",
+          "css": "body { margin: 0; font-family: system-ui; }\n.bar {\n  position: sticky;\n  top: 0;\n  padding: 14px;\n  background: #7c5cff;\n  color: white;\n}",
+          "explain": "position: sticky with top: 0 keeps the bar at the top while the page scrolls under it.",
+          "height": 200
+        },
+        {
+          "kind": "table",
+          "heading": "Handy navbar properties",
+          "columns": ["Property", "Job in a navbar"],
+          "rows": [
+            ["display: flex", "put links in a row"],
+            ["justify-content: space-between", "logo left, links right"],
+            ["align-items: center", "line everything up vertically"],
+            ["gap", "space between links"],
+            ["margin-left: auto", "push one item (like Login) to the far right"],
+            ["position: sticky; top: 0", "keep the bar visible while scrolling"]
+          ]
+        },
+        {
+          "kind": "note",
+          "tone": "tip",
+          "text": "On small phones a row of six links won't fit. Let it wrap with flex-wrap: wrap, or switch to a vertical menu with a media query."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "nav li { float: left; }\n/* nav collapses to zero height */",
+          "right": "nav ul { display: flex; }",
+          "why": "Floated items don't give the parent height. Flexbox lays them out in a row without collapsing."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Which property puts the list items of a navbar in a row most easily?",
+          "options": ["display: flex on the ul", "float: center", "text-align: row", "position: absolute"],
+          "answer": 0,
+          "explain": "A flex container lays its children out in a row by default."
+        },
+        {
+          "question": "How do you push just the Login link to the far right of a flex navbar?",
+          "options": ["margin-left: auto on Login", "float: right on the nav", "z-index: 10", "text-align: right on Login"],
+          "answer": 0,
+          "explain": "An auto margin in a flex row eats all the free space before that item."
+        }
+      ],
+      "tryIt": {
+        "task": "Lay the links out in a row with Flexbox, add a gap, and push Login to the right with margin-left: auto.",
+        "html": "<nav class=\"top\">\n  <a href=\"#\">Home</a>\n  <a href=\"#\">Classes</a>\n  <a href=\"#\">Projects</a>\n  <a class=\"login\" href=\"#\">Login</a>\n</nav>",
+        "css": ".top {\n  background: #22c3a6;\n  padding: 10px;\n  font-family: system-ui;\n}\n.top a { color: white; padding: 6px 10px; }"
+      },
+      "remember": "A horizontal navbar is a flex row: space-between for logo and links, gap for breathing room.",
+      "related": ["css-navbar-vertical", "css-dropdowns", "css-flexbox-intro"]
+    }
+  ]
+}

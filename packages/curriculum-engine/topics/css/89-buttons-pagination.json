@@ -1,0 +1,699 @@
+{
+  "subject": "css",
+  "id": "css-advanced-buttons-pagination",
+  "title": "CSS Buttons and Pagination",
+  "order": 89,
+  "blurb": "Buttons people want to press, hover effects that feel alive, joined button groups and page numbers.",
+  "topics": [
+    {
+      "id": "css-buttons",
+      "title": "Styling buttons",
+      "covers": [
+        "CSS Buttons",
+        "Styling Buttons"
+      ],
+      "level": "beginner",
+      "minutes": 10,
+      "day": 10,
+      "intro": "A plain browser button is small, grey and a bit sad. With padding, colour, rounded corners and a shadow it becomes something people actually want to press. In this topic we build a proper button, a family of colours and sizes, and the states that make it feel alive: hover, pressed, focused and disabled.",
+      "analogy": {
+        "icon": "🛎️",
+        "title": "The bell on a shop counter",
+        "text": "A good counter bell is shiny, sits right where your hand goes, and goes ding when you press it. A good button is the same: it looks pressable, it's big enough to hit, and it reacts when you touch it. Styling is how you make a button say \"press me\" without words."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "What makes a button look pressable",
+          "html": "<div class='w'><div class='l'><p>padding ▶</p><p>border-radius ▶</p><p>background ▶</p></div><div class='btn'>Enroll now</div><div class='r'><p>◀ color + font</p><p>◀ box-shadow</p><p>◀ cursor: pointer</p></div></div>",
+          "css": "body{margin:0;font:13px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff;color:#2a2340}.w{display:flex;align-items:center;gap:18px}.l,.r{display:flex;flex-direction:column;gap:14px}.l{text-align:right}p{margin:0;font:600 12px ui-monospace,monospace;color:#5a3fd6;background:#efeaff;padding:5px 9px;border-radius:7px}.r p{background:#dff7f2;color:#129b84}.btn{padding:16px 30px;border-radius:999px;background:#7c5cff;color:#fff;font:700 18px system-ui;box-shadow:0 6px 16px rgba(124,92,255,.45);outline:2px dashed #ffb547;outline-offset:6px}",
+          "caption": "Six properties turn a grey box into a button people want to press. The dashed line shows where the padding ends.",
+          "height": 210
+        },
+        {
+          "kind": "example",
+          "heading": "Plain vs styled",
+          "html": "<button>Plain</button>\n<button class=\"btn\">Enroll now</button>",
+          "css": "body { display: flex; gap: 20px; align-items: center; padding: 30px; }\n.btn {\n  padding: 12px 24px;\n  border: none;\n  border-radius: 999px;\n  background: #7c5cff;\n  color: white;\n  font: 600 16px system-ui;\n  cursor: pointer;\n  box-shadow: 0 4px 12px rgb(124 92 255 / 0.4);\n}",
+          "explain": "Both are real button elements. The styled one gets breathing room (padding), a pill shape (border-radius: 999px is a trick for \"as round as possible\"), a brand colour, a bold font, a soft coloured shadow and the pointing-hand cursor.",
+          "notes": [
+            {
+              "line": 1,
+              "text": "The browser default"
+            },
+            {
+              "line": 2,
+              "text": "Same element, with class btn"
+            }
+          ],
+          "height": 140
+        },
+        {
+          "kind": "example",
+          "heading": "A family of colours and sizes",
+          "html": "<button class=\"btn\">Primary</button>\n<button class=\"btn teal\">Save</button>\n<button class=\"btn amber\">Warning</button>\n<button class=\"btn pink\">Delete</button>\n<button class=\"btn outline\">Cancel</button>\n<br><br>\n<button class=\"btn small\">Small</button>\n<button class=\"btn\">Medium</button>\n<button class=\"btn big\">Big</button>",
+          "css": "body { padding: 20px; }\n.btn {\n  padding: 12px 24px;\n  border: none;\n  border-radius: 999px;\n  background: #7c5cff;\n  color: white;\n  font: 600 16px system-ui;\n  cursor: pointer;\n}\n.teal { background: #22c3a6; }\n.amber { background: #ffb547; color: #3b2a00; }\n.pink { background: #ff6b8b; }\n.outline { background: white; color: #7c5cff; box-shadow: inset 0 0 0 2px #7c5cff; }\n.small { padding: 6px 14px; font-size: 13px; }\n.big { padding: 16px 34px; font-size: 20px; }",
+          "explain": "One base class holds everything all buttons share. Small extra classes change just one or two things: the colour or the size. Mix them: class=\"btn pink big\".",
+          "notes": [
+            {
+              "line": 1,
+              "text": "Base class only"
+            },
+            {
+              "line": 2,
+              "text": "Base + colour modifier"
+            },
+            {
+              "line": 5,
+              "text": "Outline: white with a ring"
+            },
+            {
+              "line": 9,
+              "text": "Base + size modifier"
+            }
+          ],
+          "height": 170
+        },
+        {
+          "kind": "table",
+          "heading": "Button properties",
+          "columns": [
+            "Property",
+            "Typical value",
+            "Why"
+          ],
+          "rows": [
+            [
+              "padding",
+              "12px 24px",
+              "room around the text; bigger target"
+            ],
+            [
+              "border",
+              "none",
+              "removes the default grey bevel"
+            ],
+            [
+              "border-radius",
+              "8px or 999px",
+              "soft corners or a full pill"
+            ],
+            [
+              "background",
+              "#7c5cff",
+              "the main colour"
+            ],
+            [
+              "color / font",
+              "white / 600 16px system-ui",
+              "buttons do not inherit the page font by default"
+            ],
+            [
+              "cursor",
+              "pointer",
+              "the hand that says \"clickable\""
+            ],
+            [
+              "box-shadow",
+              "0 4px 12px ...",
+              "lifts it off the page"
+            ]
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "The four states",
+          "html": "<button class=\"btn\">Hover, press, Tab to me</button>\n<button class=\"btn\" disabled>Disabled</button>",
+          "css": "body { display: flex; gap: 16px; padding: 30px; }\n.btn {\n  padding: 12px 24px;\n  border: none;\n  border-radius: 999px;\n  background: #7c5cff;\n  color: white;\n  font: 600 16px system-ui;\n  cursor: pointer;\n  transition: background 0.2s, transform 0.1s;\n}\n.btn:hover { background: #6a48f0; }\n.btn:active { transform: scale(0.96); }\n.btn:focus-visible { outline: 3px solid #ffb547; outline-offset: 3px; }\n.btn:disabled {\n  background: #cfc8e6;\n  cursor: not-allowed;\n}",
+          "explain": "Hover darkens it, pressing squishes it a little (like a real key), and pressing Tab on the keyboard shows a bright ring, so keyboard users know where they are. The disabled one is pale and shows a no-entry cursor.",
+          "notes": [
+            {
+              "line": 1,
+              "text": "Try hover, click and the Tab key"
+            },
+            {
+              "line": 2,
+              "text": "disabled attribute: :disabled styles it"
+            }
+          ],
+          "height": 140
+        },
+        {
+          "kind": "text",
+          "heading": "Button or link?",
+          "body": "Use `<button>` when something happens on this page: submit a form, open a menu, add to cart. Use `<a href>` when you go somewhere: another page, another site.\n\nThey can look identical. Copy the same `.btn` class onto a link and add `text-decoration: none` and `display: inline-block`. What matters is that the HTML tells the truth about what clicking does."
+        },
+        {
+          "kind": "note",
+          "tone": "tip",
+          "text": "Buttons don't inherit the page's font. If yours look slightly off next to your text, add `font: inherit` (or set the font directly) on every button."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "The pill shape trick border-radius: 999px works because the browser caps the rounding at half the height. Ask for a silly big number, get a perfect pill."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "<div class=\"btn\" onclick=\"save()\">Save</div>",
+          "right": "<button class=\"btn\" onclick=\"save()\">Save</button>",
+          "why": "A div can't be reached with the Tab key, doesn't respond to Enter or Space, and screen readers don't announce it as a button. button gives you all that free."
+        },
+        {
+          "wrong": ".btn:focus { outline: none; }",
+          "right": ".btn:focus-visible { outline: 3px solid #ffb547; outline-offset: 3px; }",
+          "why": "Removing the focus ring leaves keyboard users lost. Replace it with a ring that matches your design instead of deleting it."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Which property gives a button more clickable area around its text?",
+          "options": [
+            "margin",
+            "padding",
+            "border-radius",
+            "line-height"
+          ],
+          "answer": 1,
+          "explain": "padding is space inside the button, so it grows the area you can click."
+        },
+        {
+          "question": "Which selector styles a button while it is being pressed?",
+          "options": [
+            ":hover",
+            ":focus",
+            ":active",
+            ":checked"
+          ],
+          "answer": 2,
+          "explain": ":active is true while the mouse button or finger is down."
+        },
+        {
+          "question": "A keyboard user presses Tab and lands on your button. Which pseudo-class shows them a ring without showing it on every mouse click?",
+          "options": [
+            ":focus-visible",
+            ":hover",
+            ":visited",
+            ":target"
+          ],
+          "answer": 0,
+          "explain": "focus-visible appears for keyboard focus and usually not for mouse clicks."
+        }
+      ],
+      "tryIt": {
+        "task": "Turn the plain button into a teal pill button with white bold text, a shadow, a pointer cursor, and a hover colour that is a little darker (#18a68d).",
+        "html": "<button class=\"btn\">Join the class</button>",
+        "css": "body { margin: 0; display: grid; place-items: center; height: 100vh; background: #faf8ff; font-family: system-ui; }\n.btn {\n  font: inherit;\n}"
+      },
+      "remember": "Padding, colour, radius, cursor, and a style for every state: hover, active, focus-visible, disabled.",
+      "related": [
+        "css-button-hover-effects",
+        "css-button-groups",
+        "css-transitions",
+        "css-box-shadow"
+      ]
+    },
+    {
+      "id": "css-button-hover-effects",
+      "title": "Button hover effects",
+      "covers": [
+        "Hover Effects"
+      ],
+      "level": "intermediate",
+      "minutes": 11,
+      "day": 10,
+      "intro": "A hover effect is the little reaction a button gives when the mouse arrives: it lifts, glows, fills with colour, or flashes a shine. Done well it makes a site feel polished and alive. Every one of them is a :hover rule plus a transition, and a few clever tricks with gradients and pseudo-elements.",
+      "analogy": {
+        "icon": "🐕",
+        "title": "A puppy noticing you",
+        "text": "Walk into the room and a good puppy's ears go up and its tail starts wagging before you even call it. A hover effect is that welcome: the button notices you and reacts, so you know it's ready to be pressed."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "Four classic effects",
+          "html": "<div class='g'><p>lift</p><div class='a'>Before</div><span>▶</span><div class='a h1'>Hover</div><p>fill</p><div class='b'>Before</div><span>▶</span><div class='b h2'>Hover</div><p>shine</p><div class='c'>Before</div><span>▶</span><div class='c h3'>Hover</div><p>arrow</p><div class='d'>Next →</div><span>▶</span><div class='d'>Next &nbsp;&nbsp;→</div></div>",
+          "css": "body{margin:0;font:13px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff;color:#2a2340}.g{display:grid;grid-template-columns:60px auto 20px auto;align-items:center;gap:10px 14px}p{margin:0;font:600 12px ui-monospace,monospace;color:#5a3fd6}span{color:#ff6b8b}.g div{padding:9px 20px;border-radius:999px;font:600 13px system-ui;text-align:center}.a{background:#7c5cff;color:#fff}.h1{transform:translateY(-4px);box-shadow:0 10px 18px rgba(124,92,255,.45)}.b{border:2px solid #7c5cff;color:#7c5cff;background:#fff}.h2{background:#7c5cff;color:#fff}.c{background:#22c3a6;color:#fff}.h3{background:linear-gradient(110deg,#22c3a6 35%,#c9fff4 50%,#22c3a6 65%)}.d{background:#ffb547;color:#3b2a00}",
+          "caption": "Each effect is just a change between a normal state and a :hover state, smoothed by a transition.",
+          "height": 230
+        },
+        {
+          "kind": "example",
+          "heading": "Lift and glow",
+          "html": "<button class=\"lift\">Start learning</button>",
+          "css": "body { margin: 0; display: grid; place-items: center; height: 100vh; background: #faf8ff; font-family: system-ui; }\n.lift {\n  padding: 14px 28px;\n  border: none;\n  border-radius: 999px;\n  background: #7c5cff;\n  color: white;\n  font: 600 17px system-ui;\n  cursor: pointer;\n  transition: transform 0.2s, box-shadow 0.2s;\n}\n.lift:hover {\n  transform: translateY(-4px);\n  box-shadow: 0 12px 24px rgb(124 92 255 / 0.45);\n}\n.lift:active { transform: translateY(0); }",
+          "explain": "On hover the button rises 4px and its shadow grows, as if it lifted off the page towards you. Pressing drops it back down. Moving with transform is smooth because the browser doesn't have to re-arrange the page.",
+          "height": 160
+        },
+        {
+          "kind": "example",
+          "heading": "Colour that sweeps in",
+          "html": "<button class=\"fill\">Subscribe</button>",
+          "css": "body { margin: 0; display: grid; place-items: center; height: 100vh; background: #faf8ff; font-family: system-ui; }\n.fill {\n  padding: 14px 28px;\n  border: 2px solid #7c5cff;\n  border-radius: 10px;\n  color: #7c5cff;\n  font: 600 17px system-ui;\n  cursor: pointer;\n  background: linear-gradient(#7c5cff, #7c5cff) left / 0% 100% no-repeat;\n  transition: background-size 0.4s ease, color 0.4s;\n}\n.fill:hover {\n  background-size: 100% 100%;\n  color: white;\n}",
+          "explain": "The trick: a solid-colour gradient used as a background image, sized 0% wide. On hover it grows to 100%, so the colour pours in from the left. Change left to center or right for a different direction.",
+          "height": 160
+        },
+        {
+          "kind": "example",
+          "heading": "A shine that sweeps across",
+          "html": "<button class=\"shine\">Get the offer ✨</button>",
+          "css": "body { margin: 0; display: grid; place-items: center; height: 100vh; background: #faf8ff; font-family: system-ui; }\n.shine {\n  position: relative;\n  overflow: hidden;\n  padding: 14px 28px;\n  border: none;\n  border-radius: 10px;\n  background: #22c3a6;\n  color: white;\n  font: 600 17px system-ui;\n  cursor: pointer;\n}\n.shine::after {\n  content: \"\";\n  position: absolute;\n  top: 0;\n  left: -60%;\n  width: 40%;\n  height: 100%;\n  background: rgb(255 255 255 / 0.5);\n  transform: skewX(-20deg);\n  transition: left 0.6s;\n}\n.shine:hover::after { left: 130%; }",
+          "explain": "::after adds an extra slanted white stripe inside the button, parked off the left edge. On hover it races to the far right. overflow: hidden keeps it from showing outside the button.",
+          "height": 160
+        },
+        {
+          "kind": "example",
+          "heading": "An arrow that nudges forward",
+          "html": "<button class=\"go\">Next lesson <span>→</span></button>",
+          "css": "body { margin: 0; display: grid; place-items: center; height: 100vh; background: #faf8ff; font-family: system-ui; }\n.go {\n  padding: 14px 26px;\n  border: none;\n  border-radius: 999px;\n  background: #ffb547;\n  color: #3b2a00;\n  font: 600 17px system-ui;\n  cursor: pointer;\n}\n.go span {\n  display: inline-block;\n  transition: transform 0.25s;\n}\n.go:hover span { transform: translateX(6px); }",
+          "explain": "Only the arrow moves, pointing the way. Notice display: inline-block: transforms don't work on plain inline elements like span until you change that.",
+          "notes": [
+            {
+              "line": 1,
+              "text": "The arrow sits in its own span"
+            }
+          ],
+          "height": 160
+        },
+        {
+          "kind": "compare",
+          "heading": "Where the transition goes",
+          "left": {
+            "label": "Only on :hover",
+            "code": ".btn:hover {\n  background: #6a48f0;\n  transition: background 0.3s;\n}",
+            "note": "Fades in smoothly, but snaps back the instant the mouse leaves."
+          },
+          "right": {
+            "label": "On the normal state",
+            "code": ".btn { transition: background 0.3s; }\n.btn:hover { background: #6a48f0; }",
+            "note": "Smooth both ways, because the rule is there whether hovered or not."
+          }
+        },
+        {
+          "kind": "note",
+          "tone": "tip",
+          "text": "Keep hovers quick (0.15s to 0.4s) and animate `transform`, `opacity`, `box-shadow` or background, not width or margin. And respect people who get dizzy from motion: wrap big movements in `@media (prefers-reduced-motion: no-preference) { ... }`."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "Pick one hover style per site and stick to it. A page where every button does a different dance feels like a wedding where every guest brought their own band."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": ".btn:hover { transform: scale(1.1); transition: transform 0.3s; }",
+          "right": ".btn { transition: transform 0.3s; }\n.btn:hover { transform: scale(1.1); }",
+          "why": "Put the transition on the normal state so it runs both when the mouse arrives and when it leaves."
+        },
+        {
+          "wrong": "span { transition: transform 0.3s; }\n.go:hover span { transform: translateX(6px); }",
+          "right": "span { display: inline-block; transition: transform 0.3s; }\n.go:hover span { transform: translateX(6px); }",
+          "why": "Transforms are ignored on inline elements. Make the span inline-block first."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Why is transform better than margin for a lift effect?",
+          "options": [
+            "margin cannot change on hover",
+            "transform moves it without re-arranging the rest of the page, so it is smoother",
+            "transform has more colours",
+            "There is no difference"
+          ],
+          "answer": 1,
+          "explain": "Changing margin pushes neighbours around on every frame. transform is just drawn in a new place."
+        },
+        {
+          "question": "In the colour sweep, what grows on hover?",
+          "code": ".fill { background: linear-gradient(#7c5cff, #7c5cff) left / 0% 100% no-repeat; }",
+          "options": [
+            "The border",
+            "The background-size of the gradient",
+            "The padding",
+            "The font size"
+          ],
+          "answer": 1,
+          "explain": "The gradient starts 0% wide and grows to 100%, painting the button from the left."
+        }
+      ],
+      "tryIt": {
+        "task": "Give this button a hover effect: lift it 3px, grow the shadow, and darken the background to #e04e70. Make it smooth in both directions.",
+        "html": "<button class=\"btn\">Book a seat</button>",
+        "css": "body { margin: 0; display: grid; place-items: center; height: 100vh; background: #faf8ff; font-family: system-ui; }\n.btn {\n  padding: 14px 28px;\n  border: none;\n  border-radius: 999px;\n  background: #ff6b8b;\n  color: white;\n  font: 600 17px system-ui;\n  cursor: pointer;\n  box-shadow: 0 4px 10px rgb(255 107 139 / 0.3);\n}"
+      },
+      "remember": "Transition on the normal state, change on :hover, and move things with transform.",
+      "related": [
+        "css-buttons",
+        "css-transitions",
+        "css-translate-rotate",
+        "css-linear-gradients"
+      ]
+    },
+    {
+      "id": "css-button-groups",
+      "title": "Button groups and segmented controls",
+      "covers": [
+        "Button Groups"
+      ],
+      "level": "intermediate",
+      "minutes": 9,
+      "intro": "A button group is a row (or column) of buttons joined together into one strip, like Day / Week / Month on a calendar or Bold / Italic / Underline in an editor. They belong together, so they sit together, sharing borders, with only the outer corners rounded.",
+      "analogy": {
+        "icon": "🍫",
+        "title": "A chocolate bar",
+        "text": "A chocolate bar is one piece made of squares. Each square can be snapped off on its own, but they're clearly one bar. A button group is the same: separate buttons, joined so you can tell they're a set of choices about one thing."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "Joined buttons: only the outer corners are round",
+          "html": "<div class='w'><div class='grp'><b class='f'>Day</b><b class='on'>Week</b><b class='l'>Month</b></div><div class='lab'><span>first-child: left corners round</span><span>shared borders in the middle</span><span>last-child: right corners round</span></div></div>",
+          "css": "body{margin:0;font:13px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff;color:#2a2340}.w{display:flex;flex-direction:column;align-items:center;gap:14px}.grp{display:flex}.grp b{padding:12px 26px;border:2px solid #7c5cff;color:#7c5cff;background:#fff;font:600 15px system-ui}.grp b+b{border-left:none}.f{border-radius:12px 0 0 12px}.l{border-radius:0 12px 12px 0}.on{background:#7c5cff!important;color:#fff!important}.lab{display:flex;gap:10px}.lab span{font:600 11px ui-monospace,monospace;color:#5a3fd6;background:#efeaff;padding:5px 8px;border-radius:6px}",
+          "caption": "One strip, three buttons. The active one is filled in.",
+          "height": 190
+        },
+        {
+          "kind": "example",
+          "heading": "A horizontal group",
+          "html": "<div class=\"group\">\n  <button>Day</button>\n  <button class=\"on\">Week</button>\n  <button>Month</button>\n</div>",
+          "css": "body { margin: 0; display: grid; place-items: center; height: 100vh; background: #faf8ff; font-family: system-ui; }\n.group { display: inline-flex; }\n.group button {\n  padding: 10px 20px;\n  border: 2px solid #7c5cff;\n  background: white;\n  color: #7c5cff;\n  font: 600 15px system-ui;\n  cursor: pointer;\n}\n.group button + button { border-left: none; }\n.group button:first-child { border-radius: 12px 0 0 12px; }\n.group button:last-child { border-radius: 0 12px 12px 0; }\n.group button:hover { background: #efeaff; }\n.group .on, .group .on:hover { background: #7c5cff; color: white; }",
+          "explain": "inline-flex puts the buttons in a tight row with no gaps. button + button means \"every button that comes right after another button\", so we remove its left border and avoid a double-thick line between neighbours.",
+          "notes": [
+            {
+              "line": 1,
+              "text": "The wrapper that makes them one strip"
+            },
+            {
+              "line": 3,
+              "text": "The active choice"
+            }
+          ],
+          "height": 140
+        },
+        {
+          "kind": "example",
+          "heading": "A vertical group",
+          "html": "<div class=\"stack\">\n  <button>📝 Edit</button>\n  <button>📤 Share</button>\n  <button>🗑️ Delete</button>\n</div>",
+          "css": "body { margin: 0; display: grid; place-items: center; height: 100vh; background: #faf8ff; font-family: system-ui; }\n.stack {\n  display: flex;\n  flex-direction: column;\n  width: 180px;\n  border-radius: 12px;\n  overflow: hidden;\n  box-shadow: 0 6px 20px rgb(0 0 0 / 0.12);\n}\n.stack button {\n  padding: 12px 16px;\n  border: none;\n  border-bottom: 1px solid #eee;\n  background: white;\n  font: 15px system-ui;\n  text-align: left;\n  cursor: pointer;\n}\n.stack button:last-child { border-bottom: none; color: #e0365d; }\n.stack button:hover { background: #f6f3ff; }",
+          "explain": "flex-direction: column stacks them. Here we round the wrapper and use overflow: hidden, which clips the buttons into the rounded shape, so we don't need first-child and last-child corners at all.",
+          "height": 200
+        },
+        {
+          "kind": "text",
+          "heading": "A group where only one can be chosen",
+          "body": "Often only one button in a group should be active, like choosing a size. That's exactly what radio inputs do, and you can hide the round dots and style the labels instead.\n\nThe trick is the `+` combinator: `input:checked + label` styles the label right after the checked radio. No JavaScript needed, and it works with the keyboard's arrow keys."
+        },
+        {
+          "kind": "example",
+          "heading": "A segmented control made from radios",
+          "html": "<div class=\"seg\">\n  <input type=\"radio\" name=\"size\" id=\"s\" checked>\n  <label for=\"s\">Small</label>\n  <input type=\"radio\" name=\"size\" id=\"m\">\n  <label for=\"m\">Medium</label>\n  <input type=\"radio\" name=\"size\" id=\"l\">\n  <label for=\"l\">Large</label>\n</div>",
+          "css": "body { margin: 0; display: grid; place-items: center; height: 100vh; background: #faf8ff; font-family: system-ui; }\n.seg {\n  display: inline-flex;\n  padding: 4px;\n  gap: 4px;\n  border-radius: 999px;\n  background: #efeaff;\n}\n.seg input { position: absolute; opacity: 0; }\n.seg label {\n  padding: 8px 18px;\n  border-radius: 999px;\n  color: #5a3fd6;\n  font-weight: 600;\n  cursor: pointer;\n  transition: background 0.25s, color 0.25s;\n}\n.seg input:checked + label { background: #7c5cff; color: white; }\n.seg input:focus-visible + label { outline: 2px solid #ffb547; }",
+          "explain": "Click the choices. The radios are invisible but still there, so the browser makes sure only one is checked. Each label is linked to its radio with for and id, so clicking the label checks the radio.",
+          "notes": [
+            {
+              "line": 2,
+              "text": "Hidden radio, same name = one group"
+            },
+            {
+              "line": 3,
+              "text": "The label is what you see and click"
+            }
+          ],
+          "height": 140
+        },
+        {
+          "kind": "table",
+          "heading": "The tricks used",
+          "columns": [
+            "Trick",
+            "CSS",
+            "Why"
+          ],
+          "rows": [
+            [
+              "Tight row",
+              "display: inline-flex",
+              "no gaps between buttons, wrapper only as wide as needed"
+            ],
+            [
+              "No double borders",
+              "button + button { border-left: none; }",
+              "neighbours share one line"
+            ],
+            [
+              "Outer corners only",
+              ":first-child / :last-child radius",
+              "the strip looks like one piece"
+            ],
+            [
+              "Clip to shape",
+              "wrapper: border-radius + overflow: hidden",
+              "rounds the whole group in one go"
+            ],
+            [
+              "One choice",
+              "input:checked + label",
+              "radio logic with your own look"
+            ]
+          ]
+        },
+        {
+          "kind": "compare",
+          "heading": "Gaps between inline-block buttons",
+          "left": {
+            "label": "inline-block",
+            "code": ".group button { display: inline-block; }",
+            "note": "The spaces and line breaks in your HTML show up as tiny gaps between the buttons."
+          },
+          "right": {
+            "label": "flex on the wrapper",
+            "code": ".group { display: inline-flex; }",
+            "note": "Flex ignores the whitespace, so the buttons touch perfectly."
+          }
+        },
+        {
+          "kind": "note",
+          "tone": "tip",
+          "text": "Add `role=\"group\"` and an `aria-label` to a wrapper div of plain buttons (for example aria-label=\"Text style\") so screen readers announce them as a set."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": ".group button { border: 2px solid #7c5cff; }",
+          "right": ".group button { border: 2px solid #7c5cff; }\n.group button + button { border-left: none; }",
+          "why": "Every button has its own border, so where two meet you get a line twice as thick. Remove one side on every button after the first."
+        },
+        {
+          "wrong": ".seg input { display: none; }",
+          "right": ".seg input { position: absolute; opacity: 0; }",
+          "why": "display: none removes the radios from keyboard navigation. Hiding them visually keeps Tab and arrow keys working."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "What does .group button + button select?",
+          "options": [
+            "The first button",
+            "Every button directly after another button",
+            "Every button and its parent",
+            "Only the last button"
+          ],
+          "answer": 1,
+          "explain": "The + combinator picks an element right after a sibling. That is every button except the first."
+        },
+        {
+          "question": "Which HTML gives you \"only one can be selected\" for free?",
+          "options": [
+            "Checkboxes",
+            "Radio inputs with the same name",
+            "Buttons in a div",
+            "A select with multiple"
+          ],
+          "answer": 1,
+          "explain": "Radios sharing a name form a group where checking one unchecks the others."
+        }
+      ],
+      "tryIt": {
+        "task": "Join these three buttons into one strip: put them in a flex row, remove the doubled borders, and round only the outer corners. Make Italic the active one.",
+        "html": "<div class=\"group\">\n  <button>Bold</button>\n  <button>Italic</button>\n  <button>Underline</button>\n</div>",
+        "css": "body { margin: 0; display: grid; place-items: center; height: 100vh; background: #faf8ff; font-family: system-ui; }\n.group button {\n  padding: 10px 18px;\n  border: 2px solid #22c3a6;\n  background: white;\n  color: #129b84;\n  font: 600 15px system-ui;\n}"
+      },
+      "remember": "Flex wrapper, share the borders, round the outer corners, fill the active one.",
+      "related": [
+        "css-buttons",
+        "css-pagination",
+        "css-button-hover-effects"
+      ]
+    },
+    {
+      "id": "css-pagination",
+      "title": "Pagination: page numbers that look great",
+      "covers": [
+        "CSS Pagination",
+        "Pagination Styles"
+      ],
+      "level": "beginner",
+      "minutes": 9,
+      "intro": "When a blog, a shop or search results have too many items for one page, you split them into pages and show a row of numbers to move between them. That row is called pagination. It's just a list of links, styled so the current page stands out and the others invite a click.",
+      "analogy": {
+        "icon": "📚",
+        "title": "The page numbers at the bottom of a book",
+        "text": "A thick book is easier to handle when you know you're on page 2 of 4. Pagination is the page counter of a website, except you can tap any number to jump straight there."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "Parts of a pagination bar",
+          "html": "<div class='w'><div class='p'><b>«</b><b>1</b><b class='on'>2</b><b class='hv'>3</b><b>4</b><b>»</b></div><div class='lab'><span class='a'>« previous</span><span class='c'>current page</span><span class='d'>hover</span><span class='a'>next »</span></div></div>",
+          "css": "body{margin:0;font:13px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff;color:#2a2340}.w{display:flex;flex-direction:column;align-items:center;gap:14px}.p{display:flex;gap:8px}.p b{width:42px;height:42px;display:grid;place-items:center;border-radius:12px;font:600 16px system-ui;color:#3b3355;background:#fff;border:1px solid #e3dcff}.p .on{background:#7c5cff;color:#fff;border-color:#7c5cff;box-shadow:0 6px 14px rgba(124,92,255,.4)}.p .hv{background:#efeaff}.lab{display:flex;gap:10px}.lab span{font:600 11px ui-monospace,monospace;padding:5px 8px;border-radius:6px}.a{background:#fff3d6;color:#a86b00}.c{background:#efeaff;color:#5a3fd6}.d{background:#e6f9f5;color:#129b84}",
+          "caption": "Arrows at the ends, numbers in the middle, the current page filled in.",
+          "height": 180
+        },
+        {
+          "kind": "example",
+          "heading": "A simple pagination bar",
+          "html": "<nav class=\"pages\" aria-label=\"Pages\">\n  <a href=\"#\">&laquo;</a>\n  <a href=\"#\">1</a>\n  <a href=\"#\" class=\"active\" aria-current=\"page\">2</a>\n  <a href=\"#\">3</a>\n  <a href=\"#\">4</a>\n  <a href=\"#\">&raquo;</a>\n</nav>",
+          "css": "body { margin: 0; display: grid; place-items: center; height: 100vh; background: #faf8ff; font-family: system-ui; }\n.pages { display: flex; gap: 6px; }\n.pages a {\n  min-width: 40px;\n  height: 40px;\n  display: grid;\n  place-items: center;\n  border-radius: 10px;\n  color: #3b3355;\n  text-decoration: none;\n  font-weight: 600;\n  transition: background 0.2s;\n}\n.pages a:hover:not(.active) { background: #efeaff; }\n.pages .active { background: #7c5cff; color: white; }",
+          "explain": "Each link becomes a 40px square with the number centred. :not(.active) stops the hover colour from covering the current page.",
+          "notes": [
+            {
+              "line": 1,
+              "text": "A nav with a label for screen readers"
+            },
+            {
+              "line": 2,
+              "text": "&laquo; is the « character"
+            },
+            {
+              "line": 4,
+              "text": "The current page"
+            }
+          ],
+          "height": 120
+        },
+        {
+          "kind": "text",
+          "heading": "Telling everyone which page they are on",
+          "body": "Colour alone only helps people who can see it. Add `aria-current=\"page\"` to the current link, and screen readers say \"current page\" when they reach it.\n\nWrap the links in `<nav aria-label=\"Pages\">` so the bar is announced as navigation, and so it isn't confused with the main menu. Bonus: you can style `[aria-current=\"page\"]` directly instead of adding a separate active class."
+        },
+        {
+          "kind": "example",
+          "heading": "Two more styles: joined and pill",
+          "html": "<nav class=\"joined\" aria-label=\"Pages\">\n  <a href=\"#\">‹</a><a href=\"#\">1</a><a href=\"#\" aria-current=\"page\">2</a><a href=\"#\">3</a><a href=\"#\">›</a>\n</nav>\n<br>\n<nav class=\"pill\" aria-label=\"Pages\">\n  <a href=\"#\">‹ Prev</a><a href=\"#\">1</a><a href=\"#\" aria-current=\"page\">2</a><a href=\"#\">3</a><a href=\"#\">Next ›</a>\n</nav>",
+          "css": "body { padding: 24px; font-family: system-ui; }\na { text-decoration: none; font-weight: 600; transition: all 0.2s; }\n.joined { display: inline-flex; border: 1px solid #ccc; border-radius: 8px; overflow: hidden; }\n.joined a { padding: 8px 14px; color: #333; border-left: 1px solid #ccc; }\n.joined a:first-child { border-left: none; }\n.joined a:hover { background: #f1f1f1; }\n.joined [aria-current] { background: #22c3a6; color: white; }\n.pill { display: inline-flex; gap: 6px; padding: 6px; background: #1d1830; border-radius: 999px; }\n.pill a { padding: 8px 14px; color: #cfc6ff; border-radius: 999px; }\n.pill a:hover { color: white; background: #3a3060; }\n.pill [aria-current] { background: #ffb547; color: #3b2a00; }",
+          "explain": "Joined: one bordered strip with dividers, like a button group. Pill: a dark capsule with round buttons inside. Both style the current page with the attribute selector [aria-current], no extra class.",
+          "height": 170
+        },
+        {
+          "kind": "example",
+          "heading": "Dots and a simple pager",
+          "html": "<div class=\"dots\">\n  <a href=\"#\" aria-label=\"Slide 1\"></a>\n  <a href=\"#\" aria-label=\"Slide 2\" aria-current=\"true\"></a>\n  <a href=\"#\" aria-label=\"Slide 3\"></a>\n  <a href=\"#\" aria-label=\"Slide 4\"></a>\n</div>\n<div class=\"pager\">\n  <a href=\"#\">← Newer</a>\n  <span>Page 2 of 9</span>\n  <a href=\"#\">Older →</a>\n</div>",
+          "css": "body { padding: 24px; font-family: system-ui; display: grid; gap: 26px; justify-items: center; }\n.dots { display: flex; gap: 8px; }\n.dots a {\n  width: 10px;\n  height: 10px;\n  border-radius: 999px;\n  background: #d6ccff;\n  transition: width 0.3s, background 0.3s;\n}\n.dots [aria-current] { width: 28px; background: #7c5cff; }\n.pager { display: flex; gap: 16px; align-items: center; color: #777; }\n.pager a { padding: 8px 14px; border: 2px solid #7c5cff; border-radius: 10px; color: #7c5cff; text-decoration: none; font-weight: 600; }\n.pager a:hover { background: #7c5cff; color: white; }",
+          "explain": "Dots are the pagination under image sliders: tiny circles, with the current one stretched into a pill. The pager is for blogs and long lists where numbers don't matter, just newer and older.",
+          "notes": [
+            {
+              "line": 1,
+              "text": "Slider dots: empty links with labels"
+            },
+            {
+              "line": 7,
+              "text": "Simple prev / next pager"
+            }
+          ],
+          "height": 170
+        },
+        {
+          "kind": "table",
+          "heading": "Pagination styles and when to use them",
+          "columns": [
+            "Style",
+            "Looks like",
+            "Good for"
+          ],
+          "rows": [
+            [
+              "Numbered squares",
+              "« 1 [2] 3 4 »",
+              "shops, search results, tables"
+            ],
+            [
+              "Joined strip",
+              "|‹|1|2|3|›|",
+              "admin panels, data tables"
+            ],
+            [
+              "Pill capsule",
+              "( ‹ Prev 1 2 3 Next › )",
+              "modern, playful sites"
+            ],
+            [
+              "Dots",
+              "• ▬ • •",
+              "image sliders and onboarding screens"
+            ],
+            [
+              "Prev / next pager",
+              "← Newer  Page 2 of 9  Older →",
+              "blogs and feeds"
+            ]
+          ]
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "Researchers joke that the best place to hide a secret is page 2 of search results, because almost nobody clicks it. Make your page 2 button big and friendly anyway."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "<a href=\"#\" class=\"active\">2</a>",
+          "right": "<a href=\"#\" class=\"active\" aria-current=\"page\">2</a>",
+          "why": "The colour shows sighted users where they are. aria-current tells screen reader users the same thing."
+        },
+        {
+          "wrong": ".pages a { padding: 2px 4px; }",
+          "right": ".pages a { min-width: 40px; height: 40px; display: grid; place-items: center; }",
+          "why": "Tiny number links are hard to tap on a phone. Give each one a comfortable square of at least about 40px."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Which attribute tells screen readers that a link is the page you are on?",
+          "options": [
+            "aria-label=\"current\"",
+            "aria-current=\"page\"",
+            "class=\"active\"",
+            "role=\"current\""
+          ],
+          "answer": 1,
+          "explain": "aria-current=\"page\" is announced as \"current page\". A class is only for CSS."
+        },
+        {
+          "question": "Why use :hover:not(.active)?",
+          "code": ".pages a:hover:not(.active) { background: #efeaff; }",
+          "options": [
+            "To disable all hovers",
+            "So hovering the current page does not hide its purple colour",
+            "To make links bold",
+            "It is required for links"
+          ],
+          "answer": 1,
+          "explain": "Without :not(.active), hovering the current page would paint it light purple and lose the highlight."
+        }
+      ],
+      "tryIt": {
+        "task": "Style this pagination: make each link a round 40px circle, highlight the current page (use [aria-current]) in teal #22c3a6, and add a soft hover background.",
+        "html": "<nav class=\"pages\" aria-label=\"Pages\">\n  <a href=\"#\">&laquo;</a>\n  <a href=\"#\">1</a>\n  <a href=\"#\" class=\"active\" aria-current=\"page\">2</a>\n  <a href=\"#\">3</a>\n  <a href=\"#\">4</a>\n  <a href=\"#\">&raquo;</a>\n</nav>",
+        "css": "body { margin: 0; display: grid; place-items: center; height: 100vh; background: #faf8ff; font-family: system-ui; }\n.pages { display: flex; gap: 6px; }\n.pages a {\n  color: #333;\n}"
+      },
+      "remember": "Pagination is a nav of links: big targets, a clear current page, and aria-current to say it out loud.",
+      "related": [
+        "css-button-groups",
+        "css-buttons",
+        "css-button-hover-effects"
+      ]
+    }
+  ]
+}

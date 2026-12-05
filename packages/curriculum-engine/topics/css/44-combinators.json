@@ -1,0 +1,112 @@
+{
+  "subject": "css",
+  "id": "css-combinators-chapter",
+  "title": "CSS Combinators",
+  "order": 44,
+  "blurb": "Select elements by their family: children, grandchildren, brothers and sisters.",
+  "topics": [
+    {
+      "id": "css-combinators",
+      "title": "Combinators: descendant, child, and sibling selectors",
+      "covers": ["CSS Combinators"],
+      "level": "beginner",
+      "minutes": 10,
+      "day": 6,
+      "intro": "A combinator joins two selectors to describe a relationship. 'Links inside the nav', 'paragraphs directly inside the card', 'the paragraph right after a heading'. There are four: space (descendant), > (child), + (next sibling) and ~ (later siblings).",
+      "analogy": {
+        "icon": "👨‍👩‍👧‍👦",
+        "title": "A family tree",
+        "text": "HTML is a family tree. 'Everyone descended from Grandma' is a descendant selector. 'Grandma's own children only' is a child selector. 'The sibling born right after Ravi' is +. 'All siblings younger than Ravi' is ~."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "The four combinators on one family tree",
+          "html": "<div class='g'><div class='tree'><div class='n par'>div</div><div class='kids'><div class='n a b'>p (child)</div><div class='col'><div class='n'>section</div><div class='n a deep'>p (grandchild)</div></div><div class='n c'>h2</div><div class='n a b d'>p (next)</div><div class='n a b e'>p (later)</div></div></div><div class='key'><p><code class='a'>div p</code> every p inside, any depth</p><p><code class='b'>div &gt; p</code> only direct children</p><p><code class='d'>h2 + p</code> the p right after h2</p><p><code class='e'>h2 ~ p</code> every p after h2</p></div></div>",
+          "css": "body{margin:0;font:12px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.g{display:flex;gap:18px;align-items:center}.tree{background:#fff;border-radius:14px;padding:12px;box-shadow:0 2px 10px #7c5cff22}.par{margin:0 auto 10px;width:60px;text-align:center}.kids{display:flex;gap:6px;align-items:flex-start;border-top:2px solid #ccc;padding-top:8px}.col{display:grid;gap:6px}.n{font:600 11px ui-monospace,monospace;padding:6px 8px;border-radius:8px;background:#eee;border:2px solid #ccc}.a{border-color:#7c5cff}.b{background:#d6f7ef}.deep{border-style:dashed}.d{box-shadow:0 0 0 3px #ffb547}.e{outline:3px dotted #ff6b8b;outline-offset:2px}.key p{margin:6px 0}.key code{font:700 12px ui-monospace,monospace;padding:2px 6px;border-radius:6px}code.a{color:#7c5cff;background:#f3efff}code.b{color:#129b84;background:#d6f7ef}code.d{color:#a86b00;background:#fff3d6}code.e{color:#d63a5e;background:#ffe3ea}",
+          "caption": "Purple border: matched by div p. Teal fill: also matched by div > p. Amber ring: h2 + p. Pink dots: h2 ~ p.",
+          "height": 240
+        },
+        {
+          "kind": "example",
+          "heading": "Descendant (space) vs child (>)",
+          "html": "<div class=\"card\">\n  <p>Direct child</p>\n  <section>\n    <p>Grandchild</p>\n  </section>\n</div>",
+          "css": "body { font-family: system-ui; }\n.card p { color: #7c5cff; }\n.card > p {\n  background: #ffe7a8;\n  font-weight: bold;\n}",
+          "explain": "Both paragraphs turn purple, because .card p matches any depth. Only the first gets the yellow background, because .card > p matches direct children only.",
+          "notes": [
+            { "line": 2, "text": "matched by both rules" },
+            { "line": 4, "text": "only matched by .card p" }
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "Next sibling (+) and later siblings (~)",
+          "html": "<h3>Today's menu</h3>\n<p>Dosa</p>\n<p>Idli</p>\n<p>Vada</p>",
+          "css": "body { font-family: system-ui; }\nh3 + p { font-weight: bold; color: #22c3a6; }\nh3 ~ p { border-left: 4px solid #ffb547; padding-left: 8px; }",
+          "explain": "h3 + p picks only Dosa, the paragraph right after the heading. h3 ~ p picks all three, every p that comes after the heading with the same parent."
+        },
+        {
+          "kind": "table",
+          "heading": "The four combinators",
+          "columns": ["Combinator", "Example", "Selects"],
+          "rows": [
+            ["space (descendant)", "nav a", "every a anywhere inside nav"],
+            ["> (child)", "ul > li", "li that are direct children of ul"],
+            ["+ (next sibling)", "h2 + p", "the first p right after an h2"],
+            ["~ (subsequent siblings)", "h2 ~ p", "every p after an h2, same parent"]
+          ]
+        },
+        {
+          "kind": "text",
+          "heading": "Read selectors right to left",
+          "body": "The browser reads `nav ul > li a` from the right: first find every `a`, then keep those inside an `li`, which is a direct child of a `ul`, which is somewhere inside a `nav`.\n\nReading this way helps you see what actually gets styled: always the last part. Everything before it is just the address."
+        },
+        {
+          "kind": "note",
+          "tone": "tip",
+          "text": "Keep combinator chains short. .menu a is easy to read and override. body div.main ul li a is fragile, and breaks the moment the HTML changes."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "h2 + p { color: red; }\n/* expecting it to style the h2 */",
+          "right": "h2 { color: red; }",
+          "why": "The selected element is always the last one in the selector. h2 + p styles the p, never the h2."
+        },
+        {
+          "wrong": ".menu>li>ul>li>a { }",
+          "right": ".submenu a { }",
+          "why": "Long chains break when the HTML changes and are hard to override. Give the thing a class instead."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Which selector matches only list items that are direct children of .menu?",
+          "options": [".menu li", ".menu > li", ".menu + li", ".menu ~ li"],
+          "answer": 1,
+          "explain": "> is the child combinator: direct children only."
+        },
+        {
+          "question": "Which elements does h1 + p style?",
+          "code": "<h1>Hi</h1>\n<p>One</p>\n<p>Two</p>",
+          "options": ["Both paragraphs", "Only One", "Only Two", "The h1"],
+          "answer": 1,
+          "explain": "+ picks only the very next sibling."
+        },
+        {
+          "question": "What does 'article img' match?",
+          "options": ["Images directly inside article only", "Every image anywhere inside article", "Images next to an article", "Articles inside an image"],
+          "answer": 1,
+          "explain": "A space is the descendant combinator: any depth."
+        }
+      ],
+      "tryIt": {
+        "task": "Make only the top-level list items bold using >. Then colour the paragraph right after the h2 using +.",
+        "html": "<ul class=\"menu\">\n  <li>Fruits\n    <ul><li>Mango</li><li>Banana</li></ul>\n  </li>\n  <li>Snacks</li>\n</ul>\n<h2>Notes</h2>\n<p>First note</p>\n<p>Second note</p>",
+        "css": "body { font-family: system-ui; }\n/* your rules here */"
+      },
+      "remember": "space = anywhere inside, > = my children, + = the very next sibling, ~ = all later siblings.",
+      "related": ["css-pseudo-classes", "css-attribute-selectors", "css-specificity"]
+    }
+  ]
+}

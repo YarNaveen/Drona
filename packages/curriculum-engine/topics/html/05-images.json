@@ -1,0 +1,433 @@
+{
+  "subject": "html",
+  "id": "html-images",
+  "title": "HTML Images",
+  "order": 5,
+  "blurb": "Pictures on the page: img and alt, clickable image maps, background images and the picture element.",
+  "topics": [
+    {
+      "id": "html-images",
+      "title": "Images: img, src and alt",
+      "covers": ["HTML Images"],
+      "level": "beginner",
+      "minutes": 9,
+      "day": 4,
+      "intro": "The img tag puts a picture on your page. It needs two things: src, the address of the image file, and alt, a short description for anyone who can't see it. img is an empty tag, so it has no closing tag.",
+      "analogy": {
+        "icon": "🖼️",
+        "title": "A photo frame with a label",
+        "text": "The img tag is an empty frame hung on the wall. src tells the browser which photo to fetch and put in it. alt is the little label under the frame: \"Asha holding the cricket trophy\". If the photo goes missing, or a visitor can't see, the label still tells the story."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "Anatomy of an img tag",
+          "html": "<div class='wrap'><div class='code'><span class='t'>&lt;img</span> <span class='s'>src=\"trophy.png\"</span> <span class='a'>alt=\"Asha holding the trophy\"</span> <span class='w'>width=\"200\"</span><span class='t'>&gt;</span></div><div class='keys'><span class='ks'>src: which file</span><span class='ka'>alt: words if it can't be seen</span><span class='kw'>width / height: space to save</span></div><div class='note'>no closing tag</div></div>",
+          "css": "body{margin:0;font:14px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.wrap{display:flex;flex-direction:column;align-items:center;gap:12px}.code{font:600 15px ui-monospace,monospace;background:#fff;padding:14px 18px;border-radius:14px;box-shadow:0 4px 14px #7c5cff22}.t{color:#7c5cff}.s{background:#d9f7f0;color:#129b84;border-radius:6px;padding:2px 4px}.a{background:#fff1d6;color:#b67500;border-radius:6px;padding:2px 4px}.w{background:#ffe3ea;color:#d9406a;border-radius:6px;padding:2px 4px}.keys{display:flex;gap:10px;font:600 12px system-ui}.keys span{padding:4px 8px;border-radius:8px}.ks{background:#d9f7f0;color:#129b84}.ka{background:#fff1d6;color:#b67500}.kw{background:#ffe3ea;color:#d9406a}.note{font-size:12px;color:#7c5cff;border:2px dashed #7c5cff;border-radius:8px;padding:3px 10px}"
+        },
+        {
+          "kind": "example",
+          "heading": "Your first image",
+          "html": "<img\n  src=\"data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'><circle cx='60' cy='60' r='40' fill='%23ffb547'/><circle cx='47' cy='52' r='5'/><circle cx='73' cy='52' r='5'/><path d='M44 72q16 14 32 0' stroke='black' stroke-width='4' fill='none'/></svg>\"\n  alt=\"A smiling yellow sun\"\n  width=\"120\"\n  height=\"120\">\n<p>Good morning, Ravi!</p>",
+          "explain": "Here the picture is written right into src (a data: URL) so it works offline. Usually src is a file name like images/sun.png.",
+          "notes": [
+            { "line": 2, "text": "src: the picture itself" },
+            { "line": 3, "text": "alt: describes it in words" },
+            { "line": 4, "text": "width and height in pixels" }
+          ]
+        },
+        {
+          "kind": "text",
+          "heading": "Why alt text matters",
+          "body": "Screen readers read the alt text aloud, so blind visitors know what the picture shows. If the image fails to load, the alt text appears in its place. Search engines read it too.\n\nGood alt text says what matters in the picture, in a few words: `alt=\"Meera's lemon cake with candles\"`. Skip \"image of\"; screen readers already say it's an image.\n\nIf a picture is pure decoration (a swirl, a divider), use an empty `alt=\"\"` so screen readers skip it."
+        },
+        {
+          "kind": "example",
+          "heading": "When the image is missing",
+          "html": "<img src=\"missing-photo.jpg\" alt=\"Kabir scoring a goal\" width=\"220\" height=\"80\">\n<p>The file doesn't exist, so the browser shows the alt text instead.</p>",
+          "css": "img { border: 2px dashed #ff6b8b; font: 14px system-ui; }\np { font: 13px system-ui; color: #555; }"
+        },
+        {
+          "kind": "table",
+          "heading": "img attributes",
+          "columns": ["Attribute", "What it does", "Example"],
+          "rows": [
+            ["src", "the image file's address", "src=\"images/logo.png\""],
+            ["alt", "text alternative for the image", "alt=\"School logo\""],
+            ["width / height", "size in pixels; saves space while it loads", "width=\"300\" height=\"200\""],
+            ["loading", "lazy waits until the image is near the screen", "loading=\"lazy\""],
+            ["title", "tooltip on hover (optional)", "title=\"Our school\""]
+          ]
+        },
+        {
+          "kind": "table",
+          "heading": "Common image formats",
+          "columns": ["Format", "Best for"],
+          "rows": [
+            ["JPG", "photos"],
+            ["PNG", "graphics that need see-through areas or sharp edges"],
+            ["SVG", "logos and icons; stays sharp at any size"],
+            ["WebP / AVIF", "modern, smaller versions of photos and graphics"],
+            ["GIF", "small simple animations"]
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "Making an image responsive",
+          "html": "<img\n  src=\"data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 200'><rect width='600' height='200' fill='%2322c3a6'/><circle cx='480' cy='60' r='30' fill='%23ffb547'/><path d='M0 200 L180 80 L320 200 Z' fill='%23129b84'/></svg>\"\n  alt=\"Green hills under a sun\">",
+          "css": "img {\n  max-width: 100%;\n  height: auto;\n  border-radius: 12px;\n}",
+          "explain": "max-width: 100% means the image shrinks to fit small screens but never grows bigger than its real size."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "img is one of the few tags that has never needed a closing tag. It's a frame, not a box: nothing goes inside it."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "<img src=\"cake.jpg\">",
+          "right": "<img src=\"cake.jpg\" alt=\"Chocolate cake with five candles\">",
+          "why": "Without alt, screen readers may read out the file name, and nothing shows if the image fails."
+        },
+        {
+          "wrong": "<img src=\"Images/Cake.JPG\" alt=\"Cake\">  (file is images/cake.jpg)",
+          "right": "<img src=\"images/cake.jpg\" alt=\"Cake\">",
+          "why": "On web servers, file names are case-sensitive. Cake.JPG and cake.jpg are different files."
+        },
+        {
+          "wrong": "<img src=\"sun.png\" alt=\"Sun\"></img>",
+          "right": "<img src=\"sun.png\" alt=\"Sun\">",
+          "why": "img is an empty element. There's no closing tag."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Which attribute gives an image its text alternative?",
+          "options": ["title", "src", "alt", "desc"],
+          "answer": 2,
+          "explain": "alt is read by screen readers and shown if the image can't load."
+        },
+        {
+          "question": "What's the best alt for a decorative flower border?",
+          "options": ["alt=\"image\"", "alt=\"flower border image picture\"", "alt=\"\"", "Leave alt out"],
+          "answer": 2,
+          "explain": "An empty alt tells screen readers to skip pure decoration. Leaving alt out entirely is not the same."
+        }
+      ],
+      "tryIt": {
+        "task": "Add good alt text, set width to 150, and change the circle's fill colour (the %23 is just an encoded #).",
+        "html": "<img src=\"data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='40' fill='%23ff6b8b'/></svg>\">"
+      },
+      "remember": "img needs src for the picture and alt for the words, and no closing tag.",
+      "related": ["html-picture-element", "html-background-images", "html-file-paths", "html-image-map"]
+    },
+    {
+      "id": "html-image-map",
+      "title": "Image maps: clickable areas on a picture",
+      "covers": ["Image Map"],
+      "level": "intermediate",
+      "minutes": 8,
+      "intro": "An image map turns different parts of one picture into different links. Click the bus in a city drawing and go to the bus page; click the train and go to the train page. You describe each clickable area with a shape and its coordinates.",
+      "analogy": {
+        "icon": "🗺️",
+        "title": "A map at the zoo entrance",
+        "text": "One big board shows the whole zoo. Tap the lion area and you get lion information; tap the pond and you get duck information. Same board, many doors. The map tag lists where each door is drawn."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "How the pieces connect",
+          "html": "<div class='row'><div class='img'><div class='hot rect'>rect</div><div class='hot circ'>circle</div><span class='cap'>&lt;img usemap=\"#zoo\"&gt;</span></div><div class='ar'>▶</div><div class='map'><b>&lt;map name=\"zoo\"&gt;</b><span class='a1'>&lt;area shape=\"rect\" coords=\"10,20,110,100\"&gt;</span><span class='a2'>&lt;area shape=\"circle\" coords=\"200,60,40\"&gt;</span></div></div>",
+          "css": "body{margin:0;font:13px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.row{display:flex;align-items:center;gap:14px}.img{position:relative;width:240px;height:130px;background:#e9fbf6;border-radius:12px;border:2px solid #22c3a6}.hot{position:absolute;display:grid;place-items:center;font:600 12px ui-monospace,monospace}.rect{left:10px;top:20px;width:100px;height:80px;background:#ffe3ea;border:2px dashed #ff6b8b;color:#d9406a}.circ{left:160px;top:20px;width:80px;height:80px;border-radius:50%;background:#fff1d6;border:2px dashed #ffb547;color:#b67500;box-sizing:border-box}.cap{position:absolute;bottom:-24px;left:0;font:600 12px ui-monospace,monospace;color:#129b84}.ar{color:#7c5cff;font-size:20px}.map{display:flex;flex-direction:column;gap:6px;background:#fff;border:2px solid #7c5cff;border-radius:12px;padding:10px;font:12px ui-monospace,monospace}.map b{color:#7c5cff}.a1{color:#d9406a}.a2{color:#b67500}",
+          "caption": "usemap=\"#zoo\" on the img points at map name=\"zoo\"; each area is one clickable shape.",
+          "height": 240
+        },
+        {
+          "kind": "example",
+          "heading": "A picture with two links",
+          "html": "<img src=\"data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='150'><rect width='300' height='150' fill='%23faf8ff'/><rect x='20' y='30' width='120' height='90' rx='10' fill='%23ff6b8b'/><circle cx='220' cy='75' r='45' fill='%23ffb547'/></svg>\"\n  alt=\"A pink box and a yellow ball\"\n  width=\"300\" height=\"150\"\n  usemap=\"#toys\">\n\n<map name=\"toys\">\n  <area shape=\"rect\" coords=\"20,30,140,120\" href=\"#box\" alt=\"The box\">\n  <area shape=\"circle\" coords=\"220,75,45\" href=\"#ball\" alt=\"The ball\">\n</map>\n<p id=\"box\">Box section</p>\n<p id=\"ball\">Ball section</p>",
+          "css": "body { font: 14px system-ui; }",
+          "explain": "Hover the box and the ball: the pointer turns into a hand only over those shapes.",
+          "notes": [
+            { "line": 4, "text": "# + the map's name" },
+            { "line": 6, "text": "map holds the clickable areas" },
+            { "line": 7, "text": "rect: left,top,right,bottom" },
+            { "line": 8, "text": "circle: centreX,centreY,radius" }
+          ]
+        },
+        {
+          "kind": "table",
+          "heading": "Area shapes and their coords",
+          "columns": ["shape", "coords", "Meaning"],
+          "rows": [
+            ["rect", "x1,y1,x2,y2", "top-left corner, then bottom-right corner"],
+            ["circle", "x,y,r", "centre point and radius"],
+            ["poly", "x1,y1,x2,y2,x3,y3,...", "any number of corner points"],
+            ["default", "(none)", "everything not covered by other areas"]
+          ]
+        },
+        {
+          "kind": "text",
+          "heading": "Finding the coordinates",
+          "body": "Coordinates are pixels measured from the image's top-left corner: x goes right, y goes down. Open the image in any paint program and hover over a spot: it shows you the x and y.\n\nEvery area needs its own alt text, just like an image, so screen reader users know what each link is."
+        },
+        {
+          "kind": "note",
+          "tone": "warn",
+          "text": "Image map coordinates are fixed pixels. If CSS shrinks the image on a phone, the clickable areas don't shrink with it. For responsive designs, positioned links or an inline SVG with links inside often work better."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "Image maps were the hottest thing on the web in the 1990s: whole home pages were one giant clickable picture."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "<img src=\"zoo.png\" usemap=\"zoo\">",
+          "right": "<img src=\"zoo.png\" alt=\"Zoo map\" usemap=\"#zoo\">",
+          "why": "usemap needs a # before the map's name, just like a bookmark link."
+        },
+        {
+          "wrong": "<area shape=\"circle\" coords=\"200,60,40\" href=\"lion.html\">",
+          "right": "<area shape=\"circle\" coords=\"200,60,40\" href=\"lion.html\" alt=\"Lions\">",
+          "why": "Each area is a link and needs alt text so its purpose can be announced."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "How does an img find its map?",
+          "options": ["map src=\"img\"", "img usemap=\"#name\" matches map name=\"name\"", "They must be next to each other", "img id must equal map id"],
+          "answer": 1,
+          "explain": "usemap on the img uses # plus the map's name attribute."
+        },
+        {
+          "question": "What do the coords mean here?",
+          "code": "<area shape=\"circle\" coords=\"100,50,25\">",
+          "options": ["x=100, y=50, radius 25", "width 100, height 50, border 25", "Three corners", "Top 100, left 50, size 25"],
+          "answer": 0,
+          "explain": "For a circle: centre x, centre y, then radius."
+        }
+      ],
+      "tryIt": {
+        "task": "Add a second area: a rect covering the teal box (it runs from 180,30 to 280,120) that links to #teal with alt \"Teal box\".",
+        "html": "<img src=\"data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='150'><rect x='20' y='30' width='100' height='90' fill='%23ff6b8b'/><rect x='180' y='30' width='100' height='90' fill='%2322c3a6'/></svg>\" alt=\"Two boxes\" width=\"300\" height=\"150\" usemap=\"#boxes\">\n<map name=\"boxes\">\n  <area shape=\"rect\" coords=\"20,30,120,120\" href=\"#pink\" alt=\"Pink box\">\n</map>\n<p id=\"pink\">Pink!</p>\n<p id=\"teal\">Teal!</p>"
+      },
+      "remember": "img usemap=\"#name\" points to map name=\"name\"; each area is a shape with coords, href and alt.",
+      "related": ["html-images", "html-links"]
+    },
+    {
+      "id": "html-background-images",
+      "title": "Background images",
+      "covers": ["Background Images"],
+      "level": "beginner",
+      "minutes": 8,
+      "intro": "A background image sits behind an element's content, like wallpaper behind furniture. You set it with the CSS background-image property, and control how it repeats, where it sits and how big it is. Use backgrounds for decoration; use img for pictures that carry meaning.",
+      "analogy": {
+        "icon": "🧱",
+        "title": "Wallpaper in a room",
+        "text": "Wallpaper decorates the wall but isn't part of the furniture. You can repeat a small pattern across the whole wall, or stretch one big mural to fill it. And if the wallpaper peels off, the room still works. That's a background image."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "Repeat, position and size",
+          "html": "<div class='row'><div class='b r'><span>repeat (default)</span></div><div class='b n'><span>no-repeat + center</span></div><div class='b c'><span>cover</span></div></div>",
+          "css": "body{margin:0;font:12px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.row{display:flex;gap:14px}.b{width:150px;height:120px;border-radius:14px;border:2px solid #7c5cff;position:relative;background-color:#fff}.b span{position:absolute;bottom:-22px;left:0;right:0;text-align:center;font-weight:600;color:#7c5cff}.r{background-image:radial-gradient(circle,#ffb547 8px,transparent 9px);background-size:30px 30px}.n{background-image:radial-gradient(circle,#ff6b8b 18px,transparent 19px);background-size:40px 40px;background-repeat:no-repeat;background-position:center}.c{background-image:linear-gradient(135deg,#22c3a6,#7c5cff)}",
+          "caption": "Tiles repeat by default; no-repeat shows one copy; cover fills the whole box.",
+          "height": 220
+        },
+        {
+          "kind": "example",
+          "heading": "A background on a box",
+          "html": "<div class=\"banner\">\n  <h2>Welcome to Priya's Garden</h2>\n</div>",
+          "css": ".banner {\n  background-image: url(\"data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='40' height='40'><text y='28' font-size='24'>🌼</text></svg>\");\n  background-color: #e9fbf6;\n  padding: 40px 20px;\n  border-radius: 14px;\n  font-family: system-ui;\n  text-align: center;\n}",
+          "explain": "The little flower tile repeats across the whole box automatically. background-color shows while the image loads, or if it fails."
+        },
+        {
+          "kind": "example",
+          "heading": "One big picture that fills the space",
+          "html": "<header class=\"hero\">\n  <h1>Arjun's Treks</h1>\n</header>",
+          "css": ".hero {\n  background-image: url(\"data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 200'><rect width='400' height='200' fill='%237c5cff'/><path d='M0 200 L120 70 L220 200 Z' fill='%2322c3a6'/><path d='M150 200 L290 50 L400 200 Z' fill='%23129b84'/></svg>\");\n  background-size: cover;\n  background-position: center;\n  background-repeat: no-repeat;\n  height: 180px;\n  display: grid;\n  place-items: center;\n  color: white;\n  font-family: system-ui;\n}",
+          "explain": "background-size: cover stretches one picture over the whole header, background-position: center keeps the middle in view, and no-repeat stops tiling."
+        },
+        {
+          "kind": "table",
+          "heading": "Background properties",
+          "columns": ["Property", "Common values", "What it does"],
+          "rows": [
+            ["background-image", "url(\"photo.jpg\"), linear-gradient(...)", "the picture behind the content"],
+            ["background-repeat", "repeat, no-repeat, repeat-x, repeat-y", "whether it tiles"],
+            ["background-position", "center, top right, 20px 40px", "where it sits"],
+            ["background-size", "cover, contain, 100px", "how big it is"],
+            ["background-attachment", "scroll, fixed", "fixed stays still while the page scrolls"],
+            ["background-color", "any colour", "the colour behind (and before) the image"]
+          ]
+        },
+        {
+          "kind": "compare",
+          "heading": "cover vs contain",
+          "left": { "label": "cover", "code": "background-size: cover;", "note": "Fills the whole box. Edges of the image may be cut off." },
+          "right": { "label": "contain", "code": "background-size: contain;", "note": "Shows the whole image. Empty space may be left over." }
+        },
+        {
+          "kind": "text",
+          "heading": "Background or img?",
+          "body": "Ask: would the page lose meaning without this picture? A product photo, a chart, a team photo: those are content, so use img with alt text.\n\nA pattern, a texture, a decorative hero behind a heading: that's decoration, so a CSS background is right. Screen readers ignore backgrounds, which is exactly what you want for decoration."
+        },
+        {
+          "kind": "note",
+          "tone": "tip",
+          "text": "Put text over a busy background? Add a dark overlay so it stays readable: background-image: linear-gradient(#0008, #0008), url(\"photo.jpg\"); The first layer is drawn on top."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": ".box { background-image: photo.jpg; }",
+          "right": ".box { background-image: url(\"photo.jpg\"); }",
+          "why": "The image address must be wrapped in url(...)."
+        },
+        {
+          "wrong": "<div style=\"background-image: url('chart.png')\"></div>",
+          "right": "<img src=\"chart.png\" alt=\"Sales rose every month\">",
+          "why": "A chart carries meaning. Backgrounds have no alt text, so content pictures belong in img."
+        },
+        {
+          "wrong": ".hero { background-image: url(\"sky.jpg\"); }  /* empty div, nothing shows */",
+          "right": ".hero { background-image: url(\"sky.jpg\"); height: 200px; }",
+          "why": "An empty element has zero height, so there's no area to paint. Give it content or a height."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Which value makes a background fill the whole box, even if it crops the edges?",
+          "options": ["contain", "cover", "repeat", "fill"],
+          "answer": 1,
+          "explain": "cover scales the image to cover every pixel of the box, cropping what spills over."
+        },
+        {
+          "question": "By default, a small background image...",
+          "options": ["shows once in the top-left", "stretches to fit", "repeats to fill the box", "is centred"],
+          "answer": 2,
+          "explain": "background-repeat starts as repeat, so small images tile."
+        }
+      ],
+      "tryIt": {
+        "task": "Stop the star from repeating, centre it, and make it 80px big. Then try background-size: cover.",
+        "html": "<div class=\"sky\">Kabir's Night Sky</div>",
+        "css": ".sky {\n  height: 180px;\n  background-color: #1d1640;\n  background-image: url(\"data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='40' height='40'><text y='28' font-size='24'>⭐</text></svg>\");\n  color: white;\n  font: 600 20px system-ui;\n  padding: 12px;\n}"
+      },
+      "remember": "Backgrounds are wallpaper: url() to set it, repeat, position and size to place it.",
+      "related": ["html-images", "html-colors", "html-css"]
+    },
+    {
+      "id": "html-picture-element",
+      "title": "The picture element",
+      "covers": ["The Picture Element"],
+      "level": "intermediate",
+      "minutes": 9,
+      "day": 14,
+      "intro": "The picture element lets you offer several versions of an image and lets the browser pick the best one: a wide photo for big screens, a tight crop for phones, or a modern smaller file type for browsers that support it. Inside it go source tags, then one img as the fallback.",
+      "analogy": {
+        "icon": "👕",
+        "title": "Shirts in three sizes",
+        "text": "A shop doesn't sell one shirt for everyone. It stocks small, medium and large, and you take the one that fits. The picture element stocks several images; the browser checks the screen and grabs the one that fits."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "The browser checks each source in order",
+          "html": "<div class='pic'><b>&lt;picture&gt;</b><div class='src s1'>&lt;source media=\"(min-width: 800px)\"&gt; wide.jpg</div><div class='src s2'>&lt;source media=\"(min-width: 500px)\"&gt; medium.jpg</div><div class='src s3'>&lt;img src=\"small.jpg\" alt=\"...\"&gt; fallback</div></div><div class='side'>first match wins ✓</div>",
+          "css": "body{margin:0;font:13px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff;grid-auto-flow:column;gap:14px;justify-content:center}.pic{background:#fff;border:3px dashed #7c5cff;border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:8px}.pic b{color:#7c5cff;font:700 13px ui-monospace,monospace}.src{font:12px ui-monospace,monospace;padding:8px 10px;border-radius:10px}.s1{background:#d9f7f0;border-left:6px solid #22c3a6}.s2{background:#fff1d6;border-left:6px solid #ffb547}.s3{background:#ffe3ea;border-left:6px solid #ff6b8b}.side{font:600 13px system-ui;color:#129b84}",
+          "caption": "Top to bottom: the first source that matches is used; if none match, the img is shown.",
+          "height": 230
+        },
+        {
+          "kind": "example",
+          "heading": "Different picture for wide screens",
+          "html": "<picture>\n  <source\n    media=\"(min-width: 500px)\"\n    srcset=\"data:image/svg+xml,<svg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20400%20100'><rect%20width='400'%20height='100'%20fill='%2322c3a6'/><text%20x='200'%20y='62'%20font-size='30'%20text-anchor='middle'%20fill='white'>WIDE%20SCREEN</text></svg>\">\n  <img\n    src=\"data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'><rect width='200' height='200' fill='%23ff6b8b'/><text x='100' y='110' font-size='28' text-anchor='middle' fill='white'>PHONE</text></svg>\"\n    alt=\"Banner for Meera's dance class\">\n</picture>",
+          "css": "img { width: 100%; max-width: 400px; }",
+          "explain": "If this frame is at least 500px wide you'll see the teal WIDE SCREEN banner; on a narrow screen you get the pink square. (Spaces inside srcset addresses are written as %20.)",
+          "notes": [
+            { "line": 3, "text": "use this source when the screen is 500px or wider" },
+            { "line": 4, "text": "srcset: the image for this source" },
+            { "line": 5, "text": "img: the fallback, and where alt lives" }
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "Offering a modern format",
+          "html": "<picture>\n  <source srcset=\"photo.avif\" type=\"image/avif\">\n  <source srcset=\"photo.webp\" type=\"image/webp\">\n  <img src=\"photo.jpg\" alt=\"Asha at the beach\" width=\"300\" height=\"200\">\n</picture>",
+          "css": "img { border: 2px dashed #ccc; font: 13px system-ui; }",
+          "explain": "These files don't exist here, so you'll see the alt text. In a real site the browser picks AVIF if it can, then WebP, and falls back to JPG. Smaller files, faster pages."
+        },
+        {
+          "kind": "table",
+          "heading": "Inside picture",
+          "columns": ["Piece", "Attribute", "Job"],
+          "rows": [
+            ["<source>", "srcset", "the image file(s) for this option"],
+            ["<source>", "media", "a screen condition, like (min-width: 800px)"],
+            ["<source>", "type", "a file type, like image/webp"],
+            ["<img>", "src, alt", "the fallback image and the one alt text for all of them"]
+          ]
+        },
+        {
+          "kind": "text",
+          "heading": "picture vs srcset on img",
+          "body": "If you only want the same picture in different sizes (so phones download a smaller file), `img` with `srcset` and `sizes` is enough.\n\nReach for `picture` when you want different pictures (a different crop, a different design) or different file types. Think of it as art direction: you're choosing what is shown, not just how big."
+        },
+        {
+          "kind": "note",
+          "tone": "warn",
+          "text": "The img inside picture is required. Without it, nothing shows at all, because picture itself draws nothing. Styling (width, border-radius) also goes on the img."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "picture is like a fussy eater's menu: \"I'll have the AVIF. No? WebP then. Fine, just bring me the JPG.\""
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "<picture>\n  <source media=\"(min-width: 800px)\" srcset=\"wide.jpg\">\n</picture>",
+          "right": "<picture>\n  <source media=\"(min-width: 800px)\" srcset=\"wide.jpg\">\n  <img src=\"small.jpg\" alt=\"Our team\">\n</picture>",
+          "why": "picture needs an img last. It's the fallback and the element that actually displays."
+        },
+        {
+          "wrong": "<source src=\"wide.jpg\" media=\"(min-width: 800px)\">",
+          "right": "<source srcset=\"wide.jpg\" media=\"(min-width: 800px)\">",
+          "why": "Inside picture, source uses srcset, not src."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "What must be the last child of a picture element?",
+          "options": ["A source", "An img", "A figure", "Nothing special"],
+          "answer": 1,
+          "explain": "The img is the fallback and the element that really shows the chosen image."
+        },
+        {
+          "question": "Two sources both match. Which one is used?",
+          "options": ["The last one", "The first one", "The bigger file", "Both are shown"],
+          "answer": 1,
+          "explain": "The browser reads top to bottom and uses the first source that matches."
+        },
+        {
+          "question": "Where does the alt text go?",
+          "options": ["On each source", "On picture", "On the img", "In a caption only"],
+          "answer": 2,
+          "explain": "One alt on the img describes whichever version is picked."
+        }
+      ],
+      "tryIt": {
+        "task": "Change the breakpoint from 500px to 300px and watch which image appears. Then give the img a good alt text.",
+        "html": "<picture>\n  <source media=\"(min-width: 500px)\" srcset=\"data:image/svg+xml,<svg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20400%20100'><rect%20width='400'%20height='100'%20fill='%237c5cff'/></svg>\">\n  <img src=\"data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%23ffb547'/></svg>\" alt=\"\">\n</picture>",
+        "css": "img { width: 100%; max-width: 400px; }"
+      },
+      "remember": "picture offers choices: sources in order, img last with the alt.",
+      "related": ["html-images", "html-responsive", "html-performance"]
+    }
+  ]
+}

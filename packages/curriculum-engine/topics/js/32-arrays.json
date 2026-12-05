@@ -1,0 +1,1073 @@
+{
+  "subject": "js",
+  "id": "js-arrays",
+  "title": "JS Arrays",
+  "order": 32,
+  "blurb": "Lists of things in order: making them, changing them, searching, sorting and looping.",
+  "topics": [
+    {
+      "id": "js-arrays-basics",
+      "title": "Arrays: lists in one variable",
+      "covers": [
+        "JS Arrays",
+        "JS Array Constructor",
+        "JS Array const"
+      ],
+      "level": "beginner",
+      "minutes": 10,
+      "day": 18,
+      "intro": "An array is a list of values kept in order inside one variable: a shopping list, the players in a team, the scores in a test. Instead of making score1, score2, score3, you make one array and reach each item by its position number.",
+      "analogy": {
+        "icon": "🚃",
+        "title": "A train with numbered coaches",
+        "text": "An array is a train. Each coach carries one value and has a number painted on it. The first coach is number 0 (programmers start counting at zero), the next is 1, and so on. The train knows how many coaches it has: that is its length."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "An array is a train of numbered coaches",
+          "html": "<div class='w'><div class='lbl'>const fruits = ['🍎 apple', '🍌 banana', '🥭 mango', '🍇 grapes']</div><div class='train'><div class='eng'>🚂</div><div class='coach'><b>🍎</b><span>'apple'</span><i>[0]</i></div><div class='coach'><b>🍌</b><span>'banana'</span><i>[1]</i></div><div class='coach'><b>🥭</b><span>'mango'</span><i>[2]</i></div><div class='coach'><b>🍇</b><span>'grapes'</span><i>[3]</i></div></div><div class='len'>fruits.length is <b>4</b> &nbsp;·&nbsp; the last index is <b>3</b></div></div>",
+          "css": "body{margin:0;font:14px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.w{display:flex;flex-direction:column;align-items:center;gap:14px}.lbl{font:13px ui-monospace,monospace;background:#fff;padding:6px 12px;border-radius:8px}.train{display:flex;align-items:flex-end;gap:6px}.eng{font-size:44px}.coach{background:#fff;border:3px solid #7c5cff;border-radius:12px 12px 6px 6px;width:86px;padding:8px 4px;display:flex;flex-direction:column;align-items:center;gap:2px}.coach b{font-size:26px}.coach span{font:12px ui-monospace,monospace;color:#444}.coach i{font:700 13px ui-monospace,monospace;color:#fff;background:#22c3a6;border-radius:6px;padding:1px 8px;font-style:normal}.len{font-size:13px;color:#555}",
+          "caption": "Each item sits at an index starting from 0. length is how many coaches there are.",
+          "height": 240
+        },
+        {
+          "kind": "example",
+          "heading": "Make an array and read from it",
+          "js": "const fruits = ['apple', 'banana', 'mango', 'grapes'];\n\nconsole.log(fruits[0]);           // first item\nconsole.log(fruits[2]);           // third item\nconsole.log(fruits.length);       // how many\nconsole.log(fruits[fruits.length - 1]); // last item\nconsole.log(fruits.at(-1));       // last item, the modern way\nconsole.log(`fruits[10] is ${fruits[10]}`); // nothing there\n\nfruits[1] = 'kiwi';               // replace an item\nconsole.log(fruits);",
+          "explain": "Square brackets make the array, and square brackets with a number read from it. Asking for a position that does not exist gives undefined, not an error. You can also change an item by assigning to its position.",
+          "notes": [
+            {
+              "line": 3,
+              "text": "Index 0 is the first item"
+            },
+            {
+              "line": 6,
+              "text": "Last index is always length minus one"
+            },
+            {
+              "line": 7,
+              "text": "Negative numbers count from the end"
+            },
+            {
+              "line": 8,
+              "text": "undefined: that coach does not exist"
+            }
+          ]
+        },
+        {
+          "kind": "text",
+          "heading": "Arrays can hold anything",
+          "body": "An array can hold numbers, strings, true/false, objects, even other arrays. They can be mixed, though in real code you usually keep one kind of thing per array so it is easy to work with.\n\n`const scores = [92, 85, 78];`\n`const student = ['Asha', 14, true];`\n`const grid = [[1, 2], [3, 4]];` (an array of arrays)\n\nUnder the hood an array is a special kind of object, so `typeof []` says \"object\". To check for a real array, use `Array.isArray(value)`."
+        },
+        {
+          "kind": "compare",
+          "heading": "The Array constructor: one trap to know",
+          "left": {
+            "label": "Surprising",
+            "code": "const a = new Array(3);\nconsole.log(a.length); // 3\nconsole.log(a);        // [ <3 empty items> ]\n\nconst b = new Array(3, 4);\n// [3, 4]  two items!",
+            "note": "One number means \"make this many empty slots\", but two numbers mean \"these items\". Confusing."
+          },
+          "right": {
+            "label": "Clear",
+            "code": "const a = [3];          // [3]\nconst b = [3, 4];       // [3, 4]\nconst c = Array.of(3);  // [3]\nconst d = Array(3).fill(0);\n// [0, 0, 0]",
+            "note": "Use [ ] literals. Array.of always means \"these items\". Use fill when you really want empty slots filled."
+          }
+        },
+        {
+          "kind": "example",
+          "heading": "const arrays can still change",
+          "js": "const team = ['Ravi', 'Meera'];\n\nteam.push('Arjun');      // allowed: changing what is inside\nteam[0] = 'Priya';       // allowed\nconsole.log(team);\n\ntry {\n  team = ['Kabir'];      // not allowed: a whole new array\n} catch (err) {\n  console.log('Error:', err.message);\n}",
+          "explain": "const means the variable will always point at the same array. It does not freeze the array. You can add, remove and replace items freely; you just cannot make the name point at a different array.",
+          "notes": [
+            {
+              "line": 3,
+              "text": "Changing the contents is fine"
+            },
+            {
+              "line": 8,
+              "text": "Re-pointing a const throws a TypeError"
+            }
+          ]
+        },
+        {
+          "kind": "visual",
+          "heading": "const locks the label, not the box",
+          "html": "<div class='w'><div class='tag'>const team 🔒</div><div class='arr'>──▶</div><div class='box'><span>'Priya'</span><span>'Meera'</span><span class='new'>'Arjun' ✓ added</span></div><div class='no'><div class='arr x'>──✕▶</div><div class='box other'><span>'Kabir'</span></div></div></div>",
+          "css": "body{margin:0;font:14px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.w{display:grid;grid-template-columns:auto auto auto;align-items:center;gap:10px 14px}.tag{background:#7c5cff;color:#fff;border-radius:10px;padding:8px 12px;font:700 14px ui-monospace,monospace}.arr{color:#7c5cff;font-weight:700}.box{display:flex;gap:6px;background:#fff;border:3px solid #22c3a6;border-radius:12px;padding:8px}.box span{background:#e6fbf6;border-radius:6px;padding:4px 8px;font:12px ui-monospace,monospace}.box .new{background:#ffe7a8}.no{grid-column:2/4;display:flex;align-items:center;gap:14px}.x{color:#ff6b8b}.other{border-color:#ff6b8b;border-style:dashed;opacity:.7}.other span{background:#ffe0e8}",
+          "caption": "The label is locked to one box. What is inside the box can still change.",
+          "height": 200
+        },
+        {
+          "kind": "note",
+          "tone": "tip",
+          "text": "Use const for arrays by default. You almost never need to point the name at a brand-new array, and const stops you doing it by accident."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "Why do arrays start at 0? The index is really \"how many steps from the start\". The first item is zero steps away. Asking a programmer to count from 1 is like asking a cricketer to bat left-handed: possible, but it feels wrong."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "const colours = ['red', 'green', 'blue'];\nconsole.log(colours[3]); // expecting 'blue'",
+          "right": "console.log(colours[2]);\n// or colours.at(-1)",
+          "why": "Three items means indexes 0, 1, 2. The last one is length - 1."
+        },
+        {
+          "wrong": "const marks = new Array(90);\n// meant an array holding 90",
+          "right": "const marks = [90];",
+          "why": "new Array with one number makes that many empty slots. Use [ ] to list the items."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "What does this print?",
+          "code": "const x = ['a', 'b', 'c'];\nconsole.log(x[1]);",
+          "options": [
+            "a",
+            "b",
+            "c",
+            "undefined"
+          ],
+          "answer": 1,
+          "explain": "Index 1 is the second item."
+        },
+        {
+          "question": "Which line throws an error?",
+          "code": "const list = [1, 2, 3];",
+          "options": [
+            "list.push(4)",
+            "list[0] = 9",
+            "list = [5]",
+            "list.length"
+          ],
+          "answer": 2,
+          "explain": "You can change the contents of a const array, but you cannot assign a new array to the name."
+        },
+        {
+          "question": "How do you get the last item of any array arr?",
+          "options": [
+            "arr[arr.length]",
+            "arr.at(-1)",
+            "arr.last",
+            "arr[-1]"
+          ],
+          "answer": 1,
+          "explain": "arr.at(-1) or arr[arr.length - 1]. arr[-1] is undefined."
+        }
+      ],
+      "tryIt": {
+        "task": "Add two more friends with push, replace the first name, then print the length and the last name using at(-1).",
+        "js": "const friends = ['Asha', 'Ravi'];\n\nfriends.push('Meera');\nconsole.log(friends);\nconsole.log('How many:', friends.length);"
+      },
+      "remember": "Arrays count from 0; length is one more than the last index; const locks the name, not the list.",
+      "related": [
+        "js-array-methods",
+        "js-array-iterations"
+      ]
+    },
+    {
+      "id": "js-array-methods",
+      "title": "Array methods: add, remove, join and slice",
+      "covers": [
+        "JS Array Methods"
+      ],
+      "level": "beginner",
+      "minutes": 12,
+      "day": 18,
+      "intro": "Arrays come with a set of built-in tools, called methods. Some add or remove items at the ends, some cut out a piece, some glue arrays together or turn them into text. Knowing about a dozen of them covers almost everything you will need day to day.",
+      "analogy": {
+        "icon": "🍽️",
+        "title": "A stack of plates and a queue at the counter",
+        "text": "push and pop work at the back end, like adding or taking plates from the top of a stack. shift and unshift work at the front, like people leaving or cutting in at the front of a queue. slice is a photocopy of part of the list; splice is scissors on the real thing."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "Four methods, two ends",
+          "html": "<div class='w'><div class='side l'><div class='m'>unshift('🍓') ▶</div><div class='m out'>◀ shift()</div><small>front</small></div><div class='arr'><span>🍎</span><span>🍌</span><span>🥭</span></div><div class='side r'><div class='m'>◀ push('🍇')</div><div class='m out'>pop() ▶</div><small>back</small></div></div>",
+          "css": "body{margin:0;font:14px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.w{display:flex;align-items:center;gap:14px}.arr{display:flex;gap:6px;background:#fff;border:3px solid #7c5cff;border-radius:14px;padding:10px}.arr span{font-size:30px;background:#f4f1ff;border-radius:10px;padding:6px 10px}.side{display:flex;flex-direction:column;gap:8px;align-items:center}.m{font:600 13px ui-monospace,monospace;background:#e6fbf6;color:#129b84;border-radius:8px;padding:6px 10px}.out{background:#ffe0e8;color:#e04a6c}small{color:#888;font-size:12px}",
+          "caption": "push and pop work at the end; unshift and shift work at the start.",
+          "height": 200
+        },
+        {
+          "kind": "example",
+          "heading": "Adding and removing at the ends",
+          "js": "const queue = ['Asha', 'Ravi'];\n\nqueue.push('Meera');          // add to the end\nqueue.unshift('Kabir');       // add to the start\nconsole.log(queue);\n\nconst last = queue.pop();     // remove from the end\nconst first = queue.shift();  // remove from the start\nconsole.log('Removed:', first, 'and', last);\nconsole.log('Left:', queue);",
+          "explain": "push and unshift add items and return the new length. pop and shift remove one item and give it back to you, so you can store it in a variable.",
+          "notes": [
+            {
+              "line": 3,
+              "text": "End of the line"
+            },
+            {
+              "line": 4,
+              "text": "Front of the line"
+            },
+            {
+              "line": 7,
+              "text": "Removes and returns the last item"
+            }
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "slice copies, splice changes",
+          "js": "const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'];\n\nconst mid = days.slice(1, 4);  // copy from 1 up to (not incl.) 4\nconsole.log('slice:', mid, '| original:', days);\n\nconst removed = days.splice(1, 2, 'HOLIDAY'); // at 1, remove 2, insert one\nconsole.log('splice removed:', removed);\nconsole.log('original is now:', days);\n\nconst safe = ['a', 'b', 'c'].toSpliced(1, 1); // copy version of splice\nconsole.log('toSpliced:', safe);",
+          "explain": "slice(start, end) gives a new array and leaves the original alone. The end position is not included. splice(start, howMany, ...newItems) cuts the real array: it removes items, can insert new ones, and returns what it removed. toSpliced does the same but on a copy.",
+          "notes": [
+            {
+              "line": 3,
+              "text": "Items 1, 2, 3 copied"
+            },
+            {
+              "line": 6,
+              "text": "Changes days itself"
+            },
+            {
+              "line": 10,
+              "text": "Newer: returns a changed copy instead"
+            }
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "Joining, merging and flattening",
+          "js": "const words = ['learn', 'code', 'daily'];\nconsole.log(words.join(' '));\nconsole.log(words.join(' → '));\nconsole.log(words.toString());\n\nconst a = [1, 2];\nconst b = [3, 4];\nconsole.log(a.concat(b));\nconsole.log([...a, ...b, 5]);  // spread does the same\n\nconst nested = [1, [2, 3], [4, [5]]];\nconsole.log(nested.flat());\nconsole.log(nested.flat(Infinity));\nconsole.log(Array.isArray(nested));",
+          "explain": "join glues items into one string with any separator you like. concat and the spread syntax (three dots) merge arrays into a new one. flat removes one level of nesting, or all levels with Infinity.",
+          "notes": [
+            {
+              "line": 2,
+              "text": "Choose the glue between items"
+            },
+            {
+              "line": 9,
+              "text": "Spread: unpack arrays into a new one"
+            },
+            {
+              "line": 13,
+              "text": "Flatten every level"
+            }
+          ]
+        },
+        {
+          "kind": "table",
+          "heading": "Array methods at a glance",
+          "columns": [
+            "Method",
+            "Does",
+            "Changes the original?"
+          ],
+          "rows": [
+            [
+              "push(x) / pop()",
+              "add / remove at the end",
+              "Yes"
+            ],
+            [
+              "unshift(x) / shift()",
+              "add / remove at the start",
+              "Yes"
+            ],
+            [
+              "splice(i, n, ...items)",
+              "remove and/or insert anywhere",
+              "Yes"
+            ],
+            [
+              "fill(value)",
+              "overwrite every slot",
+              "Yes"
+            ],
+            [
+              "slice(start, end)",
+              "copy part of it",
+              "No"
+            ],
+            [
+              "toSpliced(i, n, ...items)",
+              "splice, on a copy",
+              "No"
+            ],
+            [
+              "with(i, value)",
+              "copy with one item replaced",
+              "No"
+            ],
+            [
+              "concat(arr) / [...a, ...b]",
+              "merge into a new array",
+              "No"
+            ],
+            [
+              "join(sep)",
+              "make one string",
+              "No"
+            ],
+            [
+              "flat(depth)",
+              "unnest arrays inside arrays",
+              "No"
+            ],
+            [
+              "at(i)",
+              "read an item, negative counts from the end",
+              "No"
+            ],
+            [
+              "Array.isArray(x)",
+              "is this really an array?",
+              "No"
+            ]
+          ]
+        },
+        {
+          "kind": "note",
+          "tone": "warn",
+          "text": "delete fruits[1] leaves a hole (an empty slot) and does not shift anything down. To remove items properly, use splice or filter."
+        },
+        {
+          "kind": "note",
+          "tone": "tip",
+          "text": "Remember \"slice is a photo, splice is surgery\". The extra p in splice is for \"permanent\"."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "push and pop come from stacks of trays in old-fashioned canteens with spring-loaded tray holders: you push a tray down, and the top one pops up."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "const copy = days.splice(1, 3);\n// wanted to keep days intact",
+          "right": "const copy = days.slice(1, 4);",
+          "why": "splice removes the items from the original. slice copies and leaves it alone. Note slice takes an end position, splice takes a count."
+        },
+        {
+          "wrong": "const all = list1 + list2;",
+          "right": "const all = list1.concat(list2);\n// or [...list1, ...list2]",
+          "why": "+ turns both arrays into strings and glues the text: \"1,23,4\". Use concat or spread to merge arrays."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "What does pop() give back?",
+          "options": [
+            "The new length",
+            "The removed last item",
+            "The whole array",
+            "Nothing"
+          ],
+          "answer": 1,
+          "explain": "pop removes the last item and returns it."
+        },
+        {
+          "question": "What does this print?",
+          "code": "console.log(['a', 'b', 'c', 'd'].slice(1, 3));",
+          "options": [
+            "['b', 'c']",
+            "['b', 'c', 'd']",
+            "['a', 'b']",
+            "['c', 'd']"
+          ],
+          "answer": 0,
+          "explain": "slice(1, 3) copies indexes 1 and 2. The end index is not included."
+        },
+        {
+          "question": "Which method changes the original array?",
+          "options": [
+            "slice",
+            "concat",
+            "splice",
+            "join"
+          ],
+          "answer": 2,
+          "explain": "splice edits the array in place. The others return something new."
+        }
+      ],
+      "tryIt": {
+        "task": "The bus is leaving: remove the first passenger with shift, add two new passengers at the back, then print everyone joined with \" | \".",
+        "js": "const bus = ['Asha', 'Ravi', 'Meera'];\n\nbus.push('Arjun');\nconsole.log(bus);\nconsole.log(bus.join(', '));"
+      },
+      "remember": "push/pop at the back, unshift/shift at the front, slice copies, splice cuts.",
+      "related": [
+        "js-arrays-basics",
+        "js-array-search",
+        "js-array-sort"
+      ]
+    },
+    {
+      "id": "js-array-search",
+      "title": "Searching arrays: indexOf, includes, find and friends",
+      "covers": [
+        "JS Array Search"
+      ],
+      "level": "beginner",
+      "minutes": 9,
+      "intro": "Often you need to ask a list a question. Is Meera in the class? Where is the first score above 90? Which product costs exactly 50? JavaScript has a search method for each kind of question, and picking the right one keeps your code short.",
+      "analogy": {
+        "icon": "🔦",
+        "title": "Walking along a row of lockers with a torch",
+        "text": "You start at locker 0 and shine your torch into each one in turn. Some searches stop at the first match and tell you the locker number (indexOf, findIndex). Some hand you what is inside (find). Some just shout \"yes, it is here!\" (includes)."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "Same walk, different answers",
+          "html": "<div class='w'><div class='row'><span>45</span><span>72</span><span class='hit'>91</span><span>60</span><span class='hit2'>95</span></div><div class='idx'><i>0</i><i>1</i><i>2</i><i>3</i><i>4</i></div><div class='qs'><div><code>find(s =&gt; s &gt; 90)</code><b>91</b><small>the first matching value</small></div><div><code>findIndex(s =&gt; s &gt; 90)</code><b>2</b><small>its position</small></div><div><code>findLast(s =&gt; s &gt; 90)</code><b>95</b><small>search from the end</small></div><div><code>includes(60)</code><b>true</b><small>is it there?</small></div><div><code>indexOf(100)</code><b>-1</b><small>not found</small></div></div></div>",
+          "css": "body{margin:0;font:14px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.w{display:flex;flex-direction:column;align-items:center;gap:6px}.row{display:flex;gap:8px}.row span{width:52px;height:44px;display:grid;place-items:center;background:#fff;border:2px solid #ccc;border-radius:10px;font:700 16px ui-monospace,monospace}.row .hit{border-color:#22c3a6;background:#e6fbf6}.row .hit2{border-color:#ffb547;background:#fff4d6}.idx{display:flex;gap:8px}.idx i{width:56px;text-align:center;font:12px ui-monospace,monospace;color:#7c5cff;font-style:normal}.qs{display:grid;grid-template-columns:repeat(5,auto);gap:8px;margin-top:10px}.qs div{background:#fff;border-radius:10px;padding:8px;display:flex;flex-direction:column;align-items:center;gap:3px;border-top:4px solid #7c5cff}.qs code{font:11px ui-monospace,monospace}.qs b{font:700 16px ui-monospace,monospace;color:#7c5cff}.qs small{font-size:10px;color:#777}",
+          "caption": "find gives the value, findIndex the position, includes a yes or no. -1 means \"not found\".",
+          "height": 250
+        },
+        {
+          "kind": "example",
+          "heading": "Searching for an exact value",
+          "js": "const names = ['Asha', 'Ravi', 'Meera', 'Ravi'];\n\nconsole.log(names.indexOf('Ravi'));     // first position\nconsole.log(names.lastIndexOf('Ravi')); // last position\nconsole.log(names.indexOf('Kabir'));    // not there\nconsole.log(names.includes('Meera'));   // yes or no\n\nif (names.indexOf('Kabir') === -1) {\n  console.log('Kabir is absent today');\n}",
+          "explain": "indexOf gives the position of the first exact match, or -1 if there is none. includes just answers true or false, which reads more naturally in an if.",
+          "notes": [
+            {
+              "line": 3,
+              "text": "1: the first Ravi"
+            },
+            {
+              "line": 4,
+              "text": "3: searches from the end"
+            },
+            {
+              "line": 6,
+              "text": "true"
+            }
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "Searching with a test: find and findIndex",
+          "js": "const products = [\n  { name: 'Pencil', price: 10 },\n  { name: 'Notebook', price: 60 },\n  { name: 'Bag', price: 900 },\n  { name: 'Ruler', price: 25 },\n];\n\nconst pricey = products.find((p) => p.price > 50);\nconsole.log('First over 50:', pricey);\n\nconst where = products.findIndex((p) => p.name === 'Bag');\nconsole.log('Bag is at index', where);\n\nconst lastCheap = products.findLast((p) => p.price < 50);\nconsole.log('Last cheap one:', lastCheap.name);\n\nconsole.log(`Over 5000: ${products.find((p) => p.price > 5000)}`);",
+          "explain": "indexOf can only look for an exact value. When you need a rule, like \"price over 50\", pass a small function. find returns the first item where the function says true; findIndex returns its position. findLast and findLastIndex start from the end.",
+          "notes": [
+            {
+              "line": 8,
+              "text": "Stops at Notebook, the first match"
+            },
+            {
+              "line": 11,
+              "text": "2: where the Bag is"
+            },
+            {
+              "line": 14,
+              "text": "Searches backwards: Ruler"
+            },
+            {
+              "line": 17,
+              "text": "No match gives undefined"
+            }
+          ]
+        },
+        {
+          "kind": "table",
+          "heading": "Which search should I use?",
+          "columns": [
+            "Question",
+            "Method",
+            "Not found gives"
+          ],
+          "rows": [
+            [
+              "Is this exact value in the list?",
+              "includes(value)",
+              "false"
+            ],
+            [
+              "Where is this exact value?",
+              "indexOf(value) / lastIndexOf(value)",
+              "-1"
+            ],
+            [
+              "Which item passes my test?",
+              "find(fn) / findLast(fn)",
+              "undefined"
+            ],
+            [
+              "Where is the item that passes my test?",
+              "findIndex(fn) / findLastIndex(fn)",
+              "-1"
+            ],
+            [
+              "Does any item pass?",
+              "some(fn)",
+              "false"
+            ],
+            [
+              "Do all items pass?",
+              "every(fn)",
+              "true only if all pass"
+            ],
+            [
+              "I want all matches, not just the first",
+              "filter(fn)",
+              "[] (empty array)"
+            ]
+          ]
+        },
+        {
+          "kind": "note",
+          "tone": "warn",
+          "text": "indexOf returns 0 when the match is the very first item, and 0 counts as false in an if. So `if (list.indexOf(x))` is wrong for the first item. Use `includes(x)` or compare with `!== -1`."
+        },
+        {
+          "kind": "note",
+          "tone": "tip",
+          "text": "includes can find NaN, but indexOf cannot. Minor, but it shows includes is the modern, safer yes/no check."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "find is like a teacher asking \"who has a red pen?\" and stopping at the first hand that goes up. filter is the teacher making everyone with a red pen stand in a line."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "if (names.indexOf('Asha')) {\n  console.log('found');\n}",
+          "right": "if (names.includes('Asha')) {\n  console.log('found');\n}",
+          "why": "If Asha is at index 0, indexOf returns 0, which is falsy, so the message never prints."
+        },
+        {
+          "wrong": "products.indexOf({ name: 'Bag', price: 900 })",
+          "right": "products.findIndex((p) => p.name === 'Bag')",
+          "why": "A brand-new object is never equal to one in the array, even with the same contents. Search by a property instead."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "What does this print?",
+          "code": "['apple', 'mango'].indexOf('grapes')",
+          "options": [
+            "0",
+            "1",
+            "-1",
+            "undefined"
+          ],
+          "answer": 2,
+          "explain": "Grapes are not in the list, so indexOf returns -1."
+        },
+        {
+          "question": "Which method returns the first item that passes a test?",
+          "options": [
+            "filter",
+            "find",
+            "includes",
+            "indexOf"
+          ],
+          "answer": 1,
+          "explain": "find returns the item itself. filter returns an array of all matches."
+        },
+        {
+          "question": "What does find return when nothing matches?",
+          "options": [
+            "-1",
+            "null",
+            "undefined",
+            "false"
+          ],
+          "answer": 2,
+          "explain": "find returns undefined. The index-returning methods use -1."
+        }
+      ],
+      "tryIt": {
+        "task": "Find the first student who scored below 40, then find the position of Priya. Print both.",
+        "js": "const results = [\n  { name: 'Asha', score: 88 },\n  { name: 'Ravi', score: 35 },\n  { name: 'Priya', score: 72 },\n];\n\nconsole.log(results.some((r) => r.score < 40));"
+      },
+      "remember": "includes says yes or no, indexOf says where (or -1), find hands you the item.",
+      "related": [
+        "js-array-iterations",
+        "js-array-methods"
+      ]
+    },
+    {
+      "id": "js-array-sort",
+      "title": "Sorting arrays: sort, reverse, toSorted",
+      "covers": [
+        "JS Array Sort"
+      ],
+      "level": "beginner",
+      "minutes": 10,
+      "intro": "sort puts an array in order: names A to Z, scores low to high, products by price. It has one famous surprise (numbers sort like words unless you tell it otherwise), and once you know the fix, you can sort anything, including lists of objects.",
+      "analogy": {
+        "icon": "📏",
+        "title": "Lining up for assembly by height",
+        "text": "The PE teacher compares two students at a time: \"you are shorter, stand in front\". Repeat that for every pair and the whole line ends up in order. The compare function you give sort is exactly that teacher: it looks at two items and says which goes first."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "Before and after sorting by height",
+          "html": "<div class='w'><div class='row'><div class='kid' style='height:90px'>Ravi<br>150</div><div class='kid' style='height:60px'>Asha<br>120</div><div class='kid' style='height:110px'>Kabir<br>165</div><div class='kid' style='height:75px'>Meera<br>135</div></div><div class='mid'>sort((a, b) =&gt; a.height - b.height) ▼</div><div class='row'><div class='kid s' style='height:60px'>Asha<br>120</div><div class='kid s' style='height:75px'>Meera<br>135</div><div class='kid s' style='height:90px'>Ravi<br>150</div><div class='kid s' style='height:110px'>Kabir<br>165</div></div></div>",
+          "css": "body{margin:0;font:14px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.w{display:flex;flex-direction:column;align-items:center;gap:8px}.row{display:flex;align-items:flex-end;gap:10px;border-bottom:3px solid #ddd;padding:0 10px}.kid{width:64px;background:#e8f0ff;border-radius:30px 30px 6px 6px;display:flex;align-items:flex-end;justify-content:center;text-align:center;font-size:11px;padding-bottom:6px;border:2px solid #5aa0ff}.s{background:#e6fbf6;border-color:#22c3a6}.mid{font:600 12px ui-monospace,monospace;color:#7c5cff}",
+          "caption": "The compare function says who stands first; sort does the rest.",
+          "height": 300
+        },
+        {
+          "kind": "example",
+          "heading": "Sorting words, and the number surprise",
+          "js": "const names = ['Ravi', 'asha', 'Meera', 'Arjun'];\nconsole.log([...names].sort());\nconsole.log([...names].sort((a, b) => a.localeCompare(b)));\n\nconst scores = [100, 25, 9, 1000, 3];\nconsole.log('Default:', [...scores].sort());\nconsole.log('Low to high:', [...scores].sort((a, b) => a - b));\nconsole.log('High to low:', [...scores].sort((a, b) => b - a));",
+          "explain": "By default sort turns every item into text and orders it like a dictionary, by character codes. That is why capital letters come before small ones, and why \"100\" comes before \"25\" (1 is before 2). For numbers, always pass (a, b) => a - b. For words, localeCompare sorts the way people expect.",
+          "notes": [
+            {
+              "line": 2,
+              "text": "Capital letters first: asha ends up last"
+            },
+            {
+              "line": 3,
+              "text": "Human-friendly alphabetical order"
+            },
+            {
+              "line": 6,
+              "text": "[100, 1000, 25, 3, 9]: sorted as text!"
+            },
+            {
+              "line": 7,
+              "text": "Negative means a goes first"
+            }
+          ]
+        },
+        {
+          "kind": "steps",
+          "heading": "How the compare function decides",
+          "items": [
+            {
+              "label": "sort hands you two items, a and b",
+              "detail": "You never call the function yourself; sort calls it many times."
+            },
+            {
+              "label": "Return a negative number",
+              "detail": "a goes before b."
+            },
+            {
+              "label": "Return a positive number",
+              "detail": "b goes before a."
+            },
+            {
+              "label": "Return 0",
+              "detail": "Keep them as they are; they count as equal."
+            },
+            {
+              "label": "So a - b sorts low to high",
+              "detail": "If a is smaller, a - b is negative and a goes first. b - a flips it."
+            }
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "Sorting a list of objects",
+          "js": "const players = [\n  { name: 'Kabir', runs: 45 },\n  { name: 'Asha', runs: 82 },\n  { name: 'Ravi', runs: 45 },\n  { name: 'Priya', runs: 67 },\n];\n\nconst byRuns = players.toSorted((a, b) => b.runs - a.runs);\nconsole.log(byRuns.map((p) => p.name + ' ' + p.runs));\n\nconst byName = players.toSorted((a, b) => a.name.localeCompare(b.name));\nconsole.log(byName.map((p) => p.name));\n\nconsole.log('Original untouched:', players[0].name);",
+          "explain": "Compare a property of each object. toSorted works like sort but returns a new sorted array and leaves the original alone. Kabir and Ravi both have 45 runs, and sort is \"stable\", so they stay in their original order.",
+          "notes": [
+            {
+              "line": 8,
+              "text": "Highest runs first"
+            },
+            {
+              "line": 8,
+              "text": "Sorted copy, original untouched"
+            },
+            {
+              "line": 11,
+              "text": "Alphabetical by name"
+            }
+          ]
+        },
+        {
+          "kind": "compare",
+          "heading": "sort changes the array, toSorted does not",
+          "left": {
+            "label": "sort / reverse",
+            "code": "const nums = [3, 1, 2];\nconst sorted = nums.sort();\nconsole.log(nums);   // [1, 2, 3]\n// the original changed too!",
+            "note": "sort and reverse rearrange the original array and return that same array."
+          },
+          "right": {
+            "label": "toSorted / toReversed",
+            "code": "const nums = [3, 1, 2];\nconst sorted = nums.toSorted();\nconsole.log(nums);   // [3, 1, 2]\nconsole.log(sorted); // [1, 2, 3]",
+            "note": "The newer to... versions give you a fresh copy. Older browsers: use [...nums].sort()."
+          }
+        },
+        {
+          "kind": "table",
+          "heading": "Sorting and ordering methods",
+          "columns": [
+            "Method",
+            "Does",
+            "Changes original?"
+          ],
+          "rows": [
+            [
+              "sort(compareFn)",
+              "puts items in order",
+              "Yes"
+            ],
+            [
+              "reverse()",
+              "flips the order",
+              "Yes"
+            ],
+            [
+              "toSorted(compareFn)",
+              "sorted copy",
+              "No"
+            ],
+            [
+              "toReversed()",
+              "reversed copy",
+              "No"
+            ],
+            [
+              "Math.min(...arr) / Math.max(...arr)",
+              "smallest / largest number, no sorting needed",
+              "No"
+            ]
+          ]
+        },
+        {
+          "kind": "note",
+          "tone": "warn",
+          "text": "Do not shuffle with sort(() => Math.random() - 0.5). It looks random but some orders come up far more often than others. Use a proper shuffle (Fisher-Yates) for games and quizzes."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "If you sort [10, 9, 1] without a compare function you get [1, 10, 9]. To JavaScript, \"10\" and \"1\" both start with a 1, so 10 squeezes in early. Numbers sorted like a dictionary, a classic gotcha in every interview."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "const ages = [9, 30, 100];\nages.sort();\n// [100, 30, 9]",
+          "right": "ages.sort((a, b) => a - b);\n// [9, 30, 100]",
+          "why": "Without a compare function, numbers are sorted as text. Always pass (a, b) => a - b for numbers."
+        },
+        {
+          "wrong": "const top = scores.sort((a, b) => b - a);\n// later: scores is in a new order",
+          "right": "const top = scores.toSorted((a, b) => b - a);",
+          "why": "sort changes the original array. If other code still needs the original order, sort a copy."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "What does this print?",
+          "code": "console.log([33, 2, 10].sort());",
+          "options": [
+            "[2, 10, 33]",
+            "[10, 2, 33]",
+            "[33, 10, 2]",
+            "[10, 33, 2]"
+          ],
+          "answer": 1,
+          "explain": "Without a compare function, items are compared as text: \"10\" < \"2\" < \"33\"."
+        },
+        {
+          "question": "Which compare function sorts numbers from highest to lowest?",
+          "options": [
+            "(a, b) => a - b",
+            "(a, b) => b - a",
+            "(a, b) => a > b",
+            "() => -1"
+          ],
+          "answer": 1,
+          "explain": "b - a is negative when b is smaller, putting bigger numbers first."
+        },
+        {
+          "question": "Which method sorts without changing the original array?",
+          "options": [
+            "sort",
+            "reverse",
+            "toSorted",
+            "splice"
+          ],
+          "answer": 2,
+          "explain": "toSorted returns a new sorted array."
+        }
+      ],
+      "tryIt": {
+        "task": "Sort the books by price from cheapest to most expensive, then print just the titles. Bonus: sort by title A to Z.",
+        "js": "const books = [\n  { title: 'Wings of Fire', price: 250 },\n  { title: 'Malgudi Days', price: 180 },\n  { title: 'The Guide', price: 210 },\n];\n\nconsole.log(books.map((b) => b.title));"
+      },
+      "remember": "Numbers need (a, b) => a - b; sort changes the array, toSorted makes a copy.",
+      "related": [
+        "js-array-iterations",
+        "js-temporal-compare-format"
+      ]
+    },
+    {
+      "id": "js-array-iterations",
+      "title": "Looping over arrays: forEach, map, filter, reduce",
+      "covers": [
+        "JS Array Iterations"
+      ],
+      "level": "beginner",
+      "minutes": 14,
+      "day": 21,
+      "intro": "Most array work is \"do something with every item\": print each name, double each price, keep only the passed students, add up the bill. Array iteration methods do the looping for you. You just say what should happen to one item, and they apply it to all of them.",
+      "analogy": {
+        "icon": "🏭",
+        "title": "A juice factory conveyor belt",
+        "text": "Fruit rides along a conveyor belt. At the map station, every fruit is turned into juice. At the filter station, a worker throws out the rotten ones. At the reduce station, everything is poured into one big jug. forEach is just a worker who looks at each fruit and waves."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "The fruit conveyor belt",
+          "html": "<div class='w'><div class='st'><div class='lab'>start</div><div class='belt'><span>🍎</span><span>🍌</span><span>🥭</span><span>🍏</span></div></div><div class='st'><div class='lab m'>map(f =&gt; juice(f))</div><div class='belt'><span>🧃</span><span>🧃</span><span>🧃</span><span>🧃</span></div><small>same count, every item changed</small></div><div class='st'><div class='lab f'>filter(f =&gt; f !== '🍏')</div><div class='belt'><span>🍎</span><span>🍌</span><span>🥭</span><span class='gone'>🍏</span></div><small>fewer items, unchanged</small></div><div class='st'><div class='lab r'>reduce((jug, f) =&gt; jug + f)</div><div class='belt one'><span>🫙</span></div><small>one single result</small></div></div>",
+          "css": "body{margin:0;font:14px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.w{display:flex;flex-direction:column;gap:8px}.st{display:grid;grid-template-columns:230px auto 1fr;align-items:center;gap:10px}.lab{font:600 12px ui-monospace,monospace;background:#fff;border-radius:8px;padding:6px 10px;border-left:5px solid #aaa}.m{border-color:#7c5cff}.f{border-color:#22c3a6}.r{border-color:#ffb547}.belt{display:flex;gap:6px;background:repeating-linear-gradient(90deg,#d9d4ea 0 14px,#cfc8e6 14px 16px);border-radius:10px;padding:6px 10px;min-width:200px}.belt span{font-size:24px}.belt .gone{opacity:.25;text-decoration:line-through}.one{min-width:auto}small{font-size:11px;color:#777}",
+          "caption": "map changes every item, filter keeps some, reduce boils everything down to one value.",
+          "height": 260
+        },
+        {
+          "kind": "example",
+          "heading": "forEach: do something with each item",
+          "js": "const fruits = ['apple', 'banana', 'mango'];\n\nfruits.forEach((fruit, index) => {\n  console.log(index + 1 + '. ' + fruit);\n});\n\n// the classic for...of loop does the same job\nfor (const fruit of fruits) {\n  console.log('I like ' + fruit);\n}",
+          "explain": "forEach calls your function once per item, passing the item and its index. It does not return anything useful; use it for actions like printing or updating the page. for...of is a plain loop that does the same and lets you use break.",
+          "notes": [
+            {
+              "line": 3,
+              "text": "Each item, and its position"
+            },
+            {
+              "line": 8,
+              "text": "Same idea as a loop"
+            }
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "map: make a new array by changing every item",
+          "js": "const prices = [100, 250, 40];\nconst withTax = prices.map((p) => Math.round(p * 1.18));\nconsole.log(withTax);\n\nconst names = ['asha', 'ravi'];\nconsole.log(names.map((n) => n[0].toUpperCase() + n.slice(1)));\n\nconst students = [{ name: 'Meera', marks: 91 }, { name: 'Arjun', marks: 76 }];\nconst cards = students.map((s) => `${s.name}: ${s.marks}`);\nconsole.log(cards);\nconsole.log('Original prices:', prices);",
+          "explain": "map returns a brand-new array of the same length, where each item is whatever your function returned. The original array is not touched. It is perfect for turning data into display text, which is exactly how you will build lists on web pages.",
+          "notes": [
+            {
+              "line": 2,
+              "text": "Return the new value: price plus 18% tax, rounded"
+            },
+            {
+              "line": 6,
+              "text": "Capitalise every name"
+            },
+            {
+              "line": 9,
+              "text": "Turn objects into text for the page"
+            }
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "filter: keep only the items that pass",
+          "js": "const marks = [91, 34, 76, 28, 55];\nconst passed = marks.filter((m) => m >= 35);\nconsole.log('Passed:', passed);\n\nconst menu = [\n  { dish: 'Dosa', veg: true },\n  { dish: 'Chicken 65', veg: false },\n  { dish: 'Paneer Tikka', veg: true },\n];\nconst vegOnly = menu.filter((item) => item.veg);\nconsole.log(vegOnly.map((item) => item.dish));",
+          "explain": "filter runs your test on every item and returns a new array of the ones where the test said true. You can chain it with map: first filter, then turn what is left into text.",
+          "notes": [
+            {
+              "line": 2,
+              "text": "true keeps it, false drops it"
+            },
+            {
+              "line": 10,
+              "text": "Already true or false, so return it directly"
+            },
+            {
+              "line": 11,
+              "text": "Chain: filter, then map"
+            }
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "reduce: boil everything down to one value",
+          "js": "const bill = [120, 80, 45, 255];\n\nconst total = bill.reduce((sum, price) => sum + price, 0);\nconsole.log('Total:', total);\n\nconst biggest = bill.reduce((max, p) => (p > max ? p : max));\nconsole.log('Biggest item:', biggest);\n\nconst votes = ['Asha', 'Ravi', 'Asha', 'Asha', 'Ravi'];\nconst count = votes.reduce((tally, name) => {\n  tally[name] = (tally[name] ?? 0) + 1;\n  return tally;\n}, {});\nconsole.log(count);",
+          "explain": "reduce walks the array carrying a running result (often called the accumulator). Each step gets the result so far and the next item, and returns the new result. The second argument to reduce is the starting value: 0 for a sum, {} for a tally.",
+          "notes": [
+            {
+              "line": 3,
+              "text": "Start at 0, add each price"
+            },
+            {
+              "line": 6,
+              "text": "Keep whichever is bigger"
+            },
+            {
+              "line": 13,
+              "text": "Start with an empty object and count into it"
+            }
+          ]
+        },
+        {
+          "kind": "steps",
+          "heading": "Watching reduce add up [120, 80, 45]",
+          "items": [
+            {
+              "label": "Start",
+              "detail": "sum = 0 (the starting value)"
+            },
+            {
+              "label": "Item 120",
+              "detail": "sum = 0 + 120 = 120"
+            },
+            {
+              "label": "Item 80",
+              "detail": "sum = 120 + 80 = 200"
+            },
+            {
+              "label": "Item 45",
+              "detail": "sum = 200 + 45 = 245"
+            },
+            {
+              "label": "Done",
+              "detail": "reduce returns 245"
+            }
+          ]
+        },
+        {
+          "kind": "table",
+          "heading": "The iteration methods",
+          "columns": [
+            "Method",
+            "Returns",
+            "Use it to"
+          ],
+          "rows": [
+            [
+              "forEach(fn)",
+              "nothing (undefined)",
+              "do an action for each item"
+            ],
+            [
+              "map(fn)",
+              "new array, same length",
+              "transform every item"
+            ],
+            [
+              "filter(fn)",
+              "new array, maybe shorter",
+              "keep items that pass a test"
+            ],
+            [
+              "reduce(fn, start)",
+              "one value",
+              "total, count, combine"
+            ],
+            [
+              "some(fn) / every(fn)",
+              "true or false",
+              "does any / do all pass?"
+            ],
+            [
+              "flatMap(fn)",
+              "new array, flattened one level",
+              "map where each item becomes several"
+            ],
+            [
+              "Array.from(thing, fn)",
+              "new array",
+              "turn a string, Set or NodeList into an array"
+            ],
+            [
+              "keys() / values() / entries()",
+              "an iterator",
+              "loop over indexes, items, or both"
+            ]
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "some, every, flatMap and Array.from",
+          "js": "const ages = [14, 15, 19, 13];\nconsole.log('Anyone 18+?', ages.some((a) => a >= 18));\nconsole.log('All teens?', ages.every((a) => a >= 13 && a <= 19));\n\nconst orders = [['dosa', 'chai'], ['idli'], ['vada', 'coffee']];\nconsole.log(orders.flatMap((o) => o));\n\nconsole.log(Array.from('hello'));\nconsole.log(Array.from({ length: 5 }, (_, i) => i * 10));\n\nfor (const [i, name] of ['Kabir', 'Priya'].entries()) {\n  console.log(i, name);\n}",
+          "explain": "some stops at the first true, every stops at the first false. flatMap maps and flattens in one go. Array.from builds an array from anything list-like, and its second argument works like map. entries gives index and item pairs.",
+          "notes": [
+            {
+              "line": 2,
+              "text": "true as soon as one passes"
+            },
+            {
+              "line": 6,
+              "text": "One flat list of every dish"
+            },
+            {
+              "line": 9,
+              "text": "Quick way to make [0, 10, 20, 30, 40]"
+            },
+            {
+              "line": 11,
+              "text": "[index, item] pairs"
+            }
+          ]
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "map, filter and reduce are so loved that people write whole programs as one long chain of them. Someone once described it as \"an assembly line where nobody ever drops the fruit\"."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "const doubled = nums.forEach((n) => n * 2);\nconsole.log(doubled); // undefined",
+          "right": "const doubled = nums.map((n) => n * 2);",
+          "why": "forEach always returns undefined. Use map when you want a new array back."
+        },
+        {
+          "wrong": "const total = prices.map((p) => {\n  p * 2;\n});\n// [undefined, undefined]",
+          "right": "const total = prices.map((p) => {\n  return p * 2;\n});\n// or prices.map((p) => p * 2)",
+          "why": "With curly braces, an arrow function needs return. Without return, every item becomes undefined."
+        },
+        {
+          "wrong": "[].reduce((a, b) => a + b);\n// TypeError on an empty array",
+          "right": "[].reduce((a, b) => a + b, 0);\n// 0",
+          "why": "Always give reduce a starting value. Without one, an empty array throws an error."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "What does this print?",
+          "code": "console.log([1, 2, 3].map((n) => n * 2));",
+          "options": [
+            "[1, 2, 3]",
+            "[2, 4, 6]",
+            "12",
+            "undefined"
+          ],
+          "answer": 1,
+          "explain": "map returns a new array with each item doubled."
+        },
+        {
+          "question": "Which method returns fewer items than it was given?",
+          "options": [
+            "map",
+            "forEach",
+            "filter",
+            "entries"
+          ],
+          "answer": 2,
+          "explain": "filter keeps only items that pass the test."
+        },
+        {
+          "question": "What is the result?",
+          "code": "[1, 2, 3].reduce((sum, n) => sum + n, 0)",
+          "options": [
+            "6",
+            "[1, 3, 6]",
+            "0",
+            "\"123\""
+          ],
+          "answer": 0,
+          "explain": "reduce adds each number to the running total, starting from 0."
+        }
+      ],
+      "tryIt": {
+        "task": "From the cart, keep only items under 500 (filter), make a list of their names (map), and work out the total price of everything (reduce).",
+        "js": "const cart = [\n  { item: 'Earphones', price: 799 },\n  { item: 'Pen set', price: 120 },\n  { item: 'Water bottle', price: 350 },\n  { item: 'Backpack', price: 1299 },\n];\n\ncart.forEach((c) => console.log(c.item, c.price));"
+      },
+      "remember": "map changes every item, filter keeps some, reduce makes one, forEach just does.",
+      "related": [
+        "js-array-search",
+        "js-array-sort",
+        "js-iterables"
+      ]
+    }
+  ]
+}

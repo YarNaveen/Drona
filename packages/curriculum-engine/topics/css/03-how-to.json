@@ -1,0 +1,219 @@
+{
+  "subject": "css",
+  "id": "css-how-to-chapter",
+  "title": "CSS How To",
+  "order": 3,
+  "blurb": "Three places CSS can live, and what happens when they disagree.",
+  "topics": [
+    {
+      "id": "css-add-css",
+      "title": "Adding CSS: external, internal and inline",
+      "covers": ["CSS How To", "Add External CSS", "Add Internal CSS", "Add Inline Style"],
+      "level": "beginner",
+      "minutes": 9,
+      "day": 1,
+      "intro": "CSS can live in three places: in a separate .css file (external), inside a <style> tag in the page's head (internal), or right on one element with the style attribute (inline). All three work, but they suit very different jobs.",
+      "analogy": {
+        "icon": "👕",
+        "title": "School uniform, class rule, one sticker",
+        "text": "An external style sheet is the school uniform rulebook: one book, every classroom follows it. Internal CSS is a rule written on one classroom's board: only that room follows it. Inline style is a sticker on one student's shirt: it affects just that one person, and you'd have to stick it on again and again."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "Three homes for CSS",
+          "html": "<div class='w'><div class='c ext'><div class='t'>External</div><div class='f'>📄 style.css</div><div class='lines'>h1 { color: teal; }</div><div class='f'>📄 index.html</div><div class='lines'>&lt;link rel=\"stylesheet\"<br>&nbsp;href=\"style.css\"&gt;</div><div class='u'>whole website</div></div><div class='c int'><div class='t'>Internal</div><div class='f'>📄 index.html</div><div class='lines'>&lt;head&gt;<br>&nbsp;&lt;style&gt;<br>&nbsp;&nbsp;h1 { color: teal; }<br>&nbsp;&lt;/style&gt;<br>&lt;/head&gt;</div><div class='u'>one page</div></div><div class='c inl'><div class='t'>Inline</div><div class='f'>📄 index.html</div><div class='lines'>&lt;h1 style=\"color: teal;\"&gt;<br>&nbsp;Hi<br>&lt;/h1&gt;</div><div class='u'>one element</div></div></div>",
+          "css": "body{margin:0;font:13px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.w{display:flex;gap:12px;align-items:stretch}.c{background:#fff;border-radius:14px;padding:12px;width:170px;border-top:6px solid;display:flex;flex-direction:column;gap:6px;box-shadow:0 4px 12px #0001}.ext{border-color:#22c3a6}.int{border-color:#7c5cff}.inl{border-color:#ff6b8b}.t{font-weight:800;font-size:15px}.f{font-weight:600;color:#555}.lines{font:11px/1.5 ui-monospace,monospace;background:#f6f4fb;border-radius:8px;padding:6px 8px}.u{margin-top:auto;font-weight:700;text-align:center;border-radius:99px;padding:4px;background:#f3efff;color:#5b3fd6}",
+          "caption": "The further right, the smaller the reach.",
+          "height": 260
+        },
+        {
+          "kind": "text",
+          "heading": "External CSS: the one you'll use most",
+          "body": "Put all your rules in a file such as `style.css` (just rules, no <style> tag), then link it from the <head> of every page:\n\n`<link rel=\"stylesheet\" href=\"style.css\">`\n\n`rel=\"stylesheet\"` says what the file is for, and `href` is the path to it. Ten pages can share one file, so changing one colour updates the whole site. The browser also saves (caches) the file, so later pages load faster."
+        },
+        {
+          "kind": "compare",
+          "heading": "Two files working together",
+          "left": { "label": "style.css", "code": "body {\n  font-family: system-ui;\n  background: #fff8ec;\n}\n\nh1 {\n  color: #0f7f6b;\n}", "note": "Only CSS rules. No <style> tag, no HTML." },
+          "right": { "label": "index.html", "code": "<!DOCTYPE html>\n<html>\n<head>\n  <title>Asha's Bakery</title>\n  <link rel=\"stylesheet\" href=\"style.css\">\n</head>\n<body>\n  <h1>Fresh bread</h1>\n</body>\n</html>", "note": "The <link> in the head pulls the styles in." }
+        },
+        {
+          "kind": "example",
+          "heading": "Internal CSS: a <style> block in the page",
+          "html": "<!DOCTYPE html>\n<html>\n<head>\n  <style>\n    body { font-family: system-ui; }\n    h1 { color: #7c5cff; }\n    p { color: #555; }\n  </style>\n</head>\n<body>\n  <h1>Ravi's Notes</h1>\n  <p>Only this page gets these styles.</p>\n</body>\n</html>",
+          "explain": "The rules sit inside <style> in the head. Handy for a single page, a quick test, or styles truly unique to one page.",
+          "notes": [
+            { "line": 4, "text": "<style> goes inside <head>" },
+            { "line": 6, "text": "Normal CSS rules inside" }
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "Inline style: right on the element",
+          "html": "<p>A normal paragraph.</p>\n<p style=\"color: #c2410c; font-weight: bold;\">\n  Meera's paragraph, styled inline.\n</p>\n<p>Another normal one.</p>",
+          "explain": "The style attribute holds declarations only, no selector and no braces. It affects just that one element.",
+          "notes": [
+            { "line": 2, "text": "Declarations go inside style=\"...\"" }
+          ]
+        },
+        {
+          "kind": "table",
+          "heading": "Which one when?",
+          "columns": ["Way", "Where it goes", "Reaches", "Use it for"],
+          "rows": [
+            ["External", "a .css file, linked with <link>", "every page that links it", "almost everything"],
+            ["Internal", "<style> in the <head>", "one page", "one-page demos, quick experiments"],
+            ["Inline", "style=\"...\" on a tag", "one element", "rare one-offs, or styles set by JavaScript"]
+          ]
+        },
+        {
+          "kind": "note",
+          "tone": "warn",
+          "text": "Inline styles are hard to find, impossible to reuse, and they beat almost every other rule. If you catch yourself copying the same style=\"...\" onto five elements, it's time for a class in your style sheet."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "Inline styling everything is like ironing each shirt in the shop while the customer waits. External CSS is the laundry service: drop it off once, everything comes back neat."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "/* style.css */\n<style>\n  h1 { color: teal; }\n</style>",
+          "right": "/* style.css */\nh1 { color: teal; }",
+          "why": "A .css file holds only CSS. The <style> tag is HTML and breaks the first rule."
+        },
+        {
+          "wrong": "<link href=\"style.css\">",
+          "right": "<link rel=\"stylesheet\" href=\"style.css\">",
+          "why": "Without rel=\"stylesheet\" the browser doesn't know the file is CSS and won't apply it."
+        },
+        {
+          "wrong": "<p style=\"p { color: red; }\">Hi</p>",
+          "right": "<p style=\"color: red;\">Hi</p>",
+          "why": "Inline styles already know their element, so they take declarations only: no selector, no braces."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Which line links an external style sheet?",
+          "options": ["<style src=\"style.css\">", "<link rel=\"stylesheet\" href=\"style.css\">", "<css>style.css</css>", "<script href=\"style.css\">"],
+          "answer": 1,
+          "explain": "<link> with rel=\"stylesheet\" and an href, placed in the head."
+        },
+        {
+          "question": "Where does an internal <style> block normally go?",
+          "options": ["Inside <head>", "At the very end of the file, after </html>", "Inside each <p>", "In a separate .css file"],
+          "answer": 0,
+          "explain": "Internal styles go in the head, so the browser knows the styles before it draws the page."
+        },
+        {
+          "question": "Your site has 12 pages that should look the same. Best choice?",
+          "options": ["Inline styles on every element", "A <style> block copied into each page", "One external style sheet linked from every page", "No CSS"],
+          "answer": 2,
+          "explain": "One file, one place to change, and the browser caches it."
+        }
+      ],
+      "tryIt": {
+        "task": "Move the inline styles into the <style> block as a class called .tip, then use class=\"tip\" on both paragraphs.",
+        "html": "<!DOCTYPE html>\n<html>\n<head>\n  <style>\n    body { font-family: system-ui; }\n  </style>\n</head>\n<body>\n  <p style=\"color: #0f7f6b; font-weight: bold;\">Drink water.</p>\n  <p style=\"color: #0f7f6b; font-weight: bold;\">Sleep early.</p>\n</body>\n</html>"
+      },
+      "remember": "External for the site, internal for one page, inline for one element (and rarely).",
+      "related": ["css-multiple-style-sheets", "css-syntax", "css-selectors-basics"]
+    },
+    {
+      "id": "css-multiple-style-sheets",
+      "title": "Multiple style sheets and who wins",
+      "covers": ["Multiple Style Sheets"],
+      "level": "beginner",
+      "minutes": 7,
+      "intro": "A page can pull CSS from several places at once: two linked files, a <style> block and some inline styles. When they set the same property on the same element, CSS follows a simple order to decide which one wins.",
+      "analogy": {
+        "icon": "🍛",
+        "title": "Instructions for the cook",
+        "text": "Mum says \"make the curry mild\". Later Dad says \"make it spicy\". Then Kabir, holding his own plate, says \"extra spicy on mine\". The cook listens to the latest, closest instruction. CSS works the same: later rules beat earlier ones, and inline styles on the element itself beat both."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "Last one wins (when they're equally specific)",
+          "html": "<div class='w'><div class='s s1'><b>1. base.css</b><code>h1 { color: gray; }</code></div><div class='ar'>▼ overridden by</div><div class='s s2'><b>2. theme.css</b><code>h1 { color: teal; }</code></div><div class='ar'>▼ overridden by</div><div class='s s3'><b>3. &lt;style&gt; in head</b><code>h1 { color: purple; }</code></div><div class='ar'>▼ overridden by</div><div class='s s4'><b>4. inline</b><code>style=\"color: crimson\"</code></div><div class='res'>Result: <span>crimson heading</span></div></div>",
+          "css": "body{margin:0;font:13px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.w{display:flex;flex-direction:column;align-items:center;gap:3px}.s{display:flex;gap:12px;align-items:center;justify-content:space-between;width:330px;background:#fff;border-radius:10px;padding:7px 12px;border-left:6px solid}.s code{font:12px ui-monospace,monospace;color:#444}.s1{border-color:#999}.s2{border-color:#22c3a6}.s3{border-color:#7c5cff}.s4{border-color:#dc143c}.ar{font-size:11px;color:#ffb547;font-weight:700}.res{margin-top:8px;font-weight:700}.res span{color:#dc143c}",
+          "caption": "Rules read top to bottom. For the same selector, the later one wins; inline beats all of them.",
+          "height": 290
+        },
+        {
+          "kind": "steps",
+          "heading": "The order the browser reads things",
+          "items": [
+            { "label": "Browser defaults", "detail": "Built-in styles: h1 is big and bold, links are blue." },
+            { "label": "Your style sheets, in the order they appear", "detail": "<link> files and <style> blocks, top of the head to bottom." },
+            { "label": "Inline styles", "detail": "style=\"...\" on the element itself." },
+            { "label": "Same property set twice? The later, closer one wins", "detail": "Unless one selector is more specific, like an id beating a tag." }
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "Three sources, one heading",
+          "html": "<style>\n  h1 { color: gray; font-family: system-ui; }\n</style>\n<style>\n  h1 { color: teal; }\n</style>\n\n<h1>Asha's Garden</h1>\n<h1 style=\"color: crimson;\">Ravi's Garden</h1>",
+          "explain": "Both headings get system-ui from the first block (nobody overrode it). The second block's teal beats gray. Ravi's heading has inline crimson, which beats both.",
+          "notes": [
+            { "line": 2, "text": "gray, plus a font" },
+            { "line": 5, "text": "later: teal wins over gray" },
+            { "line": 9, "text": "inline: crimson wins over all" }
+          ]
+        },
+        {
+          "kind": "text",
+          "heading": "Only clashing properties are replaced",
+          "body": "Winning doesn't mean the other rule is thrown away completely. Only the properties that clash are replaced. In the example, the first block set both `color` and `font-family`. The second only changed `color`, so the font from the first block still applies.\n\nThat's why big sites often have a `base.css` for general styles and a `theme.css` linked after it that changes just the colours."
+        },
+        {
+          "kind": "compare",
+          "heading": "Link order matters",
+          "left": { "label": "Theme first (theme gets lost)", "code": "<link rel=\"stylesheet\" href=\"theme.css\">\n<link rel=\"stylesheet\" href=\"base.css\">", "note": "base.css comes later, so it overwrites the theme's colours." },
+          "right": { "label": "Base first, theme after", "code": "<link rel=\"stylesheet\" href=\"base.css\">\n<link rel=\"stylesheet\" href=\"theme.css\">", "note": "The theme loads last and its changes win." }
+        },
+        {
+          "kind": "note",
+          "tone": "tip",
+          "text": "\"Later wins\" only decides between rules that are equally specific. A rule using #id beats a plain h1 rule even if it comes first. You'll meet the full specificity rules in their own topic."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "CSS is like a group chat about dinner plans: everybody posts, and the plan is whatever the last sensible message said."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "<head>\n  <link rel=\"stylesheet\" href=\"my-changes.css\">\n  <link rel=\"stylesheet\" href=\"library.css\">\n</head>",
+          "right": "<head>\n  <link rel=\"stylesheet\" href=\"library.css\">\n  <link rel=\"stylesheet\" href=\"my-changes.css\">\n</head>",
+          "why": "Your overrides must come after the sheet they override, or the library quietly undoes them."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Two style sheets both set `p { color: ... }`. Which colour shows?",
+          "options": ["The one from the sheet linked first", "The one from the sheet linked last", "A mix of both", "Neither, they cancel out"],
+          "answer": 1,
+          "explain": "For equally specific rules, the one the browser reads last wins."
+        },
+        {
+          "question": "What colour is the paragraph?",
+          "code": "<style>\n  p { color: blue; }\n</style>\n<p style=\"color: green;\">Hi</p>\n<style>\n  p { color: red; }\n</style>",
+          "options": ["blue", "red", "green", "black"],
+          "answer": 2,
+          "explain": "Inline style on the element beats rules from style sheets, even ones that come later."
+        }
+      ],
+      "tryIt": {
+        "task": "The heading should end up purple, but it's teal. Without deleting anything, reorder the two <style> blocks so purple wins. Then make the second heading orange with an inline style.",
+        "html": "<style>\n  h1 { color: #7c5cff; font-family: system-ui; }\n</style>\n<style>\n  h1 { color: #22c3a6; }\n</style>\n\n<h1>Meera's Diary</h1>\n<h1>Arjun's Diary</h1>"
+      },
+      "remember": "Defaults, then your sheets in order, then inline: for the same selector, the last word wins.",
+      "related": ["css-add-css", "css-selectors-basics"]
+    }
+  ]
+}

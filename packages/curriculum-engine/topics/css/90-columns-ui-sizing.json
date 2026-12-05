@@ -1,0 +1,330 @@
+{
+  "subject": "css",
+  "id": "css-advanced-columns-ui",
+  "title": "CSS Columns, User Interface and Box Sizing",
+  "order": 90,
+  "blurb": "Newspaper columns, friendly controls the user can resize and colour, and boxes that measure the way you think.",
+  "topics": [
+    {
+      "id": "css-multiple-columns",
+      "title": "Multiple columns: text like a newspaper",
+      "covers": ["CSS Multiple Columns", "Multiple Column Rules"],
+      "level": "intermediate",
+      "minutes": 9,
+      "intro": "Multi-column layout flows text into side-by-side columns, like a newspaper. You say how many columns (or how wide each should be), and the browser fills the first column, then continues in the next. You can add gaps, a dividing line between columns, and headings that span across all of them.",
+      "analogy": {
+        "icon": "📰",
+        "title": "The morning newspaper",
+        "text": "A newspaper story doesn't run across the whole page in one long line; your eyes would get lost. It's poured into narrow columns: read down one, hop to the top of the next. CSS columns pour your text the same way, and the thin line between columns is the column rule."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "Text flows down, then across",
+          "html": "<div class='paper'><div class='head'>column-span: all heading</div><div class='cols'><div class='col'><i></i><i></i><i></i><i></i><i class='s'></i><span class='n'>1 ↓</span></div><div class='rule'></div><div class='col'><i></i><i></i><i></i><i></i><i class='s'></i><span class='n'>2 ↓</span></div><div class='rule'></div><div class='col'><i></i><i></i><i class='s'></i><span class='n'>3 ↓</span></div></div><div class='labels'><span>column-gap</span><span>column-rule</span></div></div>",
+          "css": "body{margin:0;font:13px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.paper{background:#fff;border-radius:14px;padding:14px 18px;box-shadow:0 6px 18px #7c5cff22;width:420px}.head{background:#ece6ff;color:#5a3fd6;font-weight:700;padding:6px 10px;border-radius:8px;margin-bottom:10px}.cols{display:flex;gap:10px}.col{flex:1;display:flex;flex-direction:column;gap:7px;position:relative}.col i{height:8px;background:#d6dcf0;border-radius:4px}.col i.s{width:60%}.n{color:#129b84;font-weight:700;margin-top:4px}.rule{width:0;border-left:2px dashed #ffb547}.labels{display:flex;justify-content:center;gap:30px;margin-top:8px;font:600 11px ui-monospace,monospace;color:#c27a00}",
+          "caption": "You only write the text once; the browser decides where each column breaks.",
+          "height": 230
+        },
+        {
+          "kind": "example",
+          "heading": "Three columns in one line",
+          "html": "<article class='news'>\n  <h2>Drona School wins the science fair!</h2>\n  <p>Meera and Kabir built a solar-powered fan that kept the whole classroom cool during the hottest week of the year. The judges loved how simple and cheap it was.</p>\n  <p>The fan uses an old phone charger panel and a tiny motor. Everyone in class helped test it, and Ravi kept a log of the temperatures every hour.</p>\n</article>",
+          "css": "body { padding: 16px; font: 14px/1.5 Georgia, serif; }\n.news {\n  column-count: 3;\n  column-gap: 28px;\n}\nh2 { margin-top: 0; font-family: system-ui; }\np { margin-top: 0; }",
+          "explain": "column-count: 3 splits the article into three columns. The heading and both paragraphs flow through them in order, top to bottom, then on to the next column.",
+          "notes": [
+            { "line": 1, "text": "the whole article becomes columns" }
+          ]
+        },
+        {
+          "kind": "text",
+          "heading": "count or width?",
+          "body": "`column-count: 3` always makes three columns, even on a tiny phone, where they become very thin.\n\n`column-width: 180px` says \"each column should be about 180px\". The browser fits as many as it can: three on a laptop, one on a phone. No media query needed!\n\n`columns: 180px 3` is the shorthand: about 180px wide, but never more than three."
+        },
+        {
+          "kind": "example",
+          "heading": "Column rules and a heading that spans",
+          "html": "<article class='news'>\n  <h2>Weekend weather ☀️🌧️</h2>\n  <p>Saturday starts sunny and warm, perfect for cricket in the park. Bring water and a cap, Arjun!</p>\n  <p>By Sunday afternoon clouds roll in from the sea. Expect light rain after four, so plan the picnic early.</p>\n  <p>Next week looks cooler, with a gentle breeze. Great weather for flying kites on the terrace.</p>\n</article>",
+          "css": "body { padding: 16px; font: 14px/1.5 system-ui; }\n.news {\n  column-width: 150px;\n  column-gap: 30px;\n  column-rule: 2px dotted #7c5cff;\n}\nh2 {\n  column-span: all;\n  margin: 0 0 10px; padding: 8px 12px;\n  background: #ece6ff; border-radius: 10px; color: #4b2fc4;\n}\np { margin: 0 0 10px; break-inside: avoid; }",
+          "explain": "column-rule draws a line in the middle of each gap, written just like a border. column-span: all lets the heading stretch across every column. break-inside: avoid stops a paragraph being split between two columns. Drag the preview narrower and watch the columns drop."
+        },
+        {
+          "kind": "table",
+          "heading": "Column properties",
+          "columns": ["Property", "Example", "What it does"],
+          "rows": [
+            ["column-count", "3", "exactly this many columns"],
+            ["column-width", "180px", "ideal width; the browser picks how many fit"],
+            ["columns", "180px 3", "shorthand for width and count"],
+            ["column-gap", "30px", "space between columns"],
+            ["column-rule", "2px dotted #7c5cff", "line in the gap (width style colour)"],
+            ["column-rule-style / -width / -color", "dashed / 1px / teal", "the rule's parts one by one"],
+            ["column-span", "all", "element stretches across all columns"],
+            ["break-inside", "avoid", "keep this element in one column"]
+          ]
+        },
+        {
+          "kind": "note",
+          "tone": "tip",
+          "text": "Columns are great for text and for a masonry-style photo wall (put images in a column container). For page layout like sidebars, use Flexbox or Grid instead."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "Newspapers use narrow columns because eyes read best at about 45 to 75 characters per line. Longer than that and you lose your place when jumping back to the start, like losing your seat at the cinema."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": ".news { column-rule: 2px solid gray; }\n/* no line appears */",
+          "right": ".news {\n  column-count: 2;\n  column-rule: 2px solid gray;\n}",
+          "why": "A rule is drawn between columns. With only one column there's no gap to draw in. Set a column-count or column-width first."
+        },
+        {
+          "wrong": "@media (max-width: 600px) { .news { column-count: 1; } }\n.news { column-count: 3; }",
+          "right": ".news { column-width: 180px; }",
+          "why": "column-width adapts to the screen by itself, so you don't need media queries to drop columns on phones."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Which property draws a line between columns?",
+          "options": ["column-border", "column-rule", "column-line", "column-gap"],
+          "answer": 1,
+          "explain": "column-rule takes width, style and colour, like a border, and sits in the middle of the gap."
+        },
+        {
+          "question": "How do you make a heading stretch across all columns?",
+          "options": ["column-span: all", "width: 100%", "column-count: 1", "break-inside: avoid"],
+          "answer": 0,
+          "explain": "column-span: all lets one element cut across the whole multi-column container."
+        },
+        {
+          "question": "You want columns about 200px wide, as many as fit. Which line?",
+          "options": ["column-count: 200px", "column-width: 200px", "column-gap: 200px", "width: 200px"],
+          "answer": 1,
+          "explain": "column-width sets an ideal width; the browser decides how many columns fit."
+        }
+      ],
+      "tryIt": {
+        "task": "Split the story into columns about 160px wide, add a dashed teal column rule, and make the title span all columns.",
+        "html": "<article class='story'>\n  <h2>The Lost Cricket Ball</h2>\n  <p>Priya hit the ball so hard it flew over the wall, past the mango tree, and straight into Mrs Rao's garden.</p>\n  <p>Nobody wanted to knock. Finally Kabir went, and Mrs Rao came out smiling, holding the ball and a plate of laddoos.</p>\n</article>",
+        "css": "body { padding: 16px; font: 15px/1.6 Georgia, serif; }\n.story {\n\n}\nh2 { margin-top: 0; font-family: system-ui; }"
+      },
+      "remember": "column-count or column-width pours text into columns; column-rule draws the line, column-span lets headings cross.",
+      "related": ["css-user-interface", "css-media-queries"]
+    },
+    {
+      "id": "css-user-interface",
+      "title": "User interface: resize, cursor, accent-color and more",
+      "covers": ["CSS User Interface"],
+      "level": "intermediate",
+      "minutes": 9,
+      "intro": "A few CSS properties are all about how people interact with the page: letting them resize a box, choosing the mouse cursor, colouring checkboxes to match your theme, styling the text caret and deciding whether text can be selected. Small touches, but they make a site feel polished and friendly.",
+      "analogy": {
+        "icon": "🎛️",
+        "title": "Adjusting the driver's seat",
+        "text": "A good car lets the driver slide the seat, tilt the mirror and pick the dashboard colour. Nothing about the engine changes, but it suddenly feels like your car. UI properties are those knobs and levers for your page."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "Small properties, big friendliness",
+          "html": "<div class='grid'><div class='c'><div class='rs'>drag ⇲</div><b>resize</b></div><div class='c'><div class='cur'>👆</div><b>cursor</b></div><div class='c'><div class='chk'><span class='box'>✓</span><span class='dotr'></span></div><b>accent-color</b></div><div class='c'><div class='car'>Hi Asha<span class='bar'></span></div><b>caret-color</b></div><div class='c'><div class='sel'><span class='hl'>select</span> me</div><b>user-select</b></div><div class='c'><div class='off'>focus</div><b>outline-offset</b></div></div>",
+          "css": "body{margin:0;font:13px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.grid{display:grid;grid-template-columns:repeat(3,130px);gap:14px}.c{background:#fff;border-radius:12px;padding:12px;display:flex;flex-direction:column;align-items:center;gap:8px;box-shadow:0 4px 12px #7c5cff1a}b{font:700 12px ui-monospace,monospace;color:#5a3fd6}.rs{width:80px;height:34px;border:2px solid #22c3a6;border-radius:6px;display:flex;align-items:flex-end;justify-content:flex-end;padding:2px 4px;color:#129b84;font-size:11px}.cur{font-size:26px}.chk{display:flex;gap:10px;align-items:center}.box{width:20px;height:20px;border-radius:5px;background:#ff6b8b;color:#fff;display:grid;place-items:center;font-weight:800;font-size:13px}.dotr{width:18px;height:18px;border-radius:50%;border:5px solid #ff6b8b;box-sizing:border-box}.car{border:2px solid #ddd;border-radius:6px;padding:4px 8px;display:flex;align-items:center}.bar{width:2px;height:16px;background:#ffb547;margin-left:2px}.hl{background:#c9bdff}.off{padding:4px 10px;border-radius:6px;background:#ece6ff;outline:2px solid #7c5cff;outline-offset:4px}",
+          "caption": "None of these change your layout. They change how the page feels to use.",
+          "height": 240
+        },
+        {
+          "kind": "example",
+          "heading": "Let the user resize a box",
+          "html": "<textarea class='notes'>Drag my corner to make me bigger ⇲</textarea>\n<div class='panel'>I'm a div, but I can resize too.</div>",
+          "css": "body { padding: 16px; font: 15px system-ui; }\n.notes {\n  width: 260px; height: 70px; padding: 10px;\n  font: inherit; border: 2px solid #c9bdff; border-radius: 10px;\n  resize: vertical;\n}\n.panel {\n  width: 200px; height: 60px; margin-top: 12px; padding: 10px;\n  background: #e7fbf6; border-radius: 10px;\n  resize: both;\n  overflow: auto;\n}",
+          "explain": "Textareas can be resized by default; resize: vertical stops users making them so wide they break your layout. Any other element can be resizable too, but it needs overflow set to something other than visible.",
+          "notes": [
+            { "line": 1, "text": "only up and down" },
+            { "line": 2, "text": "both directions (needs overflow)" }
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "Theme your form controls with accent-color and caret-color",
+          "html": "<label><input type='checkbox' checked> Send me homework reminders</label>\n<label><input type='radio' name='t' checked> Morning batch</label>\n<input type='range' value='70'>\n<input class='name' placeholder='Type your name...'>",
+          "css": "body {\n  display: flex; flex-direction: column; gap: 10px;\n  padding: 16px; font: 15px system-ui;\n  accent-color: #ff6b8b;\n}\n.name {\n  padding: 10px; font: inherit; width: 220px;\n  border: 2px solid #ddd; border-radius: 10px;\n  caret-color: #7c5cff;\n}\n.name:focus { outline: 3px solid #7c5cff; outline-offset: 3px; }",
+          "explain": "One line, accent-color, recolours checkboxes, radio buttons and sliders to your theme pink. caret-color colours the blinking typing line. outline-offset pushes the focus ring away from the box so it looks neat."
+        },
+        {
+          "kind": "example",
+          "heading": "Cursors and user-select",
+          "html": "<div class='row'>\n  <span style='cursor: pointer'>pointer 👆</span>\n  <span style='cursor: help'>help ❓</span>\n  <span style='cursor: grab'>grab ✊</span>\n  <span style='cursor: not-allowed'>not-allowed 🚫</span>\n  <span style='cursor: zoom-in'>zoom-in 🔍</span>\n</div>\n<p class='code'>Copy this code: DRONA-2026</p>\n<button class='no-sel'>Double-click me, I won't highlight</button>",
+          "css": "body { padding: 16px; font: 15px system-ui; }\n.row { display: flex; flex-wrap: wrap; gap: 8px; }\n.row span {\n  padding: 8px 12px; border-radius: 10px; background: #f3efff;\n}\n.code {\n  user-select: all;\n  padding: 10px; background: #fff7e6; border-radius: 10px;\n}\n.no-sel { user-select: none; padding: 10px 16px; font: inherit; }",
+          "explain": "Hover each chip to see a different cursor. Click the coupon line once and user-select: all highlights the whole thing, ready to copy. The button uses user-select: none so double-clicking doesn't paint it blue."
+        },
+        {
+          "kind": "table",
+          "heading": "UI properties at a glance",
+          "columns": ["Property", "Values", "Use it for"],
+          "rows": [
+            ["resize", "none, both, horizontal, vertical", "let users drag-resize a box (needs overflow)"],
+            ["cursor", "pointer, help, grab, not-allowed, text, wait...", "hint what will happen on click"],
+            ["accent-color", "any colour", "theme checkboxes, radios, ranges, progress"],
+            ["caret-color", "any colour", "the blinking text cursor"],
+            ["user-select", "auto, none, all, text", "control text selection"],
+            ["outline-offset", "4px", "space between a focus outline and the box"],
+            ["appearance", "none, auto", "remove the browser's built-in control look"],
+            ["pointer-events", "none, auto", "let clicks pass through an element"]
+          ]
+        },
+        {
+          "kind": "note",
+          "tone": "warn",
+          "text": "Don't remove focus outlines with `outline: none` unless you add your own visible focus style. Keyboard users rely on it to see where they are."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "`cursor: wait` shows a spinner, but it doesn't actually make anything faster. Use it only while something really is loading, or people will just stare at it and sigh."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": ".panel { resize: both; }\n/* nothing to drag */",
+          "right": ".panel { resize: both; overflow: auto; }",
+          "why": "resize only works when overflow is not visible. Set overflow: auto (or hidden)."
+        },
+        {
+          "wrong": "button { user-select: none; }\np { user-select: none; } /* the whole article */",
+          "right": "button { user-select: none; }",
+          "why": "Blocking selection on normal text annoys readers who want to copy a quote or an address. Use it only on controls."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Which one line recolours checkboxes and radio buttons to your theme?",
+          "options": ["color: pink", "accent-color: pink", "checkbox-color: pink", "caret-color: pink"],
+          "answer": 1,
+          "explain": "accent-color themes the browser's built-in controls."
+        },
+        {
+          "question": "Your resizable div shows no drag handle. What's missing?",
+          "options": ["cursor: grab", "overflow other than visible", "display: block", "user-select: all"],
+          "answer": 1,
+          "explain": "resize needs overflow: auto, hidden or scroll to work."
+        }
+      ],
+      "tryIt": {
+        "task": "Theme the form in teal with accent-color, give the text box a purple caret, make the notes box resize only vertically, and give the button cursor: pointer.",
+        "html": "<label><input type='checkbox' checked> I finished my homework</label>\n<input class='name' placeholder='Your name'>\n<textarea class='notes'>Notes...</textarea>\n<button>Submit</button>",
+        "css": "body {\n  display: flex; flex-direction: column; gap: 10px; align-items: flex-start;\n  padding: 16px; font: 15px system-ui;\n}\n.name, .notes { padding: 8px; font: inherit; border-radius: 8px; border: 2px solid #ddd; }\nbutton { padding: 8px 16px; font: inherit; }"
+      },
+      "remember": "resize, cursor, accent-color, caret-color and user-select: small knobs that make a page feel friendly.",
+      "related": ["css-box-sizing-border-box", "css-buttons"]
+    },
+    {
+      "id": "css-box-sizing-border-box",
+      "title": "box-sizing: boxes that measure like you think",
+      "covers": ["CSS Box Sizing"],
+      "level": "beginner",
+      "minutes": 8,
+      "day": 7,
+      "intro": "By default, when you say a box is 200px wide, CSS adds padding and border on top, so it ends up wider. `box-sizing: border-box` changes the rule: 200px means 200px for everything, and the padding fits inside. Almost every modern site switches it on for every element.",
+      "analogy": {
+        "icon": "🧳",
+        "title": "Airline luggage size limits",
+        "text": "The airline says your bag must be 55 cm. They measure the outside, wheels and handles included, not just the space inside. border-box measures like the airline: the outside size is fixed, and padding squeezes the inside. content-box measures only the inside, so the bag secretly grows."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "Same width: 200px, two very different boxes",
+          "html": "<div class='wrap'><div class='col'><b class='t1'>content-box (default)</b><div class='box cb'>content 200px</div><div class='ruler r1'>200 + 2×20 padding + 2×5 border = <b>250px</b></div></div><div class='col'><b class='t2'>border-box</b><div class='box bb'>content 150px</div><div class='ruler r2'>everything fits in <b>200px</b></div></div></div>",
+          "css": "body{margin:0;font:13px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.wrap{display:flex;gap:30px;align-items:flex-start}.col{display:flex;flex-direction:column;gap:8px}.t1{color:#d6336c}.t2{color:#129b84}.box{width:200px;padding:20px;border:5px solid;background:#fff;text-align:center;font-weight:600;background-clip:content-box}.cb{box-sizing:content-box;border-color:#ff6b8b;background-color:#ffe1e8;box-shadow:inset 0 0 0 20px #fff4f6}.bb{box-sizing:border-box;border-color:#22c3a6;background-color:#d8f6ef;box-shadow:inset 0 0 0 20px #f0fcf9}.ruler{font-size:12px;color:#555;padding-top:4px;border-top:2px solid}.r1{width:250px;border-color:#ff6b8b}.r2{width:200px;border-color:#22c3a6}",
+          "caption": "With content-box, padding and border are added on the outside. With border-box, they eat into the inside instead.",
+          "height": 220
+        },
+        {
+          "kind": "example",
+          "heading": "See the difference live",
+          "html": "<div class='box content'>content-box</div>\n<div class='box border'>border-box</div>",
+          "css": "body { padding: 16px; font: 600 15px system-ui; }\n.box {\n  width: 220px;\n  padding: 20px;\n  border: 6px solid;\n  margin-bottom: 12px;\n  border-radius: 10px;\n}\n.content { box-sizing: content-box; border-color: #ff6b8b; background: #ffe1e8; }\n.border  { box-sizing: border-box;  border-color: #22c3a6; background: #d8f6ef; }",
+          "explain": "Both say width: 220px. The pink one is really 272px wide (220 + 40 padding + 12 border). The teal one is exactly 220px. Same CSS, different maths.",
+          "notes": [
+            { "line": 1, "text": "ends up 272px wide" },
+            { "line": 2, "text": "exactly 220px wide" }
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "Why it matters: two 50% boxes side by side",
+          "html": "<div class='row bad'>\n  <div class='half'>Asha</div><div class='half'>Ravi</div>\n</div>\n<div class='row good'>\n  <div class='half'>Asha</div><div class='half'>Ravi</div>\n</div>",
+          "css": "body { padding: 16px; font: 600 15px system-ui; }\n.row { width: 320px; margin-bottom: 14px; display: flex; flex-wrap: wrap; }\n.half {\n  width: 50%; padding: 14px;\n  border: 3px solid white; border-radius: 10px;\n  color: white;\n}\n.bad .half  { box-sizing: content-box; background: #ff6b8b; }\n.good .half { box-sizing: border-box;  background: #22c3a6; }",
+          "explain": "50% + 50% should fit. But with content-box, padding and border are added on top, so each half is more than half and the second box wraps onto a new line. With border-box they sit side by side perfectly."
+        },
+        {
+          "kind": "compare",
+          "heading": "The rule almost every site starts with",
+          "left": { "label": "Default (content-box)", "code": "/* nothing set */\n.card { width: 300px; padding: 20px; }\n/* real width: 340px */", "note": "You must do sums every time you add padding or a border." },
+          "right": { "label": "The reset", "code": "*, *::before, *::after {\n  box-sizing: border-box;\n}\n.card { width: 300px; padding: 20px; }\n/* real width: 300px */", "note": "Put it at the top of your CSS. Every box now measures the outside, including ::before and ::after." }
+        },
+        {
+          "kind": "table",
+          "heading": "The two values",
+          "columns": ["Value", "width means", "Padding and border"],
+          "rows": [
+            ["content-box (default)", "only the content area", "added on the outside: the box grows"],
+            ["border-box", "content + padding + border", "squeezed inside: the box stays the size you set"]
+          ]
+        },
+        {
+          "kind": "note",
+          "tone": "tip",
+          "text": "Margin is never included in either value. It's the space outside the box, like the gap between two parked cars, not part of the car."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "Old Internet Explorer accidentally measured boxes the border-box way, and everyone called it a bug. Years later, developers decided IE had a point and added box-sizing so they could choose that behaviour on purpose."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "input { width: 100%; padding: 12px; }\n/* pokes out of the form */",
+          "right": "*, *::before, *::after { box-sizing: border-box; }\ninput { width: 100%; padding: 12px; }",
+          "why": "With content-box, 100% plus padding is wider than the parent. border-box keeps it at exactly 100%."
+        },
+        {
+          "wrong": "* { box-sizing: border-box; }",
+          "right": "*, *::before, *::after { box-sizing: border-box; }",
+          "why": "The star doesn't select pseudo-elements. Add ::before and ::after so decorative shapes measure the same way."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "A box has `width: 200px; padding: 10px; border: 5px solid;` and the default box-sizing. How wide is it really?",
+          "options": ["200px", "215px", "230px", "250px"],
+          "answer": 2,
+          "explain": "200 + 10 + 10 (padding both sides) + 5 + 5 (border both sides) = 230px."
+        },
+        {
+          "question": "Same box, but with `box-sizing: border-box`. How wide now?",
+          "options": ["170px", "200px", "230px", "It depends on margin"],
+          "answer": 1,
+          "explain": "border-box keeps the outside at 200px; the content shrinks to 170px to make room."
+        },
+        {
+          "question": "Is margin included in border-box sizing?",
+          "options": ["Yes, always", "No, never", "Only on the left", "Only with display: flex"],
+          "answer": 1,
+          "explain": "Margin is outside the border, so neither box-sizing value includes it."
+        }
+      ],
+      "tryIt": {
+        "task": "The two cards should sit side by side but one wraps. Add the box-sizing reset at the top and watch them line up.",
+        "html": "<div class='row'>\n  <div class='card'>Meera 🌸</div>\n  <div class='card'>Arjun 🏏</div>\n</div>",
+        "css": "body { padding: 16px; font: 600 16px system-ui; }\n.row { width: 340px; display: flex; flex-wrap: wrap; }\n.card {\n  width: 50%;\n  padding: 16px;\n  border: 4px solid white;\n  border-radius: 12px;\n  background: #7c5cff;\n  color: white;\n}"
+      },
+      "remember": "border-box: the width you write is the width you get, padding and border included.",
+      "related": ["css-user-interface", "css-multiple-columns"]
+    }
+  ]
+}

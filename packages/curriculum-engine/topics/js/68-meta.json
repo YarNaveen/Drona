@@ -1,0 +1,331 @@
+{
+  "subject": "js",
+  "id": "js-meta",
+  "title": "JS Meta",
+  "order": 68,
+  "blurb": "Code that looks at, and changes, how other code behaves: Reflect and Proxy.",
+  "topics": [
+    {
+      "id": "js-meta-intro",
+      "title": "Meta programming and Reflect",
+      "covers": [
+        "Meta Programming",
+        "Meta Reflect"
+      ],
+      "level": "advanced",
+      "minutes": 10,
+      "intro": "Meta programming means writing code that works on code: it inspects objects, lists their keys, reads and sets properties by name, or changes what normal operations do. `Reflect` is a built-in toolbox that does the basic object operations (get, set, has, delete, list keys) as plain functions.",
+      "analogy": {
+        "icon": "🎭",
+        "title": "The director, not the actor",
+        "text": "Normal code is an actor saying lines on stage. Meta code is the director: it doesn't perform the scene, it decides how scenes are performed, who enters, and what happens if someone forgets a line."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "Everyday syntax and its Reflect twin",
+          "html": "<div class='t'><div class='r h'><span>You write</span><span></span><span>Reflect does the same</span></div><div class='r'><code>obj.name</code><b>⇄</b><code>Reflect.get(obj, 'name')</code></div><div class='r'><code>obj.name = 'Ravi'</code><b>⇄</b><code>Reflect.set(obj, 'name', 'Ravi')</code></div><div class='r'><code>'name' in obj</code><b>⇄</b><code>Reflect.has(obj, 'name')</code></div><div class='r'><code>delete obj.name</code><b>⇄</b><code>Reflect.deleteProperty(obj, 'name')</code></div><div class='r'><code>Object.keys(obj) + symbols</code><b>⇄</b><code>Reflect.ownKeys(obj)</code></div></div>",
+          "css": "body{margin:0;font:14px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff;color:#2a2440}.t{display:flex;flex-direction:column;gap:6px;background:#fff;padding:14px;border-radius:14px;border:2px solid #e8e2ff}.r{display:grid;grid-template-columns:200px 30px 270px;align-items:center}.h span{font-size:12px;font-weight:700;color:#7c5cff}code{font:12px ui-monospace,monospace;padding:6px 8px;border-radius:8px;background:#e8f0ff}.r code:last-child{background:#d9f7ef}b{text-align:center;color:#ffb547}",
+          "caption": "Every operator you use on objects has a matching Reflect function.",
+          "height": 250
+        },
+        {
+          "kind": "text",
+          "heading": "What counts as meta programming?",
+          "body": "You already do a little of it. `Object.keys(user)` asks an object about itself. `user[field]` reads a property whose name is only known at runtime. `typeof x` checks what kind of thing a value is.\n\nJavaScript has three big meta tools:\n\n1. Introspection: looking at objects (`Object.keys`, `Reflect.ownKeys`, `typeof`).\n2. Reflect: doing object operations as function calls.\n3. Proxy: catching operations and changing what they do (next topic).\n\nYou won't need these every day. Frameworks like Vue use them to notice when your data changes and redraw the page."
+        },
+        {
+          "kind": "example",
+          "heading": "Reflect in action",
+          "js": "const student = { name: 'Meera', marks: 88 };\n\nconsole.log(Reflect.get(student, 'name'));      // Meera\nReflect.set(student, 'marks', 95);\nconsole.log(student.marks);                     // 95\n\nconsole.log(Reflect.has(student, 'age'));       // false\nconsole.log(Reflect.ownKeys(student));          // ['name', 'marks']\n\n// set returns true or false instead of failing silently\nObject.freeze(student);\nconsole.log(Reflect.set(student, 'marks', 10)); // false\nconsole.log(student.marks);                     // still 95",
+          "explain": "Reflect.set reports whether it worked. With student.marks = 10 on a frozen object you would get no message at all (outside strict mode).",
+          "notes": [
+            {
+              "line": 11,
+              "text": "A frozen object refuses changes"
+            },
+            {
+              "line": 12,
+              "text": "Reflect tells you it failed: false"
+            }
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "Build a form from any object",
+          "html": "<div id=\"form\"></div>\n<button id=\"show\">Show object</button>",
+          "css": "body { font-family: system-ui; padding: 10px; }\nbutton { font: inherit; padding: 6px 14px; border-radius: 8px; border: 0; background: #7c5cff; color: white; cursor: pointer; margin: 4px 4px 4px 0; }\nlabel { display: block; margin: 6px 0; }\ninput { margin-left: 8px; padding: 4px; }",
+          "js": "const profile = { name: 'Kabir', city: 'Jaipur', age: 14 };\nconst form = document.getElementById('form');\n\n// Look at the object and make one input per key\nfor (const key of Reflect.ownKeys(profile)) {\n  const label = document.createElement('label');\n  label.textContent = key;\n  const input = document.createElement('input');\n  input.value = Reflect.get(profile, key);\n  input.oninput = () => Reflect.set(profile, key, input.value);\n  label.append(input);\n  form.append(label);\n}\n\ndocument.getElementById('show').onclick = () => console.log(profile);",
+          "explain": "The code never mentions name, city or age. It asks the object what keys it has and builds the form from that. Add a key to profile and a new input appears. That is meta programming in a nutshell."
+        },
+        {
+          "kind": "table",
+          "heading": "The Reflect toolbox",
+          "columns": [
+            "Method",
+            "Same as",
+            "Returns"
+          ],
+          "rows": [
+            [
+              "Reflect.get(o, k)",
+              "o[k]",
+              "the value"
+            ],
+            [
+              "Reflect.set(o, k, v)",
+              "o[k] = v",
+              "true / false"
+            ],
+            [
+              "Reflect.has(o, k)",
+              "k in o",
+              "true / false"
+            ],
+            [
+              "Reflect.deleteProperty(o, k)",
+              "delete o[k]",
+              "true / false"
+            ],
+            [
+              "Reflect.ownKeys(o)",
+              "all own keys, symbols too",
+              "array"
+            ],
+            [
+              "Reflect.defineProperty(o, k, d)",
+              "Object.defineProperty",
+              "true / false"
+            ],
+            [
+              "Reflect.apply(fn, this, args)",
+              "fn.apply(this, args)",
+              "the result"
+            ],
+            [
+              "Reflect.construct(C, args)",
+              "new C(...args)",
+              "the new object"
+            ]
+          ]
+        },
+        {
+          "kind": "note",
+          "tone": "tip",
+          "text": "Reflect shines inside a Proxy: after your trap does its extra work, Reflect.get or Reflect.set performs the normal behaviour for you. You'll see that pairing in the next topic."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "Reflect is not a class. You never write new Reflect(). It's just a box of functions, like Math."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "const r = new Reflect();",
+          "right": "Reflect.get(obj, 'name');",
+          "why": "Reflect is a plain object full of static functions, like Math. Calling new on it throws a TypeError."
+        },
+        {
+          "wrong": "Object.keys(obj); // expecting symbol keys too",
+          "right": "Reflect.ownKeys(obj);",
+          "why": "Object.keys skips symbol keys and non-enumerable keys. Reflect.ownKeys returns every own key."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "What does this log?",
+          "code": "const o = Object.freeze({ a: 1 });\nconsole.log(Reflect.set(o, 'a', 2));",
+          "options": [
+            "true",
+            "false",
+            "2",
+            "It throws an error"
+          ],
+          "answer": 1,
+          "explain": "The object is frozen, so the set fails. Reflect.set reports that by returning false."
+        },
+        {
+          "question": "Which one is meta programming?",
+          "options": [
+            "Adding two numbers",
+            "Looping over Object.keys(user) to build a form for any object",
+            "Changing a heading's text",
+            "Writing a for loop from 1 to 10"
+          ],
+          "answer": 1,
+          "explain": "The code inspects the object's own structure and works for any object. That's code working on code."
+        }
+      ],
+      "tryIt": {
+        "task": "Add a new key, school: \"KV Pune\", to profile and watch the form grow by itself. Then use Reflect.deleteProperty to remove age before the loop runs.",
+        "html": "<div id=\"form\"></div>\n<button id=\"show\">Show object</button>",
+        "css": "body { font-family: system-ui; padding: 10px; }\nbutton { font: inherit; padding: 6px 14px; border-radius: 8px; border: 0; background: #7c5cff; color: white; cursor: pointer; margin: 4px 4px 4px 0; }\nlabel { display: block; margin: 6px 0; }",
+        "js": "const profile = { name: 'Kabir', city: 'Jaipur', age: 14 };\nconst form = document.getElementById('form');\n\nfor (const key of Reflect.ownKeys(profile)) {\n  const label = document.createElement('label');\n  label.textContent = key + ' ';\n  const input = document.createElement('input');\n  input.value = Reflect.get(profile, key);\n  input.oninput = () => Reflect.set(profile, key, input.value);\n  label.append(input);\n  form.append(label);\n}\ndocument.getElementById('show').onclick = () => console.log(profile);"
+      },
+      "remember": "Meta programming is code about code; Reflect turns every object operator into a plain function.",
+      "related": [
+        "js-meta-proxy"
+      ]
+    },
+    {
+      "id": "js-meta-proxy",
+      "title": "Proxy: a guard in front of an object",
+      "covers": [
+        "Meta Proxy"
+      ],
+      "level": "advanced",
+      "minutes": 12,
+      "intro": "A Proxy wraps an object and lets you catch operations on it, like reading a property, setting one or deleting one. Each catcher is called a trap. You can check values, log changes, give defaults or even update the page automatically when data changes.",
+      "analogy": {
+        "icon": "💂",
+        "title": "The security guard at the society gate",
+        "text": "Visitors don't walk straight into Priya's flat. The guard at the gate stops each one, checks the name, writes it in the register, and then lets them through, or turns them away. The flat is the object, the guard is the proxy, and the guard's rules are the traps."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "Every operation passes the guard",
+          "html": "<div class='w'><div class='c'><code>user.age = 15</code><code>user.name</code><code>delete user.id</code></div><div class='arr'>▶</div><div class='p'><b>💂 Proxy</b><span class='tr'>set trap: is age a number?</span><span class='tr'>get trap: log the read</span><span class='tr'>deleteProperty trap: refuse</span></div><div class='arr'>▶</div><div class='o'><b>🏠 target object</b><code>{ name: 'Priya', age: 15, id: 7 }</code></div></div>",
+          "css": "body{margin:0;font:14px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff;color:#2a2440}.w{display:flex;align-items:center;gap:10px}.c{display:flex;flex-direction:column;gap:8px}code{font:12px ui-monospace,monospace;background:#e8f0ff;padding:6px 8px;border-radius:8px}.arr{color:#7c5cff;font-size:20px}.p{background:#fff4dc;border:2px solid #ffb547;border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;gap:6px}.tr{font-size:12px;background:#fff;padding:4px 8px;border-radius:8px}.o{background:#d9f7ef;border:2px solid #22c3a6;border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;gap:6px}.o code{background:#fff}",
+          "caption": "Your code talks to the proxy; the proxy decides what reaches the real object.",
+          "height": 230
+        },
+        {
+          "kind": "text",
+          "heading": "The shape of a Proxy",
+          "body": "`new Proxy(target, handler)` takes two things:\n\n- the target: the real object being guarded.\n- the handler: an object whose methods are traps, such as `get(target, key)` and `set(target, key, value)`.\n\nAny operation without a trap goes straight through to the target. Inside a trap you usually do your extra work and then call `Reflect.get` or `Reflect.set` to do the normal thing. A `set` trap must return true when it accepts the value."
+        },
+        {
+          "kind": "example",
+          "heading": "Validation: only sensible ages allowed",
+          "html": "<input id=\"age\" type=\"text\" value=\"15\">\n<button id=\"save\">Save age</button>\n<p id=\"msg\"></p>",
+          "css": "body { font-family: system-ui; padding: 10px; }\nbutton { font: inherit; padding: 6px 14px; border-radius: 8px; border: 0; background: #7c5cff; color: white; cursor: pointer; margin: 4px 4px 4px 0; }\ninput { padding: 5px; width: 80px; }",
+          "js": "const student = { name: 'Arjun', age: 14 };\n\nconst guarded = new Proxy(student, {\n  set(target, key, value) {\n    if (key === 'age' && !(Number.isInteger(value) && value > 0 && value < 120)) {\n      throw new Error('Age must be a whole number from 1 to 119');\n    }\n    return Reflect.set(target, key, value);\n  }\n});\n\nconst msg = document.getElementById('msg');\ndocument.getElementById('save').onclick = () => {\n  const value = Number(document.getElementById('age').value);\n  try {\n    guarded.age = value;\n    msg.textContent = '✅ Saved. Arjun is ' + student.age;\n  } catch (e) {\n    msg.textContent = '❌ ' + e.message;\n  }\n};",
+          "explain": "Try 15, then -3, then \"abc\". Every write to guarded.age passes the set trap first. Bad values never reach the real object.",
+          "notes": [
+            {
+              "line": 1,
+              "text": "Type an age, then press Save"
+            }
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "Reactive data: change the object, the page updates",
+          "html": "<h2>Score: <span id=\"score\">0</span></h2>\n<p>Wickets: <span id=\"wickets\">0</span></p>\n<button id=\"four\">Hit a four</button>\n<button id=\"out\">Wicket!</button>",
+          "css": "body { font-family: system-ui; padding: 10px; }\nbutton { font: inherit; padding: 6px 14px; border-radius: 8px; border: 0; background: #7c5cff; color: white; cursor: pointer; margin: 4px 4px 4px 0; }\nh2 { color: #7c5cff; }",
+          "js": "const match = new Proxy({ score: 0, wickets: 0 }, {\n  set(target, key, value) {\n    Reflect.set(target, key, value);\n    document.getElementById(key).textContent = value; // auto redraw\n    console.log(key, 'is now', value);\n    return true;\n  }\n});\n\ndocument.getElementById('four').onclick = () => match.score += 4;\ndocument.getElementById('out').onclick = () => match.wickets += 1;",
+          "explain": "The click handlers only change data. They never touch the page. The proxy notices each change and updates the screen. This is the idea behind reactive frameworks like Vue."
+        },
+        {
+          "kind": "example",
+          "heading": "Friendly defaults with a get trap",
+          "js": "const prices = { idli: 30, dosa: 50 };\n\nconst menu = new Proxy(prices, {\n  get(target, key) {\n    if (key in target) return Reflect.get(target, key);\n    return 'Sorry, ' + String(key) + ' is not on the menu';\n  }\n});\n\nconsole.log(menu.idli);   // 30\nconsole.log(menu.pizza);  // Sorry, pizza is not on the menu",
+          "explain": "Normally a missing key gives undefined. The get trap turns it into a helpful message instead."
+        },
+        {
+          "kind": "table",
+          "heading": "Common traps",
+          "columns": [
+            "Trap",
+            "Catches"
+          ],
+          "rows": [
+            [
+              "get(target, key)",
+              "reading: obj.key, obj[key]"
+            ],
+            [
+              "set(target, key, value)",
+              "writing: obj.key = value"
+            ],
+            [
+              "has(target, key)",
+              "'key' in obj"
+            ],
+            [
+              "deleteProperty(target, key)",
+              "delete obj.key"
+            ],
+            [
+              "ownKeys(target)",
+              "Object.keys(obj), for...in"
+            ],
+            [
+              "apply(target, this, args)",
+              "calling a function proxy"
+            ],
+            [
+              "construct(target, args)",
+              "new on a class proxy"
+            ]
+          ]
+        },
+        {
+          "kind": "note",
+          "tone": "warn",
+          "text": "Changes made directly on the target skip the guard. If you write student.age = -5 instead of guarded.age = -5, the trap never runs. Hand out only the proxy."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "set(target, key, value) {\n  target[key] = value;\n}",
+          "right": "set(target, key, value) {\n  return Reflect.set(target, key, value);\n}",
+          "why": "A set trap must return true to say \"accepted\". Returning nothing (undefined) counts as a refusal, and in strict mode that throws a TypeError."
+        },
+        {
+          "wrong": "get(target, key) {\n  console.log('read', key);\n  return this[key];\n}",
+          "right": "get(target, key) {\n  console.log('read', key);\n  return Reflect.get(target, key);\n}",
+          "why": "Inside a trap, this is the handler, not your object. Use target, or Reflect, to reach the real data."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "What does this log?",
+          "code": "const p = new Proxy({}, {\n  get() { return 42; }\n});\nconsole.log(p.anything);",
+          "options": [
+            "undefined",
+            "42",
+            "anything",
+            "An error"
+          ],
+          "answer": 1,
+          "explain": "The get trap catches every read and always returns 42, whatever the key."
+        },
+        {
+          "question": "Which code runs the set trap?",
+          "code": "const real = { a: 1 };\nconst p = new Proxy(real, { set(t, k, v) { console.log('trap'); return Reflect.set(t, k, v); } });",
+          "options": [
+            "real.a = 2",
+            "p.a = 2",
+            "Both",
+            "Neither"
+          ],
+          "answer": 1,
+          "explain": "Only operations on the proxy go through the traps. Writing to real directly skips them."
+        },
+        {
+          "question": "What is the handler in new Proxy(target, handler)?",
+          "options": [
+            "The object being protected",
+            "An object whose methods are the traps",
+            "A callback that runs once",
+            "A copy of the target"
+          ],
+          "answer": 1,
+          "explain": "The handler holds the trap functions such as get and set."
+        }
+      ],
+      "tryIt": {
+        "task": "Add a deleteProperty trap that refuses to delete name (return false and log a message). Then try delete guarded.name and delete guarded.city.",
+        "js": "const person = { name: 'Priya', city: 'Kochi' };\n\nconst guarded = new Proxy(person, {\n  get(target, key) {\n    console.log('reading', key);\n    return Reflect.get(target, key);\n  }\n});\n\nconsole.log(guarded.name);\ndelete guarded.city;\nconsole.log(person);"
+      },
+      "remember": "A Proxy is a guard at the gate: traps decide, Reflect lets the visitor through.",
+      "related": [
+        "js-meta-intro",
+        "js-dom-changing-html"
+      ]
+    }
+  ]
+}

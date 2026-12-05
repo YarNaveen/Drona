@@ -113,9 +113,76 @@
           }
         }
       }
+    },
+    "practice": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/practiceQuestion"
+      }
     }
   },
   "definitions": {
+    "practiceQuestion": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "question",
+        "options",
+        "answer",
+        "explain",
+        "level"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9-]+$"
+        },
+        "question": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 140
+        },
+        "code": {
+          "type": "string",
+          "minLength": 1
+        },
+        "options": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 4,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 70
+          }
+        },
+        "answer": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 3
+        },
+        "explain": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 220
+        },
+        "level": {
+          "enum": [
+            "easy",
+            "medium",
+            "hard"
+          ]
+        },
+        "ask": {
+          "enum": [
+            "recap",
+            "during"
+          ]
+        }
+      }
+    },
     "slide": {
       "type": "object",
       "additionalProperties": false,

@@ -33,13 +33,13 @@ export const WORKBENCH_TOUR: TourStop[] = [
   },
   {
     target: 'panel',
-    title: 'Mentor panel',
-    body: '“This line” explains the line your cursor is on in plain English. “Whole file” explains every line of the file. “Problems” lists every mistake, why it matters and exactly how to fix it. Click a problem and I fly to it.',
+    title: 'Panel',
+    body: 'Problems lists every mistake and how to fix it. Terminal is a practice command line with the same commands as VS Code on Windows: try ls, cat styles.css or code index.html. Debug Console shows what your JavaScript prints. Drona: This Line explains the line your cursor is on, and Whole File explains every line.',
   },
   {
     target: 'status',
     title: 'Status Bar',
-    body: 'Line and column of your cursor, the language of the file, and your progress in today’s class. In VS Code this bar also shows Git branch and errors.',
+    body: 'Your Git branch, errors and warnings, today’s step, the cursor’s line and column, and the file’s language, exactly where VS Code shows them. Go Live starts the preview.',
   },
   {
     target: 'preview',
@@ -49,7 +49,7 @@ export const WORKBENCH_TOUR: TourStop[] = [
   {
     target: 'mentor',
     title: 'Drona, your mentor',
-    body: 'Your current step and why professionals do it this way. I don’t stay here: I fly to whatever I’m explaining. When you finish a line I explain it, when you make a mistake I show you where and how to fix it, and when a step passes I move you on.',
+    body: 'Like the Chat view in VS Code: ask me anything in the box at the bottom. Above it: your current step and why professionals do it this way. I don’t stay here: I fly to whatever I’m explaining. When you finish a line I explain it, when you make a mistake I show you where and how to fix it, and when a step passes I move you on.',
   },
 ];
 

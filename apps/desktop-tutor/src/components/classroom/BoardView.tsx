@@ -6,7 +6,15 @@ import { Diagram } from './diagrams';
 export const BOARD_W = 1000;
 export const BOARD_H = 555;
 
-export function BoardView({ board, sentence }: { board: Board; sentence: number }) {
+/** For question boards: the student's pick, and how to make one. */
+interface Interactive {
+  code?: string;
+  picked?: number;
+  onPick?: (i: number) => void;
+  waiting?: boolean;
+}
+
+export function BoardView({ board, sentence, ...ask }: { board: Board; sentence: number } & Interactive) {
   return (
     <div className={`board-surface kind-${board.kind}`}>
       {board.kind === 'title' ? (
@@ -22,7 +30,7 @@ export function BoardView({ board, sentence }: { board: Board; sentence: number 
         <>
           <h2 className="b-heading chalk-write">{board.heading}</h2>
           <FitBody>
-            <BoardBody board={board} sentence={sentence} />
+            <BoardBody board={board} sentence={sentence} ask={ask} />
           </FitBody>
         </>
       )}
@@ -64,7 +72,7 @@ function previewDoc(src: string): string {
   return `<!doctype html><html><head><meta charset="utf-8"><style>body{margin:0;padding:14px;font:16px/1.5 system-ui,sans-serif;color:#1c1830;background:#fff}</style></head><body>${src}</body></html>`;
 }
 
-function BoardBody({ board, sentence }: { board: Exclude<Board, { kind: 'title' }>; sentence: number }) {
+function BoardBody({ board, sentence, ask = {} }: { board: Exclude<Board, { kind: 'title' }>; sentence: number; ask?: Interactive }) {
   switch (board.kind) {
     case 'bullets':
       return (
@@ -174,21 +182,81 @@ function BoardBody({ board, sentence }: { board: Exclude<Board, { kind: 'title' 
         </ol>
       );
     }
-    case 'quiz': {
-      const reveal = sentence >= 1;
+    case 'visual': {
+      // Magnify the drawing as much as the board allows (it was drawn ~600px wide).
+      const h = board.height ?? 220;
+      const zoom = Math.min(1.5, 350 / h);
       return (
-        <div className={`b-quiz ${reveal ? 'revealed' : ''}`}>
-          <p className="b-q">{board.question}</p>
-          <ol className="b-options">
-            {board.options.map((o, i) => (
-              <li key={o} className={reveal ? (i === board.answer ? 'right' : 'wrong') : ''} style={{ animationDelay: `${0.3 + i * 0.25}s` }}>
-                <span>{String.fromCharCode(65 + i)}</span>
-                <code>{o}</code>
-                {reveal && i === board.answer && <b aria-label="correct"> ✓</b>}
-              </li>
+        <div className="b-visual">
+          {/* Pictures are drawn for a ~600px frame; show them magnified so the class can read them. */}
+          <div className="b-visual-frame" style={{ width: 600 * zoom, height: h * zoom }}>
+            <iframe style={{ width: 600, height: h, transform: `scale(${zoom})` }} title={board.heading} sandbox="" srcDoc={`<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;height:100%;overflow:hidden;font-family:system-ui,sans-serif;background:#fff}</style>${board.css ? `<style>${board.css}</style>` : ''}</head><body>${board.html}</body></html>`} />
+          </div>
+          {board.caption && <p className="b-caption">{board.caption}</p>}
+        </div>
+      );
+    }
+    case 'table': {
+      // The row Drona is reading lights up (sentence 0 is the introduction).
+      const on = sentence - 1;
+      return (
+        <table className="b-table">
+          <thead>
+            <tr>
+              {board.columns.map((c) => (
+                <th key={c}>{c}</th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {board.rows.map((r, i) => (
+              <tr key={i} className={i === on ? 'on' : ''} style={{ animationDelay: `${0.3 + i * 0.2}s` }}>
+                {r.map((cell, j) => (
+                  <td key={j}>{j === 0 ? <code>{cell}</code> : cell}</td>
+                ))}
+              </tr>
             ))}
+          </tbody>
+        </table>
+      );
+    }
+    case 'quiz': {
+      const answered = ask.picked !== undefined;
+      // Interactive boards reveal when the student answers; others when Drona says so.
+      const reveal = ask.onPick ? answered : sentence >= 1;
+      const canPick = !!ask.onPick && !answered;
+      return (
+        <div className={`b-quiz ${reveal ? 'revealed' : ''} ${canPick ? 'pickable' : ''} ${ask.waiting ? 'waiting' : ''}`}>
+          <p className="b-q">{board.question}</p>
+          {ask.code && <pre className="b-q-code">{ask.code}</pre>}
+          <ol className="b-options">
+            {board.options.map((o, i) => {
+              const state = reveal ? (i === board.answer ? 'right' : i === ask.picked ? 'picked-wrong' : 'wrong') : '';
+              return (
+                <li key={o} className={state} style={{ animationDelay: `${0.3 + i * 0.25}s` }}>
+                  {canPick ? (
+                    <button
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        ask.onPick!(i);
+                      }}
+                    >
+                      <span>{String.fromCharCode(65 + i)}</span>
+                      <code>{o}</code>
+                    </button>
+                  ) : (
+                    <>
+                      <span>{String.fromCharCode(65 + i)}</span>
+                      <code>{o}</code>
+                      {reveal && i === board.answer && <b aria-label="correct"> ✓</b>}
+                      {reveal && i === ask.picked && i !== board.answer && <b aria-label="your answer"> ✗</b>}
+                    </>
+                  )}
+                </li>
+              );
+            })}
           </ol>
-          <p className="b-explain">{reveal ? board.explain : 'Think about it… 🤔'}</p>
+          <p className="b-explain">{reveal ? board.explain : canPick ? (ask.waiting ? 'Your turn! Tap an answer. 👆' : 'Listen to the question… 🤔') : 'Think about it… 🤔'}</p>
         </div>
       );
     }

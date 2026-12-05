@@ -1,0 +1,324 @@
+{
+  "subject": "js",
+  "id": "js-objects-advanced",
+  "title": "JS Objects: Going Deeper",
+  "order": 11,
+  "blurb": "Smart properties, locked objects and the hidden family tree every object has.",
+  "topics": [
+    {
+      "id": "js-getters-setters",
+      "title": "Getters and setters: smart properties",
+      "covers": ["Object Get / Set"],
+      "level": "intermediate",
+      "minutes": 9,
+      "intro": "A getter is a property that runs a little function when you read it. A setter runs a function when you assign to it. From outside they look like plain properties, but inside they can calculate, tidy up or check values before storing them.",
+      "analogy": {
+        "icon": "🧑‍💼",
+        "title": "A receptionist at the front desk",
+        "text": "You don't walk into the office and grab files yourself. You ask the receptionist. Ask for \"the full name\" and she joins first and last name for you (a getter). Hand her a new phone number and she checks it has 10 digits before filing it (a setter). You just talk to the desk; the work happens behind it."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "Reading and writing go through a desk",
+          "html": "<div class='row'><div class='you'>you read<br><code>p.fullName</code></div><div class='ar'>▶</div><div class='desk g'>get fullName()<small>joins first + last</small></div><div class='ar'>▶</div><div class='res'>'Asha Rao'</div></div><div class='row'><div class='you'>you write<br><code>p.age = -5</code></div><div class='ar'>▶</div><div class='desk s'>set age(v)<small>checks v &gt;= 0</small></div><div class='ar'>▶</div><div class='res bad'>rejected</div></div>",
+          "css": "body{margin:0;font:14px system-ui;display:grid;place-items:center;align-content:center;gap:16px;height:100vh;background:#faf8ff}.row{display:flex;align-items:center;gap:10px}.you{background:#fff;border:2px solid #ccc;border-radius:10px;padding:8px 10px;text-align:center;font-size:12px;width:110px}.you code{font:600 12px ui-monospace,monospace}.ar{color:#7c5cff;font-size:18px}.desk{border-radius:12px;padding:10px 12px;font:700 13px ui-monospace,monospace;display:flex;flex-direction:column;gap:4px;text-align:center;width:130px}.desk small{font:12px system-ui}.g{background:#d9f7f0;border:2px solid #22c3a6}.s{background:#ffe7a8;border:2px solid #ffb547}.res{background:#e8f0ff;border-radius:10px;padding:8px 12px;font:13px ui-monospace,monospace}.bad{background:#ffd9e1}",
+          "caption": "Getters run on read, setters run on write. The outside code never sees the functions.",
+          "height": 240
+        },
+        {
+          "kind": "example",
+          "heading": "A getter that calculates",
+          "js": "const person = {\n  first: 'Asha',\n  last: 'Rao',\n  get fullName() {\n    return this.first + ' ' + this.last;\n  }\n};\n\nconsole.log(person.fullName);\nperson.last = 'Iyer';\nconsole.log(person.fullName);",
+          "explain": "Prints Asha Rao, then Asha Iyer. Notice: person.fullName, no brackets. The getter recalculates every time, so it's always up to date.",
+          "notes": [
+            { "line": 4, "text": "get + a name makes a getter" },
+            { "line": 9, "text": "Read like a property, no ()" }
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "A setter that checks",
+          "js": "const student = {\n  _age: 14,\n  get age() {\n    return this._age;\n  },\n  set age(value) {\n    if (value < 0) {\n      console.log('Age cannot be negative!');\n      return;\n    }\n    this._age = value;\n  }\n};\n\nstudent.age = 15;\nconsole.log(student.age);\nstudent.age = -3;\nconsole.log(student.age);",
+          "explain": "Prints 15, then Age cannot be negative!, then 15 again. The real value lives in _age; the setter guards the door.",
+          "notes": [
+            { "line": 2, "text": "_age: the real storage (underscore = private by habit)" },
+            { "line": 6, "text": "set runs when you assign" },
+            { "line": 15, "text": "Looks like plain assignment" }
+          ]
+        },
+        {
+          "kind": "compare",
+          "heading": "Method or getter?",
+          "left": {
+            "label": "A method",
+            "code": "const box = {\n  w: 4, h: 5,\n  area() { return this.w * this.h; }\n};\nbox.area(); // 20",
+            "note": "Needs brackets. Feels like an action."
+          },
+          "right": {
+            "label": "A getter",
+            "code": "const box = {\n  w: 4, h: 5,\n  get area() { return this.w * this.h; }\n};\nbox.area; // 20",
+            "note": "No brackets. Feels like a fact about the box."
+          }
+        },
+        {
+          "kind": "note",
+          "tone": "warn",
+          "text": "Never store the value under the same name as the setter. `set age(v) { this.age = v; }` calls the setter again, which calls it again... forever, until JavaScript throws \"Maximum call stack size exceeded\". Use a different name like _age."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "Getters are a bit like a magic shop sign that always shows the current time. Nobody repaints it; it just works it out whenever you look."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "console.log(person.fullName());",
+          "right": "console.log(person.fullName);",
+          "why": "A getter is read like a property. Adding () tries to call the returned string, which throws \"is not a function\"."
+        },
+        {
+          "wrong": "set age(v) { this.age = v; }",
+          "right": "set age(v) { this._age = v; }",
+          "why": "Assigning to this.age inside the age setter calls the setter again, endlessly."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "What prints?",
+          "code": "const c = {\n  r: 2,\n  get d() { return this.r * 2; }\n};\nc.r = 5;\nconsole.log(c.d);",
+          "options": ["4", "10", "undefined", "An error"],
+          "answer": 1,
+          "explain": "The getter runs when you read c.d, using the current r, which is 5. 5 * 2 = 10."
+        },
+        {
+          "question": "When does a setter run?",
+          "options": ["When the object is created", "When you read the property", "When you assign a value to the property", "Never, unless you call it with ()"],
+          "answer": 2,
+          "explain": "obj.prop = value triggers the setter, with value as its argument."
+        }
+      ],
+      "tryIt": {
+        "task": "Add a getter called total that adds up the three marks, and a setter for maths that refuses anything above 100.",
+        "js": "const report = {\n  _maths: 80,\n  science: 90,\n  english: 75\n  // add get total() and get/set maths here\n};\n\nconsole.log(report);"
+      },
+      "remember": "get runs when you read, set runs when you write; outside, they look like ordinary properties.",
+      "related": ["js-object-methods", "js-object-management", "js-classes"]
+    },
+    {
+      "id": "js-object-management",
+      "title": "Managing and protecting objects",
+      "covers": ["Object Management", "Object Protection"],
+      "level": "intermediate",
+      "minutes": 12,
+      "intro": "JavaScript gives you a toolbox, all on the built-in Object, for copying, merging and fine-tuning objects. It also lets you lock them: freeze stops every change, seal stops adding or removing, and preventExtensions only stops adding. Locks protect settings and data you don't want changed by accident.",
+      "analogy": {
+        "icon": "🔒",
+        "title": "Three ways to lock a cupboard",
+        "text": "preventExtensions: no new shelves, but you can rearrange or throw things out. seal: no new shelves and nothing thrown out, but you can swap what's on a shelf. freeze: glass doors, locked. Look, don't touch."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "Three levels of lock",
+          "html": "<table><tr><th></th><th>add new</th><th>delete</th><th>change value</th></tr><tr><td class='n'>normal object</td><td class='y'>✔</td><td class='y'>✔</td><td class='y'>✔</td></tr><tr><td class='n'>preventExtensions</td><td class='x'>✘</td><td class='y'>✔</td><td class='y'>✔</td></tr><tr><td class='n'>seal</td><td class='x'>✘</td><td class='x'>✘</td><td class='y'>✔</td></tr><tr><td class='n'>freeze 🔒</td><td class='x'>✘</td><td class='x'>✘</td><td class='x'>✘</td></tr></table>",
+          "css": "body{margin:0;font:14px system-ui;display:grid;place-items:center;height:100vh;background:#f4fbf9}table{border-collapse:separate;border-spacing:6px;background:#fff;border-radius:14px;padding:8px;box-shadow:0 4px 14px #0001}th{font-size:12px;color:#555;padding:4px 8px}td{text-align:center;padding:8px 14px;border-radius:8px;font-weight:700}.n{text-align:left;font:600 13px ui-monospace,monospace;background:#f3efff;color:#5a3fd6}.y{background:#d9f7f0;color:#129b84}.x{background:#ffd9e1;color:#d63c5e}",
+          "caption": "Each step down locks one more kind of change.",
+          "height": 240
+        },
+        {
+          "kind": "example",
+          "heading": "Copy and merge",
+          "js": "const defaults = { theme: 'light', size: 14 };\nconst mine = { size: 18 };\n\nconst settings = Object.assign({}, defaults, mine);\nconst same = { ...defaults, ...mine };\n\nconsole.log(settings);\nconsole.log(same);\nconsole.log(Object.entries(settings));",
+          "explain": "Prints { theme: 'light', size: 18 } twice, then [ [ 'theme', 'light' ], [ 'size', 18 ] ]. Later objects win when keys clash. The spread ... version is the modern favourite.",
+          "notes": [
+            { "line": 4, "text": "Copy defaults, then mine, into a new {}" },
+            { "line": 5, "text": "Spread does the same thing" }
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "Freeze, seal and preventExtensions",
+          "js": "const rules = Object.freeze({ maxPlayers: 11 });\nrules.maxPlayers = 15;\nrules.umpire = 'Kabir';\nconsole.log(rules);\n\nconst bag = Object.seal({ books: 3 });\nbag.books = 5;\nbag.pens = 2;\ndelete bag.books;\nconsole.log(bag);\n\nconst box = Object.preventExtensions({ toys: 1 });\nbox.games = 4;\ndelete box.toys;\nconsole.log(box);\nconsole.log(Object.isFrozen(rules), Object.isSealed(bag));",
+          "explain": "Prints { maxPlayers: 11 } (nothing changed), { books: 5 } (value changed, nothing added or deleted), {} (toys deleted, games not added), then true true. Blocked changes are silently ignored here; in strict mode they throw a TypeError instead.",
+          "notes": [
+            { "line": 1, "text": "freeze: no changes at all" },
+            { "line": 7, "text": "seal still allows changing values" },
+            { "line": 14, "text": "preventExtensions still allows delete" }
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "Fine-tune one property with defineProperty",
+          "js": "const account = { owner: 'Priya' };\n\nObject.defineProperty(account, 'id', {\n  value: 'AC-101',\n  writable: false,\n  enumerable: false\n});\n\naccount.id = 'HACKED';\nconsole.log(account.id);\nconsole.log(Object.keys(account));\nconsole.log(Object.getOwnPropertyNames(account));",
+          "explain": "Prints AC-101 (the change was ignored), then [ 'owner' ] (id is hidden from keys and loops), then [ 'owner', 'id' ]. defineProperty lets you choose, per property, whether it can be changed, listed or deleted.",
+          "notes": [
+            { "line": 5, "text": "writable: false means read-only" },
+            { "line": 6, "text": "enumerable: false hides it from loops" }
+          ]
+        },
+        {
+          "kind": "table",
+          "heading": "The Object toolbox",
+          "columns": ["Method", "What it does"],
+          "rows": [
+            ["Object.keys / values / entries(o)", "arrays of keys, values, [key, value] pairs"],
+            ["Object.fromEntries(pairs)", "builds an object from [key, value] pairs"],
+            ["Object.assign(target, ...src)", "copies properties into target"],
+            ["Object.defineProperty(o, key, desc)", "adds or tunes one property"],
+            ["Object.getOwnPropertyDescriptor(o, key)", "shows a property's settings"],
+            ["Object.getOwnPropertyNames(o)", "all own keys, even hidden ones"],
+            ["Object.preventExtensions / seal / freeze(o)", "lock an object"],
+            ["Object.isExtensible / isSealed / isFrozen(o)", "check the lock"]
+          ]
+        },
+        {
+          "kind": "note",
+          "tone": "warn",
+          "text": "freeze is shallow. `Object.freeze({ team: { captain: 'Asha' } })` locks the outer object, but team.captain can still be changed, because the inner object isn't frozen. Freeze inner objects too if you need a deep lock."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "Object.freeze is the JavaScript version of a mother's \"Don't touch the guests' sweets\". It works on the object. On the kids, results vary."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "const config = { api: '/v1' };\nconfig.api = '/v2'; // I thought const prevents this",
+          "right": "const config = Object.freeze({ api: '/v1' });",
+          "why": "const only stops you replacing the whole object. To stop changes to its properties, freeze it."
+        },
+        {
+          "wrong": "const copy = original;\ncopy.size = 20;",
+          "right": "const copy = { ...original };\ncopy.size = 20;",
+          "why": "= doesn't copy an object, it gives a second name to the same object. Changing copy changes original too."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "After Object.seal(obj), which still works?",
+          "options": ["Adding a new property", "Deleting a property", "Changing an existing property's value", "Nothing"],
+          "answer": 2,
+          "explain": "seal blocks adding and deleting, but existing values can still be changed."
+        },
+        {
+          "question": "What prints?",
+          "code": "const a = { x: 1 };\nconst b = { ...a, x: 2, y: 3 };\nconsole.log(a.x, b.x);",
+          "options": ["1 2", "2 2", "1 1", "2 3"],
+          "answer": 0,
+          "explain": "Spread makes a new object, so a is untouched. In b, the later x: 2 wins."
+        }
+      ],
+      "tryIt": {
+        "task": "Freeze the game settings, then try to change lives and add a new key. Print the object to prove nothing changed. Then print Object.isFrozen(game).",
+        "js": "const game = { lives: 3, level: 1 };\n\n// freeze it here\n\ngame.lives = 99;\ngame.cheat = true;\nconsole.log(game);"
+      },
+      "remember": "Copy with { ...obj }; lock with preventExtensions, seal or freeze, from loosest to tightest.",
+      "related": ["js-objects-intro", "js-getters-setters", "js-strict-mode"]
+    },
+    {
+      "id": "js-prototypes",
+      "title": "Prototypes: the family tree behind every object",
+      "covers": ["Object Prototypes"],
+      "level": "advanced",
+      "minutes": 12,
+      "intro": "Every object has a hidden link to another object called its prototype. When you ask for a property the object doesn't have, JavaScript follows that link and looks there, then that object's prototype, and so on. This is how fifty students can share one greet method without fifty copies of it.",
+      "analogy": {
+        "icon": "👨‍👩‍👧",
+        "title": "Ask your parents, then grandparents",
+        "text": "Kabir doesn't know the recipe for Grandma's laddoo. So he asks his mother. She doesn't know either, so she asks Grandma, who does. Kabir gets the recipe without owning a copy. Objects work the same way: if they don't have a property, they ask up the family line."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "The prototype chain",
+          "html": "<div class='chain'><div class='b o'><b>asha</b><span>name: 'Asha'</span></div><div class='ar'>▲ not here? ask my prototype</div><div class='b p'><b>Student.prototype</b><span>greet() { ... }</span></div><div class='ar'>▲ not here? ask again</div><div class='b r'><b>Object.prototype</b><span>toString(), hasOwnProperty()</span></div><div class='ar'>▲</div><div class='b n'>null (end of the line: undefined)</div></div>",
+          "css": "body{margin:0;font:14px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.chain{display:flex;flex-direction:column-reverse;align-items:center;gap:4px}.b{border-radius:12px;padding:8px 14px;display:flex;gap:10px;align-items:center;font:13px ui-monospace,monospace;min-width:280px;justify-content:space-between}.b b{font-weight:700}.o{background:#d9f7f0;border:2px solid #22c3a6}.p{background:#f3efff;border:2px solid #7c5cff}.r{background:#ffe7a8;border:2px solid #ffb547}.n{background:#eee;color:#777;justify-content:center}.ar{font-size:12px;color:#ff6b8b;font-weight:600}",
+          "caption": "Reading asha.greet: not on asha, found on Student.prototype. asha.toString is found two levels up.",
+          "height": 300
+        },
+        {
+          "kind": "example",
+          "heading": "Share one method through the prototype",
+          "js": "function Student(name) {\n  this.name = name;\n}\n\nStudent.prototype.greet = function () {\n  console.log('Namaste, I am ' + this.name);\n};\n\nconst asha = new Student('Asha');\nconst ravi = new Student('Ravi');\n\nasha.greet();\nravi.greet();\nconsole.log(asha.greet === ravi.greet);\nconsole.log(asha.hasOwnProperty('greet'));",
+          "explain": "Prints Namaste, I am Asha, Namaste, I am Ravi, then true (both use the very same function), then false (greet lives on the prototype, not on asha herself).",
+          "notes": [
+            { "line": 5, "text": "Put shared methods on the prototype" },
+            { "line": 14, "text": "One function, shared by all" },
+            { "line": 15, "text": "Not asha's own property" }
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "Peek at the chain",
+          "js": "const arr = [1, 2, 3];\n\nconsole.log(Object.getPrototypeOf(arr) === Array.prototype);\nconsole.log(typeof arr.map);\nconsole.log(arr.hasOwnProperty('map'));\n\nconst pet = { sound: 'Woof' };\nconst puppy = Object.create(pet);\npuppy.name = 'Moti';\nconsole.log(puppy.name, puppy.sound);",
+          "explain": "Prints true, function, false, then Moti Woof. Arrays get map from Array.prototype. Object.create makes a new object whose prototype is the one you pass, so puppy borrows sound from pet.",
+          "notes": [
+            { "line": 3, "text": "Every array's prototype is Array.prototype" },
+            { "line": 8, "text": "Object.create: pick the prototype yourself" }
+          ]
+        },
+        {
+          "kind": "steps",
+          "heading": "How JavaScript finds puppy.sound",
+          "items": [
+            { "label": "Look on puppy itself", "detail": "puppy has name only. Not found." },
+            { "label": "Follow the link to pet", "detail": "pet has sound: 'Woof'. Found! Return it." },
+            { "label": "If still missing, keep climbing", "detail": "Next is Object.prototype, then null." },
+            { "label": "Reached null", "detail": "Give up and return undefined." }
+          ]
+        },
+        {
+          "kind": "note",
+          "tone": "tip",
+          "text": "Classes (class Student { greet() {} }) put methods on the prototype for you. Prototypes are what classes are made of underneath, which is why understanding them makes inheritance far less mysterious."
+        },
+        {
+          "kind": "note",
+          "tone": "warn",
+          "text": "Don't add your own methods to built-in prototypes like Array.prototype or String.prototype. Every array everywhere suddenly has your method, and it may clash with a future version of JavaScript."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "Even {} is not alone. A brand-new empty object already knows toString and hasOwnProperty, inherited from Object.prototype. Born with a family fortune."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "function Student(name) {\n  this.name = name;\n  this.greet = function () { };\n}",
+          "right": "function Student(name) { this.name = name; }\nStudent.prototype.greet = function () { };",
+          "why": "Inside the constructor, every student gets its own copy of greet. On the prototype, all students share one."
+        },
+        {
+          "wrong": "Array.prototype.last = function () { return this[this.length - 1]; };",
+          "right": "function last(arr) { return arr[arr.length - 1]; }",
+          "why": "Changing built-in prototypes affects all code on the page. Write a normal helper function instead."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "What prints?",
+          "code": "const base = { legs: 4 };\nconst cat = Object.create(base);\nconsole.log(cat.legs, cat.hasOwnProperty('legs'));",
+          "options": ["4 true", "4 false", "undefined false", "An error"],
+          "answer": 1,
+          "explain": "cat finds legs on its prototype, base. It isn't cat's own property, so hasOwnProperty is false."
+        },
+        {
+          "question": "Where does JavaScript stop looking when a property is never found?",
+          "options": ["At the object itself", "At Object.prototype, whose prototype is null, so it returns undefined", "It keeps looking forever", "It throws a ReferenceError"],
+          "answer": 1,
+          "explain": "The chain ends at null. Missing properties give undefined, not an error."
+        }
+      ],
+      "tryIt": {
+        "task": "Add a describe method to Car.prototype that prints the brand and colour. Make two cars and call describe on both. Check they share the same function.",
+        "js": "function Car(brand, colour) {\n  this.brand = brand;\n  this.colour = colour;\n}\n\n// Car.prototype.describe = ...\n\nconst c1 = new Car('Maruti', 'red');\nconsole.log(c1);"
+      },
+      "remember": "Missing property? JavaScript asks the prototype, then its prototype, up to null.",
+      "related": ["js-object-constructors", "js-classes", "js-class-inheritance"]
+    }
+  ]
+}

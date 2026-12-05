@@ -1,0 +1,523 @@
+{
+  "subject": "js",
+  "id": "js-loops-chapter",
+  "title": "JS Loops",
+  "order": 5,
+  "blurb": "Repeat work without copy-pasting: for loops, while loops, and how to stop or skip.",
+  "topics": [
+    {
+      "id": "js-loops",
+      "title": "Loops and the for loop",
+      "covers": [
+        "JS Loops",
+        "JS Loop for"
+      ],
+      "level": "beginner",
+      "minutes": 11,
+      "day": 20,
+      "intro": "A loop runs the same block of code again and again, so you don't have to copy-paste it. The for loop is the classic: you say where to start, when to keep going, and how to step forward. Print 1 to 100, go through every item in a list, draw ten stars: that's a loop's job.",
+      "analogy": {
+        "icon": "🏃",
+        "title": "Laps around the school ground",
+        "text": "The PT teacher says: \"Start at lap 1. Keep running while you've done fewer than 5. After each lap, add one to your count.\" That sentence is a for loop: a start, a check, and a step."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "The three parts of a for loop",
+          "html": "<div class='w'><div class='code'><span class='k'>for</span> (<span class='a'>let i = 1</span>; <span class='b'>i &lt;= 3</span>; <span class='c'>i++</span>) { <span class='d'>...</span> }</div><div class='parts'><div class='p a'><b>1 start</b><i>runs once</i></div><div class='p b'><b>2 check</b><i>before every lap</i></div><div class='p c'><b>4 step</b><i>after every lap</i></div><div class='p d'><b>3 body</b><i>the work</i></div></div><div class='track'><span>i=1 ✔</span>▶<span>i=2 ✔</span>▶<span>i=3 ✔</span>▶<span class='stop'>i=4 ✖ stop</span></div></div>",
+          "css": "body{margin:0;font:14px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff;color:#2a2340}.w{display:flex;flex-direction:column;align-items:center;gap:14px}.code{font:600 20px ui-monospace,monospace;background:#fff;padding:12px 18px;border-radius:12px;border:2px solid #e4ddff}.k{color:#7c5cff}.code .a{color:#e0466a}.code .b{color:#c07a00}.code .c{color:#129b84}.code .d{color:#7c5cff}.parts{display:flex;gap:8px}.p{border-radius:10px;padding:6px 10px;color:#fff;display:flex;flex-direction:column;align-items:center}.p i{font-size:11px;font-style:normal;opacity:.9}.parts .a{background:#ff6b8b}.parts .b{background:#ffb547}.parts .c{background:#22c3a6}.parts .d{background:#7c5cff}.track{display:flex;gap:8px;align-items:center;color:#7c5cff;font:12px ui-monospace,monospace}.track span{background:#d8f7f0;color:#0f6f5f;padding:4px 8px;border-radius:999px}.track .stop{background:#ffe1e8;color:#e0466a}",
+          "caption": "Start once, then: check ▶ body ▶ step ▶ check... until the check is false.",
+          "height": 240
+        },
+        {
+          "kind": "example",
+          "heading": "Count from 1 to 5",
+          "js": "for (let i = 1; i <= 5; i++) {\n  console.log('Lap', i);\n}\nconsole.log('Finished!');",
+          "explain": "Prints Lap 1, Lap 2, Lap 3, Lap 4, Lap 5, then Finished!. When i becomes 6, i <= 5 is false and the loop stops.",
+          "notes": [
+            {
+              "line": 1,
+              "text": "start; check; step"
+            },
+            {
+              "line": 2,
+              "text": "The body runs once per lap"
+            },
+            {
+              "line": 4,
+              "text": "Runs after the loop ends"
+            }
+          ]
+        },
+        {
+          "kind": "steps",
+          "heading": "What happens, step by step",
+          "items": [
+            {
+              "label": "Start: let i = 1",
+              "detail": "Runs once, before anything else."
+            },
+            {
+              "label": "Check: is i <= 5?",
+              "detail": "If false, the loop is over. Jump past it."
+            },
+            {
+              "label": "Body: run the code inside { }",
+              "detail": "Uses the current value of i."
+            },
+            {
+              "label": "Step: i++",
+              "detail": "i goes up by one. Then back to the check."
+            }
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "Loop through a list",
+          "js": "const friends = ['Asha', 'Ravi', 'Meera'];\n\nfor (let i = 0; i < friends.length; i++) {\n  console.log(i + ':', 'Hi', friends[i]);\n}\n\nfor (const name of friends) {\n  console.log(name.toUpperCase());\n}",
+          "explain": "The first loop counts positions from 0 (lists start counting at 0) and prints 0: Hi Asha, 1: Hi Ravi, 2: Hi Meera. The for...of loop hands you each item directly: ASHA, RAVI, MEERA.",
+          "notes": [
+            {
+              "line": 3,
+              "text": "Start at 0, stop before length"
+            },
+            {
+              "line": 7,
+              "text": "for...of: no counter needed"
+            }
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "Adding things up",
+          "js": "const prices = [40, 15, 60];\nlet total = 0;\n\nfor (const p of prices) {\n  total += p;\n}\nconsole.log('Total:', total);",
+          "explain": "total starts at 0 and each lap adds one price: 40, then 55, then 115. Prints Total: 115. This \"start at zero and keep adding\" pattern is everywhere.",
+          "notes": [
+            {
+              "line": 2,
+              "text": "The running total lives outside the loop"
+            }
+          ]
+        },
+        {
+          "kind": "table",
+          "heading": "The for family",
+          "columns": [
+            "Loop",
+            "Gives you",
+            "Use it for"
+          ],
+          "rows": [
+            [
+              "for (let i = 0; i < n; i++)",
+              "a counter",
+              "counting, or when you need the position"
+            ],
+            [
+              "for (const item of list)",
+              "each value",
+              "going through arrays and strings"
+            ],
+            [
+              "for (const key in object)",
+              "each property name",
+              "going through an object's keys"
+            ],
+            [
+              "list.forEach(fn)",
+              "each value (and position)",
+              "arrays, in function style"
+            ]
+          ]
+        },
+        {
+          "kind": "note",
+          "tone": "warn",
+          "text": "If the check never becomes false, the loop never ends: an infinite loop that freezes the page. Writing i-- instead of i++ in a counting-up loop is the classic way. If your page hangs, check your loop's step first."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "Programmers call the counter i out of tradition (it stands for index). If you need a loop inside a loop, the next one is j. After k, everyone agrees you should rethink your life choices."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "const list = ['a', 'b', 'c'];\nfor (let i = 0; i <= list.length; i++) {\n  console.log(list[i]); // last one is undefined\n}",
+          "right": "const list = ['a', 'b', 'c'];\nfor (let i = 0; i < list.length; i++) {\n  console.log(list[i]);\n}",
+          "why": "Positions go from 0 to length - 1. Using <= runs one lap too many and reads a spot that does not exist (an off-by-one error)."
+        },
+        {
+          "wrong": "for (let i = 0; i < 5; i--) { ... }",
+          "right": "for (let i = 0; i < 5; i++) { ... }",
+          "why": "i-- counts down, so i < 5 stays true forever and the page freezes."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "How many times does this print?",
+          "code": "for (let i = 0; i < 4; i++) {\n  console.log('hi');\n}",
+          "options": [
+            "3",
+            "4",
+            "5",
+            "Forever"
+          ],
+          "answer": 1,
+          "explain": "i takes the values 0, 1, 2, 3. When it reaches 4, i < 4 is false. Four laps."
+        },
+        {
+          "question": "What does this print?",
+          "code": "let sum = 0;\nfor (let i = 1; i <= 3; i++) {\n  sum += i;\n}\nconsole.log(sum);",
+          "options": [
+            "3",
+            "6",
+            "123",
+            "0"
+          ],
+          "answer": 1,
+          "explain": "0 + 1 + 2 + 3 = 6."
+        },
+        {
+          "question": "Which part of a for loop runs only once?",
+          "options": [
+            "The check",
+            "The step",
+            "The start",
+            "The body"
+          ],
+          "answer": 2,
+          "explain": "The start (let i = 0) runs once at the beginning. The others repeat every lap."
+        }
+      ],
+      "tryIt": {
+        "task": "Print the 7 times table from 7 × 1 to 7 × 10, like \"7 x 3 = 21\". Then change it to print only up to 7 × 5.",
+        "js": "for (let i = 1; i <= 3; i++) {\n  console.log('7 x', i, '=', 7 * i);\n}"
+      },
+      "remember": "for (start; check; step) { body }: start once, then check, body, step, until the check is false.",
+      "related": [
+        "js-while",
+        "js-break-continue",
+        "js-if-else"
+      ]
+    },
+    {
+      "id": "js-while",
+      "title": "while and do...while loops",
+      "covers": [
+        "JS Loop while"
+      ],
+      "level": "beginner",
+      "minutes": 8,
+      "intro": "A while loop keeps going as long as a condition is true. Use it when you don't know in advance how many laps it will take: keep rolling until you get a six, keep saving until you can afford the bicycle. do...while is its cousin that always runs at least once.",
+      "analogy": {
+        "icon": "🍪",
+        "title": "Eating biscuits from the jar",
+        "text": "\"While there are biscuits in the jar, eat one.\" You don't count first, you just keep checking the jar. When it's empty, you stop. Hopefully before Amma notices."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "while checks first, do...while checks after",
+          "html": "<div class='g'><div class='card'><h4>while</h4><div class='q'>condition?</div><div class='a'>▼ true</div><div class='b'>body</div><div class='back'>↺ back to the check</div><p>may run 0 times</p></div><div class='card'><h4>do...while</h4><div class='b'>body</div><div class='a'>▼</div><div class='q'>condition?</div><div class='back'>↺ true: do it again</div><p>always runs at least once</p></div></div>",
+          "css": "body{margin:0;font:14px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff;color:#2a2340}.g{display:flex;gap:26px}.card{background:#fff;border:2px solid #e4ddff;border-radius:14px;padding:12px 18px;display:flex;flex-direction:column;align-items:center;gap:6px;min-width:170px}h4{margin:0;color:#7c5cff;font:700 15px ui-monospace,monospace}.q{background:#fff7e6;border:3px solid #ffb547;border-radius:10px;padding:6px 12px;font:600 13px ui-monospace,monospace}.b{background:#d8f7f0;border:3px solid #22c3a6;border-radius:10px;padding:6px 18px;font:600 13px ui-monospace,monospace}.a{color:#7c5cff;font-size:12px}.back{font-size:12px;color:#ff6b8b;font-weight:600}p{margin:0;font-size:12px;color:#6b6385}",
+          "caption": "Same idea, different order: while asks before the first lap, do...while asks after it.",
+          "height": 240
+        },
+        {
+          "kind": "example",
+          "heading": "Saving up for a bicycle",
+          "js": "let savings = 0;\nlet weeks = 0;\n\nwhile (savings < 3000) {\n  savings += 450;\n  weeks++;\n}\nconsole.log('Weeks needed:', weeks);\nconsole.log('Saved:', savings);",
+          "explain": "We don't know the number of weeks up front, so while is perfect. Each lap adds 450 until savings reaches 3000 or more. Prints Weeks needed: 7 and Saved: 3150.",
+          "notes": [
+            {
+              "line": 4,
+              "text": "Checked before every lap"
+            },
+            {
+              "line": 5,
+              "text": "Something inside MUST move towards stopping"
+            }
+          ]
+        },
+        {
+          "kind": "text",
+          "heading": "The one rule: make progress",
+          "body": "A while loop has no built-in step like for's i++. You must change something inside the body so the condition eventually becomes false. Forget, and the loop runs forever.\n\nAsk yourself: \"what in this body moves me closer to stopping?\" In the bicycle example, savings grows every week, so it must pass 3000 one day."
+        },
+        {
+          "kind": "example",
+          "heading": "do...while runs at least once",
+          "js": "let tries = 0;\nlet roll;\n\ndo {\n  roll = Math.floor(Math.random() * 6) + 1;\n  tries++;\n  console.log('Rolled', roll);\n} while (roll !== 6);\n\nconsole.log('Got a six in', tries, 'tries!');",
+          "explain": "We can't check for a six before rolling, so do...while fits: roll first, then check. It prints each roll (random, so it's different every run) and finally Got a six in N tries!. Math.random is explained in the Math topic.",
+          "notes": [
+            {
+              "line": 5,
+              "text": "A random whole number from 1 to 6"
+            },
+            {
+              "line": 8,
+              "text": "The check comes after the body"
+            }
+          ]
+        },
+        {
+          "kind": "compare",
+          "heading": "for vs while for the same job",
+          "left": {
+            "label": "for",
+            "code": "for (let i = 1; i <= 3; i++) {\n  console.log(i);\n}",
+            "note": "Start, check and step on one line. Best when you know the count."
+          },
+          "right": {
+            "label": "while",
+            "code": "let i = 1;\nwhile (i <= 3) {\n  console.log(i);\n  i++;\n}",
+            "note": "Same result. Best when you only know the stopping condition."
+          }
+        },
+        {
+          "kind": "note",
+          "tone": "warn",
+          "text": "Testing a while loop? Add a safety net while you build it: count laps and break out after, say, 1000. A frozen browser tab is no fun."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "while (true) { } is the shortest way to freeze a computer. It's also the heart of every game: \"while the game is running, draw the next frame\" (with a break when you lose)."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "let n = 1;\nwhile (n <= 5) {\n  console.log(n);\n}",
+          "right": "let n = 1;\nwhile (n <= 5) {\n  console.log(n);\n  n++;\n}",
+          "why": "n never changes, so n <= 5 is always true and the loop never ends. Move towards the exit every lap."
+        },
+        {
+          "wrong": "do {\n  ...\n} while (ok)",
+          "right": "do {\n  ...\n} while (ok);",
+          "why": "A do...while ends with a semicolon after the condition. JavaScript often forgives it, but write it to be clear."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "How many times does the body run?",
+          "code": "let x = 10;\nwhile (x < 5) {\n  x++;\n}",
+          "options": [
+            "0",
+            "1",
+            "5",
+            "Forever"
+          ],
+          "answer": 0,
+          "explain": "The check runs first: 10 < 5 is false, so the body never runs."
+        },
+        {
+          "question": "How many times does the body run now?",
+          "code": "let x = 10;\ndo {\n  x++;\n} while (x < 5);",
+          "options": [
+            "0",
+            "1",
+            "5",
+            "Forever"
+          ],
+          "answer": 1,
+          "explain": "do...while runs the body first, then checks. One lap, then 11 < 5 is false."
+        },
+        {
+          "question": "When is while a better fit than for?",
+          "options": [
+            "When you know exactly how many laps",
+            "When you only know when to stop, not how many laps",
+            "Never, they are identical"
+          ],
+          "answer": 1,
+          "explain": "while shines when the number of laps depends on what happens inside, like rolling until a six."
+        }
+      ],
+      "tryIt": {
+        "task": "A ball is dropped from 100 cm and each bounce reaches half the height. Use a while loop to count bounces until it is lower than 1 cm, and print each height.",
+        "js": "let height = 100;\nlet bounces = 0;\n\nwhile (height >= 1) {\n  height = height / 2;\n  bounces++;\n}\nconsole.log('Bounces:', bounces);"
+      },
+      "remember": "while checks first and may never run; do...while runs once then checks. Always move towards the exit.",
+      "related": [
+        "js-loops",
+        "js-break-continue",
+        "js-math"
+      ]
+    },
+    {
+      "id": "js-break-continue",
+      "title": "break, continue and control flow",
+      "covers": [
+        "JS Break",
+        "JS Continue",
+        "JS Control Flow"
+      ],
+      "level": "beginner",
+      "minutes": 9,
+      "intro": "Control flow is the order your statements run in: normally top to bottom, but conditions make it branch and loops make it repeat. Inside a loop, break stops the whole loop immediately and continue skips just the rest of this lap. Together they let you steer precisely.",
+      "analogy": {
+        "icon": "🚂",
+        "title": "A train on its route",
+        "text": "The train stops at every station in order: that's normal flow. continue is \"skip this station, go to the next one\". break is \"end of the journey, everybody off\", even if more stations are left on the map."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "continue skips a stop, break ends the trip",
+          "html": "<div class='w'><div class='row'><span class='lbl'>normal</span><span class='s'>1</span>▶<span class='s'>2</span>▶<span class='s'>3</span>▶<span class='s'>4</span>▶<span class='s'>5</span></div><div class='row'><span class='lbl c'>continue at 3</span><span class='s'>1</span>▶<span class='s'>2</span>▶<span class='s skip'>3</span>▶<span class='s'>4</span>▶<span class='s'>5</span></div><div class='row'><span class='lbl b'>break at 3</span><span class='s'>1</span>▶<span class='s'>2</span>▶<span class='s end'>3 ⏹</span><span class='s gone'>4</span><span class='s gone'>5</span></div></div>",
+          "css": "body{margin:0;font:14px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff;color:#2a2340}.w{display:flex;flex-direction:column;gap:12px}.row{display:flex;align-items:center;gap:6px;color:#7c5cff}.lbl{width:110px;font:600 12px ui-monospace,monospace;color:#2a2340}.lbl.c{color:#c07a00}.lbl.b{color:#e0466a}.s{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:#d8f7f0;border:3px solid #22c3a6;color:#0f6f5f;font-weight:700}.skip{background:#fff7e6;border:3px dashed #ffb547;color:#c07a00;text-decoration:line-through}.end{width:52px;border-radius:20px;background:#ffe1e8;border-color:#ff6b8b;color:#e0466a}.gone{background:#eee;border-color:#ddd;color:#bbb}",
+          "caption": "continue: skip this lap, keep looping. break: leave the loop right now."
+        },
+        {
+          "kind": "example",
+          "heading": "continue: skip the odd ones",
+          "js": "for (let i = 1; i <= 8; i++) {\n  if (i % 2 !== 0) {\n    continue;   // odd: skip the rest of this lap\n  }\n  console.log(i, 'is even');\n}",
+          "explain": "For odd numbers continue jumps straight to the next lap, so the console.log never runs for them. Prints 2 is even, 4 is even, 6 is even, 8 is even.",
+          "notes": [
+            {
+              "line": 2,
+              "text": "i % 2 is 1 for odd numbers"
+            },
+            {
+              "line": 3,
+              "text": "Jump to i++ and the next check"
+            }
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "break: stop when you find it",
+          "js": "const seats = ['taken', 'taken', 'free', 'free'];\n\nfor (let i = 0; i < seats.length; i++) {\n  console.log('Checking seat', i);\n  if (seats[i] === 'free') {\n    console.log('Sit in seat', i);\n    break;\n  }\n}",
+          "explain": "Prints Checking seat 0, Checking seat 1, Checking seat 2, Sit in seat 2. Once a free seat is found, break ends the loop, so seat 3 is never even checked. No point searching after you've found it.",
+          "notes": [
+            {
+              "line": 7,
+              "text": "Leave the loop immediately"
+            }
+          ]
+        },
+        {
+          "kind": "text",
+          "heading": "Control flow: the big picture",
+          "body": "Every program is built from three shapes:\n\nSequence: statements run one after another, top to bottom.\n\nSelection: if, else and switch choose which statements run.\n\nRepetition: for and while run statements again and again.\n\nbreak and continue are steering tools inside these shapes. break also ends a switch case, which is why you saw it there. Later you'll meet more ways to jump: return leaves a function, and throw jumps to an error handler."
+        },
+        {
+          "kind": "table",
+          "heading": "Flow-changing keywords",
+          "columns": [
+            "Keyword",
+            "Where",
+            "What it does"
+          ],
+          "rows": [
+            [
+              "break",
+              "loops, switch",
+              "leave the loop or switch now"
+            ],
+            [
+              "continue",
+              "loops",
+              "skip to the next lap"
+            ],
+            [
+              "return",
+              "functions",
+              "leave the function (with a value)"
+            ],
+            [
+              "throw",
+              "anywhere",
+              "stop and jump to the nearest catch"
+            ]
+          ]
+        },
+        {
+          "kind": "compare",
+          "heading": "Same result, two styles",
+          "left": {
+            "label": "Nested if",
+            "code": "for (const n of nums) {\n  if (n > 0) {\n    console.log(n);\n  }\n}",
+            "note": "Fine for one condition."
+          },
+          "right": {
+            "label": "Guard with continue",
+            "code": "for (const n of nums) {\n  if (n <= 0) continue;\n  console.log(n);\n}",
+            "note": "Skips the bad cases first, keeping the main code flat when there are many checks."
+          }
+        },
+        {
+          "kind": "note",
+          "tone": "tip",
+          "text": "Labels like outer: let break leave an outer loop from inside an inner one (break outer;). Handy but rare. Usually a function with return is cleaner."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "break and continue are the \"I'm out\" and \"next!\" of programming. Use them like a good umpire: decisively, and only when needed."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "let i = 0;\nwhile (i < 5) {\n  if (i === 2) continue;\n  console.log(i);\n  i++;\n}",
+          "right": "let i = 0;\nwhile (i < 5) {\n  i++;\n  if (i === 3) continue;\n  console.log(i);\n}",
+          "why": "In a while loop, continue skips everything below it, including i++. i gets stuck at 2 forever. Move the step above the continue."
+        },
+        {
+          "wrong": "if (found) {\n  break;\n}",
+          "right": "for (const item of items) {\n  if (item === target) break;\n}",
+          "why": "break only works inside a loop or switch. On its own in an if it is a syntax error."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "What does this print?",
+          "code": "for (let i = 1; i <= 5; i++) {\n  if (i === 3) break;\n  console.log(i);\n}",
+          "options": [
+            "1 2",
+            "1 2 3",
+            "1 2 4 5",
+            "1 2 3 4 5"
+          ],
+          "answer": 0,
+          "explain": "At i = 3, break ends the loop before the log. Only 1 and 2 print."
+        },
+        {
+          "question": "And this?",
+          "code": "for (let i = 1; i <= 5; i++) {\n  if (i === 3) continue;\n  console.log(i);\n}",
+          "options": [
+            "1 2",
+            "1 2 4 5",
+            "3",
+            "1 2 3 4 5"
+          ],
+          "answer": 1,
+          "explain": "continue skips only the lap where i is 3. Everything else prints."
+        },
+        {
+          "question": "Which three shapes make up control flow?",
+          "options": [
+            "Sequence, selection, repetition",
+            "Variables, functions, objects",
+            "HTML, CSS, JS"
+          ],
+          "answer": 0,
+          "explain": "Run in order, choose a branch, repeat. Every program is built from these."
+        }
+      ],
+      "tryIt": {
+        "task": "Print the numbers 1 to 20 but skip multiples of 3 with continue, and stop completely with break when you reach 17.",
+        "js": "for (let i = 1; i <= 20; i++) {\n  console.log(i);\n}"
+      },
+      "remember": "continue skips this lap, break ends the loop: sequence, selection and repetition make up all control flow.",
+      "related": [
+        "js-loops",
+        "js-while",
+        "js-switch",
+        "js-errors"
+      ]
+    }
+  ]
+}

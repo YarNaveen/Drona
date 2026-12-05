@@ -1,0 +1,519 @@
+{
+  "subject": "css",
+  "id": "css-responsive",
+  "title": "CSS Responsive Web Design",
+  "order": 70,
+  "blurb": "One page that looks right on a phone, a tablet and a giant monitor.",
+  "topics": [
+    {
+      "id": "css-rwd-intro",
+      "title": "Responsive design and the viewport tag",
+      "covers": ["RWD Intro", "RWD Viewport"],
+      "level": "beginner",
+      "minutes": 9,
+      "day": 12,
+      "intro": "Responsive web design means one page that rearranges itself to fit any screen. No separate phone site. It starts with one line in the HTML head, the viewport meta tag, which tells phones to show the page at its real size instead of a zoomed-out desktop view.",
+      "analogy": {
+        "icon": "💧",
+        "title": "Water takes the shape of its glass",
+        "text": "Pour water into a tall glass, a bowl or a bottle and it fits each one perfectly. A responsive page is like water: the same content flows into whatever screen it's poured into."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "One page, three screens",
+          "html": "<div class='row'><div class='dev phone'><div class='b h'></div><div class='b'></div><div class='b'></div><div class='b'></div><span>phone: 1 column</span></div><div class='dev tab'><div class='b h'></div><div class='g2'><div class='b'></div><div class='b'></div></div><div class='b'></div><span>tablet: 2 columns</span></div><div class='dev desk'><div class='b h'></div><div class='g3'><div class='b'></div><div class='b'></div><div class='b'></div></div><span>desktop: 3 columns</span></div></div>",
+          "css": "body{margin:0;font:12px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.row{display:flex;align-items:flex-end;gap:16px}.dev{border:4px solid #2b2550;border-radius:12px;padding:6px;display:grid;gap:4px;background:#fff;position:relative}.dev span{position:absolute;bottom:-22px;left:0;right:0;text-align:center;color:#555}.phone{width:60px;height:110px}.tab{width:120px;height:140px}.desk{width:200px;height:120px;border-radius:6px}.b{background:#d8f6ef;border-radius:4px;min-height:14px}.h{background:#e6dfff}.g2{display:grid;grid-template-columns:1fr 1fr;gap:4px}.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}.g2 .b,.g3 .b{min-height:40px}",
+          "caption": "The same content, rearranged by CSS for each screen width.",
+          "height": 240
+        },
+        {
+          "kind": "compare",
+          "heading": "Without and with the viewport tag",
+          "left": { "label": "No viewport tag", "code": "<head>\n  <title>Asha's site</title>\n</head>", "note": "Phones pretend to be 980px wide and shrink everything. Tiny text, lots of pinch-zooming." },
+          "right": { "label": "With viewport tag", "code": "<head>\n  <meta name=\"viewport\"\n    content=\"width=device-width, initial-scale=1\">\n  <title>Asha's site</title>\n</head>", "note": "The page is as wide as the phone, at normal zoom. Your media queries now work." }
+        },
+        {
+          "kind": "example",
+          "heading": "Fluid instead of fixed",
+          "html": "<div class=\"fixed\">width: 500px (overflows small screens)</div>\n<div class=\"fluid\">width: 100%; max-width: 500px</div>",
+          "css": "body { font-family: system-ui; }\ndiv { padding: 10px; margin: 8px 0; border-radius: 8px; }\n.fixed { width: 500px; background: #ffe3ea; }\n.fluid { width: 100%; max-width: 500px; background: #d8f6ef; box-sizing: border-box; }",
+          "explain": "Make the window narrow. The pink box sticks out and causes sideways scrolling. The teal box shrinks to fit but never gets wider than 500px.",
+          "notes": [
+            { "line": 1, "text": "Fixed: breaks on phones" },
+            { "line": 2, "text": "Fluid: always fits" }
+          ]
+        },
+        {
+          "kind": "steps",
+          "heading": "The three ingredients of responsive design",
+          "items": [
+            { "label": "The viewport meta tag", "detail": "So phones show the page at real size." },
+            { "label": "Fluid layouts", "detail": "Percentages, fr, max-width, flex and grid instead of fixed pixel widths." },
+            { "label": "Media queries", "detail": "Rules that switch on at certain screen widths to rearrange the layout." }
+          ]
+        },
+        {
+          "kind": "table",
+          "heading": "The viewport content values",
+          "columns": ["Value", "Means"],
+          "rows": [
+            ["width=device-width", "make the page as wide as the device's screen"],
+            ["initial-scale=1", "start at 100% zoom, not zoomed out"],
+            ["user-scalable=no", "blocks zooming: don't use it, people need to zoom"]
+          ]
+        },
+        {
+          "kind": "note",
+          "tone": "tip",
+          "text": "Every new HTML page should start with the viewport tag. Most editors add it automatically when you type `!` and press Tab."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "More than half of all web visits come from phones. Your phone users outnumber your laptop users, so they get the first fitting."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "<meta name=\"viewport\" content=\"width=device-width, user-scalable=no\">",
+          "right": "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">",
+          "why": "Blocking zoom hurts people with low vision. Let them pinch-zoom."
+        },
+        {
+          "wrong": ".container { width: 960px; }",
+          "right": ".container { width: 100%; max-width: 960px; }",
+          "why": "A fixed width overflows any screen narrower than 960px. max-width keeps the limit but lets it shrink."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "What happens on a phone without the viewport meta tag?",
+          "options": ["The page doesn't load", "The phone shows a zoomed-out desktop-width page", "Text becomes bigger", "Nothing changes"],
+          "answer": 1,
+          "explain": "Phones assume a desktop-sized page (around 980px) and shrink it to fit, so text is tiny."
+        },
+        {
+          "question": "Where does the viewport meta tag go?",
+          "options": ["In the <body>", "In the CSS file", "In the <head>", "At the end of the page"],
+          "answer": 2,
+          "explain": "Like all meta tags, it belongs in the head."
+        }
+      ],
+      "tryIt": {
+        "task": "Make the card fluid: replace the fixed width with width: 100% and max-width: 400px, then shrink the preview to check it never overflows.",
+        "html": "<div class=\"card\">\n  <h3>Ravi's travel diary</h3>\n  <p>Day 1: Goa. Day 2: more Goa.</p>\n</div>",
+        "css": "body { font-family: system-ui; }\n.card { width: 400px; padding: 16px; background: #f3efff; border-radius: 12px; }"
+      },
+      "remember": "Viewport tag, fluid widths, media queries: water that fits any glass.",
+      "related": ["css-rwd-media-queries", "css-rwd-grid-view"]
+    },
+    {
+      "id": "css-rwd-grid-view",
+      "title": "Responsive grid view",
+      "covers": ["RWD Grid View"],
+      "level": "intermediate",
+      "minutes": 10,
+      "intro": "Many responsive pages are built on a grid of equal columns, often 12. On a phone, each block spans all 12. On a desktop, a sidebar might take 3 and the content 9. With CSS Grid you can even let the browser decide how many columns fit.",
+      "analogy": {
+        "icon": "🍫",
+        "title": "A chocolate bar of 12 squares",
+        "text": "You can break a 12-square bar into 6 + 6, 4 + 4 + 4, or 3 + 9. The bar is always 12 squares; you just choose how to share it. A 12-column grid works the same way, which is why 12 is so popular: it divides by 2, 3, 4 and 6."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "Sharing 12 columns",
+          "html": "<div class='g'><div class='cols'><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i><i>10</i><i>11</i><i>12</i></div><div class='r'><b style='grid-column:span 12' class='a'>span 12: phone</b></div><div class='r'><b style='grid-column:span 6' class='b'>6</b><b style='grid-column:span 6' class='b'>6</b></div><div class='r'><b style='grid-column:span 4' class='c'>4</b><b style='grid-column:span 4' class='c'>4</b><b style='grid-column:span 4' class='c'>4</b></div><div class='r'><b style='grid-column:span 3' class='d'>3 sidebar</b><b style='grid-column:span 9' class='a'>9 content</b></div></div>",
+          "css": "body{margin:0;font:12px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.g{width:420px;display:grid;gap:5px}.cols,.r{display:grid;grid-template-columns:repeat(12,1fr);gap:4px}.cols i{font-style:normal;text-align:center;color:#999;font-size:10px;border-bottom:2px dashed #ccc}.r b{border-radius:6px;padding:7px 0;text-align:center}.a{background:#d8f6ef;color:#0f7d6a}.b{background:#e6dfff;color:#5a3fd6}.c{background:#ffe7a8;color:#9a6200}.d{background:#ffe3ea;color:#c42a52}",
+          "caption": "Every row adds up to 12. Change the spans at a breakpoint and the layout rearranges.",
+          "height": 230
+        },
+        {
+          "kind": "example",
+          "heading": "A 12-column grid with spans",
+          "html": "<div class=\"grid\">\n  <aside class=\"side\">Sidebar</aside>\n  <main class=\"content\">Content</main>\n</div>",
+          "css": ".grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 8px; font-family: system-ui; }\n.grid > * { padding: 12px; border-radius: 8px; }\n.side, .content { grid-column: span 12; }\n.side { background: #ffe3ea; }\n.content { background: #d8f6ef; }\n@media (min-width: 600px) {\n  .side { grid-column: span 3; }\n  .content { grid-column: span 9; }\n}",
+          "explain": "Phones first: both blocks span all 12 columns and stack. From 600px wide, the sidebar takes 3 columns and the content 9.",
+          "notes": [
+            { "line": 2, "text": "12 on phones, 3 on wide screens" },
+            { "line": 3, "text": "12 on phones, 9 on wide screens" }
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "The magic line: auto-fit with minmax",
+          "html": "<div class=\"cards\">\n  <div>Asha</div><div>Ravi</div><div>Meera</div>\n  <div>Arjun</div><div>Priya</div><div>Kabir</div>\n</div>",
+          "css": ".cards {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));\n  gap: 10px;\n  font-family: system-ui;\n}\n.cards div { background: #e6dfff; padding: 20px; border-radius: 10px; text-align: center; }",
+          "explain": "\"Fit as many columns as you can, each at least 140px wide, and share the leftover space.\" Resize the window: the grid goes from 1 column to 2, 3 or more on its own. No media query at all."
+        },
+        {
+          "kind": "table",
+          "heading": "Grid tools for responsive layouts",
+          "columns": ["Code", "What it does"],
+          "rows": [
+            ["repeat(12, 1fr)", "12 equal columns"],
+            ["grid-column: span 4", "this item covers 4 columns"],
+            ["minmax(140px, 1fr)", "at least 140px, at most an equal share"],
+            ["repeat(auto-fit, ...)", "as many columns as fit; empty tracks collapse"],
+            ["repeat(auto-fill, ...)", "as many as fit; keeps empty tracks"]
+          ]
+        },
+        {
+          "kind": "note",
+          "tone": "tip",
+          "text": "Use `box-sizing: border-box` on everything so padding doesn't push columns wider than you planned."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "Before CSS Grid, people built 12-column systems out of floats and percentages like 8.33333%. Grid did in one line what took a whole library."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": ".side { grid-column: span 4; }\n.content { grid-column: span 9; }",
+          "right": ".side { grid-column: span 3; }\n.content { grid-column: span 9; }",
+          "why": "4 + 9 = 13, more than 12, so the content wraps onto a new row. Make each row add up to 12."
+        },
+        {
+          "wrong": "grid-template-columns: repeat(auto-fit, 1fr);",
+          "right": "grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));",
+          "why": "auto-fit needs a minimum size to know how many columns fit. minmax() gives it one."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Why do many grid systems use 12 columns?",
+          "options": ["It's required by CSS", "12 divides evenly by 2, 3, 4 and 6", "Screens are 12 inches wide", "It's the fastest"],
+          "answer": 1,
+          "explain": "12 can be split into halves, thirds, quarters and sixths, so many layouts fit."
+        },
+        {
+          "question": "What does `repeat(auto-fit, minmax(200px, 1fr))` do on a 450px-wide container?",
+          "options": ["Makes 1 column", "Makes 2 columns", "Makes 3 columns", "Overflows"],
+          "answer": 1,
+          "explain": "Two 200px columns fit in 450px (a third would need 600px), and they stretch to share the space."
+        }
+      ],
+      "tryIt": {
+        "task": "Turn the cards into an auto-fit grid where each card is at least 120px wide. Then try changing 120px to 200px and resize.",
+        "html": "<div class=\"cards\">\n  <div>Poha</div><div>Idli</div><div>Paratha</div>\n  <div>Dosa</div><div>Upma</div>\n</div>",
+        "css": ".cards { font-family: system-ui; }\n.cards div { background: #ffe7a8; padding: 20px; border-radius: 10px; margin: 4px; text-align: center; }"
+      },
+      "remember": "Share 12 columns differently at each size, or let auto-fit and minmax share them for you.",
+      "related": ["css-rwd-media-queries", "css-website-layout"]
+    },
+    {
+      "id": "css-rwd-media-queries",
+      "title": "Media queries for responsive layouts",
+      "covers": ["RWD Media Queries"],
+      "level": "beginner",
+      "minutes": 11,
+      "day": 11,
+      "intro": "A media query is an \"if\" for CSS: if the screen is at least 600px wide, use these rules. Media queries let you change the layout at certain widths, called breakpoints, so the page looks right on every device.",
+      "analogy": {
+        "icon": "👕",
+        "title": "Clothes for the weather",
+        "text": "If it's cold, wear a sweater. If it's raining, take an umbrella. You don't change who you are, just what you wear. A media query checks the \"weather\" (the screen width) and dresses your page to match."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "Breakpoints on a width ruler",
+          "html": "<div class='w'><div class='bar'><div class='z z1'>phones<br><small>base styles</small></div><div class='z z2'>tablets<br><small>min-width: 600px</small></div><div class='z z3'>laptops and up<br><small>min-width: 1000px</small></div></div><div class='ticks'><span>0</span><span>600px</span><span>1000px</span><span>▶</span></div></div>",
+          "css": "body{margin:0;font:13px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.w{width:440px}.bar{display:grid;grid-template-columns:3fr 2fr 3fr;height:80px;border-radius:12px;overflow:hidden}.z{display:grid;place-content:center;text-align:center;font-weight:700}.z small{font-weight:400;font:11px ui-monospace,monospace}.z1{background:#d8f6ef;color:#0f7d6a}.z2{background:#ffe7a8;color:#9a6200}.z3{background:#e6dfff;color:#5a3fd6}.ticks{display:grid;grid-template-columns:3fr 2fr 3fr 0;color:#777;font-size:11px;margin-top:4px}",
+          "caption": "Mobile first: base styles for phones, then each min-width query adds changes for bigger screens.",
+          "height": 200
+        },
+        {
+          "kind": "example",
+          "heading": "Your first media query",
+          "html": "<div class=\"box\">Resize the window: I change colour at 600px</div>",
+          "css": ".box { padding: 20px; background: #d8f6ef; font-family: system-ui; }\n\n@media (min-width: 600px) {\n  .box {\n    background: #e6dfff;\n    font-size: 1.4rem;\n  }\n}",
+          "explain": "Below 600px, the box is teal. At 600px and wider, the rules inside the media query switch on, so it turns purple and its text grows."
+        },
+        {
+          "kind": "example",
+          "heading": "Stack on phones, side by side on bigger screens",
+          "html": "<div class=\"row\">\n  <div>Arjun</div>\n  <div>Priya</div>\n  <div>Kabir</div>\n</div>",
+          "css": ".row { display: flex; flex-direction: column; gap: 8px; font-family: system-ui; }\n.row div { background: #ffe7a8; padding: 16px; border-radius: 8px; flex: 1; }\n\n@media (min-width: 600px) {\n  .row { flex-direction: row; }\n}",
+          "explain": "On phones the three cards stack in a column. From 600px they sit in a row. This one pattern covers a huge number of real layouts.",
+          "notes": [
+            { "line": 1, "text": "Base: column on phones" }
+          ]
+        },
+        {
+          "kind": "compare",
+          "heading": "Mobile first vs desktop first",
+          "left": { "label": "Desktop first (max-width)", "code": ".cols { display: flex; }\n@media (max-width: 599px) {\n  .cols { display: block; }\n}", "note": "Start big, then undo things for small screens. Phones download and override desktop rules." },
+          "right": { "label": "Mobile first (min-width)", "code": ".cols { display: block; }\n@media (min-width: 600px) {\n  .cols { display: flex; }\n}", "note": "Start simple, then add layout as space grows. Usually less code. The recommended way." }
+        },
+        {
+          "kind": "table",
+          "heading": "Handy media features",
+          "columns": ["Query", "True when"],
+          "rows": [
+            ["(min-width: 600px)", "the viewport is 600px or wider"],
+            ["(max-width: 599px)", "the viewport is 599px or narrower"],
+            ["(orientation: landscape)", "the screen is wider than tall"],
+            ["(prefers-color-scheme: dark)", "the user chose dark mode"],
+            ["print", "the page is being printed"]
+          ]
+        },
+        {
+          "kind": "note",
+          "tone": "tip",
+          "text": "Don't chase device sizes like \"iPhone 15\". Widen the window slowly and add a breakpoint where your design starts to look stretched or squashed."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "Media queries can check if the user is printing. So yes, you can hide the giant ads from someone's printout and save a tree."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "@media (min-width: 600px) {\n  .box { color: red; }\n/* missing closing brace */",
+          "right": "@media (min-width: 600px) {\n  .box { color: red; }\n}",
+          "why": "A media query wraps rules in its own braces. Forget the last one and the rest of your CSS breaks."
+        },
+        {
+          "wrong": "@media (min-width: 600px) { .box { padding: 20px; } }\n.box { padding: 8px; }",
+          "right": ".box { padding: 8px; }\n@media (min-width: 600px) { .box { padding: 20px; } }",
+          "why": "A media query doesn't add specificity. If the normal rule comes after it, the normal rule wins. Put media queries after the base styles."
+        },
+        {
+          "wrong": "@media (min-width: 600) { ... }",
+          "right": "@media (min-width: 600px) { ... }",
+          "why": "The width needs a unit."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "When do the rules inside `@media (min-width: 768px)` apply?",
+          "options": ["Below 768px", "At 768px and wider", "Only at exactly 768px", "Always"],
+          "answer": 1,
+          "explain": "min-width means \"at least this wide\"."
+        },
+        {
+          "question": "In mobile-first CSS, which kind of query do you mostly use?",
+          "options": ["max-width", "min-width", "orientation", "print"],
+          "answer": 1,
+          "explain": "You write phone styles first, then use min-width queries to add layout for wider screens."
+        }
+      ],
+      "tryIt": {
+        "task": "Make the three boxes stack on phones and sit in a row from 700px wide. Bonus: make the heading bigger from 1000px.",
+        "html": "<h2>Meera's photo album</h2>\n<div class=\"row\">\n  <div>Beach</div>\n  <div>Hills</div>\n  <div>City</div>\n</div>",
+        "css": "body { font-family: system-ui; }\n.row { display: flex; gap: 8px; }\n.row div { flex: 1; background: #e6dfff; padding: 20px; border-radius: 8px; }"
+      },
+      "remember": "Write phone styles first, then add min-width media queries where the design needs room.",
+      "related": ["css-rwd-intro", "css-rwd-grid-view"]
+    },
+    {
+      "id": "css-rwd-images-videos",
+      "title": "Responsive images and videos",
+      "covers": ["RWD Images", "RWD Videos"],
+      "level": "beginner",
+      "minutes": 10,
+      "day": 14,
+      "intro": "A big photo or video can burst out of a small phone screen. Two lines fix most of it: max-width: 100% and height: auto. For more control, the picture element and srcset serve smaller files to small screens, and aspect-ratio keeps videos in shape.",
+      "analogy": {
+        "icon": "🖼️",
+        "title": "A photo in a photo frame",
+        "text": "Put a poster into a small frame and it has to shrink to fit, without being squashed out of shape. max-width: 100% is the frame; height: auto keeps the poster's proportions."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "Overflowing versus fitting",
+          "html": "<div class='row'><div class='ph'><div class='img over'>🏔️ 800px wide</div><span class='l bad'>✕ fixed width: spills out</span></div><div class='ph'><div class='img fit'>🏔️ max-width: 100%</div><span class='l ok'>✓ shrinks to fit</span></div></div>",
+          "css": "body{margin:0;font:12px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.row{display:flex;gap:70px}.ph{width:100px;height:160px;border:4px solid #2b2550;border-radius:14px;padding:8px;position:relative;background:#fff}.img{height:60px;border-radius:6px;display:grid;place-items:center;font-size:11px;text-align:center;color:#fff;background:linear-gradient(135deg,#7c5cff,#22c3a6)}.over{width:170px;outline:2px dashed #ff6b8b}.fit{width:100%}.l{position:absolute;bottom:-26px;left:-20px;right:-20px;text-align:center;font-weight:700}.bad{color:#d6335a}.ok{color:#129b84}",
+          "caption": "Without max-width the image ignores the phone's edges. With it, the image shrinks and keeps its shape.",
+          "height": 240
+        },
+        {
+          "kind": "example",
+          "heading": "The two magic lines",
+          "html": "<div class=\"narrow\">\n  <img src=\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='400'%3E%3Crect width='800' height='400' fill='%237c5cff'/%3E%3Ccircle cx='400' cy='200' r='120' fill='%23ffb547'/%3E%3C/svg%3E\" alt=\"A sun on purple\">\n</div>",
+          "css": ".narrow { width: 250px; border: 2px dashed #ccc; }\nimg {\n  max-width: 100%;\n  height: auto;\n  display: block;\n}",
+          "explain": "The image is 800px wide, but its box is only 250px. max-width: 100% says \"never wider than your container\", and height: auto keeps it from being squashed.",
+          "notes": [
+            { "line": 2, "text": "An 800 x 400 image" }
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "Different files for different screens",
+          "html": "<picture>\n  <source media=\"(min-width: 700px)\" srcset=\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='200'%3E%3Crect width='600' height='200' fill='%2322c3a6'/%3E%3Ctext x='20' y='110' font-size='40' fill='white'%3EWide banner%3C/text%3E%3C/svg%3E\">\n  <img src=\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Crect width='300' height='300' fill='%23ff6b8b'/%3E%3Ctext x='20' y='160' font-size='40' fill='white'%3ESquare%3C/text%3E%3C/svg%3E\" alt=\"Banner\">\n</picture>",
+          "css": "img { max-width: 100%; height: auto; display: block; }",
+          "explain": "On narrow screens you see the pink square; at 700px and wider the browser swaps in the teal wide banner. Phones download a smaller, better-cropped file. For the same picture in several sizes, use srcset on the img instead.",
+          "height": 240
+        },
+        {
+          "kind": "example",
+          "heading": "Videos that keep their shape",
+          "html": "<div class=\"video\">\n  ▶ A 16:9 video area\n</div>",
+          "css": ".video {\n  width: 100%;\n  aspect-ratio: 16 / 9;\n  background: #2b2550;\n  color: white;\n  display: grid;\n  place-items: center;\n  font-family: system-ui;\n  border-radius: 10px;\n}\n/* the same rule works on video and iframe */",
+          "explain": "aspect-ratio keeps a box 16 by 9 at any width. Put it on a <video> or a YouTube <iframe> with width: 100% and the video scales without black bars or squashing."
+        },
+        {
+          "kind": "table",
+          "heading": "Responsive media toolkit",
+          "columns": ["Tool", "Use it for"],
+          "rows": [
+            ["max-width: 100%; height: auto", "any image or video: never wider than its box"],
+            ["<img srcset=\"a-400.jpg 400w, a-800.jpg 800w\" sizes=\"100vw\">", "same picture in several sizes; the browser picks"],
+            ["<picture> with <source media>", "a different crop for different screens"],
+            ["aspect-ratio: 16 / 9", "videos and iframes that keep their shape"],
+            ["object-fit: cover", "fill a box without stretching, cropping the edges"],
+            ["background-size: cover", "background images that fill their area"]
+          ]
+        },
+        {
+          "kind": "note",
+          "tone": "tip",
+          "text": "Put `img, video { max-width: 100%; height: auto; display: block; }` near the top of every stylesheet. It prevents most image overflow bugs before they happen."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "A 4000px photo on a 400px phone screen is like delivering a whole jackfruit when someone asked for one slice. srcset sends the slice."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "img { width: 100%; height: 300px; }",
+          "right": "img { max-width: 100%; height: auto; }",
+          "why": "A fixed height squashes or stretches the image when the width changes. height: auto keeps its proportions."
+        },
+        {
+          "wrong": "img { width: 100%; }  /* small logo becomes blurry and huge */",
+          "right": "img { max-width: 100%; }",
+          "why": "width: 100% blows small images up past their real size. max-width only shrinks, never enlarges."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Why use `height: auto` with `max-width: 100%`?",
+          "options": ["To make the image load faster", "To keep the image's proportions when it shrinks", "To center it", "It's required syntax"],
+          "answer": 1,
+          "explain": "When the width shrinks, height: auto shrinks the height by the same amount, so nothing looks squashed."
+        },
+        {
+          "question": "Which property keeps a video area 16:9 at any width?",
+          "options": ["ratio: 16/9", "aspect-ratio: 16 / 9", "height: 56%", "object-fit: 16/9"],
+          "answer": 1,
+          "explain": "aspect-ratio sets the width-to-height ratio of a box."
+        }
+      ],
+      "tryIt": {
+        "task": "Stop the image overflowing its 200px box, keep its shape, then give the video box a 16 / 9 aspect ratio.",
+        "html": "<div class=\"box\">\n  <img src=\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='300'%3E%3Crect width='600' height='300' fill='%2322c3a6'/%3E%3C/svg%3E\" alt=\"Teal block\">\n</div>\n<div class=\"video\">▶ video</div>",
+        "css": ".box { width: 200px; border: 2px dashed #ccc; }\n.video { width: 100%; background: #2b2550; color: white; }"
+      },
+      "remember": "max-width: 100% and height: auto for every image; aspect-ratio for every video.",
+      "related": ["css-rwd-intro", "css-rwd-media-queries"]
+    },
+    {
+      "id": "css-rwd-frameworks-templates",
+      "title": "Responsive frameworks and templates",
+      "covers": ["RWD Frameworks", "RWD Templates"],
+      "level": "beginner",
+      "minutes": 8,
+      "intro": "A CSS framework is a ready-made box of responsive styles: grids, buttons, navbars. A template is a whole page layout you can copy and fill in. They save time, but you should understand the plain CSS underneath first, so you know what they're doing for you.",
+      "analogy": {
+        "icon": "🍱",
+        "title": "Cooking from scratch versus a ready meal kit",
+        "text": "A meal kit (framework) gives you pre-chopped vegetables and a recipe card, so dinner is fast. A frozen thali (template) is already arranged; you just heat it. Both are handy, but if you can cook, you can fix the dish when it's not quite how you like it."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "Three ways to build a responsive page",
+          "html": "<div class='row'><div class='c a'><b>🧑‍🍳 Plain CSS</b><small>Grid, Flexbox, media queries</small><span>full control · you write it all</span></div><div class='c b'><b>🧰 Framework</b><small>Bootstrap, Tailwind, Pico</small><span>fast · ready-made classes</span></div><div class='c d'><b>📄 Template</b><small>a finished page layout</small><span>fastest · edit the content</span></div></div>",
+          "css": "body{margin:0;font:13px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.row{display:flex;gap:10px}.c{width:130px;border-radius:14px;padding:12px;display:grid;gap:6px;text-align:center;background:#fff;border:2px solid}.c small{color:#555}.c span{font-size:11px;border-radius:8px;padding:4px}.a{border-color:#22c3a6}.a span{background:#d8f6ef}.b{border-color:#7c5cff}.b span{background:#e6dfff}.d{border-color:#ffb547}.d span{background:#ffe7a8}",
+          "caption": "From most control to most speed. Knowing plain CSS makes the other two easy to adjust.",
+          "height": 220
+        },
+        {
+          "kind": "compare",
+          "heading": "The same two-column row",
+          "left": { "label": "Framework classes (Bootstrap-style)", "code": "<div class=\"row\">\n  <div class=\"col-12 col-md-8\">Main</div>\n  <div class=\"col-12 col-md-4\">Side</div>\n</div>", "note": "Full width on phones, 8 + 4 of 12 columns from medium screens. The framework's CSS does the work." },
+          "right": { "label": "Plain CSS", "code": ".row { display: grid; gap: 1rem; }\n@media (min-width: 768px) {\n  .row { grid-template-columns: 2fr 1fr; }\n}", "note": "Same result, a few lines you own and understand." }
+        },
+        {
+          "kind": "example",
+          "heading": "A tiny template you can reuse",
+          "html": "<header class=\"top\">Priya's Portfolio</header>\n<main class=\"wrap\">\n  <section class=\"cards\">\n    <article>Project 1</article>\n    <article>Project 2</article>\n    <article>Project 3</article>\n  </section>\n</main>\n<footer class=\"top\">Say hello: priya@example.com</footer>",
+          "css": "body { margin: 0; font-family: system-ui; }\n.top { background: #2b2550; color: white; padding: 14px; }\n.wrap { max-width: 900px; margin: 0 auto; padding: 14px; }\n.cards { display: grid; gap: 12px;\n  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }\narticle { background: #f3efff; padding: 30px 14px; border-radius: 12px; }",
+          "explain": "This is a template in miniature: header, centred content, a card grid that reflows by itself, and a footer. Swap the words and colours and it's your page.",
+          "notes": [
+            { "line": 2, "text": "Centred, max 900px" },
+            { "line": 3, "text": "Cards reflow on any screen" }
+          ],
+          "height": 260
+        },
+        {
+          "kind": "table",
+          "heading": "Popular frameworks",
+          "columns": ["Framework", "Style", "Feels like"],
+          "rows": [
+            ["Bootstrap", "ready-made components and a 12-column grid", "a full meal kit"],
+            ["Tailwind CSS", "small utility classes like p-4 and flex", "a spice rack: you mix the dish yourself"],
+            ["Pico CSS / classless", "styles plain HTML tags automatically", "a good default plate, nothing to add"]
+          ]
+        },
+        {
+          "kind": "note",
+          "tone": "tip",
+          "text": "Learn Flexbox, Grid and media queries first. Then any framework is just a shortcut you understand, not magic you're scared to touch."
+        },
+        {
+          "kind": "note",
+          "tone": "warn",
+          "text": "Frameworks usually load from a CDN link. In this course's offline examples we use plain CSS, but in a real project you'd add the framework's <link> in the head."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "If every site uses the same template unchanged, the web starts to look like a row of identical flats. Change the colours and fonts; give yours a balcony."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "Loading a whole framework just to center one button.",
+          "right": "button { display: block; margin: 0 auto; }",
+          "why": "A framework adds a big file to download. For small jobs, a few lines of your own CSS are lighter."
+        },
+        {
+          "wrong": ".btn { color: red !important; }  /* fighting the framework */",
+          "right": "Load your own stylesheet after the framework and use a class of equal or higher specificity.",
+          "why": "Your CSS wins ties when it comes later. Stacking !important makes future changes painful."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "What is a responsive template?",
+          "options": ["A browser setting", "A ready-made page layout you fill with your content", "A JavaScript library", "A kind of image"],
+          "answer": 1,
+          "explain": "A template is a finished layout. You keep the structure and change the content and styling."
+        },
+        {
+          "question": "In Bootstrap-style classes, what does `col-md-4` usually mean?",
+          "options": ["4 pixels wide", "4 of 12 columns from medium screens up", "4 columns on phones only", "The 4th column"],
+          "answer": 1,
+          "explain": "Frameworks with a 12-column grid use classes like col-md-4 to say \"take 4 columns at medium width and above\"."
+        }
+      ],
+      "tryIt": {
+        "task": "Turn this into a mini template: center the main area at max 800px, make the cards an auto-fit grid, and change the colours to make it yours.",
+        "html": "<header>Arjun's Photos</header>\n<main>\n  <div class=\"card\">Mountains</div>\n  <div class=\"card\">Rivers</div>\n  <div class=\"card\">Markets</div>\n</main>",
+        "css": "body { margin: 0; font-family: system-ui; }\nheader { background: #7c5cff; color: white; padding: 12px; }\n.card { background: #ffe7a8; padding: 24px; margin: 8px; border-radius: 10px; }"
+      },
+      "remember": "Frameworks and templates are shortcuts; plain CSS is the road they're built on.",
+      "related": ["css-rwd-grid-view", "css-website-layout"]
+    }
+  ]
+}

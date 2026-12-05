@@ -1,0 +1,606 @@
+{
+  "subject": "js",
+  "id": "js-functions-advanced",
+  "title": "JS Functions, Deeper",
+  "order": 9,
+  "blurb": "this, call, apply and bind, self-running functions, and closures that remember.",
+  "topics": [
+    {
+      "id": "js-function-this",
+      "title": "this, call, apply and bind",
+      "covers": [
+        "Function this",
+        "Function Call",
+        "Function Apply",
+        "Function Bind"
+      ],
+      "level": "intermediate",
+      "minutes": 14,
+      "intro": "Inside a function, the word this means \"the object that called me\". It isn't fixed when you write the function; it's decided each time the function is called. call, apply and bind let you choose this yourself, so one function can work for many objects.",
+      "analogy": {
+        "icon": "📱",
+        "title": "Who's holding the phone?",
+        "text": "A shared phone has a contact called \"Me\". Whoever is holding the phone when you tap it, that's who \"Me\" rings. this works the same way: it's whoever is holding the function at the moment it's called. asha.introduce() means Asha is holding it. Pull the function away and nobody is holding it, so this is lost."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "this = whoever is holding the phone at call time",
+          "html": "<div class='g'><div class='c'><div class='who a'>🙋‍♀️ asha</div><div class='ph'>📱 .introduce()</div><div class='res'>this ▶ <b>asha</b></div></div><div class='c'><div class='who r'>🙋‍♂️ ravi</div><div class='ph'>📱 .introduce()</div><div class='res'>this ▶ <b>ravi</b></div></div><div class='c'><div class='who n'>🫥 nobody</div><div class='ph'>📱 introduce()</div><div class='res bad'>this ▶ <b>undefined</b></div></div></div>",
+          "css": "body{margin:0;font:14px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.g{display:flex;gap:14px}.c{background:#fff;border-radius:16px;padding:12px;display:grid;gap:8px;justify-items:center;box-shadow:0 2px 10px #0001;width:130px}.who{font:700 14px system-ui;padding:6px 10px;border-radius:10px}.a{background:#ffe3ea}.r{background:#dff7f2}.n{background:#eee;color:#777}.ph{font:600 13px ui-monospace,monospace;background:#efe9ff;border:2px solid #7c5cff;border-radius:10px;padding:6px 8px}.res{font:13px ui-monospace,monospace}.res b{color:#7c5cff}.bad b{color:#e0446a}",
+          "caption": "The same function gives a different this depending on what is in front of the dot when you call it."
+        },
+        {
+          "kind": "example",
+          "heading": "this in a method",
+          "js": "function introduce() {\n  return `Hi, I'm ${this.firstName}`;\n}\n\nconst asha = { firstName: \"Asha\", introduce };\nconst ravi = { firstName: \"Ravi\", introduce };\n\nconsole.log(asha.introduce());\nconsole.log(ravi.introduce());\n\nconst lost = asha.introduce;\ntry {\n  console.log(lost());\n} catch (e) {\n  console.log(\"Lost this:\", e.message);\n}",
+          "explain": "One function, shared by two objects. asha.introduce() prints Hi, I'm Asha and ravi.introduce() prints Hi, I'm Ravi. Copying the function into lost and calling it with nothing in front of the dot loses this: you'll see Hi, I'm undefined (or an error in strict mode, where this is undefined).",
+          "notes": [
+            {
+              "line": 2,
+              "text": "Decided at call time, not here"
+            },
+            {
+              "line": 5,
+              "text": "Both objects share the same function"
+            },
+            {
+              "line": 8,
+              "text": "asha is before the dot, so this = asha"
+            },
+            {
+              "line": 13,
+              "text": "Nothing before the dot: this is lost"
+            }
+          ]
+        },
+        {
+          "kind": "table",
+          "heading": "What this is, case by case",
+          "columns": [
+            "How the function is called",
+            "this is..."
+          ],
+          "rows": [
+            [
+              "obj.method()",
+              "obj, the thing before the dot"
+            ],
+            [
+              "plain call: fn()",
+              "undefined in strict mode (the global object otherwise)"
+            ],
+            [
+              "arrow function",
+              "borrowed from the code around it; arrows have no this of their own"
+            ],
+            [
+              "fn.call(x) / fn.apply(x) / fn.bind(x)()",
+              "x, whatever you choose"
+            ],
+            [
+              "new Fn()",
+              "the brand-new object being built"
+            ],
+            [
+              "event listener (regular function)",
+              "the element the listener is on"
+            ]
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "call and apply: borrow a function for one call",
+          "js": "function order(item, qty) {\n  return `${this.firstName} orders ${qty} ${item}`;\n}\n\nconst meera = { firstName: \"Meera\" };\nconst kabir = { firstName: \"Kabir\" };\n\nconsole.log(order.call(meera, \"dosa\", 2));\nconsole.log(order.apply(kabir, [\"idli\", 4]));\n\nconst nums = [4, 9, 2];\nconsole.log(Math.max.apply(null, nums));",
+          "explain": "call runs the function right now with this set to meera, passing the other arguments one by one: Meera orders 2 dosa. apply does the same but takes the arguments as an array: Kabir orders 4 idli. The last line uses apply to pass an array to Math.max, printing 9 (today you'd write Math.max(...nums)).",
+          "notes": [
+            {
+              "line": 8,
+              "text": "this = meera, then arguments one by one"
+            },
+            {
+              "line": 9,
+              "text": "this = kabir, then arguments in an array"
+            },
+            {
+              "line": 12,
+              "text": "Classic trick: spread an array as arguments"
+            }
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "bind: glue this on for later",
+          "js": "const priya = {\n  firstName: \"Priya\",\n  hello() {\n    console.log(\"Hello from \" + this.firstName);\n  }\n};\n\nconst helloLater = priya.hello.bind(priya);\nsetTimeout(helloLater, 100);\n\nfunction multiply(a, b) {\n  return a * b;\n}\nconst double = multiply.bind(null, 2);\nconsole.log(double(21));",
+          "explain": "bind doesn't call anything; it returns a new function with this locked to priya. That's perfect for timers and event listeners, which call your function later with nothing before the dot. It prints 42 first (double is multiply with a fixed to 2), then Hello from Priya after 100 ms.",
+          "notes": [
+            {
+              "line": 8,
+              "text": "A new function with this glued on"
+            },
+            {
+              "line": 9,
+              "text": "Called later, but this stays priya"
+            },
+            {
+              "line": 14,
+              "text": "bind can also pre-fill arguments"
+            }
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "Arrow functions borrow this",
+          "js": "const team = {\n  name: \"Tigers\",\n  players: [\"Asha\", \"Ravi\"],\n  show() {\n    this.players.forEach(p => {\n      console.log(`${p} plays for the ${this.name}`);\n    });\n  }\n};\n\nteam.show();",
+          "explain": "show is a regular method, so its this is team. The arrow inside forEach has no this of its own; it borrows show's, so it prints Asha plays for the Tigers and Ravi plays for the Tigers. A regular function callback there would get its own this and lose the team.",
+          "notes": [
+            {
+              "line": 4,
+              "text": "Called as team.show(), so this = team"
+            },
+            {
+              "line": 5,
+              "text": "Arrow: uses the this from show"
+            }
+          ]
+        },
+        {
+          "kind": "table",
+          "heading": "call vs apply vs bind",
+          "columns": [
+            "Method",
+            "Runs now?",
+            "Arguments",
+            "Gives back"
+          ],
+          "rows": [
+            [
+              "fn.call(obj, a, b)",
+              "yes",
+              "one by one",
+              "the function's result"
+            ],
+            [
+              "fn.apply(obj, [a, b])",
+              "yes",
+              "as one array",
+              "the function's result"
+            ],
+            [
+              "fn.bind(obj, a)",
+              "no",
+              "optional, pre-filled",
+              "a new function to call later"
+            ]
+          ]
+        },
+        {
+          "kind": "note",
+          "tone": "tip",
+          "text": "Memory trick: Apply takes an Array; Call takes Commas; Bind makes a Bound copy for later."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "this is the only word in JavaScript that changes its meaning depending on who's asking. Philosophers have been debating \"who am I?\" for centuries; JavaScript answers \"whoever's in front of the dot\"."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "const user = {\n  name: \"Asha\",\n  hi: () => console.log(this.name)\n};",
+          "right": "const user = {\n  name: \"Asha\",\n  hi() { console.log(this.name); }\n};",
+          "why": "Arrow functions don't get their own this, so an arrow used as a method can't see the object. Use method shorthand for methods."
+        },
+        {
+          "wrong": "setTimeout(priya.hello, 1000); // this is lost",
+          "right": "setTimeout(priya.hello.bind(priya), 1000);\n// or: setTimeout(() => priya.hello(), 1000);",
+          "why": "Passing priya.hello hands over the bare function; the timer later calls it with nothing before the dot. bind it, or wrap it in an arrow."
+        },
+        {
+          "wrong": "fn.apply(obj, 1, 2);",
+          "right": "fn.apply(obj, [1, 2]);\n// or: fn.call(obj, 1, 2);",
+          "why": "apply wants the arguments in one array. With separate values, use call."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "What does this print?",
+          "code": "function hi() { return \"Hi \" + this.n; }\nconst kabir = { n: \"Kabir\", hi };\nconst meera = { n: \"Meera\", hi };\nconsole.log(meera.hi());",
+          "options": [
+            "Hi Kabir",
+            "Hi Meera",
+            "Hi undefined",
+            "An error"
+          ],
+          "answer": 1,
+          "explain": "this is decided at call time. meera is before the dot, so this.n is \"Meera\"."
+        },
+        {
+          "question": "Which one does NOT run the function immediately?",
+          "options": [
+            "call",
+            "apply",
+            "bind",
+            "All of them run it"
+          ],
+          "answer": 2,
+          "explain": "bind returns a new function with this fixed; you call it later."
+        },
+        {
+          "question": "Why use an arrow function inside a method's forEach?",
+          "options": [
+            "Arrows are faster",
+            "Arrows borrow the method's this",
+            "forEach only accepts arrows",
+            "Arrows have their own this"
+          ],
+          "answer": 1,
+          "explain": "Arrows have no this of their own, so they use the surrounding method's this, which is the object."
+        }
+      ],
+      "tryIt": {
+        "task": "call already works for the car. Add an apply line that makes the bike \"green\" (arguments in an array), then use bind to make describeBike, a function that always describes bike, and call it with \"red\".",
+        "js": "function describe(color) {\n  console.log(`The ${this.type} is ${color}`);\n}\n\nconst car = { type: \"car\" };\nconst bike = { type: \"bike\" };\n\ndescribe.call(car, \"blue\");\n// describe.apply(...)\n// const describeBike = describe.bind(...)\n// describeBike(\"red\");"
+      },
+      "remember": "this is whoever's holding the phone at call time; call, apply and bind let you hand the phone to someone.",
+      "related": [
+        "js-object-methods",
+        "js-function-expressions",
+        "js-closures",
+        "js-strict-mode"
+      ]
+    },
+    {
+      "id": "js-iife",
+      "title": "IIFE: functions that run themselves",
+      "covers": [
+        "Function IIFE"
+      ],
+      "level": "intermediate",
+      "minutes": 8,
+      "intro": "An IIFE (say \"iffy\") is an Immediately Invoked Function Expression: a function that is defined and run in the same breath. Anything created inside stays private, so it can't clash with other code. It's how people kept variables tidy before modules, and you'll still meet it in older code and scripts.",
+      "analogy": {
+        "icon": "⛺",
+        "title": "A pop-up tent",
+        "text": "You throw a pop-up tent and it opens by itself straight away. What you do inside stays inside: nobody outside can see your snacks. When you're done, the tent folds away. An IIFE pops open, runs, keeps its variables private, and is gone."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "Anatomy of an IIFE",
+          "html": "<div class='w'><div class='code'><span class='p'>(</span><span class='f'>function () { const secret = 42; console.log(secret); }</span><span class='p'>)</span><span class='r'>()</span>;</div><div class='lbls'><div class='l lp'>① wrap in ( )<br><small>makes it an expression</small></div><div class='l lf'>② the function<br><small>its variables stay inside</small></div><div class='l lr'>③ call it now<br><small>the final ( )</small></div></div></div>",
+          "css": "body{margin:0;font:14px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.w{display:grid;gap:14px;justify-items:center}.code{font:600 13px ui-monospace,monospace;background:#fff;padding:12px 14px;border-radius:12px;box-shadow:0 2px 10px #0001}.p{background:#ffe7a8;color:#8a5a00;padding:2px 4px;border-radius:5px;font-size:16px}.f{background:#efe9ff;padding:2px 4px;border-radius:5px}.r{background:#dff7f2;color:#0f7f6c;padding:2px 4px;border-radius:5px;font-size:16px}.lbls{display:flex;gap:12px}.l{font:700 13px system-ui;border-radius:10px;padding:8px 12px;text-align:center}.l small{font-weight:400;color:#555}.lp{background:#ffe7a8}.lf{background:#efe9ff}.lr{background:#dff7f2}",
+          "caption": "Brackets around the function, then brackets to call it."
+        },
+        {
+          "kind": "example",
+          "heading": "Run once, keep things private",
+          "js": "(function () {\n  const secret = \"tiffin code 42\";\n  console.log(\"Inside:\", secret);\n})();\n\n(() => {\n  console.log(\"Arrow IIFE runs too\");\n})();\n\n(function (name) {\n  console.log(\"Welcome, \" + name);\n})(\"Arjun\");\n\nconsole.log(typeof secret);",
+          "explain": "All three run immediately, printing Inside: tiffin code 42, Arrow IIFE runs too and Welcome, Arjun (the last one passes an argument in the calling brackets). The final line prints undefined: secret only lived inside the first IIFE.",
+          "notes": [
+            {
+              "line": 1,
+              "text": "Opening bracket wraps the function"
+            },
+            {
+              "line": 4,
+              "text": "Close the wrap, then call it"
+            },
+            {
+              "line": 6,
+              "text": "Arrow functions can be IIFEs too"
+            },
+            {
+              "line": 12,
+              "text": "Arguments go in the calling brackets"
+            },
+            {
+              "line": 14,
+              "text": "Not visible outside"
+            }
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "The module pattern: private data, public tools",
+          "js": "const counter = (function () {\n  let count = 0;\n  return {\n    add() { count++; return count; },\n    reset() { count = 0; }\n  };\n})();\n\nconsole.log(counter.add());\nconsole.log(counter.add());\ncounter.reset();\nconsole.log(counter.add());\nconsole.log(counter.count);",
+          "explain": "The IIFE runs once and returns an object of methods. Prints 1, 2, then 1 after the reset. counter.count prints undefined: the real count is hidden inside, and only add and reset can touch it. This works because of closures.",
+          "notes": [
+            {
+              "line": 2,
+              "text": "Private: only the methods below can see it"
+            },
+            {
+              "line": 3,
+              "text": "Hand back just the public parts"
+            },
+            {
+              "line": 13,
+              "text": "No direct access from outside"
+            }
+          ]
+        },
+        {
+          "kind": "steps",
+          "heading": "How the browser reads an IIFE",
+          "items": [
+            {
+              "label": "Sees ( first",
+              "detail": "so it treats what follows as an expression, not a declaration"
+            },
+            {
+              "label": "Builds the function value",
+              "detail": "nothing has run yet"
+            },
+            {
+              "label": "Hits the final ()",
+              "detail": "calls that function right away"
+            },
+            {
+              "label": "Function finishes",
+              "detail": "its local variables vanish unless something returned still uses them"
+            }
+          ]
+        },
+        {
+          "kind": "text",
+          "heading": "Do you still need IIFEs?",
+          "body": "Less than before. In modern code, let and const are block-scoped, so a plain { } block keeps variables private, and ES modules give every file its own scope.\n\nYou'll still see IIFEs in older libraries, in quick scripts, and when you want to use await at the top of code that isn't a module: (async () => { ... })()."
+        },
+        {
+          "kind": "note",
+          "tone": "warn",
+          "text": "If the line before an IIFE has no semicolon, JavaScript may glue them together and try to call the previous value. That's why some people start IIFEs with a leading ;(function () { ... })()."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "IIFE was named by a blogger in 2010. Before that people called it a \"self-executing anonymous function\", which is a mouthful even for a programmer."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "function () {\n  console.log(\"hi\");\n}();",
+          "right": "(function () {\n  console.log(\"hi\");\n})();",
+          "why": "Without the wrapping brackets, a line starting with function is read as a declaration, which needs a name and can't be called like that. It's a syntax error."
+        },
+        {
+          "wrong": "const total = 10\n(function () { console.log(\"go\"); })();",
+          "right": "const total = 10;\n(function () { console.log(\"go\"); })();",
+          "why": "No semicolon, so JavaScript reads 10(function...) and tries to call 10, throwing \"10 is not a function\"."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "What does this print?",
+          "code": "const x = (function (a, b) {\n  return a + b;\n})(2, 3);\nconsole.log(x);",
+          "options": [
+            "5",
+            "undefined",
+            "An error",
+            "Nothing"
+          ],
+          "answer": 0,
+          "explain": "The IIFE runs immediately with 2 and 3 and its return value is stored in x."
+        },
+        {
+          "question": "What is the main benefit of an IIFE?",
+          "options": [
+            "It runs faster",
+            "Its variables stay private and run-once setup is tidy",
+            "It can be called many times",
+            "It replaces loops"
+          ],
+          "answer": 1,
+          "explain": "Everything declared inside stays inside, so it never clashes with other code."
+        },
+        {
+          "question": "Which is a correct IIFE?",
+          "options": [
+            "function(){}()",
+            "(function(){})()",
+            "function(){}.call",
+            "{function(){}}()"
+          ],
+          "answer": 1,
+          "explain": "Wrap the function in brackets so it is an expression, then call it with ()."
+        }
+      ],
+      "tryIt": {
+        "task": "Turn this into an IIFE so that greeting is private: wrap it and call it immediately. Then add an argument so it greets \"Priya\".",
+        "js": "function setup() {\n  const greeting = \"Namaste\";\n  console.log(greeting + \"!\");\n}\nsetup();\n\nconsole.log(typeof greeting);"
+      },
+      "remember": "(function () { ... })() runs right now and keeps its insides private.",
+      "related": [
+        "js-closures",
+        "js-scope",
+        "js-function-expressions"
+      ]
+    },
+    {
+      "id": "js-closures",
+      "title": "Closures: functions that remember",
+      "covers": [
+        "Function Closures"
+      ],
+      "level": "intermediate",
+      "minutes": 12,
+      "intro": "A closure is a function that remembers the variables from the place it was created, even after that place has finished running. It sounds like magic, but it's how counters keep counting, how private data stays private, and how callbacks still know what they need later.",
+      "analogy": {
+        "icon": "🎒",
+        "title": "A school bag the function carries",
+        "text": "When a function is made inside another, it packs a backpack with the variables it can see there. Even after the outer function has gone home, the inner function still carries that bag and can open it any time. Each new function made gets its own bag."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "The inner function carries a backpack",
+          "html": "<div class='w'><div class='outer'><span class='t'>makeCounter() <small>finished running</small></span><div class='inner'><div class='fn'>⚙️ function () { count++ }</div><div class='bag'>🎒<div class='item'>count = <b>2</b></div></div></div></div><div class='note'>count should have disappeared with makeCounter,<br>but the inner function packed it and still uses it.</div></div>",
+          "css": "body{margin:0;font:14px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.w{display:grid;gap:12px;justify-items:center}.outer{border:3px dashed #bbb;border-radius:18px;padding:12px 16px;background:#fafafa}.t{font:700 13px ui-monospace,monospace;color:#999}.t small{font:12px system-ui;margin-left:6px}.inner{display:flex;align-items:center;gap:14px;margin-top:10px}.fn{font:600 14px ui-monospace,monospace;background:#efe9ff;border:2px solid #7c5cff;border-radius:12px;padding:10px 12px}.bag{font-size:34px;display:flex;align-items:center;gap:6px;background:#ffe7a8;border:2px solid #ffb547;border-radius:16px;padding:6px 12px}.item{font:600 14px ui-monospace,monospace;background:#fff;border-radius:8px;padding:6px 8px}.item b{color:#e0446a}.note{font-size:13px;color:#555;text-align:center}",
+          "caption": "The outer function has finished, but its count lives on in the backpack of the function it returned.",
+          "height": 240
+        },
+        {
+          "kind": "example",
+          "heading": "A counter that remembers",
+          "js": "function makeCounter() {\n  let count = 0;\n  return function () {\n    count++;\n    return count;\n  };\n}\n\nconst counterA = makeCounter();\nconsole.log(counterA());\nconsole.log(counterA());\nconsole.log(counterA());\n\nconst counterB = makeCounter();\nconsole.log(counterB());\nconsole.log(counterA());",
+          "explain": "makeCounter finishes straight away, yet the returned function keeps using count. counterA prints 1, 2, 3. counterB has its own fresh backpack, so it prints 1. Back to counterA: 4. Every call of makeCounter packs a new, separate count.",
+          "notes": [
+            {
+              "line": 2,
+              "text": "Lives inside makeCounter"
+            },
+            {
+              "line": 3,
+              "text": "Returns a function that uses count"
+            },
+            {
+              "line": 9,
+              "text": "makeCounter is done, but count lives on"
+            },
+            {
+              "line": 14,
+              "text": "A second, separate backpack"
+            }
+          ]
+        },
+        {
+          "kind": "steps",
+          "heading": "What happens step by step",
+          "items": [
+            {
+              "label": "makeCounter() is called",
+              "detail": "it creates count = 0"
+            },
+            {
+              "label": "It builds the inner function",
+              "detail": "the function notes that it uses count: it packs its backpack"
+            },
+            {
+              "label": "makeCounter returns and ends",
+              "detail": "normally count would be thrown away now"
+            },
+            {
+              "label": "counterA() is called later",
+              "detail": "it opens the backpack, finds count, and adds 1"
+            },
+            {
+              "label": "The bag stays packed",
+              "detail": "as long as counterA exists, so does its count"
+            }
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "Function factories and private data",
+          "js": "function makeGreeter(greeting) {\n  return name => `${greeting}, ${name}!`;\n}\nconst hindi = makeGreeter(\"Namaste\");\nconst tamil = makeGreeter(\"Vanakkam\");\nconsole.log(hindi(\"Asha\"));\nconsole.log(tamil(\"Ravi\"));\n\nfunction makeWallet(start) {\n  let balance = start;\n  return {\n    spend(amt) { balance -= amt; return balance; },\n    check() { return balance; }\n  };\n}\nconst wallet = makeWallet(500);\nwallet.spend(120);\nconsole.log(wallet.check());\nconsole.log(wallet.balance);",
+          "explain": "Each greeter remembers its own greeting: Namaste, Asha! and Vanakkam, Ravi!. The wallet's balance can only be changed through spend: after spending 120 check() prints 380, and wallet.balance prints undefined because balance isn't a property at all, it's in the backpack.",
+          "notes": [
+            {
+              "line": 2,
+              "text": "The arrow remembers greeting"
+            },
+            {
+              "line": 10,
+              "text": "Private: no one outside can touch it"
+            },
+            {
+              "line": 19,
+              "text": "Not reachable from outside"
+            }
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "Closures in loops and timers",
+          "js": "for (let i = 1; i <= 3; i++) {\n  setTimeout(() => console.log(\"let:\", i), 0);\n}\n\nfor (var j = 1; j <= 3; j++) {\n  setTimeout(() => console.log(\"var:\", j), 0);\n}",
+          "explain": "With let, every round of the loop gets its own i, so each callback packs a different one: let: 1, let: 2, let: 3. With var there's only one j shared by all, and by the time the timers run the loop has pushed it to 4: var: 4 three times. One more reason to use let."
+        },
+        {
+          "kind": "compare",
+          "heading": "Without and with a closure",
+          "left": {
+            "label": "Global variable",
+            "code": "let count = 0;\nfunction add() {\n  count++;\n  return count;\n}\n// any code can do: count = 999",
+            "note": "Works, but anything anywhere can change or break count."
+          },
+          "right": {
+            "label": "Closure",
+            "code": "const add = (() => {\n  let count = 0;\n  return () => ++count;\n})();\n// count is unreachable",
+            "note": "Only add can touch count. Safe and tidy."
+          }
+        },
+        {
+          "kind": "note",
+          "tone": "tip",
+          "text": "You've already used closures: every callback that uses a variable from outside itself (an event handler reading a counter, a timer printing a name) is a closure."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "Closures are a bit like that friend who still remembers what you said in Class 3. The conversation ended years ago, but they kept a copy."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "for (var i = 0; i < 3; i++) {\n  setTimeout(() => console.log(i), 0);\n} // 3 3 3",
+          "right": "for (let i = 0; i < 3; i++) {\n  setTimeout(() => console.log(i), 0);\n} // 0 1 2",
+          "why": "var makes one shared i for the whole loop; let makes a fresh one each round, so each callback remembers its own value."
+        },
+        {
+          "wrong": "const c = makeCounter;\nc(); // returns a function, not 1",
+          "right": "const c = makeCounter();\nc(); // 1",
+          "why": "You need to call the factory once to get the counter function, then call the counter."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "What does this print?",
+          "code": "function make() {\n  let x = 0;\n  return () => ++x;\n}\nconst f = make();\nconsole.log(f(), f());",
+          "options": [
+            "1 1",
+            "1 2",
+            "2 2",
+            "0 1"
+          ],
+          "answer": 1,
+          "explain": "Both calls use the same backpack, so the same x keeps growing: 1, then 2."
+        },
+        {
+          "question": "What does this print?",
+          "code": "function make() {\n  let x = 0;\n  return () => ++x;\n}\nconst f = make();\nf(); f();\nconst g = make();\nconsole.log(g());",
+          "options": [
+            "1",
+            "2",
+            "3",
+            "0"
+          ],
+          "answer": 0,
+          "explain": "g came from a separate make() call, so it has its own fresh x starting at 0."
+        },
+        {
+          "question": "What is a closure?",
+          "options": [
+            "A function that closes the browser tab",
+            "A function plus the variables it remembers from where it was made",
+            "A way to end a loop early",
+            "A function with no parameters"
+          ],
+          "answer": 1,
+          "explain": "The function keeps access to the variables around it at the time it was created."
+        }
+      ],
+      "tryIt": {
+        "task": "Write makeMultiplier(n) that returns a function which multiplies its argument by n. Make double and triple and print double(5) and triple(5). Bonus: give makeCounter a step parameter.",
+        "js": "function makeCounter() {\n  let count = 0;\n  return () => {\n    count++;\n    return count;\n  };\n}\nconst next = makeCounter();\nconsole.log(next(), next(), next());\n\n// function makeMultiplier(n) { ... }"
+      },
+      "remember": "A closure is a function with a backpack: it carries the variables from where it was born.",
+      "related": [
+        "js-scope",
+        "js-iife",
+        "js-callbacks-timers",
+        "js-let-const"
+      ]
+    }
+  ]
+}

@@ -13,9 +13,14 @@ import { LessonPage } from './pages/LessonPage';
 import { LoginPage } from './pages/LoginPage';
 import { SchedulePage } from './pages/SchedulePage';
 import { TrackPage } from './pages/TrackPage';
+import { PracticePage } from './pages/PracticePage';
+import { TestPage } from './pages/TestPage';
+import { examById } from './lib/assess';
 
 // Monaco is large; load the Code Lab only when a student opens it.
 const LabPage = lazy(() => import('./pages/LabPage'));
+const ChatPage = lazy(() => import('./pages/ChatPage'));
+
 
 export function App() {
   const user = useSession();
@@ -36,6 +41,15 @@ function SignedIn({ user }: { user: User }) {
   if (route.name === 'class') {
     const lesson = lessonById(route.lessonId);
     return lesson ? <ClassroomPage key={lesson.id} lesson={lesson} /> : <FullNotFound />;
+  }
+  // Quizzes and exams: a focused test screen.
+  if (route.name === 'quiz') {
+    const lesson = lessonById(route.lessonId);
+    return lesson ? <TestPage key={lesson.id} kind="quiz" lesson={lesson} /> : <FullNotFound />;
+  }
+  if (route.name === 'exam') {
+    const exam = examById(route.examId);
+    return exam ? <TestPage key={exam.id} kind="exam" exam={exam} /> : <FullNotFound />;
   }
   if (route.name === 'lab') {
     const lesson = lessonById(route.lessonId);
@@ -67,6 +81,14 @@ function Page({ route, user, search }: { route: Route; user: User; search: strin
     }
     case 'schedule':
       return <SchedulePage />;
+    case 'chat':
+      return (
+        <Suspense fallback={<div className="lab-loading">Opening chat…</div>}>
+          <ChatPage chatId={route.chatId} />
+        </Suspense>
+      );
+    case 'practice':
+      return <PracticePage section={route.section} />;
     case 'learn': {
       const lesson = lessonById(route.lessonId);
       return lesson ? <LessonPage key={lesson.id} lesson={lesson} /> : <NotFound />;

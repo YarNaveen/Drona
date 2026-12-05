@@ -1,4 +1,4 @@
-export type { Board, Course, CourseModule, DiagramName, LectureSlide, Lesson, LessonStep, TargetApp } from './types.ts';
+export type { Board, Course, CourseModule, DiagramName, LectureSlide, Lesson, LessonStep, PracticeQuestion, TargetApp } from './types.ts';
 export { planSessions, parseLocalDate, parseLocalDateTime, toLocalDateString, toLocalDateTimeString, toICS } from './schedule.ts';
 export { explainLine, explainTerm } from './glossary.ts';
 export type { GlossaryEntry } from './glossary.ts';

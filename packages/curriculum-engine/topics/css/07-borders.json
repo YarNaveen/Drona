@@ -1,0 +1,408 @@
+{
+  "subject": "css",
+  "id": "css-borders",
+  "title": "CSS Borders",
+  "order": 7,
+  "blurb": "Draw lines around boxes: solid, dashed, dotted, thick, thin, coloured and rounded.",
+  "topics": [
+    {
+      "id": "css-border-style",
+      "title": "Borders and border-style",
+      "covers": ["CSS Borders", "Border Style"],
+      "level": "beginner",
+      "minutes": 8,
+      "intro": "A border is a line drawn around an element's box. The most important border property is border-style, because without a style there is no border at all. Choose solid, dashed, dotted and more to frame cards, buttons and photos.",
+      "analogy": {
+        "icon": "🖼️",
+        "title": "A frame around a photo",
+        "text": "Put a photo in a frame and suddenly it looks finished. Frames come in styles: a plain wooden edge, a double line, a dotted craft border. border-style picks the kind of frame. No frame chosen? Then the photo just sits there bare."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "Every border-style, side by side",
+          "html": "<div class='grid'><div class='b' style='border-style:solid'>solid</div><div class='b' style='border-style:dashed'>dashed</div><div class='b' style='border-style:dotted'>dotted</div><div class='b' style='border-style:double'>double</div><div class='b' style='border-style:groove'>groove</div><div class='b' style='border-style:ridge'>ridge</div><div class='b' style='border-style:inset'>inset</div><div class='b' style='border-style:outset'>outset</div><div class='b' style='border-style:none'>none</div><div class='b' style='border-style:hidden'>hidden</div></div>",
+          "css": "body{margin:0;font:600 13px ui-monospace,monospace;display:grid;place-items:center;height:100vh;background:#faf8ff}.grid{display:grid;grid-template-columns:repeat(5,110px);gap:14px}.b{height:56px;display:grid;place-items:center;border-width:6px;border-color:#7c5cff;background:#fff;border-radius:6px;color:#3b2a8f}",
+          "caption": "Same 6px purple border, ten different styles. none and hidden draw nothing.",
+          "height": 240
+        },
+        {
+          "kind": "example",
+          "heading": "Your first border",
+          "html": "<p class='card'>Asha's notice board</p>",
+          "css": "p.card {\n  border-style: solid;\n  padding: 12px;\n  font-family: system-ui;\n}",
+          "explain": "Just one line, border-style: solid, and a border appears. The browser picks a default width (medium, about 3px) and uses the text colour.",
+          "notes": [{ "line": 1, "text": "The class card is what the CSS targets" }]
+        },
+        {
+          "kind": "text",
+          "heading": "Why style comes first",
+          "body": "A border has three parts: a style, a width and a colour. The style is the boss. The default style is `none`, so if you only set a width and a colour, you still see nothing.\n\nSet `border-style` and the other two get sensible defaults. That's why `border: 2px red` does nothing, but `border: 2px solid red` works."
+        },
+        {
+          "kind": "example",
+          "heading": "Mixing styles on one page",
+          "html": "<div class='ticket'>🎟️ Train ticket: Pune to Mumbai</div>\n<div class='alert'>Platform changed!</div>\n<div class='stamp'>PAID</div>",
+          "css": "div { padding: 10px; margin: 8px; font-family: system-ui; }\n.ticket { border-style: dashed; }\n.alert { border-style: double; border-width: 6px; color: crimson; }\n.stamp { border-style: dotted; display: inline-block; }",
+          "explain": "Dashed looks like a cut-here ticket, double feels important, dotted feels playful. Choose the style that matches the mood.",
+          "notes": [
+            { "line": 1, "text": "dashed: like a tear-off ticket" },
+            { "line": 2, "text": "double: needs at least 3px width to show two lines" },
+            { "line": 3, "text": "dotted: round dots" }
+          ]
+        },
+        {
+          "kind": "table",
+          "heading": "The border-style values",
+          "columns": ["Value", "What you see"],
+          "rows": [
+            ["solid", "one plain line (used 90% of the time)"],
+            ["dashed", "short dashes"],
+            ["dotted", "round dots"],
+            ["double", "two parallel lines"],
+            ["groove / ridge", "a 3D carved-in or raised line"],
+            ["inset / outset", "the whole box looks pressed in or popping out"],
+            ["none", "no border (the default)"],
+            ["hidden", "no border, and it wins conflicts in tables"]
+          ]
+        },
+        {
+          "kind": "note",
+          "tone": "tip",
+          "text": "groove, ridge, inset and outset depend on the border colour to fake light and shadow. They look old-fashioned on most modern sites, so solid, dashed and dotted are your everyday friends."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "Websites in the 1990s loved outset borders on every button. If you want your page to look like it was made on a computer with a beige box, now you know the secret."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "p { border-width: 2px; border-color: blue; }",
+          "right": "p { border-width: 2px; border-color: blue; border-style: solid; }",
+          "why": "The default style is none, so width and colour alone draw nothing. Always give a style."
+        },
+        {
+          "wrong": ".box { border-style: double; border-width: 1px; }",
+          "right": ".box { border-style: double; border-width: 4px; }",
+          "why": "A double border needs room for two lines and a gap. At 1px it just looks solid."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Which line actually shows a border?",
+          "options": ["border: 3px red;", "border-color: red;", "border-style: dotted;", "border-width: 3px;"],
+          "answer": 2,
+          "explain": "Only a style turns the border on. The other lines leave the style at none."
+        },
+        {
+          "question": "What does border-style: double need to look right?",
+          "options": ["A width of at least 3px", "A background colour", "A rounded corner", "Nothing special"],
+          "answer": 0,
+          "explain": "Two lines plus a gap need space. Give it 3px or more."
+        }
+      ],
+      "tryIt": {
+        "task": "Give each box a different border-style: dashed, dotted, double and groove. Then make the double one 6px wide so both lines show clearly.",
+        "html": "<div class='box'>One</div>\n<div class='box'>Two</div>\n<div class='box'>Three</div>\n<div class='box'>Four</div>",
+        "css": ".box {\n  border-style: solid;\n  border-color: #7c5cff;\n  padding: 10px;\n  margin: 8px;\n  font-family: system-ui;\n}"
+      },
+      "remember": "No style, no border: border-style switches the line on.",
+      "related": ["css-border-width-color", "css-border-sides-shorthand"]
+    },
+    {
+      "id": "css-border-width-color",
+      "title": "Border width and colour",
+      "covers": ["Border Width", "Border Color"],
+      "level": "beginner",
+      "minutes": 7,
+      "intro": "Once a border has a style, you can make it thicker or thinner with border-width and paint it with border-color. Thin grey lines feel calm, thick bright lines shout. You can even give each side its own value.",
+      "analogy": {
+        "icon": "🖍️",
+        "title": "Choosing a crayon",
+        "text": "Drawing a box around your name on a chart? First you pick the kind of line (style), then a crayon: a fine pencil or a fat marker (width), red or blue (colour). Same box, very different feel."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "Width from thin to thick, colour from calm to loud",
+          "html": "<div class='col'><div class='row'><span class='w' style='border-width:1px'>1px</span><span class='w' style='border-width:3px'>3px</span><span class='w' style='border-width:6px'>6px</span><span class='w' style='border-width:12px'>12px</span></div><div class='row'><span class='c' style='border-color:#c9c9d6'>#c9c9d6</span><span class='c' style='border-color:#22c3a6'>#22c3a6</span><span class='c' style='border-color:#ffb547'>#ffb547</span><span class='c' style='border-color:#ff6b8b'>#ff6b8b</span></div></div>",
+          "css": "body{margin:0;font:600 12px ui-monospace,monospace;display:grid;place-items:center;height:100vh;background:#faf8ff}.col{display:grid;gap:18px}.row{display:flex;gap:14px}.w,.c{width:96px;height:50px;display:grid;place-items:center;background:#fff;border-style:solid;border-radius:8px}.w{border-color:#7c5cff}.c{border-width:5px}",
+          "caption": "Top row: same colour, growing width. Bottom row: same width, different colours."
+        },
+        {
+          "kind": "example",
+          "heading": "Width and colour together",
+          "html": "<div class='calm'>Calm note</div>\n<div class='loud'>Exam tomorrow!</div>",
+          "css": ".calm {\n  border-style: solid;\n  border-width: 1px;\n  border-color: #bbb;\n}\n.loud {\n  border-style: solid;\n  border-width: 5px;\n  border-color: #ff6b8b;\n}\ndiv { padding: 10px; margin: 8px; font-family: system-ui; }",
+          "explain": "Same style, but the width and colour completely change how urgent each box feels."
+        },
+        {
+          "kind": "text",
+          "heading": "Ways to write a width",
+          "body": "Most of the time you'll write pixels: `1px`, `2px`, `4px`. You can also use the keywords `thin`, `medium` and `thick`, but browsers decide their exact size, so pixels are more predictable.\n\nFor colour, use any colour you know: a name like `teal`, a hex like `#22c3a6`, or `rgb(34, 195, 166)`. If you leave out the colour, the border uses the element's text colour."
+        },
+        {
+          "kind": "example",
+          "heading": "One value per side",
+          "html": "<div class='box'>Four sides, four looks</div>",
+          "css": ".box {\n  border-style: solid;\n  border-width: 2px 6px 10px 14px;\n  border-color: #7c5cff #22c3a6 #ffb547 #ff6b8b;\n  padding: 14px;\n  font-family: system-ui;\n}",
+          "explain": "Four values go clockwise from the top: top, right, bottom, left. Think of a clock starting at 12.",
+          "notes": [{ "line": 1, "text": "The box gets a different width and colour on each side" }]
+        },
+        {
+          "kind": "table",
+          "heading": "How many values?",
+          "columns": ["You write", "Top", "Right", "Bottom", "Left"],
+          "rows": [
+            ["4px", "4px", "4px", "4px", "4px"],
+            ["4px 10px", "4px", "10px", "4px", "10px"],
+            ["4px 10px 2px", "4px", "10px", "2px", "10px"],
+            ["1px 2px 3px 4px", "1px", "2px", "3px", "4px"]
+          ]
+        },
+        {
+          "kind": "note",
+          "tone": "tip",
+          "text": "Remember TRouBLe: Top, Right, Bottom, Left. The same clockwise order works for border-width, border-color, border-style, margin and padding."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "border-color: transparent is a sneaky trick: the border takes up space but you can't see it. Handy when you want a hover border to appear without the box jumping."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": ".box { border-width: 4; }",
+          "right": ".box { border-width: 4px; border-style: solid; }",
+          "why": "Widths need a unit like px (only 0 can go without one). And don't forget the style."
+        },
+        {
+          "wrong": ".box { border-color: red green; } /* expecting red on top only */",
+          "right": ".box { border-color: red green green green; }",
+          "why": "Two values mean top and bottom get the first, left and right get the second."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "border-width: 2px 8px; gives the left side how much?",
+          "options": ["2px", "8px", "0", "10px"],
+          "answer": 1,
+          "explain": "With two values, the second one is for left and right."
+        },
+        {
+          "question": "If you leave out border-color, what colour is the border?",
+          "options": ["Black always", "Invisible", "The element's text colour", "Grey"],
+          "answer": 2,
+          "explain": "The border borrows the element's color value (currentColor)."
+        }
+      ],
+      "tryIt": {
+        "task": "Make the box's top border thick and amber (8px, #ffb547) while the other three sides stay thin and grey.",
+        "html": "<div class='box'>Ravi's scorecard</div>",
+        "css": ".box {\n  border-style: solid;\n  border-width: 1px;\n  border-color: #ccc;\n  padding: 12px;\n  font-family: system-ui;\n}"
+      },
+      "remember": "Width sets how thick, colour sets which crayon; four values go top, right, bottom, left.",
+      "related": ["css-border-style", "css-border-sides-shorthand"]
+    },
+    {
+      "id": "css-border-sides-shorthand",
+      "title": "Border sides and the border shorthand",
+      "covers": ["Border Sides", "Border Shorthand"],
+      "level": "beginner",
+      "minutes": 8,
+      "intro": "You don't have to border all four sides. border-bottom alone makes a neat underline, border-left makes a quote bar. And the border shorthand sets width, style and colour in one short line.",
+      "analogy": {
+        "icon": "🏏",
+        "title": "Lines on a cricket pitch",
+        "text": "A cricket ground doesn't have a fence painted on every side of every area. The crease is just one line. The boundary is a full circle. Pick only the lines you need, and say them in one breath: a thick white solid line."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "One side at a time",
+          "html": "<div class='row'><div class='b' style='border-top:6px solid #7c5cff'>border-top</div><div class='b' style='border-right:6px solid #22c3a6'>border-right</div><div class='b' style='border-bottom:6px solid #ffb547'>border-bottom</div><div class='b' style='border-left:6px solid #ff6b8b'>border-left</div><div class='b' style='border:6px solid #3b2a8f'>border</div></div>",
+          "css": "body{margin:0;font:600 12px ui-monospace,monospace;display:grid;place-items:center;height:100vh;background:#faf8ff}.row{display:flex;gap:14px}.b{width:110px;height:64px;display:grid;place-items:center;background:#fff}",
+          "caption": "Each side has its own property. border does all four at once."
+        },
+        {
+          "kind": "example",
+          "heading": "Underlines and quote bars",
+          "html": "<h2>Today's menu</h2>\n<blockquote>Idli tastes better with chutney. Science.</blockquote>",
+          "css": "h2 {\n  border-bottom: 3px solid #ffb547;\n  font-family: system-ui;\n}\nblockquote {\n  border-left: 5px solid #7c5cff;\n  padding-left: 12px;\n  font-family: system-ui;\n}",
+          "explain": "A bottom border makes a heading underline that spans the whole width. A left border plus some padding makes a classic quote bar."
+        },
+        {
+          "kind": "compare",
+          "heading": "Longhand vs shorthand",
+          "left": {
+            "label": "Three lines",
+            "code": ".card {\n  border-width: 2px;\n  border-style: solid;\n  border-color: teal;\n}",
+            "note": "Clear, but long."
+          },
+          "right": {
+            "label": "One line",
+            "code": ".card {\n  border: 2px solid teal;\n}",
+            "note": "Same result. This is what most people write."
+          }
+        },
+        {
+          "kind": "text",
+          "heading": "How the shorthand works",
+          "body": "`border` takes up to three things: width, style and colour, in any order. Only the style is required: `border: dashed` works and uses the default width and colour.\n\nThe side shorthands work the same way: `border-top: 1px solid #ccc`. You can also be very precise with `border-left-color` or `border-bottom-width` to change just one part of one side."
+        },
+        {
+          "kind": "example",
+          "heading": "Shorthand then override",
+          "html": "<div class='tab'>Home</div>",
+          "css": ".tab {\n  border: 2px solid #ccc;\n  border-bottom: none;\n  border-top-color: #7c5cff;\n  padding: 8px 16px;\n  display: inline-block;\n  font-family: system-ui;\n}",
+          "explain": "Start with all four sides, then switch the bottom off and recolour the top. Later lines win, so order matters.",
+          "notes": [{ "line": 1, "text": "A browser-tab look: open at the bottom, purple on top" }]
+        },
+        {
+          "kind": "table",
+          "heading": "Border properties family",
+          "columns": ["Property", "Sets"],
+          "rows": [
+            ["border", "width style colour on all four sides"],
+            ["border-top / -right / -bottom / -left", "width style colour on one side"],
+            ["border-width / -style / -color", "one part, on 1 to 4 sides"],
+            ["border-left-color (and friends)", "one part of one side"]
+          ]
+        },
+        {
+          "kind": "note",
+          "tone": "warn",
+          "text": "The shorthand resets anything you leave out. If you write border-color: red first and border: 2px solid after it, the colour goes back to the default. Put the shorthand first, then tweaks."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": ".box { border-top-color: red; border: 1px solid; }",
+          "right": ".box { border: 1px solid; border-top-color: red; }",
+          "why": "The shorthand comes later and resets the top colour. Shorthand first, overrides after."
+        },
+        {
+          "wrong": "h2 { border-bottom: 2px #ffb547; }",
+          "right": "h2 { border-bottom: 2px solid #ffb547; }",
+          "why": "Without a style the line stays at none and you see nothing."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Which property draws a line only under an element?",
+          "options": ["border-under", "border-bottom", "text-decoration-border", "border-down"],
+          "answer": 1,
+          "explain": "border-bottom borders only the bottom side."
+        },
+        {
+          "question": "What does this produce?",
+          "code": "border: dashed;",
+          "options": ["Nothing, width and colour are missing", "A medium dashed border in the text colour", "An error", "A 1px black dashed border"],
+          "answer": 1,
+          "explain": "Only style is required. Width defaults to medium, colour to the text colour."
+        }
+      ],
+      "tryIt": {
+        "task": "Turn this into a sticky note: a thick amber border on the left only, and a thin dashed grey border at the bottom.",
+        "html": "<div class='note'>Meera: bring the cricket bat on Sunday</div>",
+        "css": ".note {\n  background: #fff8e1;\n  padding: 12px;\n  font-family: system-ui;\n}"
+      },
+      "remember": "border: width style colour; border-side: the same, for one side.",
+      "related": ["css-border-style", "css-rounded-borders"]
+    },
+    {
+      "id": "css-rounded-borders",
+      "title": "Rounded borders with border-radius",
+      "covers": ["Rounded Borders"],
+      "level": "beginner",
+      "minutes": 7,
+      "intro": "border-radius rounds off the corners of a box. A little radius makes cards feel friendly, a big one makes pills, and 50% turns a square into a circle. It even works with no border at all, because it rounds the background too.",
+      "analogy": {
+        "icon": "📱",
+        "title": "Phone corners",
+        "text": "Old phones were sharp bricks. New phones have soft rounded corners that feel nicer in your hand. border-radius is that sanding step: how much of each corner you round off."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "From sharp to circle",
+          "html": "<div class='row'><div class='b' style='border-radius:0'>0</div><div class='b' style='border-radius:8px'>8px</div><div class='b' style='border-radius:20px'>20px</div><div class='b pill' style='border-radius:999px'>999px pill</div><div class='b' style='border-radius:50%'>50%</div></div>",
+          "css": "body{margin:0;font:600 12px ui-monospace,monospace;display:grid;place-items:center;height:100vh;background:#faf8ff}.row{display:flex;gap:16px;align-items:center}.b{width:80px;height:80px;display:grid;place-items:center;background:#e9e3ff;border:3px solid #7c5cff;color:#3b2a8f}.pill{width:130px;height:44px}",
+          "caption": "Bigger radius, rounder corner. 50% on a square makes a circle."
+        },
+        {
+          "kind": "example",
+          "heading": "Card, pill and circle",
+          "html": "<div class='card'>Kabir's profile</div>\n<span class='pill'>New</span>\n<div class='avatar'>K</div>",
+          "css": ".card { border: 2px solid #22c3a6; border-radius: 12px; padding: 14px; }\n.pill { background: #ff6b8b; color: white; padding: 4px 14px; border-radius: 999px; }\n.avatar {\n  width: 60px; height: 60px; margin-top: 10px;\n  background: #7c5cff; color: white;\n  border-radius: 50%;\n  display: grid; place-items: center;\n}\nbody { font-family: system-ui; }",
+          "explain": "12px for a soft card, a huge value for a pill (it can't round more than half the height, so it stays a pill), and 50% for a circle."
+        },
+        {
+          "kind": "text",
+          "heading": "One corner at a time",
+          "body": "Like other box properties, border-radius takes 1 to 4 values, clockwise from the top-left corner: top-left, top-right, bottom-right, bottom-left.\n\nYou can also name a corner: `border-top-left-radius: 20px`. This is how chat bubbles get one sharp corner pointing at the speaker."
+        },
+        {
+          "kind": "example",
+          "heading": "A chat bubble",
+          "html": "<div class='bubble'>Priya: Are we still on for chai?</div>",
+          "css": ".bubble {\n  background: #22c3a6;\n  color: white;\n  padding: 10px 16px;\n  border-radius: 18px 18px 18px 0;\n  display: inline-block;\n  font-family: system-ui;\n}",
+          "explain": "Three round corners and one sharp bottom-left corner, which points at the person who sent it."
+        },
+        {
+          "kind": "table",
+          "heading": "border-radius values",
+          "columns": ["You write", "Result"],
+          "rows": [
+            ["border-radius: 8px", "all four corners rounded by 8px"],
+            ["border-radius: 10px 0", "top-left and bottom-right 10px, the others sharp"],
+            ["border-radius: 18px 18px 18px 0", "bubble: every corner but bottom-left"],
+            ["border-radius: 50%", "circle (on a square) or oval (on a rectangle)"],
+            ["border-radius: 999px", "pill shape on any rectangle"]
+          ]
+        },
+        {
+          "kind": "note",
+          "tone": "tip",
+          "text": "An image with border-radius: 50% becomes a round profile photo. Make sure the image is square first, or you'll get an egg."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "Before border-radius existed, designers made rounded corners by slicing tiny corner images and gluing them into tables. Be grateful for one line of CSS."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": ".avatar { width: 80px; height: 50px; border-radius: 50%; }",
+          "right": ".avatar { width: 80px; height: 80px; border-radius: 50%; }",
+          "why": "50% only makes a circle when width and height are equal. Otherwise it makes an oval."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "How do you turn a 100px by 100px square into a circle?",
+          "options": ["border-radius: 100%", "border-radius: 50%", "border-style: circle", "shape: round"],
+          "answer": 1,
+          "explain": "Half the width on each corner meets in the middle, giving a perfect circle. (100% also looks round, but 50% is the standard.)"
+        },
+        {
+          "question": "Does border-radius work on a box with no border?",
+          "options": ["No, it needs a border", "Yes, it rounds the background too", "Only on images", "Only with border-style"],
+          "answer": 1,
+          "explain": "It clips the corners of the background and border, whichever is there."
+        }
+      ],
+      "tryIt": {
+        "task": "Make the button a pill, the photo box a circle, and give the card soft 16px corners.",
+        "html": "<div class='card'>\n  <div class='photo'></div>\n  <p>Arjun</p>\n  <button>Follow</button>\n</div>",
+        "css": ".card { border: 2px solid #ddd; padding: 16px; width: 160px; font-family: system-ui; }\n.photo { width: 70px; height: 70px; background: #ffb547; }\nbutton { background: #7c5cff; color: white; border: none; padding: 8px 18px; }"
+      },
+      "remember": "border-radius sands the corners: small for cards, huge for pills, 50% for circles.",
+      "related": ["css-border-sides-shorthand", "css-box-model"]
+    }
+  ]
+}

@@ -1,0 +1,97 @@
+{
+  "subject": "css",
+  "id": "css-opacity-chapter",
+  "title": "CSS Opacity",
+  "order": 46,
+  "blurb": "See-through boxes, faded images and soft overlays.",
+  "topics": [
+    {
+      "id": "css-opacity",
+      "title": "opacity and transparent colours",
+      "covers": ["CSS Opacity"],
+      "level": "beginner",
+      "minutes": 7,
+      "intro": "opacity makes a whole element see-through, from 1 (solid) down to 0 (invisible). It's great for faded images, disabled buttons and hover effects. If you only want the background see-through and not the text, use a transparent colour like rgba instead.",
+      "analogy": {
+        "icon": "🪟",
+        "title": "Frosted glass",
+        "text": "opacity is like swapping a wooden door for glass: at 1 it's a solid door, at 0.5 it's frosted glass and you can half see through, at 0 it's an open doorway. And it affects everything painted on that door, including the name sign."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "From solid to invisible",
+          "html": "<div class='bg'><div class='g'><div class='c'><i style='opacity:1'>🐯</i><code>1</code></div><div class='c'><i style='opacity:.75'>🐯</i><code>0.75</code></div><div class='c'><i style='opacity:.5'>🐯</i><code>0.5</code></div><div class='c'><i style='opacity:.25'>🐯</i><code>0.25</code></div><div class='c'><i style='opacity:0'>🐯</i><code>0</code></div></div></div>",
+          "css": "body{margin:0;font:12px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.bg{padding:18px;border-radius:14px;background:repeating-linear-gradient(45deg,#eee 0 10px,#fff 10px 20px)}.g{display:flex;gap:14px}.c{display:grid;justify-items:center;gap:6px}i{font-style:normal;width:70px;height:70px;display:grid;place-items:center;font-size:36px;background:#7c5cff;border-radius:12px}code{font:700 13px ui-monospace,monospace;color:#7c5cff}",
+          "caption": "The stripes behind show through more as opacity goes down."
+        },
+        {
+          "kind": "example",
+          "heading": "Fade on hover",
+          "html": "<div class=\"photos\">\n  <span>🌄</span>\n  <span>🏖️</span>\n  <span>🏙️</span>\n</div>",
+          "css": ".photos span {\n  display: inline-block;\n  font-size: 60px;\n  opacity: 0.5;\n  transition: opacity 0.3s;\n}\n.photos span:hover {\n  opacity: 1;\n}",
+          "explain": "All pictures start half-faded. Hover one and it lights up to full strength.",
+          "notes": [
+            { "line": 1, "text": "each span fades in on hover" }
+          ]
+        },
+        {
+          "kind": "compare",
+          "heading": "opacity vs a transparent background",
+          "left": { "label": "opacity: 0.5", "code": ".banner {\n  background: black;\n  color: white;\n  opacity: 0.5;\n}", "note": "Everything fades: background, text, children. The text gets hard to read." },
+          "right": { "label": "rgba background", "code": ".banner {\n  background: rgba(0, 0, 0, 0.5);\n  color: white;\n}", "note": "Only the background is see-through. The text stays solid and crisp." }
+        },
+        {
+          "kind": "example",
+          "heading": "Text on a see-through strip",
+          "html": "<div class=\"hero\">\n  <p class=\"strip\">Welcome to Ooty</p>\n</div>",
+          "css": "body { font-family: system-ui; }\n.hero {\n  height: 140px;\n  display: flex;\n  align-items: flex-end;\n  background: linear-gradient(135deg, #22c3a6, #7c5cff);\n}\n.strip {\n  width: 100%;\n  margin: 0;\n  padding: 10px;\n  color: white;\n  background: rgba(0, 0, 0, 0.4);\n}",
+          "explain": "The strip's background is 40% black, so the colours behind still show, but the words are fully white."
+        },
+        {
+          "kind": "note",
+          "tone": "tip",
+          "text": "Children can't be more opaque than their parent. A child with opacity: 1 inside a parent with opacity: 0.5 still looks half-faded."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "opacity: 0 is a ninja: invisible, but still standing there, still clickable, and still taking up space."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": ".card { opacity: 0.6; }\n/* text inside looks washed out */",
+          "right": ".card { background: rgba(255, 255, 255, 0.6); }",
+          "why": "opacity fades the whole element including its text. Fade just the background with an rgba or hsla colour."
+        },
+        {
+          "wrong": ".card { opacity: 50; }",
+          "right": ".card { opacity: 0.5; }",
+          "why": "opacity takes 0 to 1 (or a percentage). 50 without % is clamped to 1, fully solid."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "What does opacity: 0.25 do?",
+          "options": ["Makes it 25% see-through", "Makes it 75% see-through (25% solid)", "Hides it completely", "Shrinks it to 25%"],
+          "answer": 1,
+          "explain": "Opacity is how solid it is: 0.25 means a quarter solid."
+        },
+        {
+          "question": "You want a see-through background but solid text. What do you use?",
+          "options": ["opacity: 0.5", "background: rgba(0,0,0,0.5)", "visibility: hidden", "color: transparent"],
+          "answer": 1,
+          "explain": "A transparent colour affects only that property."
+        }
+      ],
+      "tryIt": {
+        "task": "Make the disabled button look faded with opacity: 0.4. Then give the panel a see-through background with rgba while keeping its text solid.",
+        "html": "<button>Save</button>\n<button class=\"off\">Delete</button>\n<div class=\"panel\">Meera's notes</div>",
+        "css": "body { font-family: system-ui; background: #ffd27a; }\nbutton { padding: 8px 14px; }\n.panel {\n  margin-top: 12px;\n  padding: 12px;\n  background: white;\n}"
+      },
+      "remember": "opacity fades everything; rgba fades just one colour.",
+      "related": ["css-visibility-hide", "css-z-index", "css-image-gallery"]
+    }
+  ]
+}

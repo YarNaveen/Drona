@@ -1,0 +1,814 @@
+{
+  "subject": "js",
+  "id": "js-sets-maps",
+  "title": "JS Sets and Maps",
+  "order": 33,
+  "blurb": "Two smart collections: a Set never holds duplicates, a Map looks up values by any key.",
+  "topics": [
+    {
+      "id": "js-sets",
+      "title": "Sets: a collection with no duplicates",
+      "covers": [
+        "JS Sets",
+        "JS Set Methods"
+      ],
+      "level": "beginner",
+      "minutes": 10,
+      "intro": "A Set is a collection where every value can appear only once. Add the same thing twice and the Set quietly ignores the second one. That makes Sets perfect for removing duplicates, tracking who has already voted, or checking \"have I seen this before?\" very quickly.",
+      "analogy": {
+        "icon": "📋",
+        "title": "The guest list at the school gate",
+        "text": "At the annual day, a volunteer has a guest list. When Asha arrives, her name is ticked. If someone says \"Asha\" again later, the volunteer says \"already on the list\" and does not write her name twice. A Set is that careful volunteer."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "The guest list never writes a name twice",
+          "html": "<div class='w'><div class='arrivals'><span>Asha</span><span>Ravi</span><span class='dup'>Asha</span><span>Meera</span><span class='dup'>Ravi</span></div><div class='arr'>▼ new Set(arrivals) ▼</div><div class='list'><div class='h'>📋 Guest list</div><div>✓ Asha</div><div>✓ Ravi</div><div>✓ Meera</div><div class='sz'>size: 3</div></div><div class='side'>Asha again? <b>already ticked</b></div></div>",
+          "css": "body{margin:0;font:14px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.w{display:flex;flex-direction:column;align-items:center;gap:8px}.arrivals{display:flex;gap:6px}.arrivals span{background:#e8f0ff;border-radius:999px;padding:6px 12px;font-weight:600}.arrivals .dup{background:#ffe0e8;color:#e04a6c;text-decoration:line-through}.arr{font:600 12px ui-monospace,monospace;color:#7c5cff}.list{background:#fffdf3;border:2px solid #ffb547;border-radius:12px;padding:10px 26px;font-size:15px;line-height:1.7;box-shadow:3px 3px 0 #ffd474}.h{font-weight:700}.sz{font:12px ui-monospace,monospace;color:#888;border-top:1px dashed #ddd;margin-top:4px}.side{font-size:12px;color:#777}.side b{color:#e04a6c}",
+          "caption": "Duplicates are dropped automatically. The Set keeps the order things first arrived in.",
+          "height": 260
+        },
+        {
+          "kind": "example",
+          "heading": "Make a Set and use its methods",
+          "js": "const guests = new Set();\n\nguests.add('Asha');\nguests.add('Ravi');\nguests.add('Asha');            // ignored, already there\nconsole.log([...guests], 'size:', guests.size);\n\nconsole.log('Ravi here?', guests.has('Ravi'));\nconsole.log('Kabir here?', guests.has('Kabir'));\n\nguests.delete('Ravi');\nconsole.log('After delete:', [...guests]);\n\nguests.add('Meera').add('Priya'); // add can be chained\nfor (const name of guests) console.log('Welcome,', name);",
+          "explain": "add puts a value in (unless it is already there), has checks for it, delete removes it, and size tells you how many there are. Sets remember insertion order, and you can loop over them with for...of.",
+          "notes": [
+            {
+              "line": 5,
+              "text": "A duplicate: nothing happens"
+            },
+            {
+              "line": 8,
+              "text": "Very fast yes/no check"
+            },
+            {
+              "line": 14,
+              "text": "add returns the Set, so you can chain"
+            }
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "The famous one-liner: remove duplicates",
+          "js": "const votes = ['mango', 'apple', 'mango', 'kiwi', 'apple', 'mango'];\n\nconst unique = [...new Set(votes)];\nconsole.log(unique);\nconsole.log('Different fruits voted for:', new Set(votes).size);\n\nconst letters = new Set('bookkeeper');\nconsole.log([...letters].join(''));",
+          "explain": "Pass an array (or any list, even a string) into new Set and the duplicates vanish. Spread it back with [... ] to get a normal array again.",
+          "notes": [
+            {
+              "line": 3,
+              "text": "Array → Set (drops repeats) → array"
+            },
+            {
+              "line": 7,
+              "text": "A string is a list of letters too"
+            }
+          ]
+        },
+        {
+          "kind": "table",
+          "heading": "Set methods",
+          "columns": [
+            "Method or property",
+            "What it does",
+            "Returns"
+          ],
+          "rows": [
+            [
+              "new Set(list)",
+              "makes a Set, optionally from an array or string",
+              "the Set"
+            ],
+            [
+              "add(value)",
+              "adds a value if it is not there yet",
+              "the Set (chainable)"
+            ],
+            [
+              "has(value)",
+              "checks if the value is in the Set",
+              "true / false"
+            ],
+            [
+              "delete(value)",
+              "removes a value",
+              "true if it was there"
+            ],
+            [
+              "clear()",
+              "removes everything",
+              "undefined"
+            ],
+            [
+              "size",
+              "how many values (a property, no brackets)",
+              "a number"
+            ],
+            [
+              "forEach(fn)",
+              "runs fn for every value",
+              "undefined"
+            ],
+            [
+              "values() / keys()",
+              "an iterator of the values (keys is the same thing)",
+              "iterator"
+            ],
+            [
+              "entries()",
+              "pairs of [value, value], to match Map",
+              "iterator"
+            ]
+          ]
+        },
+        {
+          "kind": "compare",
+          "heading": "Array or Set?",
+          "left": {
+            "label": "Array",
+            "code": "const seen = [];\nif (!seen.includes(id)) {\n  seen.push(id);\n}\n// includes checks every item",
+            "note": "Allows duplicates, keeps positions (index 0, 1, 2), slower to search as it grows."
+          },
+          "right": {
+            "label": "Set",
+            "code": "const seen = new Set();\nseen.add(id);\n// duplicates are ignored\nseen.has(id); // instant",
+            "note": "No duplicates, no positions, very fast has() even with a million items."
+          }
+        },
+        {
+          "kind": "note",
+          "tone": "warn",
+          "text": "Sets compare objects by identity, not by contents. new Set([{ id: 1 }, { id: 1 }]) holds two objects, because they are two different objects that just look alike."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "Ask a Set for its length and you get undefined. Sets use size, Maps use size, arrays and strings use length. Nobody remembers this on the first try."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "const s = new Set(['a', 'b']);\nconsole.log(s.length); // undefined",
+          "right": "console.log(s.size); // 2",
+          "why": "Sets have size, not length."
+        },
+        {
+          "wrong": "const s = new Set(['a', 'b']);\nconsole.log(s[0]); // undefined",
+          "right": "const first = [...s][0];\n// or loop with for...of",
+          "why": "Sets have no index positions. Turn it into an array if you need positions."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "What does this print?",
+          "code": "console.log(new Set([1, 2, 2, 3, 1]).size);",
+          "options": [
+            "5",
+            "3",
+            "2",
+            "undefined"
+          ],
+          "answer": 1,
+          "explain": "The duplicates 1 and 2 are dropped: the Set holds 1, 2 and 3."
+        },
+        {
+          "question": "Which method checks if a value is in a Set?",
+          "options": [
+            "includes",
+            "contains",
+            "has",
+            "find"
+          ],
+          "answer": 2,
+          "explain": "Sets use has(). Arrays use includes()."
+        },
+        {
+          "question": "What is the quickest way to remove duplicates from an array arr?",
+          "options": [
+            "arr.unique()",
+            "[...new Set(arr)]",
+            "arr.filter(Set)",
+            "new Array(arr)"
+          ],
+          "answer": 1,
+          "explain": "Make a Set (duplicates dropped), then spread it into an array."
+        }
+      ],
+      "tryIt": {
+        "task": "Some students signed up for the trip twice. Make a Set from the list, print how many unique students there are, then check if Kabir signed up.",
+        "js": "const signups = ['Asha', 'Ravi', 'Asha', 'Kabir', 'Meera', 'Ravi'];\n\nconsole.log('Total sign-ups:', signups.length);"
+      },
+      "remember": "A Set keeps each value once: add, has, delete, size.",
+      "related": [
+        "js-set-logic",
+        "js-maps",
+        "js-weak-collections"
+      ]
+    },
+    {
+      "id": "js-set-logic",
+      "title": "Set logic: union, intersection and difference",
+      "covers": [
+        "JS Set Logic"
+      ],
+      "level": "intermediate",
+      "minutes": 9,
+      "intro": "Sets can be combined like circles in a Venn diagram from maths class. Who plays cricket OR football? Who plays both? Who plays cricket but not football? Modern JavaScript gives Sets built-in methods for each of these questions.",
+      "analogy": {
+        "icon": "⭕",
+        "title": "Two hula hoops on the playground",
+        "text": "Put two hula hoops on the ground so they overlap. Children who play cricket stand in the left hoop, football players in the right. Kids who play both stand in the middle overlap. Every set method is just a question about where children are standing."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "The Venn diagram of set methods",
+          "html": "<div class='w'><div class='venn'><div class='c a'><span>Asha<br>Ravi</span></div><div class='c b'><span>Meera<br>Kabir</span></div><div class='mid'>Arjun<br>Priya</div><b class='la'>cricket</b><b class='lb'>football</b></div><div class='keys'><div><code>union</code> everyone in either hoop</div><div><code>intersection</code> only the overlap: Arjun, Priya</div><div><code>difference</code> cricket but not football: Asha, Ravi</div><div><code>symmetricDifference</code> in one hoop but not both</div></div></div>",
+          "css": "body{margin:0;font:14px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.w{display:flex;align-items:center;gap:26px}.venn{position:relative;width:300px;height:190px}.c{position:absolute;top:10px;width:180px;height:170px;border-radius:50%;display:flex;align-items:center;font-weight:600;font-size:13px}.a{left:0;background:rgba(124,92,255,.22);border:3px solid #7c5cff;justify-content:flex-start;padding-left:26px}.b{right:0;background:rgba(34,195,166,.22);border:3px solid #22c3a6;justify-content:flex-end;padding-right:26px}.mid{position:absolute;left:50%;top:50%;transform:translate(-50%,-30%);text-align:center;font-weight:700;font-size:13px;color:#333}.la,.lb{position:absolute;top:-8px;font-size:12px}.la{left:40px;color:#7c5cff}.lb{right:40px;color:#129b84}.keys{display:flex;flex-direction:column;gap:8px;font-size:13px;max-width:280px}.keys code{background:#fff;border-radius:6px;padding:2px 6px;font:600 12px ui-monospace,monospace;color:#7c5cff}",
+          "caption": "Each method answers a different question about the two hoops.",
+          "height": 240
+        },
+        {
+          "kind": "example",
+          "heading": "Combining two Sets",
+          "js": "const cricket = new Set(['Asha', 'Ravi', 'Arjun', 'Priya']);\nconst football = new Set(['Meera', 'Kabir', 'Arjun', 'Priya']);\n\nconsole.log('Either:', [...cricket.union(football)]);\nconsole.log('Both:', [...cricket.intersection(football)]);\nconsole.log('Cricket only:', [...cricket.difference(football)]);\nconsole.log('Just one sport:', [...cricket.symmetricDifference(football)]);",
+          "explain": "Each method takes another Set and returns a brand-new Set. The originals are not changed. We spread the results into arrays only so they print neatly.",
+          "notes": [
+            {
+              "line": 4,
+              "text": "Everyone, no duplicates"
+            },
+            {
+              "line": 5,
+              "text": "Only those in both"
+            },
+            {
+              "line": 6,
+              "text": "In cricket, not in football"
+            },
+            {
+              "line": 7,
+              "text": "In exactly one of them"
+            }
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "Asking yes/no questions about two Sets",
+          "js": "const allFruits = new Set(['apple', 'mango', 'kiwi', 'banana']);\nconst myBasket = new Set(['apple', 'kiwi']);\nconst vegBasket = new Set(['carrot', 'beans']);\n\nconsole.log(myBasket.isSubsetOf(allFruits));     // all of mine are fruits?\nconsole.log(allFruits.isSupersetOf(myBasket));   // contains all of mine?\nconsole.log(myBasket.isDisjointFrom(vegBasket)); // nothing in common?",
+          "explain": "isSubsetOf asks \"is everything in me also in that one?\". isSupersetOf is the reverse. isDisjointFrom asks \"do we share nothing at all?\". They all return true or false.",
+          "notes": [
+            {
+              "line": 5,
+              "text": "true: apple and kiwi are both fruits"
+            },
+            {
+              "line": 6,
+              "text": "true: same question, other direction"
+            },
+            {
+              "line": 7,
+              "text": "true: no overlap"
+            }
+          ]
+        },
+        {
+          "kind": "table",
+          "heading": "The set logic methods",
+          "columns": [
+            "Method",
+            "Question it answers",
+            "Returns"
+          ],
+          "rows": [
+            [
+              "a.union(b)",
+              "in a or b (or both)",
+              "new Set"
+            ],
+            [
+              "a.intersection(b)",
+              "in both a and b",
+              "new Set"
+            ],
+            [
+              "a.difference(b)",
+              "in a but not in b",
+              "new Set"
+            ],
+            [
+              "a.symmetricDifference(b)",
+              "in a or b, but not both",
+              "new Set"
+            ],
+            [
+              "a.isSubsetOf(b)",
+              "is every item of a also in b?",
+              "true / false"
+            ],
+            [
+              "a.isSupersetOf(b)",
+              "is every item of b also in a?",
+              "true / false"
+            ],
+            [
+              "a.isDisjointFrom(b)",
+              "do a and b share nothing?",
+              "true / false"
+            ]
+          ]
+        },
+        {
+          "kind": "compare",
+          "heading": "The old way and the new way",
+          "left": {
+            "label": "Before 2024",
+            "code": "const both = new Set(\n  [...cricket].filter((x) => football.has(x))\n);\nconst either = new Set([...cricket, ...football]);",
+            "note": "Still works everywhere, and good to recognise in older code."
+          },
+          "right": {
+            "label": "Now",
+            "code": "const both = cricket.intersection(football);\nconst either = cricket.union(football);",
+            "note": "Built into all modern browsers since 2024. Shorter and says exactly what it means."
+          }
+        },
+        {
+          "kind": "note",
+          "tone": "tip",
+          "text": "difference is the only one where order matters: a.difference(b) and b.difference(a) give different answers. The others give the same members whichever way round you ask."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "These are the same operations you learnt with Venn diagrams in maths. Your maths teacher was secretly teaching you JavaScript all along."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "cricket.union(['Kabir', 'Asha'])\n// TypeError: not set-like",
+          "right": "cricket.union(new Set(['Kabir', 'Asha']))",
+          "why": "The argument must be set-like (a Set or a Map). Wrap arrays in new Set first."
+        },
+        {
+          "wrong": "cricket.union(football);\nconsole.log(cricket.size); // unchanged",
+          "right": "const everyone = cricket.union(football);\nconsole.log(everyone.size);",
+          "why": "These methods return a new Set and never change the original. Store the result."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Which method gives the people in both Sets?",
+          "options": [
+            "union",
+            "intersection",
+            "difference",
+            "isSubsetOf"
+          ],
+          "answer": 1,
+          "explain": "intersection keeps only values that appear in both."
+        },
+        {
+          "question": "What does this print?",
+          "code": "const a = new Set([1, 2, 3]);\nconst b = new Set([3, 4]);\nconsole.log([...a.difference(b)]);",
+          "options": [
+            "[1, 2, 3, 4]",
+            "[3]",
+            "[1, 2]",
+            "[4]"
+          ],
+          "answer": 2,
+          "explain": "difference keeps the values of a that are not in b."
+        },
+        {
+          "question": "What does a.isDisjointFrom(b) return when a and b share one item?",
+          "options": [
+            "true",
+            "false",
+            "The shared item",
+            "An error"
+          ],
+          "answer": 1,
+          "explain": "Disjoint means \"nothing in common\". Sharing even one item makes it false."
+        }
+      ],
+      "tryIt": {
+        "task": "Find who likes both chai and coffee, who likes only chai, and print everyone who likes at least one.",
+        "js": "const chai = new Set(['Asha', 'Ravi', 'Meera']);\nconst coffee = new Set(['Ravi', 'Kabir', 'Meera', 'Priya']);\n\nconsole.log('Chai fans:', chai.size, '| Coffee fans:', coffee.size);"
+      },
+      "remember": "union = either, intersection = both, difference = mine minus yours.",
+      "related": [
+        "js-sets",
+        "js-maps"
+      ]
+    },
+    {
+      "id": "js-maps",
+      "title": "Maps: look things up by a key",
+      "covers": [
+        "JS Maps",
+        "JS Map Methods"
+      ],
+      "level": "beginner",
+      "minutes": 11,
+      "intro": "A Map stores pairs: a key and the value that belongs to it. Give it the key and it hands back the value straight away. Objects can do this too, but a Map lets keys be anything (numbers, objects, even functions), remembers the order you added things, and knows its own size.",
+      "analogy": {
+        "icon": "🧥",
+        "title": "The coat check at a wedding hall",
+        "text": "You hand over your coat and get a token: number 17. Later you show token 17 and get exactly your coat back. The token is the key, the coat is the value. A Map is the coat-check counter: set stores a coat, get fetches one, has checks if a token is in use."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "A Map is a coat-check counter",
+          "html": "<div class='w'><div class='counter'><div class='h'>🧥 Coat check</div><div class='pair'><span class='k'>17</span><span class='a'>▶</span><span class='v'>Asha's red jacket</span></div><div class='pair'><span class='k'>'VIP'</span><span class='a'>▶</span><span class='v'>Ravi's umbrella</span></div><div class='pair'><span class='k'>{ table: 4 }</span><span class='a'>▶</span><span class='v'>Meera's shawl</span></div></div><div class='ops'><code>set(17, coat)</code><code>get(17) → coat</code><code>has('VIP') → true</code><code>size → 3</code></div></div>",
+          "css": "body{margin:0;font:14px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.w{display:flex;align-items:center;gap:24px}.counter{background:#fff;border:3px solid #7c5cff;border-radius:16px;padding:12px 16px;display:flex;flex-direction:column;gap:8px}.h{font-weight:700;color:#7c5cff}.pair{display:flex;align-items:center;gap:8px}.k{font:700 13px ui-monospace,monospace;background:#ffe7a8;border-radius:8px;padding:6px 10px;min-width:90px;text-align:center}.a{color:#7c5cff}.v{background:#e6fbf6;border-radius:8px;padding:6px 10px;font-size:13px}.ops{display:flex;flex-direction:column;gap:8px}.ops code{font:12px ui-monospace,monospace;background:#f4f1ff;border-radius:8px;padding:6px 10px}",
+          "caption": "Keys can be numbers, strings or even objects. Each key leads to exactly one value.",
+          "height": 230
+        },
+        {
+          "kind": "example",
+          "heading": "set, get, has, delete, size",
+          "js": "const coats = new Map();\n\ncoats.set(17, \"Asha's red jacket\");\ncoats.set('VIP', \"Ravi's umbrella\");\ncoats.set(17, \"Asha's blue jacket\"); // same key: replaces\n\nconsole.log(coats.get(17));\nconsole.log(`Token 99: ${coats.get(99)}`); // no such token\nconsole.log('Has VIP?', coats.has('VIP'));\nconsole.log('Size:', coats.size);\n\ncoats.delete('VIP');\nconsole.log([...coats]); // spread to list the pairs",
+          "explain": "set(key, value) stores a pair. Setting the same key again replaces the old value, so keys are always unique. get(key) gives the value, or undefined if the key is not there.",
+          "notes": [
+            {
+              "line": 3,
+              "text": "Number keys stay numbers in a Map"
+            },
+            {
+              "line": 5,
+              "text": "One value per key"
+            },
+            {
+              "line": 8,
+              "text": "Missing key gives undefined"
+            }
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "Building and looping over a Map",
+          "js": "const prices = new Map([\n  ['dosa', 60],\n  ['idli', 40],\n  ['vada', 30],\n]);\n\nfor (const [dish, price] of prices) {\n  console.log(`${dish}: ₹${price}`);\n}\n\nconsole.log([...prices.keys()]);\nconsole.log([...prices.values()].reduce((a, b) => a + b, 0));\n\nconst asObject = Object.fromEntries(prices);\nconsole.log(asObject);\nconst backToMap = new Map(Object.entries(asObject));\nconsole.log(backToMap.get('idli'));",
+          "explain": "Pass a list of [key, value] pairs to new Map to fill it in one go. Looping gives you pairs in the order they were added. Object.fromEntries and Object.entries convert between Maps and plain objects, handy for saving as JSON.",
+          "notes": [
+            {
+              "line": 2,
+              "text": "Each pair is [key, value]"
+            },
+            {
+              "line": 7,
+              "text": "Unpack each pair while looping"
+            },
+            {
+              "line": 14,
+              "text": "Map → plain object"
+            }
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "Counting and grouping with Maps",
+          "js": "const words = ['chai', 'coffee', 'chai', 'lassi', 'chai'];\nconst count = new Map();\nfor (const w of words) {\n  count.set(w, (count.get(w) ?? 0) + 1);\n}\nconsole.log([...count]);\n\nconst students = [\n  { name: 'Asha', house: 'Red' },\n  { name: 'Ravi', house: 'Blue' },\n  { name: 'Meera', house: 'Red' },\n];\nconst byHouse = Map.groupBy(students, (s) => s.house);\nconsole.log(byHouse.get('Red').map((s) => s.name));",
+          "explain": "A Map is a natural tally sheet: get the old count (or 0), add one, set it back. Map.groupBy sorts items into groups by whatever key your function returns.",
+          "notes": [
+            {
+              "line": 4,
+              "text": "?? 0 means \"or 0 if missing\""
+            },
+            {
+              "line": 13,
+              "text": "Groups items into a Map of arrays"
+            }
+          ]
+        },
+        {
+          "kind": "table",
+          "heading": "Map methods",
+          "columns": [
+            "Method or property",
+            "What it does"
+          ],
+          "rows": [
+            [
+              "new Map([[k, v], ...])",
+              "makes a Map, optionally from pairs"
+            ],
+            [
+              "set(key, value)",
+              "adds or replaces a pair (returns the Map, so chainable)"
+            ],
+            [
+              "get(key)",
+              "the value for that key, or undefined"
+            ],
+            [
+              "has(key)",
+              "true if the key exists"
+            ],
+            [
+              "delete(key)",
+              "removes the pair; true if it existed"
+            ],
+            [
+              "clear()",
+              "removes everything"
+            ],
+            [
+              "size",
+              "how many pairs"
+            ],
+            [
+              "keys() / values() / entries()",
+              "iterators over keys, values or [key, value] pairs"
+            ],
+            [
+              "forEach((value, key) => ...)",
+              "runs a function for each pair (value comes first!)"
+            ],
+            [
+              "Map.groupBy(list, fn)",
+              "groups items into a Map by the key fn returns"
+            ]
+          ]
+        },
+        {
+          "kind": "compare",
+          "heading": "Object or Map?",
+          "left": {
+            "label": "Plain object",
+            "code": "const ages = { Asha: 14 };\nages[1] = 'one';\nObject.keys(ages);\n// ['1', 'Asha']  key became text",
+            "note": "Keys are always strings (or symbols). Great for fixed records like a user profile, and for JSON."
+          },
+          "right": {
+            "label": "Map",
+            "code": "const ages = new Map();\nages.set('Asha', 14);\nages.set(1, 'one');\n[...ages.keys()];\n// ['Asha', 1]  order kept, 1 stays a number",
+            "note": "Any key type, keeps insertion order, has size, fast when adding and removing a lot."
+          }
+        },
+        {
+          "kind": "note",
+          "tone": "tip",
+          "text": "Rule of thumb: an object describes one thing (a student with a name and age). A Map is a lookup table of many things you add and remove as the program runs (scores by player id)."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "Map.forEach passes (value, key), not (key, value). It matches Array.forEach, which passes (item, index). Logical, yes. Easy to forget, also yes."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "const m = new Map();\nm['dosa'] = 60;\nconsole.log(m.get('dosa')); // undefined",
+          "right": "m.set('dosa', 60);\nconsole.log(m.get('dosa')); // 60",
+          "why": "Square brackets add a normal object property, not a Map entry. Always use set and get."
+        },
+        {
+          "wrong": "const m = new Map();\nm.set({ id: 1 }, 'Asha');\nm.get({ id: 1 }); // undefined",
+          "right": "const key = { id: 1 };\nm.set(key, 'Asha');\nm.get(key); // 'Asha'",
+          "why": "Object keys are matched by identity. A new object that looks the same is a different key. Keep the original object."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "What does this print?",
+          "code": "const m = new Map();\nm.set('x', 'a');\nm.set('x', 'b');\nconsole.log(m.get('x'));",
+          "options": [
+            "a",
+            "b",
+            "undefined",
+            "2"
+          ],
+          "answer": 1,
+          "explain": "Setting the same key again replaces its value."
+        },
+        {
+          "question": "How do you find how many pairs a Map has?",
+          "options": [
+            "m.length",
+            "m.count()",
+            "m.size",
+            "Object.keys(m).length"
+          ],
+          "answer": 2,
+          "explain": "Maps, like Sets, use the size property."
+        },
+        {
+          "question": "Which can a Map use as a key that a plain object cannot?",
+          "options": [
+            "A string",
+            "A number that stays a number, or an object",
+            "A symbol",
+            "Nothing"
+          ],
+          "answer": 1,
+          "explain": "Objects turn every key into a string. Maps keep any value as a key, including objects."
+        }
+      ],
+      "tryIt": {
+        "task": "Make a Map of three friends to their favourite subjects. Add a fourth friend, change one subject, then loop and print every pair.",
+        "js": "const favourites = new Map([\n  ['Asha', 'Maths'],\n  ['Ravi', 'Art'],\n]);\n\nconsole.log(favourites.get('Asha'));\nconsole.log('Friends:', favourites.size);"
+      },
+      "remember": "A Map is a coat check: set(key, value), get(key), has, delete, size.",
+      "related": [
+        "js-sets",
+        "js-weak-collections"
+      ]
+    },
+    {
+      "id": "js-weak-collections",
+      "title": "WeakSet and WeakMap",
+      "covers": [
+        "JS Set WeakSet",
+        "JS Map WeakMap"
+      ],
+      "level": "advanced",
+      "minutes": 9,
+      "intro": "WeakSet and WeakMap are special versions of Set and Map that only hold objects, and hold them \"weakly\". If nothing else in your program uses an object any more, JavaScript is free to throw it away, and it quietly disappears from the weak collection too. They are for attaching extra information to objects without causing memory leaks.",
+      "analogy": {
+        "icon": "🎈",
+        "title": "Sticky notes on borrowed books",
+        "text": "Imagine putting sticky notes on library books: \"Asha read this\", \"Ravi needs it next\". When a book goes back to the library and leaves your life, its sticky notes go with it. You never end up with a drawer full of notes about books you no longer have. That is a WeakMap: notes about objects, cleaned up automatically."
+      },
+      "sections": [
+        {
+          "kind": "visual",
+          "heading": "Strong holds on, weak lets go",
+          "html": "<div class='w'><div class='col'><div class='h s'>Map (strong)</div><div class='obj'>📦 user object</div><div class='rope'>🔗 holds tight</div><div class='note'>Even when your code forgets the user, the Map keeps it alive. Memory slowly fills up.</div></div><div class='col'><div class='h wk'>WeakMap (weak)</div><div class='obj faded'>📦 user object</div><div class='rope thin'>┄┄ lets go</div><div class='note'>When nothing else uses the user, it is cleaned away, and its entry vanishes too.</div></div></div>",
+          "css": "body{margin:0;font:14px system-ui;display:grid;place-items:center;height:100vh;background:#faf8ff}.w{display:flex;gap:24px}.col{background:#fff;border-radius:14px;padding:12px;width:230px;display:flex;flex-direction:column;align-items:center;gap:8px}.h{font:700 14px ui-monospace,monospace;border-radius:8px;padding:4px 10px}.s{background:#e8f0ff;color:#2f78e0}.wk{background:#e6fbf6;color:#129b84}.obj{font-size:15px;background:#fff4d6;border-radius:10px;padding:8px 12px}.faded{opacity:.4;border:2px dashed #ffb547}.rope{font-size:12px;color:#2f78e0;font-weight:700}.thin{color:#129b84}.note{font-size:12px;color:#555;text-align:center}",
+          "caption": "A weak collection never keeps an object alive on its own.",
+          "height": 230
+        },
+        {
+          "kind": "example",
+          "heading": "WeakSet: remember which objects you have seen",
+          "js": "const greeted = new WeakSet();\n\nconst asha = { name: 'Asha' };\nconst ravi = { name: 'Ravi' };\n\nfunction greet(person) {\n  if (greeted.has(person)) return console.log('Hi again,', person.name);\n  greeted.add(person);\n  console.log('Welcome,', person.name);\n}\n\ngreet(asha);\ngreet(ravi);\ngreet(asha);\n\ntry {\n  greeted.add('Meera'); // not an object\n} catch (e) {\n  console.log('Error:', e.message);\n}",
+          "explain": "A WeakSet only has add, has and delete. It can only hold objects (strings and numbers throw an error). It is perfect for flags like \"already processed\" on objects, without stopping those objects from being cleaned up later.",
+          "notes": [
+            {
+              "line": 1,
+              "text": "Only objects allowed inside"
+            },
+            {
+              "line": 7,
+              "text": "Have we seen this exact object?"
+            },
+            {
+              "line": 17,
+              "text": "A string is not an object: TypeError"
+            }
+          ]
+        },
+        {
+          "kind": "example",
+          "heading": "WeakMap: private extra data for objects",
+          "js": "const clicks = new WeakMap();\n\nconst buttonA = { label: 'Save' };\nconst buttonB = { label: 'Share' };\n\nfunction press(btn) {\n  clicks.set(btn, (clicks.get(btn) ?? 0) + 1);\n}\n\npress(buttonA);\npress(buttonA);\npress(buttonB);\n\nconsole.log(buttonA.label, 'pressed', clicks.get(buttonA), 'times');\nconsole.log(buttonB.label, 'pressed', clicks.get(buttonB), 'times');\nconsole.log('Object itself untouched:', buttonA);",
+          "explain": "A WeakMap uses objects as keys. Here we count presses per button without adding a property to the button objects themselves. In a real page, the keys are often DOM elements: when an element is removed from the page and forgotten, its data goes too.",
+          "notes": [
+            {
+              "line": 1,
+              "text": "Keys must be objects"
+            },
+            {
+              "line": 7,
+              "text": "Extra data, stored outside the object"
+            },
+            {
+              "line": 16,
+              "text": "No messy extra properties"
+            }
+          ]
+        },
+        {
+          "kind": "table",
+          "heading": "Normal vs weak collections",
+          "columns": [
+            "",
+            "Set / Map",
+            "WeakSet / WeakMap"
+          ],
+          "rows": [
+            [
+              "What can go in (keys)",
+              "anything",
+              "objects only (and non-registered symbols)"
+            ],
+            [
+              "Keeps objects alive?",
+              "yes",
+              "no"
+            ],
+            [
+              "size",
+              "yes",
+              "no"
+            ],
+            [
+              "Loop over it?",
+              "yes",
+              "no (the contents could vanish at any moment)"
+            ],
+            [
+              "Methods",
+              "add/set, get, has, delete, clear, keys...",
+              "add/set, get, has, delete only"
+            ],
+            [
+              "Typical use",
+              "general collections",
+              "tagging or caching data about objects"
+            ]
+          ]
+        },
+        {
+          "kind": "steps",
+          "heading": "Why weak collections cannot be looped over",
+          "items": [
+            {
+              "label": "JavaScript has a garbage collector",
+              "detail": "It cleans up objects your program can no longer reach."
+            },
+            {
+              "label": "It runs whenever it likes",
+              "detail": "You cannot predict the moment it tidies up."
+            },
+            {
+              "label": "Weak entries vanish when their object is collected",
+              "detail": "So the contents might change at any instant."
+            },
+            {
+              "label": "So size and loops are not offered",
+              "detail": "They would give different answers from one moment to the next."
+            }
+          ]
+        },
+        {
+          "kind": "note",
+          "tone": "tip",
+          "text": "You will rarely need these as a beginner. Reach for a WeakMap when you want to attach data to objects you do not own (like DOM elements or objects from a library) and want it cleaned up automatically."
+        },
+        {
+          "kind": "note",
+          "tone": "fun",
+          "text": "Garbage collection is JavaScript's cleaning crew. Weak collections are the only things in the language that politely say \"do not mind me, clean it if you need to\"."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "const ids = new WeakSet();\nids.add(42);",
+          "right": "const ids = new Set();\nids.add(42);",
+          "why": "Weak collections only take objects. For numbers and strings, use a normal Set or Map."
+        },
+        {
+          "wrong": "for (const item of weakMap) { ... }",
+          "right": "// keep a normal Map if you need to list everything\nfor (const [k, v] of map) { ... }",
+          "why": "Weak collections are not iterable. If you need to list the contents, you need a regular Map or Set."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "What can be a key in a WeakMap?",
+          "options": [
+            "Any string",
+            "Only numbers",
+            "Only objects",
+            "Anything"
+          ],
+          "answer": 2,
+          "explain": "WeakMap keys must be objects, so they can be cleaned up when unused."
+        },
+        {
+          "question": "Why does WeakSet have no size property?",
+          "options": [
+            "It was forgotten",
+            "Entries can disappear at any time when objects are cleaned up",
+            "It is always empty",
+            "It uses length instead"
+          ],
+          "answer": 1,
+          "explain": "The garbage collector may remove entries at any moment, so a count would be unreliable."
+        },
+        {
+          "question": "What happens here?",
+          "code": "new WeakSet().add('hello');",
+          "options": [
+            "It adds the string",
+            "TypeError",
+            "It ignores it silently",
+            "It converts it to an object"
+          ],
+          "answer": 1,
+          "explain": "Only objects can go into a WeakSet."
+        }
+      ],
+      "tryIt": {
+        "task": "Use a WeakMap to store a secret score for each player object, then print each player's name with their score.",
+        "js": "const scores = new WeakMap();\nconst p1 = { name: 'Kabir' };\nconst p2 = { name: 'Priya' };\n\nscores.set(p1, 120);\nconsole.log(p1.name, scores.get(p1));"
+      },
+      "remember": "Weak collections hold objects loosely: no size, no loops, no memory leaks.",
+      "related": [
+        "js-sets",
+        "js-maps"
+      ]
+    }
+  ]
+}

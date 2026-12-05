@@ -1,0 +1,28 @@
+/* code block (VS Code colours) */
+.code-block { border-radius: 14px; overflow: hidden; background: #1f1f1f; color: #cccccc; border: 1px solid #2b2b2b; }
+.cb-head { display: flex; align-items: center; justify-content: space-between; padding: 6px 8px 6px 12px; background: #181818; border-bottom: 1px solid #2b2b2b; }
+.cb-lang { font: 650 11.5px system-ui; color: #9d9d9d; letter-spacing: 0.04em; text-transform: uppercase; }
+.cb-lang.html::before, .cb-lang.css::before, .cb-lang.js::before { content: ''; display: inline-block; width: 8px; height: 8px; margin-right: 7px; border-radius: 2px; vertical-align: 0; }
+.cb-lang.html::before { background: #e44d26; }
+.cb-lang.css::before { background: #2965f1; }
+.cb-lang.js::before { background: #f7df1e; }
+.cb-copy { display: inline-flex; align-items: center; gap: 4px; padding: 3px 8px; border: 1px solid #3a3a3a; border-radius: 7px; background: none; color: #a0a0a0; font: 600 11.5px system-ui; cursor: pointer; }
+.cb-copy:hover { color: #fff; border-color: #555; }
+.cb-body { margin: 0; padding: 10px 0; overflow-x: auto; font: 13.5px/1.6 'Cascadia Code', Consolas, 'Courier New', monospace; }
+.cb-line { display: flex; align-items: flex-start; padding-right: 12px; min-width: max-content; }
+.cb-line.noted { background: rgba(167, 139, 250, 0.13); box-shadow: inset 3px 0 #a78bfa; }
+.cb-num { flex: none; width: 38px; padding-right: 14px; text-align: right; color: #6e7681; user-select: none; }
+.cb-code { white-space: pre; font-variant-ligatures: none; font-feature-settings: 'calt' 0, 'liga' 0; }
+.cb-pin { flex: none; display: inline-grid; place-items: center; width: 19px; height: 19px; margin-left: 12px; border-radius: 50%; background: #a78bfa; color: #1b1030; font: 800 11px system-ui; }
+.cb-notes { list-style: none; margin: 0; padding: 10px 12px 12px; border-top: 1px solid #2b2b2b; background: #232323; display: flex; flex-direction: column; gap: 6px; font: 13.5px/1.45 system-ui; color: #ddd; }
+.cb-notes li { display: flex; gap: 8px; align-items: flex-start; }
+.cb-notes .cb-pin { margin: 0; }
+.code-block.tone-wrong { border-color: #7f1d1d; }
+.code-block.tone-wrong .cb-head { background: #3b1414; }
+.code-block.tone-wrong .cb-lang { color: #fca5a5; }
+.code-block.tone-right { border-color: #14532d; }
+.code-block.tone-right .cb-head { background: #10301d; }
+.code-block.tone-right .cb-lang { color: #86efac; }
+.tone-wrong .cb-lang::before, .tone-right .cb-lang::before { display: none !important; }
+/* Monaco's colorizer emits classes for the current theme. */
+.code-block .mtk1 { color: #cccccc; }
